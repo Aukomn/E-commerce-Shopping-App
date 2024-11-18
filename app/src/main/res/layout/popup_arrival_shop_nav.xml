@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="121dp"
+    android:layout_height="160.5dp"
+    android:layout_marginRight="@dimen/dp_8"
+    android:background="@mipmap/ic_popup_white"
+    android:divider="@drawable/shape_separator_horizontal"
+    android:orientation="vertical"
+    android:layout_marginTop="-6dp"
+    android:paddingTop="@dimen/dp_22"
+    android:paddingLeft="@dimen/dp_18"
+    android:paddingRight="@dimen/dp_8"
+    android:showDividers="middle"
+    android:layout_gravity="right">
+
+    <LinearLayout
+        android:id="@+id/ly_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="@dimen/dp_4"
+        android:paddingRight="@dimen/dp_4"
+        android:paddingBottom="@dimen/dp_8">
+
+        <RelativeLayout
+            android:layout_width="@dimen/dp_28"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/iv_message"
+                android:layout_width="@dimen/dp_18"
+                android:layout_height="@dimen/dp_18"
+                android:layout_marginTop="@dimen/dp_8"
+                android:src="@mipmap/ic_supermarkets_message"/>
+
+            <com.yijiago.ecstore.widget.BadgeValueTextView
+                android:id="@+id/tv_message_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="@dimen/dp_4"
+                android:background="@color/color_ff1621"
+                android:textColor="@color/color_white"
+                android:textSize="@dimen/sp_10"
+                android:visibility="gone"
+                tools:text="9"
+                tools:visibility="visible" />
+
+        </RelativeLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:layout_marginTop="@dimen/dp_4"
+            android:paddingLeft="@dimen/dp_2"
+            android:text="消息"
+            android:textColor="#333333"
+            android:textSize="@dimen/sp_13" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ly_customer_service"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingRight="@dimen/dp_4"
+        android:paddingBottom="@dimen/dp_12">
+
+        <ImageView
+            android:layout_width="@dimen/dp_18"
+            android:layout_height="@dimen/dp_18"
+            android:src="@mipmap/ic_connect"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingLeft="@dimen/dp_12"
+            android:text="客服"
+            android:textColor="#333333"
+            android:textSize="@dimen/sp_13" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ly_store_qualification"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingRight="@dimen/dp_4"
+        android:paddingBottom="@dimen/dp_12">
+
+        <ImageView
+            android:layout_width="@dimen/dp_18"
+            android:layout_height="@dimen/dp_18"
+            android:src="@mipmap/store_qualification_icon"
+            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingLeft="@dimen/dp_12"
+            android:text="店铺资质"
+            android:textColor="#333333"
+            android:textSize="@dimen/sp_13" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ly_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_40">
+
+        <ImageView
+            android:id="@+id/iv_section_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingLeft="@dimen/dp_12"
+            android:paddingTop="@dimen/dp_8"
+            android:paddingRight="@dimen/dp_12"
+            android:paddingBottom="@dimen/dp_8">
+
+            <ImageView
+                android:id="@+id/iv_section_ahead"
+                android:layout_width="@dimen/dp_20"
+                android:layout_height="@dimen/dp_20"
+                android:layout_marginRight="@dimen/dp_4"
+                android:scaleType="centerInside"/>
+
+            <TextView
+                android:id="@+id/tv_section_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:textSize="@dimen/sp_14"
+
+                tools:text="@string/str_exclusive_recommendation_for_new_members" />
+
+            <TextView
+                android:id="@+id/tv_section_more"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:paddingRight="@dimen/dp_4"
+                android:textColor="@color/color_333333"
+                android:textSize="@dimen/sp_12"
+                tools:text="@string/str_more" />
+
+            <ImageView
+                android:id="@+id/iv_section_more_ahead"
+                android:layout_width="@dimen/dp_12"
+                android:layout_height="@dimen/dp_12"/>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</LinearLayout>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?><!--包装费-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ll_distribute_fee"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/dp_12"
+    android:paddingBottom="@dimen/dp_12">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:drawablePadding="5dp"
+            android:text="运费"
+            android:textColor="#111314"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tv_distribute_fee"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right|center_vertical"
+            android:text="￥0.00"
+            android:textColor="#111314"
+            android:textSize="15sp" />
+
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tv_distribute_fee_tip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="额外费用"
+        android:textColor="#999999"
+        android:textSize="11sp"
+        android:visibility="gone" />
+
+</LinearLayout>
+
+

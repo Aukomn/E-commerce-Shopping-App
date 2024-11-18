@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:id="@+id/ly_title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="53dp"
+        android:background="#EFF6FC"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/iv_goback"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:scaleType="center"
+            android:src="@mipmap/back_icon_black" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:text="联盛会员"
+            android:textColor="#222222"
+            android:textSize="18sp" />
+
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/ly_upgrade_vip"
+        android:layout_below="@id/ly_title_bar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#EFF6FC"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:id="@+id/image"
+                android:layout_width="match_parent"
+                android:layout_height="174dp"
+                android:layout_centerInParent="true"
+                android:background="@mipmap/vip_1_bg"
+                android:scaleType="fitXY">
+
+                <TextView
+                    android:id="@+id/vip_grade"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="45.5dp"
+                    android:layout_marginTop="56.5dp"
+                    android:text="Lv1·普通会员"
+                    android:textColor="#333333"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/vip_explain"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/vip_grade"
+                    android:layout_marginLeft="45.5dp"
+                    android:layout_marginTop="7dp"
+                    android:text="会员有效期：永久"
+                    android:textColor="#666666"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/ly_growth_value"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/vip_explain"
+                    android:layout_marginLeft="45.5dp"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/growth_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#333333"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        tools:text="19,000" />
+
+                    <TextView
+                        android:id="@+id/next_growth_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#333333"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        tools:text=" /50,000" />
+
+                    <TextView
+                        android:id="@+id/residual_growth"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/dp_8"
+                        android:text="再获得31,000成长值，可成为金卡会员"
+                        android:textColor="#666666"
+                        android:textSize="10sp" />
+
+                </LinearLayout>
+
+                <com.yijiago.ecstore.widget.view.BubbleProgressView
+                    android:id="@+id/bpv"
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:layout_below="@id/ly_growth_value"
+                    android:layout_marginLeft="@dimen/dp_40"
+                    android:layout_marginRight="@dimen/dp_40" />
+
+            </RelativeLayout>
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_13"
+                android:scaleType="fitXY"
+                android:src="@mipmap/introduction_growth_value_1" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_13"
+                android:scaleType="fitXY"
+                android:src="@mipmap/introduction_growth_value_2" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_13"
+                android:scaleType="fitXY"
+                android:src="@mipmap/introduction_growth_value_3" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_13"
+                android:scaleType="fitXY"
+                android:src="@mipmap/introduction_growth_value_4" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_13"
+                android:scaleType="fitXY"
+                android:src="@mipmap/introduction_growth_value_5" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/ly_upgrade_vip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@color/transparent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <CheckBox
+                android:id="@+id/cb_item_choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:button="@drawable/sel_express_choice"
+                android:checked="false"
+                android:padding="2dp"
+                android:scaleType="fitXY" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginLeft="1dp"
+                android:text="我已阅读并同意"
+                android:textColor="#666666"
+                android:textSize="@dimen/sp_15" />
+
+            <TextView
+                android:id="@+id/user_protocol"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginLeft="1dp"
+                android:text="会员使用规则及权益说明"
+                android:textColor="#FF101B"
+                android:textSize="@dimen/sp_15" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/upgrade_vip"
+            android:layout_width="match_parent"
+            android:layout_height="50.5dp"
+            android:layout_marginLeft="17dp"
+            android:layout_marginTop="7dp"
+            android:layout_marginRight="17dp"
+            android:layout_marginBottom="@dimen/dp_20"
+            android:background="@mipmap/upgrade_vip_button"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+    </LinearLayout>
+</RelativeLayout>

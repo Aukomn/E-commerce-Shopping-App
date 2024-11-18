@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dp_50"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/category_indicator" />
+
+    <View
+        android:layout_width="7dp"
+        android:layout_height="match_parent" />
+
+    <ImageView
+        android:id="@+id/iv_recommend"
+        android:layout_width="@dimen/dp_14"
+        android:layout_height="@dimen/dp_14"
+        android:layout_marginLeft="@dimen/dp_6"
+        android:layout_marginRight="@dimen/dp_2"
+        android:src="@mipmap/ic_recommend" />
+
+    <TextView
+        android:id="@+id/tv_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginRight="@dimen/dp_6"
+        android:gravity="center"
+        android:textColor="@color/color_323638"
+        android:textSize="@dimen/sp_13"
+        tools:text="为您推荐" />
+
+    <View
+        android:layout_width="7dp"
+        android:layout_height="match_parent" />
+
+</LinearLayout>

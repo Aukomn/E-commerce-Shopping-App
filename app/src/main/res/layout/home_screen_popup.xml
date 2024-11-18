@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.yijiago.ecstore.platform.search.widget.HomeScreenPopupItem xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:orientation="horizontal">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_one_level"
+        android:layout_width="100dp"
+        android:layout_height="match_parent"
+        android:background="@color/color_f7f7f7"
+        tools:itemCount="3"
+        tools:listitem="@layout/one_level_cate_item" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_two_level"
+        android:layout_width="100dp"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        tools:listitem="@layout/right_cate_item" />
+</com.yijiago.ecstore.platform.search.widget.HomeScreenPopupItem>

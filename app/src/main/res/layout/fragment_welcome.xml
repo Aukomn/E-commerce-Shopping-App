@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:background="@mipmap/splash_4">
+
+    <ImageView
+        android:id="@+id/ly_splash_banner"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY" />
+
+    <com.yijiago.ecstore.login.fragment.SplashCountDownTimerButton
+        android:id="@+id/count_down_text"
+        android:layout_width="75dp"
+        android:layout_height="@dimen/dp_36"
+        android:layout_alignParentRight="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/dp_25"
+        android:layout_marginRight="15dp"
+        android:background="@drawable/shape_splash_grey_order"
+        android:gravity="center"
+        android:textColor="#fff"
+        android:textSize="15sp"
+        tools:text="跳过5s" />
+    <ImageView
+        android:id="@+id/tv_experience"
+        android:layout_width="272dp"
+        android:layout_height="56dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="@dimen/dp_100"
+        android:background="@drawable/shape_corner_18dp_border_white"
+        android:gravity="center"
+        android:src="@mipmap/welcome_ad_open_icon"
+        android:text="@string/str_immediate_experience"
+        android:textColor="@color/color_white"
+        android:textSize="@dimen/sp_16"/>
+</RelativeLayout>

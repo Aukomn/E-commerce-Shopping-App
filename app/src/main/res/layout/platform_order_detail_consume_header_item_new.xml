@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ly_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="12dp"
+    android:layout_marginTop="@dimen/dp_8"
+    android:layout_marginRight="@dimen/dp_12"
+    android:background="@drawable/bg_ffe5e5_round"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="@dimen/dp_12"
+    android:paddingTop="@dimen/dp_11"
+    android:paddingRight="@dimen/dp_12"
+    android:paddingBottom="14dp">
+
+    <ImageView
+        android:id="@+id/iv_ticket_qr_code"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:src="@mipmap/sel_ticket_state_new" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginLeft="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_ticket_code"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#222222"
+            android:textSize="16sp"
+            tools:text="9344 6042 1614" />
+
+        <TextView
+            android:id="@+id/tv_period_of_validity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#99222222"
+            android:textSize="12sp"
+            tools:text="有效期：2022-12-31" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_ticket_state"
+        android:layout_width="84dp"
+        android:layout_height="34dp"
+        android:background="@drawable/bg_ff2942_round"
+        android:gravity="center"
+        android:text="出示券码"
+        android:textColor="#FF2942"
+        android:textSize="14sp" />
+
+</LinearLayout>

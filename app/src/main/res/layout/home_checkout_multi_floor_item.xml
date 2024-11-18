@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/shape_r5_white_fff_null"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal"
+        android:paddingLeft="8dp">
+
+        <ImageView
+            android:id="@+id/tv_shop_type"
+            android:layout_width="48dp"
+            android:layout_height="19dp"
+            android:paddingLeft="12dp"
+            android:layout_centerVertical="true"
+            tools:src="@mipmap/delivery_type_2_icon"/>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_alignParentRight="true"
+            android:gravity="center_vertical"
+            android:paddingRight="12dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_qw_reach_time_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="预计"
+                android:textColor="#0787F3"
+                android:visibility="gone"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tv_reach_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="请选择时间"
+                android:textColor="#0787F3"
+                android:textSize="13sp" />
+
+            <ImageView
+                android:id="@+id/iv_reach_time_arrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dp"
+                android:src="@mipmap/arrow_dark_big" />
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <include layout="@layout/home_checkout_multi_goods_item" />
+
+    <include layout="@layout/home_checkout_goods_list_item" />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableRight="@mipmap/settlement_page_about_icon"
+            android:drawablePadding="6dp"
+            android:text="配送门店"
+            android:textColor="#ff111314"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tv_shop_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:textColor="#ff111314"
+            android:textSize="14sp"
+            tools:text="沃尔玛-购物广场香蜜湖店" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableRight="@mipmap/settlement_page_weizhi_icon"
+            android:drawablePadding="6dp"
+            android:text="若联系不上您，骑手将放指定位置"
+            android:textColor="#ff111314"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tv_location_index"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:drawableRight="@mipmap/arrow_dark_big"
+            android:drawablePadding="4dp"
+            android:text="家门口"
+            android:textColor="#ff111314"
+            android:textSize="14sp" />
+
+    </RelativeLayout>
+
+    <!--配送费-->
+    <com.yijiago.ecstore.order.layout.DistributeFeeLayout
+        android:id="@+id/dfl_distribute_fee"
+        android:paddingLeft="@dimen/dp_12"
+        android:paddingRight="@dimen/dp_12"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <LinearLayout
+        android:id="@+id/ll_package_price_sub"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:paddingLeft="@dimen/dp_12"
+        android:paddingRight="@dimen/dp_12"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="包装费"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_13" />
+
+        <TextView
+            android:id="@+id/tv_package_price"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1"
+            android:drawablePadding="@dimen/dp_8"
+            android:gravity="right"
+            android:text="￥0.00"
+            android:textColor="@color/color_333333"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
+    <com.yijiago.ecstore.order.layout.RemarkLayout
+        android:id="@+id/rl_remark"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp" />
+
+    <View
+        style="@style/divide_line_1"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginLeft="15dp"
+            android:text="商品金额"
+            android:textColor="@color/color_333333"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tv_goods_total_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right|center_vertical"
+            android:layout_marginRight="15dp"
+            android:text="￥0.00"
+            android:textColor="@color/color_333333"
+            android:textSize="13sp" />
+
+    </FrameLayout>
+
+</LinearLayout>

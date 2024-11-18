@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/ll_team_user_data"
+    android:layout_marginLeft="@dimen/dp_12"
+    android:layout_marginTop="12dp"
+    android:layout_marginRight="@dimen/dp_12"
+    android:background="@drawable/bg_ffffff_r12"
+    android:orientation="vertical"
+    android:visibility="visible">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/dp_16">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="用户数据"
+                android:textColor="@color/color_333333"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.flyco.tablayout.CommonTabLayout
+                android:id="@+id/ly_tab_bar_user_data"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/dp_32"
+                android:layout_marginLeft="@dimen/dp_6"
+                android:layout_marginRight="@dimen/dp_32"
+                android:layout_weight="1"
+                app:tl_divider_color="@color/color_e8e8e8"
+                app:tl_divider_padding="@dimen/dp_12"
+                app:tl_divider_width="@dimen/dp_1_half"
+                app:tl_iconVisible="false"
+                app:tl_indicator_bounce_enable="false"
+                app:tl_indicator_color="@color/color_ff101b"
+                app:tl_indicator_corner_radius="@dimen/dp_1"
+                app:tl_indicator_gravity="BOTTOM"
+                app:tl_indicator_height="@dimen/dp_2"
+                app:tl_indicator_style="NORMAL"
+                app:tl_indicator_width="20dp"
+                app:tl_tab_space_equal="false"
+                app:tl_textSelectColor="#FF2942"
+                app:tl_textUnselectColor="#73222222"
+                app:tl_textsize="@dimen/sp_14" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/dp_16"
+            android:divider="@drawable/shape_separator_vertical"
+            android:orientation="horizontal"
+            android:weightSum="3">
+
+            <LinearLayout
+                android:id="@+id/ll_invite_bg"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_2c68ff_r5"
+                android:orientation="vertical"
+                android:paddingLeft="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:lines="1"
+                        android:text="邀请次数"
+                        android:textColor="#BF000333"
+                        android:textSize="14sp" />
+
+                    <ImageView
+                        android:id="@+id/iv_title_invite_illustrate"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginLeft="@dimen/dp_4"
+                        android:layout_marginTop="1dp"
+                        android:src="@mipmap/partner_description_black_icon" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_invite_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:maxLines="1"
+                    android:text="0"
+                    android:textColor="#000333"
+                    android:textSize="@dimen/sp_20"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/ll_invite_num"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="14dp"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:lines="1"
+                        android:text="较昨日"
+                        android:textColor="#73000333"
+                        android:textSize="@dimen/sp_10" />
+
+                    <ImageView
+                        android:id="@+id/iv_invite_num"
+                        android:layout_width="@dimen/dp_16"
+                        android:layout_height="@dimen/dp_16"
+                        android:layout_marginLeft="@dimen/dp_4"
+                        android:src="@mipmap/partner_page_flat_icon" />
+
+                    <TextView
+                        android:id="@+id/tv_invite_num_yoy"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:maxLines="2"
+                        android:text="持平"
+                        android:textColor="#A6000333"
+                        android:textSize="10sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_enrollment_bg"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingLeft="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:lines="1"
+                        android:text="注册人数"
+                        android:textColor="#BF000333"
+                        android:textSize="14sp" />
+
+                    <ImageView
+                        android:id="@+id/iv_title_enrollment_illustrate"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginLeft="@dimen/dp_4"
+                        android:layout_marginTop="1dp"
+                        android:src="@mipmap/partner_description_black_icon" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_enrollment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:maxLines="1"
+                    android:text="0"
+                    android:textColor="#000333"
+                    android:textSize="@dimen/sp_20"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/ll_enrollment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="14dp"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:lines="1"
+                        android:text="较昨日"
+                        android:textColor="#73000333"
+                        android:textSize="@dimen/sp_10" />
+
+                    <ImageView
+                        android:id="@+id/iv_enrollment"
+                        android:layout_width="@dimen/dp_16"
+                        android:layout_height="@dimen/dp_16"
+                        android:layout_marginLeft="@dimen/dp_4"
+                        android:src="@mipmap/partner_page_flat_icon" />
+
+                    <TextView
+                        android:id="@+id/tv_enrollment_yoy"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:maxLines="2"
+                        android:text="持平"
+                        android:textColor="#A6000333"
+                        android:textSize="10sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_conversion_rate_bg"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingLeft="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:lines="1"
+                        android:text="转化率"
+                        android:textColor="#BF000333"
+                        android:textSize="14sp" />
+
+                    <ImageView
+                        android:id="@+id/iv_conversion_rate_description"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginLeft="@dimen/dp_4"
+                        android:layout_marginTop="1dp"
+                        android:src="@mipmap/partner_description_black_icon" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_conversion_rate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:maxLines="1"
+                    android:text="0"
+                    android:textColor="#000333"
+                    android:textSize="@dimen/sp_20"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/ll_conversion_rate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="14dp"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:lines="1"
+                        android:text="较昨日"
+                        android:textColor="#73000333"
+                        android:textSize="@dimen/sp_10" />
+
+                    <ImageView
+                        android:id="@+id/iv_conversion_rate"
+                        android:layout_width="@dimen/dp_16"
+                        android:layout_height="@dimen/dp_16"
+                        android:layout_marginLeft="@dimen/dp_4"
+                        android:src="@mipmap/partner_page_flat_icon" />
+
+                    <TextView
+                        android:id="@+id/tv_conversion_rate_yoy"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:maxLines="2"
+                        android:text="持平"
+                        android:textColor="#A6000333"
+                        android:textSize="10sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>
+

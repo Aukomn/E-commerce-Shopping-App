@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tool="http://schemas.android.com/tools"
+    android:id="@+id/ll_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="@dimen/dp_4"
+    android:layout_marginTop="@dimen/dp_8"
+    android:layout_marginRight="@dimen/dp_4"
+    android:background="@drawable/bg_white_fill_r5"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/dp_8"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingRight="@dimen/dp_8"
+        android:paddingBottom="@dimen/dp_8">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="6.5dp"
+            app:cardCornerRadius="@dimen/dp_5"
+            app:cardElevation="@dimen/dp_0">
+
+            <ImageView
+                android:id="@+id/iv_cover"
+                android:layout_width="@dimen/dp_80"
+                android:layout_height="@dimen/dp_80"
+                android:scaleType="centerCrop"
+                tool:background="@mipmap/app_icon" />
+
+
+        </androidx.cardview.widget.CardView>
+
+
+        <ImageView
+            android:id="@+id/iv_zhutui"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignLeft="@id/card"
+            android:layout_alignTop="@+id/card"
+            android:layout_marginTop="@dimen/dp_5"
+            android:visibility="gone"
+            android:src="@mipmap/group_costom_share_zhutui" />
+
+
+        <com.yijiago.ecstore.widget.TagTextView
+            android:id="@+id/tv_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@+id/card"
+            android:layout_marginTop="@dimen/dp_5"
+            android:layout_marginRight="@dimen/dp_30"
+            android:layout_toRightOf="@+id/card"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="保湿滋润口红孕妇专用彩妆纯植物怀孕期化妆品女naturaglace保湿滋润口红孕妇专用彩妆纯植物怀孕期化妆品女"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_14" />
+
+
+        <ImageView
+            android:id="@+id/iv_select"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentRight="true"
+            android:layout_marginTop="@dimen/dp_25"
+            android:padding="8dp"
+            android:src="@mipmap/icon_ziti_unselected" />
+
+
+        <LinearLayout
+            android:id="@+id/tv_price_linear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_title"
+            android:layout_marginTop="@dimen/dp_15"
+            android:layout_toRightOf="@+id/card">
+
+            <TextView
+                android:id="@+id/group_share_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="￥85.5"
+                android:textColor="@color/color_222222"
+                android:textSize="@dimen/sp_13" />
+
+            <TextView
+                android:id="@+id/group_share_original_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp_10"
+                android:text="￥100.5"
+                android:textColor="@color/color_999999"
+                android:textSize="@dimen/sp_13" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_price_linear"
+            android:layout_marginTop="@dimen/dp_5"
+            android:layout_toRightOf="@+id/card">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="￥85.5"
+                android:textColor="@color/color_222222"
+                android:textSize="@dimen/sp_13"
+                android:visibility="invisible" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp_10"
+                android:text="￥100.5"
+                android:textColor="@color/color_999999"
+                android:textSize="@dimen/sp_13"
+                android:visibility="invisible" />
+
+            <TextView
+                android:id="@+id/group_share_zhutui"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@+id/card"
+                android:background="@drawable/shape_r20_null_red_ff4050_bold"
+                android:paddingLeft="@dimen/dp_12"
+                android:paddingTop="@dimen/dp_3"
+                android:paddingRight="@dimen/dp_12"
+                android:paddingBottom="@dimen/dp_3"
+                android:text="设为主推"
+                android:visibility="gone"
+                android:textColor="@color/color_ff4050"
+                android:textSize="@dimen/sp_13" />
+
+        </LinearLayout>
+    </RelativeLayout>
+
+
+</LinearLayout>

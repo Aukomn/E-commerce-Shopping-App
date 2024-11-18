@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ly_item"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:layout_marginLeft="@dimen/dp_4"
+    android:layout_marginRight="@dimen/dp_4"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="108dp"
+        android:layout_height="108dp">
+
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/iv_recommend_goods_picture"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/default_avatar_icon"
+            app:riv_corner_radius="@dimen/dp_8"
+            app:riv_oval="false" />
+
+        <TextView
+            android:id="@+id/tv_active_discount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="left|bottom"
+            android:layout_marginLeft="@dimen/dp_8"
+            android:layout_marginBottom="@dimen/dp_8"
+            android:background="@mipmap/goods_tag_bg"
+            android:gravity="center"
+            android:paddingLeft="@dimen/dp_2"
+            android:paddingRight="@dimen/dp_10"
+            android:textColor="@color/color_white"
+            android:textSize="@dimen/sp_10"
+            android:visibility="gone"
+            tools:text="限价" />
+
+
+        <!--<TextView
+            android:id="@+id/tv_goods_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_foreground_80"
+            android:gravity="center"
+            android:text="商品已售罄"
+            android:textColor="@color/color_f8f8f8"
+            android:textSize="@dimen/sp_16" />-->
+
+        <ImageView
+            android:id="@+id/iv_recommend_goods_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_centerInParent="true"
+            android:background="@color/color_translucence"
+            android:scaleType="centerInside"
+            android:src="@mipmap/ic_sold_out"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/iv_recommend_hot_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="@dimen/dp_8"
+            android:src="@mipmap/goods_hot"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/ll_shop_sell_out"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_tan_fill_r8"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="商品已售罄"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginLeft="5dp"
+                android:layout_marginTop="7dp"
+                android:layout_marginRight="5dp"
+                android:layout_marginBottom="7dp"
+                android:background="@color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="进店瞧瞧其它商品"
+                android:textColor="@color/white"
+                android:textSize="10sp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_share_earn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="left|bottom"
+            android:background="@drawable/bg_ff2942_r4"
+            android:paddingLeft="@dimen/dp_7"
+            android:paddingTop="@dimen/dp_2"
+            android:paddingRight="@dimen/dp_7"
+            android:paddingBottom="@dimen/dp_2"
+            android:layout_marginLeft="@dimen/dp_8"
+            android:layout_marginBottom="@dimen/dp_8"
+            android:text="分享赚1元"
+            android:textColor="@color/white"
+            android:textSize="@dimen/sp_10"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_8"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_recommend_goods_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_12"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="香奈儿香水粉色邂逅活力持久淡香黄色柔情女士香水..." />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="bottom|center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_recommend_goods_original_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lines="1"
+                android:textColor="@color/color_999999"
+                android:textSize="@dimen/sp_11"
+                tools:text="￥ 5880.00" />
+
+            <TextView
+                android:id="@+id/tv_recommend_goods_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:lines="1"
+                android:textColor="@color/color_ff3344"
+                android:textSize="@dimen/sp_14"
+                android:textStyle="bold"
+                tools:text="￥ 5880.00" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

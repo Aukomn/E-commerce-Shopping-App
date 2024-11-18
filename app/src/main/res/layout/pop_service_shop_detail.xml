@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    tools:layout_gravity="bottom">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minWidth="329dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_shop_detail_top_title">
+
+            <TextView
+                android:id="@+id/tv_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginRight="16dp"
+                android:ellipsize="end"
+                android:lines="1"
+                android:textColor="#333333"
+                android:textSize="15dp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:layout_marginTop="48dp"
+                android:orientation="horizontal">
+
+                <com.willy.ratingbar.ScaleRatingBar
+                    android:id="@+id/ly_rating"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="-3dp"
+                    android:paddingRight="@dimen/dp_10"
+                    app:srb_clearRatingEnabled="true"
+                    app:srb_clickable="false"
+                    app:srb_drawableEmpty="@mipmap/star_n"
+                    app:srb_drawableFilled="@mipmap/star_s"
+                    app:srb_isIndicator="false"
+                    app:srb_minimumStars="0"
+                    app:srb_numStars="5"
+                    app:srb_scrollable="false"
+                    app:srb_starHeight="13dp"
+                    app:srb_starPadding="3dp"
+                    app:srb_starWidth="14dp"
+                    app:srb_stepSize="1" />
+
+                <TextView
+                    android:id="@+id/tv_rate_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="4.7"
+                    android:textColor="#FF4050"
+                    android:textSize="14dp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginLeft="16dp"
+                android:layout_marginTop="88dp"
+                android:layout_marginRight="16dp"
+                android:background="#DDDDDD" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="16dp"
+                android:layout_marginBottom="60dp"
+                android:layout_marginTop="89dp"
+                android:layout_marginRight="16dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="19dp"
+                    android:text="服务信息"
+                    android:textColor="#333333"
+                    android:textSize="14dp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_service_desc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:text="免费提供WIFI、充电宝服务、消费送停车券、免费提供WIFI、充电宝服务、消费送停车券免费提供WIFI、充电宝服务、消费送停车券"
+                    android:textColor="#333"
+                    android:textSize="11dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="42dp"
+                    android:text="店铺介绍"
+                    android:textColor="#333333"
+                    android:textSize="14dp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_shop_desc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:textColor="#999"
+                    android:textSize="11dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_see_shop_zizhi"
+                android:layout_width="135dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center_horizontal|bottom"
+                android:layout_marginBottom="21dp"
+                android:background="@drawable/bg_see_shop_zizhi"
+                android:gravity="center"
+                android:text="查看商家资质"
+                android:textColor="#666"
+                android:textSize="13dp" />
+        </FrameLayout>
+
+        <ImageView
+            android:id="@+id/iv_logo"
+            android:layout_width="63dp"
+            android:layout_height="63dp"
+            android:layout_gravity="right"
+            android:layout_marginRight="11dp" />
+    </FrameLayout>
+</LinearLayout>

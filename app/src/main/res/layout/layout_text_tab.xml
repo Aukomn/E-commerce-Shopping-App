@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tv_tag"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:background="@drawable/bg_ff4050_r3"
+        android:text="标签"
+        android:gravity="center"
+        android:paddingBottom="@dimen/dp_1"
+        android:paddingLeft="@dimen/dp_3"
+        android:layout_marginBottom="@dimen/dp_2"
+        android:layout_marginRight="@dimen/dp_4"
+        android:paddingRight="@dimen/dp_4"
+        android:textColor="@android:color/white"
+        android:textSize="11sp" />
+
+</LinearLayout>

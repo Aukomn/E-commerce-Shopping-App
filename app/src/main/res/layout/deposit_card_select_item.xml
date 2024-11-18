@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:id="@+id/ly_item"
+    android:background="@color/white"
+    android:layout_height="wrap_content">
+
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:src="@mipmap/tick_s"
+        android:layout_marginLeft="10dp"
+        android:id="@+id/card_select_image"
+        android:layout_marginTop="33dp"
+        />
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:src="@mipmap/entity_cards_0406"
+        android:layout_toRightOf="@id/card_select_image"
+        android:scaleType="fitXY"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="15dp"
+        android:id="@+id/card_select_back"
+        />
+    <LinearLayout
+        android:layout_width="101dp"
+        android:layout_height="27dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginLeft="36dp"
+        android:gravity="center_vertical"
+        android:id="@+id/value_layout"
+        >
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="面值 "
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            android:layout_marginLeft="15dp"
+            android:layout_marginBottom="1.5dp"
+            android:id="@+id/unit_pre"
+
+            />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:text="0000"
+            android:textSize="9sp"
+            android:id="@+id/value"
+            android:layout_marginBottom="1.5dp"
+            />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="元"
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            android:id="@+id/unit"
+            android:layout_marginBottom="1.5dp"
+            />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        android:textSize="10sp"
+        android:text="NO.10021212"
+        android:layout_below="@id/value_layout"
+        android:layout_marginLeft="55dp"
+        android:layout_marginTop="8dp"
+        android:id="@+id/number"
+        />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_marginRight="35dp"
+        android:layout_marginTop="50dp"
+        android:id="@+id/price_layout"
+        >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="余额:"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:textStyle="bold"
+            android:textSize="28sp"
+            android:layout_marginLeft="10dp"
+            android:text="￥200"
+            android:textColor="@color/white"
+            android:id="@+id/balance_pre"
+            />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:text=".01"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:id="@+id/balance_sub"
+            />
+
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="53.5dp"
+        android:layout_height="48dp"
+        android:src="@mipmap/card_almost_pass"
+        android:layout_alignParentRight="true"
+        android:layout_marginRight="13dp"
+        android:layout_marginTop="2dp"
+        android:visibility="gone"
+        android:id="@+id/right_icon_image"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/white"
+        android:textSize="8sp"
+        android:text="有效期 2020.04.10-2020.04.22"
+        android:layout_below="@id/value_layout"
+        android:layout_marginLeft="55dp"
+        android:layout_marginTop="20dp"
+        android:id="@+id/time"
+        android:layout_alignParentRight="true"
+        android:layout_marginRight="40dp"
+        android:visibility="invisible"
+        />
+
+</RelativeLayout>

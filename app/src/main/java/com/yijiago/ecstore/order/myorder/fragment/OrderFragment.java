@@ -1,0 +1,234 @@
+package com.yijiago.ecstore.order.myorder.fragment;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+
+import androidx.annotation.IntDef;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.viewpager.widget.ViewPager;
+
+import com.azhon.appupdate.utils.LogUtil;
+import com.flyco.tablayout.SlidingTabLayout;
+import com.gyf.immersionbar.ImmersionBar;
+import com.yijiago.ecstore.R;
+import com.yijiago.ecstore.base.fragment.BaseFragment;
+import com.yijiago.ecstore.cmsformat.CmsFormatFragment;
+import com.yijiago.ecstore.databinding.FragmentOrderBinding;
+import com.yijiago.ecstore.event.OrderEvent;
+import com.yijiago.ecstore.event.TabBarEvent;
+import com.yijiago.ecstore.login.AccountHelper;
+import com.yijiago.ecstore.order.o2ohome.fragment.HomeCheckoutFragment;
+import com.yijiago.ecstore.platform.MainFragment;
+import com.yijiago.ecstore.platform.usercenter.fragment.CancellationAccountFragment;
+import com.yijiago.ecstore.widget.viewpager.adapter.QuickPagerAdapter;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.util.ArrayList;
+import java.util.List;
+
+import butterknife.BindView;
+import butterknife.OnClick;
+import me.yokeyword.fragmentation.ISupportFragment;
+
+/**
+ * @author : DuZiHao
+ * @version : 1.0
+ * @date : 2021/7/15 1:47
+ * @description : 我的订单 - 容器
+ */
+public class OrderFragment extends BaseFragment {
+
+    public static final String EXTRA_TYPE = "orderTradeType";
+    public static final String EXTRA_IS_TAB = "isTabFragment";
+    public static final String EXTRA_IS_GROUP = "isGroup";
+    public static final int TYPE_ALL = 0;//全部订单
+    public static final int TYPE_WAITE_PAY = 1;//待付款
+    public static final int TYPE_WAITE_SHIP = 2;//待收货
+    public static final int TYPE_SHIPPING = 3;//待使用
+    public static final int TYPE_WAITE_COMMENT = 4;//已完成
+
+    boolean isTab;
+    boolean isGroup;
+
+    private FragmentOrderBinding binding;
+
+    public static OrderFragment newInstance(@OrderType int orderType, boolean isTabFragment) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(EXTRA_TYPE, orderType);
+        bundle.putBoolean(EXTRA_IS_TAB, isTabFragment);
+        OrderFragment fragment = new OrderFragment();
+        fragment.setArguments(bundle);
+
+        return fragment;
+    }
+
+
+    public static OrderFragment newInstance(@OrderType int orderType, boolean isGroup, boolean isTabFragment) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(EXTRA_TYPE, orderType);
+        bundle.putBoolean(EXTRA_IS_TAB, isTabFragment);
+        bundle.putBoolean(EXTRA_IS_GROUP, isGroup);
+        OrderFragment fragment = new OrderFragment();
+        fragment.setArguments(bundle);
+
+        return fragment;
+    }
+
+
+    @OnClick({R.id.iv_goback})
+    void onClick(View view) {
+        switch (view.getId()) {
+            case R.id.iv_goback:
+                autoBack();
+                break;
+        }
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onOrderEvent(OrderEvent event) {
+        if (event.getType() == OrderEvent.TYPE_UPDATE_DATA && event.isChangedTab()) {
+            //mTabLy.setCurrentTab(YJGConsumeOrderFragment.TYPE_ALL);
+        }
+    }
+
+    @Override
+    protected int getLayoutId() {
+        return R.layout.fragment_order;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        binding = FragmentOrderBinding.bind(view);
+    }
+
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_title_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_white)
+                .init();
+    }
+
+    @Override
+    public void onLazyInitView(@Nullable Bundle savedInstanceState) {
+        super.onLazyInitView(savedInstanceState);
+        if (!EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().register(this);
+        }
+
+        AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+            final int orderType = getArguments().getInt(EXTRA_TYPE, TYPE_ALL);
+            isTab = getArguments().getBoolean(EXTRA_IS_TAB, false);
+            isGroup = getArguments().getBoolean(EXTRA_IS_GROUP, false);
+            binding.ivGoback.setVisibility(isTab ? View.GONE : View.VISIBLE);
+
+            final String[] titles = getTitles();
+
+            binding.vpOrderList.setOffscreenPageLimit(5);
+            binding.vpOrderList.setAdapter(new QuickPagerAdapter(getChildFragmentManager(), getFragments(titles)));
+
+            binding.lyTab.setViewPager(binding.vpOrderList, titles);
+            binding.lyTab.setCurrentTab(orderType);
+
+        });
+    }
+
+    @Override
+    public boolean onBackPressedSupport() {
+        if (!isTab) {
+            autoBack();
+            return true;
+        } else {
+            return super.onBackPressedSupport();
+        }
+    }
+
+    private void autoBack() {
+        final Fragment parentFragment = getParentFragment();
+        final ISupportFragment preFragment = getPreFragment();
+        if (preFragment != null && preFragment instanceof CancellationAccountFragment) {
+            pop();
+            return;
+        }
+        if (parentFragment instanceof MainFragment) {
+            pop();
+        } else if (parentFragment instanceof CmsFormatFragment) {
+            pop();
+        } else if (parentFragment instanceof HomeCheckoutFragment) {
+            popTo(CmsFormatFragment.class, false);
+        } else {
+            popTo(MainFragment.class, false);
+
+            EventBus.getDefault().post(new TabBarEvent()
+                    .setPageType(TabBarEvent.PAGE_HOME)
+                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                    .setIndex(MainFragment.TAB_INDEX_MINE)
+            );
+        }
+    }
+
+    private List<Fragment> getFragments(String[] titles) {
+        final ArrayList<Fragment> fragments = new ArrayList<>();
+        for (int i = 0; i < titles.length; i++) {
+            String orderType = "";
+            switch (i) {
+                case 0:
+                    orderType = "";
+                    break;
+                case 1:
+                    orderType = "1010"; // 待支付
+                    break;
+                case 2:
+                    orderType = "1050"; //待收货
+                    break;
+                case 3:
+                    orderType = "1060"; //待发货
+
+                    break;
+                case 4:
+                    orderType = "1999"; //已完成
+                    break;
+                default:
+                    orderType = "9999"; // 已取消
+                    break;
+            }
+
+            Bundle bundle = new Bundle();
+            bundle.putString(OrderListFragment.EXTRA_TRADE_TYPE, orderType);
+            bundle.putBoolean(OrderListFragment.EXTRA_IS_GROUP, isGroup);
+
+            OrderListFragment fragment = new OrderListFragment();
+            fragment.setArguments(bundle);
+
+            fragments.add(fragment);
+        }
+        return fragments;
+    }
+
+    private String[] getTitles() {
+        return new String[]{"全部", "待支付", "待发货", "待收货", "待评价"};
+    }
+
+    @IntDef({
+            OrderFragment.TYPE_ALL,
+            OrderFragment.TYPE_WAITE_PAY,
+            OrderFragment.TYPE_WAITE_SHIP,
+            OrderFragment.TYPE_SHIPPING,
+            OrderFragment.TYPE_WAITE_COMMENT
+    })
+    @Retention(RetentionPolicy.SOURCE)
+    @interface OrderType {
+    }
+
+}

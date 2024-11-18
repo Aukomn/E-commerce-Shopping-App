@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_black"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/ly_player_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.kk.taurus.playerbase.widget.BaseVideoView
+        android:id="@+id/ly_player"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ImageView
+        android:id="@+id/iv_thumb_picture"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        tools:src="@drawable/image_placeholder" />
+
+    <com.yijiago.ecstore.widget.StateButton
+        android:id="@+id/tv_start_video"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/dp_20"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="@dimen/dp_32"
+        android:drawableLeft="@mipmap/ic_small_play"
+        android:drawablePadding="@dimen/dp_2"
+        android:gravity="center"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingLeft="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_0"
+        android:paddingRight="@dimen/dp_8"
+        android:paddingBottom="@dimen/dp_0"
+        android:text="00`00``"
+        android:textColor="@color/color_white"
+        android:textSize="@dimen/sp_11"
+        app:normalBackgroundColor="@color/color_ff101b"
+        app:normalTextColor="@color/color_white"
+        app:radius="@dimen/dp_10" />
+
+</RelativeLayout>

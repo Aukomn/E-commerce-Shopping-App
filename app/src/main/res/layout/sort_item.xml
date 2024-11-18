@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/tv_sort_name"
+        android:paddingBottom="14dp"
+        android:text="综合排序"
+        android:textSize="12sp"
+        android:paddingLeft="24.5dp"
+        android:paddingTop="@dimen/dp_14"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>

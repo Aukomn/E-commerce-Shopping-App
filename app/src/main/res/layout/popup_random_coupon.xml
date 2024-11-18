@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#73000000"
+    android:orientation="vertical"
+    android:showDividers="middle">
+
+    <RelativeLayout
+        android:id="@+id/rl_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingRight="@dimen/dp_52"
+        android:paddingLeft="@dimen/dp_52"
+        android:background="@color/transparent">
+
+    <LinearLayout
+        android:id="@+id/ly_coupon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:background="@drawable/bg_ffffff_r12"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="41dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:textStyle="bold"
+                android:text="领取成功"
+                android:textColor="#222222"
+                android:textSize="18sp"/>
+        </RelativeLayout>
+
+        <com.yijiago.ecstore.widget.view.MaxHeightRecyclerView
+            android:id="@+id/rv_list"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_10"
+            android:paddingRight="@dimen/dp_25"
+            android:paddingLeft="@dimen/dp_25"
+            android:layout_gravity="center_horizontal"
+            android:background="@color/transparent"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            app:maxHeight="170dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:itemCount="3"
+            tools:listitem="@layout/popup_random_coupon_item"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="5dp"
+            android:text="券已放入“我的券包”"
+            android:textColor="#CC222222"
+            android:textSize="11sp" />
+
+        <com.yijiago.ecstore.widget.StateButton
+            android:layout_width="170dp"
+            android:layout_height="35dp"
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/go"
+            android:text="前往查看"
+            android:minHeight="0dp"
+            android:paddingTop="@dimen/dp_6"
+            android:paddingBottom="@dimen/dp_6"
+            android:paddingLeft="26dp"
+            android:paddingRight="26dp"
+            android:layout_marginBottom="15dp"
+            android:layout_marginTop="@dimen/dp_18"
+            android:stateListAnimator="@null"
+            android:textSize="@dimen/sp_16"
+            app:animationDuration="100"
+            app:normalBackgroundColor="#ff4050"
+            app:normalTextColor="@color/color_white"
+            app:pressedBackgroundColor="@color/color_b1b1b1"
+            app:pressedTextColor="@color/color_white"
+            app:radius="@dimen/dp_18"
+            app:unableBackgroundColor="@color/color_666666"
+            app:unableTextColor="@color/color_white"
+            />
+
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="141.5dp"
+        android:layout_height="122.5dp"
+        android:layout_alignTop="@+id/ly_coupon"
+        android:layout_marginTop="-81dp"
+        android:layout_centerHorizontal="true"
+        android:src="@mipmap/random_coupon_icon"/>
+    </RelativeLayout>
+</RelativeLayout>

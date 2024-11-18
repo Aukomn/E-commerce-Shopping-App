@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ly_tab"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:animateLayoutChanges="true"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    tools:layout_gravity="bottom"
+    tools:layout_height="@dimen/dp_48">
+
+    <LinearLayout
+        android:id="@+id/ll_tap"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerInParent="true"
+        android:gravity="center|bottom"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/iv_tab_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:src="@mipmap/ic_tab_discover_normal" />
+
+        <TextView
+            android:id="@+id/tv_tab_title"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/dp_24"
+            android:gravity="center"
+            android:singleLine="true"
+            tools:text="首页" />
+    </LinearLayout>
+
+    <com.flyco.tablayout.widget.MsgView xmlns:mv="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/rtv_msg_tip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_toRightOf="@+id/ll_tap"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        android:textSize="@dimen/sp_8"
+        android:visibility="gone"
+        mv:mv_backgroundColor="@color/color_ff3a49"
+        mv:mv_isRadiusHalfHeight="true"
+        mv:mv_strokeColor="@color/color_white"
+        mv:mv_strokeWidth="1dp"
+        tools:text="5"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/iv_holder"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_centerInParent="true"
+        android:src="@mipmap/ic_roll_top"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+</RelativeLayout>

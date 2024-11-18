@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="@dimen/dp_12"
+    android:paddingRight="@dimen/dp_12">
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/iv_goods_cover"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginRight="10dp"
+        android:scaleType="fitXY"
+        app:riv_border_width="0px"
+        app:riv_corner_radius="5dp"
+        app:riv_mutate_background="true"
+        app:riv_oval="false"
+        app:riv_tile_mode="clamp"
+        tools:src="@mipmap/app_icon" />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="80dp">
+
+        <TextView
+            android:id="@+id/tv_shop_name"
+            style="@style/txt_style_13_33"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="14sp"
+            tools:text=" 奶茶三兄弟/大杯" />
+
+        <TextView
+            android:id="@+id/tv_shop_tag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_shop_name"
+            android:layout_marginTop="@dimen/dp_20"
+            android:text="常规（一杯）、热、常规糖"
+            android:textColor="@color/color_666666"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="￥"
+                android:textColor="@color/card_red_color"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tv_price_integer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="13"
+                android:textColor="@color/card_red_color"
+                android:textSize="19sp" />
+
+            <TextView
+                android:id="@+id/tv_price_decimal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=".00"
+                android:textColor="@color/card_red_color"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <com.yijiago.ecstore.widget.business.BuyWidget
+            android:id="@+id/ly_buy_widget"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/dp_24"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentBottom="true"
+            app:ImageWidth="@dimen/dp_24"
+            app:contentBackground="@color/color_white"
+            app:contentTextColor="@color/color_333333"
+            app:contentTextSize="@dimen/sp_12"
+            app:contentWidth="@dimen/dp_24"
+            app:editable="false"
+            app:leftBackground="@color/color_white"
+            app:leftResources="@mipmap/ic_cart_subtract_gray"
+            app:rightBackground="@color/color_white"
+            app:rightResources="@mipmap/ic_cart_add_red" />
+    </RelativeLayout>
+
+</LinearLayout>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ly_bubble"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_centerHorizontal="true"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginLeft="@dimen/dp_4"
+        android:src="@mipmap/triangle_top_red"
+        app:tint="@color/color_white"/>
+
+    <com.study.xuan.library.widget.EasyTextView
+        android:id="@+id/tv_shop_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawableRight="@mipmap/close_x_red"
+        android:drawablePadding="@dimen/dp_4"
+        android:lines="1"
+        android:paddingLeft="@dimen/dp_8"
+        android:paddingTop="@dimen/dp_4"
+        android:paddingRight="@dimen/dp_8"
+        android:paddingBottom="@dimen/dp_4"
+        android:text="当前定位在暂不支持1小时到家服务"
+        android:textColor="#FF4050"
+        android:textSize="@dimen/sp_11"
+        app:soildBac="#FFFFFF"
+        app:totalRadius="@dimen/dp_10" />
+
+</LinearLayout>

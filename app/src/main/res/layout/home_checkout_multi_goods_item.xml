@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_multi_goods_item"
+    android:layout_width="match_parent"
+    android:layout_height="90dp"
+    android:paddingLeft="@dimen/dp_8"
+    android:paddingRight="@dimen/dp_8"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <!--订单多个商品item-->
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/iv_multi_cover_1"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="10dp"
+        android:scaleType="fitXY"
+        android:src="@mipmap/app_icon"
+        app:riv_corner_radius="5dp"
+        app:riv_oval="false" />
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/iv_multi_cover_2"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_alignTop="@id/iv_multi_cover_1"
+        android:layout_marginRight="10dp"
+        android:layout_toRightOf="@id/iv_multi_cover_1"
+        android:scaleType="fitXY"
+        android:src="@mipmap/app_icon"
+        app:riv_corner_radius="5dp"
+        app:riv_oval="false"/>
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/iv_multi_cover_3"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_alignTop="@id/iv_multi_cover_2"
+        android:layout_marginRight="10dp"
+        android:layout_toRightOf="@id/iv_multi_cover_2"
+        android:scaleType="fitXY"
+        android:src="@mipmap/app_icon"
+        app:riv_corner_radius="5dp"
+        app:riv_oval="false"/>
+
+    <TextView
+        android:id="@+id/tv_multi_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:drawableRight="@mipmap/arrow_dark_big"
+        android:drawablePadding="5dp"
+        android:text="共10件商品"
+        android:textColor="@color/color_333333"
+        android:textSize="12sp" />
+
+</RelativeLayout>

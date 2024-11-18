@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/transparent"
+    android:paddingRight="@dimen/dp_60"
+    android:paddingLeft="@dimen/dp_60"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:showDividers="middle">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="194dp"
+        android:background="@drawable/bg_2a282b_r10"
+        android:orientation="vertical"
+        android:showDividers="middle">
+
+        <RelativeLayout
+            android:id="@+id/ly_title_bar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_48">
+
+            <ImageView
+                android:id="@+id/tv_title"
+                android:layout_width="64dp"
+                android:layout_height="24dp"
+                android:layout_centerInParent="true"
+                android:src="@mipmap/vip_interests_popup_title"/>
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/password_input_view"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginLeft="24dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginRight="24dp"
+            android:background="@drawable/bg_ffffff_r5">
+
+            <com.yijiago.ecstore.widget.SeaEditText
+                android:id="@+id/et_card_no"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#ffffff"
+                android:gravity="center_vertical"
+                android:hint="请输入核验码"
+                android:lines="1"
+                android:maxLength="6"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textColor="@color/color_333333"
+                android:textColorHint="#999999"
+                android:textSize="14sp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                app:clear_icon="@mipmap/clear_btn" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="24dp"
+            android:layout_marginTop="8dp"
+            android:text="· 由工作人员输入核销码使用该权益"
+            android:textColor="#FFFFFF"
+            android:textSize="10sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginStart="7dp"
+            android:layout_marginEnd="7dp"
+            android:orientation="horizontal"
+            android:paddingTop="18dp">
+
+            <ImageView
+                android:id="@+id/cancel"
+                android:layout_width="80dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="15dp"
+                android:background="@mipmap/vip_interests_popup_cancel"/>
+
+            <ImageView
+                android:id="@+id/confirm"
+                android:layout_width="80dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="15dp"
+                android:layout_marginEnd="5dp"
+                android:background="@mipmap/vip_interests_popup_ok"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

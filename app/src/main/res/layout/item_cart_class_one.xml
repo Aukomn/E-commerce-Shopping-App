@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:id="@+id/bottom_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/shape_16dp_white">
+
+        <CheckBox
+            android:id="@+id/cb_item_choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_gravity="center_vertical"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:layout_marginRight="@dimen/dp_4"
+            android:button="@drawable/tick_selector"
+
+            android:drawablePadding="@dimen/dp_3"
+       />
+        <!--        <CheckBox-->
+        <!--            android:id="@+id/cb_item_choice"-->
+        <!--            android:layout_width="wrap_content"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_centerVertical="true"-->
+        <!--            android:layout_marginLeft="@dimen/dp_12"-->
+        <!--            -->
+        <!--            android:button="@drawable/tick_selector"-->
+        <!--            android:drawablePadding="@dimen/dp_3"-->
+        <!--            android:paddingRight="@dimen/dp_10"-->
+
+        <!--      />-->
+        <TextView
+
+            android:layout_toRightOf="@+id/cb_item_choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" 全选"
+            android:textColor="#FF5C6163"
+            android:layout_centerVertical="true"
+            android:textSize="12sp" />
+        <TextView
+            android:id="@+id/go_pay"
+            android:layout_width="110dp"
+            android:layout_height="42dp"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginVertical="9dp"
+            android:layout_marginRight="@dimen/dp_12"
+            android:background="@drawable/shape_34dp_delete"
+            android:gravity="center"
+            android:text="去结算(0)"
+            android:textColor="@color/white" />
+
+
+        <TextView
+            android:id="@+id/total_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBaseline="@+id/go_pay"
+            android:layout_marginTop="@dimen/dp_8"
+            android:layout_marginRight="@dimen/dp_12"
+            android:layout_toLeftOf="@+id/go_pay"
+            android:textColor="@color/red"
+            android:textSize="20sp"
+            tools:text="0" />
+
+            <TextView
+                android:id="@+id/symbol"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignBaseline="@+id/total_price"
+                android:layout_marginRight="@dimen/dp_3"
+                android:layout_toLeftOf="@+id/total_price"
+                android:text="¥"
+                android:textColor="@color/red"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignBaseline="@+id/symbol"
+                android:layout_toLeftOf="@+id/symbol"
+                android:text="商品合计:"
+                android:textColor="@color/main_tv_color"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/pay_detail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/total_price"
+                android:layout_marginRight="@dimen/dp_14"
+                android:text="明细"
+                android:textColor="@color/red"
+
+                android:textSize="11sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/discount_money"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/total_price"
+                android:layout_alignBaseline="@+id/pay_detail"
+                android:layout_toLeftOf="@+id/pay_detail"
+                android:textColor="@color/main_tv_color"
+                android:textSize="11sp"
+                android:visibility="gone" />
+    </RelativeLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/bottom_view">
+
+        <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+            android:id="@+id/rv_list_one"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+    </androidx.core.widget.NestedScrollView>
+</RelativeLayout>

@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/transparent"
+    android:gravity="bottom"
+    android:orientation="vertical"
+    tools:layout_gravity="bottom">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:id="@+id/ll_normal_holder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_ffffff_top_r12"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <RelativeLayout
+            android:id="@+id/ly_title_bar"
+            android:layout_width="match_parent"
+            android:layout_height="68dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:text="更多筛选"
+                android:textColor="#000333"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/iv_close_pop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:layout_marginRight="12dp"
+                android:text="关闭"
+                android:textColor="#BF000333"
+                android:textSize="12sp" />
+
+        </RelativeLayout>
+
+        <com.yijiago.ecstore.widget.SeaEditText
+            android:id="@+id/edt_order_num"
+            android:layout_width="match_parent"
+            android:layout_height="39dp"
+            android:layout_alignWithParentIfMissing="true"
+            android:layout_marginLeft="24dp"
+            android:layout_marginRight="24dp"
+            android:background="@drawable/bg_filter2"
+            android:drawablePadding="@dimen/dp_4"
+            android:gravity="center_vertical"
+            android:hint="订单号"
+            android:imeOptions="actionSearch"
+            android:lines="1"
+            android:maxLength="40"
+            android:paddingLeft="@dimen/dp_12"
+            android:paddingRight="@dimen/dp_12"
+            android:singleLine="true"
+            android:textColor="@color/color_333333"
+            android:textColorHint="#40000333"
+            android:textSize="14sp"
+            app:clear_icon="@mipmap/clear_btn" />
+
+        <com.yijiago.ecstore.widget.SeaEditText
+            android:id="@+id/edt_phone_num"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_alignWithParentIfMissing="true"
+            android:layout_marginLeft="24dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginRight="24dp"
+            android:background="@drawable/bg_filter2"
+            android:drawablePadding="@dimen/dp_4"
+            android:gravity="center_vertical"
+            android:hint="提货人手机号"
+            android:imeOptions="actionSearch"
+            android:lines="1"
+            android:maxLength="40"
+            android:paddingLeft="@dimen/dp_12"
+            android:paddingRight="@dimen/dp_12"
+            android:singleLine="true"
+            android:textColor="@color/color_333333"
+            android:textColorHint="#40000333"
+            android:textSize="14sp"
+            app:clear_icon="@mipmap/clear_btn" />
+
+        <TextView
+            android:id="@+id/tv_start_time"
+            android:layout_width="match_parent"
+            android:layout_height="39dp"
+            android:layout_marginLeft="24dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginRight="24dp"
+            android:background="@drawable/bg_filter2"
+            android:gravity="center_vertical"
+            android:hint="选择日期范围"
+            android:paddingLeft="@dimen/dp_12"
+            android:textColor="@color/color_333333"
+            android:textColorHint="#40000333"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_gravity="bottom"
+            android:layout_marginLeft="24dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginRight="24dp"
+            android:layout_marginBottom="@dimen/dp_24"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_certain"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical|right"
+                android:layout_weight="1"
+                android:background="@drawable/bg_filter_certain2"
+                android:gravity="center"
+                android:text="查 询"
+                android:textColor="@color/white"
+                android:textSize="14dp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_time_select_holder"
+        android:layout_width="match_parent"
+        android:layout_height="474dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_ffffff">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:text="日期选择"
+                android:textColor="#333"
+                android:textSize="16dp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/iv_close"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="right|center_vertical"
+                android:layout_marginRight="6dp"
+                android:padding="6dp"
+                android:src="@mipmap/close_x_black" />
+        </FrameLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#EFEFEF" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.haibin.calendarview.CalendarView
+                android:id="@+id/calendarView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#fff"
+                app:calendar_height="46dp"
+                app:calendar_padding="10dp"
+                app:current_month_lunar_text_color="#CFCFCF"
+                app:current_month_text_color="#4f4f4f"
+                app:day_text_size="18sp"
+                app:max_select_range="-1"
+                app:min_select_range="-1"
+                app:min_year="2004"
+                app:month_view="com.yijiago.ecstore.widget.canlendar.CustomRangeMonthView"
+                app:month_view_show_mode="mode_fix"
+                app:other_month_text_color="#e1e1e1"
+                app:scheme_text="假"
+                app:scheme_text_color="#333"
+                app:scheme_theme_color="#333"
+                app:select_mode="range_mode"
+                app:selected_text_color="#fff"
+                app:selected_theme_color="#FF4050"
+                app:week_background="#fff"
+                app:week_text_color="#111"
+                app:week_view="com.yijiago.ecstore.widget.canlendar.CustomRangeWeekView"
+                app:year_view_day_text_color="#333333"
+                app:year_view_day_text_size="9sp"
+                app:year_view_month_text_color="#ff0000"
+                app:year_view_month_text_size="20sp"
+                app:year_view_scheme_color="#f17706" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="55dp">
+
+            <TextView
+                android:id="@+id/tv_time_select_cetain"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginLeft="12dp"
+                android:layout_marginRight="12dp"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="14dp"
+                android:textStyle="bold" />
+        </FrameLayout>
+    </LinearLayout>
+
+</LinearLayout>

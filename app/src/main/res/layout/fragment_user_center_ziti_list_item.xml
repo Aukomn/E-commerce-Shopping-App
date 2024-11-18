@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:layout_marginRight="8dp"
+        android:clipChildren="false"
+        app:cardBackgroundColor="@color/color_white"
+        app:cardCornerRadius="@dimen/dp_4"
+        app:cardElevation="0dp"
+        app:cardUseCompatPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:divider="@mipmap/order_divider"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_select"
+                android:layout_width="25dp"
+                android:layout_height="17dp"
+                android:paddingLeft="8dp"
+                android:src="@mipmap/icon_ziti_unselected" />
+
+            <TextView
+                android:id="@+id/tv_order_kind"
+                android:layout_width="42dp"
+                android:layout_height="17dp"
+                android:layout_marginLeft="8dp"
+                android:background="@drawable/ziti_bg_notice_all_select"
+                android:gravity="center"
+                android:text="自提团"
+                android:textColor="@color/white"
+                android:textSize="10dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_order_num"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:layout_weight="1"
+                android:textColor="#333"
+                android:textSize="13dp" />
+
+            <TextView
+                android:id="@+id/tv_order_statue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="8dp"
+                android:textColor="#FF4050"
+                android:textSize="13dp" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="39dp"
+            android:src="@mipmap/order_divider" />
+
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:layout_marginTop="40dp"
+            android:paddingTop="9dp">
+
+            <ImageView
+                android:id="@+id/iv_head"
+                android:layout_width="23dp"
+                android:layout_height="23dp"
+                android:layout_marginLeft="8dp" />
+
+            <TextView
+                android:id="@+id/tv_nick"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginLeft="39dp"
+                android:textColor="#333"
+                android:textSize="12dp" />
+
+            <TextView
+                android:id="@+id/tv_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="right|center_vertical"
+                android:layout_marginRight="8dp"
+                android:text="提货人：蒙娜丽莎"
+                android:textColor="#333"
+                android:textSize="12dp" />
+        </FrameLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="80dp">
+
+            <TextView
+                android:id="@+id/tv_order_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#666"
+                android:textSize="10dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"/>
+
+
+            <TextView
+                android:id="@+id/tv_verification_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:textColor="#666"
+                android:textSize="10dp" />
+
+
+        </LinearLayout>
+
+
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginTop="101dp"
+            android:layout_marginRight="8dp">
+
+            <ImageView
+                android:id="@+id/iv_order_pic_one"
+                android:layout_width="80dp"
+                android:layout_height="80dp" />
+
+            <ImageView
+                android:id="@+id/iv_order_pic_two"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_marginLeft="88dp" />
+
+            <ImageView
+                android:id="@+id/iv_order_pic_three"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_marginLeft="176dp" />
+
+            <LinearLayout
+                android:id="@+id/ll_good_guige_holder"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="88dp"
+                android:layout_marginRight="83dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_good_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:lines="2"
+                    android:text="摩登主妇保温壶小型便携家水瓶玻璃内胆热水壶..."
+                    android:textColor="#333"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/tv_guige"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="规格:玫瑰红"
+                    android:textColor="#666"
+                    android:textSize="13dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_total_order_num"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical|right"
+                android:drawableRight="@mipmap/me_order_arrow"
+                android:drawablePadding="4dp"
+                android:text="共3件"
+                android:textColor="#333"
+                android:textSize="13dp" />
+        </FrameLayout>
+
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="185dp"
+            android:src="@mipmap/order_divider" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:layout_marginTop="195dp"
+            android:layout_marginRight="8dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/tv_pay_money_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingBottom="2dp"
+                android:text="实付金额:"
+                android:textColor="#333"
+                android:textSize="11dp" />
+
+            <TextView
+                android:id="@+id/tv_money"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@id/tv_pay_money_title"
+                android:paddingBottom="2dp"
+                android:text="¥"
+                android:textColor="#333"
+                android:textSize="11dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_money_num"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@id/tv_money"
+                android:text="348"
+                android:textColor="#333"
+                android:textSize="16dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toLeftOf="@id/tv_yongjin_money"
+                android:paddingBottom="2dp"
+                android:text="预估佣金:"
+                android:textColor="#333"
+                android:textSize="11dp" />
+
+            <TextView
+                android:id="@+id/tv_yongjin_money"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentBottom="true"
+                android:layout_toLeftOf="@id/tv_yongjin_num"
+                android:paddingBottom="2dp"
+                android:text="¥"
+                android:textColor="#FF4050"
+                android:textSize="11dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_yongjin_num"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentBottom="true"
+                android:paddingBottom="-1dp"
+                android:textColor="#FF4050"
+                android:textSize="16dp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+
+        <ImageView
+            android:id="@+id/ziti_line_one"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="225dp"
+            android:src="@mipmap/order_divider" />
+
+        <LinearLayout
+            android:id="@+id/ziti_tihuo_time_linear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
+            android:layout_marginTop="245dp"
+            android:orientation="horizontal">
+
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:lines="1"
+                android:text="提货时间："
+                android:textColor="#333"
+                android:textSize="12dp" />
+
+            <TextView
+                android:id="@+id/ziti_tihuo_time_tv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:lines="1"
+                android:text="2021-07-02 08:00 至 2021-07-15 21:00"
+                android:textColor="@color/color_ff4050"
+                android:textSize="13dp" />
+
+
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/ziti_line_two"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="270dp"
+            android:src="@mipmap/order_divider" />
+
+
+        <LinearLayout
+            android:id="@+id/ziti_contact_linear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="281dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
+            android:paddingBottom="12dp"
+            android:gravity="right">
+
+
+            <TextView
+                android:id="@+id/ziti_contact_user"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/dp_16"
+                android:background="@mipmap/management_contact_user"/>
+
+            <TextView
+                android:id="@+id/ziti_sms_notification"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@mipmap/management_sms_notification"/>
+        </LinearLayout>
+
+
+    </androidx.cardview.widget.CardView>
+
+
+</LinearLayout>

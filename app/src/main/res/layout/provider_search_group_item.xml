@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ly_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    app:cardBackgroundColor="@color/color_white"
+    app:cardCornerRadius="@dimen/dp_4"
+    app:cardElevation="@dimen/dp_1_half"
+    app:cardUseCompatPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:clipChildren="false"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="8dp">
+
+            <com.yijiago.ecstore.widget.TagTextView
+                android:id="@+id/title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="11dp"
+                android:text="“双十二预售”12.8联盛团十里老街个护专场"
+                android:textColor="#333333"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:text_padding_bottom="@dimen/dp_2"
+                app:text_padding_left="@dimen/dp_7"
+                app:text_padding_right="@dimen/dp_7"
+                app:text_size="@dimen/sp_12" />
+
+            <TextView
+                android:id="@+id/tv_delivery_pick_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="11dp"
+                android:text="自提时间：2月3日-2月5日"
+                android:textColor="#FF9E40"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_recommendation_goods_item"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:overScrollMode="never"
+            android:padding="@dimen/dp_10"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/fragment_new_home_shop_list_item_item_1" />
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

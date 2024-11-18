@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_root_view"
+    android:layout_width="match_parent"
+    android:layout_height="520dp"
+    android:background="@drawable/shape_r5_white_tl_tr"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="49dp">
+
+        <TextView
+            android:id="@+id/tv_use_explain"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:text="使用说明"
+            android:gravity="center_vertical"
+            android:layout_marginLeft="@dimen/dp_10"
+            android:textColor="#ff666666"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:paddingTop="@dimen/dp_12"
+            android:paddingBottom="@dimen/dp_12"
+            android:text="优惠券"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_18" />
+
+        <ImageView
+            android:id="@+id/iv_close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:padding="@dimen/dp_12"
+            android:src="@mipmap/close_x_black" />
+
+    </RelativeLayout>
+
+    <View style="@style/divide_line_0" />
+
+    <com.flyco.tablayout.CommonTabLayout
+        android:id="@+id/ly_tab"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_40"
+        app:tl_indicator_bounce_enable="true"
+        app:tl_indicator_color="@color/color_ff101b"
+        app:tl_indicator_corner_radius="@dimen/dp_2"
+        app:tl_indicator_gravity="BOTTOM"
+        app:tl_indicator_height="@dimen/dp_2"
+        app:tl_indicator_width="88dp"
+        app:tl_indicator_width_equal_title="true"
+        app:tl_textSelectColor="@color/color_ff101b"
+        app:tl_textUnselectColor="@color/color_333333"
+        app:tl_textsize="@dimen/sp_14" />
+
+    <com.yijiago.ecstore.group.widget.NoScrollViewPager2
+        android:id="@+id/view_pager_coupons"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:is_no_scroll="true" />
+
+</LinearLayout>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dp_48"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:paddingLeft="@dimen/dp_10"
+    android:paddingRight="@dimen/dp_10">
+
+    <com.flyco.tablayout.CommonTabLayout
+        android:id="@+id/ly_tab"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_32"
+        app:tl_iconVisible="false"
+        app:tl_indicator_anim_enable="false"
+        app:tl_indicator_bounce_enable="false"
+        app:tl_indicator_color="@color/color_ff4050"
+        app:tl_indicator_corner_radius="@dimen/dp_1"
+        app:tl_indicator_height="@dimen/dp_2"
+        app:tl_indicator_width="@dimen/dp_24"
+        app:tl_tab_padding="@dimen/dp_10"
+        app:tl_tab_space_equal="false"
+        app:tl_textBold="SELECT"
+        app:tl_textSelectColor="@color/color_ff4050"
+        app:tl_textUnselectColor="@color/color_333333"
+        app:tl_textsize="@dimen/sp_16" />
+
+</LinearLayout>

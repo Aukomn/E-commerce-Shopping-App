@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/ly_item"
+    android:layout_marginLeft="8dp"
+    android:layout_marginRight="8dp"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/bulletin_bg"
+        android:layout_width="match_parent"
+        android:layout_height="33dp"
+        android:background="@drawable/bg_ffffff_r12">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="@dimen/dp_12"
+            android:paddingRight="@dimen/dp_12">
+
+            <ImageView
+                android:id="@+id/bulletin_icon"
+                android:layout_width="38dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/dp_4"
+                android:src="@mipmap/horn_red" />
+
+            <TextView
+                android:layout_width="3dp"
+                android:layout_height="17dp"
+                android:text="|"
+                android:textColor="#ffc9cdcf"
+                android:layout_marginRight="6dp"
+                android:layout_marginLeft="6dp"
+                android:textSize="12sp"/>
+
+            <TextView
+                android:id="@+id/bulletin_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="marquee"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:gravity="center_vertical"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true"
+                android:singleLine="true"
+                android:text="@string/str_exclusive_recommendation_for_new_members"
+                android:textSize="12sp">
+
+                <requestFocus />
+            </TextView>
+
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <include layout="@layout/lower_spacing" />
+
+</LinearLayout>

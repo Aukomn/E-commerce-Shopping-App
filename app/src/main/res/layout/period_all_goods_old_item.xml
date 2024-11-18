@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tool="http://schemas.android.com/tools"
+    android:id="@+id/ll_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="@dimen/dp_4"
+    android:layout_marginTop="@dimen/dp_8"
+    android:layout_marginRight="@dimen/dp_4"
+    android:background="@drawable/bg_white_fill_r5"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/dp_8"
+        android:paddingLeft="@dimen/dp_8"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingRight="@dimen/dp_8">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="6.5dp"
+            app:cardCornerRadius="@dimen/dp_5"
+            app:cardElevation="@dimen/dp_0">
+
+            <ImageView
+                android:id="@+id/iv_cover"
+                android:layout_width="110dp"
+                android:layout_height="110dp"
+                android:scaleType="centerCrop"
+                tool:background="@mipmap/app_icon" />
+
+            <LinearLayout
+                android:id="@+id/ll_shop_sell_out"
+                android:layout_width="110dp"
+                android:layout_height="110dp"
+                android:background="@color/color_translucence_80"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:visibility="gone"
+                tool:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="商品已售罄"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/sp_16" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginRight="5dp"
+                    android:layout_marginBottom="@dimen/dp_12"
+                    android:layout_marginTop="@dimen/dp_12"
+                    android:background="@color/white"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="进店瞧瞧其它商品"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/sp_12" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:id="@+id/tv_top_distance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@+id/card"
+            android:layout_alignRight="@id/card"
+            android:layout_marginTop="@dimen/dp_10"
+            android:background="@drawable/bg_distance"
+            android:paddingLeft="9dp"
+            android:paddingRight="5dp"
+            android:text="距离11km"
+            android:textColor="@color/white"
+            android:textSize="@dimen/sp_10"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_share"
+            android:layout_width="wrap_content"
+            android:layout_height="17dp"
+            android:layout_alignLeft="@+id/card"
+            android:layout_alignBottom="@id/card"
+            android:background="@drawable/bg_share"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxWidth="110dp"
+            android:paddingLeft="@dimen/dp_5"
+            android:paddingRight="@dimen/dp_5"
+            android:singleLine="true"
+            android:text="分享"
+            android:textColor="@color/white"
+            android:textSize="10sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_count_down"
+            android:layout_width="match_parent"
+            android:layout_height="17dp" />
+
+        <ImageView
+            android:id="@+id/iv_type"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignLeft="@id/card"
+            android:layout_alignTop="@+id/card"
+            android:src="@mipmap/ic_type_logo"
+            android:visibility="gone" />
+
+        <com.yijiago.ecstore.widget.TagTextView
+            android:id="@+id/tv_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@+id/card"
+            android:layout_toRightOf="@+id/card"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="保湿滋润口红孕妇专用彩妆纯植物怀孕期化妆品女naturaglace保湿滋润口红孕妇专用彩妆纯植物怀孕期化妆品女"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_13" />
+
+        <TextView
+            android:id="@+id/tv_specifications"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_title"
+            android:layout_marginTop="@dimen/dp_6"
+            android:layout_toRightOf="@+id/card"
+            android:drawablePadding="4dp"
+            android:text="规格：L码 粉色"
+            android:textColor="@color/color_666666"
+            android:textSize="@dimen/sp_11"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_cv"
+            android:layout_width="match_parent"
+            android:layout_height="17dp"
+            android:layout_marginRight="@dimen/dp_5"
+            android:layout_below="@+id/tv_specifications"
+            android:layout_toRightOf="@+id/card"
+            android:layout_marginTop="@dimen/dp_12"
+            android:orientation="horizontal"
+            tool:itemCount="2"
+            tool:listitem="@layout/popup_goods_detail_promotion_tag_item" />
+
+        <RelativeLayout
+            android:id="@+id/rl_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/dp_22"
+            android:layout_alignBottom="@+id/card"
+            android:layout_toRightOf="@+id/card"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignBottom="@+id/btn_add_cart"
+                android:layout_marginBottom="-2dp"
+                android:text="¥4.11"
+                android:textColor="@color/card_red_color"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tv_origin_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="7.5dp"
+                android:layout_toRightOf="@+id/tv_price"
+                tool:text="¥500.00"
+                android:layout_alignParentBottom="true"
+                android:textColor="@color/color_999999"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/btn_add_cart"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/dp_22"
+                android:layout_below="@+id/tv_num"
+                android:layout_alignParentRight="true"
+                android:layout_toLeftOf="@+id/tv_num"
+                android:background="@drawable/bg_bababa_r20"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingLeft="@dimen/dp_10"
+                android:paddingRight="@dimen/dp_10"
+                android:stateListAnimator="@null"
+                android:text="加入购物车"
+                android:textColor="@color/white"
+                android:textSize="@dimen/sp_12"
+                android:visibility="visible"
+                tool:visibility="visible" />
+
+            <TextView
+                android:id="@+id/tv_num"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/dp_14"
+                android:layout_alignParentRight="true"
+                android:background="@drawable/bg_ff4050_r100_stroke_w1"
+                android:paddingLeft="@dimen/dp_5"
+                android:paddingRight="@dimen/dp_5"
+                android:text="00"
+                android:layout_marginBottom="-4dp"
+                android:textColor="@color/white"
+                android:textSize="10sp"
+                android:visibility="gone" />
+
+            <com.yijiago.ecstore.widget.business.BuyWidget
+                android:id="@+id/ly_buy_widget"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/dp_22"
+                app:ImageWidth="@dimen/dp_24"
+                app:contentBackground="@color/color_white"
+                app:contentTextColor="@color/color_333333"
+                app:contentTextSize="@dimen/sp_12"
+                app:contentWidth="@dimen/dp_24"
+                app:editable="false"
+                app:leftBackground="@color/color_white"
+                android:layout_alignParentRight="true"
+                app:leftResources="@mipmap/ic_cart_subtract_gray"
+                app:rightBackground="@color/color_white"
+                app:rightResources="@mipmap/ic_cart_add_red"
+                android:visibility="gone"/>
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rl_price"
+            android:layout_marginTop="@dimen/dp_6"
+            android:layout_toRightOf="@+id/card">
+
+            <TextView
+                android:id="@+id/tv_surplus_num"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:text="剩9999份"
+                android:textColor="@color/color_666666"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/tv_earn_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:text="赚￥12.00"
+                android:textColor="@color/card_red_color"
+                android:textSize="12sp" />
+        </RelativeLayout>
+
+        <View
+            android:id="@+id/view_anchor"
+            android:layout_width="1dp"
+            android:layout_height="0.1dp"
+            android:layout_alignBottom="@+id/card" />
+
+    </RelativeLayout>
+
+
+</LinearLayout>

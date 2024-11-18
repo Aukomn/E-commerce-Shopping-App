@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_order_confirm_header_me"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="8dp"
+    android:paddingRight="8dp"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <!--确认订单头部-->
+    <RelativeLayout
+        android:id="@+id/rl_all_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="87dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp">
+
+        <RelativeLayout
+            android:id="@+id/rl_ziti_address_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true">
+
+            <ImageView
+                android:id="@+id/iv_ziti_address_arrow"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:layout_marginLeft="8dp"
+                android:src="@mipmap/arrow_dark_big" />
+
+            <TextView
+                android:id="@+id/tv_ziti_shop_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@+id/iv_location_icon"
+                android:textColor="@color/color_333333"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="快乐城联盛超市" />
+
+            <ImageView
+                android:id="@+id/iv_location_icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_ziti_shop_name"
+                android:layout_marginTop="12dp"
+                android:layout_marginRight="5dp"
+                android:src="@mipmap/location_black" />
+
+            <TextView
+                android:id="@+id/tv_ziti_address"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_ziti_shop_name"
+                android:layout_alignTop="@+id/iv_location_icon"
+                android:layout_marginRight="31dp"
+                android:layout_toRightOf="@id/iv_location_icon"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="2"
+                android:textColor="@color/color_333333"
+                android:textSize="13sp"
+                tools:text="九江市柴桑区沙河街道鑫盛公园一号1期2幢三单元502室 " />
+
+            <TextView
+                android:id="@+id/tv_contact_mobile"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:drawableLeft="@mipmap/ps_contact_store"
+                android:drawablePadding="6dp"
+                android:paddingLeft="6dp"
+                android:paddingRight="13dp"
+                android:paddingBottom="5dp"
+                android:text="联系商家"
+                android:textColor="@color/card_red_color"
+                android:textSize="13sp" />
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="@drawable/line_xu"
+        android:layerType="software" />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="42dp">
+
+        <TextView
+            android:id="@+id/tv_ziti_reach_time_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:drawableLeft="@mipmap/delivery_time_icon"
+            android:drawablePadding="5dp"
+            android:text="自提时间"
+            android:textColor="@color/color_333333"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/iv_reach_time_arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="8dp"
+            android:src="@mipmap/arrow_dark_big" />
+
+        <TextView
+            android:id="@+id/tv_ziti_reach_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="15dp"
+            android:layout_toLeftOf="@id/iv_reach_time_arrow"
+            android:layout_toRightOf="@id/tv_ziti_reach_time_title"
+            android:gravity="right"
+            android:hint="请选择时间"
+            android:textColor="@color/color_ff101b"
+            android:textColorHint="@color/color_ff101b"
+            android:textSize="13sp" />
+
+    </RelativeLayout>
+
+</LinearLayout>

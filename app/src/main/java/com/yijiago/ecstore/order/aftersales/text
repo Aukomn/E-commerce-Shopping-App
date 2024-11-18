@@ -1,0 +1,11 @@
+
+
+    RefundDetailItemAdapter refundDetailItemAdapter;
+
+
+    refundDetailItemAdapter = new RefundDetailItemAdapter(null);
+            tv_goods_list.setAdapter(refundDetailItemAdapter);
+
+            getGoods();
+
+

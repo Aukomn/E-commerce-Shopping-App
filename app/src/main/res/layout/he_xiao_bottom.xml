@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="55dp"
+    android:background="@drawable/shape_white_top_corner_8dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:showDividers="middle">
+
+    <ImageView
+        android:id="@+id/iv_select"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="@dimen/dp_10"
+        android:layout_marginRight="2dp"
+        android:background="@color/transparent"
+        android:paddingLeft="@dimen/dp_5"
+        android:paddingTop="@dimen/dp_10"
+        android:paddingRight="@dimen/dp_5"
+        android:paddingBottom="@dimen/dp_10"
+        android:src="@mipmap/icon_ziti_selected"
+        android:textColor="#333"
+        android:textSize="13dp" />
+
+
+    <TextView
+        android:id="@+id/tv_select_all"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginRight="2dp"
+        android:layout_weight="0.5"
+        android:background="@color/transparent"
+        android:paddingTop="@dimen/dp_10"
+        android:paddingBottom="@dimen/dp_10"
+        android:text="全部提货"
+        android:textColor="#333333"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tv_he_xiao"
+        android:layout_width="190dp"
+        android:layout_height="40dp"
+        android:layout_gravity="center"
+        android:layout_marginRight="12dp"
+        android:layout_weight="1"
+        android:background="@drawable/shape_r20_red_ff4050_null"
+        android:gravity="center"
+        android:text="核销"
+        android:textColor="@color/color_white"
+        android:textSize="16dp" />
+
+</LinearLayout>

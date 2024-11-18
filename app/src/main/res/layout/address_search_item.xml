@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.yijiago.ecstore.address.widget.AddressSearchItem xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="60dp"
+    android:background="@drawable/list_view_gray_selector">
+
+    <!--地址搜索列表-->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#999999"
+        android:text="999米"
+        android:textSize="13sp"
+        android:layout_alignParentRight="true"
+        android:layout_marginRight="12dp"
+        android:layout_marginLeft="5dp"
+        android:layout_centerVertical="true"
+        android:id="@+id/distance"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/color_333333"
+        android:text="名称"
+        android:lines="1"
+        android:ellipsize="end"
+        android:textSize="12sp"
+        android:layout_marginLeft="12dp"
+        android:layout_toLeftOf="@id/distance"
+        android:layout_marginTop="10dp"
+        android:id="@+id/name"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#999999"
+        android:text="地址"
+        android:textSize="13sp"
+        android:layout_alignLeft="@id/name"
+        android:layout_alignRight="@id/name"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="10dp"
+        android:lines="1"
+        android:ellipsize="end"
+        android:id="@+id/address"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_1_half"
+        android:layout_alignParentBottom="true"
+        android:background="@color/color_e8e8e8"/>
+
+</com.yijiago.ecstore.address.widget.AddressSearchItem>

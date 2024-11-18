@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/shape_12dp_solid_white"
+    android:layout_marginHorizontal="8dp"
+    android:orientation="vertical"
+    android:layout_marginTop="@dimen/dp_8"
+    xmlns:tools="http://schemas.android.com/tools">
+    <RelativeLayout
+        android:layout_marginTop="@dimen/dp_13"
+        android:layout_width="match_parent"
+        android:id="@+id/rl_store_type"
+        android:layout_height="wrap_content">
+
+        <CheckBox
+            android:id="@+id/cb_item_choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_gravity="center_vertical"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="@dimen/dp_4"
+            android:button="@drawable/tick_selector"
+            />
+        <TextView
+            android:id="@+id/v1"
+            android:layout_toRightOf="@+id/cb_item_choice"
+            android:layout_centerVertical="true"
+            android:textSize="16sp"
+            android:textColor="#FF0787F3"
+            android:text="极速达"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        <TextView
+            android:layout_toRightOf="@+id/v1"
+            android:textColor="#FF5C6163"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="@dimen/dp_6"
+            android:text="最快30分钟送达"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/trans_money"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_marginRight="@dimen/dp_8"
+            android:text="已包邮"
+            android:textColor="#FF5C6163"
+            android:textSize="12sp" />
+    </RelativeLayout>
+    <TextView
+        android:visibility="gone"
+        android:id="@+id/over_weight"
+        android:textColor="#FF888E91"
+        android:layout_marginTop="@dimen/dp_2"
+        android:textSize="12sp"
+        android:layout_marginLeft="@dimen/dp_32"
+        android:text="总重52.08kg（超出配送重量7.08kg）"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_list_one"
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_store_type"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+</RelativeLayout>

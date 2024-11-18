@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#686760"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/nav_bg"
+        android:layout_width="match_parent"
+        android:layout_height="210.5dp"
+        tools:background="@mipmap/floor_nav_bg">
+
+        <LinearLayout
+            android:id="@+id/ly_nav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:id="@+id/ly_title_bar"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_48">
+
+                <ImageView
+                    android:id="@+id/iv_back"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:paddingLeft="@dimen/dp_16"
+                    android:paddingRight="@dimen/dp_16"
+                    android:scaleType="center"
+                    android:src="@mipmap/back_icon" />
+
+                <TextView
+                    android:id="@+id/title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_centerHorizontal="true"
+                    android:drawablePadding="@dimen/dp_5"
+                    android:ellipsize="end"
+                    android:gravity="center_vertical"
+                    android:lines="1"
+                    android:maxEms="11"
+                    android:text="联盛快乐城"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+            <LinearLayout
+                android:id="@+id/ly_search_bar"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_below="@id/ly_title_bar"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="@dimen/dp_12"
+                android:paddingRight="@dimen/dp_12"
+                android:paddingBottom="@dimen/dp_6">
+
+                <LinearLayout
+                    android:id="@+id/ly_search"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/dp_32"
+                    android:layout_marginTop="@dimen/dp_2"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_ffffff_r15"
+                    android:padding="@dimen/dp_8">
+
+                    <ImageView
+                        android:id="@+id/iv_search_icon"
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:gravity="center"
+                        android:src="@mipmap/ic_search" />
+
+                    <TextView
+                        android:id="@+id/search_tips"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/dp_8"
+                        android:drawablePadding="@dimen/dp_4"
+                        android:ellipsize="start"
+                        android:singleLine="true"
+                        android:text="输入门店名称进行搜索"
+                        android:textColor="@color/color_999999"
+                        android:textSize="@dimen/sp_13" />
+
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ly_vertical_nav"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/nav_bg"
+        android:layout_marginLeft="@dimen/dp_8"
+        android:layout_marginTop="-56dp"
+        android:layout_marginRight="@dimen/dp_8"
+        android:layout_marginBottom="@dimen/dp_8"
+        android:background="@drawable/bg_ffffff_r12"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="61dp"
+            android:layout_marginLeft="@dimen/dp_16"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="19.34dp"
+                android:layout_height="19.34dp"
+                android:src="@mipmap/floor_nav_icon" />
+
+            <TextView
+                android:id="@+id/floor_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp_8"
+                android:text="1L 时尚"
+                android:textColor="#560202"
+                android:textSize="23sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_form_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="@dimen/dp_8"
+            android:layout_marginRight="@dimen/dp_8"
+            android:background="@color/white"
+            android:overScrollMode="never"
+            android:paddingLeft="@dimen/dp_12"
+            android:paddingTop="@dimen/dp_12"
+            android:paddingRight="@dimen/dp_12"
+            android:scrollbars="none" />
+
+    </LinearLayout>
+
+    <include
+        layout="@layout/floor_nav_selector"
+        android:layout_width="37dp"
+        android:layout_height="160dp"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginRight="@dimen/dp_32"
+        android:layout_marginBottom="114.5dp" />
+
+    <LinearLayout
+        android:id="@+id/ly_horizontal_nav"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/nav_bg"
+        android:layout_marginTop="-56dp"
+        android:background="@drawable/bg_ffffff_r12"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="61dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_category_filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="12"
+                tools:listitem="@layout/floor_nav_selector_tab"/>
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_horizontal_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:overScrollMode="never"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:spanCount="2"
+            tools:listitem="@layout/item_floor_nav_grid" />
+
+    </LinearLayout>
+
+</RelativeLayout>

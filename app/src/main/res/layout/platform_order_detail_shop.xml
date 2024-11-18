@@ -1,0 +1,179 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ly_shop_info"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/color_white"
+    android:orientation="vertical"
+    android:paddingLeft="@dimen/dp_12"
+    android:paddingRight="@dimen/dp_12"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <LinearLayout
+        android:id="@+id/ly_markets_pickup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_6"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="自提时间"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_15"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_markets_pickup_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_15"
+            android:textStyle="bold"
+            tools:text="2020-05-28 20:05" />
+
+    </LinearLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_12">
+
+        <TextView
+            android:id="@+id/tv_shop_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:drawablePadding="@dimen/dp_4"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_15"
+            tools:drawableLeft="@mipmap/ic_label_arrive_shop"
+            tools:drawableRight="@mipmap/ic_arrow_right_big"
+            tools:text="雅戈尔官方旗舰店 " />
+
+        <TextView
+            android:id="@+id/tv_contract_merchant"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:drawableLeft="@mipmap/ic_order_phone"
+            android:drawablePadding="@dimen/dp_4"
+            android:gravity="center"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_14"
+            android:visibility="gone"
+            tools:text="15815881588"
+            tools:visibility="visible" />
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:id="@+id/ly_shop_location"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="@dimen/dp_4">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@mipmap/ic_order_location" />
+
+        <TextView
+            android:id="@+id/tv_shop_address"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:lineSpacingMultiplier="1.2"
+            android:paddingLeft="@dimen/dp_6"
+            android:paddingRight="@dimen/dp_6"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_12"
+            tools:text="江西省九江市朝上 零售价格卢卡斯经历过撒个娇老手机开关机旮旯数据了概括阿什利攻击力卡时间管" />
+
+    </LinearLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:divider="@drawable/shape_space_vertical_8dp"
+            android:orientation="vertical"
+            android:showDividers="beginning|middle|end">
+
+            <TextView
+                android:id="@+id/tv_take_delivery_hours"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/color_666666"
+                android:textSize="@dimen/sp_12"
+                android:visibility="gone"
+                tools:text="取货时间：04月24日-04月24日"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/tv_business_hours"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tv_take_delivery_hours"
+                android:textColor="@color/color_666666"
+                android:textSize="@dimen/sp_12"
+                android:visibility="gone"
+                tools:text="营业时间：22:55 - 22:55"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/tv_take_tips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_business_hours"
+                android:text="温馨提示：请于营业时间前来提取"
+                android:textColor="@color/color_ff8856"
+                android:textSize="@dimen/sp_12"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+        </LinearLayout>
+
+        <com.yijiago.ecstore.widget.StateButton
+            android:id="@+id/btn_nav"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginTop="@dimen/dp_6"
+            android:layout_marginBottom="@dimen/dp_6"
+            android:drawableLeft="@mipmap/ic_order_nav"
+            android:drawablePadding="@dimen/dp_4"
+            android:includeFontPadding="false"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingLeft="@dimen/dp_4"
+            android:paddingTop="@dimen/dp_4"
+            android:paddingRight="@dimen/dp_4"
+            android:paddingBottom="@dimen/dp_4"
+            android:stateListAnimator="@null"
+            android:text="导航前往"
+            android:textSize="@dimen/sp_11"
+            app:normalBackgroundColor="@color/color_fff3f4"
+            app:normalStrokeColor="@color/color_ff4050"
+            app:normalStrokeWidth="@dimen/dp_1_half"
+            app:normalTextColor="@color/color_ff4050"
+            app:radius="@dimen/dp_4" />
+
+    </RelativeLayout>
+
+</LinearLayout>

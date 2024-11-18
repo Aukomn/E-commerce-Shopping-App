@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/ll_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/iv_goods_cover"
+        android:layout_width="65dp"
+        android:layout_height="65dp"
+        android:src="@mipmap/app_icon"
+        app:riv_corner_radius="5dp"
+        app:riv_oval="false" />
+
+    <TextView
+        android:id="@+id/tv_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_12"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:text="标签标签标签标签标签"
+        android:textColor="@color/color_666666"
+        android:textSize="@dimen/sp_12" />
+</LinearLayout>

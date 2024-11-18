@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/transparent"
+    android:paddingRight="@dimen/dp_60"
+    android:paddingLeft="@dimen/dp_60"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:showDividers="middle">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_fae0c4_r10"
+        android:orientation="vertical"
+        android:showDividers="middle">
+
+        <RelativeLayout
+            android:id="@+id/ly_title_bar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_48">
+
+            <TextView
+                android:id="@+id/tv_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:text="绑定九龙金卡"
+                android:textColor="@color/color_333333"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/password_input_view"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginLeft="15dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginRight="15dp"
+            android:background="@drawable/bg_dfbd97_r8">
+
+            <com.yijiago.ecstore.widget.SeaEditText
+                android:id="@+id/et_card_no"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#DFBD97"
+                android:gravity="center_vertical"
+                android:hint="请输入12位激活码绑定九龙金卡"
+                android:lines="1"
+                android:maxLength="40"
+                android:inputType="number"
+                android:singleLine="true"
+                android:textColor="#341802"
+                android:textColorHint="#33341802"
+                android:textSize="14sp"
+                android:layout_marginLeft="6dp"
+                android:layout_marginRight="@dimen/dp_6"
+                app:clear_icon="@mipmap/clear_btn" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:orientation="horizontal"
+            android:paddingTop="18dp">
+
+            <TextView
+                android:id="@+id/cancel"
+                android:layout_width="0dp"
+                android:layout_height="27dp"
+                android:layout_weight="1"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/shape_r20_null_8a5431"
+                android:gravity="center"
+                android:textColor="#333333"
+                android:textSize="@dimen/sp_14"
+                android:text="取消"/>
+
+            <TextView
+                android:id="@+id/confirm"
+                android:layout_width="0dp"
+                android:layout_height="27dp"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/shape_r20_8a5431"
+                android:gravity="center"
+                android:textColor="#ffffff"
+                android:textSize="@dimen/sp_14"
+                android:text="提交"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

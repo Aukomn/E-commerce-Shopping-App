@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.mcxtzhang.swipemenulib.SwipeMenuLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:ios="true"
+    app:swipeEnable="true"
+    >
+
+    <LinearLayout
+        android:id="@+id/ly_address_item"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/color_white"
+        android:divider="@drawable/shape_separator_horizontal"
+        android:orientation="vertical"
+        android:showDividers="end">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="@dimen/dp_16"
+            android:paddingTop="@dimen/dp_12"
+            android:paddingRight="@dimen/dp_16"
+            android:paddingBottom="@dimen/dp_12">
+
+            <ImageView
+                android:id="@+id/iv_default_address"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingRight="@dimen/dp_10"
+                android:src="@mipmap/tick"
+                android:visibility="invisible"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingRight="@dimen/dp_24">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="@dimen/dp_8">
+
+                    <TextView
+                        android:id="@+id/tv_nickname"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:lines="1"
+                        android:paddingRight="@dimen/dp_24"
+                        android:textColor="@color/color_999999"
+                        android:textSize="@dimen/sp_13"
+                        tools:text="Cenler.Yang" />
+
+                    <TextView
+                        android:id="@+id/tv_mobile"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:lines="1"
+                        android:textColor="@color/color_999999"
+                        android:textSize="@dimen/sp_13"
+                        tools:text="110-110-110" />
+
+                    <com.yijiago.ecstore.widget.StateButton
+                        android:id="@+id/is_default_address"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginLeft="@dimen/dp_6"
+                        android:layout_marginBottom="@dimen/dp_2"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingLeft="@dimen/dp_4"
+                        android:paddingTop="@dimen/dp_2"
+                        android:paddingRight="@dimen/dp_4"
+                        android:paddingBottom="@dimen/dp_2"
+                        android:stateListAnimator="@null"
+                        android:text="默认"
+                        android:visibility="gone"
+                        android:textSize="@dimen/sp_9"
+                        app:normalBackgroundColor="@color/color_ff4050"
+                        app:normalStrokeColor="@color/color_ff4050"
+                        app:normalStrokeWidth="@dimen/dp_1_half"
+                        app:normalTextColor="#FFFFFF"
+                        app:radius="@dimen/dp_4" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_address"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textColor="@color/color_999999"
+                    android:textSize="@dimen/sp_14"
+                    tools:text="管理局阿卡来得及噶考虑结束了开关机as老规矩萨克拉几个了" />
+
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/tv_edit_address"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:src="@mipmap/address_edit"
+                app:tint="#999999" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_delete"
+        android:layout_width="@dimen/dp_72"
+        android:layout_height="match_parent"
+        android:background="@color/color_ff101b"
+        android:gravity="center"
+        android:text="删除"
+        android:textColor="@color/color_white"
+        android:textSize="@dimen/sp_16" />
+
+</com.mcxtzhang.swipemenulib.SwipeMenuLayout>

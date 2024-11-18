@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:layout_marginTop="3dp"
+    android:paddingRight="@dimen/dp_10">
+
+    <ImageView
+        android:id="@+id/iv_promise_logo"
+        android:layout_width="@dimen/dp_12"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:src="@mipmap/promise_item_icon" />
+
+    <TextView
+        android:id="@+id/tv_promise_desc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_toRightOf="@+id/iv_promise_logo"
+        android:ellipsize="end"
+        android:lines="1"
+        android:paddingLeft="@dimen/dp_4"
+        android:textColor="#222222"
+        android:textSize="@dimen/sp_11"
+        android:text="随时退" />
+
+</LinearLayout>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="@dimen/dp_12"
+    android:layout_marginTop="12dp"
+    android:layout_marginRight="@dimen/dp_12"
+    android:layout_marginBottom="25dp"
+    android:background="@drawable/bg_ffffff_r12"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="@dimen/dp_15"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/dp_8">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="常用工具"
+                android:textColor="@color/color_333333"
+                android:textSize="@dimen/sp_15"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:descendantFocusability="blocksDescendants">
+
+            <com.youth.banner.Banner
+                android:id="@+id/ly_navigator_function"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                app:delay_time="5000"
+                app:indicator_gravity="center"
+                app:indicator_marginBottom="@dimen/dp_6"
+                app:indicator_normal_color="#cccccc"
+                app:indicator_normal_width="@dimen/dp_16"
+                app:indicator_selected_color="@color/color_ff4050"
+                app:indicator_selected_width="@dimen/dp_13"
+                app:indicator_space="@dimen/dp_6"
+                app:is_auto_loop="false"
+                app:is_infinite_loop="false" />
+
+        </RelativeLayout>
+    </LinearLayout>
+
+</LinearLayout>
+

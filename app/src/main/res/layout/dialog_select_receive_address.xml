@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="500dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/shape_r5_white_tl_tr"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/rl_top"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/dp_14"
+        android:paddingBottom="@dimen/dp_14">
+
+        <TextView
+            style="@style/txt_style_14_33"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:text="选择收货地址"
+            android:textSize="@dimen/sp_16" />
+
+        <ImageView
+            android:id="@+id/iv_close"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_alignParentRight="true"
+            android:layout_marginRight="@dimen/dp_14"
+            android:src="@mipmap/close_x_black" />
+
+    </RelativeLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rl_top"
+        tools:itemCount="4"
+        android:layout_above="@+id/btn_add_address"
+        tools:listitem="@layout/dialog_update_shipper_point_item" />
+
+    <include layout="@layout/layout_global_empty"
+        android:visibility="gone"/>
+
+    <com.yijiago.ecstore.widget.StateButton
+        android:id="@+id/btn_add_address"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="0dp"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_12"
+        android:stateListAnimator="@null"
+        android:layout_marginBottom="@dimen/dp_35"
+        android:text="新增收货地址"
+        android:layout_marginLeft="29dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginRight="29dp"
+        android:textSize="@dimen/sp_15"
+        android:layout_gravity="bottom"
+        app:normalBackgroundColor="@color/color_f71c3e"
+        app:normalTextColor="@color/color_white"
+        app:pressedBackgroundColor="@color/color_b1b1b1"
+        app:pressedTextColor="@color/color_white"
+        app:radius="@dimen/dp_45"
+        app:unableBackgroundColor="@color/color_b1b1b1"
+        app:unableTextColor="@color/color_white" />
+</RelativeLayout>

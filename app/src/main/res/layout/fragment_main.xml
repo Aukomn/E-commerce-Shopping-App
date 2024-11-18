@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/ly_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_60"
+        android:background="@color/white"
+        android:clipChildren="false">
+
+        <ImageView
+            android:id="@+id/iv_tab_bg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scaleType="fitXY" />
+
+        <com.yijiago.ecstore.widget.tabBar.TabLayout
+            android:id="@+id/ly_main_tabs"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="@dimen/dp_8"
+            android:layout_alignParentBottom="true"
+            android:background="@color/white"
+            android:clipChildren="false"
+            app:tl_iconHeight="@dimen/dp_24"
+            app:tl_iconMargin="@dimen/dp_0"
+            app:tl_iconWidth="@dimen/dp_24"
+            app:tl_indicator_bounce_enable="false"
+            app:tl_indicator_color="@color/color_transparent"
+            app:tl_indicator_corner_radius="@dimen/dp_2"
+            app:tl_indicator_gravity="BOTTOM"
+            app:tl_indicator_height="@dimen/dp_0"
+            app:tl_indicator_style="NORMAL"
+            app:tl_textSelectColor="#5C6163"
+            app:tl_textUnselectColor="#5C6163"
+            app:tl_textsize="10sp" />
+
+    </FrameLayout>
+
+</LinearLayout>

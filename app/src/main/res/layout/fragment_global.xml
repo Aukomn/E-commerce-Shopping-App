@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F6F7FB"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/ly_search_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_48"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:background="#F6F7FB"
+        tools:visibility="visible">
+
+        <!--app:tint="@color/color_333333" 改变图片颜色-->
+        <ImageView
+            android:id="@+id/iv_goback"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:scaleType="center"
+            android:src="@mipmap/back_icon"
+            app:tint="@color/color_333333" />
+
+        <LinearLayout
+            android:id="@+id/ll_search"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/dp_30"
+            android:layout_marginRight="@dimen/dp_12"
+            android:layout_weight="1"
+            android:background="@drawable/bg_ffffff_r15"
+            android:gravity="center_vertical"
+            android:paddingLeft="@dimen/dp_10">
+
+            <TextView
+                android:id="@+id/et_keyword"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@null"
+                android:gravity="center_vertical"
+                android:drawableLeft="@mipmap/ic_search_2"
+                android:drawablePadding="@dimen/dp_4"
+                android:ellipsize="start"
+                android:hint="搜索你喜欢的商品"
+                android:imeOptions="actionSearch"
+                android:singleLine="true"
+                android:textColor="@color/color_333333"
+                android:textColorHint="@color/color_999999"
+                android:textSize="@dimen/sp_13" />
+
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/iv_more"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:paddingRight="@dimen/dp_12"
+            android:scaleType="center"
+            android:src="@mipmap/more_dark"
+            app:tint="@color/color_333333" />
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/ly_shop_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/ly_search_bar"
+        android:layout_above="@+id/ly_shop_home_tabs" />
+
+    <com.yijiago.ecstore.widget.tabBar.TabLayout
+        android:id="@+id/ly_shop_home_tabs"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_56"
+        android:layout_alignParentBottom="true"
+        android:background="@color/color_white"
+        app:tl_divider_color="@color/color_f7f7f7"
+        app:tl_iconHeight="@dimen/dp_24"
+        app:tl_iconMargin="@dimen/dp_0"
+        app:tl_iconWidth="@dimen/dp_24"
+        app:tl_tab_space_equal="true"
+        app:tl_textSelectColor="@color/color_red"
+        app:tl_textUnselectColor="@color/color_666666"
+        app:tl_textsize="@dimen/sp_12"
+        app:tl_underline_color="@color/color_e8e8e8"
+        app:tl_underline_gravity="TOP"
+        app:tl_underline_height="@dimen/dp_1_half" />
+
+</RelativeLayout>

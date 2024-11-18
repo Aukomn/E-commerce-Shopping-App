@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:text="444"
+    android:id="@+id/tv_title"
+    android:textColor="@color/color_666666"
+    android:textSize="12sp"
+    android:layout_marginTop="8dp"
+    android:layout_width="match_parent"
+    android:layout_marginLeft="@dimen/dp_5"
+    android:layout_marginRight="@dimen/dp_5"
+    android:layout_height="wrap_content">
+
+</TextView>

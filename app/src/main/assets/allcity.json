@@ -1,0 +1,2392 @@
+{
+  "City": [
+    {
+      "name": "定位",
+      "key": "0",
+      "first": "",
+      "full": "",
+      "code": ""
+    },
+
+    {
+      "code": "513200",
+      "name": "阿坝藏族羌族自治州",
+      "key": "A",
+      "first": "abzzqzzzz",
+      "full": "abazangzuqiangzuzizhizhou"
+    },
+    {
+      "code": "652900",
+      "name": "阿克苏地区",
+      "key": "A",
+      "first": "aksdq",
+      "full": "akesudiqu"
+    },
+    {
+      "code": "152900",
+      "name": "阿拉善盟",
+      "key": "A",
+      "first": "alsm",
+      "full": "alashanmeng"
+    },
+    {
+      "code": "654300",
+      "name": "阿勒泰地区",
+      "key": "A",
+      "first": "altdq",
+      "full": "aletaidiqu"
+    },
+    {
+      "code": "542500",
+      "name": "阿里地区",
+      "key": "A",
+      "first": "aldq",
+      "full": "alidiqu"
+    },
+    {
+      "code": "610900",
+      "name": "安康",
+      "key": "A",
+      "first": "aks",
+      "full": "ankang"
+    },
+    {
+      "code": "340800",
+      "name": "安庆",
+      "key": "A",
+      "first": "aqs",
+      "full": "anqing"
+    },
+    {
+      "code": "210300",
+      "name": "鞍山",
+      "key": "A",
+      "first": "ass",
+      "full": "anshan"
+    },
+    {
+      "code": "520400",
+      "name": "安顺",
+      "key": "A",
+      "first": "ass",
+      "full": "anshun"
+    },
+    {
+      "code": "410500",
+      "name": "安阳",
+      "key": "A",
+      "first": "ays",
+      "full": "anyang"
+    },
+    {
+      "code": "820100",
+      "name": "澳门",
+      "key": "A",
+      "first": "am",
+      "full": "aomen"
+    },
+    {
+      "code": "220800",
+      "name": "白城",
+      "key": "B",
+      "first": "bcs",
+      "full": "baicheng"
+    },
+    {
+      "code": "451000",
+      "name": "百色",
+      "key": "B",
+      "first": "bss",
+      "full": "baise"
+    },
+    {
+      "code": "220600",
+      "name": "白山",
+      "key": "B",
+      "first": "bss",
+      "full": "baishan"
+    },
+    {
+      "code": "620400",
+      "name": "白银",
+      "key": "B",
+      "first": "bys",
+      "full": "baiyin"
+    },
+    {
+      "code": "340300",
+      "name": "蚌埠",
+      "key": "B",
+      "first": "bbs",
+      "full": "bangbu"
+    },
+    {
+      "code": "130600",
+      "name": "保定",
+      "key": "B",
+      "first": "bds",
+      "full": "baoding"
+    },
+    {
+      "code": "610300",
+      "name": "宝鸡",
+      "key": "B",
+      "first": "bjs",
+      "full": "baoji"
+    },
+    {
+      "code": "530500",
+      "name": "保山",
+      "key": "B",
+      "first": "bss",
+      "full": "baoshan"
+    },
+    {
+      "code": "150200",
+      "name": "包头",
+      "key": "B",
+      "first": "bts",
+      "full": "baotou"
+    },
+    {
+      "code": "150800",
+      "name": "巴彦淖尔",
+      "key": "B",
+      "first": "bynes",
+      "full": "bayannaoer"
+    },
+    {
+      "code": "652800",
+      "name": "巴音郭楞蒙古自治州",
+      "key": "B",
+      "first": "byglmgzzz",
+      "full": "bayinguolengmengguzizhizhou"
+    },
+    {
+      "code": "511900",
+      "name": "巴中",
+      "key": "B",
+      "first": "bzs",
+      "full": "bazhong"
+    },
+    {
+      "code": "450500",
+      "name": "北海",
+      "key": "B",
+      "first": "bhs",
+      "full": "beihai"
+    },
+    {
+      "code": "110100",
+      "name": "北京",
+      "key": "B",
+      "first": "bjs",
+      "full": "beijing"
+    },
+    {
+      "code": "210500",
+      "name": "本溪",
+      "key": "B",
+      "first": "bxs",
+      "full": "benxi"
+    },
+    {
+      "code": "5224",
+      "name": "毕节地区",
+      "key": "B",
+      "first": "bjdq",
+      "full": "bijiediqu"
+    },
+    {
+      "code": "371600",
+      "name": "滨州",
+      "key": "B",
+      "first": "bzs",
+      "full": "binzhou"
+    },
+    {
+      "code": "652700",
+      "name": "博尔塔拉蒙古自治州",
+      "key": "B",
+      "first": "betlmgzzz",
+      "full": "boertalamengguzizhizhou"
+    },
+    {
+      "code": "341600",
+      "name": "亳州",
+      "key": "B",
+      "first": "bzs",
+      "full": "bozhou"
+    },
+    {
+      "code": "130900",
+      "name": "沧州",
+      "key": "C",
+      "first": "czs",
+      "full": "cangzhou"
+    },
+    {
+      "code": "220100",
+      "name": "长春",
+      "key": "C",
+      "first": "ccs",
+      "full": "changchun"
+    },
+    {
+      "code": "430700",
+      "name": "常德",
+      "key": "C",
+      "first": "cds",
+      "full": "changde"
+    },
+    {
+      "code": "5421",
+      "name": "昌都地区",
+      "key": "C",
+      "first": "cddq",
+      "full": "changdudiqu"
+    },
+    {
+      "code": "652300",
+      "name": "昌吉回族自治州",
+      "key": "C",
+      "first": "cjhzzzz",
+      "full": "changjihuizuzizhizhou"
+    },
+    {
+      "code": "430100",
+      "name": "长沙",
+      "key": "C",
+      "first": "css",
+      "full": "changsha"
+    },
+    {
+      "code": "140400",
+      "name": "长治",
+      "key": "C",
+      "first": "czs",
+      "full": "changzhi"
+    },
+    {
+      "code": "320400",
+      "name": "常州",
+      "key": "C",
+      "first": "czs",
+      "full": "changzhou"
+    },
+    {
+      "code": "211300",
+      "name": "朝阳",
+      "key": "C",
+      "first": "cys",
+      "full": "chaoyang"
+    },
+    {
+      "code": "445100",
+      "name": "潮州",
+      "key": "C",
+      "first": "czs",
+      "full": "chaozhou"
+    },
+    {
+      "code": "130800",
+      "name": "承德",
+      "key": "C",
+      "first": "cds",
+      "full": "chengde"
+    },
+    {
+      "code": "510100",
+      "name": "成都",
+      "key": "C",
+      "first": "cds",
+      "full": "chengdu"
+    },
+    {
+      "code": "431000",
+      "name": "郴州",
+      "key": "C",
+      "first": "czs",
+      "full": "chenzhou"
+    },
+    {
+      "code": "150400",
+      "name": "赤峰",
+      "key": "C",
+      "first": "cfs",
+      "full": "chifeng"
+    },
+    {
+      "code": "341700",
+      "name": "池州",
+      "key": "C",
+      "first": "czs",
+      "full": "chizhou"
+    },
+    {
+      "code": "500100",
+      "name": "重庆",
+      "key": "C",
+      "first": "cqs",
+      "full": "chongqing"
+    },
+    {
+      "code": "451400",
+      "name": "崇左",
+      "key": "C",
+      "first": "czs",
+      "full": "chongzuo"
+    },
+    {
+      "code": "532300",
+      "name": "楚雄彝族自治州",
+      "key": "C",
+      "first": "cxyzzzz",
+      "full": "chuxiongyizuzizhizhou"
+    },
+    {
+      "code": "341100",
+      "name": "滁州",
+      "key": "C",
+      "first": "czs",
+      "full": "chuzhou"
+    },
+    {
+      "code": "210200",
+      "name": "大连",
+      "key": "D",
+      "first": "dls",
+      "full": "dalian"
+    },
+    {
+      "code": "532900",
+      "name": "大理白族自治州",
+      "key": "D",
+      "first": "dlbzzzz",
+      "full": "dalibaizuzizhizhou"
+    },
+    {
+      "code": "210600",
+      "name": "丹东",
+      "key": "D",
+      "first": "dds",
+      "full": "dandong"
+    },
+    {
+      "code": "230600",
+      "name": "大庆",
+      "key": "D",
+      "first": "dqs",
+      "full": "daqing"
+    },
+    {
+      "code": "140200",
+      "name": "大同",
+      "key": "D",
+      "first": "dts",
+      "full": "datong"
+    },
+    {
+      "code": "232700",
+      "name": "大兴安岭地区",
+      "key": "D",
+      "first": "dxaldq",
+      "full": "daxinganlingdiqu"
+    },
+    {
+      "code": "511700",
+      "name": "达州",
+      "key": "D",
+      "first": "dzs",
+      "full": "dazhou"
+    },
+    {
+      "code": "533100",
+      "name": "德宏傣族景颇族自治州",
+      "key": "D",
+      "first": "dhdzjpzzzz",
+      "full": "dehongdaizujingpozuzizhizhou"
+    },
+    {
+      "code": "510600",
+      "name": "德阳",
+      "key": "D",
+      "first": "dys",
+      "full": "deyang"
+    },
+    {
+      "code": "371400",
+      "name": "德州",
+      "key": "D",
+      "first": "dzs",
+      "full": "dezhou"
+    },
+    {
+      "code": "621100",
+      "name": "定西",
+      "key": "D",
+      "first": "dxs",
+      "full": "dingxi"
+    },
+    {
+      "code": "533400",
+      "name": "迪庆藏族自治州",
+      "key": "D",
+      "first": "dqzzzzz",
+      "full": "diqingzangzuzizhizhou"
+    },
+    {
+      "code": "370500",
+      "name": "东营",
+      "key": "D",
+      "first": "dys",
+      "full": "dongying"
+    },
+    {
+      "code": "441900",
+      "name": "东莞",
+      "key": "D",
+      "first": "dzs",
+      "full": "dongzuo"
+    },
+    {
+      "code": "150600",
+      "name": "鄂尔多斯",
+      "key": "E",
+      "first": "eedss",
+      "full": "eerduosi"
+    },
+    {
+      "code": "422800",
+      "name": "恩施土家族苗族自治州",
+      "key": "E",
+      "first": "estjzmzzzz",
+      "full": "enshitujiazumiaozuzizhizhou"
+    },
+    {
+      "code": "420700",
+      "name": "鄂州",
+      "key": "E",
+      "first": "ezs",
+      "full": "ezhou"
+    },
+    {
+      "code": "450600",
+      "name": "防城港",
+      "key": "F",
+      "first": "fcgs",
+      "full": "fangchenggang"
+    },
+    {
+      "code": "440600",
+      "name": "佛山",
+      "key": "F",
+      "first": "fss",
+      "full": "foshan"
+    },
+    {
+      "code": "210400",
+      "name": "抚顺",
+      "key": "F",
+      "first": "fss",
+      "full": "fushun"
+    },
+    {
+      "code": "210900",
+      "name": "阜新",
+      "key": "F",
+      "first": "fxs",
+      "full": "fuxin"
+    },
+    {
+      "code": "341200",
+      "name": "阜阳",
+      "key": "F",
+      "first": "fys",
+      "full": "fuyang"
+    },
+    {
+      "code": "350100",
+      "name": "福州",
+      "key": "F",
+      "first": "fzs",
+      "full": "fuzhou"
+    },
+    {
+      "code": "361000",
+      "name": "抚州",
+      "key": "F",
+      "first": "fzs",
+      "full": "fuzhou"
+    },
+    {
+      "code": "623000",
+      "name": "甘南藏族自治州",
+      "key": "G",
+      "first": "gnzzzzz",
+      "full": "gannanzangzuzizhizhou"
+    },
+    {
+      "code": "360700",
+      "name": "赣州",
+      "key": "G",
+      "first": "gzs",
+      "full": "ganzhou"
+    },
+    {
+      "code": "513300",
+      "name": "甘孜藏族自治州",
+      "key": "G",
+      "first": "gzzzzzz",
+      "full": "ganzizangzuzizhizhou"
+    },
+    {
+      "code": "511600",
+      "name": "广安",
+      "key": "G",
+      "first": "gas",
+      "full": "guangan"
+    },
+    {
+      "code": "510800",
+      "name": "广元",
+      "key": "G",
+      "first": "gys",
+      "full": "guangyuan"
+    },
+    {
+      "code": "440100",
+      "name": "广州",
+      "key": "G",
+      "first": "gzs",
+      "full": "guangzhou"
+    },
+    {
+      "code": "450800",
+      "name": "贵港",
+      "key": "G",
+      "first": "ggs",
+      "full": "guigang"
+    },
+    {
+      "code": "450300",
+      "name": "桂林",
+      "key": "G",
+      "first": "gls",
+      "full": "guilin"
+    },
+    {
+      "code": "520100",
+      "name": "贵阳",
+      "key": "G",
+      "first": "gys",
+      "full": "guiyang"
+    },
+    {
+      "code": "632600",
+      "name": "果洛藏族自治州",
+      "key": "G",
+      "first": "glzzzzz",
+      "full": "guoluozangzuzizhizhou"
+    },
+    {
+      "code": "640400",
+      "name": "固原",
+      "key": "G",
+      "first": "gys",
+      "full": "guyuan"
+    },
+    {
+      "code": "230100",
+      "name": "哈尔滨",
+      "key": "H",
+      "first": "hebs",
+      "full": "haerbin"
+    },
+    {
+      "code": "632200",
+      "name": "海北藏族自治州",
+      "key": "H",
+      "first": "hbzzzzz",
+      "full": "haibeizangzuzizhizhou"
+    },
+    {
+      "code": "6321",
+      "name": "海东地区",
+      "key": "H",
+      "first": "hddq",
+      "full": "haidongdiqu"
+    },
+    {
+      "code": "460100",
+      "name": "海口",
+      "key": "H",
+      "first": "hks",
+      "full": "haikou"
+    },
+    {
+      "code": "632500",
+      "name": "海南藏族自治州",
+      "key": "H",
+      "first": "hnzzzzz",
+      "full": "hainanzangzuzizhizhou"
+    },
+    {
+      "code": "632800",
+      "name": "海西蒙古族藏族自治州",
+      "key": "H",
+      "first": "hxmgzzzzzz",
+      "full": "haiximengguzuzangzuzizhizhou"
+    },
+    {
+      "code": "6522",
+      "name": "哈密地区",
+      "key": "H",
+      "first": "hmdq",
+      "full": "hamidiqu"
+    },
+    {
+      "code": "130400",
+      "name": "邯郸",
+      "key": "H",
+      "first": "hds",
+      "full": "handan"
+    },
+    {
+      "code": "330100",
+      "name": "杭州",
+      "key": "H",
+      "first": "hzs",
+      "full": "hangzhou"
+    },
+    {
+      "code": "610700",
+      "name": "汉中",
+      "key": "H",
+      "first": "hzs",
+      "full": "hanzhong"
+    },
+    {
+      "code": "410600",
+      "name": "鹤壁",
+      "key": "H",
+      "first": "hbs",
+      "full": "hebi"
+    },
+    {
+      "code": "451200",
+      "name": "河池",
+      "key": "H",
+      "first": "hcs",
+      "full": "hechi"
+    },
+    {
+      "code": "340100",
+      "name": "合肥",
+      "key": "H",
+      "first": "hfs",
+      "full": "hefei"
+    },
+    {
+      "code": "230400",
+      "name": "鹤岗",
+      "key": "H",
+      "first": "hgs",
+      "full": "hegang"
+    },
+    {
+      "code": "231100",
+      "name": "黑河",
+      "key": "H",
+      "first": "hhs",
+      "full": "heihe"
+    },
+    {
+      "code": "131100",
+      "name": "衡水",
+      "key": "H",
+      "first": "hss",
+      "full": "hengshui"
+    },
+    {
+      "code": "430400",
+      "name": "衡阳",
+      "key": "H",
+      "first": "hys",
+      "full": "hengyang"
+    },
+    {
+      "code": "653200",
+      "name": "和田地区",
+      "key": "H",
+      "first": "htdq",
+      "full": "hetiandiqu"
+    },
+    {
+      "code": "441600",
+      "name": "河源",
+      "key": "H",
+      "first": "hys",
+      "full": "heyuan"
+    },
+    {
+      "code": "371700",
+      "name": "菏泽",
+      "key": "H",
+      "first": "hzs",
+      "full": "heze"
+    },
+    {
+      "code": "451100",
+      "name": "贺州",
+      "key": "H",
+      "first": "hzs",
+      "full": "hezhou"
+    },
+    {
+      "code": "532500",
+      "name": "红河哈尼族彝族自治州",
+      "key": "H",
+      "first": "hhhnzyzzzz",
+      "full": "honghehanizuyizuzizhizhou"
+    },
+    {
+      "code": "320800",
+      "name": "淮安",
+      "key": "H",
+      "first": "has",
+      "full": "huaian"
+    },
+    {
+      "code": "340600",
+      "name": "淮北",
+      "key": "H",
+      "first": "hbs",
+      "full": "huaibei"
+    },
+    {
+      "code": "431200",
+      "name": "怀化",
+      "key": "H",
+      "first": "hhs",
+      "full": "huaihua"
+    },
+    {
+      "code": "340400",
+      "name": "淮南",
+      "key": "H",
+      "first": "hns",
+      "full": "huainan"
+    },
+    {
+      "code": "421100",
+      "name": "黄冈",
+      "key": "H",
+      "first": "hgs",
+      "full": "huanggang"
+    },
+    {
+      "code": "632300",
+      "name": "黄南藏族自治州",
+      "key": "H",
+      "first": "hnzzzzz",
+      "full": "huangnanzangzuzizhizhou"
+    },
+    {
+      "code": "341000",
+      "name": "黄山",
+      "key": "H",
+      "first": "hss",
+      "full": "huangshan"
+    },
+    {
+      "code": "420200",
+      "name": "黄石",
+      "key": "H",
+      "first": "hss",
+      "full": "huangshi"
+    },
+    {
+      "code": "150100",
+      "name": "呼和浩特",
+      "key": "H",
+      "first": "hhhts",
+      "full": "huhehaote"
+    },
+    {
+      "code": "441300",
+      "name": "惠州",
+      "key": "H",
+      "first": "hzs",
+      "full": "huizhou"
+    },
+    {
+      "code": "211400",
+      "name": "葫芦岛",
+      "key": "H",
+      "first": "hlds",
+      "full": "huludao"
+    },
+    {
+      "code": "150700",
+      "name": "呼伦贝尔",
+      "key": "H",
+      "first": "hlbes",
+      "full": "hulunbeier"
+    },
+    {
+      "code": "330500",
+      "name": "湖州",
+      "key": "H",
+      "first": "hzs",
+      "full": "huzhou"
+    },
+    {
+      "code": "230800",
+      "name": "佳木斯",
+      "key": "J",
+      "first": "jmss",
+      "full": "jiamusi"
+    },
+    {
+      "code": "440700",
+      "name": "江门",
+      "key": "J",
+      "first": "jms",
+      "full": "jiangmen"
+    },
+    {
+      "code": "360800",
+      "name": "吉安",
+      "key": "J",
+      "first": "jas",
+      "full": "jian"
+    },
+    {
+      "code": "410800",
+      "name": "焦作",
+      "key": "J",
+      "first": "jzs",
+      "full": "jiaozuo"
+    },
+    {
+      "code": "330400",
+      "name": "嘉兴",
+      "key": "J",
+      "first": "jxs",
+      "full": "jiaxing"
+    },
+    {
+      "code": "620200",
+      "name": "嘉峪关",
+      "key": "J",
+      "first": "jygs",
+      "full": "jiayuguan"
+    },
+    {
+      "code": "445200",
+      "name": "揭阳",
+      "key": "J",
+      "first": "jys",
+      "full": "jieyang"
+    },
+    {
+      "code": "220200",
+      "name": "吉林",
+      "key": "J",
+      "first": "jls",
+      "full": "jilin"
+    },
+    {
+      "code": "710000",
+      "name": "基隆",
+      "key": "J",
+      "first": "jls",
+      "full": "jilong"
+    },
+    {
+      "code": "370100",
+      "name": "济南",
+      "key": "J",
+      "first": "jns",
+      "full": "jinan"
+    },
+    {
+      "code": "620300",
+      "name": "金昌",
+      "key": "J",
+      "first": "jcs",
+      "full": "jinchang"
+    },
+    {
+      "code": "140500",
+      "name": "晋城",
+      "key": "J",
+      "first": "jcs",
+      "full": "jincheng"
+    },
+    {
+      "code": "360200",
+      "name": "景德镇",
+      "key": "J",
+      "first": "jdzs",
+      "full": "jingdezhen"
+    },
+    {
+      "code": "420800",
+      "name": "荆门",
+      "key": "J",
+      "first": "jms",
+      "full": "jingmen"
+    },
+    {
+      "code": "421000",
+      "name": "荆州",
+      "key": "J",
+      "first": "jzs",
+      "full": "jingzhou"
+    },
+    {
+      "code": "330700",
+      "name": "金华",
+      "key": "J",
+      "first": "jhs",
+      "full": "jinhua"
+    },
+    {
+      "code": "370800",
+      "name": "济宁",
+      "key": "J",
+      "first": "jns",
+      "full": "jining"
+    },
+    {
+      "code": "140700",
+      "name": "晋中",
+      "key": "J",
+      "first": "jzs",
+      "full": "jinzhong"
+    },
+    {
+      "code": "210700",
+      "name": "锦州",
+      "key": "J",
+      "first": "jzs",
+      "full": "jinzhou"
+    },
+    {
+      "code": "360400",
+      "name": "九江",
+      "key": "J",
+      "first": "jjs",
+      "full": "jiujiang"
+    },
+    {
+      "code": "620900",
+      "name": "酒泉",
+      "key": "J",
+      "first": "jqs",
+      "full": "jiuquan"
+    },
+    {
+      "code": "230300",
+      "name": "鸡西",
+      "key": "J",
+      "first": "jxs",
+      "full": "jixi"
+    },
+    {
+      "code": "410200",
+      "name": "开封",
+      "key": "K",
+      "first": "kfs",
+      "full": "kaifeng"
+    },
+    {
+      "code": "653100",
+      "name": "喀什地区",
+      "key": "K",
+      "first": "ksdq",
+      "full": "kashidiqu"
+    },
+    {
+      "code": "650200",
+      "name": "克拉玛依",
+      "key": "K",
+      "first": "klmys",
+      "full": "kelamayi"
+    },
+    {
+      "code": "653000",
+      "name": "克孜勒苏柯尔克孜自治州",
+      "key": "K",
+      "first": "kzlskekzzzz",
+      "full": "kezilesukeerkezizizhizhou"
+    },
+    {
+      "code": "530100",
+      "name": "昆明",
+      "key": "K",
+      "first": "kms",
+      "full": "kunming"
+    },
+    {
+      "code": "451300",
+      "name": "来宾",
+      "key": "L",
+      "first": "lbs",
+      "full": "laibin"
+    },
+    {
+      "code": "371200",
+      "name": "莱芜",
+      "key": "L",
+      "first": "lws",
+      "full": "laiwu"
+    },
+    {
+      "code": "131000",
+      "name": "廊坊",
+      "key": "L",
+      "first": "lfs",
+      "full": "langfang"
+    },
+    {
+      "code": "620100",
+      "name": "兰州",
+      "key": "L",
+      "first": "lzs",
+      "full": "lanzhou"
+    },
+    {
+      "code": "540100",
+      "name": "拉萨",
+      "key": "L",
+      "first": "lss",
+      "full": "lasa"
+    },
+    {
+      "code": "511100",
+      "name": "乐山",
+      "key": "L",
+      "first": "lss",
+      "full": "leshan"
+    },
+    {
+      "code": "513400",
+      "name": "凉山彝族自治州",
+      "key": "L",
+      "first": "lsyzzzz",
+      "full": "liangshanyizuzizhizhou"
+    },
+    {
+      "code": "320700",
+      "name": "连云港",
+      "key": "L",
+      "first": "lygs",
+      "full": "lianyungang"
+    },
+    {
+      "code": "371500",
+      "name": "聊城",
+      "key": "L",
+      "first": "lcs",
+      "full": "liaocheng"
+    },
+    {
+      "code": "211000",
+      "name": "辽阳",
+      "key": "L",
+      "first": "lys",
+      "full": "liaoyang"
+    },
+    {
+      "code": "220400",
+      "name": "辽源",
+      "key": "L",
+      "first": "lys",
+      "full": "liaoyuan"
+    },
+    {
+      "code": "530700",
+      "name": "丽江",
+      "key": "L",
+      "first": "ljs",
+      "full": "lijiang"
+    },
+    {
+      "code": "530900",
+      "name": "临沧",
+      "key": "L",
+      "first": "lcs",
+      "full": "lincang"
+    },
+    {
+      "code": "141000",
+      "name": "临汾",
+      "key": "L",
+      "first": "lfs",
+      "full": "linfen"
+    },
+    {
+      "code": "622900",
+      "name": "临夏回族自治州",
+      "key": "L",
+      "first": "lxhzzzz",
+      "full": "linxiahuizuzizhizhou"
+    },
+    {
+      "code": "371300",
+      "name": "临沂",
+      "key": "L",
+      "first": "lys",
+      "full": "linyi"
+    },
+    {
+      "code": "542600",
+      "name": "林芝地区",
+      "key": "L",
+      "first": "lzdq",
+      "full": "linzhidiqu"
+    },
+    {
+      "code": "331100",
+      "name": "丽水",
+      "key": "L",
+      "first": "lss",
+      "full": "lishui"
+    },
+    {
+      "code": "341500",
+      "name": "六安",
+      "key": "L",
+      "first": "las00",
+      "full": "liuan"
+    },
+    {
+      "code": "520200",
+      "name": "六盘水",
+      "key": "L",
+      "first": "lpss",
+      "full": "liupanshui"
+    },
+    {
+      "code": "450200",
+      "name": "柳州",
+      "key": "L",
+      "first": "lzs",
+      "full": "liuzhou"
+    },
+    {
+      "code": "621200",
+      "name": "陇南",
+      "key": "L",
+      "first": "lns",
+      "full": "longnan"
+    },
+    {
+      "code": "350800",
+      "name": "龙岩",
+      "key": "L",
+      "first": "lys",
+      "full": "longyan"
+    },
+    {
+      "code": "431300",
+      "name": "娄底",
+      "key": "L",
+      "first": "lds",
+      "full": "loudi"
+    },
+    {
+      "code": "411100",
+      "name": "漯河",
+      "key": "L",
+      "first": "lhs",
+      "full": "luohe"
+    },
+    {
+      "code": "410300",
+      "name": "洛阳",
+      "key": "L",
+      "first": "lys",
+      "full": "luoyang"
+    },
+    {
+      "code": "510500",
+      "name": "泸州",
+      "key": "L",
+      "first": "lzs",
+      "full": "luzhou"
+    },
+    {
+      "code": "141100",
+      "name": "吕梁",
+      "key": "L",
+      "first": "lls",
+      "full": "lvliang"
+    },
+    {
+      "code": "340500",
+      "name": "马鞍山",
+      "key": "M",
+      "first": "mass",
+      "full": "maanshan"
+    },
+    {
+      "code": "440900",
+      "name": "茂名",
+      "key": "M",
+      "first": "mms",
+      "full": "maoming"
+    },
+    {
+      "code": "511400",
+      "name": "眉山",
+      "key": "M",
+      "first": "mss",
+      "full": "meishan"
+    },
+    {
+      "code": "441400",
+      "name": "梅州",
+      "key": "M",
+      "first": "mzs",
+      "full": "meizhou"
+    },
+    {
+      "code": "510700",
+      "name": "绵阳",
+      "key": "M",
+      "first": "mys",
+      "full": "mianyang"
+    },
+    {
+      "code": "231000",
+      "name": "牡丹江",
+      "key": "M",
+      "first": "mdjs",
+      "full": "mudanjiang"
+    },
+    {
+      "code": "360100",
+      "name": "南昌",
+      "key": "N",
+      "first": "ncs",
+      "full": "nanchang"
+    },
+    {
+      "code": "511300",
+      "name": "南充",
+      "key": "N",
+      "first": "ncs",
+      "full": "nanchong"
+    },
+    {
+      "code": "320100",
+      "name": "南京",
+      "key": "N",
+      "first": "njs",
+      "full": "nanjing"
+    },
+    {
+      "code": "450100",
+      "name": "南宁",
+      "key": "N",
+      "first": "nns",
+      "full": "nanning"
+    },
+    {
+      "code": "350700",
+      "name": "南平",
+      "key": "N",
+      "first": "nps",
+      "full": "nanping"
+    },
+    {
+      "code": "320600",
+      "name": "南通",
+      "key": "N",
+      "first": "nts",
+      "full": "nantong"
+    },
+    {
+      "code": "411300",
+      "name": "南阳",
+      "key": "N",
+      "first": "nys",
+      "full": "nanyang"
+    },
+    {
+      "code": "542400",
+      "name": "那曲地区",
+      "key": "N",
+      "first": "nqdq",
+      "full": "naqudiqu"
+    },
+    {
+      "code": "511000",
+      "name": "内江",
+      "key": "N",
+      "first": "njs",
+      "full": "neijiang"
+    },
+    {
+      "code": "330200",
+      "name": "宁波",
+      "key": "N",
+      "first": "nbs",
+      "full": "ningbo"
+    },
+    {
+      "code": "350900",
+      "name": "宁德",
+      "key": "N",
+      "first": "nds",
+      "full": "ningde"
+    },
+    {
+      "code": "533300",
+      "name": "怒江傈僳族自治州",
+      "key": "N",
+      "first": "njlszzzz",
+      "full": "nujianglisuzuzizhizhou"
+    },
+    {
+      "code": "211100",
+      "name": "盘锦",
+      "key": "P",
+      "first": "pjs",
+      "full": "panjin"
+    },
+    {
+      "code": "510400",
+      "name": "攀枝花",
+      "key": "P",
+      "first": "pzhs",
+      "full": "panzhihua"
+    },
+    {
+      "code": "410400",
+      "name": "平顶山",
+      "key": "P",
+      "first": "pdss",
+      "full": "pingdingshan"
+    },
+    {
+      "code": "620800",
+      "name": "平凉",
+      "key": "P",
+      "first": "pls",
+      "full": "pingliang"
+    },
+    {
+      "code": "360300",
+      "name": "萍乡",
+      "key": "P",
+      "first": "pxs",
+      "full": "pingxiang"
+    },
+    {
+      "code": "350300",
+      "name": "莆田",
+      "key": "P",
+      "first": "pts",
+      "full": "putian"
+    },
+    {
+      "code": "410900",
+      "name": "濮阳",
+      "key": "P",
+      "first": "pys",
+      "full": "puyang"
+    },
+    {
+      "code": "522600",
+      "name": "黔东南苗族侗族自治州",
+      "key": "Q",
+      "first": "qdnmzdzzzz",
+      "full": "qiandongnanmiaozudongzuzizhizhou"
+    },
+    {
+      "code": "522700",
+      "name": "黔南布依族苗族自治州",
+      "key": "Q",
+      "first": "qnbyzmzzzz",
+      "full": "qiannanbuyizumiaozuzizhizhou"
+    },
+    {
+      "code": "522300",
+      "name": "黔西南布依族苗族自治州",
+      "key": "Q",
+      "first": "qxnbyzmzzzz",
+      "full": "qianxinanbuyizumiaozuzizhizhou"
+    },
+    {
+      "code": "370200",
+      "name": "青岛",
+      "key": "Q",
+      "first": "qds",
+      "full": "qingdao"
+    },
+    {
+      "code": "621000",
+      "name": "庆阳",
+      "key": "Q",
+      "first": "qys",
+      "full": "qingyang"
+    },
+    {
+      "code": "441800",
+      "name": "清远",
+      "key": "Q",
+      "first": "qys",
+      "full": "qingyuan"
+    },
+    {
+      "code": "130300",
+      "name": "秦皇岛",
+      "key": "Q",
+      "first": "qhds",
+      "full": "qinhuangdao"
+    },
+    {
+      "code": "450700",
+      "name": "钦州",
+      "key": "Q",
+      "first": "qzs",
+      "full": "qinzhou"
+    },
+    {
+      "code": "230200",
+      "name": "齐齐哈尔",
+      "key": "Q",
+      "first": "qqhes",
+      "full": "qiqihaer"
+    },
+    {
+      "code": "230900",
+      "name": "七台河",
+      "key": "Q",
+      "first": "qths",
+      "full": "qitaihe"
+    },
+    {
+      "code": "350500",
+      "name": "泉州",
+      "key": "Q",
+      "first": "qzs",
+      "full": "quanzhou"
+    },
+    {
+      "code": "530300",
+      "name": "曲靖",
+      "key": "Q",
+      "first": "qjs",
+      "full": "qujing"
+    },
+    {
+      "code": "330800",
+      "name": "衢州",
+      "key": "Q",
+      "first": "qzs",
+      "full": "quzhou"
+    },
+    {
+      "code": "542300",
+      "name": "日喀则地区",
+      "key": "R",
+      "first": "rkzdq",
+      "full": "rikazediqu"
+    },
+    {
+      "code": "371100",
+      "name": "日照",
+      "key": "R",
+      "first": "rzs",
+      "full": "rizhao"
+    },
+    {
+      "code": "411200",
+      "name": "三门峡",
+      "key": "S",
+      "first": "smxs",
+      "full": "sanmenxia"
+    },
+    {
+      "code": "350400",
+      "name": "三明",
+      "key": "S",
+      "first": "sms",
+      "full": "sanming"
+    },
+    {
+      "code": "460200",
+      "name": "三亚",
+      "key": "S",
+      "first": "sys",
+      "full": "sanya"
+    },
+    {
+      "code": "310100",
+      "name": "上海",
+      "key": "S",
+      "first": "shs",
+      "full": "shanghai"
+    },
+    {
+      "code": "611000",
+      "name": "商洛",
+      "key": "S",
+      "first": "sls",
+      "full": "shangluo"
+    },
+    {
+      "code": "411400",
+      "name": "商丘",
+      "key": "S",
+      "first": "sqs",
+      "full": "shangqiu"
+    },
+    {
+      "code": "361100",
+      "name": "上饶",
+      "key": "S",
+      "first": "srs",
+      "full": "shangrao"
+    },
+    {
+      "code": "542200",
+      "name": "山南地区",
+      "key": "S",
+      "first": "sndq",
+      "full": "shannandiqu"
+    },
+    {
+      "code": "440500",
+      "name": "汕头",
+      "key": "S",
+      "first": "sts",
+      "full": "shantou"
+    },
+    {
+      "code": "441500",
+      "name": "汕尾",
+      "key": "S",
+      "first": "sws",
+      "full": "shanwei"
+    },
+    {
+      "code": "440200",
+      "name": "韶关",
+      "key": "S",
+      "first": "sgs",
+      "full": "shaoguan"
+    },
+    {
+      "code": "330600",
+      "name": "绍兴",
+      "key": "S",
+      "first": "sxs",
+      "full": "shaoxing"
+    },
+    {
+      "code": "430500",
+      "name": "邵阳",
+      "key": "S",
+      "first": "sys",
+      "full": "shaoyang"
+    },
+    {
+      "code": "210100",
+      "name": "沈阳",
+      "key": "S",
+      "first": "sys",
+      "full": "shenyang"
+    },
+    {
+      "code": "440300",
+      "name": "深圳",
+      "key": "S",
+      "first": "szs",
+      "full": "shenzuo"
+    },
+    {
+      "code": "130100",
+      "name": "石家庄",
+      "key": "S",
+      "first": "sjzs",
+      "full": "shijiazhuang"
+    },
+    {
+      "code": "420300",
+      "name": "十堰",
+      "key": "S",
+      "first": "sys",
+      "full": "shiyan"
+    },
+    {
+      "code": "640200",
+      "name": "石嘴山",
+      "key": "S",
+      "first": "szss",
+      "full": "shizuishan"
+    },
+    {
+      "code": "230500",
+      "name": "双鸭山",
+      "key": "S",
+      "first": "syss",
+      "full": "shuangyashan"
+    },
+    {
+      "code": "140600",
+      "name": "朔州",
+      "key": "S",
+      "first": "szs",
+      "full": "shuozhou"
+    },
+    {
+      "code": "530800",
+      "name": "思茅",
+      "key": "S",
+      "first": "sms",
+      "full": "simao"
+    },
+    {
+      "code": "220300",
+      "name": "四平",
+      "key": "S",
+      "first": "sps",
+      "full": "siping"
+    },
+    {
+      "code": "220700",
+      "name": "松原",
+      "key": "S",
+      "first": "sys",
+      "full": "songyuan"
+    },
+    {
+      "code": "231200",
+      "name": "绥化",
+      "key": "S",
+      "first": "shs",
+      "full": "suihua"
+    },
+    {
+      "code": "510900",
+      "name": "遂宁",
+      "key": "S",
+      "first": "sns",
+      "full": "suining"
+    },
+    {
+      "code": "421300",
+      "name": "随州",
+      "key": "S",
+      "first": "szs",
+      "full": "suizhou"
+    },
+    {
+      "code": "321300",
+      "name": "宿迁",
+      "key": "S",
+      "first": "sqs",
+      "full": "suqian"
+    },
+    {
+      "code": "320500",
+      "name": "苏州",
+      "key": "S",
+      "first": "szs",
+      "full": "suzhou"
+    },
+    {
+      "code": "341300",
+      "name": "宿州",
+      "key": "S",
+      "first": "szs",
+      "full": "suzhou"
+    },
+    {
+      "code": "654200",
+      "name": "塔城地区",
+      "key": "T",
+      "first": "tcdq",
+      "full": "tachengdiqu"
+    },
+    {
+      "code": "370900",
+      "name": "泰安",
+      "key": "T",
+      "first": "tas",
+      "full": "taian"
+    },
+    {
+      "code": "710000",
+      "name": "台北",
+      "key": "T",
+      "first": "tbs",
+      "full": "taibei"
+    },
+    {
+      "code": "140100",
+      "name": "太原",
+      "key": "T",
+      "first": "tys",
+      "full": "taiyuan"
+    },
+    {
+      "code": "331000",
+      "name": "台州",
+      "key": "T",
+      "first": "tzs",
+      "full": "taizhou"
+    },
+    {
+      "code": "321200",
+      "name": "泰州",
+      "key": "T",
+      "first": "tzs",
+      "full": "taizhou"
+    },
+    {
+      "code": "130200",
+      "name": "唐山",
+      "key": "T",
+      "first": "tss",
+      "full": "tangshan"
+    },
+    {
+      "code": "120100",
+      "name": "天津",
+      "key": "T",
+      "first": "tjs",
+      "full": "tianjin"
+    },
+    {
+      "code": "620500",
+      "name": "天水",
+      "key": "T",
+      "first": "tss",
+      "full": "tianshui"
+    },
+    {
+      "code": "211200",
+      "name": "铁岭",
+      "key": "T",
+      "first": "tls",
+      "full": "tieling"
+    },
+    {
+      "code": "610200",
+      "name": "铜川",
+      "key": "T",
+      "first": "tcs",
+      "full": "tongchuan"
+    },
+    {
+      "code": "220500",
+      "name": "通化",
+      "key": "T",
+      "first": "ths",
+      "full": "tonghua"
+    },
+    {
+      "code": "150500",
+      "name": "通辽",
+      "key": "T",
+      "first": "tls",
+      "full": "tongliao"
+    },
+    {
+      "code": "340700",
+      "name": "铜陵",
+      "key": "T",
+      "first": "tls",
+      "full": "tongling"
+    },
+    {
+      "code": "522200",
+      "name": "铜仁地区",
+      "key": "T",
+      "first": "trdq",
+      "full": "tongrendiqu"
+    },
+    {
+      "code": "652100",
+      "name": "吐鲁番地区",
+      "key": "T",
+      "first": "tlfdq",
+      "full": "tulufandiqu"
+    },
+    {
+      "code": "370700",
+      "name": "潍坊",
+      "key": "W",
+      "first": "wfs",
+      "full": "weifang"
+    },
+    {
+      "code": "371000",
+      "name": "威海",
+      "key": "W",
+      "first": "whs",
+      "full": "weihai"
+    },
+    {
+      "code": "610500",
+      "name": "渭南",
+      "key": "W",
+      "first": "wns",
+      "full": "weinan"
+    },
+    {
+      "code": "532600",
+      "name": "文山壮族苗族自治州",
+      "key": "W",
+      "first": "wszzmzzzz",
+      "full": "wenshanzhuangzumiaozuzizhizhou"
+    },
+    {
+      "code": "330300",
+      "name": "温州",
+      "key": "W",
+      "first": "wzs",
+      "full": "wenzhou"
+    },
+    {
+      "code": "150300",
+      "name": "乌海",
+      "key": "W",
+      "first": "whs",
+      "full": "wuhai"
+    },
+    {
+      "code": "420100",
+      "name": "武汉",
+      "key": "W",
+      "first": "whs",
+      "full": "wuhan"
+    },
+    {
+      "code": "340200",
+      "name": "芜湖",
+      "key": "W",
+      "first": "whs",
+      "full": "wuhu"
+    },
+    {
+      "code": "150900",
+      "name": "乌兰察布",
+      "key": "W",
+      "first": "wlcbs",
+      "full": "wulanchabu"
+    },
+    {
+      "code": "650100",
+      "name": "乌鲁木齐",
+      "key": "W",
+      "first": "wlmqs",
+      "full": "wulumuqi"
+    },
+    {
+      "code": "620600",
+      "name": "武威",
+      "key": "W",
+      "first": "wws",
+      "full": "wuwei"
+    },
+    {
+      "code": "320200",
+      "name": "无锡",
+      "key": "W",
+      "first": "wxs",
+      "full": "wuxi"
+    },
+    {
+      "code": "640300",
+      "name": "吴忠",
+      "key": "W",
+      "first": "wzs",
+      "full": "wuzhong"
+    },
+    {
+      "code": "450400",
+      "name": "梧州",
+      "key": "W",
+      "first": "wzs",
+      "full": "wuzhou"
+    },
+    {
+      "code": "350200",
+      "name": "厦门",
+      "key": "X",
+      "first": "xms",
+      "full": "xiamen"
+    },
+    {
+      "code": "420600",
+      "name": "襄樊",
+      "key": "X",
+      "first": "xfs",
+      "full": "xiangfan"
+    },
+    {
+      "code": "810000",
+      "name": "香港",
+      "key": "X",
+      "first": "xg",
+      "full": "xianggang"
+    },
+    {
+      "code": "430300",
+      "name": "湘潭",
+      "key": "X",
+      "first": "xts",
+      "full": "xiangtan"
+    },
+    {
+      "code": "433100",
+      "name": "湘西土家族苗族自治州",
+      "key": "X",
+      "first": "xxtjzmzzzz",
+      "full": "xiangxitujiazumiaozuzizhizhou"
+    },
+    {
+      "code": "421200",
+      "name": "咸宁",
+      "key": "X",
+      "first": "xns",
+      "full": "xianning"
+    },
+    {
+      "code": "610100",
+      "name": "西安",
+      "key": "X",
+      "first": "xas",
+      "full": "xian"
+    },
+    {
+      "code": "610400",
+      "name": "咸阳",
+      "key": "X",
+      "first": "xys",
+      "full": "xianyang"
+    },
+    {
+      "code": "420900",
+      "name": "孝感",
+      "key": "X",
+      "first": "xgs",
+      "full": "xiaogan"
+    },
+    {
+      "code": "152500",
+      "name": "锡林郭勒盟",
+      "key": "X",
+      "first": "xlglm",
+      "full": "xilinguolemeng"
+    },
+    {
+      "code": "152200",
+      "name": "兴安盟",
+      "key": "X",
+      "first": "xam",
+      "full": "xinganmeng"
+    },
+    {
+      "code": "130500",
+      "name": "邢台",
+      "key": "X",
+      "first": "xts",
+      "full": "xingtai"
+    },
+    {
+      "code": "630100",
+      "name": "西宁",
+      "key": "X",
+      "first": "xns",
+      "full": "xining"
+    },
+    {
+      "code": "410700",
+      "name": "新乡",
+      "key": "X",
+      "first": "xxs",
+      "full": "xinxiang"
+    },
+    {
+      "code": "411500",
+      "name": "信阳",
+      "key": "X",
+      "first": "xys",
+      "full": "xinyang"
+    },
+    {
+      "code": "360500",
+      "name": "新余",
+      "key": "X",
+      "first": "xys",
+      "full": "xinyu"
+    },
+    {
+      "code": "140900",
+      "name": "忻州",
+      "key": "X",
+      "first": "xzs",
+      "full": "xinzhou"
+    },
+    {
+      "code": "532800",
+      "name": "西双版纳傣族自治州",
+      "key": "X",
+      "first": "xsbndzzzz",
+      "full": "xishuangbannadaizuzizhizhou"
+    },
+    {
+      "code": "341800",
+      "name": "宣城",
+      "key": "X",
+      "first": "xcs",
+      "full": "xuancheng"
+    },
+    {
+      "code": "411000",
+      "name": "许昌",
+      "key": "X",
+      "first": "xcs",
+      "full": "xuchang"
+    },
+    {
+      "code": "320300",
+      "name": "徐州",
+      "key": "X",
+      "first": "xzs",
+      "full": "xuzhou"
+    },
+    {
+      "code": "511800",
+      "name": "雅安",
+      "key": "Y",
+      "first": "yas",
+      "full": "yaan"
+    },
+    {
+      "code": "610600",
+      "name": "延安",
+      "key": "Y",
+      "first": "yas",
+      "full": "yanan"
+    },
+    {
+      "code": "222400",
+      "name": "延边朝鲜族自治州",
+      "key": "Y",
+      "first": "ybcxzzzz",
+      "full": "yanbianchaoxianzuzizhizhou"
+    },
+    {
+      "code": "320900",
+      "name": "盐城",
+      "key": "Y",
+      "first": "ycs",
+      "full": "yancheng"
+    },
+    {
+      "code": "441700",
+      "name": "阳江",
+      "key": "Y",
+      "first": "yjs",
+      "full": "yangjiang"
+    },
+    {
+      "code": "140300",
+      "name": "阳泉",
+      "key": "Y",
+      "first": "yqs",
+      "full": "yangquan"
+    },
+    {
+      "code": "321000",
+      "name": "扬州",
+      "key": "Y",
+      "first": "yzs",
+      "full": "yangzhou"
+    },
+    {
+      "code": "370600",
+      "name": "烟台",
+      "key": "Y",
+      "first": "yts",
+      "full": "yantai"
+    },
+    {
+      "code": "511500",
+      "name": "宜宾",
+      "key": "Y",
+      "first": "ybs",
+      "full": "yibin"
+    },
+    {
+      "code": "420500",
+      "name": "宜昌",
+      "key": "Y",
+      "first": "ycs",
+      "full": "yichang"
+    },
+    {
+      "code": "230700",
+      "name": "伊春",
+      "key": "Y",
+      "first": "ycs",
+      "full": "yichun"
+    },
+    {
+      "code": "360900",
+      "name": "宜春",
+      "key": "Y",
+      "first": "ycs",
+      "full": "yichun"
+    },
+    {
+      "code": "654000",
+      "name": "伊犁哈萨克自治州",
+      "key": "Y",
+      "first": "ylhskzzz",
+      "full": "yilihasakezizhizhou"
+    },
+    {
+      "code": "640100",
+      "name": "银川",
+      "key": "Y",
+      "first": "ycs",
+      "full": "yinchuan"
+    },
+    {
+      "code": "210800",
+      "name": "营口",
+      "key": "Y",
+      "first": "yks",
+      "full": "yingkou"
+    },
+    {
+      "code": "360600",
+      "name": "鹰潭",
+      "key": "Y",
+      "first": "yts",
+      "full": "yingtan"
+    },
+    {
+      "code": "430900",
+      "name": "益阳",
+      "key": "Y",
+      "first": "yys",
+      "full": "yiyang"
+    },
+    {
+      "code": "431100",
+      "name": "永州",
+      "key": "Y",
+      "first": "yzs",
+      "full": "yongzhou"
+    },
+    {
+      "code": "430600",
+      "name": "岳阳",
+      "key": "Y",
+      "first": "yys",
+      "full": "yueyang"
+    },
+    {
+      "code": "450900",
+      "name": "玉林",
+      "key": "Y",
+      "first": "yls",
+      "full": "yulin"
+    },
+    {
+      "code": "610800",
+      "name": "榆林",
+      "key": "Y",
+      "first": "yls",
+      "full": "yulin"
+    },
+    {
+      "code": "140800",
+      "name": "运城",
+      "key": "Y",
+      "first": "ycs",
+      "full": "yuncheng"
+    },
+    {
+      "code": "445300",
+      "name": "云浮",
+      "key": "Y",
+      "first": "yfs",
+      "full": "yunfu"
+    },
+    {
+      "code": "632700",
+      "name": "玉树藏族自治州",
+      "key": "Y",
+      "first": "yszzzzz",
+      "full": "yushuzangzuzizhizhou"
+    },
+    {
+      "code": "530400",
+      "name": "玉溪",
+      "key": "Y",
+      "first": "yxs",
+      "full": "yuxi"
+    },
+    {
+      "code": "370400",
+      "name": "枣庄",
+      "key": "Z",
+      "first": "zzs",
+      "full": "zaozhuang"
+    },
+    {
+      "code": "430800",
+      "name": "张家界",
+      "key": "Z",
+      "first": "zjjs",
+      "full": "zhangjiajie"
+    },
+    {
+      "code": "130700",
+      "name": "张家口",
+      "key": "Z",
+      "first": "zjks",
+      "full": "zhangjiakou"
+    },
+    {
+      "code": "620700",
+      "name": "张掖",
+      "key": "Z",
+      "first": "zys",
+      "full": "zhangye"
+    },
+    {
+      "code": "350600",
+      "name": "漳州",
+      "key": "Z",
+      "first": "zzs",
+      "full": "zhangzhou"
+    },
+    {
+      "code": "440800",
+      "name": "湛江",
+      "key": "Z",
+      "first": "zjs",
+      "full": "zhanjiang"
+    },
+    {
+      "code": "441200",
+      "name": "肇庆",
+      "key": "Z",
+      "first": "zqs",
+      "full": "zhaoqing"
+    },
+    {
+      "code": "530600",
+      "name": "昭通",
+      "key": "Z",
+      "first": "zts",
+      "full": "zhaotong"
+    },
+    {
+      "code": "410100",
+      "name": "郑州",
+      "key": "Z",
+      "first": "zzs",
+      "full": "zhengzhou"
+    },
+    {
+      "code": "321100",
+      "name": "镇江",
+      "key": "Z",
+      "first": "zjs",
+      "full": "zhenjiang"
+    },
+    {
+      "code": "442000",
+      "name": "中山",
+      "key": "Z",
+      "first": "zss",
+      "full": "zhongshan"
+    },
+    {
+      "code": "640500",
+      "name": "中卫",
+      "key": "Z",
+      "first": "zws",
+      "full": "zhongwei"
+    },
+    {
+      "code": "411600",
+      "name": "周口",
+      "key": "Z",
+      "first": "zks",
+      "full": "zhoukou"
+    },
+    {
+      "code": "330900",
+      "name": "舟山",
+      "key": "Z",
+      "first": "zss",
+      "full": "zhoushan"
+    },
+    {
+      "code": "440400",
+      "name": "珠海",
+      "key": "Z",
+      "first": "zhs",
+      "full": "zhuhai"
+    },
+    {
+      "code": "411700",
+      "name": "驻马店",
+      "key": "Z",
+      "first": "zmds",
+      "full": "zhumadian"
+    },
+    {
+      "code": "430200",
+      "name": "株洲",
+      "key": "Z",
+      "first": "zzs",
+      "full": "zhuzhou"
+    },
+    {
+      "code": "370300",
+      "name": "淄博",
+      "key": "Z",
+      "first": "zbs",
+      "full": "zibo"
+    },
+    {
+      "code": "510300",
+      "name": "自贡",
+      "key": "Z",
+      "first": "zgs",
+      "full": "zigong"
+    },
+    {
+      "code": "512000",
+      "name": "资阳",
+      "key": "Z",
+      "first": "zys",
+      "full": "ziyang"
+    },
+    {
+      "code": "520300",
+      "name": "遵义",
+      "key": "Z",
+      "first": "zys",
+      "full": "zunyi"
+    }
+  ]
+}

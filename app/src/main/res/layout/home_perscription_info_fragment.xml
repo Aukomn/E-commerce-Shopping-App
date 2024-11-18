@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/gray_f8"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/ly_title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@color/white"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/iv_goback"
+            android:layout_width="40dp"
+            android:layout_height="48dp"
+            android:layout_marginLeft="10dp"
+            android:scaleType="center"
+            android:src="@mipmap/back_icon"
+            app:tint="@color/color_333333" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:text="处方单信息"
+            android:textColor="#333333"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginRight="8dp"
+        android:background="@drawable/shape_r5_white_fff_null"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/dp_12"
+        android:paddingTop="@dimen/dp_6"
+        android:paddingRight="@dimen/dp_14"
+        android:paddingBottom="@dimen/dp_3">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:paddingRight="@dimen/dp_12"
+                android:text="曾服用过本次开具药品"
+                android:textColor="@color/color_666666"
+                android:textSize="@dimen/sp_14" />
+
+            <RadioGroup
+                android:id="@+id/rg_have_drugs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checkedButton="@+id/rb_personal"
+                android:divider="@drawable/shape_space_horizontal_24dp"
+                android:gravity="center_vertical|right"
+                android:orientation="horizontal"
+                android:paddingRight="@dimen/dp_12"
+                android:showDividers="middle">
+
+                <RadioButton
+                    android:id="@+id/rb_have_drugs_yes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:button="@drawable/tick_selector"
+                    android:paddingLeft="@dimen/dp_6"
+                    android:text="是"
+                    android:textColor="@color/color_666666"
+                    android:textSize="@dimen/sp_13" />
+
+                <RadioButton
+                    android:id="@+id/rb_have_drugs_no"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:button="@drawable/tick_selector"
+                    android:drawablePadding="@dimen/dp_6"
+                    android:paddingLeft="@dimen/dp_6"
+                    android:text="否"
+                    android:textColor="@color/color_666666"
+                    android:textSize="@dimen/sp_13" />
+
+            </RadioGroup>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:paddingRight="@dimen/dp_12"
+                android:text="你是否对该药过敏"
+                android:textColor="@color/color_666666"
+                android:textSize="@dimen/sp_14" />
+
+            <RadioGroup
+                android:id="@+id/rg_drug_allergy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checkedButton="@+id/rb_personal"
+                android:divider="@drawable/shape_space_horizontal_24dp"
+                android:gravity="center_vertical|right"
+                android:orientation="horizontal"
+                android:paddingRight="@dimen/dp_12"
+                android:showDividers="middle">
+
+                <RadioButton
+                    android:id="@+id/rb_drug_allergy_yes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:button="@drawable/tick_selector"
+                    android:paddingLeft="@dimen/dp_6"
+                    android:text="是"
+                    android:textColor="@color/color_666666"
+                    android:textSize="@dimen/sp_13" />
+
+                <RadioButton
+                    android:id="@+id/rb_drug_allergy_no"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:button="@drawable/tick_selector"
+                    android:drawablePadding="@dimen/dp_6"
+                    android:paddingLeft="@dimen/dp_6"
+                    android:text="否"
+                    android:textColor="@color/color_666666"
+                    android:textSize="@dimen/sp_13" />
+
+            </RadioGroup>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:paddingRight="@dimen/dp_12"
+                android:text="有无不良反应"
+                android:textColor="@color/color_666666"
+                android:textSize="@dimen/sp_14" />
+
+            <RadioGroup
+                android:id="@+id/rg_adverse_reactions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checkedButton="@+id/rb_personal"
+                android:divider="@drawable/shape_space_horizontal_24dp"
+                android:gravity="center_vertical|right"
+                android:orientation="horizontal"
+                android:paddingRight="@dimen/dp_12"
+                android:showDividers="middle">
+
+                <RadioButton
+                    android:id="@+id/rb_adverse_reactions_yes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:button="@drawable/tick_selector"
+                    android:paddingLeft="@dimen/dp_6"
+                    android:text="是"
+                    android:textColor="@color/color_666666"
+                    android:textSize="@dimen/sp_13" />
+
+                <RadioButton
+                    android:id="@+id/rb_adverse_reactions_no"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:button="@drawable/tick_selector"
+                    android:drawablePadding="@dimen/dp_6"
+                    android:paddingLeft="@dimen/dp_6"
+                    android:text="否"
+                    android:textColor="@color/color_666666"
+                    android:textSize="@dimen/sp_13" />
+
+            </RadioGroup>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginRight="8dp"
+        android:background="@drawable/shape_r5_white_fff_null"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:layout_marginTop="13dp"
+            android:text="请上传用药人处方凭证"
+            android:textColor="@color/color_666666"
+            android:textSize="@dimen/sp_14" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:layout_marginTop="11dp"
+            android:text="请上传线下就诊的历史处方"
+            android:textColor="@color/color_cccccc"
+            android:textSize="@dimen/sp_10" />
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="23dp"
+            android:layout_marginBottom="@dimen/dp_14"
+            android:orientation="horizontal">
+
+            <com.makeramen.roundedimageview.RoundedImageView
+                android:id="@+id/iv_add_img"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_12"
+                android:src="@mipmap/icon_take_up"
+                app:riv_corner_radius="@dimen/dp_5"
+                app:riv_oval="false" />
+
+            <ImageView
+                android:id="@+id/iv_delete_img"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_marginBottom="@dimen/dp_12"
+                android:layout_alignRight="@+id/iv_add_img"
+                android:paddingLeft="@dimen/dp_10"
+                android:paddingBottom="@dimen/dp_10"
+                android:src="@mipmap/close_x_circle"
+                android:visibility="gone"
+                tools:visibility="visible"/>
+        </RelativeLayout>
+    </LinearLayout>
+
+    <View style="@style/view_weight_horizontal" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_9"
+            android:orientation="horizontal">
+
+            <CheckBox
+                android:id="@+id/cb_letter_auth"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:button="@drawable/tick_selector"
+                android:padding="2dp"
+                android:textColor="@color/color_666666"
+                android:textSize="@dimen/sp_13" />
+
+            <TextView
+                android:id="@+id/tv_agree"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp_3"
+                android:button="@drawable/tick_selector"
+                android:text="互联网诊疗风险告知及知情同意书"
+                android:textColor="@color/color_666666"
+                android:textSize="@dimen/sp_13" />
+        </LinearLayout>
+
+        <com.yijiago.ecstore.widget.StateButton
+            android:id="@+id/btn_submit"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginLeft="@dimen/dp_40"
+            android:layout_marginTop="9dp"
+            android:layout_marginRight="@dimen/dp_40"
+            android:layout_marginBottom="@dimen/dp_8"
+            android:enabled="false"
+            android:minHeight="0dp"
+            android:stateListAnimator="@null"
+            android:text="提交"
+            android:textSize="@dimen/sp_16"
+            app:animationDuration="200"
+            app:normalBackgroundColor="@color/color_bfbfbf"
+            app:normalTextColor="@color/color_white"
+            app:pressedBackgroundColor="@color/card_red_color"
+            app:pressedTextColor="@color/color_white"
+            app:radius="22dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

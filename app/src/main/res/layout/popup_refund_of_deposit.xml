@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:layout_marginLeft="44dp"
+    android:layout_marginRight="44dp"
+    app:cardCornerRadius="@dimen/dp_10">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/dp_5"
+        android:showDividers="middle">
+
+        <ImageView
+            android:id="@+id/iv_type"
+            android:layout_width="@dimen/dp_60"
+            android:layout_height="@dimen/dp_60"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/dp_15"
+            android:paddingBottom="@dimen/dp_15"
+            android:visibility="gone"
+            tools:src="@mipmap/ic_del_shopping_cart_goods"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/shape_separator_horizontal"
+            android:gravity="center"
+            android:paddingStart="@dimen/dp_14"
+            android:paddingEnd="@dimen/dp_14"
+            android:paddingBottom="@dimen/dp_5"
+            android:textColor="#387DF8"
+            android:textSize="18sp"
+            android:visibility="invisible"
+            tools:text="退还成功"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tv_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/shape_separator_horizontal"
+            android:gravity="center"
+            android:maxHeight="195dp"
+            android:paddingStart="@dimen/dp_16"
+            android:paddingTop="@dimen/dp_15"
+            android:paddingEnd="@dimen/dp_16"
+            android:textColor="#222222"
+            android:textSize="18sp"
+            android:visibility="gone"
+            tools:text="确定要删除此商品？"
+            tools:visibility="visible" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginLeft="15dp"
+            android:layout_marginRight="15dp"
+            android:orientation="horizontal"
+            android:paddingTop="39dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:id="@+id/tv_left"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginLeft="8dp"
+                android:layout_marginRight="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/shape_r20_null_gray_999"
+                android:gravity="center"
+                android:textColor="#333333"
+                android:textSize="@dimen/sp_14"
+                android:visibility="gone"
+                tools:text="取消"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/tv_right"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginLeft="8dp"
+                android:layout_marginRight="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_open_partners_apply"
+                android:gravity="center"
+                android:textColor="#ffffff"
+                android:textSize="@dimen/sp_14"
+                android:visibility="gone"
+                tools:text="确定"
+                tools:visibility="visible" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

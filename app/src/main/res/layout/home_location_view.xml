@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="40dp"
+    android:background="#E6F3FE">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="@dimen/dp_12"
+        android:text="开启定位可更准确地查看商品"
+        android:textColor="#111314"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tv_location_open"
+        android:layout_width="60dp"
+        android:layout_height="24dp"
+        android:layout_centerVertical="true"
+        android:layout_marginRight="@dimen/dp_12"
+        android:layout_toLeftOf="@id/location_view_close"
+        android:background="@drawable/shape_34dp_0787f3"
+        android:gravity="center"
+        android:text="去开启"
+        android:textColor="#0787F3"
+        android:textSize="12sp" />
+
+    <ImageView
+        android:id="@+id/location_view_close"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginRight="12dp"
+        android:src="@mipmap/home_location_close_icon" />
+
+</RelativeLayout>

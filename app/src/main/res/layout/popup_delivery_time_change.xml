@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="42dp"
+    android:layout_marginRight="42dp"
+    android:layout_gravity="center"
+    app:cardCornerRadius="@dimen/dp_10">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/dp_5"
+        android:showDividers="middle">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/shape_separator_horizontal"
+            android:gravity="center"
+            android:paddingStart="33dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="33dp"
+            android:paddingBottom="@dimen/dp_10"
+            android:textColor="#cc222222"
+            android:textSize="@dimen/sp_14"
+            android:textStyle="bold"
+            android:text="由于配送信息（时间或地址等）变化，您的配 送时长也发生了变化"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingTop="@dimen/dp_10"
+            android:showDividers="middle">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#222222"
+                android:textSize="@dimen/sp_22"
+                android:text="配送时间变更为"/>
+
+            <TextView
+                android:id="@+id/tv_delivery_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#FF2942"
+                android:textSize="@dimen/sp_22"
+                tools:text="2小时"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="51dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginStart="7dp"
+            android:layout_marginEnd="7dp"
+            android:layout_marginBottom="20dp"
+            android:orientation="horizontal"
+            android:paddingTop="18dp">
+
+            <TextView
+                android:id="@+id/tv_right"
+                android:layout_width="98dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/shape_r20_red_ff4050_null"
+                android:gravity="center"
+                android:textColor="#ffffff"
+                android:textSize="@dimen/sp_14"
+                android:text="知道了"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

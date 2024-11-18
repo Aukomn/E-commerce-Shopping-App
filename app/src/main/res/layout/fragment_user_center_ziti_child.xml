@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout
+
+        android:id="@+id/ly_pull_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#F8F8F8"
+        android:orientation="vertical"
+        app:srlReboundDuration="600">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rc_order_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+
+    <LinearLayout
+        android:id="@+id/fl_check"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginLeft="@dimen/dp_12"
+        android:layout_marginRight="@dimen/dp_12"
+        android:background="@drawable/shape_r22_red_ff4050_null"
+        android:layout_marginTop="@dimen/dp_10"
+        android:layout_marginBottom="@dimen/dp_10"
+        android:visibility="gone"
+        android:gravity="center">
+
+
+        <TextView
+            android:id="@+id/tv_fl_check"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_gravity="center"
+            android:layout_marginLeft="12dp"
+            android:layout_marginRight="12dp"
+            android:drawableLeft="@mipmap/check_and_scan"
+            android:drawablePadding="@dimen/dp_8"
+            android:gravity="center"
+            android:text="扫描核销"
+            android:duplicateParentState="true"
+            android:textColor="@color/color_white"
+            android:textSize="16dp" />
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/fl_notice_all_holder"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:visibility="gone"
+        android:background="@color/color_white"
+        android:gravity="center">
+
+
+        <ImageView
+            android:id="@+id/image_select_all"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="@dimen/dp_10"
+            android:layout_marginRight="2dp"
+            android:background="@color/transparent"
+            android:paddingLeft="@dimen/dp_5"
+            android:paddingTop="@dimen/dp_10"
+            android:paddingRight="@dimen/dp_5"
+            android:paddingBottom="@dimen/dp_10"
+            android:src="@mipmap/icon_ziti_unselected"
+            android:textColor="#333"
+            android:textSize="13dp" />
+
+
+        <TextView
+            android:id="@+id/tv_select_all"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="2dp"
+            android:background="@color/transparent"
+            android:paddingTop="@dimen/dp_10"
+            android:paddingBottom="@dimen/dp_10"
+            android:text="全选"
+            android:layout_weight="0.5"
+            android:textColor="#333"
+            android:textSize="13dp" />
+
+
+        <TextView
+            android:id="@+id/tv_notice_all_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:layout_marginLeft="12dp"
+            android:background="@drawable/shape_r22_red_ff8b4b_null"
+            android:gravity="center"
+            android:text="取消选择"
+            android:layout_weight="1"
+            android:textColor="@color/color_white"
+            android:textSize="16dp" />
+
+
+
+        <TextView
+            android:id="@+id/tv_notice_all"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:layout_marginRight="12dp"
+            android:layout_weight="1"
+            android:background="@drawable/shape_r22_red_ff4050_nul_checkl"
+            android:gravity="center"
+            android:text="批量通知"
+            android:textColor="@color/color_white"
+            android:textSize="16dp" />
+    </LinearLayout>
+</LinearLayout>

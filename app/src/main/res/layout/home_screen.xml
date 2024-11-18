@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.yijiago.ecstore.platform.search.widget.ScreenFragment xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/color_white"
+    android:divider="@drawable/shape_separator_horizontal"
+    android:orientation="vertical"
+    android:showDividers="beginning|middle|end">
+
+    <LinearLayout
+        android:id="@+id/sort_container"
+        android:layout_width="match_parent"
+        android:layout_height="35dp">
+
+        <!--<TextView
+            android:id="@+id/sort_default"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="综合"
+            android:textColor="@color/color_ff101b"
+            android:textSize="13sp" />-->
+
+        <FrameLayout
+            android:id="@+id/default_container"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center">
+
+            <TextView
+                android:id="@+id/sort_all"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawablePadding="3dp"
+                android:text="综合"
+                android:textColor="@color/color_333333"
+                android:textSize="13sp" />
+
+            <ImageView
+                android:id="@+id/iv_all_class_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:src="@mipmap/ic_arrow_down" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/category"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="品类"
+            android:textColor="#666666"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/distance"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="距离"
+            android:textColor="#666666"
+            android:textSize="13sp" />
+
+
+        <FrameLayout
+            android:id="@+id/price_container"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/sort_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableRight="@mipmap/shop_goods_switch"
+                android:drawablePadding="3dp"
+                android:text="店铺"
+                android:textColor="@color/color_333333"
+                android:textSize="13sp" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/screen_container"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/sort_screen"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableRight="@mipmap/screen_unchecked_icon"
+                android:drawablePadding="3dp"
+                android:text="筛选"
+                android:textColor="@color/color_333333"
+                android:textSize="13sp" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+</com.yijiago.ecstore.platform.search.widget.ScreenFragment>

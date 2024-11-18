@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_f6f7fb_top_r12"
+    android:orientation="vertical"
+    android:showDividers="middle"
+    tools:layout_gravity="bottom">
+
+    <RelativeLayout
+        android:id="@+id/ly_title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="69dp">
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="详细信息"
+            android:textColor="#000333"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/iv_close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="12dp"
+            android:text="关闭"
+            android:textColor="#000333"
+            android:textStyle="bold" />
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        android:background="@drawable/bg_ffffff_top_r12"
+        android:orientation="vertical">
+
+        <com.flyco.tablayout.CommonTabLayout
+            android:id="@+id/ly_tab_bar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_48"
+            android:paddingLeft="@dimen/dp_12"
+            android:paddingRight="@dimen/dp_12"
+            app:tl_divider_color="@color/color_e8e8e8"
+            app:tl_divider_padding="@dimen/dp_12"
+            app:tl_divider_width="@dimen/dp_1_half"
+            app:tl_iconVisible="false"
+            app:tl_indicator_bounce_enable="false"
+            app:tl_indicator_color="@color/color_ff101b"
+            app:tl_indicator_corner_radius="@dimen/dp_1"
+            app:tl_indicator_gravity="BOTTOM"
+            app:tl_indicator_height="@dimen/dp_2"
+            app:tl_indicator_style="NORMAL"
+            app:tl_indicator_width="20dp"
+            app:tl_tab_space_equal="false"
+            app:tl_textSelectColor="@color/color_ff101b"
+            app:tl_textUnselectColor="@color/color_333333"
+            app:tl_textsize="@dimen/sp_14" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="47dp">
+
+                <ImageView
+                    android:id="@+id/iv_goods"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="9dp"
+                    android:scaleType="fitXY"
+                    android:src="@mipmap/app_icon"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <TextView
+                    android:id="@+id/tv_express_company"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="8dp"
+                    android:layout_toRightOf="@id/iv_goods"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="顺丰快递" />
+
+                <TextView
+                    android:id="@+id/tv_express_no"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="14dp"
+                    android:layout_toRightOf="@id/tv_express_company"
+                    android:textColor="@color/color_666666"
+                    android:textSize="10sp"
+                    tools:text="397492759237498" />
+
+                <TextView
+                    android:id="@+id/iv_contact_merchant"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginRight="15dp"
+                    android:text="联系商家"
+                    android:textColor="#ff000000" />
+
+            </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#0D000000" />
+
+        </LinearLayout>
+
+        <com.yijiago.ecstore.widget.view.MaxHeightRecyclerView
+            android:id="@+id/rv_logistics_track"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/color_white"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:maxHeight="469dp"
+            tools:itemCount="20"
+            tools:listitem="@layout/popup_logistics_track_list_item_new" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#0D000000" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="63dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="12dp"
+                    android:background="@drawable/bg_73ff2942_r12"
+                    android:gravity="center"
+                    android:text="收"
+                    android:textColor="#FF2942"
+                    android:textSize="10dp" />
+
+                <TextView
+                    android:id="@+id/tv_consignee_information"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="6dp"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="T先生，153****1234，江西省 九江市 濂溪区 xxx街道 xxx 路，xxxxxx2楼" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

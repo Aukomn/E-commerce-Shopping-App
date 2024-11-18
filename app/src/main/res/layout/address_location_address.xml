@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_nearby_addresses"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:visibility="gone"
+    android:layout_marginTop="8dp"
+    android:layout_marginLeft="@dimen/dp_12"
+    android:layout_marginRight="@dimen/dp_12"
+    android:background="@drawable/bg_ffffff_r12"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    tools:visibility="visible">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="20dp"
+            android:layout_marginLeft="12dp"
+            android:text="附近地址"
+            android:textColor="#ff5c6163"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tv_load_location"
+            android:layout_width="72dp"
+            android:layout_height="24dp"
+            android:layout_alignParentRight="true"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/shape_r20_0787f3"
+            android:gravity="center"
+            android:text="重新定位"
+            android:textColor="#ff0787f3"
+            android:textSize="12sp" />
+
+    </RelativeLayout>
+
+    <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+        android:id="@+id/rv_location_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/address_location_address_item" />
+
+</LinearLayout>

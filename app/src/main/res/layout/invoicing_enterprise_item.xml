@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/ll_enterprise"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:layout_marginTop="12.5dp"
+            android:gravity="center"
+            android:text="公司名称"
+            android:textColor="#222222"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/et_company"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="40dp"
+            android:layout_marginTop="12.5dp"
+            android:layout_marginRight="15dp"
+            android:layout_marginBottom="12.5dp"
+            android:background="@null"
+            android:ellipsize="end"
+            android:hint="填写公司名称"
+            android:maxLength="100"
+            android:maxLines="3"
+            android:textColor="#222222"
+            android:textColorHint="#4D222222"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:layout_marginTop="12.5dp"
+            android:gravity="center"
+            android:text="公司税号"
+            android:textColor="#222222"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/et_duty_paragraph"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="40dp"
+            android:layout_marginTop="12.5dp"
+            android:layout_marginRight="15dp"
+            android:layout_marginBottom="12.5dp"
+            android:background="@null"
+            android:ellipsize="end"
+            android:hint="填写公司税号"
+            android:maxLength="20"
+            android:maxLines="2"
+            android:textColor="#222222"
+            android:textColorHint="#4D222222"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_expand"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginTop="12.5dp"
+                android:gravity="center"
+                android:text="公司地址"
+                android:textColor="#222222"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/et_address"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="40dp"
+                android:layout_marginTop="12.5dp"
+                android:layout_marginRight="15dp"
+                android:layout_marginBottom="12.5dp"
+                android:background="@null"
+                android:ellipsize="end"
+                android:hint="填写公司地址"
+                android:maxLength="80"
+                android:maxLines="3"
+                android:textColor="#222222"
+                android:textColorHint="#4D222222"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginTop="12.5dp"
+                android:gravity="center"
+                android:text="公司电话"
+                android:textColor="#222222"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/et_buyer_tel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="40dp"
+                android:layout_marginTop="12.5dp"
+                android:layout_marginRight="15dp"
+                android:layout_marginBottom="12.5dp"
+                android:background="@null"
+                android:ellipsize="end"
+                android:hint="填写公司电话"
+                android:maxLength="50"
+                android:maxLines="3"
+                android:textColor="#222222"
+                android:textColorHint="#4D222222"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginTop="12.5dp"
+                android:gravity="center"
+                android:text="开户行及\n账号"
+                android:textColor="#222222"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/et_bank_of_deposit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="37dp"
+                android:layout_marginTop="12.5dp"
+                android:layout_marginRight="15dp"
+                android:layout_marginBottom="12.5dp"
+                android:background="@null"
+                android:ellipsize="end"
+                android:hint="填写开户行及账号"
+                android:maxLength="100"
+                android:maxLines="3"
+                android:textColor="#222222"
+                android:textColorHint="#4D222222"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <RelativeLayout
+        android:id="@+id/rl_more"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_more"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginLeft="12dp"
+            android:gravity="center"
+            android:text="更多内容"
+            android:textColor="#222222"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tv_more_info"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginLeft="40dp"
+            android:layout_marginRight="15dp"
+            android:layout_toRightOf="@id/tv_more"
+            android:background="@null"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:text="填写地址、电话等（非必填）"
+            android:textColor="#4D222222"
+            android:textSize="14sp" />
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_alignParentRight="true"
+            android:layout_marginRight="@dimen/dp_12">
+
+            <ImageView
+                android:id="@+id/iv_more"
+                android:layout_marginRight="14dp"
+                android:src="@mipmap/ic_arrow_up"
+                android:layout_gravity="center_vertical"
+                android:layout_width="12dp"
+                android:layout_height="12dp"/>
+
+        </FrameLayout>
+    </RelativeLayout>
+
+</LinearLayout>

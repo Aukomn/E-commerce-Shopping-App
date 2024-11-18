@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ly_item"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dp_50"
+    android:background="@color/color_white"
+    android:orientation="vertical"
+    android:paddingLeft="@dimen/dp_16">
+
+    <ImageView
+        android:id="@+id/iv_logo"
+        android:layout_width="@dimen/dp_30"
+        android:layout_height="@dimen/dp_30"
+        android:layout_centerVertical="true"
+        android:layout_marginRight="@dimen/dp_12"
+        android:scaleType="fitCenter"
+        tools:src="@mipmap/app_icon" />
+
+    <ImageView
+        android:id="@+id/cb_item_choice"
+        android:layout_width="80dp"
+        android:layout_height="match_parent"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:src="@mipmap/tick_n"
+        android:clickable="false"
+        android:scaleType="center"
+        android:paddingLeft="62dp"
+        android:paddingRight="@dimen/dp_16"
+        tools:text=" " />
+
+    <TextView
+        android:id="@+id/tv_channel_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@+id/iv_logo"
+        android:layout_toRightOf="@+id/iv_logo"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/color_333333"
+        android:textSize="@dimen/sp_13"
+        tools:text="电子购物卡" />
+
+    <RelativeLayout
+        android:id="@+id/ly_recharge_tips"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="-120dp"
+        android:layout_toRightOf="@id/tv_channel_name"
+        android:paddingLeft="120dp"
+        android:paddingRight="@dimen/dp_24">
+
+        <TextView
+            android:id="@+id/tv_tips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="2dp"
+            android:layout_marginTop="5dp"
+            android:background="@mipmap/bubble_red"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:paddingBottom="2dp"
+            android:text="点击可充值"
+            android:textColor="@color/color_white"
+            android:textSize="@dimen/sp_8" />
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/tv_balance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBottom="@+id/iv_logo"
+        android:layout_toRightOf="@+id/iv_logo"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:paddingRight="@dimen/dp_20"
+        android:text="余额￥ 0.00"
+        android:textColor="@color/color_666666"
+        android:textSize="@dimen/sp_11" />
+
+    <TextView
+        android:id="@+id/tv_available_money"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBottom="@+id/iv_logo"
+        android:layout_toRightOf="@+id/tv_balance"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="可使用￥ 0.00"
+        android:textColor="@color/color_666666"
+        android:textSize="@dimen/sp_11" />
+
+</RelativeLayout>

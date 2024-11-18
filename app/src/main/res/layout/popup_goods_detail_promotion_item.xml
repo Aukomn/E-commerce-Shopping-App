@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:paddingLeft="@dimen/dp_12"
+    android:paddingRight="@dimen/dp_12">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="20dp">
+
+<!--        <androidx.recyclerview.widget.RecyclerView-->
+<!--            android:id="@+id/recycler_view_tag"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="match_parent"-->
+<!--            android:layout_alignParentLeft="true"-->
+<!--            android:layout_marginRight="@dimen/dp_8"-->
+<!--            android:layout_toLeftOf="@+id/iv_right_arrow"-->
+<!--            android:orientation="horizontal"-->
+<!--            tools:itemCount="2"-->
+<!--            tools:listitem="@layout/popup_goods_detail_promotion_tag_item" />-->
+        <com.yijiago.ecstore.platform.search.widget.CouponView
+            android:id="@+id/tv_promotions_offer"
+            android:layout_width="wrap_content"
+            android:layout_height="17dp"
+            android:layout_centerVertical="true"
+            />
+
+        <ImageView
+            android:id="@+id/iv_right_arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="8dp"
+            android:src="@mipmap/arrow_dark_big" />
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/tv_promotion_name"
+        style="@style/txt_style_13_33"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_8"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textSize="12sp"
+        tools:text="第2件原价第2件原价第2件原价第2件原价第2件原价第2件原价第2件原价第2件原价第2件原价" />
+</LinearLayout>

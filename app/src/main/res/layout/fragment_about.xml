@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+    <LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#fff3f5f6"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:id="@+id/ly_title_bar"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_goback"
+                android:layout_width="@dimen/dp_40"
+                android:layout_height="@dimen/dp_48"
+                android:layout_alignParentLeft="true"
+                android:scaleType="centerInside"
+                android:src="@mipmap/back_icon"
+                app:tint="@color/main_tv_color" />
+
+            <TextView
+                android:id="@+id/login"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="10dp"
+                android:text="关于"
+                android:textColor="@color/main_tv_color"
+                android:textSize="18sp" />
+        </RelativeLayout>
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_marginHorizontal="@dimen/dp_8"
+            android:layout_marginTop="@dimen/dp_4"
+            android:background="@drawable/shape_12dp_solid_white"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:id="@+id/rel1"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_52">
+
+                <TextView
+                    android:textSize="14sp"
+                    android:layout_marginLeft="@dimen/dp_12"
+                    android:layout_centerVertical="true"
+                    android:textColor="@color/color_323638"
+                    android:text="个性化推荐"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:layout_marginRight="@dimen/dp_12"
+                    android:layout_centerVertical="true"
+                    android:textColor="@color/main_tv_color"
+                    android:textSize="14sp"
+                    android:text="22.0.206.659 2.30.0 8.0.32"
+                    android:layout_alignParentRight="true"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </RelativeLayout>
+
+            <View
+                android:layout_marginHorizontal="@dimen/dp_12"
+                android:background="@color/divider"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp" />
+
+            <RelativeLayout
+                android:id="@+id/rel2"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_52">
+
+                <TextView
+                    android:layout_centerVertical="true"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_12"
+                    android:text="经营资质"
+                    android:textColor="@color/color_323638"
+                    android:textSize="14sp" />
+
+                <ImageView
+                    android:layout_marginRight="@dimen/dp_12"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentRight="true"
+                    android:src="@drawable/sobot_right_arrow_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </RelativeLayout>
+
+            <View
+                android:layout_marginHorizontal="@dimen/dp_12"
+                android:background="@color/divider"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp" />
+
+            <RelativeLayout
+                android:id="@+id/rel_privacy"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_52">
+
+                <TextView
+                    android:textSize="14sp"
+                    android:layout_marginLeft="@dimen/dp_12"
+                    android:layout_centerVertical="true"
+                    android:textColor="@color/color_323638"
+                    android:text="隐私政策"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <ImageView
+                    android:layout_marginRight="@dimen/dp_12"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentRight="true"
+                    android:src="@drawable/sobot_right_arrow_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </RelativeLayout>
+
+            <View
+                android:layout_marginHorizontal="@dimen/dp_12"
+                android:background="@color/divider"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp" />
+
+            <RelativeLayout
+                android:id="@+id/rel4"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_52">
+
+                <TextView
+                    android:textSize="14sp"
+                    android:layout_marginLeft="@dimen/dp_12"
+                    android:layout_centerVertical="true"
+                    android:textColor="@color/color_323638"
+                    android:text="SDK获取个人信息条款"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <ImageView
+                    android:layout_marginRight="@dimen/dp_12"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentRight="true"
+                    android:src="@drawable/sobot_right_arrow_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </RelativeLayout>
+
+            <View
+                android:layout_marginHorizontal="@dimen/dp_12"
+                android:background="@color/divider"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp" />
+
+            <RelativeLayout
+                android:id="@+id/rel5"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_52">
+
+                <TextView
+                    android:textSize="14sp"
+                    android:layout_marginLeft="@dimen/dp_12"
+                    android:layout_centerVertical="true"
+                    android:textColor="@color/color_323638"
+                    android:text="与第三方共享信息条款"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <ImageView
+                    android:layout_marginRight="@dimen/dp_12"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentRight="true"
+                    android:src="@drawable/sobot_right_arrow_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </RelativeLayout>
+
+            <View
+                android:layout_marginHorizontal="@dimen/dp_12"
+                android:background="@color/divider"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp" />
+
+            <RelativeLayout
+                android:id="@+id/rel6"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_52">
+
+                <TextView
+                    android:textSize="14sp"
+                    android:layout_marginLeft="@dimen/dp_12"
+                    android:layout_centerVertical="true"
+                    android:textColor="@color/color_323638"
+                    android:text="个人信息收集与使用清单"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <ImageView
+                    android:layout_marginRight="@dimen/dp_12"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentRight="true"
+                    android:src="@drawable/sobot_right_arrow_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </RelativeLayout>
+
+            <View
+                android:layout_marginHorizontal="@dimen/dp_12"
+                android:background="@color/divider"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp" />
+
+            <RelativeLayout
+                android:id="@+id/rel7"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_52">
+
+                <TextView
+                    android:textSize="14sp"
+                    android:layout_marginLeft="@dimen/dp_12"
+                    android:layout_centerVertical="true"
+                    android:textColor="@color/color_323638"
+                    android:text="用户服务协议"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <ImageView
+                    android:layout_marginRight="@dimen/dp_12"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentRight="true"
+                    android:src="@drawable/sobot_right_arrow_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </RelativeLayout>
+
+        </LinearLayout>
+    </LinearLayout>

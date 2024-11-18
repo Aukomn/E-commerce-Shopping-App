@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingLeft="@dimen/dp_12"
+    android:paddingRight="@dimen/dp_12"
+    android:orientation="vertical"
+    android:background="#F5F5F5">
+
+    <RelativeLayout
+        android:id="@+id/ly_title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="53dp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/iv_goback"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:scaleType="center"
+            android:layout_centerVertical="true"
+            android:src="@mipmap/back_icon_black" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:text="我的钱包"
+            android:textColor="#222222"
+            android:textSize="18sp" />
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <RelativeLayout
+            android:id="@+id/rl_ye"
+            android:layout_width="match_parent"
+            android:layout_height="82dp"
+            android:layout_weight="1"
+            android:layout_marginRight="12dp"
+            android:background="@mipmap/wallet_item_bg"
+            android:orientation="horizontal"
+            android:scaleType="fitXY">
+
+            <TextView
+                android:id="@+id/tv_ye"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="联盛卡"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_16"
+                android:textSize="@dimen/sp_14"
+                android:textColor="#222222"/>
+
+            <TextView
+                android:background="@drawable/bg_ff2942_r10"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@id/tv_ye"
+                android:layout_alignTop="@id/tv_ye"
+                android:layout_marginLeft="3dp"
+                android:layout_marginTop="@dimen/dp_1"
+                android:layout_centerVertical="true"
+                android:paddingLeft="@dimen/dp_2"
+                android:paddingTop="@dimen/dp_1"
+                android:paddingRight="@dimen/dp_2"
+                android:paddingBottom="@dimen/dp_1"
+                android:text="点击充值"
+                android:textColor="@color/white"
+                android:textSize="@dimen/sp_10"/>
+
+            <TextView
+                android:id="@+id/tv_ye_amount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_ye"
+                android:text="￥0"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_8"
+                android:textSize="@dimen/sp_18"
+                android:textStyle="bold"
+                android:textColor="#222222"/>
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_toRightOf="@id/tv_ye_amount"
+                android:layout_alignTop="@id/tv_ye_amount"
+                android:layout_marginTop="@dimen/dp_6"
+                android:layout_marginLeft="4dp"
+                android:src="@mipmap/wallet_item_back_icon" />
+
+            <ImageView
+                android:layout_width="51dp"
+                android:layout_height="51dp"
+                android:layout_alignParentRight="true"
+                android:src="@mipmap/wallet_item_ye" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_jiu_long"
+            android:layout_width="match_parent"
+            android:layout_height="82dp"
+            android:layout_weight="1"
+            android:background="@mipmap/wallet_item_bg"
+            android:orientation="horizontal"
+            android:scaleType="fitXY">
+
+            <TextView
+                android:id="@+id/tv_jiu_long"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="九龙金卡"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_16"
+                android:textSize="@dimen/sp_14"
+                android:textColor="#222222"/>
+
+            <TextView
+                android:id="@+id/tv_jiu_long_amount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_jiu_long"
+                android:text="￥0"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_8"
+                android:textSize="@dimen/sp_18"
+                android:textStyle="bold"
+                android:textColor="#222222"/>
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_toRightOf="@id/tv_jiu_long_amount"
+                android:layout_alignTop="@id/tv_jiu_long_amount"
+                android:layout_marginTop="@dimen/dp_6"
+                android:layout_marginLeft="4dp"
+                android:src="@mipmap/wallet_item_back_icon" />
+
+            <ImageView
+                android:layout_width="51dp"
+                android:layout_height="51dp"
+                android:layout_alignParentRight="true"
+                android:src="@mipmap/wallet_item_jiu_long" />
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <RelativeLayout
+            android:id="@+id/rl_tong_yong"
+            android:layout_width="match_parent"
+            android:layout_height="82dp"
+            android:layout_weight="1"
+            android:layout_marginRight="12dp"
+            android:background="@mipmap/wallet_item_bg"
+            android:orientation="horizontal"
+            android:scaleType="fitXY">
+
+            <TextView
+                android:id="@+id/tv_tong_yong"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="通用卡"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_16"
+                android:textSize="@dimen/sp_14"
+                android:textColor="#222222"/>
+
+            <TextView
+                android:id="@+id/tv_tong_yong_amount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_tong_yong"
+                android:text="0张"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_8"
+                android:textSize="@dimen/sp_18"
+                android:textStyle="bold"
+                android:textColor="#222222"/>
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_toRightOf="@id/tv_tong_yong_amount"
+                android:layout_alignTop="@id/tv_tong_yong_amount"
+                android:layout_marginTop="@dimen/dp_6"
+                android:layout_marginLeft="4dp"
+                android:src="@mipmap/wallet_item_back_icon" />
+
+            <ImageView
+                android:layout_width="51dp"
+                android:layout_height="51dp"
+                android:layout_alignParentRight="true"
+                android:src="@mipmap/wallet_item_tong_yong" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_dian_xin"
+            android:layout_width="match_parent"
+            android:layout_height="82dp"
+            android:layout_weight="1"
+            android:background="@mipmap/wallet_item_bg"
+            android:orientation="horizontal"
+            android:scaleType="fitXY">
+
+            <TextView
+                android:id="@+id/tv_xian_jin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="现金券"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_16"
+                android:textSize="@dimen/sp_14"
+                android:textColor="#222222"/>
+
+            <TextView
+                android:id="@+id/tv_xian_jin_amount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_xian_jin"
+                android:text="￥0"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_8"
+                android:textSize="@dimen/sp_18"
+                android:textStyle="bold"
+                android:textColor="#222222"/>
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_toRightOf="@id/tv_xian_jin_amount"
+                android:layout_alignTop="@id/tv_xian_jin_amount"
+                android:layout_marginTop="@dimen/dp_6"
+                android:layout_marginLeft="4dp"
+                android:src="@mipmap/wallet_item_back_icon" />
+
+            <ImageView
+                android:layout_width="51dp"
+                android:layout_height="51dp"
+                android:layout_alignParentRight="true"
+                android:src="@mipmap/wallet_item_xian_jin" />
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <RelativeLayout
+            android:id="@+id/rl_ji_fen"
+            android:layout_width="match_parent"
+            android:layout_height="82dp"
+            android:layout_weight="1"
+            android:layout_marginRight="12dp"
+            android:background="@mipmap/wallet_item_bg"
+            android:orientation="horizontal"
+            android:scaleType="fitXY">
+
+            <TextView
+                android:id="@+id/tv_ji_fen"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="积分"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_16"
+                android:textSize="@dimen/sp_14"
+                android:textColor="#222222"/>
+
+            <TextView
+                android:id="@+id/tv_ji_fen_amount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_ji_fen"
+                android:text="0"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_8"
+                android:textSize="@dimen/sp_18"
+                android:textStyle="bold"
+                android:textColor="#222222"/>
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_toRightOf="@id/tv_ji_fen_amount"
+                android:layout_alignTop="@id/tv_ji_fen_amount"
+                android:layout_marginTop="@dimen/dp_6"
+                android:layout_marginLeft="4dp"
+                android:src="@mipmap/wallet_item_back_icon" />
+
+            <ImageView
+                android:layout_width="51dp"
+                android:layout_height="51dp"
+                android:layout_alignParentRight="true"
+                android:src="@mipmap/wallet_item_ji_fen" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_fan_li"
+            android:layout_width="match_parent"
+            android:layout_height="82dp"
+            android:layout_weight="1"
+            android:background="@mipmap/wallet_item_bg"
+            android:orientation="horizontal"
+            android:scaleType="fitXY">
+
+            <TextView
+                android:id="@+id/tv_fan_li"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="返利券"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_16"
+                android:textSize="@dimen/sp_14"
+                android:textColor="#222222"/>
+
+            <TextView
+                android:id="@+id/tv_fan_li_amount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_fan_li"
+                android:text="￥0"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_8"
+                android:textSize="@dimen/sp_18"
+                android:textStyle="bold"
+                android:textColor="#222222"/>
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_toRightOf="@id/tv_fan_li_amount"
+                android:layout_alignTop="@id/tv_fan_li_amount"
+                android:layout_marginTop="@dimen/dp_6"
+                android:layout_marginLeft="4dp"
+                android:src="@mipmap/wallet_item_back_icon" />
+
+            <ImageView
+                android:layout_width="51dp"
+                android:layout_height="51dp"
+                android:layout_alignParentRight="true"
+                android:src="@mipmap/wallet_item_fan_li" />
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <RelativeLayout
+            android:id="@+id/rl_ping_an"
+            android:layout_width="match_parent"
+            android:layout_height="82dp"
+            android:layout_weight="1"
+            android:layout_marginRight="12dp"
+            android:visibility="gone"
+            android:background="@mipmap/wallet_item_bg"
+            android:orientation="horizontal"
+            android:scaleType="fitXY">
+
+            <TextView
+                android:id="@+id/tv_ping_an"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="平安电子钱包"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_16"
+                android:textSize="@dimen/sp_14"
+                android:textColor="#222222"/>
+
+            <TextView
+                android:id="@+id/tv_ping_an_amount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_ping_an"
+                android:text="0"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_8"
+                android:textSize="@dimen/sp_18"
+                android:textStyle="bold"
+                android:textColor="#222222"/>
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_toRightOf="@id/tv_ping_an_amount"
+                android:layout_alignTop="@id/tv_ping_an_amount"
+                android:layout_marginTop="@dimen/dp_6"
+                android:layout_marginLeft="4dp"
+                android:src="@mipmap/wallet_item_back_icon" />
+
+            <ImageView
+                android:layout_width="51dp"
+                android:layout_height="51dp"
+                android:layout_alignParentRight="true"
+                android:src="@mipmap/wallet_item_xian_jin" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="82dp"
+            android:layout_weight="1"
+            android:background="@mipmap/wallet_item_bg"
+            android:orientation="horizontal"
+            android:visibility="invisible"
+            android:scaleType="fitXY">
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

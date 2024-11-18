@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginRight="@dimen/dp_8"
+    android:background="@mipmap/ic_popup_bg"
+    android:divider="@drawable/shape_separator_horizontal"
+    android:minWidth="100dp"
+    android:orientation="vertical"
+    android:paddingLeft="@dimen/dp_8"
+    android:paddingRight="@dimen/dp_8"
+    android:showDividers="middle">
+
+    <LinearLayout
+        android:id="@+id/ly_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_8"
+        android:paddingRight="@dimen/dp_4"
+        android:paddingBottom="@dimen/dp_8">
+
+        <ImageView
+            android:layout_width="@dimen/dp_18"
+            android:layout_height="@dimen/dp_18"
+            android:src="@mipmap/ic_qn_message"
+            app:tint="@color/color_white" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingLeft="@dimen/dp_8"
+            android:text="消息"
+            android:textColor="@color/color_white"
+            android:textSize="@dimen/sp_13" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ly_home"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_8"
+        android:paddingRight="@dimen/dp_4"
+        android:paddingBottom="@dimen/dp_8">
+
+        <ImageView
+            android:layout_width="@dimen/dp_18"
+            android:layout_height="@dimen/dp_18"
+            android:src="@mipmap/ic_qn_home"
+            app:tint="@color/color_white" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingLeft="@dimen/dp_8"
+            android:text="首页"
+            android:textColor="@color/color_white"
+            android:textSize="@dimen/sp_13" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ly_search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_8"
+        android:paddingRight="@dimen/dp_4"
+        android:paddingBottom="@dimen/dp_8"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:layout_width="@dimen/dp_18"
+            android:layout_height="@dimen/dp_18"
+            android:src="@mipmap/ic_qn_search"
+            app:tint="@color/color_white" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingLeft="@dimen/dp_8"
+            android:text="搜索"
+            android:textColor="@color/color_white"
+            android:textSize="@dimen/sp_13" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ly_markets_cart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_8"
+        android:paddingRight="@dimen/dp_4"
+        android:paddingBottom="@dimen/dp_8"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:layout_width="@dimen/dp_18"
+            android:layout_height="@dimen/dp_18"
+            android:src="@mipmap/shopcart_icon_hollow"
+            app:tint="@color/color_white" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingLeft="@dimen/dp_8"
+            android:text="购物车"
+            android:textColor="@color/color_white"
+            android:textSize="@dimen/sp_13" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ly_markets_contract"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_8"
+        android:paddingRight="@dimen/dp_4"
+        android:paddingBottom="@dimen/dp_8"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:layout_width="@dimen/dp_18"
+            android:layout_height="@dimen/dp_18"
+            android:src="@mipmap/customer_service_white"
+            app:tint="@color/color_white" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingLeft="@dimen/dp_8"
+            android:text="联系电话"
+            android:textColor="@color/color_white"
+            android:textSize="@dimen/sp_13" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ly_mime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_8"
+        android:paddingRight="@dimen/dp_4"
+        android:paddingBottom="@dimen/dp_8">
+
+        <ImageView
+            android:layout_width="@dimen/dp_18"
+            android:layout_height="@dimen/dp_18"
+            android:src="@mipmap/me_white"
+            app:tint="@color/color_white" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingLeft="@dimen/dp_8"
+            android:text="我的易佳"
+            android:textColor="@color/color_white"
+            android:textSize="@dimen/sp_13" />
+
+    </LinearLayout>
+
+</LinearLayout>

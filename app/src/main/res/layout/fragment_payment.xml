@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ly_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:visibility="visible">
+
+    <RelativeLayout
+        android:id="@+id/ly_title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_48"
+        android:background="#F7F6FB">
+
+        <ImageView
+            android:id="@+id/iv_goback"
+            android:layout_width="@dimen/dp_48"
+            android:layout_height="@dimen/dp_48"
+            android:scaleType="centerInside"
+            android:src="@mipmap/back_icon"
+            app:tint="@color/color_333333" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="收银台"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_18" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/rl_plus_vip_view"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="#ff373737"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/iv_close_vip"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:layout_centerVertical="true"
+            android:src="@mipmap/cart_close_vip_icon"/>
+
+        <ImageView
+            android:id="@+id/iv_plus_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginLeft="8dp"
+            android:layout_centerVertical="true"
+            android:layout_toRightOf="@id/iv_close_vip"
+            />
+
+        <TextView
+            android:id="@+id/tv_open_plus_vip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_alignParentRight="true"
+            android:button="@null"
+            android:gravity="center"
+            android:paddingEnd="12dp"
+            android:drawableRight="@mipmap/cart_open_vip_icon"
+            android:drawablePadding="2dp"
+            android:text="立即开通"
+            android:textColor="#ffFFD5BE"
+            android:textSize="@dimen/sp_12" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <WebView
+            android:id="@+id/for_alipay_web"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:overScrollMode="never"
+            android:scrollbars="none" />
+    </RelativeLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:showDividers="middle">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F7F6FB"
+        android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingBottom="68dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/dp_12"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="@dimen/dp_12">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="bottom"
+                        android:orientation="horizontal"
+                        android:paddingBottom="@dimen/dp_8">
+
+                        <TextView
+                            android:id="@+id/tv_holder"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="￥"
+                            android:textColor="@color/color_ff101b"
+                            android:textSize="@dimen/sp_20"/>
+
+                        <TextView
+                            android:id="@+id/tv_amount_money"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0.00"
+                            android:textColor="@color/color_ff101b"
+                            android:textSize="@dimen/sp_20" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingTop="@dimen/dp_4">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:paddingRight="@dimen/dp_4"
+                            android:text="付款剩余时间"
+                            android:textColor="@color/color_333333"
+                            android:textSize="@dimen/sp_12" />
+
+                        <com.yijiago.ecstore.widget.timber.TimerWidget
+                            android:id="@+id/ly_payment_timeout"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="￥ 0.00"
+                            android:textColor="@color/color_333333"
+                            app:dayBgColor="@color/color_transparent"
+                            app:dayTextColor="@color/color_white"
+                            app:isHideTimeBackground="true"
+                            app:isShowDay="false"
+                            app:isShowHour="true"
+                            app:isShowMillisecond="false"
+                            app:isShowMinute="true"
+                            app:isShowSecond="true"
+                            app:isShowTimeBgDivisionLine="false"
+                            app:isShowUnit="true"
+                            app:isSuffixTextBold="true"
+                            app:isTimeTextBold="false"
+                            app:suffix=":"
+                            app:suffixGravity="center"
+                            app:suffixLRMargin="@dimen/dp_2"
+                            app:suffixTextColor="@color/color_333333"
+                            app:suffixTextSize="@dimen/sp_12"
+                            app:timeBgBorderRadius="4dp"
+                            app:timeBgColor="#ffffff"
+                            app:timeBgDivisionLineColor="#30FFFFFF"
+                            app:timeBgDivisionLineSize="0dp"
+                            app:timeBgRadius="4dp"
+                            app:timeBgSize="18dp"
+                            app:timeTextColor="@color/color_ff101b"
+                            app:timeTextSize="@dimen/sp_13" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/rv_payment_channel_linear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_8"
+                    android:layout_marginRight="@dimen/dp_8"
+                    android:background="@drawable/msg_item_img"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:showDividers="middle"
+                    tools:visibility="visible">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginLeft="12.5dp"
+                            android:text="会员资产"
+                            android:textColor="#333333"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/rl_inner_abled"
+                        android:layout_width="match_parent"
+                        android:layout_height="25dp"
+                        tools:visibility="visible">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginLeft="12.5dp"
+                            android:text="当前订单仅支持如下会员资产支付"
+                            android:textColor="#666666"
+                            android:textSize="13sp" />
+
+                    </RelativeLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_payment_channel_inner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:overScrollMode="never"
+                        android:scrollbars="none"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:itemCount="4"
+                        tools:listitem="@layout/fragment_payment_list_inner_item" />
+
+                    <RelativeLayout
+                        android:id="@+id/rl_inner_disabled"
+                        android:layout_width="match_parent"
+                        android:visibility="gone"
+                        android:layout_height="25dp"
+                        tools:visibility="visible">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginLeft="12.5dp"
+                            android:text="当前结算的部分店铺商品不支持以下支付方式"
+                            android:textColor="#666666"
+                            android:textSize="13sp" />
+
+                    </RelativeLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_payment_channel_inner_disabled"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:overScrollMode="never"
+                        android:scrollbars="none"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:itemCount="1"
+                        tools:listitem="@layout/fragment_payment_list_inner_item" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_8"
+                    android:layout_marginTop="@dimen/dp_8"
+                    android:layout_marginRight="@dimen/dp_8"
+                    android:background="@drawable/msg_item_img"
+                    android:divider="@mipmap/order_divider"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:showDividers="middle">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginLeft="12.5dp"
+                            android:text="第三方支付"
+                            android:textColor="#333333"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_payment_channel_outer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:overScrollMode="never"
+                        android:scrollbars="none"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        tools:itemCount="4"
+                        tools:listitem="@layout/fragment_payment_list_inner_item" />
+
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/rv_payment_example"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_8"
+                    android:layout_marginTop="@dimen/dp_8"
+                    android:layout_marginRight="@dimen/dp_8"
+                    android:background="@drawable/msg_item_img"
+                    android:orientation="vertical"
+                    android:paddingLeft="@dimen/dp_8"
+                    android:paddingTop="@dimen/dp_8"
+                    android:paddingRight="@dimen/dp_8"
+                    android:paddingBottom="@dimen/dp_8"
+                    android:visibility="gone">
+
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginRight="8dp"
+                        android:text="应海关政策要求，保税仓订单需要确保您的【收货人实名认证信息】与【微信实名认证的信息】保持一致，否侧订单将会清关失败！"
+                        android:textColor="@color/color_222222"
+                        android:textSize="@dimen/sp_13" />
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/dp_8"
+                        android:layout_marginTop="@dimen/dp_10"
+                        android:layout_marginRight="@dimen/dp_8"
+                        android:scaleType="fitXY"
+                        android:src="@mipmap/payment_money_right" />
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/dp_8"
+                        android:layout_marginTop="@dimen/dp_10"
+                        android:layout_marginRight="@dimen/dp_8"
+                        android:scaleType="fitXY"
+                        android:src="@mipmap/payment_money_error" />
+
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/dp_16"
+        android:paddingTop="@dimen/dp_16"
+        android:paddingRight="@dimen/dp_16"
+        android:paddingBottom="@dimen/dp_16">
+
+        <com.yijiago.ecstore.widget.StateButton
+            android:id="@+id/btn_payment"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_40"
+            android:minHeight="0dp"
+            android:paddingTop="@dimen/dp_10"
+            android:paddingBottom="@dimen/dp_10"
+            android:stateListAnimator="@null"
+            android:text="剩余支付金额￥0.00元"
+            android:textSize="@dimen/sp_15"
+            app:normalBackgroundColor="@color/color_ff101b"
+            app:normalTextColor="@color/color_white"
+            app:pressedBackgroundColor="@color/color_b1b1b1"
+            app:pressedTextColor="@color/color_white"
+            app:radius="@dimen/dp_20"
+            app:unableBackgroundColor="@color/color_b1b1b1"
+            app:unableTextColor="@color/color_white" />
+
+    </LinearLayout>
+</FrameLayout>
+
+</LinearLayout>

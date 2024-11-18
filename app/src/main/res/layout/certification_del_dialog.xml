@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="274.5dp"
+              android:layout_height="wrap_content"
+    android:background="@drawable/msg_item_img"
+              android:orientation="vertical">
+
+    <TextView
+        android:layout_gravity="center_horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:textSize="16sp"
+        android:layout_marginTop="14.5dp"
+        android:textColor="@color/color_333333"
+        tools:text="请您仔细阅读相关协议政策内容"
+        android:textStyle="bold"
+        android:id="@+id/title"/>
+
+    <ImageView
+        android:src="@mipmap/certification_del"
+        android:layout_marginTop="@dimen/dp_10"
+        android:layout_gravity="center_horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_below="@id/title"
+        android:textSize="14sp"
+        android:gravity="center_horizontal"
+        android:layout_marginTop="15dp"
+        android:textColor="@color/color_333333"
+        android:text="确认删除吗？"
+        android:id="@+id/text_counter"/>
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="60dp">
+    <RelativeLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+        <com.yijiago.ecstore.widget.StateButton
+            android:id="@+id/refuse"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:minHeight="0dp"
+            android:paddingLeft="26dp"
+            android:paddingTop="@dimen/dp_6"
+            android:paddingRight="26dp"
+            android:paddingBottom="@dimen/dp_6"
+            android:stateListAnimator="@null"
+            android:text="仍不同意"
+            android:textSize="@dimen/sp_16"
+            app:animationDuration="100"
+            app:normalBackgroundColor="#e0e0e0"
+            app:normalTextColor="@color/color_black"
+            app:pressedBackgroundColor="@color/color_b1b1b1"
+            app:pressedTextColor="@color/color_white"
+            app:radius="@dimen/dp_28"
+            app:unableBackgroundColor="@color/color_666666"
+            app:unableTextColor="@color/color_white" />
+    </RelativeLayout>
+    <RelativeLayout
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="match_parent"
+        >
+        <com.yijiago.ecstore.widget.StateButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:id="@+id/agree"
+            android:text="查看协议"
+            android:minHeight="0dp"
+            android:paddingTop="@dimen/dp_6"
+            android:paddingBottom="@dimen/dp_6"
+            android:paddingLeft="26dp"
+            android:paddingRight="26dp"
+            android:stateListAnimator="@null"
+            android:textSize="@dimen/sp_16"
+            app:animationDuration="100"
+            app:normalBackgroundColor="#ff4050"
+            app:normalTextColor="@color/color_white"
+            app:pressedBackgroundColor="@color/color_b1b1b1"
+            app:pressedTextColor="@color/color_white"
+            app:radius="@dimen/dp_28"
+            app:unableBackgroundColor="@color/color_666666"
+            app:unableTextColor="@color/color_white"
+            />
+    </RelativeLayout>
+</LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="32dp"
+    android:layout_marginRight="32dp"
+    android:background="@drawable/msg_item_img"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="24dp"
+        android:text="请您仔细阅读相关协议政策内容"
+        android:textColor="@color/color_333333"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/text_counter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/title"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginLeft="24dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginRight="24dp"
+        android:gravity="center_horizontal"
+        android:text="如果您不同意其中观点，很遗憾我们将无法为您提供服务"
+        android:textColor="@color/color_333333"
+        android:textSize="14sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="24dp"
+        android:orientation="horizontal">
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <com.yijiago.ecstore.widget.StateButton
+                android:id="@+id/refuse"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_centerInParent="true"
+                android:layout_marginLeft="24dp"
+                android:layout_marginRight="6dp"
+                android:minHeight="0dp"
+                android:paddingLeft="26dp"
+                android:paddingTop="@dimen/dp_6"
+                android:paddingRight="26dp"
+                android:paddingBottom="@dimen/dp_6"
+                android:stateListAnimator="@null"
+                android:text="仍不同意"
+                android:textSize="@dimen/sp_16"
+                app:animationDuration="100"
+                app:normalBackgroundColor="@color/color_white"
+                app:normalStrokeColor="@color/color_999999"
+                app:normalStrokeWidth="@dimen/dp_1_half"
+                app:normalTextColor="@color/color_black"
+                app:pressedBackgroundColor="@color/color_b1b1b1"
+                app:pressedTextColor="@color/color_white"
+                app:radius="@dimen/dp_28"
+                app:unableBackgroundColor="@color/color_666666"
+                app:unableTextColor="@color/color_white" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <com.yijiago.ecstore.widget.StateButton
+                android:id="@+id/agree"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_centerInParent="true"
+                android:layout_marginRight="24dp"
+                android:layout_marginLeft="6dp"
+                android:minHeight="0dp"
+                android:stateListAnimator="@null"
+                android:text="查看协议"
+                android:textSize="@dimen/sp_16"
+                app:animationDuration="100"
+                app:normalBackgroundColor="#0787F3"
+                app:normalTextColor="@color/color_white"
+                app:pressedBackgroundColor="@color/color_b1b1b1"
+                app:pressedTextColor="@color/color_white"
+                app:radius="@dimen/dp_28"
+                app:unableBackgroundColor="@color/color_666666"
+                app:unableTextColor="@color/color_white" />
+        </RelativeLayout>
+    </LinearLayout>
+
+</LinearLayout>

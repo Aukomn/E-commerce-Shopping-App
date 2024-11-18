@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_home_bg"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout
+        android:id="@+id/ly_pull_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/ly_search_bar_style_A"
+        android:background="@color/color_f7f7f7"
+        app:srlReboundDuration="600">
+
+        <!--<androidx.core.widget.NestedScrollView
+            android:id="@+id/nested_scrollview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">-->
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_container"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/color_f7f7f7"
+                android:descendantFocusability="blocksDescendants"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                tools:listitem="@layout/fragment_platform_home_header" />
+       <!-- </androidx.core.widget.NestedScrollView>-->
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+
+    <include layout="@layout/home_page_positioning_failed_view"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/positioning_failed"/>
+
+    <LinearLayout
+        android:id="@+id/ly_search_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_48"
+        android:background="#ffffff"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        tools:visibility="visible"
+        tools:background="#FF4050">
+
+        <LinearLayout
+            android:id="@+id/ly_location"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/dp_48"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_location_icon"
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:gravity="center"
+                android:src="@mipmap/ic_location_white"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/city_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:maxWidth="80dp"
+                android:maxLines="1"
+                android:paddingLeft="14dp"
+                android:paddingRight="5dp"
+                android:text="选择定位"
+                android:textColor="@color/color_white"
+                android:textSize="@dimen/sp_14" />
+
+            <ImageView
+                android:id="@+id/iv_down_icon"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_marginRight="@dimen/dp_12"
+                android:gravity="center"
+                android:src="@mipmap/arrow_down_white" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ly_search"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/dp_30"
+            android:layout_weight="1"
+            android:background="@drawable/bg_ffffff_r15"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/tv_search_icon"
+                android:layout_width="@dimen/dp_14"
+                android:layout_height="@dimen/dp_14"
+                android:layout_marginLeft="@dimen/dp_10"
+                android:gravity="center"
+                android:src="@mipmap/ic_search" />
+
+            <TextView
+                android:id="@+id/search_tips"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp_4"
+                android:ellipsize="start"
+                android:singleLine="true"
+                android:text="@string/str_search_for_products_on_the_platform"
+                android:textColor="@color/color_999999"
+                android:textSize="@dimen/sp_12" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="@dimen/dp_30"
+            android:layout_height="@dimen/dp_48"
+            android:layout_marginLeft="8dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iv_scan"
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:gravity="center"
+                android:src="@mipmap/ic_scan" />
+        </LinearLayout>
+
+        <RelativeLayout
+            android:id="@+id/ly_message"
+            android:layout_width="@dimen/dp_30"
+            android:layout_height="@dimen/dp_48"
+            android:layout_marginRight="@dimen/dp_12">
+
+            <ImageView
+                android:id="@+id/iv_message"
+                android:layout_width="19dp"
+                android:layout_height="19.5dp"
+                android:layout_centerInParent="true"
+                android:gravity="center"
+                android:src="@mipmap/ic_home_message" />
+
+            <com.yijiago.ecstore.widget.BadgeValueTextView
+                android:id="@+id/tv_message_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentRight="true"
+                android:layout_marginTop="@dimen/dp_4"
+                android:layout_marginRight="@dimen/dp_8"
+                android:background="@color/color_ff1621"
+                android:textColor="@color/color_white"
+                android:textSize="@dimen/sp_10"
+                android:visibility="gone"
+                tools:text="9"
+                tools:visibility="visible" />
+        </RelativeLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ly_search_bar_style_A"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/ly_search_bar"
+        android:background="#0787F3"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        tools:visibility="visible">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_48"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/ly_location_style_A"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/dp_48"
+                android:layout_marginLeft="12dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/iv_location_icon_style_A"
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:gravity="center"
+                    android:src="@mipmap/ic_location_white"/>
+
+                <TextView
+                    android:id="@+id/city_name_style_A"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingLeft="3dp"
+                    android:paddingRight="4dp"
+                    tools:text="九江市"
+                    android:textColor="@color/color_white"
+                    android:textSize="@dimen/sp_14" />
+
+                <ImageView
+                    android:id="@+id/iv_down_icon_style_A"
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:gravity="center"
+                    android:src="@mipmap/arrow_down_white" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="@dimen/dp_30"
+                android:layout_height="@dimen/dp_48"
+                android:layout_marginLeft="8dp"
+                android:layout_toLeftOf="@id/ly_message_style_A"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/iv_scan_style_A"
+                    android:layout_width="30dp"
+                    android:layout_height="17dp"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    android:src="@mipmap/ic_scan" />
+            </LinearLayout>
+
+            <RelativeLayout
+                android:id="@+id/ly_message_style_A"
+                android:layout_width="@dimen/dp_30"
+                android:layout_height="@dimen/dp_48"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="@dimen/dp_8">
+
+                <ImageView
+                    android:id="@+id/iv_message_style_A"
+                    android:layout_width="19dp"
+                    android:layout_height="19.5dp"
+                    android:layout_centerInParent="true"
+                    android:gravity="center"
+                    android:src="@mipmap/ic_home_message" />
+
+                <com.yijiago.ecstore.widget.BadgeValueTextView
+                    android:id="@+id/tv_message_badge_style_A"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginTop="@dimen/dp_4"
+                    android:layout_marginRight="@dimen/dp_8"
+                    android:background="@color/color_ff1621"
+                    android:textColor="@color/color_white"
+                    android:textSize="@dimen/sp_10"
+                    android:visibility="gone"
+                    tools:text="9"
+                    tools:visibility="visible" />
+            </RelativeLayout>
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/ly_search_style_A"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:layout_marginRight="@dimen/dp_12"
+            android:layout_marginBottom="@dimen/dp_8"
+            android:background="@drawable/bg_ffffff_r15"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/tv_search_icon_style_A"
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:layout_marginLeft="12dp"
+                android:src="@mipmap/ic_search" />
+
+            <TextView
+                android:id="@+id/search_tips_style_A"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp_8"
+                android:layout_weight="1"
+                android:ellipsize="start"
+                android:singleLine="true"
+                android:text="秋月梨礼盒59.99/2.4kg"
+                android:textColor="@color/color_999999"
+                android:textSize="@dimen/sp_12" />
+
+            <TextView
+                android:id="@+id/search_marker_style_A"
+                android:layout_width="64dp"
+                android:layout_height="32dp"
+                android:layout_marginRight="2dp"
+                android:background="@drawable/bg_ed220b_r15"
+                android:gravity="center"
+                android:padding="4dp"
+                android:text="搜索"
+                android:textColor="#ffffff"
+                android:textSize="@dimen/sp_12" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <include layout="@layout/positioning_instructions"
+        android:id="@+id/ly_positioning_instructions"
+        android:layout_marginTop="72dp"
+        android:layout_marginLeft="@dimen/dp_14"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_category_filter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/ly_search_bar_style_A"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_12"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:itemCount="3"
+        tools:listitem="@layout/fragment_new_home_goods_two_columns_item"/>
+
+    <ImageView
+        android:id="@+id/iv_active_small_picture"
+        android:layout_width="@dimen/dp_72"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="100dp"
+        android:scaleType="fitCenter"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/iv_hover_Window_small_picture"
+        android:layout_width="@dimen/dp_72"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="100dp"
+        android:scaleType="fitCenter"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <include
+        android:id="@+id/rl_new_user_login"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:visibility="gone"
+        android:layout_alignParentBottom="true"
+        layout="@layout/new_user_login_view" />
+
+    <include
+        android:id="@+id/rl_new_location"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:visibility="gone"
+        android:layout_alignParentBottom="true"
+        layout="@layout/home_location_view" />
+
+</RelativeLayout>

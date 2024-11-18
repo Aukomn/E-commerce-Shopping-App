@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white"
+    android:orientation="vertical"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="19.5dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="您对店铺满意度"
+        android:layout_marginLeft="@dimen/dp_12"
+        android:layout_marginTop="13.5dp"
+        android:textColor="#333333"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        android:layout_gravity="center_horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:orientation="horizontal">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="@dimen/dp_36"
+                app:cardElevation="@dimen/dp_0">
+
+                <ImageView
+                    android:id="@+id/iv_avatar"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:scaleType="fitXY"
+                    android:src="@mipmap/ic_avatar_normal" />
+
+            </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="联盛九江快乐城店"
+            android:textSize="15sp"
+            android:layout_marginLeft="12dp"
+            android:layout_gravity="center_vertical"
+            android:textColor="@color/color_333333"
+            android:layout_centerVertical="true"
+            android:textStyle="bold"
+            android:id="@+id/score_title"/>
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <!--超市到家添加评价商品评分-->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp">
+
+        <com.yijiago.ecstore.order.comment.widget.GoodsCommentAddScoreView
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_centerHorizontal="true"
+            android:layout_marginLeft="8dp"
+            android:layout_centerVertical="true"
+            android:id="@+id/shop_score"/>
+
+    </RelativeLayout>
+
+</LinearLayout>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/ll_root"
+        android:layout_width="match_parent"
+        android:layout_height="196dp"
+        android:layout_marginLeft="8dp"
+        android:layout_marginRight="8dp"
+        android:background="@mipmap/bg_group_reciver_list"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginLeft="11dp"
+            android:layout_marginRight="11dp"
+            android:layout_weight="42">
+
+            <TextView
+                android:id="@+id/tv_order_num"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="收货单号："
+                android:textColor="#333"
+                android:textSize="13dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_order_state"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="right|center_vertical"
+                android:text="待收货"
+                android:textColor="#FF4050"
+                android:textSize="14dp" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="100">
+
+            <FrameLayout
+                android:id="@+id/fl_middle_holder_one"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginLeft="11dp"
+                android:layout_marginRight="11dp">
+
+                <ImageView
+                    android:id="@+id/iv_order_pic_one"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp" />
+
+                <ImageView
+                    android:id="@+id/iv_order_pic_two"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_marginLeft="88dp" />
+
+                <ImageView
+                    android:id="@+id/iv_order_pic_three"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_marginLeft="176dp" />
+
+                <TextView
+                    android:id="@+id/tv_total_order_num_one"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical|right"
+                    android:drawableRight="@mipmap/me_order_arrow"
+                    android:drawablePadding="4dp"
+                    android:text="共3件"
+                    android:textColor="#333"
+                    android:textSize="13dp" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/fl_middle_holder_two"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginLeft="11dp"
+                android:layout_marginRight="11dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/iv_image"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp" />
+
+                <TextView
+                    android:id="@+id/tv_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="88dp"
+                    android:layout_marginRight="83dp"
+                    android:ellipsize="end"
+                    android:lines="2"
+                    android:text="摩登主妇保温壶小型便携家用开水瓶玻璃内胆热水壶..."
+                    android:textColor="#333"
+                    android:textSize="13dp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_style"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="88dp"
+                    android:layout_marginTop="41dp"
+                    android:textColor="#666"
+                    android:textSize="13dp" />
+
+                <TextView
+                    android:id="@+id/tv_total_order_num_two"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical|right"
+                    android:drawableRight="@mipmap/me_order_arrow"
+                    android:drawablePadding="4dp"
+                    android:text="共3件"
+                    android:textColor="#333"
+                    android:textSize="13dp" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginLeft="11dp"
+            android:layout_marginRight="11dp"
+            android:layout_weight="54">
+
+            <TextView
+                android:id="@+id/tv_time_send"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="发货时间：2021-1-28 10:12:12"
+                android:textColor="#333"
+                android:textSize="10dp" />
+
+            <TextView
+                android:id="@+id/tv_time_get"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical|right"
+                android:text="收货时间：2021-1-29 08:12:12"
+                android:textColor="#333"
+                android:textSize="10dp" />
+
+            <TextView
+                android:id="@+id/tv_all_to_get"
+                android:layout_width="75dp"
+                android:layout_height="@dimen/dp_25"
+                android:layout_gravity="right|center_vertical"
+                android:background="@drawable/ziti_bg_notice_all_select"
+                android:gravity="center"
+                android:text="全部收货"
+                android:textColor="@color/white"
+                android:textSize="13dp" />
+        </FrameLayout>
+
+    </LinearLayout>
+</FrameLayout>

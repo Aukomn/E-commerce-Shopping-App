@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:layout_gravity="bottom">
+
+    <LinearLayout
+        android:id="@+id/ly_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_alignParentBottom="true"
+        android:clickable="true"
+        android:background="@drawable/shape_r5_white_tl_tr"
+        android:paddingLeft="@dimen/dp_16"
+        android:paddingRight="@dimen/dp_16">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_recharge_amount_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:overScrollMode="never"
+            android:paddingTop="25dp"
+            android:paddingBottom="@dimen/dp_8"
+            android:scrollbars="none"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:spanCount="3"
+            tools:itemCount="6"
+            tools:listitem="@layout/popup_recharge_money_item" />
+
+        <LinearLayout
+            android:id="@+id/ly_user_custom_amount_fragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/dp_8"
+            android:visibility="gone"
+            android:orientation="vertical"
+            tools:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/user_custom_amount_fragment"
+            android:layout_width="match_parent"
+            android:layout_height="43dp"
+            android:layout_marginBottom="@dimen/dp_8"
+            android:background="@drawable/bg_ff4050_recharge_custom_bg">
+
+            <com.yijiago.ecstore.widget.SeaEditText
+                android:id="@+id/user_custom_amount"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@color/transparent"
+                android:inputType="number"
+                android:paddingLeft="@dimen/dp_10"
+                android:padding="@dimen/dp_3"
+                android:paddingTop="@dimen/dp_10"
+                android:paddingBottom="@dimen/dp_10"
+                android:singleLine="true"
+                android:hint="充值金额最高不超过20,000"
+                android:textColor="@color/color_333333"
+                android:textSize="@dimen/sp_20" />
+
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="right|center"
+                android:gravity="center"
+                android:paddingLeft="@dimen/dp_12"
+                android:paddingRight="@dimen/dp_12"
+                android:text="元"
+                android:textColor="@color/color_ff4050"
+                android:textSize="@dimen/sp_16" />
+
+
+        </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/dp_8"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/cb_item_choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:src="@mipmap/warning_icon_recharge"
+                    android:checked="true"
+                    android:padding="2dp"
+                    android:scaleType="fitXY" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="6dp"
+                    android:text="输入金额不低于1000元"
+                    android:textColor="#FF4050"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <include layout="@layout/popup_recharge_channel_section" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_channel_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:spanCount="2"
+            tools:itemCount="6"
+            tools:listitem="@layout/popup_recharge_channel_item" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/dp_12"
+            android:paddingBottom="@dimen/dp_24">
+
+
+            <com.yijiago.ecstore.widget.StateButton
+                android:id="@+id/btn_recharge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:enabled="false"
+                android:text="立即充值"
+                android:textSize="@dimen/sp_15"
+                app:normalBackgroundColor="#FF4050"
+                app:normalTextColor="@color/color_white"
+                app:pressedBackgroundColor="@color/color_b1b1b1"
+                app:pressedTextColor="@color/color_white"
+                app:radius="25dp"
+                app:unableBackgroundColor="@color/color_999999"
+                app:unableTextColor="@color/color_white" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <WebView
+            android:id="@+id/for_alipay_web"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:overScrollMode="never"
+            android:scrollbars="none" />
+    </RelativeLayout>
+
+</RelativeLayout>

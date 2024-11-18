@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="96dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="@dimen/dp_8"
+    android:paddingRight="@dimen/dp_8">
+
+
+    <LinearLayout
+        android:id="@+id/ll_normal_coupons_holder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@mipmap/get_coupons_red_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="185"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/deduct_money_company"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="￥"
+                    android:textColor="#A36F32"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/deduct_money"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="9"
+                    android:textColor="#A36F32"
+                    android:textSize="29sp" />
+
+                <TextView
+                    android:id="@+id/deduct_money_unit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginBottom="2dp"
+                    android:text="元"
+                    android:textColor="#A36F32"
+                    android:textSize="@dimen/sp_12"
+                    android:textStyle="bold"
+                    android:visibility="visible" />
+
+                <TextView
+                    android:id="@+id/random_coupon_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#A36F32"
+                    android:textSize="36sp"
+                    android:visibility="gone"/>
+            </LinearLayout>
+        </RelativeLayout>
+
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:layout_weight="353"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tv_coupons_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16.5dp"
+                    android:textColor="#FCF1C8"
+                    android:drawablePadding="@dimen/dp_4"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="全场商品，可抵用现金60元可抵用现金60元" />
+
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/tv_coupons_bounds"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:ellipsize="middle"
+                android:gravity="bottom"
+                android:paddingBottom="@dimen/dp_6"
+                android:singleLine="true"
+                android:textColor="#FCF1C8"
+                android:textSize="10sp"
+                android:visibility="gone"
+                tools:text="限阿迪达斯服饰店可用" />
+
+            <TextView
+                android:id="@+id/tv_coupons_num_des"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:ellipsize="middle"
+                android:gravity="bottom"
+                android:paddingBottom="@dimen/dp_6"
+                android:singleLine="true"
+                android:textColor="#FCF1C8"
+                android:textSize="10sp"
+                tools:text="限阿迪达斯服饰店可用" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp">
+
+                <TextView
+                    android:id="@+id/tv_coupons_validity"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="bottom"
+                    android:lines="1"
+                    android:paddingTop="@dimen/dp_4"
+                    android:textColor="#FCF1C8"
+                    android:textSize="@dimen/sp_10"
+                    tools:text="2020.03.12-2020.03.12" />
+
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ly_get_coupon"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="152"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/get_coupon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@mipmap/get_coupon_button" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

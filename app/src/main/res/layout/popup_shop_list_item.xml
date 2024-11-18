@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/rl_item"
+    android:layout_marginTop="@dimen/dp_12"
+    android:layout_marginLeft="12dp"
+    android:layout_marginRight="@dimen/dp_12"
+    android:background="@drawable/bg_ff4050_group_white_bg_12"
+    android:minHeight="85dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+
+    <FrameLayout
+        android:id="@+id/fl_shop_icon"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:visibility="gone"
+        android:layout_marginLeft="24dp">
+
+        <ImageView
+            android:id="@+id/iv_shop_icon"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:scaleType="centerCrop"
+            tools:src="@mipmap/app_icon" />
+
+        <TextView
+            android:id="@+id/tv_failure_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#99000000"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            android:text="休息中"
+            tools:visibility="visible" />
+
+        <com.yijiago.ecstore.widget.CircularCoverView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cover_color="@color/color_white"
+            app:left_bottom_radius="@dimen/dp_5"
+            app:left_top_radius="@dimen/dp_5"
+            app:right_bottom_radius="@dimen/dp_5"
+            app:right_top_radius="@dimen/dp_5" />
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/dp_12"
+        android:layout_toRightOf="@id/fl_shop_icon"
+        android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_shop_type"
+            android:layout_width="wrap_content"
+            android:layout_height="16dp"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="6dp"
+            android:layout_toRightOf="@+id/cb_all_choice"
+            android:gravity="center"
+            android:paddingStart="@dimen/dp_5"
+            android:paddingEnd="@dimen/dp_5"
+            android:textColor="#FFD5BE"
+            android:textSize="@dimen/sp_10"
+            android:visibility="gone"
+            android:background="@drawable/bg_plus_type_bg"
+            android:text="Plus会员店" />
+
+        <TextView
+            android:id="@+id/shop_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#000000"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            tools:text="联盛快乐城店" />
+
+    </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_business_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_2"
+            android:textColor="#666666"
+            android:textSize="12sp"
+            tools:text="营业时间 9:00-22:00" />
+
+        <TextView
+            android:id="@+id/tv_business_state"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:layout_marginTop="4dp"
+            android:layout_centerVertical="true"
+            android:visibility="visible"
+            android:textSize="10sp"
+            android:paddingBottom="@dimen/dp_3"
+            android:paddingTop="@dimen/dp_2"
+            android:paddingLeft="@dimen/dp_7"
+            android:paddingRight="@dimen/dp_7"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_ff2942_r4"
+            tools:text="营业中" />
+
+        <include
+            android:id="@+id/accept_reservation"
+            layout="@layout/accept_reservation2_view" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/dp_8"
+        android:layout_marginTop="12dp"
+        android:layout_marginRight="@dimen/dp_12"
+        android:layout_alignParentRight="true"
+        android:gravity="right"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_distance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#757575"
+            android:textSize="12sp"
+            tools:text="距离 50m" />
+
+        <TextView
+            android:id="@+id/tv_month_sales"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_8"
+            android:textColor="#757575"
+            android:textSize="12sp"
+            tools:text="月售5" />
+
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/iv_shop_check"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginRight="24dp"
+        android:src="@mipmap/shop_checked_icon" />
+
+</RelativeLayout>

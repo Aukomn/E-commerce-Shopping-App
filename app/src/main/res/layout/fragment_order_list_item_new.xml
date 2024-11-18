@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="@dimen/dp_8"
+    android:layout_marginRight="@dimen/dp_8"
+    android:clipChildren="false"
+    app:cardBackgroundColor="#F8F8F8"
+    app:cardCornerRadius="@dimen/dp_4"
+    app:cardElevation="0dp"
+    app:cardUseCompatPadding="false">
+
+    <LinearLayout
+        android:id="@+id/ly_order_item"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/color_white"
+        android:orientation="vertical"
+        android:showDividers="middle">
+
+        <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+            android:id="@+id/rv_order_list_item"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tv_consume_order_desc"
+            android:orientation="vertical"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:itemCount="2"
+            tools:listitem="@layout/item_order_list_new" />
+
+
+        <LinearLayout
+            android:id="@+id/order_item_bottom"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_48"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="@dimen/dp_10"
+            android:paddingRight="@dimen/dp_10">
+
+            <TextView
+                android:id="@+id/tv_payment_desc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingRight="@dimen/dp_4"
+                android:text="付款剩余时间"
+                android:textColor="@color/color_333333"
+                android:textSize="@dimen/sp_12"
+                android:visibility="gone"
+                tools:visibility="gone" />
+
+            <com.yijiago.ecstore.widget.timber.TimerWidget
+                android:id="@+id/ly_payment_timeout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="￥ 0.00"
+                android:textColor="@color/color_333333"
+                android:visibility="gone"
+                app:dayBgColor="@color/color_transparent"
+                app:dayTextColor="@color/color_white"
+                app:isHideTimeBackground="true"
+                app:isShowDay="false"
+                app:isShowHour="true"
+                app:isShowMillisecond="false"
+                app:isShowMinute="true"
+                app:isShowSecond="true"
+                app:isShowTimeBgDivisionLine="false"
+                app:isShowUnit="true"
+                app:isSuffixTextBold="true"
+                app:isTimeTextBold="false"
+                app:suffix=":"
+                app:suffixGravity="center"
+                app:suffixLRMargin="@dimen/dp_2"
+                app:suffixTextColor="@color/color_ff101b"
+                app:suffixTextSize="@dimen/sp_12"
+                app:timeBgBorderRadius="4dp"
+                app:timeBgColor="#ffffff"
+                app:timeBgDivisionLineColor="#30FFFFFF"
+                app:timeBgDivisionLineSize="0dp"
+                app:timeBgRadius="4dp"
+                app:timeBgSize="18dp"
+                app:timeTextColor="@color/color_ff101b"
+                app:timeTextSize="@dimen/sp_13"
+                tools:visibility="gone" />
+
+            <include layout="@layout/fragment_order_all_state" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

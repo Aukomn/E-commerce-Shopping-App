@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_shop_list_bg"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingLeft="@dimen/dp_12"
+    android:paddingRight="@dimen/dp_12"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/ly_shop_floor"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingLeft="@dimen/dp_12"
+        android:paddingTop="@dimen/dp_8"
+        android:paddingRight="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_8">
+
+        <ImageView
+            android:id="@+id/iv_shop_logo"
+            android:layout_width="@dimen/dp_20"
+            android:layout_height="@dimen/dp_20"
+            android:layout_marginRight="@dimen/dp_4"
+            android:scaleType="centerInside"
+            tools:src="@mipmap/app_icon" />
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/tv_shop_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                tools:text="到家店铺单列小图"
+                android:textColor="#000000"
+                android:textSize="@dimen/sp_15" />
+        </RelativeLayout>
+
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_recommendation_goods"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:overScrollMode="never"
+        android:background="@color/color_f7f7f7"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:itemCount="1"
+        tools:listitem="@layout/fragment_new_home_shop_list_item" />
+
+    <com.yijiago.ecstore.utils.DrawableCenterTextView
+        android:id="@+id/load_tips"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/dp_10"
+        android:paddingBottom="@dimen/dp_20"
+        android:drawableLeft="@mipmap/loading_more_icon"
+        android:drawablePadding="@dimen/dp_4"
+        android:visibility="gone"
+        android:text="正在加载中..."/>
+
+    <include
+        android:id="@+id/load_end_view"
+        android:visibility="gone"
+        layout="@layout/common_load_more_no_data" />
+
+</LinearLayout>

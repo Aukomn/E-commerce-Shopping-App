@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.yijiago.ecstore.address.widget.MapAddressItem xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="55dp"
+    android:background="@drawable/list_view_gray_selector"
+    android:paddingLeft="12dp">
+
+    <!--地图地址-->
+    <ImageView
+        android:id="@+id/icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="15dp"
+        android:layout_marginRight="8dp"
+        android:src="@mipmap/map_red_min"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/current"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="[当前位置]"
+        android:textColor="#323638"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@id/current"
+        android:ellipsize="end"
+        android:lines="1"
+        android:text="标题"
+        android:textColor="#111314"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/address"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerVertical="true"
+        android:layout_marginBottom="8dp"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:lines="1"
+        android:text="地址"
+        android:textColor="#5C6163"
+        android:textSize="14sp" />
+
+    <View
+        android:id="@+id/outside"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/sold_out_background_color" />
+
+    <View
+        android:id="@+id/divider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/divider_size"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="@dimen/divider_size"
+        android:background="@color/color_e8e8e8" />
+
+</com.yijiago.ecstore.address.widget.MapAddressItem>

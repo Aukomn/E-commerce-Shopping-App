@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/shape_r5_white_tl_tr"
+    android:orientation="vertical"
+    android:paddingBottom="15dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="244dp"
+        android:orientation="vertical"
+        android:paddingBottom="15dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/dp_12">
+
+            <TextView
+                android:id="@+id/tv_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:text="请选择配送时间"
+                android:textColor="#111314"
+                android:textSize="16sp" />
+
+            <ImageView
+                android:id="@+id/iv_close"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="@dimen/dp_14"
+                android:src="@mipmap/close_x_black" />
+
+        </RelativeLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="配送时间受支付时间、天气环境等外部因素影响"
+            android:textColor="#888E91"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_catalogue"
+                android:layout_width="162dp"
+                android:layout_height="match_parent"
+                android:background="#F3F5F6"
+                android:overScrollMode="never"
+                tools:listitem="@layout/dialog_delivery_time_list_item_1" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_catalogue_content"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:overScrollMode="never"
+                tools:listitem="@layout/dialog_delivery_time_list_item_2" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <com.yijiago.ecstore.widget.StateButton
+        android:id="@+id/sb_sure"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_below="@id/container"
+        android:layout_marginLeft="22.5dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginRight="22.5dp"
+        android:stateListAnimator="@null"
+        android:text="确定"
+        android:textSize="18sp"
+        app:animationDuration="200"
+        app:normalBackgroundColor="#0787F3"
+        app:normalTextColor="@color/color_white"
+        app:pressedBackgroundColor="@color/color_b1b1b1"
+        app:pressedTextColor="@color/color_white"
+        app:radius="34dp"
+        app:unableBackgroundColor="#B5DBFB"
+        app:unableTextColor="@color/color_white" />
+
+</LinearLayout>

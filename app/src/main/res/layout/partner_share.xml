@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F6F7FB"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/ly_title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_48"
+        android:background="#F6F7FB"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/iv_goback"
+            android:layout_width="@dimen/dp_40"
+            android:layout_height="@dimen/dp_48"
+            android:layout_alignParentLeft="true"
+            android:scaleType="centerInside"
+            android:src="@mipmap/back_icon"
+            app:tint="@color/color_333333" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="10dp"
+            android:text="邀请好友"
+            android:textColor="@color/sel_black_red"
+            android:textSize="17dp" />
+
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <com.youth.banner.Banner
+                android:id="@+id/ly_banner"
+                android:layout_width="match_parent"
+                android:layout_height="468dp"
+                android:paddingLeft="@dimen/dp_8"
+                android:paddingRight="@dimen/dp_8"
+                app:delay_time="5000"
+                app:indicator_gravity="center"
+                app:indicator_marginBottom="@dimen/dp_16"
+                app:indicator_normal_color="#CCFFFFFF"
+                app:indicator_normal_width="@dimen/dp_6"
+                app:indicator_selected_color="@color/color_ff4050"
+                app:indicator_selected_width="@dimen/dp_6"
+                app:indicator_space="@dimen/dp_6"
+                app:is_auto_loop="false"
+                tools:layout_marginBottom="@dimen/dp_1_half" />
+
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="24dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="16dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginRight="16dp"
+                    android:background="@drawable/bg_962705_round"
+                    android:orientation="vertical">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recycler_explain"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="11dp"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginRight="11dp"
+                        android:layout_marginBottom="20dp" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="145dp"
+                    android:layout_height="26dp"
+                    android:layout_centerHorizontal="true"
+                    android:background="@mipmap/sharing_steps_icon"
+                    android:gravity="center"
+                    android:paddingBottom="@dimen/dp_8"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+            </RelativeLayout>
+
+            <Button
+                android:id="@+id/generate_poster"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="32dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginLeft="@dimen/dp_17"
+                android:layout_marginRight="@dimen/dp_17"
+                android:layout_marginBottom="@dimen/dp_20"
+                android:background="@mipmap/login_code_button_light"
+                android:gravity="center"
+                android:text="生成专属海报"
+                android:textColor="#ffffff"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

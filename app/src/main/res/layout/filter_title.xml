@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_marginTop="@dimen/dp_20"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:text="折扣"
+            android:textColor="@color/color_333333"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/tv_select_name"
+            android:textColor="#FF4050"
+            android:textSize="10sp"
+            android:text="大家快点放假啦减肥的拉风"
+            android:gravity="end"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"/>
+
+        <ImageView
+            android:id="@+id/iv_more"
+            android:layout_marginLeft="4.5dp"
+            android:layout_marginRight="14dp"
+            android:src="@mipmap/ic_arrow_up"
+            android:layout_width="16dp"
+            android:layout_height="16dp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ll_min_max"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/dp_20"
+        android:layout_marginBottom="@dimen/dp_2"
+        android:layout_gravity="center_horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <EditText
+            android:id="@+id/edit_min"
+            android:background="@drawable/bg_f5f5f5_fill_r100"
+            android:textColorHint="@color/color_cccccc"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:inputType="number"
+            android:hint="最低价"
+            android:layout_width="120dp"
+            android:layout_height="26dp"/>
+        
+        <View
+            android:layout_gravity="center_vertical"
+            android:layout_marginLeft="4dp"
+            android:layout_marginRight="4dp"
+            android:background="@color/color_333333"
+            android:layout_width="7dp"
+            android:layout_height="1dp"/>
+
+
+        <EditText
+            android:id="@+id/edit_max"
+            android:textColorHint="@color/color_cccccc"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:hint="最高价"
+            android:inputType="number"
+            android:background="@drawable/bg_f5f5f5_fill_r100"
+            android:layout_width="120dp"
+            android:layout_height="26dp"/>
+
+    </LinearLayout>
+
+</LinearLayout>

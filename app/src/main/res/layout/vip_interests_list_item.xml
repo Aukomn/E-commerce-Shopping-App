@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="92dp"
+    android:layout_marginBottom="@dimen/dp_8"
+    android:background="@mipmap/vip_interests_null_bg">
+
+    <ImageView
+        android:id="@+id/iv_icon"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_marginLeft="@dimen/dp_12"
+        android:layout_marginTop="25dp"
+        android:src="@mipmap/vip_interests_1_null_icon" />
+
+    <TextView
+        android:id="@+id/tv_vip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="left|bottom"
+        android:background="@drawable/bg_0d0b0e_rt14"
+        android:paddingLeft="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_2"
+        android:paddingRight="@dimen/dp_4"
+        android:paddingBottom="@dimen/dp_2"
+        android:text="每月0/4"
+        android:textColor="#FEDFD1"
+        android:textSize="@dimen/sp_10"/>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="60dp"
+        android:layout_marginRight="90dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="10dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/bene_fits_desc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="4dp"
+            android:text="会员有效期内，每月首日重置权益次数"
+            android:textColor="#9C4A3B"
+            android:textSize="8sp" />
+
+        <TextView
+            android:id="@+id/tv_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="免费车面清洗"
+            android:textColor="#35354E"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tv_desc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="每个月可免费享受4次车面清洗服务"
+            android:textColor="#9C4A3B"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/tv_address"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="地点:联盛奥特莱斯地下停车场"
+            android:textColor="#9C4A3B"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/tv_phone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="服务电话:0792-8771111"
+            android:textColor="#9C4A3B"
+            android:textSize="10sp" />
+
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/iv_use"
+        android:layout_width="72dp"
+        android:layout_height="30dp"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginRight="@dimen/dp_12"
+        android:visibility="gone"
+        android:background="@drawable/vip_interests_use_selector" />
+
+    <LinearLayout
+        android:id="@+id/ly_call_phone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginRight="@dimen/dp_12"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/iv_phone"
+            android:layout_width="72dp"
+            android:layout_height="30dp"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/vip_interests_phone_selector" />
+
+        <ImageView
+            android:id="@+id/iv_use_2"
+            android:layout_width="72dp"
+            android:layout_height="30dp"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginTop="@dimen/dp_6"
+            android:background="@drawable/vip_interests_use_selector2" />
+
+    </LinearLayout>
+
+</RelativeLayout>

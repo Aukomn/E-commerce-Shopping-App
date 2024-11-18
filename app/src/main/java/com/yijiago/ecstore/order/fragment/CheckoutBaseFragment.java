@@ -1,0 +1,340 @@
+package com.yijiago.ecstore.order.fragment;
+
+import android.annotation.SuppressLint;
+import android.graphics.Rect;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewTreeObserver;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.alibaba.fastjson.JSON;
+import com.amap.api.maps2d.model.LatLng;
+import com.trello.rxlifecycle3.android.FragmentEvent;
+import com.yijiago.ecstore.base.App;
+import com.yijiago.ecstore.base.fragment.BaseFragment;
+import com.yijiago.ecstore.base.network.ErrorCode;
+import com.yijiago.ecstore.base.network.HttpObserver;
+import com.yijiago.ecstore.base.network.HttpSchedulers;
+import com.yijiago.ecstore.base.network.RetrofitClient;
+import com.yijiago.ecstore.bean.model.ShareInfo;
+import com.yijiago.ecstore.event.RemarkEvent;
+import com.yijiago.ecstore.location.LocationManager;
+import com.yijiago.ecstore.order.o2ohome.model.Ext;
+import com.yijiago.ecstore.order.platform.bean2.CheckoutBean;
+import com.yijiago.ecstore.order.platform.bean2.OrderCodeBean;
+import com.yijiago.ecstore.order.platform.dialog.CouponListDialog;
+import com.yijiago.ecstore.pay.fragment.PaymentFragment;
+import com.yijiago.ecstore.pay.fragment.PaymentResultFragment;
+import com.yijiago.ecstore.popup.PromptNewPopup;
+import com.yijiago.ecstore.utils.CacheUtil;
+import com.yijiago.ecstore.utils.Constants;
+import com.yijiago.ecstore.utils.DialogUtil;
+import com.yijiago.ecstore.utils.ToastUtil;
+
+import org.greenrobot.eventbus.EventBus;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.schedulers.Schedulers;
+import timber.log.Timber;
+
+/**
+ * 订单确认页基类
+ * <p>
+ * 该类为四个订单确认的基类
+ * 统一处理了一下功能：
+ * 1、选择发票
+ * 2、处理返回或物理返回键的提示弹框
+ * 3、提交订单接口
+ * 4、initOrder接口异常的提示框
+ *
+ * 子类：
+ * 1、HomeCheckoutFragment
+ * 2、GroupBuyCheckoutFragment
+ * 3、PlatformCheckoutFragment
+ * 4、ServiceCheckoutFragment
+ */
+
+@SuppressLint("CheckResult")
+public abstract class CheckoutBaseFragment extends BaseFragment {
+    protected static final String EXTRA_CART_IDS = "cartIds";
+    protected static final String EXTRA_GROUPON_ID = "communityGrouponId";
+    public static final String EXTRA_CART_SKUS_VALUE = "skus_value";
+    public static final String EXTRA_BUSINESS_TYPE = "extra_business_type";
+    public static final String EXTRA_RECEIVER_ID_TYPE = "extra_receiver_id_type";
+
+    /**
+     * 是否取消了所有的优惠券
+     */
+    public int defalutCoupons = 1;
+
+    /**
+     * 当前优惠券
+     */
+    public static CheckoutBean.AllCoupon mCurAllCoupon;
+
+    /**
+     * 当前类页面数据
+     */
+    protected CheckoutBean mCurrentBean;
+
+    /**
+     * 单店铺的店铺信息，支付成功页面用
+     */
+    protected CheckoutBean.MerchantList mMerchantList;
+
+    /**
+     * 联盛团活动促销id
+     */
+    protected long mCommunityGrouponId;
+
+    /**
+     * 立即购买的标识
+     */
+    protected int mBusinessType;
+
+    /**
+     * skusVlaue 值
+     */
+    protected String mSkusVlaue;
+
+    /**
+     * 选择店铺优惠券
+     */
+    protected CouponListDialog couponListDialog;
+
+    protected void showCouponsListPopup() {
+        /*//数据装换
+        if (mCurrentBean != null) {
+            if (defalutCoupons == 1) {
+                mCurAllCoupon = getAllCoupon();
+            }
+        }
+        couponListDialog = new CouponListDialog(getContext(), this, mCurAllCoupon);
+        couponListDialog.setOnKeyLister(new CouponListDialog.OnKeyLister() {
+            @Override
+            public void onCallBack() {
+
+            }
+        });
+        if (!couponListDialog.isVisible()) {
+            couponListDialog.showDialog(getChildFragmentManager());
+        }*/
+    }
+
+    /**
+     * 获取所有的优惠券数据
+     */
+   /* public CheckoutBean.AllCoupon getAllCoupon() {
+        String jsonString = "";
+        if (mCurrentBean != null) {
+            jsonString = JSON.toJSONString(mCurrentBean.getAllCoupon());
+        }
+        CheckoutBean.AllCoupon allCoupon = null;
+        if (!TextUtils.isEmpty(jsonString)) {
+            allCoupon = JSON.parseObject(jsonString, CheckoutBean.AllCoupon.class);
+        }
+        return allCoupon;
+    }*/
+
+    /**
+     * 子类接口请求公用参数
+     */
+    protected Map<String, Object> getOptions() {
+        Map<String, Object> options = new HashMap<>();
+
+        options.put("platformId", "3");
+        LatLng latLng = ShareInfo.getInstance().getLatLng();
+        if (latLng != null) {
+            options.put("longitude", latLng.longitude);
+            options.put("latitude", latLng.latitude);
+        }
+        return options;
+    }
+
+    /**
+     * 刷新订单确认页信息
+     */
+    protected void refreshOrderSureInfo() {
+        refreshOrderSureInfo(true, true);
+    }
+
+    /**
+     * 刷新订单确认页信息
+     *
+     * @param isRefreshData 是需要刷新页面数据 true 刷新   false不刷新
+     */
+    protected void refreshOrderSureInfo(boolean isRefreshData) {
+        refreshOrderSureInfo(true, isRefreshData);
+    }
+
+    public boolean refreshExt;
+    /**
+     * 刷新订单确认页信息
+     *
+     * @param isShowLoading 是否显示loading true 显示loading false 不显示loading
+     * @param isRefreshData 是需要刷新页面数据 true 刷新   false不刷新
+     */
+    protected void refreshOrderSureInfo(boolean isShowLoading, boolean isRefreshData) {
+        refreshExt = true;
+        if (isShowLoading) {
+            DialogUtil.showYJGLoadingDialog(getContext());
+        }
+        Map<String, Object> options = getOptions();
+        RetrofitClient.getInstance().getNewApiService()
+                .refreshOrderSureInfo(options)
+                .compose(HttpSchedulers.applySchedulers())
+                .subscribe(new HttpObserver<CheckoutBean>(_mActivity) {
+
+                    @Override
+                    public void onSuccess(CheckoutBean checkoutBean) {
+                        DialogUtil.dismissYJGLoadingDialog();
+                        if (isRefreshData) {
+                            refreshOrderSuccess(checkoutBean);
+                        }
+                        setCommitButton(true);
+                    }
+
+                    @Override
+                    public void onFailure(String code, String message) {
+                        super.onFailure(code, message);
+                        DialogUtil.dismissYJGLoadingDialog();
+                        setCommitButton(false);
+                    }
+                });
+    }
+
+    /**
+     * 刷新订单接口成功的回调
+     */
+    public abstract void refreshOrderSuccess(CheckoutBean checkoutBean);
+
+    public abstract void setCommitButton(boolean enabled);
+
+    ///最后的点击时间
+    private long mLastTouchTime = 0;
+    /**
+     * 提交订单
+     */
+    protected void startPaymentPage() {
+        //防止点快多次提交订单
+        long time = System.currentTimeMillis();
+        if(time - mLastTouchTime < 2000){
+            return;
+        }
+        mLastTouchTime = time;
+
+        /*DialogUtil.showYJGLoadingDialog(getContext());
+        Map<String, Object> options = new HashMap<>();
+        options.put("areaCode", ShareInfo.getInstance().getAreaCode());
+        options.put("platformId", "0");
+
+        HttpObserver<OrderCodeBean> httpObserver = new HttpObserver<OrderCodeBean>(_mActivity) {
+            @Override
+            public void onSuccess(OrderCodeBean orderCodeBean) {
+                DialogUtil.dismissYJGLoadingDialog();
+
+                double amount = -1;
+                int selectCouponCount = 0;
+                if (mCurrentBean != null) {
+                    amount = mCurrentBean.getAmount();//结算金额
+                    selectCouponCount = mCurrentBean.getAllCoupon() != null ? mCurrentBean.getAllCoupon().getSelectedCount() : 0;
+                }
+                if (amount == 0 && selectCouponCount > 0) {
+                    //如果使用优惠券支付0元，点击提交订单跳转到支付成功页
+                    showToast("支付成功");
+                    startWithPop(PaymentResultFragment.newInstance(orderCodeBean.getOrderCode(), mMerchantList, orderCodeBean.getAmount() + ""));
+                } else if (orderCodeBean != null && orderCodeBean.getAmount() > 0) {
+                    startWithPop(PaymentFragment.newInstance(orderCodeBean.getOrderCode(), mMerchantList));
+                } else {
+                    //如果金额为0则不应该跳转到收银台，直接显示支付成功
+                    ToastUtil.alertCenter(getContext(), "支付成功");
+                    pop();
+                }
+            }
+
+            @Override
+            public void onFailure(String code, String message) {
+                super.onFailure(code, message);
+                DialogUtil.dismissYJGLoadingDialog();
+                *//*if (ErrorCode.CODE_130029.equals(code) || ErrorCode.CODE_130020.equals(code) || ErrorCode.CODE_130053.equals(code)
+                        || ErrorCode.CODE_10200002.equals(code) || ErrorCode.CODE_130055.equals(code)) {
+                    confirmCancelCatDialog(code, message);
+                }*//*
+                confirmCancelCatDialog(code, message);
+            }
+        };
+        httpObserver.setToastErro(false);
+        RetrofitClient.getInstance().getNewApiService()
+                .submitOrder(options)
+                .compose(HttpSchedulers.applySchedulers())
+                .subscribe(httpObserver);*/
+    }
+
+    /**
+     * 返回确认弹框
+     */
+    protected void confirmCancelSettlement() {
+        new PromptNewPopup(getContext()).setImg()
+                .setContent("介么多的折扣，您确定要错过吗？")
+                .setLeftText("忍痛拒绝")
+                .setRightText("我再瞅瞅")
+                .withLeftClick(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        activateWalletSavings("");
+                        pop();
+                    }
+                })
+                .showPopupWindow();
+    }
+
+    private void activateWalletSavings(String activityCode) {
+        Map<String, Object> options = getOptions();
+        Ext ext = new Ext();
+        ext.setActivityCode(activityCode);
+        options.put("ext", ext);
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .activateWalletSavings(options)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
+    /**
+     * 订单中存在库存不足，已下架或超出限购数量商品，请返回查看
+     */
+    protected void confirmCancelCatDialog(String code, String message) {
+        if (TextUtils.isEmpty(message)) {
+            message = "订单中存在库存不足，已下架或超出限购数量商品，请返回查看";
+        }
+        new PromptNewPopup(getContext()).setImg()
+                .setContent(message)
+                .setRightText("返回")
+                .withRightClick(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        pop();
+                    }
+                })
+                .setOutSideDismiss(false)
+                .showPopupWindow();
+    }
+
+    /**
+     * 获取团长id
+     */
+    protected String getCaptainId() {
+        return CacheUtil.getObject(App.getInstance(), Constants.TUAN_ZHANG_ID);
+    }
+}

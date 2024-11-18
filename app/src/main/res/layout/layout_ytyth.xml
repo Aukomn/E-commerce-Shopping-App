@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="@dimen/dp_8"
+    app:cardElevation="0dp"
+    android:id="@+id/cv_layout"
+    app:cardUseCompatPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="8dp"
+        android:paddingTop="13dp"
+        android:paddingRight="8dp"
+        android:paddingBottom="13dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="请将商品退至下方地址:"
+            android:textColor="@color/color_333333"
+            android:textSize="14sp" />
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="13dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="退货地址："
+                android:textColor="@color/color_666666"
+                android:textSize="13sp" />
+
+
+            <TextView
+                android:id="@+id/tv_thdz"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="我IQ柔弱又穷侮辱群殴IU就阿囧七月份哈吉斯看能否六千万亿欧区与弱网3"
+                android:textColor="@color/color_333333"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="13dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="收货人："
+                android:textColor="@color/color_666666"
+                android:textSize="13sp" />
+
+
+            <TextView
+                android:id="@+id/tv_sjdh"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1111111111"
+                android:textColor="@color/color_333333"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="13dp"
+            android:visibility="gone"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="营业时间："
+                android:textColor="@color/color_666666"
+                android:textSize="13sp" />
+
+
+            <TextView
+                android:id="@+id/tv_yysj"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="周一至周日  08:00-23:00"
+                android:textColor="@color/color_333333"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+
+        </LinearLayout>
+    </LinearLayout>
+
+
+</androidx.cardview.widget.CardView>

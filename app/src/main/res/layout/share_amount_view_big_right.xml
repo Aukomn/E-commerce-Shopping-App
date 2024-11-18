@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ly_share_view_big_right"
+    android:layout_width="wrap_content"
+    android:layout_height="32dp"
+    android:visibility="gone"
+    android:orientation="horizontal"
+    tools:visibility="visible">
+    
+    <ImageView
+        android:layout_width="16.2dp"
+        android:layout_height="match_parent"
+        android:src="@mipmap/share_right_big_icon"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:background="#ffffff"
+        android:layout_marginLeft="-4dp"
+        android:textSize="10sp"
+        android:textColor="#FF2942"
+        android:text="自购省"/>
+
+    <TextView
+        android:id="@+id/tv_big_right"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:visibility="visible"
+        android:textSize="16sp"
+        android:paddingRight="@dimen/dp_7"
+        android:paddingLeft="@dimen/dp_4"
+        android:textColor="#FF2942"
+        android:background="@drawable/bg_ffffff_r4_right"
+        tools:text="8元"/>
+
+</LinearLayout>

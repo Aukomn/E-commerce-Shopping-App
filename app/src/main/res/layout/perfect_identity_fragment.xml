@@ -1,0 +1,595 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:id="@+id/ly_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#F5F5F5"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:id="@+id/ly_title_bar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_48"
+            android:background="@color/color_white"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iv_goback"
+                android:layout_width="@dimen/dp_40"
+                android:layout_height="@dimen/dp_48"
+                android:layout_alignParentLeft="true"
+                android:scaleType="centerInside"
+                android:src="@mipmap/back_icon"
+                app:tint="@color/color_333333" />
+
+            <TextView
+                android:id="@+id/login"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="10dp"
+                android:text="完善团长信息"
+                android:textColor="#333333"
+                android:textSize="17dp" />
+
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:animateLayoutChanges="true"
+            android:divider="@drawable/shape_separator_horizontal"
+            android:orientation="vertical"
+            android:showDividers="middle|end">
+
+            <RelativeLayout
+                android:id="@+id/rl_warning"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:layout_margin="@dimen/dp_12"
+                android:background="@drawable/bg_ffe664_r8">
+
+                <ImageView
+                    android:id="@+id/warning_icon"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_marginLeft="@dimen/dp_12"
+                    android:layout_marginTop="@dimen/dp_10"
+                    android:src="@mipmap/perfect_identity_icon"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:layout_toRightOf="@id/warning_icon"
+                    android:layout_marginLeft="@dimen/dp_4"
+                    android:layout_marginTop="@dimen/dp_8"
+                    android:text="【完善实名制信息】即可提现"
+                    android:textColor="#C68200"
+                    android:textSize="10sp" />
+
+                <ImageView
+                    android:id="@+id/delete_icon"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginRight="@dimen/dp_8"
+                    android:src="@mipmap/perfect_identity_delete_icon"/>
+
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginRight="@dimen/dp_12"
+                android:background="@drawable/shape_corner_4dp_border_grey"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dp_12">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="*"
+                        android:textColor="#FF4050"
+                        android:textSize="@dimen/sp_14" />
+
+                    <TextView
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content"
+                        android:text="姓名："
+                        android:textColor="#666666"
+                        android:textSize="@dimen/sp_14" />
+
+                    <com.yijiago.ecstore.widget.SeaEditText
+                        android:id="@+id/et_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:hint="请输入申请人的真实姓名"
+                        android:lines="1"
+                        android:maxLength="20"
+                        android:textColor="@color/color_333333"
+                        android:textSize="@dimen/sp_13"
+                        app:clear_icon="@mipmap/clear_btn"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dp_12">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="*"
+                        android:textColor="#FF4050"
+                        android:textSize="@dimen/sp_14" />
+
+                    <TextView
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content"
+                        android:text="手机号："
+                        android:textColor="#666666"
+                        android:textSize="@dimen/sp_14" />
+
+                    <com.yijiago.ecstore.widget.SeaEditText
+                        android:id="@+id/et_phone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:hint="请输入申请人的手机号"
+                        android:inputType="number"
+                        android:lines="1"
+                        android:maxLength="20"
+                        android:textColor="@color/color_333333"
+                        android:textSize="@dimen/sp_13"
+                        android:focusable="false"
+                        app:clear_icon="@mipmap/clear_btn"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dp_12">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="*"
+                        android:textColor="#FF4050"
+                        android:textSize="@dimen/sp_14" />
+
+                    <TextView
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content"
+                        android:text="短信验证码："
+                        android:textColor="#666666"
+                        android:textSize="@dimen/sp_14" />
+
+                    <com.yijiago.ecstore.widget.SeaEditText
+                        android:id="@+id/et_identification"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:hint="请输入收到的验证码"
+                        android:inputType="number"
+                        android:lines="1"
+                        android:maxLength="20"
+                        android:textColor="@color/color_333333"
+                        android:textSize="@dimen/sp_13"
+                        app:clear_icon="@mipmap/clear_btn"/>
+
+                    <View
+                        android:id="@+id/consignee_right_divider"
+                        android:layout_width="@dimen/dp_1_half"
+                        android:layout_height="match_parent"
+                        android:background="#999999"
+                        android:layout_marginRight="@dimen/dp_12"/>
+
+                    <com.yijiago.ecstore.login.fragment.CountDownTimerButton
+                        android:id="@+id/count_down_text"
+                        android:layout_width="76dp"
+                        android:layout_height="wrap_content"
+                        android:text="获取验证码"
+                        android:textColor="#FF4050"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dp_12">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="*"
+                        android:textColor="#FF4050"
+                        android:textSize="@dimen/sp_14" />
+
+                    <TextView
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content"
+                        android:text="身份证号："
+                        android:textColor="#666666"
+                        android:textSize="@dimen/sp_14" />
+
+                    <com.yijiago.ecstore.widget.SeaEditText
+                        android:id="@+id/et_identity_no"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:hint="请输入申请人的身份证号"
+                        android:digits="0123456789 X"
+                        android:lines="1"
+                        android:maxLength="20"
+                        android:textColor="@color/color_333333"
+                        android:textSize="@dimen/sp_13"
+                        app:clear_icon="@mipmap/clear_btn"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dp_12">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="*"
+                        android:textColor="#FF4050"
+                        android:textSize="@dimen/sp_14" />
+
+                    <TextView
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content"
+                        android:text="银行卡号："
+                        android:textColor="#666666"
+                        android:textSize="@dimen/sp_14" />
+
+                    <com.yijiago.ecstore.widget.SeaEditText
+                        android:id="@+id/et_bank_no"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:hint="请输入申请人的银行卡号"
+                        android:inputType="number"
+                        android:lines="1"
+                        android:maxLength="20"
+                        android:textColor="@color/color_333333"
+                        android:textSize="@dimen/sp_13"
+                        app:clear_icon="@mipmap/clear_btn"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/dp_12">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="*"
+                        android:textColor="#FF4050"
+                        android:textSize="@dimen/sp_14" />
+
+                    <TextView
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content"
+                        android:text="开户行名称："
+                        android:textColor="#666666"
+                        android:textSize="@dimen/sp_14" />
+
+                    <com.yijiago.ecstore.widget.SeaEditText
+                        android:id="@+id/et_bank_of_deposit"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:hint="请输入申请人银行的开户行名称"
+                        android:lines="1"
+                        android:maxLength="20"
+                        android:textColor="@color/color_333333"
+                        android:textSize="@dimen/sp_13"
+                        app:clear_icon="@mipmap/clear_btn"/>
+                </LinearLayout>
+            </LinearLayout>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:layout_marginRight="@dimen/dp_12"
+            android:background="@drawable/shape_corner_4dp_border_grey"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="13dp"
+                android:text="身份证"
+                android:textColor="@color/color_333333"
+                android:textSize="@dimen/sp_14"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingLeft="@dimen/dp_12"
+                android:paddingTop="@dimen/dp_16"
+                android:paddingRight="@dimen/dp_12">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/dp_6"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/iv_portrait"
+                        android:layout_width="169.5dp"
+                        android:layout_height="140dp"
+                        android:scaleType="centerCrop"
+                        android:src="@mipmap/ic_auth_front" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_6"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/iv_emblem"
+                        android:layout_width="169.5dp"
+                        android:layout_height="140dp"
+                        android:scaleType="centerCrop"
+                        android:src="@mipmap/ic_auth_back" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="13dp"
+                android:text="拍摄身份证要求："
+                android:textColor="@color/color_333333"
+                android:textSize="@dimen/sp_14"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="10dp"
+                android:text="公民持有本人有效二代身份证："
+                android:textColor="@color/color_333333"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="5dp"
+                android:text="拍摄时确保身份证边框完整、字体清晰、亮度均匀"
+                android:textColor="@color/color_333333"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7.5dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingLeft="@dimen/dp_12"
+                    android:paddingTop="@dimen/dp_16"
+                    android:paddingRight="@dimen/dp_12">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="80dp"
+                            android:layout_height="58.5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/authentication_icon1" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:padding="@dimen/dp_6"
+                            android:text="标准"
+                            android:textColor="@color/color_333333"
+                            android:textSize="@dimen/sp_12" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="80dp"
+                            android:layout_height="58.5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/authentication_icon2" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:padding="@dimen/dp_6"
+                            android:text="边框缺失"
+                            android:textColor="@color/color_333333"
+                            android:textSize="@dimen/sp_12" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="80dp"
+                            android:layout_height="58.5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/authentication_icon3" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:padding="@dimen/dp_6"
+                            android:text="对焦模糊"
+                            android:textColor="@color/color_333333"
+                            android:textSize="@dimen/sp_12" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="80dp"
+                            android:layout_height="58.5dp"
+                            android:scaleType="centerCrop"
+                            android:src="@mipmap/authentication_icon4" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:padding="@dimen/dp_6"
+                            android:text="闪光强烈"
+                            android:textColor="@color/color_333333"
+                            android:textSize="@dimen/sp_12" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/dp_12"
+            android:paddingTop="@dimen/dp_12"
+            android:paddingRight="@dimen/dp_12"
+            android:paddingBottom="@dimen/dp_24">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/cb_item_choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:button="@drawable/tick_selector"
+                    android:checked="false"
+                    android:padding="2dp"
+                    android:scaleType="fitXY" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="1dp"
+                    android:text="勾选代表已阅读并同意"
+                    android:textColor="#666666"
+                    android:textSize="@dimen/sp_12" />
+
+                <TextView
+                    android:id="@+id/user_protocol"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="1dp"
+                    android:text="《银联灵活用工平台注册协议》"
+                    android:textColor="#4280F2"
+                    android:textSize="@dimen/sp_12" />
+            </LinearLayout>
+
+            <com.yijiago.ecstore.widget.StateButton
+                android:id="@+id/btn_commit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:enabled="false"
+                android:minHeight="0dp"
+                android:paddingBottom="@dimen/dp_12"
+                android:stateListAnimator="@null"
+                android:text="保存"
+                android:textSize="@dimen/sp_16"
+                app:normalBackgroundColor="@color/color_ff101b"
+                app:normalTextColor="@color/color_white"
+                app:pressedBackgroundColor="@color/color_b1b1b1"
+                app:pressedTextColor="@color/color_white"
+                app:radius="22dp"
+                app:unableBackgroundColor="@color/color_b1b1b1"
+                app:unableTextColor="@color/color_white" />
+
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ly_pickup"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/dp_16"
+    android:paddingBottom="@dimen/dp_12"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <ImageView
+        android:id="@+id/iv_goods_code"
+        android:layout_width="160dp"
+        android:layout_height="@dimen/dp_72"
+        android:scaleType="centerCrop"
+        tools:src="@drawable/image_placeholder" />
+
+    <TextView
+        android:id="@+id/tv_code_number"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/dp_8"
+        android:textColor="@color/color_333333"
+        android:textSize="@dimen/sp_12"
+        tools:text="向店员出示此码19302805238058" />
+
+</LinearLayout>

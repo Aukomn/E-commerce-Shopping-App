@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.yijiago.ecstore.order.comment.widget.GoodsCommentAddHeader xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/header"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="35dp"
+        android:background="@color/white">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="12dp"
+            android:text="已对骑手匿名"
+            android:textColor="#666666"
+            android:textSize="13sp" />
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="12dp"
+            android:text="您对骑手满意度"
+            android:textColor="#333333"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <!--超市到家添加评论头部-->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cd_avatar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12.5dp"
+            app:cardCornerRadius="@dimen/dp_36"
+            app:cardElevation="@dimen/dp_0">
+
+            <ImageView
+                android:id="@+id/iv_avatar1"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:scaleType="fitXY"
+                android:src="@mipmap/ic_avatar_normal" />
+
+        </androidx.cardview.widget.CardView>
+
+
+        <TextView
+            android:id="@+id/qs_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@id/cd_avatar"
+            android:layout_marginLeft="12.5dp"
+            android:layout_marginTop="3.5dp"
+            android:layout_toRightOf="@id/cd_avatar"
+            android:ellipsize="end"
+            android:lines="1"
+            android:text="李四"
+            android:textColor="@color/color_333333"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/reach_time"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignLeft="@id/qs_name"
+            android:layout_alignBottom="@id/cd_avatar"
+            android:layout_marginBottom="2dp"
+            android:ellipsize="end"
+            android:lines="1"
+            android:text="送达时间"
+            android:textColor="#666666"
+            android:textSize="13sp" />
+
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/divider_size"
+        android:layout_marginTop="10dp"
+        android:background="@color/color_e8e8e8" />
+
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="15dp"
+        android:paddingBottom="15dp">
+
+        <LinearLayout
+            android:id="@+id/ll_satisfied_not"
+            android:layout_width="160dp"
+            android:layout_height="40dp"
+            android:background="@drawable/shape_grey_order"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/iv_satisfied_not"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@mipmap/satisfied_not1" />
+
+            <TextView
+                android:id="@+id/satisfied_not"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="@dimen/dp_9"
+                android:drawablePadding="5dp"
+                android:text="不满意"
+                android:textColor="@color/color_333333"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/ll_satisfied"
+            android:layout_width="160dp"
+            android:layout_height="40dp"
+            android:layout_marginLeft="20dp"
+            android:background="@drawable/shape_grey_order"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/iv_satisfied"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@mipmap/satisfied1" />
+
+            <TextView
+                android:id="@+id/satisfied"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="@dimen/dp_9"
+                android:drawablePadding="5dp"
+                android:text="满意"
+                android:textColor="@color/color_333333"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+        android:id="@+id/grid_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        android:orientation="horizontal"
+        android:overScrollMode="never"
+        android:paddingBottom="15dp"
+        android:scrollbars="none"
+        app:layoutManager="com.google.android.flexbox.FlexboxLayoutManager"
+        tools:listitem="@layout/left_qs_pj" />
+</com.yijiago.ecstore.order.comment.widget.GoodsCommentAddHeader>

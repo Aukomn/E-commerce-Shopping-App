@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:rangeseekbar="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/bg_white_fill_b_r5">
+
+    <TextView
+        android:id="@+id/tv_pinzhi"
+        android:text="品质"
+        android:layout_marginBottom="20dp"
+        android:layout_marginTop="26dp"
+        android:textColor="@color/color_333333"
+        android:textSize="14sp"
+        android:layout_marginLeft="14.5dp"
+        android:textStyle="bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/tv_xiaoliang"
+        android:text="销量领先"
+        android:gravity="center"
+        android:textSize="12sp"
+        android:textColor="@color/color_333333"
+        android:background="@drawable/bg_f5f5f5_fill_r100"
+        android:layout_below="@id/tv_pinzhi"
+        android:layout_marginLeft="14dp"
+        android:layout_width="89dp"
+        android:layout_height="@dimen/dp_28"/>
+
+    <TextView
+        android:id="@+id/tv_4star"
+        android:text="4星评价"
+        android:gravity="center"
+        android:layout_toRightOf="@id/tv_xiaoliang"
+        android:textSize="12sp"
+        android:textColor="@color/color_333333"
+        android:background="@drawable/bg_f5f5f5_fill_r100"
+        android:layout_below="@id/tv_pinzhi"
+        android:layout_marginLeft="14dp"
+        android:layout_width="89dp"
+        android:layout_height="@dimen/dp_28"/>
+
+    <TextView
+        android:id="@+id/tv_peisong"
+        android:text="配送"
+        android:layout_marginTop="32dp"
+        android:layout_below="@+id/tv_xiaoliang"
+        android:textColor="@color/color_333333"
+        android:textSize="14sp"
+        android:layout_marginBottom="@dimen/dp_20"
+        android:layout_marginLeft="14.5dp"
+        android:textStyle="bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/tv_daojia"
+        android:text="配送到家"
+        android:gravity="center"
+        android:textSize="12sp"
+        android:textColor="@color/color_333333"
+        android:background="@drawable/bg_f5f5f5_fill_r100"
+        android:layout_below="@id/tv_peisong"
+        android:layout_marginLeft="14dp"
+        android:layout_width="89dp"
+        android:layout_height="@dimen/dp_28"/>
+
+
+    <TextView
+        android:id="@+id/tv_ziti"
+        android:layout_toRightOf="@+id/tv_daojia"
+        android:text="到店自取"
+        android:gravity="center"
+        android:textSize="12sp"
+        android:textColor="@color/color_333333"
+        android:background="@drawable/bg_f5f5f5_fill_r100"
+        android:layout_below="@id/tv_peisong"
+        android:layout_marginLeft="14dp"
+        android:layout_width="89dp"
+        android:layout_height="@dimen/dp_28"/>
+
+    <TextView
+        android:id="@+id/tv_xiaofei"
+        android:text="人均消费"
+        android:layout_below="@+id/tv_daojia"
+        android:layout_marginBottom="33.5dp"
+        android:layout_marginTop="26dp"
+        android:textColor="@color/color_333333"
+        android:textSize="14sp"
+        android:layout_marginLeft="14.5dp"
+        android:textStyle="bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <com.zyl.customrangeseekbar.CustomRangeSeekBar
+        android:id="@+id/sb_price"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tv_xiaofei"
+        rangeseekbar:progressBarBg="@mipmap/seekbar_bg"
+        rangeseekbar:progressBarSelBg="@mipmap/seekbar_sel_bg"
+        rangeseekbar:thumbImage="@mipmap/ic_thumb"
+        rangeseekbar:startMinPercent="0"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        rangeseekbar:startMaxPercent="1"
+        rangeseekbar:absolutemMax="1000"
+        rangeseekbar:absoluteMin="0"
+        rangeseekbar:progressTextSize="12dp"
+        rangeseekbar:progressTextFormat="numberFormat"
+        rangeseekbar:betweenAbsoluteValue="0"
+        />
+
+
+    <LinearLayout
+        android:id="@+id/ll_bottom"
+        android:layout_below="@+id/sb_price"
+        android:layout_marginTop="26dp"
+        android:layout_marginBottom="7.5dp"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:layout_marginRight="@dimen/dp_12"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/reset"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:background="@drawable/provider_reset_bg">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="重置"
+                android:textColor="@color/white"
+                />
+
+        </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/confirm"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:background="@drawable/provider_confirm_bg">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="确认"
+                android:textColor="@color/white"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>
+

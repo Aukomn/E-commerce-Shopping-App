@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/ll_load_more"
+    android:background="@color/transparent">
+
+    <!--加载更多没有数据了-->
+    <TextView
+        android:id="@+id/text"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/dp_48"
+        android:layout_centerInParent="true"
+        android:gravity="center"
+        android:text="已经滑到底啦"
+        android:textColor="#666666"
+        android:textSize="@dimen/sp_12" />
+
+    <View
+        android:layout_width="55dp"
+        android:layout_height="4dp"
+        android:layout_centerVertical="true"
+        android:layout_marginRight="5dp"
+        android:layout_toLeftOf="@id/text"
+        android:layout_centerInParent="true"
+        android:background="@mipmap/icon_left_xian" />
+
+    <View
+        android:layout_width="55dp"
+        android:layout_height="4dp"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="5dp"
+        android:layout_toRightOf="@id/text"
+        android:layout_centerInParent="true"
+        android:background="@mipmap/icon_right_xian" />
+
+</RelativeLayout>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ly_share_view_new"
+    android:layout_width="wrap_content"
+    android:layout_height="24dp"
+    android:visibility="gone"
+    android:orientation="horizontal"
+    tools:visibility="visible">
+    
+    <ImageView
+        android:layout_width="14.31dp"
+        android:layout_height="match_parent"
+        android:src="@mipmap/share_left_icon"
+        />
+
+    <TextView
+        android:id="@+id/tv_right_amount"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:visibility="visible"
+        android:textSize="10sp"
+        android:layout_marginLeft="-4dp"
+        android:paddingRight="@dimen/dp_7"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/bg_ff2942_r4_right"
+        tools:text="分享赚8元"/>
+
+</LinearLayout>

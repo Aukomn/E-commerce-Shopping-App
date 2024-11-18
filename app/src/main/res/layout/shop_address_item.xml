@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.yijiago.ecstore.address.widget.ShopAddressItem xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dp_64"
+    android:background="@drawable/list_view_gray_selector">
+
+    <!--店铺地址列表-->
+    <ImageView
+        android:id="@+id/edit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:src="@mipmap/address_edit_icon"
+        android:paddingLeft="5dp"
+        android:paddingRight="15dp"
+        android:layout_centerVertical="true"/>
+
+    <ImageView
+        android:id="@+id/tick"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="10dp"
+        android:src="@mipmap/tick" />
+
+    <TextView
+        android:id="@+id/address"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignWithParentIfMissing="true"
+        android:layout_marginTop="12dp"
+        android:layout_toLeftOf="@id/edit"
+        android:layout_toRightOf="@id/tick"
+        android:ellipsize="end"
+        android:lines="1"
+        android:text="地址"
+        android:textColor="@color/color_333333"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignLeft="@id/address"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="12dp"
+        android:ellipsize="end"
+        android:lines="1"
+        android:text="张三"
+        android:textColor="#999999"
+        android:textSize="11sp" />
+
+    <TextView
+        android:id="@+id/sex"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBottom="@id/name"
+        android:layout_marginLeft="10dp"
+        android:layout_toRightOf="@+id/name"
+        android:ellipsize="end"
+        android:lines="1"
+        android:text="先生"
+        android:textColor="#999999"
+        android:textSize="11sp" />
+
+    <TextView
+        android:id="@+id/mobile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBottom="@id/name"
+        android:layout_marginLeft="10dp"
+        android:layout_toRightOf="@id/sex"
+        android:ellipsize="end"
+        android:lines="1"
+        android:text="13293898323"
+        android:textColor="#999999"
+        android:textSize="11sp" />
+
+    <ImageView
+        android:id="@+id/outside"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_toLeftOf="@id/edit"
+        android:background="@color/sold_out_background_color"
+        android:scaleType="center"
+        android:src="@mipmap/address_not_support"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/divider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/divider_size"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="@dimen/divider_size"
+        android:background="@color/color_e8e8e8" />
+</com.yijiago.ecstore.address.widget.ShopAddressItem>

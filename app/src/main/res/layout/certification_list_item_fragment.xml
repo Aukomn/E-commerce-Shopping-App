@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/ly_choice_mall"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:orientation="vertical"
+    android:layout_marginTop="@dimen/dp_8"
+    app:cardCornerRadius="@dimen/dp_6"
+    app:cardElevation="@dimen/dp_2">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+    <LinearLayout
+        android:id="@+id/certification_edit"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/certification_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="陈俊"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="@dimen/dp_12"
+            android:textColor="#333333"
+            android:textSize="14sp"/>
+
+        <TextView
+            android:id="@+id/certification_id"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="360*************33"
+            android:layout_marginTop="11.5dp"
+            android:layout_marginLeft="14.5dp"
+            android:layout_marginBottom="@dimen/dp_12"
+            android:textColor="#999999"
+            android:textSize="13sp"/>
+
+    </LinearLayout>
+
+        <TextView
+            android:id="@+id/certification_del"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="删除"
+            android:layout_marginRight="@dimen/dp_16"
+            android:layout_gravity="center_vertical"
+            android:textColor="#FF4050"
+            android:textSize="13sp"/>
+
+
+    </LinearLayout>
+
+
+
+</androidx.cardview.widget.CardView>

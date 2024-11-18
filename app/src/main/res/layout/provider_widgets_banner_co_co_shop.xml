@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/color_f7f7f7"
+    android:clipChildren="false"
+    android:orientation="vertical">
+
+    <com.youth.banner.Banner
+        android:id="@+id/ly_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        app:delay_time="5000"
+        app:indicator_gravity="center"
+        app:indicator_marginBottom="@dimen/dp_6"
+        app:indicator_normal_color="#CCCCCC"
+        app:indicator_normal_width="@dimen/dp_6"
+        app:indicator_selected_color="@color/color_ff4050"
+        app:indicator_selected_width="@dimen/dp_6"
+        app:indicator_space="@dimen/dp_6"
+        app:is_auto_loop="false"
+        app:is_infinite_loop="false" />
+
+</LinearLayout>

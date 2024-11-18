@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_f7f7f7"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:orientation="vertical"
+    android:scrollbars="none">
+
+
+    <RelativeLayout
+        android:id="@+id/ly_title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="53dp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/iv_goback"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:scaleType="center"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="10dp"
+            android:src="@mipmap/back_icon"
+            app:tint="@color/color_333333"/>
+
+        <TextView
+            android:id="@+id/password_login"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="14.5dp"
+            android:visibility="gone"
+            android:text="密码登录"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp" />
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="460dp"
+        android:layout_marginLeft="14dp"
+        android:layout_marginRight="14dp"
+        android:clipChildren="false"
+        android:orientation="vertical"
+        android:showDividers="middle|end">
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="@dimen/dp_24"
+            android:layout_marginRight="@dimen/dp_24"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/login_tips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="输入短信验证码"
+                android:textColor="#222222"
+                android:textSize="28sp" />
+
+            <TextView
+                android:id="@+id/text_tips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="11.5dp"
+                android:text="验证码已发送至"
+                android:textColor="#CC222222"
+                android:textSize="14sp" />
+            <TextView
+                android:id="@+id/text_tips2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="请在下方输入6位数字验证码"
+                android:textColor="#CC222222"
+                android:textSize="14sp" />
+
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="29.5dp">
+
+                <!--<com.yijiago.ecstore.widget.SeaEditText
+                    android:id="@+id/phone_code"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_centerVertical="true"
+                    android:paddingLeft="17dp"
+                    android:background="@null"
+                    android:lines="1"
+                    android:maxLength="6"
+                    android:singleLine="true"
+                    android:hint="请输入验证码"
+                    android:inputType="number"
+                    android:textColor="#333333"
+                    android:textSize="15sp"
+                    android:layout_marginRight="75dp"
+                    app:clear_icon="@drawable/clear_btn">
+
+                </com.yijiago.ecstore.widget.SeaEditText>
+
+                &lt;!&ndash;<TextView
+                    android:id="@+id/count_down_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginRight="15dp"
+                    android:text="50s"
+                    android:visibility="visible"
+                    tools:visibility="visible"/>&ndash;&gt;-->
+
+            </RelativeLayout>
+
+            <com.yijiago.ecstore.utils.VerificationCodeView
+                android:id="@+id/phone_code"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                app:vcv_et_bg="@mipmap/edit_bg"
+                app:vcv_et_cursor="@drawable/shape_edittext_phone_code_cursor"
+                app:vcv_et_cursor_visible="true"
+                app:vcv_et_inputType="number"
+                app:vcv_et_number="6"
+                app:vcv_et_text_color="#333333"
+                app:vcv_et_text_size="12sp" />
+
+
+            <!--<LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="11.5dp">
+
+                &lt;!&ndash;<CheckBox
+                    android:id="@+id/cb_item_choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:button="@drawable/sel_privacy_agreement_choice"
+                    />&ndash;&gt;
+
+            <TextView
+                android:id="@+id/privacy_statement"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="我已阅读并同意"
+                android:textColor="#999999"
+                android:textSize="13sp"
+                />
+            </LinearLayout>-->
+
+            <com.yijiago.ecstore.login.fragment.CountDownTimerButton
+                android:id="@+id/count_down_text"
+                android:layout_width="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_centerHorizontal="true"
+                android:gravity="right"
+                android:layout_gravity="center_horizontal"
+                android:layout_alignParentRight="true"
+                android:text="50s"
+                android:textSize="15sp"
+                android:textColor="#222222" />
+
+            <Button
+                android:id="@+id/login_button"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="25dp"
+                android:text="登录"
+                android:enabled="false"
+                android:gravity="center"
+                android:textSize="15sp"
+                android:visibility="gone"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/login_button_selector"/>
+
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <include
+        android:id="@+id/wx_login_ly"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_alignParentBottom="true"
+        android:paddingBottom="40.5dp"
+
+        layout="@layout/login_wx_item" />
+
+</LinearLayout>

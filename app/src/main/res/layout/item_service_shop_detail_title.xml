@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#FAFAFA">
+
+    <FrameLayout
+        android:id="@+id/fl_title_root"
+        android:layout_width="match_parent"
+        android:layout_height="35dp"
+        android:layout_marginLeft="8dp"
+        android:layout_marginRight="8dp"
+        android:background="@drawable/bg_shop_detail_top_title">
+
+        <TextView
+            android:id="@+id/tv_child_title"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:paddingLeft="12dp"
+            android:text="到店优惠"
+            android:textColor="#333333"
+            android:textSize="17dp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_see_all"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right|center_vertical"
+            android:drawableRight="@mipmap/icon_see_all_comment"
+            android:drawablePadding="3dp"
+            android:drawableTint="#FF4050"
+            android:padding="8dp"
+            android:text="查看全部"
+            android:textColor="#FF4050"
+            android:textSize="11dp"
+            android:visibility="gone" />
+    </FrameLayout>
+</FrameLayout>

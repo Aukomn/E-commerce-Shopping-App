@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="42dp"
+    android:layout_marginRight="42dp"
+    android:layout_marginTop="28dp"
+    android:layout_gravity="top"
+    app:cardCornerRadius="@dimen/dp_10">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/dp_5"
+        android:paddingBottom="5dp"
+        android:showDividers="middle">
+
+        <TextView
+            android:id="@+id/tv_explain"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/shape_separator_horizontal"
+            android:paddingStart="20dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="@dimen/dp_20"
+            android:textColor="#cc222222"
+            android:textSize="@dimen/sp_14"
+            android:textStyle="bold"
+            tools:text="由于配送信息（时间或地址等）变化，您的配 送时长也发生了变化"/>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

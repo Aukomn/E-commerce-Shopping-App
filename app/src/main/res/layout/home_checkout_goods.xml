@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="8dp"
+    android:paddingRight="8dp">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_checkout_multi_floor_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/color_f7f7f7"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:itemCount="1"
+        tools:listitem="@layout/home_checkout_multi_floor_item" />
+
+
+    <include layout="@layout/include_checkout_save_money" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/shape_r5_white_fff_null"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/dp_12"
+        android:paddingRight="@dimen/dp_12"
+        android:showDividers="middle">
+
+        <!--优惠券-->
+        <com.yijiago.ecstore.order.layout.CouponLayout
+            android:id="@+id/cl_coupon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <include layout="@layout/include_checkout_packer_fee" />
+
+        <include layout="@layout/include_checkout_receiver_jjbao" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/shape_r5_white_fff_null"
+        android:divider="@drawable/shape_separator_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/dp_12"
+        android:paddingRight="@dimen/dp_12"
+        android:showDividers="middle">
+
+        <!--商品总额-->
+        <com.yijiago.ecstore.order.layout.GoodsTotalLayout
+            android:id="@+id/gtl_goods_total"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!--新人立减-->
+        <com.yijiago.ecstore.order.layout.NewComersLayout
+            android:id="@+id/ncl_new_comers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!--促销优惠-->
+        <com.yijiago.ecstore.order.layout.PromotionLayout
+            android:id="@+id/pl_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:background="#E3E5E6" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="实际支付"
+                android:textColor="#ff111314"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tv_actual_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:textColor="#ED220B"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="￥302" />
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/shape_r5_white_fff_null"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/dp_12"
+        android:paddingRight="@dimen/dp_12"
+        android:showDividers="middle">
+
+        <!--发票信息-->
+        <com.yijiago.ecstore.order.layout.InvoiceLayout
+            android:id="@+id/il_invoice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="如遇缺货"
+                android:textColor="#ff111314"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:textColor="#ff111314"
+                android:textSize="14sp"
+                android:text="其他商品继续配送 (缺货商品退款)" />
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

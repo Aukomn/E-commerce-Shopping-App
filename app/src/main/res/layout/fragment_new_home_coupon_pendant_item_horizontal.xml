@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout  xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:id="@+id/coupon_rl"
+        android:layout_marginLeft="@dimen/dp_8"
+        android:layout_marginRight="@dimen/dp_8"
+        android:background="@mipmap/coupon_pendant_icon_big"
+        android:orientation="horizontal">
+
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="546"
+                android:orientation="horizontal"
+                >
+
+                    <TextView
+                        android:id="@+id/shop_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingLeft="9.5dp"
+                        android:paddingTop="25dp"
+                        android:text="￥9999"
+                        android:textColor="#FF4050"
+                        android:textStyle="bold"
+                        android:textSize="18sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingLeft="14dp"
+                    >
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="15.5dp"
+                        android:text="通用优惠券"
+                        android:textColor="#FF4050"
+                        android:textStyle="bold"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="10dp"
+                        android:text="满99999元可优惠9999"
+                        android:textColor="#FF4050"
+                        android:textSize="14sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="140"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <com.yijiago.ecstore.widget.StateButton
+                android:id="@+id/obtain_time"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingLeft="@dimen/dp_6"
+                android:paddingTop="@dimen/dp_0"
+                android:paddingRight="@dimen/dp_6"
+                android:paddingBottom="@dimen/dp_0"
+                android:text="立即领取"
+                android:lines="2"
+                android:textSize="13sp"
+                app:normalBackgroundColor="@color/color_ff3a49"
+                app:normalTextColor="@color/color_white"
+                app:radius="@dimen/dp_12" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>

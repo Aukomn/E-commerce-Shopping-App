@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cv_refund_info"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/color_white"
+    app:cardCornerRadius="@dimen/dp_12"
+    app:cardElevation="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/color_white"
+        android:layout_marginLeft="@dimen/dp_16"
+        android:layout_marginRight="@dimen/dp_16"
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="交易流水"
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_14" />
+
+            <TextView
+                android:id="@+id/tv_running_tab"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1"
+                android:gravity="right"
+                tools:text="201606CP08415210"
+                android:textColor="@color/color_333333"
+                android:textSize="@dimen/sp_13" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ly_order_code"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            
+            
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="订单编号"
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_14" />
+
+            <TextView
+                android:id="@+id/tv_order_code"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1"
+                android:gravity="right"
+                android:text="201606CP08415210"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_15" />
+
+            <TextView
+                android:id="@+id/tv_order_code_copy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="复制"
+                android:textSize="@dimen/sp_14"
+                android:textColor="@color/color_111314"
+                android:visibility="visible"/>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_pay_type"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            
+            
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="支付方式"
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_14"  />
+
+            <TextView
+                android:id="@+id/tv_pay_type"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1"
+                android:gravity="right"
+                tools:text="支付宝"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_15" />
+
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/ll_pay_time"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            
+            
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="付款时间"
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_14"  />
+
+            <TextView
+                android:id="@+id/tv_pay_time"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1"
+                android:gravity="right"
+                tools:text="支付宝"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_15" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ly_order_phone"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            
+            
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="手机号"
+                android:textColor="#333333"
+                android:textSize="@dimen/sp_13" />
+
+            <TextView
+                android:id="@+id/tv_order_phone"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1"
+                android:gravity="right"
+                android:text="2020-12-12 15:59:32"
+                android:textColor="@color/color_333333"
+                android:textSize="@dimen/sp_13" />
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/ly_order_time"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            
+            
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="下单时间"
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_14"  />
+
+            <TextView
+                android:id="@+id/tv_order_time"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1"
+                android:gravity="right"
+                android:text="2020-12-12 15:59:32"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_15"  />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ly_integral"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            
+            
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="可获积分"
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_14"  />
+
+            <TextView
+                android:id="@+id/tv_integral"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1"
+                android:gravity="right"
+                android:text="60"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_15"  />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ly_invoice"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            
+            
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="发票"
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_14"  />
+
+            <TextView
+                android:id="@+id/tv_invoice"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1"
+                android:gravity="right"
+                android:text="卡布达"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_15" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ly_remarks"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            
+            
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="备注"
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_14"  />
+
+            <TextView
+                android:id="@+id/tv_remarks"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1"
+                android:gravity="right"
+                android:text="不要少发了商品哈"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_15"  />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/contact_merchant_line"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/dp_5"
+            android:layout_marginBottom="@dimen/dp_5"
+            android:background="#F5F5F5"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/ly_contact_merchant"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            
+            
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/order_detail_phone_linear"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/dp_3"
+                    android:src="@mipmap/order_detail_phone" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:text="拨打商家电话"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/sp_13" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/order_detail_wecht_linear"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/dp_3"
+                    android:src="@mipmap/order_detail_wecht" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:text="添加客服微信"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/sp_13" />
+            </LinearLayout>
+
+
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

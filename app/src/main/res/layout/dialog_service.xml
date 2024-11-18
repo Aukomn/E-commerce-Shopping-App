@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:orientation="vertical">
+    <TextView
+        android:textStyle="bold"
+        android:textColor="@color/main_tv_color"
+        android:textSize="16sp"
+        android:layout_marginTop="@dimen/dp_12"
+        android:gravity="center_horizontal"
+        android:text="联系客服"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <TextView
+        android:gravity="center"
+        android:textSize="13sp"
+        android:text="情况服务时间：周一至周日 08:00-22:30"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <TextView
+        android:layout_marginTop="@dimen/dp_14"
+        android:layout_gravity="center_horizontal"
+        android:textColor="#FF0787F3"
+        android:text="呼叫 400-830-1366"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <TextView
+        android:layout_marginBottom="@dimen/dp_12"
+        android:textColor="@color/main_tv_color"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:text="取消"
+        android:layout_marginTop="@dimen/dp_28"
+        android:layout_marginHorizontal="@dimen/dp_16"
+        android:background="@drawable/shape_36dp_cancel"
+        android:id="@+id/cancel"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"/>
+</LinearLayout>

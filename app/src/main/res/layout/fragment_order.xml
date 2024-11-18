@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_f7f7f7"
+    android:divider="@drawable/shape_separator_horizontal"
+    android:orientation="vertical"
+    android:showDividers="middle">
+
+    <RelativeLayout
+        android:id="@+id/ly_title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_48"
+        android:background="@color/color_white">
+
+        <ImageView
+            android:id="@+id/iv_goback"
+            android:layout_width="@dimen/dp_48"
+            android:layout_height="@dimen/dp_48"
+            android:scaleType="centerInside"
+            android:src="@mipmap/back_icon"
+            app:tint="@color/color_333333" />
+
+        <RadioGroup
+            android:id="@+id/radio_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:checkedButton="@id/rbtn_network_order"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbtn_network_order"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/select_bg_0787f3_white_left_co_90"
+                android:button="@null"
+                android:gravity="center"
+                android:text="网购订单"
+                android:textAlignment="center"
+                android:textColor="@drawable/select_text_color_white_0787f3"
+                android:textSize="@dimen/sp_14" />
+
+            <RadioButton
+                android:id="@+id/rbtn_store_order"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/select_bg_0787f3_white_right_co_90"
+                android:button="@null"
+                android:gravity="center"
+                android:text="门店订单"
+                android:textAlignment="center"
+                android:textColor="@drawable/select_text_color_white_0787f3"
+                android:textSize="@dimen/sp_14" />
+        </RadioGroup>
+
+    </RelativeLayout>
+
+    <com.flyco.tablayout.SlidingTabLayout
+        android:id="@+id/ly_tab"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:background="@color/color_white"
+        app:tl_divider_color="@color/color_e8e8e8"
+
+
+        app:tl_divider_padding="@dimen/dp_12"
+        app:tl_indicator_color="@color/color_0787f3"
+        app:tl_indicator_corner_radius="@dimen/dp_3"
+        app:tl_indicator_gravity="BOTTOM"
+        app:tl_indicator_height="3dp"
+        app:tl_indicator_width="30dp"
+        app:tl_indicator_width_equal_title="true"
+        app:tl_tab_space_equal="true"
+        app:tl_textBold="NONE"
+        app:tl_textSelectColor="@color/color_0787f3"
+        app:tl_textUnselectColor="@color/color_111314"
+        app:tl_textsize="@dimen/sp_14" />
+
+    <androidx.viewpager.widget.ViewPager
+        android:id="@+id/vp_order_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

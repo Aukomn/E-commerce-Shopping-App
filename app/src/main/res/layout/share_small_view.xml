@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_partner_share"
+    android:layout_width="wrap_content"
+    android:layout_height="14dp"
+    android:visibility="gone"
+    android:orientation="horizontal">
+
+    <RelativeLayout
+        android:id="@+id/rl_share_profit"
+        android:layout_width="wrap_content"
+        android:layout_height="14dp">
+
+        <TextView
+            android:id="@+id/tv_share_profit_left"
+            android:layout_width="wrap_content"
+            android:layout_height="15dp"
+            android:layout_centerVertical="true"
+            android:background="@drawable/share_small_view_left"
+            android:gravity="center_vertical"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:text="分享赚"
+            android:textColor="#FFFFFF"
+            android:textSize="8sp"
+            android:visibility="visible"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tv_share_profit"
+            android:layout_width="wrap_content"
+            android:layout_height="15dp"
+            android:layout_centerVertical="true"
+            android:layout_toRightOf="@+id/tv_share_profit_left"
+            android:background="@drawable/share_small_view_right"
+            android:gravity="center_vertical"
+            android:paddingLeft="3dp"
+            android:paddingRight="4dp"
+            tools:text="￥0.72"
+            android:textColor="#FF2942"
+            android:textSize="8sp"
+            android:visibility="visible" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/rl_self_purchase_profit"
+        android:layout_width="wrap_content"
+        android:layout_height="14dp"
+        android:layout_marginLeft="@dimen/dp_3">
+
+        <TextView
+            android:id="@+id/tv_self_purchase_profit_left"
+            android:layout_width="wrap_content"
+            android:layout_height="15dp"
+            android:layout_centerVertical="true"
+            android:background="@drawable/share_small_view_left"
+            android:gravity="center_vertical"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:text="自购省"
+            android:textColor="#FFFFFF"
+            android:textSize="8sp"
+            android:visibility="visible"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tv_self_purchase_profit"
+            android:layout_width="wrap_content"
+            android:layout_height="15dp"
+            android:layout_centerVertical="true"
+            android:layout_toRightOf="@+id/tv_self_purchase_profit_left"
+            android:background="@drawable/share_small_view_right"
+            android:gravity="center_vertical"
+            android:paddingLeft="3dp"
+            android:paddingRight="4dp"
+            tools:text="￥0.72"
+            android:textColor="#FF2942"
+            android:textSize="8sp"
+            android:visibility="visible" />
+
+    </RelativeLayout>
+</LinearLayout>

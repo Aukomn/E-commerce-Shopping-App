@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF6F7FB"
+    android:windowSoftInputMode="stateVisible|stateHidden">
+
+    <include layout="@layout/include_sure_checkout_header" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/ly_title_bar"
+        android:layout_above="@+id/ll_picking_up_goods_instructions"
+        android:layout_marginTop="8dp"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/ll_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/shape_space_vertical_8dp"
+            android:orientation="vertical"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:showDividers="middle"
+            android:visibility="invisible"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:id="@+id/ll_pick_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/shape_r5_white_fff_null"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="7dp"
+                    android:paddingRight="7dp">
+
+                    <TextView
+                        android:id="@+id/tv_shipper"
+                        style="@style/txt_style_13_33"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="提货人" />
+
+                    <TextView
+                        android:id="@+id/tv_shipper_name"
+                        style="@style/txt_style_13_33"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/dp_25"
+                        tools:text="陈" />
+
+                    <TextView
+                        android:id="@+id/tv_shipper_moble"
+                        style="@style/txt_style_13_33"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="9dp"
+                        tools:text="18679255993" />
+
+                    <TextView
+                        android:id="@+id/tv_add_shipper"
+                        style="@style/txt_style_13_33"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="9dp"
+                        android:gravity="center"
+                        android:text="请添加提货人"
+                        android:textColor="@color/card_red_color"
+                        android:visibility="gone" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/tv_update_shipper"
+                        style="@style/txt_style_13_33"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:drawableRight="@mipmap/arrow_dark_big"
+                        android:drawablePadding="@dimen/dp_6"
+                        android:gravity="center"
+                        android:paddingLeft="9dp"
+                        android:text="修改"
+                        android:textColor="@color/card_red_color" />
+
+                </LinearLayout>
+
+                <View style="@style/divide_line_1" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="7dp"
+                    android:paddingRight="7dp">
+
+                    <TextView
+                        android:id="@+id/tv_pick_point"
+                        style="@style/txt_style_13_33"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="自提点" />
+
+                    <TextView
+                        android:id="@+id/tv_pick_point_name"
+                        style="@style/txt_style_13_33"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/dp_25"
+                        tools:text="快乐城联盛超市" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/tv_update_pick_point"
+                        style="@style/txt_style_13_33"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:drawableRight="@mipmap/arrow_dark_big"
+                        android:drawablePadding="@dimen/dp_6"
+                        android:gravity="center"
+                        android:paddingLeft="9dp"
+                        android:text="切换"
+                        android:textColor="@color/card_red_color" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_pick_point_address"
+                    style="@style/txt_style_13_99"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="7dp"
+                    android:layout_marginRight="7dp"
+                    android:layout_marginBottom="13dp"
+                    android:visibility="gone"
+                    tools:text="九江市浔阳区京九路9号联盛快乐联盛快九江市浔阳区京九路9号联盛快乐联盛快" />
+
+            </LinearLayout>
+
+            <com.yijiago.ecstore.order.layout.ReceiverAddressLayout
+                android:id="@+id/ral_address_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_shop_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="1"
+                tools:listitem="@layout/group_buy_checkout_list_item" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/shape_r5_white_fff_null"
+                android:divider="@drawable/shape_separator_horizontal"
+                android:orientation="vertical"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
+                android:showDividers="middle">
+
+                <com.yijiago.ecstore.order.layout.GoodsTotalLayout
+                    android:id="@+id/gtl_goods_total"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <com.yijiago.ecstore.order.layout.FreightFeeTotalLayout
+                    android:id="@+id/fftl_freight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <com.yijiago.ecstore.order.layout.CouponLayout
+                    android:id="@+id/cl_coupon"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <com.yijiago.ecstore.order.layout.PromotionLayout
+                    android:id="@+id/pl_promotion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <com.yijiago.ecstore.order.layout.NewComersLayout
+                    android:id="@+id/ncl_new_comers"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/shape_r5_white_fff_null"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp">
+
+                <com.yijiago.ecstore.order.layout.InvoiceLayout
+                    android:id="@+id/il_invoice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+            </LinearLayout>
+
+            <!--进口协议-->
+            <com.yijiago.ecstore.order.layout.ImportPersonAgreeLayout
+                android:id="@+id/ipal_agree"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-8dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/ll_picking_up_goods_instructions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/bsl_submit"
+        android:paddingTop="@dimen/dp_10"
+        android:paddingBottom="@dimen/dp_10"
+        android:background="#FFF6F7FB"
+        android:paddingLeft="24dp"
+        android:visibility="gone"
+        android:orientation="horizontal"
+        tools:visibility="visible">
+
+        <CheckBox
+            android:id="@+id/cb_item_choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:button="@drawable/sel_express_choice"
+            android:checked="false"
+            android:padding="2dp"
+            android:scaleType="fitXY" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginLeft="1dp"
+            android:text="下单前请已阅读并同意"
+            android:textColor="#666666"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/user_protocol"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginLeft="1dp"
+            android:text="《沃尔玛自提团用户服务协议》"
+            android:textColor="#FF1860FF"
+            android:textSize="10sp" />
+
+    </LinearLayout>
+
+    <com.yijiago.ecstore.order.layout.BottomSubmitLayout
+        android:id="@+id/bsl_submit"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_56"
+        android:layout_alignParentBottom="true" />
+
+    <include
+        android:id="@+id/empty_view"
+        layout="@layout/layout_global_empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/ly_title_bar"
+        android:visibility="gone" />
+</RelativeLayout>

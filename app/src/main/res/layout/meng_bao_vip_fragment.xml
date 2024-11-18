@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#CF9477"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:id="@+id/ly_title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="53dp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/iv_goback"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:scaleType="center"
+            android:src="@mipmap/back_icon" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:text="萌宝卡"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp" />
+
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/ly_upgrade_vip"
+        android:layout_below="@id/ly_title_bar"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="206dp"
+                android:layout_centerInParent="true"
+                android:layout_marginLeft="12dp"
+                android:layout_marginTop="@dimen/dp_12"
+                android:layout_marginRight="12dp"
+                android:background="@mipmap/meng_bao_top_bg"
+                android:scaleType="fitXY">
+
+                <LinearLayout
+                    android:id="@+id/ll_amount_of_money"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_a28872_19dp"
+                    android:layout_alignParentBottom="true"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tv_total_amount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:text="0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="28sp"/>
+
+                    <TextView
+                        android:id="@+id/tv_attach_amount"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="8dp"
+                        android:text="(含赠送金额0元)"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="48dp"
+                        android:layout_height="24dp"
+                        android:text="充值"
+                        android:textSize="14sp"
+                        android:textColor="#FFFFFF"
+                        android:layout_marginRight="12dp"
+                        android:background="@drawable/bg_6b472c_12dp"
+                        android:gravity="center" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_consumption_records"
+                    android:layout_width="72dp"
+                    android:layout_height="28dp"
+                    android:text="消费记录"
+                    android:textSize="12sp"
+                    android:textColor="#FFFFFF"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginTop="106dp"
+                    android:background="@drawable/bg_222222_left_r14"
+                    android:gravity="center"
+                    android:visibility="gone"/>
+
+                <LinearLayout
+                    android:id="@+id/ll_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginTop="@dimen/dp_16"
+                    android:layout_marginRight="16dp"
+                    android:visibility="gone"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/iv_code"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:scaleType="center"
+                        android:src="@mipmap/jiu_long_code" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="@dimen/dp_4"
+                        android:text="会员码"
+                        android:textColor="#000000"
+                        android:textSize="10sp" />
+
+                </LinearLayout>
+
+            </RelativeLayout>
+
+            <ImageView
+                android:id="@+id/iv_middle"
+                android:layout_width="match_parent"
+                android:layout_height="165dp"
+                android:layout_marginLeft="6dp"
+                android:layout_marginTop="-68dp"
+                android:layout_marginRight="6dp"
+                android:background="@mipmap/meng_bao_middle_bg"
+                android:visibility="visible"/>
+
+            <include layout="@layout/meng_bao_vip_botton_fragment" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/ly_upgrade_vip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="24dp"
+        android:visibility="gone"
+        android:background="@color/transparent"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="立即开通"
+            android:textSize="18sp"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="7dp"
+            android:layout_marginLeft="6dp"
+            android:layout_marginRight="@dimen/dp_6"
+            android:background="@drawable/bg_6b472c_r8"
+            android:gravity="center" />
+
+    </LinearLayout>
+
+</RelativeLayout>

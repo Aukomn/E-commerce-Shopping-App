@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="163dp"
+        android:background="@color/white"
+        android:clipChildren="false"
+        android:id="@+id/rl_banner"
+        android:orientation="vertical">
+
+
+    <com.youth.banner.Banner
+        android:id="@+id/ly_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:delay_time="5000"
+        app:indicator_gravity="center"
+        app:indicator_marginBottom="@dimen/dp_16"
+        app:indicator_normal_color="#CCFFFFFF"
+        app:indicator_normal_width="@dimen/dp_6"
+        app:indicator_selected_color="@color/color_ff4050"
+        app:indicator_selected_width="@dimen/dp_6"
+        app:indicator_space="@dimen/dp_6"
+        app:is_auto_loop="true"
+        tools:layout_marginBottom="@dimen/dp_1_half" />
+
+
+    <RelativeLayout
+        android:id="@+id/rl_num_indicator"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginRight="@dimen/dp_8"
+        android:background="@drawable/provider_banner_indicator_bg"
+        android:layout_marginBottom="12dp"
+        android:visibility="gone"
+        android:layout_width="37dp"
+        android:layout_height="18dp">
+
+        <TextView
+            android:id="@+id/tv_indicator"
+            android:gravity="center"
+            android:text="1/2"
+            android:textColor="@color/white"
+            android:textSize="9sp"
+            android:layout_centerInParent="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+    </RelativeLayout>
+    </RelativeLayout>
+
+    <include layout="@layout/lower_spacing" />
+
+</LinearLayout>

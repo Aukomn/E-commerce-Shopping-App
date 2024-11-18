@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="@dimen/dp_12"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tv_category_name"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/dp_24"
+        android:layout_marginRight="@dimen/dp_10"
+        android:gravity="center"
+        android:layout_centerHorizontal="true"
+        android:textColor="#000000"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        tools:text="2L都市" />
+
+    <ImageView
+        android:id="@+id/iv_select_icon"
+        android:layout_width="51dp"
+        android:layout_height="10.74dp"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="-8dp"
+        android:layout_below="@id/tv_category_name"
+        tools:src="@mipmap/floor_nav_selector_icon"/>
+
+</RelativeLayout>

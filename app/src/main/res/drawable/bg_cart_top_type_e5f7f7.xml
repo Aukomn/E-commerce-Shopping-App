@@ -1,0 +1,25 @@
+<!-- res/drawable/custom_shape_with_top_border.xml -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 顶部红色边框 -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners
+                android:topLeftRadius="12dp"
+                android:topRightRadius="12dp"
+                android:bottomRightRadius="0dp"
+                android:bottomLeftRadius="0dp" />
+            <solid android:color="#03C4CB" />
+        </shape>
+    </item>
+    <!-- 背景色矩形，顶部对齐到红色边框的底部 -->
+    <item android:top="1dp"> <!-- 设置顶部边距为1dp -->
+        <shape android:shape="rectangle">
+            <corners
+                android:topLeftRadius="12dp"
+                android:topRightRadius="12dp"
+                android:bottomRightRadius="0dp"
+                android:bottomLeftRadius="0dp" />
+            <solid android:color="#E5F7F7" /> <!-- 背景色 -->
+        </shape>
+    </item>
+</layer-list>

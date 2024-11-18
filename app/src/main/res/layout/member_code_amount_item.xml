@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ll_top_bg"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/dp_12"
+    android:background="@drawable/bg_ffffff_r12"
+    android:orientation="vertical"
+    android:showDividers="middle">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:orientation="horizontal"
+        android:showDividers="middle"
+        android:weightSum="3">
+
+        <RelativeLayout
+            android:id="@+id/ly_gift_card_amount"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@mipmap/member_code_ye_bg"
+            android:layout_marginRight="1.5dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/card_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_gift_card_label"
+                    android:layout_width="47dp"
+                    android:layout_height="19.49dp"
+                    android:layout_alignParentRight="true"
+                    android:background="@mipmap/ic_bubble_red_bg"
+                    android:paddingLeft="2.5dp"
+                    android:paddingTop="@dimen/dp_1"
+                    android:text="点击充值"
+                    android:textColor="@color/color_white"
+                    android:textSize="@dimen/sp_10" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_gift_card_amount_unit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        android:lines="1"
+                        android:text="￥"
+                        android:textColor="@color/color_ff733900"
+                        android:textSize="@dimen/sp_11" />
+
+                    <TextView
+                        android:id="@+id/tv_text_card"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:maxLines="2"
+                        android:lines="1"
+                        android:text="联盛卡"
+                        android:textColor="#222222"
+                        android:textSize="@dimen/sp_12" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/card"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dp_5"
+                    android:layout_below="@+id/tv_text_card"
+                    android:layout_centerHorizontal="true"
+                    android:text="0"
+                    android:textStyle="bold"
+                    android:textColor="#222222"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_point_amount"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginRight="1.5dp"
+            android:layout_marginLeft="1.5dp"
+            android:background="@mipmap/member_code_jiu_long_bg"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/ly_jiu_long_amount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_gravity="right"
+                    android:layout_marginRight="4dp"
+                    android:background="@mipmap/ic_bubble_bg"
+                    android:padding="@dimen/dp_2"
+                    android:text="积分当钱花"
+                    android:textColor="@color/color_white"
+                    android:textSize="@dimen/sp_8"
+                    android:visibility="invisible" />
+
+                <TextView
+                    android:id="@+id/point_amount_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:lines="1"
+                    android:text="九龙金卡"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/sp_12" />
+
+                <TextView
+                    android:id="@+id/jiu_long_amount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:text="0"
+                    android:textStyle="bold"
+                    android:textColor="#222222"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/rl_integral_amount"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="1.5dp"
+            android:background="@mipmap/member_code_tong_yong_bg"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/general_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_gravity="right"
+                    android:layout_marginRight="4dp"
+                    android:background="@mipmap/ic_bubble_bg"
+                    android:padding="@dimen/dp_2"
+                    android:text="积分当钱花"
+                    android:textColor="@color/color_white"
+                    android:textSize="@dimen/sp_8"
+                    android:visibility="invisible" />
+
+                <TextView
+                    android:id="@+id/tv_integral_amount_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:lines="1"
+                    android:text="通用卡"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/sp_12" />
+
+                <TextView
+                    android:id="@+id/card_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:text="0张"
+                    android:textStyle="bold"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/sp_14" />
+
+            </LinearLayout>
+        </RelativeLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:layout_marginTop="3dp"
+        android:orientation="horizontal"
+        android:showDividers="middle"
+        android:weightSum="3">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginRight="1.5dp"
+            android:background="@mipmap/member_code_xian_jin_bg"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/cash_coupon_linear"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_open_pinan"
+                    android:layout_width="47dp"
+                    android:layout_height="19.49dp"
+                    android:layout_alignParentRight="true"
+                    android:background="@mipmap/ic_bubble_red_bg"
+                    android:paddingLeft="2.5dp"
+                    android:paddingTop="@dimen/dp_1"
+                    android:text="立即开通"
+                    android:visibility="gone"
+                    android:textColor="@color/color_white"
+                    android:textSize="@dimen/sp_10" />
+
+                <TextView
+                    android:id="@+id/tv_text_cash_coupon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tv_text_cash_coupon_amount"
+                    android:layout_centerHorizontal="true"
+                    android:lines="1"
+                    android:text="平安电子钱包"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/sp_12" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_text_cash_coupon_amount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:maxLines="2"
+                        android:text="0"
+                        android:textStyle="bold"
+                        android:textColor="#222222"
+                        android:textSize="@dimen/sp_14" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="1.5dp"
+            android:layout_marginRight="1.5dp"
+            android:background="@mipmap/member_code_ji_fen_bg"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/integral_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_text_integral"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:lines="1"
+                    android:text="积分"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/sp_12" />
+
+                <TextView
+                    android:id="@+id/integral"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:text="0"
+                    android:textStyle="bold"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/sp_14" />
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="1.5dp"
+            android:background="@mipmap/member_code_fanli_bg"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/rebate_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:lines="1"
+                    android:text="返利券"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/sp_12" />
+
+                <TextView
+                    android:id="@+id/rebate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:text="0"
+                    android:textStyle="bold"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/sp_14" />
+
+            </LinearLayout>
+        </RelativeLayout>
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,1721 @@
+{
+    "articleLink": null,
+    "bgColor": "",
+    "bgImg": null,
+    "bgRepeat": null,
+    "categoryId": null,
+    "channelList": [
+      {
+        "channel": "110002",
+        "channelName": null,
+        "companyId": null,
+        "createTime": null,
+        "createUserid": null,
+        "createUsername": null,
+        "id": 2105040000000141,
+        "isAvailable": null,
+        "isDeleted": null,
+        "merchantName": null,
+        "pageId": null,
+        "pageType": null,
+        "previewUrl": null,
+        "remark": null,
+        "shopId": null,
+        "shopName": null,
+        "status": null,
+        "statusStr": null,
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "channel": "110003",
+        "channelName": null,
+        "companyId": null,
+        "createTime": null,
+        "createUserid": null,
+        "createUsername": null,
+        "id": 2105040000000142,
+        "isAvailable": null,
+        "isDeleted": null,
+        "merchantName": null,
+        "pageId": null,
+        "pageType": null,
+        "previewUrl": null,
+        "remark": null,
+        "shopId": null,
+        "shopName": null,
+        "status": null,
+        "statusStr": null,
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "channel": "110001",
+        "channelName": null,
+        "companyId": null,
+        "createTime": null,
+        "createUserid": null,
+        "createUsername": null,
+        "id": 2105040000000143,
+        "isAvailable": null,
+        "isDeleted": null,
+        "merchantName": null,
+        "pageId": null,
+        "pageType": null,
+        "previewUrl": null,
+        "remark": null,
+        "shopId": null,
+        "shopName": null,
+        "status": null,
+        "statusStr": null,
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      }
+    ],
+    "companyId": 2100001,
+    "coverImage": null,
+    "createTime": 1620106970000,
+    "createUserid": null,
+    "createUsername": "superadmin",
+    "customStyle": null,
+    "description": null,
+    "displayTitle": "app首页",
+    "endDate": 1935504000000,
+    "footer": [
+      {
+        "icon": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368501293_94.66697126457699_eefe7424-59ed-4f54-a582-5ce0853c6bad.png",
+        "link": "/index.html",
+        "icon36x36": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368501293_94.66697126457699_eefe7424-59ed-4f54-a582-5ce0853c6bad.png@base@tag=imgScale&q=80&m=1&h=36&w=36",
+        "activeIcon36x36": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368567620_27.107738166527085_a8e7c2ed-bfb2-45d7-bf4e-c667ca3721cc.png@base@tag=imgScale&q=80&m=1&h=36&w=36",
+        "activeIcon": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368567620_27.107738166527085_a8e7c2ed-bfb2-45d7-bf4e-c667ca3721cc.png",
+        "icon72x72": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368501293_94.66697126457699_eefe7424-59ed-4f54-a582-5ce0853c6bad.png@base@tag=imgScale&q=80&m=1&h=72&w=72",
+        "activeIcon72x72": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368567620_27.107738166527085_a8e7c2ed-bfb2-45d7-bf4e-c667ca3721cc.png@base@tag=imgScale&q=80&m=1&h=72&w=72",
+        "icon24x24": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368501293_94.66697126457699_eefe7424-59ed-4f54-a582-5ce0853c6bad.png@base@tag=imgScale&q=80&m=1&h=24&w=24",
+        "icon48x48": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368501293_94.66697126457699_eefe7424-59ed-4f54-a582-5ce0853c6bad.png@base@tag=imgScale&q=80&m=1&h=48&w=48",
+        "activeIcon48x48": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368567620_27.107738166527085_a8e7c2ed-bfb2-45d7-bf4e-c667ca3721cc.png@base@tag=imgScale&q=80&m=1&h=48&w=48",
+        "textActiveColor": "#E60012",
+        "text": "首页",
+        "activeIcon24x24": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368567620_27.107738166527085_a8e7c2ed-bfb2-45d7-bf4e-c667ca3721cc.png@base@tag=imgScale&q=80&m=1&h=24&w=24"
+      },
+      {
+        "icon": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368608212_0.523253753524211_1cf0aedf-026a-4129-bcd9-c42ad430875a.png",
+        "link": "/category.html",
+        "icon36x36": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368608212_0.523253753524211_1cf0aedf-026a-4129-bcd9-c42ad430875a.png@base@tag=imgScale&q=80&m=1&h=36&w=36",
+        "activeIcon36x36": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368647352_61.29491603582383_5068c3d7-da3b-4779-8676-ee7ef92b846a.png@base@tag=imgScale&q=80&m=1&h=36&w=36",
+        "activeIcon": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368647352_61.29491603582383_5068c3d7-da3b-4779-8676-ee7ef92b846a.png",
+        "icon72x72": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368608212_0.523253753524211_1cf0aedf-026a-4129-bcd9-c42ad430875a.png@base@tag=imgScale&q=80&m=1&h=72&w=72",
+        "activeIcon72x72": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368647352_61.29491603582383_5068c3d7-da3b-4779-8676-ee7ef92b846a.png@base@tag=imgScale&q=80&m=1&h=72&w=72",
+        "icon24x24": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368608212_0.523253753524211_1cf0aedf-026a-4129-bcd9-c42ad430875a.png@base@tag=imgScale&q=80&m=1&h=24&w=24",
+        "icon48x48": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368608212_0.523253753524211_1cf0aedf-026a-4129-bcd9-c42ad430875a.png@base@tag=imgScale&q=80&m=1&h=48&w=48",
+        "activeIcon48x48": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368647352_61.29491603582383_5068c3d7-da3b-4779-8676-ee7ef92b846a.png@base@tag=imgScale&q=80&m=1&h=48&w=48",
+        "textActiveColor": "#E60012",
+        "text": "类目",
+        "activeIcon24x24": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368647352_61.29491603582383_5068c3d7-da3b-4779-8676-ee7ef92b846a.png@base@tag=imgScale&q=80&m=1&h=24&w=24"
+      },
+      {
+        "icon": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368691263_80.13451722809471_113b619c-ceb8-43b5-a7f9-23c7bb554b1d.png",
+        "link": "/cart.html",
+        "icon36x36": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368691263_80.13451722809471_113b619c-ceb8-43b5-a7f9-23c7bb554b1d.png@base@tag=imgScale&q=80&m=1&h=36&w=36",
+        "activeIcon36x36": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368731402_21.95319153945382_6510b8cf-2fb6-403a-a036-fcc6250ded13.png@base@tag=imgScale&q=80&m=1&h=36&w=36",
+        "activeIcon": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368731402_21.95319153945382_6510b8cf-2fb6-403a-a036-fcc6250ded13.png",
+        "icon72x72": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368691263_80.13451722809471_113b619c-ceb8-43b5-a7f9-23c7bb554b1d.png@base@tag=imgScale&q=80&m=1&h=72&w=72",
+        "activeIcon72x72": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368731402_21.95319153945382_6510b8cf-2fb6-403a-a036-fcc6250ded13.png@base@tag=imgScale&q=80&m=1&h=72&w=72",
+        "icon24x24": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368691263_80.13451722809471_113b619c-ceb8-43b5-a7f9-23c7bb554b1d.png@base@tag=imgScale&q=80&m=1&h=24&w=24",
+        "icon48x48": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368691263_80.13451722809471_113b619c-ceb8-43b5-a7f9-23c7bb554b1d.png@base@tag=imgScale&q=80&m=1&h=48&w=48",
+        "activeIcon48x48": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368731402_21.95319153945382_6510b8cf-2fb6-403a-a036-fcc6250ded13.png@base@tag=imgScale&q=80&m=1&h=48&w=48",
+        "textActiveColor": "#E60012",
+        "text": "购物车",
+        "activeIcon24x24": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368731402_21.95319153945382_6510b8cf-2fb6-403a-a036-fcc6250ded13.png@base@tag=imgScale&q=80&m=1&h=24&w=24"
+      },
+      {
+        "icon": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368773379_89.84743097800256_7892fe8e-cd07-4de3-8eae-9f0b9a72b514.png",
+        "link": "/my/home.html",
+        "icon36x36": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368773379_89.84743097800256_7892fe8e-cd07-4de3-8eae-9f0b9a72b514.png@base@tag=imgScale&q=80&m=1&h=36&w=36",
+        "activeIcon36x36": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368870104_24.068646382034842_96eaad5f-80c3-4b0b-870a-0ba7383a36a9.png@base@tag=imgScale&q=80&m=1&h=36&w=36",
+        "activeIcon": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368870104_24.068646382034842_96eaad5f-80c3-4b0b-870a-0ba7383a36a9.png",
+        "icon72x72": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368773379_89.84743097800256_7892fe8e-cd07-4de3-8eae-9f0b9a72b514.png@base@tag=imgScale&q=80&m=1&h=72&w=72",
+        "activeIcon72x72": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368870104_24.068646382034842_96eaad5f-80c3-4b0b-870a-0ba7383a36a9.png@base@tag=imgScale&q=80&m=1&h=72&w=72",
+        "icon24x24": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368773379_89.84743097800256_7892fe8e-cd07-4de3-8eae-9f0b9a72b514.png@base@tag=imgScale&q=80&m=1&h=24&w=24",
+        "icon48x48": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368773379_89.84743097800256_7892fe8e-cd07-4de3-8eae-9f0b9a72b514.png@base@tag=imgScale&q=80&m=1&h=48&w=48",
+        "activeIcon48x48": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368870104_24.068646382034842_96eaad5f-80c3-4b0b-870a-0ba7383a36a9.png@base@tag=imgScale&q=80&m=1&h=48&w=48",
+        "textActiveColor": "#E60012",
+        "text": "我的",
+        "activeIcon24x24": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1594368870104_24.068646382034842_96eaad5f-80c3-4b0b-870a-0ba7383a36a9.png@base@tag=imgScale&q=80&m=1&h=24&w=24"
+      }
+    ],
+    "id": 2105040000000139,
+    "isDeleted": 0,
+    "isDraft": 0,
+    "isLocation": null,
+    "isMsg": null,
+    "isSystemTemplate": 0,
+    "isTimingRelease": 0,
+    "keywords": null,
+    "lang": "zh_CN",
+    "langStr": "中文",
+    "moduleList": [
+      {
+        "companyId": 2100001,
+        "createTime": 1620106980000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651642980000,
+        "id": 2105040000000140,
+        "isDeleted": 0,
+        "name": "导航栏-1",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 0,
+        "startDate": 1620106980000,
+        "status": 1,
+        "templateCode": "header",
+        "templateVariable": {
+          "scanIcon": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107015402_4.519093273550457_39ded81f-347d-44a0-bbf3-c6b452e7a0a6.png",
+          "downIcon": "//cdn.oudianyun.com/dev/cms/1590387552190_94.19667470510048_56ff2e05-b9d7-4a85-9c1d-83f26f771762.png",
+          "newsIcon": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107010149_61.674190020270395_b0fae3cc-9fe9-4612-a745-03df9adce94a.png",
+          "btnShow": {
+            "displayScan": true,
+            "displayLocation": true,
+            "displayLang": true,
+            "displayNews": true
+          },
+          "searchIcon": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107012939_1.582265447117892_26b862ef-df41-4121-99ef-3d5a06b77f0d.png",
+          "searchTxt": "搜索平台内商品",
+          "use": [
+            "2021-05-04 13:43:00",
+            "2022-05-04 13:43:00"
+          ],
+          "background": {
+            "color": "#FF4050",
+            "endColor": "",
+            "style": 1,
+            "startColor": ""
+          },
+          "style": 1,
+          "customName": "导航栏-1",
+          "manner": 1,
+          "locationIcon": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107002631_81.3510159572424_6305bb87-d87e-4dea-8041-1d888f2d23ed.png"
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620107157000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651643156000,
+        "id": 2105040000000144,
+        "isDeleted": 0,
+        "name": "页签-1",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 1,
+        "startDate": 1620107156000,
+        "status": 1,
+        "templateCode": "tabs",
+        "templateVariable": {
+          "tabStyles": {
+            "style1": {
+              "bgColor": "#eeeeee",
+              "activeBgColor": "#ff8040",
+              "activeFontColor": "#ff8040",
+              "fontColor": "#333333"
+            },
+            "style2": {
+              "activeSubBgColor": "#ff8040",
+              "bgColor": "#eeeeee",
+              "activeBgColor": "#ff8040",
+              "activeSubFontColor": "#ffffff",
+              "activeFontColor": "#ffffff",
+              "fontColor": "#333333"
+            }
+          },
+          "use": [
+            "2021-05-04 13:45:56",
+            "2022-05-04 13:45:56"
+          ],
+          "defaultTab": 0,
+          "tabs": [
+            {
+              "subtitle": "",
+              "link": {},
+              "id": "2105040000000144-0",
+              "title": "首页",
+              "modules": []
+            },
+            {
+              "subtitle": "",
+              "link": {},
+              "id": "2105040000000144-1",
+              "title": "优质生活",
+              "modules": []
+            },
+            {
+              "subtitle": "",
+              "link": {},
+              "id": "2105040000000144-2",
+              "title": "服装",
+              "modules": []
+            },
+            {
+              "subtitle": "",
+              "link": {},
+              "id": "2105040000000144-3",
+              "title": "周边游",
+              "modules": []
+            }
+          ],
+          "customName": "页签-1",
+          "subActiveColor": {
+            "activeSubFontColor": "#FFFFFF"
+          },
+          "currentTab": 0,
+          "subDefaultColor": {
+            "subBgColor": "#eeeeee",
+            "subFontColor": "#FFFFFF"
+          },
+          "modeType": 0,
+          "defaultColor": {
+            "bgColor": "#FF4050",
+            "fontColor": "#FFFFFF"
+          },
+          "activeColor": {
+            "activeFontColor": "#FFFFFF"
+          },
+          "backgroundImg": "",
+          "tabInteractive": 1,
+          "tabMode": 1,
+          "tabStyle": "style1"
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620107287000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651643286000,
+        "id": 2105040000000145,
+        "isDeleted": 0,
+        "name": "轮播-1",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 2,
+        "startDate": 1620107286000,
+        "status": 1,
+        "templateCode": "slider",
+        "templateVariable": {
+          "use": [
+            "2021-05-04 13:48:06",
+            "2022-05-04 13:48:06"
+          ],
+          "style": 1,
+          "customName": "轮播-1",
+          "manner": 1,
+          "pictureList": [
+            {
+              "color": "#FF4050",
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107295376_20.16933225741837_c6204f22-42df-44dd-b434-3fc409329080.png",
+              "endcolor": "",
+              "link": {},
+              "colorStyle": 1,
+              "height": 290
+            },
+            {
+              "color": "#FF4050",
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107341621_38.390189391931216_c69ee3d3-7dd3-46ea-8f9a-0052a31cbb57.png",
+              "endcolor": "",
+              "link": {},
+              "colorStyle": 1,
+              "height": 290
+            },
+            {
+              "color": "#FF4050",
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107347496_90.00723183624658_d92b6375-f6d0-4ff2-830a-94eefe5a98c0.png",
+              "endcolor": "#FF4050",
+              "link": {},
+              "colorStyle": 1,
+              "height": 290
+            }
+          ],
+          "height": 290
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620107359000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651643359000,
+        "id": 2105040000000146,
+        "isDeleted": 0,
+        "name": "公告信息-1",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 3,
+        "startDate": 1620107359000,
+        "status": 1,
+        "templateCode": "bulletin",
+        "templateVariable": {
+          "imgUrl": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107370618_49.75106757311961_c56ba983-8c5f-497b-a88b-4a9ac41cc050.png",
+          "bgColor": "#FFFFFF",
+          "use": [
+            "2021-05-04 13:49:19",
+            "2022-05-04 13:49:19"
+          ],
+          "link": {},
+          "customName": "公告信息-1",
+          "content": "易佳购祝大家双十二快乐！",
+          "fontColor": "#333333"
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620107400000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651643399000,
+        "id": 2105040000000147,
+        "isDeleted": 0,
+        "name": "图片导航-1",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 4,
+        "startDate": 1620107399000,
+        "status": 1,
+        "templateCode": "channel",
+        "templateVariable": {
+          "navigation": [
+            {
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107610669_19.786774470413683_da43e47a-bd39-498e-88cd-aeb76483061a.png",
+              "link": {},
+              "text": "超市到家"
+            },
+            {
+              "icontext": "99减10",
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107621424_58.29956494377163_1b543ab1-df06-41f0-87ed-6b8391231d0e.png",
+              "link": {},
+              "text": "餐饮外卖"
+            },
+            {
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107627669_22.926214745618335_f05a798c-e79a-479f-8cc5-bddb56209e6b.png",
+              "link": {},
+              "text": "医药到家"
+            },
+            {
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107634610_52.14131332292994_5709f036-aee4-4b0c-87f4-aa8b754bf46f.png",
+              "link": {},
+              "text": "联盛团"
+            },
+            {
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107639338_38.52702226746657_8d28377c-2ec4-42a5-bcb2-e5862e8ed590.png",
+              "link": {},
+              "text": "跨境购"
+            },
+            {
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107646105_91.74032517086798_892f3c18-64f6-4713-addf-f9db85765574.png",
+              "link": {},
+              "text": "热门商圈"
+            },
+            {
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107649552_27.41601541195101_b89a81ba-fcec-47ce-9373-504e5c04b848.png",
+              "link": {},
+              "text": "精选好货"
+            },
+            {
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107660418_78.44869922347178_854f0cc7-f06b-4de4-91d7-47f83a5b12a2.png",
+              "link": {},
+              "text": "优惠券"
+            },
+            {
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107666836_5.977632959943435_c834a805-6ff7-4865-a521-a0c0940fd72a.png",
+              "link": {},
+              "text": "查公交"
+            },
+            {
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107671381_43.052392074428916_441a9a8b-dafa-430f-a529-26f2d7986b34.png",
+              "link": {},
+              "text": "停车缴费"
+            }
+          ],
+          "backgroundImg": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107676745_7.171075102465241_09bc9f3b-c184-46c7-bbee-007d5ed577e9.png",
+          "use": [
+            "2021-05-04 13:49:59",
+            "2022-05-04 13:49:59"
+          ],
+          "background": {
+            "color": "",
+            "style": 1
+          },
+          "channel": [
+            "110001",
+            "110002",
+            "110003"
+          ],
+          "style": 1,
+          "customName": "图片导航-1",
+          "manner": 1,
+          "sizeColor": "#b48b32",
+          "selected": 2,
+          "selectedStyle": 2
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620107719000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651643719000,
+        "id": 2105040000000148,
+        "isDeleted": 0,
+        "name": "单列多图-1",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 5,
+        "startDate": 1620107719000,
+        "status": 1,
+        "templateCode": "h5-multipic",
+        "templateVariable": {
+          "images": [
+            {
+              "oriWidth": 718,
+              "oriHeight": 80,
+              "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107725541_41.43236078005863_ee1bf85f-f8e3-4d94-b564-f59d8ff0ed25.png",
+              "link": {},
+              "desc": ""
+            }
+          ],
+          "margin": 1,
+          "use": [
+            "2021-05-04 13:55:19",
+            "2022-05-04 13:55:19"
+          ],
+          "customName": "单列多图-1"
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620107734000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651643734000,
+        "id": 2105040000000149,
+        "isDeleted": 0,
+        "name": "视频-1",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 6,
+        "startDate": 1620107734000,
+        "status": 1,
+        "templateCode": "video",
+        "templateVariable": {
+          "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107740176_38.339907674474375_b4e1c4f8-132b-4ca3-853f-966cf290f62f.png",
+          "use": [
+            "2021-05-04 13:55:34",
+            "2022-05-04 13:55:34"
+          ],
+          "videoInfo": {
+            "fileName": "1.mp4",
+            "fileSize": 5510872,
+            "imagsrc": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/cms/1620107743552_15.400301205178025_8666550c-7370-4252-b387-669cd6800e35.jpeg",
+            "url": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107739681_23.760852211011517_87940e66-a88e-4c9f-a813-490fe1be456f.mp4",
+            "fileType": "video/mp4"
+          },
+          "customName": "视频-1"
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620107750000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651643749000,
+        "id": 2105040000000151,
+        "isDeleted": 0,
+        "name": "标题-1",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 7,
+        "startDate": 1620107749000,
+        "status": 1,
+        "templateCode": "title",
+        "templateVariable": {
+          "titleType": 1,
+          "color": "#9E4DE4",
+          "titlePosition": "left",
+          "leftUrl": "",
+          "use": [
+            "2021-05-04 13:55:49",
+            "2022-05-04 13:55:49"
+          ],
+          "link": {},
+          "customName": "标题-1",
+          "titleBgColor": "#ffffff",
+          "titleName": "图片魔方",
+          "rightUrl": "",
+          "subtitle": "",
+          "fontSize": 22,
+          "splitColor": "#b48b32"
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620107782000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651643781000,
+        "id": 2105040000000152,
+        "isDeleted": 0,
+        "name": "魔方-1",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 8,
+        "startDate": 1620107781000,
+        "status": 1,
+        "templateCode": "cube",
+        "templateVariable": {
+          "layout": 4,
+          "use": [
+            "2021-05-04 13:56:21",
+            "2022-05-04 13:56:21"
+          ],
+          "customName": "魔方-1",
+          "cdata": {
+            "children": [
+              {
+                "imgUrl": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107793348_11.509185246843067_0d4ffa01-2db6-4f40-a1b6-e6742ec907b0.png",
+                "sug": "375x440",
+                "link": {},
+                "width": "50%",
+                "sort": "1",
+                "float": "left"
+              },
+              {
+                "children": [
+                  {
+                    "imgUrl": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107796961_43.94137471993206_be4a8cd1-6beb-423e-a2ef-d6fc5d9f08db.png",
+                    "sug": "375x220",
+                    "link": {},
+                    "width": "100%",
+                    "sort": "2",
+                    "float": "left"
+                  },
+                  {
+                    "imgUrl": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107800585_0.5561361204458382_d717f821-e7e8-4b8e-8953-85abad55cd29.png",
+                    "sug": "375x220",
+                    "link": {},
+                    "width": "100%",
+                    "sort": "3",
+                    "float": "left"
+                  }
+                ],
+                "width": "50%",
+                "float": "left"
+              }
+            ],
+            "width": "100%"
+          }
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620107808000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651643807000,
+        "id": 2105040000000153,
+        "isDeleted": 0,
+        "name": "标题-2",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 9,
+        "startDate": 1620107807000,
+        "status": 1,
+        "templateCode": "title",
+        "templateVariable": {
+          "titleType": 1,
+          "color": "#FF517E",
+          "titlePosition": "center",
+          "leftUrl": "",
+          "use": [
+            "2021-05-04 13:56:47",
+            "2022-05-04 13:56:47"
+          ],
+          "link": {},
+          "customName": "标题-2",
+          "titleBgColor": "#ffffff",
+          "titleName": "单列多图",
+          "rightUrl": "",
+          "subtitle": "",
+          "fontSize": 22,
+          "splitColor": "#b48b32"
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620107860000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651643859000,
+        "id": 2105040000000155,
+        "isDeleted": 0,
+        "name": "标题-3",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 11,
+        "startDate": 1620107859000,
+        "status": 1,
+        "templateCode": "title",
+        "templateVariable": {
+          "titleType": 1,
+          "color": "#C600FF",
+          "titlePosition": "right",
+          "leftUrl": "",
+          "use": [
+            "2021-05-04 13:57:39",
+            "2022-05-04 13:57:39"
+          ],
+          "link": {},
+          "customName": "标题-3",
+          "titleBgColor": "#ffffff",
+          "titleName": "单行多图",
+          "rightUrl": "",
+          "subtitle": "",
+          "fontSize": 22,
+          "splitColor": "#b48b32"
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620107918000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651643917000,
+        "id": 2105040000000157,
+        "isDeleted": 0,
+        "name": "标题-4",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 13,
+        "startDate": 1620107917000,
+        "status": 1,
+        "templateCode": "title",
+        "templateVariable": {
+          "titleType": 1,
+          "color": "#FF4050",
+          "titlePosition": "left",
+          "leftUrl": "",
+          "use": [
+            "2021-05-04 13:58:37",
+            "2022-05-04 13:58:37"
+          ],
+          "link": {},
+          "customName": "标题-4",
+          "titleBgColor": "#ffffff",
+          "titleName": "热区图",
+          "rightUrl": "",
+          "subtitle": "查看更多",
+          "fontSize": 22,
+          "splitColor": "#b48b32"
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620107935000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651643935000,
+        "id": 2105040000000158,
+        "isDeleted": 0,
+        "name": "热区图-1",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 14,
+        "startDate": 1620107935000,
+        "status": 1,
+        "templateCode": "img-map",
+        "templateVariable": {
+          "data": [
+            {
+              "top": 0.5137,
+              "left": 0.0747,
+              "link": {},
+              "width": 0.2293,
+              "height": 0.4471
+            },
+            {
+              "top": 0.5176,
+              "left": 0.3813,
+              "link": {},
+              "width": 0.2507,
+              "height": 0.4471
+            },
+            {
+              "top": 0.5137,
+              "left": 0.704,
+              "link": {},
+              "width": 0.2347,
+              "height": 0.4431
+            }
+          ],
+          "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107942032_65.8287386985572_bada7718-6eaa-4778-822d-a952a0879f77.png",
+          "use": [
+            "2021-05-04 13:58:55",
+            "2022-05-04 13:58:55"
+          ],
+          "customName": "热区图-1",
+          "imgInfo": {
+            "width": 750,
+            "height": 509
+          }
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620391263000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651927263000,
+        "id": 2105070000004278,
+        "isDeleted": 0,
+        "name": "页签-3",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 15,
+        "startDate": 1620391263000,
+        "status": 1,
+        "templateCode": "tabs",
+        "templateVariable": {
+          "tabStyles": {
+            "style1": {
+              "bgColor": "#eeeeee",
+              "activeBgColor": "#ff8040",
+              "activeFontColor": "#ff8040",
+              "fontColor": "#333333"
+            },
+            "style2": {
+              "activeSubBgColor": "#ff8040",
+              "bgColor": "#eeeeee",
+              "activeBgColor": "#ff8040",
+              "activeSubFontColor": "#ffffff",
+              "activeFontColor": "#ffffff",
+              "fontColor": "#333333"
+            }
+          },
+          "use": [
+            "2021-05-07 20:41:03",
+            "2022-05-07 20:41:03"
+          ],
+          "defaultTab": 0,
+          "tabs": [
+            {
+              "subtitle": "",
+              "link": {},
+              "id": "2105070000004278-0",
+              "title": "页签标题1",
+              "modules": [
+                {
+                  "endDate": 1651905999000,
+                  "dataType": 0,
+                  "templateCode": "groupon",
+                  "pageId": 2105040000000139,
+                  "templateVariableStr": "{\"use\": [\"2021-05-07 14:46:39\", \"2022-05-07 14:46:39\"], \"link\": \"\", \"bgUrl\": \"\", \"iconUrl\": \"\", \"titleFont\": \"\", \"customName\": \"团购挂件-1\", \"dataChange\": 55, \"goodsNumber\": 6, \"grouponType\": true, \"floorAddress\": \"查看更多\", \"getCommission\": true, \"ownGrouponSet\": {\"Font\": \"#FF404D\"}, \"deliveryGrouponSet\": {\"Font\": \"#F5B754\"}, \"displayOriginPrice\": true}",
+                  "sortValue": 18,
+                  "companyId": 2100001,
+                  "createUsername": "superadmin",
+                  "isDeleted": 0,
+                  "createTime": 1620370000000,
+                  "name": "团购挂件-1",
+                  "id": 2105070000000561,
+                  "renderType": 1,
+                  "templateVariable": {
+                    "ownGrouponSet": {
+                      "Font": "#FF404D"
+                    },
+                    "dataChange": 55,
+                    "use": [
+                      "2021-05-07 14:46:39",
+                      "2022-05-07 14:46:39"
+                    ],
+                    "link": "",
+                    "customName": "团购挂件-1",
+                    "titleFont": "",
+                    "displayOriginPrice": true,
+                    "getCommission": true,
+                    "deliveryGrouponSet": {
+                      "Font": "#F5B754"
+                    },
+                    "floorAddress": "查看更多",
+                    "goodsNumber": 6,
+                    "iconUrl": "",
+                    "bgUrl": "",
+                    "grouponType": true
+                  },
+                  "startDate": 1620369999000,
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "subtitle": "",
+              "link": {},
+              "id": "2105070000004278-1",
+              "title": "页签标题2",
+              "modules": [
+                {
+                  "endDate": 1651905982000,
+                  "dataType": 0,
+                  "templateCode": "seckill",
+                  "pageId": 2105040000000139,
+                  "templateVariableStr": "{\"use\": [\"2021-05-07 14:46:22\", \"2022-05-07 14:46:22\"], \"link\": \"\", \"bgUrl\": \"\", \"iconUrl\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620369991284_92.25067425265954_8b138a59-7365-4b45-a808-3d5f7d2beb79.png\", \"playColor\": {\"Bg\": \"#FF9040\", \"Font\": \"#409EFF\"}, \"titleName\": \"九江\", \"customName\": \"秒杀挂件-1\", \"dataChange\": 0, \"displayType\": 1, \"goodsNumber\": 5, \"floorAddress\": \"查看更多\", \"downTimeColor\": {\"Font\": \"#409EFF\"}, \"displayDownTime\": true, \"customTitleColor\": {\"Bg\": \"#FFFFFF\", \"Font\": \"#409EFF\"}, \"downTimeFontColor\": {\"Font\": \"#409EFF\"}, \"displayMarketPrice\": true}",
+                  "sortValue": 17,
+                  "companyId": 2100001,
+                  "createUsername": "superadmin",
+                  "isDeleted": 0,
+                  "createTime": 1620369983000,
+                  "name": "秒杀挂件-1",
+                  "id": 2105070000000560,
+                  "renderType": 1,
+                  "templateVariable": {
+                    "displayDownTime": true,
+                    "playColor": {
+                      "Bg": "#FF9040",
+                      "Font": "#409EFF"
+                    },
+                    "dataChange": 0,
+                    "use": [
+                      "2021-05-07 14:46:22",
+                      "2022-05-07 14:46:22"
+                    ],
+                    "link": "",
+                    "customName": "秒杀挂件-1",
+                    "displayType": 1,
+                    "titleName": "九江",
+                    "downTimeColor": {
+                      "Font": "#409EFF"
+                    },
+                    "downTimeFontColor": {
+                      "Font": "#409EFF"
+                    },
+                    "floorAddress": "查看更多",
+                    "customTitleColor": {
+                      "Bg": "#FFFFFF",
+                      "Font": "#409EFF"
+                    },
+                    "goodsNumber": 5,
+                    "iconUrl": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620369991284_92.25067425265954_8b138a59-7365-4b45-a808-3d5f7d2beb79.png",
+                    "bgUrl": "",
+                    "displayMarketPrice": true
+                  },
+                  "startDate": 1620369982000,
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "subtitle": "",
+              "link": {},
+              "id": "2105070000004278-2",
+              "title": "页签标题3",
+              "modules": [
+                {
+                  "endDate": 1651903689000,
+                  "dataType": 0,
+                  "templateCode": "shop-r1c1s",
+                  "pageId": 2105040000000139,
+                  "templateVariableStr": "{\"use\": [\"2021-05-07 14:08:09\", \"2022-05-07 14:08:09\"], \"distance\": true, \"marketTag\": true, \"customName\": \"单列小图-3\", \"dataChange\": 37, \"startPrice\": true, \"marketTagColor\": {\"Bg\": \"#FF9040\", \"Font\": \"#409EFF\"}, \"managementState\": true, \"marketTagDisplayNum\": 3}",
+                  "sortValue": 21,
+                  "companyId": 2100001,
+                  "createUsername": "superadmin",
+                  "isDeleted": 0,
+                  "createTime": 1620367689000,
+                  "name": "单列小图-3",
+                  "id": 2105070000000463,
+                  "renderType": 1,
+                  "templateVariable": {
+                    "startPrice": true,
+                    "marketTagDisplayNum": 3,
+                    "distance": true,
+                    "dataChange": 37,
+                    "use": [
+                      "2021-05-07 14:08:09",
+                      "2022-05-07 14:08:09"
+                    ],
+                    "marketTag": true,
+                    "customName": "单列小图-3",
+                    "marketTagColor": {
+                      "Bg": "#FF9040",
+                      "Font": "#409EFF"
+                    },
+                    "managementState": true
+                  },
+                  "startDate": 1620367689000,
+                  "status": 1
+                }
+              ]
+            }
+          ],
+          "customName": "页签-3",
+          "subActiveColor": {
+            "activeSubBgColor": "#ffffff",
+            "activeSubFontColor": "#ff8040"
+          },
+          "currentTab": 0,
+          "subDefaultColor": {
+            "subBgColor": "#eeeeee",
+            "subFontColor": "#333333"
+          },
+          "modeType": 0,
+          "defaultColor": {
+            "bgColor": "#eeeeee",
+            "fontColor": "#333333"
+          },
+          "activeColor": {
+            "activeBgColor": "#ffffff",
+            "activeFontColor": "#ff8040"
+          },
+          "backgroundImg": "",
+          "tabInteractive": 2,
+          "tabMode": 2,
+          "tabStyle": "style1"
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620369983000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651905982000,
+        "id": 2105070000000560,
+        "isDeleted": 0,
+        "name": "秒杀挂件-1",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 1,
+        "sortValue": 17,
+        "startDate": 1620369982000,
+        "status": 1,
+        "templateCode": "seckill",
+        "templateVariable": {
+          "displayDownTime": true,
+          "playColor": {
+            "Bg": "#FF9040",
+            "Font": "#409EFF"
+          },
+          "dataChange": 0,
+          "use": [
+            "2021-05-07 14:46:22",
+            "2022-05-07 14:46:22"
+          ],
+          "link": "",
+          "customName": "秒杀挂件-1",
+          "displayType": 1,
+          "titleName": "九江",
+          "downTimeColor": {
+            "Font": "#409EFF"
+          },
+          "downTimeFontColor": {
+            "Font": "#409EFF"
+          },
+          "floorAddress": "查看更多",
+          "customTitleColor": {
+            "Bg": "#FFFFFF",
+            "Font": "#409EFF"
+          },
+          "goodsNumber": 5,
+          "iconUrl": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620369991284_92.25067425265954_8b138a59-7365-4b45-a808-3d5f7d2beb79.png",
+          "bgUrl": "",
+          "displayMarketPrice": true
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620370000000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651905999000,
+        "id": 2105070000000561,
+        "isDeleted": 0,
+        "name": "团购挂件-1",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 1,
+        "sortValue": 18,
+        "startDate": 1620369999000,
+        "status": 1,
+        "templateCode": "groupon",
+        "templateVariable": {
+          "ownGrouponSet": {
+            "Font": "#FF404D"
+          },
+          "dataChange": 55,
+          "use": [
+            "2021-05-07 14:46:39",
+            "2022-05-07 14:46:39"
+          ],
+          "link": "",
+          "customName": "团购挂件-1",
+          "titleFont": "",
+          "displayOriginPrice": true,
+          "getCommission": true,
+          "deliveryGrouponSet": {
+            "Font": "#F5B754"
+          },
+          "floorAddress": "查看更多",
+          "goodsNumber": 6,
+          "iconUrl": "",
+          "bgUrl": "",
+          "grouponType": true
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620367689000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651903689000,
+        "id": 2105070000000463,
+        "isDeleted": 0,
+        "name": "单列小图-3",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 1,
+        "sortValue": 21,
+        "startDate": 1620367689000,
+        "status": 1,
+        "templateCode": "shop-r1c1s",
+        "templateVariable": {
+          "startPrice": true,
+          "marketTagDisplayNum": 3,
+          "distance": true,
+          "dataChange": 37,
+          "use": [
+            "2021-05-07 14:08:09",
+            "2022-05-07 14:08:09"
+          ],
+          "marketTag": true,
+          "customName": "单列小图-3",
+          "marketTagColor": {
+            "Bg": "#FF9040",
+            "Font": "#409EFF"
+          },
+          "managementState": true
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620391161000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1651927161000,
+        "id": 2105070000004267,
+        "isDeleted": 0,
+        "name": "页签-2",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 25,
+        "startDate": 1620391161000,
+        "status": 1,
+        "templateCode": "tabs",
+        "templateVariable": {
+          "tabStyles": {
+            "style1": {
+              "bgColor": "#eeeeee",
+              "activeBgColor": "#ff8040",
+              "activeFontColor": "#ff8040",
+              "fontColor": "#333333"
+            },
+            "style2": {
+              "activeSubBgColor": "#ff8040",
+              "bgColor": "#eeeeee",
+              "activeBgColor": "#ff8040",
+              "activeSubFontColor": "#ffffff",
+              "activeFontColor": "#ffffff",
+              "fontColor": "#333333"
+            }
+          },
+          "use": [
+            "2021-05-07 20:39:21",
+            "2022-05-07 20:39:21"
+          ],
+          "defaultTab": 0,
+          "tabs": [
+            {
+              "subtitle": "精选好物",
+              "link": {},
+              "id": "2105070000004267-0",
+              "title": "全部",
+              "modules": [
+                {
+                  "endDate": 1651927200000,
+                  "dataType": 1,
+                  "templateCode": "goods",
+                  "pageId": 2105040000000139,
+                  "templateVariableStr": "{\"use\": [\"2021-05-07 20:40:00\", \"2022-05-07 20:40:00\"], \"goodsType\": 0, \"customName\": \"一行两列-2\", \"dataChange\": 1, \"displayNav\": true, \"displayNum\": 100, \"dataSortRole\": 0, \"displayBuyBtn\": true, \"displayEvaluate\": true}",
+                  "sortValue": 20,
+                  "companyId": 2100001,
+                  "createUsername": "superadmin",
+                  "isDeleted": 0,
+                  "createTime": 1620391200000,
+                  "name": "一行两列-2",
+                  "id": 2105070000004273,
+                  "renderType": 1,
+                  "templateVariable": {
+                    "displayEvaluate": true,
+                    "dataChange": 1,
+                    "use": [
+                      "2021-05-07 20:40:00",
+                      "2022-05-07 20:40:00"
+                    ],
+                    "dataSortRole": 0,
+                    "displayNum": 100,
+                    "customName": "一行两列-2",
+                    "displayNav": true,
+                    "displayBuyBtn": true,
+                    "goodsType": 0
+                  },
+                  "startDate": 1620391200000,
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "subtitle": "好喝都在这",
+              "link": {},
+              "id": "2105070000004267-1",
+              "title": "酒饮乳品",
+              "modules": [
+                {
+                  "endDate": 1651927186000,
+                  "dataType": 1,
+                  "templateCode": "goods",
+                  "pageId": 2105040000000139,
+                  "templateVariableStr": "{\"use\": [\"2021-05-07 20:39:46\", \"2022-05-07 20:39:46\"], \"goodsType\": 0, \"customName\": \"一行两列-1\", \"dataChange\": 1, \"displayNav\": true, \"displayNum\": 100, \"dataSortRole\": 0, \"displayBuyBtn\": true, \"displayEvaluate\": true}",
+                  "sortValue": 19,
+                  "companyId": 2100001,
+                  "createUsername": "superadmin",
+                  "isDeleted": 0,
+                  "createTime": 1620391186000,
+                  "name": "一行两列-1",
+                  "id": 2105070000004268,
+                  "renderType": 1,
+                  "templateVariable": {
+                    "displayEvaluate": true,
+                    "dataChange": 1,
+                    "use": [
+                      "2021-05-07 20:39:46",
+                      "2022-05-07 20:39:46"
+                    ],
+                    "dataSortRole": 0,
+                    "displayNum": 100,
+                    "customName": "一行两列-1",
+                    "displayNav": true,
+                    "displayBuyBtn": true,
+                    "goodsType": 0
+                  },
+                  "startDate": 1620391186000,
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "subtitle": "好吃又划算",
+              "link": {},
+              "id": "2105070000004267-2",
+              "title": "果蔬肉蛋",
+              "modules": [
+                {
+                  "endDate": 1651643962000,
+                  "dataType": 1,
+                  "templateCode": "goods-r1c3",
+                  "pageId": 2105040000000139,
+                  "templateVariableStr": "{\"use\": [\"2021-05-04 13:59:22\", \"2022-05-04 13:59:22\"], \"goodsType\": 0, \"customName\": \"一行三列-1\", \"dataChange\": 1, \"displayNav\": true, \"displayNum\": 100, \"dataSortRole\": 0, \"displayBuyBtn\": false, \"displayEvaluate\": false}",
+                  "sortValue": 16,
+                  "companyId": 2100001,
+                  "createUsername": "superadmin",
+                  "isDeleted": 0,
+                  "createTime": 1620107962000,
+                  "name": "一行三列-1",
+                  "id": 2105040000000159,
+                  "renderType": 1,
+                  "templateVariable": {
+                    "displayEvaluate": false,
+                    "dataChange": 1,
+                    "use": [
+                      "2021-05-04 13:59:22",
+                      "2022-05-04 13:59:22"
+                    ],
+                    "dataSortRole": 0,
+                    "displayNum": 100,
+                    "customName": "一行三列-1",
+                    "displayNav": true,
+                    "displayBuyBtn": false,
+                    "goodsType": 0
+                  },
+                  "startDate": 1620107962000,
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "subtitle": "好吃都在这",
+              "link": {},
+              "id": "2105070000004267-3",
+              "title": "休闲零食",
+              "modules": [
+                {
+                  "endDate": 1651643825000,
+                  "dataType": 0,
+                  "templateCode": "h5-multipic",
+                  "pageId": 2105040000000139,
+                  "templateVariableStr": "{\"use\": [\"2021-05-04 13:57:05\", \"2022-05-04 13:57:05\"], \"images\": [{\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107837314_34.49685014617526_e6e896f3-5dde-4788-bd68-8c21d418a1fd.png\", \"desc\": \"\", \"link\": {}, \"oriWidth\": 718, \"oriHeight\": 308}, {\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107841137_81.2341425356788_2486e2ad-03b3-4cf6-81b5-e6bf172fe84c.png\", \"desc\": \"\", \"link\": {}, \"oriWidth\": 718, \"oriHeight\": 308}], \"margin\": 1, \"customName\": \"单列多图-2\"}",
+                  "sortValue": 10,
+                  "companyId": 2100001,
+                  "createUsername": "superadmin",
+                  "isDeleted": 0,
+                  "createTime": 1620107825000,
+                  "name": "单列多图-2",
+                  "id": 2105040000000154,
+                  "renderType": 1,
+                  "templateVariable": {
+                    "images": [
+                      {
+                        "oriWidth": 718,
+                        "oriHeight": 308,
+                        "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107837314_34.49685014617526_e6e896f3-5dde-4788-bd68-8c21d418a1fd.png",
+                        "link": {},
+                        "desc": ""
+                      },
+                      {
+                        "oriWidth": 718,
+                        "oriHeight": 308,
+                        "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107841137_81.2341425356788_2486e2ad-03b3-4cf6-81b5-e6bf172fe84c.png",
+                        "link": {},
+                        "desc": ""
+                      }
+                    ],
+                    "margin": 1,
+                    "use": [
+                      "2021-05-04 13:57:05",
+                      "2022-05-04 13:57:05"
+                    ],
+                    "customName": "单列多图-2"
+                  },
+                  "startDate": 1620107825000,
+                  "status": 1
+                },
+                {
+                  "endDate": 1651643885000,
+                  "dataType": 0,
+                  "templateCode": "slide-show",
+                  "pageId": 2105040000000139,
+                  "templateVariableStr": "{\"use\": [\"2021-05-04 13:58:05\", \"2022-05-04 13:58:05\"], \"items\": [{\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107891793_43.88893058749323_3f5e3e21-7d40-408a-ba14-14f75bbb717c.png\", \"desc\": \"\", \"link\": {}}, {\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107895441_59.22573051932667_209fa717-2cea-4a19-ac4f-ea99dfa76cc7.png\", \"desc\": \"\", \"link\": {}}, {\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107898808_51.38452196264653_ad636eef-31d8-4d57-b48a-03dd3e7e0899.png\", \"desc\": \"\", \"link\": {}}, {\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107901537_95.72595395402568_a6b738c0-7a35-4d4a-a072-7ca3136b1f56.png\", \"desc\": \"\", \"link\": {}}, {\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107905860_29.719672533094222_b5740050-fb60-49eb-84ff-8cd317ce2c8a.png\", \"desc\": \"\", \"link\": {}}], \"imgWidth\": 25, \"customName\": \"单行多图-1\"}",
+                  "sortValue": 12,
+                  "companyId": 2100001,
+                  "createUsername": "superadmin",
+                  "isDeleted": 0,
+                  "createTime": 1620107885000,
+                  "name": "单行多图-1",
+                  "id": 2105040000000156,
+                  "renderType": 1,
+                  "templateVariable": {
+                    "imgWidth": 25,
+                    "use": [
+                      "2021-05-04 13:58:05",
+                      "2022-05-04 13:58:05"
+                    ],
+                    "customName": "单行多图-1",
+                    "items": [
+                      {
+                        "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107891793_43.88893058749323_3f5e3e21-7d40-408a-ba14-14f75bbb717c.png",
+                        "link": {},
+                        "desc": ""
+                      },
+                      {
+                        "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107895441_59.22573051932667_209fa717-2cea-4a19-ac4f-ea99dfa76cc7.png",
+                        "link": {},
+                        "desc": ""
+                      },
+                      {
+                        "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107898808_51.38452196264653_ad636eef-31d8-4d57-b48a-03dd3e7e0899.png",
+                        "link": {},
+                        "desc": ""
+                      },
+                      {
+                        "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107901537_95.72595395402568_a6b738c0-7a35-4d4a-a072-7ca3136b1f56.png",
+                        "link": {},
+                        "desc": ""
+                      },
+                      {
+                        "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107905860_29.719672533094222_b5740050-fb60-49eb-84ff-8cd317ce2c8a.png",
+                        "link": {},
+                        "desc": ""
+                      }
+                    ]
+                  },
+                  "startDate": 1620107885000,
+                  "status": 1
+                }
+              ]
+            },
+            {
+              "subtitle": "好喝都在这",
+              "link": {},
+              "id": "2105070000004267-4",
+              "title": "酒饮乳品",
+              "modules": [
+                {
+                  "endDate": 1652234337000,
+                  "dataType": 0,
+                  "templateCode": "shop-r1c2",
+                  "pageId": 2105040000000139,
+                  "templateVariableStr": "{\"use\": [\"2021-05-11 09:58:57\", \"2022-05-11 09:58:57\"], \"marketTag\": true, \"customName\": \"一行两列-1\", \"dataChange\": 11, \"shopFloorIcon\": \"\", \"shopDisplayNum\": 100, \"shopFloorTitle\": \"店铺矩阵推荐挂件\", \"shopFloorBgColor\": \"#FFB279\", \"shopFloorTitleColor\": \"#FFFFFF\"}",
+                  "sortValue": 23,
+                  "companyId": 2100001,
+                  "createUsername": "superadmin",
+                  "isDeleted": 0,
+                  "createTime": 1620698336000,
+                  "name": "一行两列-1",
+                  "id": 2105110000000116,
+                  "renderType": 1,
+                  "templateVariable": {
+                    "shopFloorIcon": "",
+                    "dataChange": 11,
+                    "use": [
+                      "2021-05-11 09:58:57",
+                      "2022-05-11 09:58:57"
+                    ],
+                    "shopFloorTitle": "店铺矩阵推荐挂件",
+                    "shopFloorTitleColor": "#FFFFFF",
+                    "marketTag": true,
+                    "customName": "一行两列-1",
+                    "shopDisplayNum": 100,
+                    "shopFloorBgColor": "#FFB279"
+                  },
+                  "startDate": 1620698337000,
+                  "status": 1
+                },
+                {
+                  "endDate": 1652234354000,
+                  "dataType": 0,
+                  "templateCode": "shop-r1cn",
+                  "pageId": 2105040000000139,
+                  "templateVariableStr": "{\"use\": [\"2021-05-11 09:59:14\", \"2022-05-11 09:59:14\"], \"marketTag\": true, \"customName\": \"单行滚动-1\", \"dataChange\": 11, \"shopFloorIcon\": \"\", \"shopDisplayNum\": 100, \"shopFloorTitle\": \"\", \"shopFloorBgColor\": \"#FF5F6C\", \"shopFloorTitleColor\": \"#FFFFFF\"}",
+                  "sortValue": 24,
+                  "companyId": 2100001,
+                  "createUsername": "superadmin",
+                  "isDeleted": 0,
+                  "createTime": 1620698352000,
+                  "name": "单行滚动-1",
+                  "id": 2105110000000127,
+                  "renderType": 1,
+                  "templateVariable": {
+                    "shopFloorIcon": "",
+                    "dataChange": 11,
+                    "use": [
+                      "2021-05-11 09:59:14",
+                      "2022-05-11 09:59:14"
+                    ],
+                    "shopFloorTitle": "",
+                    "shopFloorTitleColor": "#FFFFFF",
+                    "marketTag": true,
+                    "customName": "单行滚动-1",
+                    "shopDisplayNum": 100,
+                    "shopFloorBgColor": "#FF5F6C"
+                  },
+                  "startDate": 1620698354000,
+                  "status": 1
+                },
+                {
+                  "endDate": 1652232071000,
+                  "dataType": 1,
+                  "templateCode": "shop-r1c1s",
+                  "pageId": 2105040000000139,
+                  "templateVariableStr": "{\"use\": [\"2021-05-11 09:21:11\", \"2022-05-11 09:21:11\"], \"distance\": true, \"marketTag\": true, \"customName\": \"单列小图-4\", \"dataChange\": 8, \"monthSales\": true, \"startPrice\": true, \"deliveryPrice\": true, \"shopFloorIcon\": \"\", \"shopDisplayNum\": 100, \"shopFloorTitle\": \"店铺单行滚动挂件\", \"goodsDisplayNum\": 100, \"shopFloorBgColor\": \"#FFB279\", \"shopFloorTitleColor\": \"#FFFFFF\"}",
+                  "sortValue": 22,
+                  "companyId": 2100001,
+                  "createUsername": "superadmin",
+                  "isDeleted": 0,
+                  "createTime": 1620696069000,
+                  "name": "单列小图-4",
+                  "id": 2105110000000017,
+                  "renderType": 1,
+                  "templateVariable": {
+                    "startPrice": true,
+                    "shopFloorIcon": "",
+                    "distance": true,
+                    "dataChange": 8,
+                    "use": [
+                      "2021-05-11 09:21:11",
+                      "2022-05-11 09:21:11"
+                    ],
+                    "goodsDisplayNum": 100,
+                    "marketTag": true,
+                    "customName": "单列小图-4",
+                    "shopFloorBgColor": "#FFB279",
+                    "deliveryPrice": true,
+                    "monthSales": true,
+                    "shopFloorTitle": "店铺单行滚动挂件",
+                    "shopFloorTitleColor": "#FFFFFF",
+                    "shopDisplayNum": 100
+                  },
+                  "startDate": 1620696071000,
+                  "status": 1
+                }
+              ]
+            }
+          ],
+          "customName": "页签-2",
+          "subActiveColor": {
+            "activeSubBgColor": "#FF4050",
+            "activeSubFontColor": "#FFFFFF"
+          },
+          "currentTab": 0,
+          "subDefaultColor": {
+            "subBgColor": "#eeeeee",
+            "subFontColor": "#666666"
+          },
+          "modeType": 0,
+          "defaultColor": {
+            "bgColor": "#F5F5F5",
+            "fontColor": "#333333"
+          },
+          "activeColor": {
+            "activeBgColor": "#F5F5F5",
+            "activeFontColor": "#FF4050"
+          },
+          "backgroundImg": "",
+          "tabInteractive": 1,
+          "tabMode": 2,
+          "tabStyle": "style2"
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+        "companyId": 2100001,
+        "createTime": 1620872507000,
+        "createUserid": null,
+        "createUsername": "superadmin",
+        "dataType": 0,
+        "endDate": 1652408508000,
+        "id": 2105130000000214,
+        "isDeleted": 0,
+        "name": "富文本-1",
+        "pageId": 2105040000000139,
+        "remark": null,
+        "renderType": 0,
+        "sortValue": 26,
+        "startDate": 1620872508000,
+        "status": 1,
+        "templateCode": "rich-text",
+        "templateVariable": {
+          "bgColor": "#ffffff",
+          "use": [
+            "2021-05-13 10:21:48",
+            "2022-05-13 10:21:48"
+          ],
+          "customName": "富文本-1",
+          "content": "这里是富文本"
+        },
+        "updateTime": null,
+        "updateUserid": null,
+        "updateUsername": null
+      },
+      {
+              "companyId": 2100001,
+              "createTime": 1620107400000,
+              "createUserid": null,
+              "createUsername": "superadmin",
+              "dataType": 0,
+              "endDate": 1651643399000,
+              "id": 2105040000000147,
+              "isDeleted": 0,
+              "name": "图片导航-1",
+              "pageId": 2105040000000139,
+              "remark": null,
+              "renderType": 0,
+              "sortValue": 4,
+              "startDate": 1620107399000,
+              "status": 1,
+              "templateCode": "channel",
+              "templateVariable": {
+                "navigation": [
+                  {
+                    "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107610669_19.786774470413683_da43e47a-bd39-498e-88cd-aeb76483061a.png",
+                    "link": {},
+                    "text": "超市到家"
+                  },
+                  {
+                    "icontext": "99减10",
+                    "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107621424_58.29956494377163_1b543ab1-df06-41f0-87ed-6b8391231d0e.png",
+                    "link": {},
+                    "text": "餐饮外卖"
+                  },
+                  {
+                    "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107627669_22.926214745618335_f05a798c-e79a-479f-8cc5-bddb56209e6b.png",
+                    "link": {},
+                    "text": "医药到家"
+                  },
+                  {
+                    "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107634610_52.14131332292994_5709f036-aee4-4b0c-87f4-aa8b754bf46f.png",
+                    "link": {},
+                    "text": "联盛团"
+                  },
+                  {
+                    "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107639338_38.52702226746657_8d28377c-2ec4-42a5-bcb2-e5862e8ed590.png",
+                    "link": {},
+                    "text": "跨境购"
+                  },
+                  {
+                    "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107646105_91.74032517086798_892f3c18-64f6-4713-addf-f9db85765574.png",
+                    "link": {},
+                    "text": "热门商圈"
+                  },
+                  {
+                    "src": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107649552_27.41601541195101_b89a81ba-fcec-47ce-9373-504e5c04b848.png",
+                    "link": {},
+                    "text": "精选好货"
+                  }
+                ],
+                "backgroundImg": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107676745_7.171075102465241_09bc9f3b-c184-46c7-bbee-007d5ed577e9.png",
+                "use": [
+                  "2021-05-04 13:49:59",
+                  "2022-05-04 13:49:59"
+                ],
+                "background": {
+                  "color": "",
+                  "style": 1
+                },
+                "channel": [
+                  "110001",
+                  "110002",
+                  "110003"
+                ],
+                "style": 1,
+                "customName": "图片导航-1",
+                "manner": 1,
+                "sizeColor": "#b48b32",
+                "selected": 2,
+                "selectedStyle": 2
+              },
+              "updateTime": null,
+              "updateUserid": null,
+              "updateUsername": null
+            }
+    ],
+    "name": "app首页",
+    "nameFontColor": null,
+    "operateType": null,
+    "pageCityList": null,
+    "platform": 2,
+    "platformStr": "H5",
+    "platformTypeList": null,
+    "region": null,
+    "regionObj": null,
+    "releaseDate": null,
+    "remark": null,
+    "shareDesc": null,
+    "shareImg": null,
+    "shareTitle": null,
+    "showHeadline": null,
+    "showSections": 1,
+    "startDate": 1620057600000,
+    "templateId": 2105040000000138,
+    "tradeAreaBackgroundImg": null,
+    "tradeAreaListBgColor": null,
+    "tradeAreaName": null,
+    "tradeId": null,
+    "type": 1,
+    "typeOfOperation": null,
+    "typeStr": "首页",
+    "updateTime": null,
+    "updateUserid": null,
+    "updateUsername": null
+  }

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/fl_share_item"
+    android:layout_width="match_parent"
+    android:layout_height="32dp"
+    android:background="@drawable/bg_ff2942_1dp_group_bg">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginRight="2dp"
+            android:src="@mipmap/goods_detail_share_icon"/>
+
+        <TextView
+            android:id="@+id/tv_share_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="2dp"
+            android:textColor="#FF2942"
+            android:text="分享好友"
+            android:textSize="12sp" />
+    </LinearLayout>
+</FrameLayout>

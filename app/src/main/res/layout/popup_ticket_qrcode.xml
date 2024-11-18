@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    tools:layout_gravity="center">
+
+    <RelativeLayout
+        android:layout_width="240dp"
+        android:layout_height="240dp"
+        android:background="@drawable/bg_ffffff_r12"
+        android:orientation="vertical"
+        android:showDividers="middle">
+
+        <RelativeLayout
+            android:id="@+id/rl_rrr"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="扫描二维码核销"
+                android:layout_centerHorizontal="true"
+                android:textColor="@color/color_333333"
+                android:layout_marginTop="19dp"
+                android:textSize="16sp" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:layout_below="@+id/rl_rrr"
+            android:paddingLeft="@dimen/dp_16"
+            android:paddingRight="@dimen/dp_16">
+
+            <TextView
+                android:id="@+id/tv_ticket_code"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="消费码：1297897239"
+                android:layout_centerHorizontal="true"
+                android:textColor="@color/color_ff4050"
+                android:textSize="12sp" />
+
+            <ImageView
+                android:id="@+id/tv_ticket_qrcode"
+                android:layout_width="127.7dp"
+                android:layout_height="127.7dp"
+                android:layout_marginTop="20dp"
+                android:layout_below="@+id/tv_ticket_code"
+                android:layout_centerHorizontal="true"
+                tools:src="@mipmap/ic_small_qrcode" />
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+    <ImageView
+        android:id="@+id/iv_close"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginRight="12dp"
+        android:layout_marginTop="33dp"
+        android:layout_alignParentRight="true"
+        android:src="@mipmap/service_code_close_icon" />
+
+</LinearLayout>

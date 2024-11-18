@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="564dp"
+    android:layout_gravity="center"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:visibility="invisible"
+    tools:background="@color/color_translucence"
+    tools:visibility="visible">
+
+    <RelativeLayout
+        android:id="@+id/ly_share_view"
+        android:layout_width="match_parent"
+        android:layout_height="564dp"
+        android:layout_marginLeft="37dp"
+        android:layout_marginRight="37dp"
+        android:background="@mipmap/share_new_bg"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/ll_share_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="59dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                app:cardCornerRadius="@dimen/dp_18"
+                app:cardElevation="@dimen/dp_0">
+
+                <ImageView
+                    android:id="@+id/iv_avatar"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@mipmap/default_avatar_icon" />
+
+            </androidx.cardview.widget.CardView>
+
+            <TextView
+                android:id="@+id/tv_nick"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/dp_6"
+                android:text="姜子牙疼"
+                android:textColor="#222222"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/dp_6"
+                android:text="向您推荐"
+                android:textColor="#99222222"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_goods_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/ll_share_title"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginRight="20dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="新奇士澳大利亚蓝标早脐橙 2kg礼盒装"
+            android:textColor="#222222"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/ly_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tv_goods_name"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tv_recommend_goods_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lines="1"
+                android:textColor="@color/color_ff1621"
+                android:textSize="@dimen/sp_14"
+                android:textStyle="bold"
+                tools:text="￥ 5880.00" />
+
+            <TextView
+                android:id="@+id/tv_price2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lines="1"
+                android:paddingLeft="@dimen/dp_8"
+                android:paddingRight="@dimen/dp_8"
+                android:textColor="@color/color_999999"
+                android:textSize="@dimen/sp_11"
+                tools:text="￥5880.00" />
+
+        </LinearLayout>
+
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/iv_playbill_image_one"
+            android:layout_width="276dp"
+            android:layout_height="276dp"
+            android:layout_below="@id/ly_price"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginRight="20dp"
+            android:adjustViewBounds="true"
+            android:scaleType="fitXY"
+            android:src="@mipmap/red_envelope_bg"
+            android:visibility="gone"
+            app:riv_corner_radius="@dimen/dp_8"
+            app:riv_border_color="#1A222222"
+            app:riv_border_width="2dp"
+            app:riv_oval="false" />
+
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/iv_playbill_image_one_shop"
+            android:layout_width="276dp"
+            android:layout_height="337dp"
+            android:layout_below="@id/ly_price"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginRight="20dp"
+            android:adjustViewBounds="true"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/red_envelope_bg"
+            android:visibility="gone"
+            app:riv_corner_radius="@dimen/dp_8"
+            app:riv_border_color="#1A222222"
+            app:riv_border_width="2dp"
+            app:riv_oval="false" />
+
+        <LinearLayout
+            android:id="@+id/ll_image_two"
+            android:layout_width="276dp"
+            android:layout_height="276dp"
+            android:layout_below="@id/ly_price"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginRight="20dp"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            tools:visibility="gone">
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="134dp"
+                android:layout_weight="1"
+                android:layout_marginRight="4dp">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/iv_playbill_image_two_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="134dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="centerCrop"
+                    android:src="@mipmap/red_envelope_bg"
+                    app:riv_corner_radius="@dimen/dp_8"
+                    app:riv_border_color="#1A222222"
+                    app:riv_border_width="2dp"
+                    app:riv_oval="false" />
+
+                <TextView
+                    android:id="@+id/iv_two_1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|start"
+                    android:background="@drawable/bg_8c000000_left_r8"
+                    android:paddingLeft="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingRight="8dp"
+                    android:paddingBottom="2dp"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginBottom="1dp"
+                    android:text="￥99"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10dp" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="134dp"
+                android:layout_weight="1"
+                android:layout_marginLeft="4dp">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/iv_playbill_image_two_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="134dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="centerCrop"
+                    android:src="@mipmap/red_envelope_bg"
+                    app:riv_corner_radius="@dimen/dp_8"
+                    app:riv_border_color="#1A222222"
+                    app:riv_border_width="2dp"
+                    app:riv_oval="false" />
+
+                <TextView
+                    android:id="@+id/iv_two_2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|start"
+                    android:background="@drawable/bg_8c000000_left_r8"
+                    android:paddingLeft="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingRight="8dp"
+                    android:paddingBottom="2dp"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginBottom="1dp"
+                    android:text="￥99"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10dp" />
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_image_three"
+            android:layout_width="276dp"
+            android:layout_height="276dp"
+            android:layout_below="@id/ly_price"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginRight="20dp"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="181dp"
+                android:layout_weight="2">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/iv_playbill_image_three_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="181dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="centerCrop"
+                    android:src="@mipmap/red_envelope_bg"
+                    app:riv_corner_radius="@dimen/dp_8"
+                    app:riv_border_color="#1A222222"
+                    app:riv_border_width="2dp"
+                    app:riv_oval="false" />
+
+                <TextView
+                    android:id="@+id/iv_three_1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|start"
+                    android:background="@drawable/bg_8c000000_left_r8"
+                    android:paddingLeft="8dp"
+                    android:paddingTop="2dp"
+                    android:paddingRight="8dp"
+                    android:paddingBottom="2dp"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginBottom="1dp"
+                    android:text="￥99"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10dp" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="181dp"
+                android:layout_weight="1"
+                android:layout_below="@id/ly_price"
+                android:layout_marginLeft="8dp"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="87dp">
+
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:id="@+id/iv_playbill_image_three_2"
+                        android:layout_width="match_parent"
+                        android:layout_height="87dp"
+                        android:adjustViewBounds="true"
+                        android:scaleType="centerCrop"
+                        android:src="@mipmap/red_envelope_bg"
+                        app:riv_corner_radius="@dimen/dp_8"
+                        app:riv_border_color="#1A222222"
+                        app:riv_border_width="2dp"
+                        app:riv_oval="false" />
+
+                    <TextView
+                        android:id="@+id/iv_three_2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|start"
+                        android:background="@drawable/bg_8c000000_left_r8"
+                        android:paddingLeft="8dp"
+                        android:paddingTop="2dp"
+                        android:paddingRight="8dp"
+                        android:paddingBottom="2dp"
+                        android:layout_marginLeft="1dp"
+                        android:layout_marginBottom="1dp"
+                        android:text="￥99"
+                        android:textColor="#FFFFFF"
+                        android:textSize="10dp" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="87dp"
+                    android:layout_marginTop="7dp">
+
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:id="@+id/iv_playbill_image_three_3"
+                        android:layout_width="match_parent"
+                        android:layout_height="87dp"
+                        android:adjustViewBounds="true"
+                        android:scaleType="centerCrop"
+                        android:src="@mipmap/red_envelope_bg"
+                        app:riv_corner_radius="@dimen/dp_8"
+                        app:riv_border_color="#1A222222"
+                        app:riv_border_width="2dp"
+                        app:riv_oval="false" />
+
+                    <TextView
+                        android:id="@+id/iv_three_3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|start"
+                        android:background="@drawable/bg_8c000000_left_r8"
+                        android:paddingLeft="8dp"
+                        android:paddingTop="2dp"
+                        android:paddingRight="8dp"
+                        android:paddingBottom="2dp"
+                        android:layout_marginLeft="1dp"
+                        android:layout_marginBottom="1dp"
+                        android:text="￥99"
+                        android:textColor="#FFFFFF"
+                        android:textSize="10dp" />
+                </FrameLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/iv_sun_code"
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:layout_alignParentBottom="true"
+            android:layout_marginLeft="46dp"
+            android:layout_marginRight="20dp"
+            android:layout_marginBottom="26dp" />
+
+    </RelativeLayout>
+</LinearLayout>

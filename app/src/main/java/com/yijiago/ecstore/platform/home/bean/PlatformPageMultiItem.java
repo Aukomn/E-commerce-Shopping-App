@@ -1,0 +1,58 @@
+package com.yijiago.ecstore.platform.home.bean;
+
+/**
+ * 平台首页与购物中心商品分类
+ */
+public class PlatformPageMultiItem {
+
+    //cms页面类型
+    private int cmsPageType;
+    //是否最后一个挂件
+    private boolean isLastWidgets;
+
+    private int itemType;
+
+    private ReleasePageBean.ModuleListBean module;
+
+    public PlatformPageMultiItem(int itemType, ReleasePageBean.ModuleListBean module) {
+        super();
+        this.itemType = itemType;
+        this.module = module;
+    }
+
+    public PlatformPageMultiItem(int itemType, ReleasePageBean.ModuleListBean module,int cmsPageType) {
+        super();
+        this.itemType = itemType;
+        this.module = module;
+        this.cmsPageType = cmsPageType;
+    }
+
+    public int getItemType() {
+        return itemType;
+    }
+
+    public int getCmsPageType() {
+        return cmsPageType;
+    }
+
+    public void setItemType(int itemType) {
+        this.itemType = itemType;
+    }
+
+    public void setIsLastWidgets(boolean isLastWidgets) {
+        this.isLastWidgets = isLastWidgets;
+    }
+
+    public boolean getIsLastWidgets() {
+        return isLastWidgets;
+    }
+
+    public ReleasePageBean.ModuleListBean getModuleListBean() {
+        return module;
+    }
+
+    public void setModuleListBean(ReleasePageBean.ModuleListBean module) {
+        this.module = module;
+    }
+
+}

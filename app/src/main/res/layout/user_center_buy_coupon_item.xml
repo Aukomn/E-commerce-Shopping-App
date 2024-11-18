@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_buy_coupon_item"
+    android:visibility="gone"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_ffffff_r12"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/dp_8">
+
+        <ImageView
+            android:id="@+id/iv_icon"
+            android:layout_width="33dp"
+            android:layout_height="31dp"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:visibility="gone"
+            android:src="@mipmap/buy_coupon_title" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/dp_2"
+            android:layout_toRightOf="@id/iv_icon"
+            android:text="会员省钱包"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_14"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_buy_coupon_more"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="@dimen/dp_2"
+            android:drawableRight="@mipmap/ic_arrow_right"
+            android:drawablePadding="@dimen/dp_4"
+            android:gravity="center"
+            android:text="查看更多"
+            android:textColor="#99222222"
+            android:textSize="12sp" />
+
+    </RelativeLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_buy_coupon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_ffffff_r12"
+        android:orientation="horizontal"
+        android:overScrollMode="never"
+        android:layout_marginTop="12dp"
+        android:layout_marginLeft="12dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:itemCount="3"
+        tools:listitem="@layout/user_center_buy_coupon_item_center" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="12dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="12dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginLeft="1dp"
+            android:text="购买即视为同意"
+            android:textColor="#99222222"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/user_protocol"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginLeft="1dp"
+            android:text="《沃尔玛会员省钱包协议》"
+            android:textColor="#EA374C"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/iv_rule"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginLeft="1dp"
+            android:text=" | 规则"
+            android:textColor="#99222222"
+            android:textSize="12sp" />
+
+        <ImageView
+            android:id="@+id/iv_explain"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginTop="2.5dp"
+            android:layout_marginLeft="@dimen/dp_2"
+            android:src="@mipmap/buy_coupon_explain" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no">
+    <link type="text/css" rel="stylesheet" href="pageStyle.css">
+    <script src="jquery-3.6.0.min.js"></script>
+    <title>支付</title>
+</head>
+<body>
+    <div class="cell">
+        <span class="title">请求时间</span>
+        <input id="requestTimestamp" type="text" placeholder="yyyy-MM-dd HH:mm:ss">
+    </div>
+    <div class="cell">
+        <span class="title">商户订单号</span>
+        <input id="merOrderId" type="text" placeholder="商户订单号">
+    </div>
+    <div class="cell">
+        <span class="title">订单描述</span>
+        <input id="orderDesc" type="text" placeholder="订单描述">
+    </div>
+    <div class="cell">
+        <span class="title">商户号</span>
+        <input id="mid" type="text" placeholder="商户号">
+    </div>
+    <div class="cell">
+        <span class="title">终端号</span>
+        <input id="tid" type="text" placeholder="终端号">
+    </div>
+    <div class="cell">
+        <span class="title">机构商户号</span>
+        <input id="instMid" type="text" placeholder="机构商户号">
+    </div>
+    <div class="union-pay">
+        <div class="cell">
+            <span class="title">bankCardNo</span>
+            <input id="bankCardNo" type="text" placeholder="bankCardNo">
+        </div>
+        <div class="cell">
+            <span class="title">supportBank</span>
+            <input id="supportBank" type="text" placeholder="supportBank">
+        </div>
+        <div class="cell">
+            <span class="title">invokeType</span>
+            <input id="invokeType" type="text" placeholder="invokeType">
+        </div>
+        <div class="cell">
+            <span class="title">name</span>
+            <input id="name" type="text" placeholder="name">
+        </div>
+        <div class="cell">
+            <span class="title">certType</span>
+            <input id="certType" type="text" placeholder="certType">
+        </div>
+        <div class="cell">
+            <span class="title">certNo</span>
+            <input id="certNo" type="text" placeholder="certNo">
+        </div>
+        <div class="cell">
+            <span class="title">fixBuyer</span>
+            <input id="fixBuyer" type="text" placeholder="fixBuyer">
+        </div>
+    </div>
+    <div class="cell">
+        <span class="title">商品描述</span>
+        <input id="goods" type="text" placeholder="商品描述">
+    </div>
+    <div class="cell">
+        <span class="title">总金额</span>
+        <input id="totalAmount" type="text" placeholder="支付总金额，单位分">
+    </div>
+    <div class="notifyUrl">
+        <div class="cell">
+            <span class="title">通知地址</span>
+            <input id="notifyUrl" type="text" placeholder="通知地址">
+        </div>
+    </div>
+    <div class="cell">
+        <span class="title">srcReserve</span>
+        <input id="srcReserve" type="text" placeholder="srcReserve">
+    </div>
+    <div class="cell">
+        <span class="title">secureTrans</span>
+        <select id="secureTrans">
+            <option value="false">false</option>
+            <option value="true">true</option>
+        </select>
+    </div>
+    <div class="cell">
+        <span class="title">消息来源</span>
+        <input id="msgSrc" type="text" placeholder="消息来源">
+    </div>
+    <div class="cell">
+        <span class="title">环境</span>
+        <input id="urlStr" type="text" placeholder="下单环境配置">
+    </div>
+    <div class="cell" style="border-bottom: none">
+        <span class="title">分账标记</span>
+        <label class="switch_on" id="switch_btn">
+            <input id="divisionFlag" type="checkbox">
+            <span class="input"></span>
+        </label>
+    </div>
+
+    <div class="block">
+        <div class="cell">
+            <span class="title">分账金额</span>
+            <input id="platformAmount" type="text" placeholder="分账金额">
+        </div>
+        <div class="cell"><input id="child_mid" type="text" placeholder="请输入子商户号"></div>
+        <div class="cell"><input id="child_merOrderId" type="text" placeholder="请输入商户子订单号"></div>
+        <div class="cell">
+            <input id="child_totalAmount" type="text" placeholder="请输入子商户分账金额">
+            <div class="add" id="add">添加</div>
+        </div>
+        <textarea></textarea>
+    </div>
+    <button id="button">支 付</button>
+    <script src="index.js"></script>
+</body>
+</html>

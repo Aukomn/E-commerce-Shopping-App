@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:animateLayoutChanges="true"
+    android:background="#0fffffff"
+    android:orientation="vertical"
+    android:showDividers="middle">
+
+    <RelativeLayout
+        android:visibility="gone"
+        android:id="@+id/ly_title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_45"
+        android:background="#0fffffff">
+
+        <ImageView
+            android:id="@+id/iv_goback"
+            android:layout_width="@dimen/dp_45"
+            android:layout_height="@dimen/dp_45"
+            android:scaleType="centerInside"
+            android:src="@mipmap/back_icon"
+            android:visibility="gone"
+            app:tint="@color/color_333333"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="购物车"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_18"
+            android:textStyle="bold" />
+
+        <CheckBox
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/dp_45"
+            android:layout_alignParentRight="true"
+            android:button="@null"
+            android:gravity="center"
+            android:paddingStart="17dp"
+            android:paddingEnd="17dp"
+            android:text="编辑"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_14" />
+    </RelativeLayout>
+    <LinearLayout
+        android:id="@+id/ll_cart_locate"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_scrollFlags="scroll|enterAlwaysCollapsed">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:src="@mipmap/gps_icon" />
+
+        <TextView
+            android:id="@+id/tv_cart_locate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="4dp"
+            android:textColor="@color/main_tv_color"
+            android:textSize="16sp"
+            tools:text="信华广场麦迪森电影院二楼" />
+
+        <ImageView
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginLeft="4dp"
+            android:src="@mipmap/cart_locate_more" />
+        <View
+
+            android:layout_marginRight="100dp"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"/>
+
+        <CheckBox
+            android:button="@null"
+            android:id="@+id/cb_edit"
+            android:layout_marginRight="10dp"
+            android:gravity="center_vertical|end"
+            android:textColor="#888E91"
+            android:textSize="14sp"
+            android:text="编辑"
+            android:layout_gravity="end|center_vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+    <RelativeLayout
+        android:background="@drawable/bg_8dp_all_white"
+        android:layout_marginHorizontal="@dimen/dp_8"
+        android:layout_width="match_parent"
+
+        android:layout_height="33dp">
+        <TextView
+            android:id="@+id/ticket_type"
+            android:layout_marginLeft="10dp"
+            android:paddingVertical="2dp"
+            android:paddingHorizontal="2dp"
+            android:layout_centerVertical="true"
+            android:textSize="12sp"
+            android:textColor="@color/white"
+            android:text="通用券"
+            android:background="@drawable/shape_4dp_ticket_red_all"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        <TextView
+            android:layout_marginLeft="@dimen/dp_4"
+            android:layout_centerVertical="true"
+            android:layout_toRightOf="@+id/ticket_type"
+            android:id="@+id/tv_cart_coupon_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="全场满300减50"
+            android:textColor="@color/main_tv_color"
+            android:textSize="12sp" />
+        <TextView
+            android:id="@+id/buy_coupon_cart"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/dp_45"
+            android:layout_alignParentRight="true"
+            android:drawableRight="@mipmap/cart_coupon_more"
+            android:drawablePadding="2dp"
+            android:gravity="center"
+            android:layout_marginRight="8dp"
+            android:text="去凑单"
+            android:visibility="gone"
+            android:textColor="#ED220B"
+            android:textSize="@dimen/sp_12" />
+    </RelativeLayout>
+
+    <include layout="@layout/item_cart_class_one" />
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+
+        android:id="@+id/coordinator_root"
+        android:layout_width="match_parent"
+        android:visibility="gone"
+        android:layout_height="match_parent">
+
+
+        <com.scwang.smartrefresh.layout.SmartRefreshLayout
+            android:id="@+id/ly_pull_refresh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#F6F7FB"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            app:srlReboundDuration="600">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:visibility="gone"
+                android:id="@+id/rv_goods_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/color_f7f7f7"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/fragment_cart_classes" />
+        </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:id="@+id/rl_bot_all_del"
+                android:layout_width="match_parent"
+                android:layout_height="49dp"
+                android:background="@drawable/shape_r5_white_fff_null"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/tv_all_choice_del"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:paddingStart="38dp"
+                    android:paddingEnd="30dp"
+                    android:text="全选"
+                    android:textColor="@color/color_333333"
+                    android:textSize="@dimen/sp_13" />
+
+                <ImageView
+                    android:id="@+id/iv_all_choice_del"
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:src="@mipmap/uncheck_icon" />
+
+                <TextView
+                    android:id="@+id/tv_bot_all_del"
+                    android:layout_width="76dp"
+                    android:layout_height="34dp"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="14dp"
+                    android:background="#FF0787F3"
+                    android:gravity="center"
+                    android:text="删除"
+                    android:textColor="#ffffff"
+                    android:textSize="@dimen/sp_14" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rl_plus_vip_view"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="#ff373737"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/fl_close_vip"
+                    android:layout_width="20dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="4dp"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:onClick="onImageViewClicked">
+
+                    <ImageView
+                        android:id="@+id/iv_close_vip"
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:src="@mipmap/cart_close_vip_icon" />
+
+                </RelativeLayout>
+
+                <ImageView
+                    android:id="@+id/iv_plus_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="8dp"
+                    android:layout_toRightOf="@id/fl_close_vip" />
+
+                <TextView
+                    android:id="@+id/tv_open_plus_vip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:button="@null"
+                    android:drawableRight="@mipmap/cart_open_vip_icon"
+                    android:drawablePadding="2dp"
+                    android:gravity="center"
+                    android:paddingEnd="12dp"
+                    android:text="立即开通"
+                    android:textColor="#ffFFD5BE"
+                    android:textSize="@dimen/sp_12" />
+            </RelativeLayout>
+
+        </LinearLayout>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+</LinearLayout>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="20dp"
+        android:layout_marginLeft="2dp"
+        android:layout_marginRight="2dp">
+
+        <TextView
+            android:id="@+id/tv_new_customer"
+            android:layout_width="51dp"
+            android:layout_height="match_parent"
+            android:layout_marginRight="4dp"
+            android:background="@mipmap/icon_coupons_new_customer"
+            android:gravity="center"
+            android:text="新客立减"
+            android:textColor="#00B14F"
+            android:textSize="10dp"
+            android:visibility="gone" />
+        <com.yijiago.ecstore.platform.search.widget.CouponView
+            android:id="@+id/couponview1"
+            android:layout_width="wrap_content"
+            android:layout_height="17dp"
+            android:layout_below="@+id/tv_title"
+            android:layout_marginRight="@dimen/dp_5"
+            android:layout_toRightOf="@+id/card"
+            android:orientation="horizontal"
+            android:visibility="visible" />
+    </FrameLayout>
+</FrameLayout>

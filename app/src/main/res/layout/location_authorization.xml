@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:background="@drawable/bg_ffffff_r12"
+    android:layout_marginLeft="@dimen/dp_12"
+    android:layout_marginRight="@dimen/dp_12"
+    android:layout_marginTop="8dp"
+    android:visibility="gone"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:paddingLeft="12dp">
+
+    <!-- 第一个水平LinearLayout -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="20dp"
+            android:text="定位失败..."
+            android:textColor="#ff111314"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="72dp"
+            android:layout_height="24dp"
+            android:layout_alignParentRight="true"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/shape_r20_0787f3"
+            android:gravity="center"
+            android:text="重新定位"
+            android:textColor="#ff0787f3"
+            android:textSize="12sp" />
+
+    </RelativeLayout>
+
+</LinearLayout>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <include layout="@layout/qrcode_scan_background_view" />
+
+    <include layout="@layout/qrcode_input_view" />
+
+    <FrameLayout
+        android:id="@+id/navigation_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#7f000000">
+
+        <FrameLayout
+            android:id="@+id/nav"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_48">
+
+            <ImageView
+                android:id="@+id/back"
+                android:layout_width="@dimen/dp_48"
+                android:layout_height="match_parent"
+                android:scaleType="center"
+                android:src="@mipmap/back_icon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="扫一扫"
+                android:visibility="gone"
+                android:textColor="@color/color_white"
+                android:textSize="@dimen/sp_14" />
+
+            <ImageView
+                android:id="@+id/album_select"
+                android:layout_width="@dimen/dp_48"
+                android:layout_height="match_parent"
+                android:layout_gravity="right"
+                android:scaleType="centerInside"
+                android:src="@mipmap/album_selection"/>
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+</RelativeLayout>

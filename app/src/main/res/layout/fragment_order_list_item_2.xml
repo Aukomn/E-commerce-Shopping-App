@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ly_order_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/dp_12"
+    android:background="@color/color_white"
+    android:orientation="vertical"
+    android:paddingBottom="@dimen/dp_12">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/dp_8"
+        android:layout_marginRight="@dimen/dp_8"
+        android:background="@drawable/bg_f8f8f8_r5"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/dp_12">
+
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/rv_goods_cover"
+            android:layout_width="66dp"
+            android:layout_height="66dp"
+            android:background="@color/white"
+            android:orientation="horizontal"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            android:src="@mipmap/app_icon"
+            app:riv_corner_radius="@dimen/dp_5"
+            app:riv_oval="false" />
+
+        <com.yijiago.ecstore.widget.TagTextView
+            android:id="@+id/tv_order_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:layout_toRightOf="@+id/rv_goods_cover"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/color_333333"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:text_color="@color/white"
+            app:text_padding_bottom="@dimen/dp_1"
+            app:text_padding_left="@dimen/dp_5"
+            app:text_padding_right="@dimen/dp_5"
+            app:text_padding_top="@dimen/dp_1"
+            app:text_size="@dimen/sp_9"
+            tools:text="雅戈尔男士man年轻帅气的北欧风格西装服饰北欧风格西装服饰" />
+
+        <TextView
+            android:id="@+id/tv_order_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBottom="@+id/rv_goods_cover"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:layout_toRightOf="@+id/rv_goods_cover"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_12"
+            tools:text="￥6600.00" />
+
+
+        <TextView
+            android:id="@+id/tv_order_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBottom="@+id/rv_goods_cover"
+            android:layout_alignParentRight="true"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:textColor="@color/card_red_color"
+            android:textSize="@dimen/sp_10"
+            tools:text="待自提" />
+
+    </RelativeLayout>
+
+</LinearLayout>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingRight="@dimen/dp_2">
+
+    <TextView
+        android:id="@+id/tv_ticket"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/shape_bg_red_left_co_3"
+        android:paddingLeft="@dimen/dp_2"
+        android:paddingTop="@dimen/dp_1"
+        android:paddingRight="@dimen/dp_2"
+        android:paddingBottom="@dimen/dp_1"
+        android:text="券"
+        android:textColor="@color/white"
+        android:textSize="@dimen/sp_11" />
+
+    <TextView
+        android:id="@+id/tv_discount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/shape_bg_ed220b_right_co_3"
+        android:padding="@dimen/dp_1"
+        android:paddingLeft="@dimen/dp_2"
+        android:paddingRight="@dimen/dp_2"
+        android:paddingBottom="@dimen/dp_1"
+        android:textColor="@color/red"
+        android:textSize="@dimen/sp_11"
+        tools:text="满100元减5元" />
+
+</LinearLayout>

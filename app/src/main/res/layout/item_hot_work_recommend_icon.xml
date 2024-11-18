@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_root"
+    android:layout_width="wrap_content"
+    android:layout_height="@dimen/dp_35"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <!--    <com.makeramen.roundedimageview.RoundedImageView-->
+    <!--        android:id="@+id/iv_goods_cover"-->
+    <!--        android:layout_width="50dp"-->
+    <!--        android:layout_height="50dp"-->
+    <!--        app:riv_border_width="@dimen/dp_1"-->
+    <!--        android:src="@mipmap/app_icon"-->
+    <!--        app:riv_corner_radius="25dp"-->
+    <!--        app:riv_oval="false" />-->
+
+    <!--    <TextView-->
+    <!--        android:id="@+id/tv_name"-->
+    <!--        android:layout_width="wrap_content"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:layout_marginTop="@dimen/dp_8"-->
+    <!--        android:ellipsize="end"-->
+    <!--        android:singleLine="true"-->
+    <!--        android:text="标签标签标签标签标签"-->
+    <!--        android:textColor="@color/color_666666"-->
+    <!--        android:textSize="@dimen/sp_12" />-->
+    <CheckedTextView
+        android:id="@+id/tv_name"
+        tools:text="有机瓜果"
+        android:layout_width="wrap_content"
+        android:layout_height="23dp"
+        android:layout_centerInParent="true"
+        android:layout_marginLeft="@dimen/dp_4"
+        android:background="@drawable/select_category_bg"
+        android:checked="true"
+        android:gravity="center"
+        android:paddingLeft="@dimen/dp_8"
+        android:paddingRight="@dimen/dp_8"
+        android:textAlignment="center"
+        android:textColor="@drawable/select_text_color_0787f3_5c6163"
+        android:textSize="@dimen/sp_12" />
+
+</LinearLayout>
