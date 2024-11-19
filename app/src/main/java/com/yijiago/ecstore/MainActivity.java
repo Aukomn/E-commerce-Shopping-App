@@ -16,6 +16,7 @@ import com.yijiago.ecstore.base.Constant;
 import com.yijiago.ecstore.base.activity.BaseActivity;
 import com.yijiago.ecstore.base.fragment.BaseFragment;
 import com.yijiago.ecstore.event.PayEvent;
+import com.yijiago.ecstore.flutter.FlutterEngineHandler;
 import com.yijiago.ecstore.launcher.LauncherFragment;
 import com.yijiago.ecstore.launcher.PrivacyPolicyFragment;
 import com.yijiago.ecstore.messagecenter.fragment.MessageCenterFragment;
@@ -41,6 +42,8 @@ public class MainActivity extends BaseActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         setTheme(R.style.splashTheme_content);
         super.onCreate(savedInstanceState);
+        FlutterEngineHandler.instance().initFlutterEngine(this);
+        FlutterEngineHandler.instance().initOrderFlutterEngine(this);
         handleIntent(false);
     }
 

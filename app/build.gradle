@@ -2,8 +2,10 @@ apply plugin: 'com.android.application'
 apply plugin: 'com.huawei.agconnect'
 
 android {
-    compileSdkVersion 30
+    compileSdkVersion 34
     buildToolsVersion "30.0.2"
+
+    ndkVersion "21.1.6352462"
 
     defaultConfig {
         applicationId "com.yijiago.ecstore"
@@ -327,5 +329,9 @@ dependencies {
     implementation 'com.baidu.mobstat:mtj-sdk-circle:latest.integration'
 
     implementation(name: 'MobilePayment-v2.1.0', ext: 'aar')
+
+    debugImplementation 'cn.walmart.app:flutter_debug:1.0'
+//    profileImplementation 'cn.walmart.app:flutter_profile:1.0'
+    releaseImplementation 'cn.walmart.app:flutter_release:1.0'
 }
 

@@ -1,17 +1,14 @@
 package com.yijiago.ecstore.order.myorder.fragment;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.TextView;
 
 import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.viewpager.widget.ViewPager;
 
-import com.azhon.appupdate.utils.LogUtil;
-import com.flyco.tablayout.SlidingTabLayout;
 import com.gyf.immersionbar.ImmersionBar;
 import com.yijiago.ecstore.R;
 import com.yijiago.ecstore.base.fragment.BaseFragment;
@@ -19,6 +16,8 @@ import com.yijiago.ecstore.cmsformat.CmsFormatFragment;
 import com.yijiago.ecstore.databinding.FragmentOrderBinding;
 import com.yijiago.ecstore.event.OrderEvent;
 import com.yijiago.ecstore.event.TabBarEvent;
+import com.yijiago.ecstore.flutter.FlutterEngineHandler;
+import com.yijiago.ecstore.flutter.HyperFlutterActivity;
 import com.yijiago.ecstore.login.AccountHelper;
 import com.yijiago.ecstore.order.o2ohome.fragment.HomeCheckoutFragment;
 import com.yijiago.ecstore.platform.MainFragment;
@@ -34,7 +33,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.List;
 
-import butterknife.BindView;
 import butterknife.OnClick;
 import me.yokeyword.fragmentation.ISupportFragment;
 
@@ -141,6 +139,15 @@ public class OrderFragment extends BaseFragment {
             binding.lyTab.setViewPager(binding.vpOrderList, titles);
             binding.lyTab.setCurrentTab(orderType);
 
+        });
+
+        binding.radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
+            if (checkedId == R.id.rbtn_store_order) {
+                FlutterEngineHandler.instance().setOrderStartRoute("/sgo/order?uid=18607558156&mobile=18607558156&token=token&latitude=22.55552594&longitude=114.0333038");
+                Intent intent = new Intent(getActivity(), HyperFlutterActivity.class);
+                intent.putExtra(FlutterEngineHandler.ENGINE_KEY, FlutterEngineHandler.ENGINE_ID_ORDER);
+                startActivity(intent);
+            }
         });
     }
 

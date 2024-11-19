@@ -1,22 +1,17 @@
 package com.yijiago.ecstore.platform;
 
 import android.annotation.SuppressLint;
-import android.app.DownloadManager;
-import android.content.Context;
+import android.content.Intent;
 import android.media.MediaPlayer;
-import android.net.Uri;
 import android.os.Bundle;
-import android.os.Environment;
 import android.util.ArrayMap;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
 
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONArray;
 import com.bumptech.glide.Glide;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.yijiago.ecstore.R;
@@ -26,35 +21,26 @@ import com.yijiago.ecstore.base.network.RetrofitClient;
 import com.yijiago.ecstore.base.network.transform.ResultCodeTransformFunction;
 import com.yijiago.ecstore.bean.model.ShareInfo;
 import com.yijiago.ecstore.category.CategoryFragment;
-import com.yijiago.ecstore.cmsformat.CmsFormatFragment;
-import com.yijiago.ecstore.cmsformat.homepage.CmsHomePageFragment;
 import com.yijiago.ecstore.constant.SysGlobal;
 import com.yijiago.ecstore.event.CartNumberEvent;
 import com.yijiago.ecstore.event.MainTabSelectEvent;
 import com.yijiago.ecstore.event.TabBarEvent;
 import com.yijiago.ecstore.event.UserEvent;
+import com.yijiago.ecstore.flutter.FlutterEngineHandler;
+import com.yijiago.ecstore.flutter.HyperFlutterActivity;
 import com.yijiago.ecstore.login.AccountHelper;
-import com.yijiago.ecstore.messagecenter.fragment.MessageCenterFragment;
 import com.yijiago.ecstore.platform.cart.fragment.CartFragment;
-import com.yijiago.ecstore.platform.cate.bena.CategoryIdBean;
-import com.yijiago.ecstore.platform.cate.fragment.PlatformClassificationFragment;
-import com.yijiago.ecstore.platform.home.bean.HeatMapDataBean;
-import com.yijiago.ecstore.platform.home.bean.RightIcon;
 import com.yijiago.ecstore.platform.home.bean.TemplateVariableBean;
 import com.yijiago.ecstore.platform.home.fragment.PlatformHomeFragment;
 import com.yijiago.ecstore.platform.membercode.fragment.MemberCodeFragment;
 import com.yijiago.ecstore.platform.usercenter.UserCenterFragment;
 import com.yijiago.ecstore.popup.PromptNewPopup;
-import com.yijiago.ecstore.popup.PromptPopup;
-import com.yijiago.ecstore.service.shopdetails.fragment.NewServiceShopPaymentFragment;
 import com.yijiago.ecstore.utils.CacheUtil;
 import com.yijiago.ecstore.utils.JiGuangJumpHelper;
-import com.yijiago.ecstore.utils.ScreenUtil;
 import com.yijiago.ecstore.utils.ShakeHelper;
 import com.yijiago.ecstore.utils.StringUtil;
 import com.yijiago.ecstore.utils.ToMemberCodeUtil;
 import com.yijiago.ecstore.widget.tabBar.TabEntity;
-import com.yijiago.ecstore.widget.tabBar.TabEntityBean;
 import com.yijiago.ecstore.widget.tabBar.TabLayout;
 import com.yijiago.ecstore.widget.tabBar.TabWalmartBean;
 
@@ -165,7 +151,7 @@ public class MainFragment extends BaseFragment {
 
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPage("2", "22", "","")
+                .getPage("2", "22", "", "")
                 //.getReleasePageFooter("2", "zh_CN", "0", "1", "3")
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
@@ -261,6 +247,7 @@ public class MainFragment extends BaseFragment {
                 if (position == TAB_INDEX_MEMBER_CODE) {
 
                     //startPartnerCodePage(false);
+                    startScanBuy();
 
                     return true;
                 } else if (position == TAB_INDEX_DISCOVER) {
@@ -291,6 +278,13 @@ public class MainFragment extends BaseFragment {
                 return super.onTabReselect(position);
             }
         };
+    }
+
+    private void startScanBuy() {
+        FlutterEngineHandler.instance().setSgoStartRoute("/sgo/main?uid=18607558156&mobile=18607558156&token=token&latitude=22.55552594&longitude=114.0333038");
+        Intent intent = new Intent(getActivity(), HyperFlutterActivity.class);
+        intent.putExtra(FlutterEngineHandler.ENGINE_KEY, FlutterEngineHandler.ENGINE_ID_SGO);
+        startActivity(intent);
     }
 
     private void startPartnerCodePage(boolean isPlaySound) {
@@ -375,7 +369,7 @@ public class MainFragment extends BaseFragment {
      * @param count 数量
      */
     private void updateTabViewBadge(int count) {
-        Log.v("dsaaaaa","updateTabViewBadge=="+ count);
+        Log.v("dsaaaaa", "updateTabViewBadge==" + count);
         // 未登录首次加载判断控件是否为空
         if (mTabLayout != null) {
             if (count > 0) {
@@ -461,10 +455,9 @@ public class MainFragment extends BaseFragment {
             updateTabViewBadge(0);
         }
     }*/
-
     public void updateCartCount() {
         if (AccountHelper.getInstance().isLogin()) {
-            Log.v("dsaaaaa","updateCartCount==");
+            Log.v("dsaaaaa", "updateCartCount==");
             Map<String, Object> params = new ArrayMap<>();
             params.put("activityPlatform", 2);
             params.put("businessType", 1);
@@ -477,14 +470,14 @@ public class MainFragment extends BaseFragment {
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(result -> {
-                        Log.v("dsaaaaa","updateCartCount11==");
+                        Log.v("dsaaaaa", "updateCartCount11==");
                         if (result.isSuccess()) {
                             int count = result.getData();
                             AccountHelper.getInstance().getShopcart().setCount(count);
                             updateTabViewBadge(count);
                         }
                     }, throwable -> {
-                        Log.v("dsaaaaa","updateCartCount222==");
+                        Log.v("dsaaaaa", "updateCartCount222==");
                         Log.e("goods", "getCartCount--" + throwable.getMessage());
                     });
         } else {
@@ -501,8 +494,8 @@ public class MainFragment extends BaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLogoutSuccess(UserEvent userEvent) {
         //if (userEvent.getType() == UserEvent.TYPE_LOGOUT ) {
-            // 更新购物车数量
-            updateCartCount();
+        // 更新购物车数量
+        updateCartCount();
         //}
     }
 
