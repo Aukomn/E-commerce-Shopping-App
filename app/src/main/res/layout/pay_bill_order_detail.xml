@@ -316,7 +316,7 @@
                             tools:text="营业时间：22:55 - 22:55"
                             tools:visibility="visible" />
 
-                        <com.yijiago.ecstore.widget.StateButton
+                        <cn.walmart.app.widget.StateButton
                             android:id="@+id/btn_nav"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"

@@ -84,7 +84,7 @@
                 android:textColor="@color/color_333333"
                 android:textSize="@dimen/sp_13" />
 
-            <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+            <cn.walmart.app.widget.recyclerView.NoRecyclerView
                 android:id="@+id/rv_coupons"
                 android:layout_width="match_parent"
                 android:layout_toRightOf="@+id/tv_t"
@@ -142,7 +142,7 @@
                     android:visibility="gone"
                     tools:visibility="visible">
 
-                    <com.yijiago.ecstore.platform.search.widget.CouponView
+                    <cn.walmart.app.platform.search.widget.CouponView
                         android:id="@+id/tv_promotions_offer"
                         android:layout_width="wrap_content"
                         android:layout_height="17dp"
@@ -181,7 +181,7 @@
                     android:visibility="gone"
                     tools:visibility="visible">
 
-                    <com.yijiago.ecstore.platform.search.widget.CouponView
+                    <cn.walmart.app.platform.search.widget.CouponView
                         android:id="@+id/tv_promotions_integral"
                         android:layout_width="wrap_content"
                         android:layout_height="17dp"
@@ -213,7 +213,7 @@
                     tools:visibility="visible">
 
 
-                    <com.yijiago.ecstore.platform.search.widget.CouponView
+                    <cn.walmart.app.platform.search.widget.CouponView
                         android:id="@+id/tv_promotions_special"
                         android:layout_width="wrap_content"
                         android:layout_height="17dp"

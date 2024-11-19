@@ -87,7 +87,7 @@
 
 
 
-    <com.yijiago.ecstore.widget.business.BuyNavView
+    <cn.walmart.app.widget.business.BuyNavView
         android:id="@+id/ly_buy_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

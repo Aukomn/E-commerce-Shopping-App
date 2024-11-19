@@ -24,7 +24,7 @@
 <!--            android:orientation="horizontal"-->
 <!--            tools:itemCount="2"-->
 <!--            tools:listitem="@layout/popup_goods_detail_promotion_tag_item" />-->
-        <com.yijiago.ecstore.platform.search.widget.CouponView
+        <cn.walmart.app.platform.search.widget.CouponView
             android:id="@+id/tv_promotions_offer"
             android:layout_width="wrap_content"
             android:layout_height="17dp"

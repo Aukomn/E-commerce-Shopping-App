@@ -90,7 +90,7 @@
                 android:background="#F0F0F0"
                 android:layout_height="40dp">
 
-                <com.yijiago.ecstore.widget.SeaEditText
+                <cn.walmart.app.widget.SeaEditText
                     android:id="@+id/number_text"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -126,7 +126,7 @@
                 android:id="@+id/password_input_view"
                 android:layout_height="40dp">
 
-                <com.yijiago.ecstore.widget.SeaEditText
+                <cn.walmart.app.widget.SeaEditText
                     android:id="@+id/password_text"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"

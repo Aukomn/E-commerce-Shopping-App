@@ -169,7 +169,7 @@
                 android:layout_height="wrap_content"/>
         </LinearLayout>
 
-        <com.yijiago.ecstore.widget.business.BuyWidgetCart
+        <cn.walmart.app.widget.business.BuyWidgetCart
             android:id="@+id/ly_buy_widget"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/dp_24"

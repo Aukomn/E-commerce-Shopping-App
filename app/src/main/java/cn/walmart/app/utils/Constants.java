@@ -1,0 +1,9 @@
+package cn.walmart.app.utils;
+
+public class Constants {
+    public static final String TUAN_ZHANG_ID = "tuanzhang_id";
+    public static final String TUAN_ZHANG_NAME = "tuanzhang_name";
+    //店铺营业状态
+    public static final String SHOP_STATE = "shop_state";
+    public static final String TUAN_ZHANG_ZITI_ID = "ziti_id";
+}

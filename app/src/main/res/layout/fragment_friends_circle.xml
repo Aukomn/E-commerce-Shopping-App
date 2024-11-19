@@ -30,7 +30,7 @@
 
     </RelativeLayout>
 
-    <com.yijiago.ecstore.widget.tabBar.ScrollerTabLayout
+    <cn.walmart.app.widget.tabBar.ScrollerTabLayout
         android:id="@+id/ly_tab_bar"
         android:layout_width="match_parent"
         android:layout_height="40dp"

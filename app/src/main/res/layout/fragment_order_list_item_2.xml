@@ -32,7 +32,7 @@
             app:riv_corner_radius="@dimen/dp_5"
             app:riv_oval="false" />
 
-        <com.yijiago.ecstore.widget.TagTextView
+        <cn.walmart.app.widget.TagTextView
             android:id="@+id/tv_order_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

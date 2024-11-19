@@ -8,7 +8,7 @@
     app:cardElevation="@dimen/dp_0"
     tools:showIn="@layout/fragment_order_list">
 
-    <com.yijiago.ecstore.widget.RatioImageView
+    <cn.walmart.app.widget.RatioImageView
         android:id="@+id/iv_picture"
         android:layout_width="@dimen/dp_80"
         android:layout_height="80dp"

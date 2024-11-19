@@ -42,7 +42,7 @@
                         android:padding="@dimen/dp_8"
                         android:src="@mipmap/ic_message" />
 
-                    <com.yijiago.ecstore.widget.BadgeValueTextView
+                    <cn.walmart.app.widget.BadgeValueTextView
                         android:id="@+id/tv_message_badge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -567,7 +567,7 @@
                                     android:padding="@dimen/dp_5"
                                     android:src="@mipmap/icon_card" />
 
-                                <com.yijiago.ecstore.widget.BadgeValueTextView
+                                <cn.walmart.app.widget.BadgeValueTextView
                                     android:id="@+id/card_count"
                                     style="@style/badge_value"
                                     android:layout_width="wrap_content"
@@ -720,7 +720,7 @@
                                 android:textColor="@color/color_333333"
                                 android:textSize="@dimen/sp_12" />
 
-                            <com.yijiago.ecstore.widget.BadgeValueTextView
+                            <cn.walmart.app.widget.BadgeValueTextView
                                 android:id="@+id/tv_pre_payment_badge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -764,7 +764,7 @@
                                 android:textColor="@color/color_333333"
                                 android:textSize="@dimen/sp_12" />
 
-                            <com.yijiago.ecstore.widget.BadgeValueTextView
+                            <cn.walmart.app.widget.BadgeValueTextView
                                 android:id="@+id/tv_pre_receive_badge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -808,7 +808,7 @@
                                 android:textColor="@color/color_333333"
                                 android:textSize="@dimen/sp_12" />
 
-                            <com.yijiago.ecstore.widget.BadgeValueTextView
+                            <cn.walmart.app.widget.BadgeValueTextView
                                 android:id="@+id/tv_distribution_badge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -851,7 +851,7 @@
                                 android:textColor="@color/color_333333"
                                 android:textSize="@dimen/sp_12" />
 
-                            <com.yijiago.ecstore.widget.BadgeValueTextView
+                            <cn.walmart.app.widget.BadgeValueTextView
                                 android:id="@+id/tv_pre_comment_badge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -894,7 +894,7 @@
                                 android:textColor="@color/color_333333"
                                 android:textSize="@dimen/sp_12" />
 
-                            <com.yijiago.ecstore.widget.BadgeValueTextView
+                            <cn.walmart.app.widget.BadgeValueTextView
                                 android:id="@+id/tv_refund_after_sales_badge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -998,7 +998,7 @@
                                 android:textColor="@color/color_333333"
                                 android:textSize="@dimen/sp_12" />
 
-                            <com.yijiago.ecstore.widget.BadgeValueTextView
+                            <cn.walmart.app.widget.BadgeValueTextView
                                 android:id="@+id/group_tv_pre_payment_badge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -1042,7 +1042,7 @@
                                 android:textColor="@color/color_333333"
                                 android:textSize="@dimen/sp_12" />
 
-                            <com.yijiago.ecstore.widget.BadgeValueTextView
+                            <cn.walmart.app.widget.BadgeValueTextView
                                 android:id="@+id/group_tv_pre_receive_badge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -1086,7 +1086,7 @@
                                 android:textColor="@color/color_333333"
                                 android:textSize="@dimen/sp_12" />
 
-                            <com.yijiago.ecstore.widget.BadgeValueTextView
+                            <cn.walmart.app.widget.BadgeValueTextView
                                 android:id="@+id/group_tv_distribution_badge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -1129,7 +1129,7 @@
                                 android:textColor="@color/color_333333"
                                 android:textSize="@dimen/sp_12" />
 
-                            <com.yijiago.ecstore.widget.BadgeValueTextView
+                            <cn.walmart.app.widget.BadgeValueTextView
                                 android:id="@+id/group_tv_pre_comment_badge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -1172,7 +1172,7 @@
                                 android:textColor="@color/color_333333"
                                 android:textSize="@dimen/sp_12" />
 
-                            <com.yijiago.ecstore.widget.BadgeValueTextView
+                            <cn.walmart.app.widget.BadgeValueTextView
                                 android:id="@+id/group_tv_refund_after_sales_badge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -1450,7 +1450,7 @@
                         android:layout_height="wrap_content"
                         android:descendantFocusability="blocksDescendants">
 
-                        <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+                        <cn.walmart.app.widget.recyclerView.NoRecyclerView
                             android:id="@+id/team_leader_tools_rv"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -1533,7 +1533,7 @@
                         android:layout_height="wrap_content"
                         android:descendantFocusability="blocksDescendants">
 
-                        <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+                        <cn.walmart.app.widget.recyclerView.NoRecyclerView
                             android:id="@+id/service_navigation_rv"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"

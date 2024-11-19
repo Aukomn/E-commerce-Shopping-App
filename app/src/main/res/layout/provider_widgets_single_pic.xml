@@ -31,7 +31,7 @@
         tools:itemCount="2"
         tools:listitem="@layout/provider_widgets_single_pic_big" />
 
-    <com.yijiago.ecstore.utils.DrawableCenterTextView
+    <cn.walmart.app.utils.DrawableCenterTextView
         android:id="@+id/load_tips"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

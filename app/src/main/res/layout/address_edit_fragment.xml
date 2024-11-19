@@ -443,7 +443,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/save_btn"
         android:layout_width="match_parent"
         android:layout_height="48dp"
@@ -465,7 +465,7 @@
         app:unableBackgroundColor="#B5DBFB"
         app:unableTextColor="@color/color_white" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/delete_btn"
         android:layout_width="match_parent"
         android:layout_height="48dp"

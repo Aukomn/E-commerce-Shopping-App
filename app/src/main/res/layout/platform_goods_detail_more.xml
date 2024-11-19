@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.yijiago.ecstore.platform.goods.fragment.GoodsDetailMoreFragment xmlns:android="http://schemas.android.com/apk/res/android"
+<cn.walmart.app.platform.goods.fragment.GoodsDetailMoreFragment xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/goods_detail_more"
@@ -48,7 +48,7 @@
         android:background="@color/color_f7f7f7"
         app:srlHeaderHeight="@dimen/dp_48">
 
-        <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+        <cn.walmart.app.widget.recyclerView.NoRecyclerView
             android:id="@+id/ly_detail_more_pager"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -60,5 +60,5 @@
 
     </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 
-</com.yijiago.ecstore.platform.goods.fragment.GoodsDetailMoreFragment>
+</cn.walmart.app.platform.goods.fragment.GoodsDetailMoreFragment>
 

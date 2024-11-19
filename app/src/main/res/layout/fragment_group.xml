@@ -12,7 +12,7 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <com.yijiago.ecstore.widget.tabBar.TabLayout
+    <cn.walmart.app.widget.tabBar.TabLayout
         android:id="@+id/ly_shop_home_tabs"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_56"

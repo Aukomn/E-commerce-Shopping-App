@@ -65,7 +65,7 @@
             android:textColor="@color/color_333333"
             android:textSize="14sp" />
 
-        <com.yijiago.ecstore.order.comment.widget.GoodsCommentAddScoreView
+        <cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView
             android:id="@+id/score"
             android:layout_width="wrap_content"
             android:layout_height="30dp"

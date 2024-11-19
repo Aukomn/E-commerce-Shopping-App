@@ -47,7 +47,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/refuse"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
@@ -79,7 +79,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/agree"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"

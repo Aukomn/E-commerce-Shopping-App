@@ -38,7 +38,7 @@
             android:textSize="@dimen/sp_16"
             tools:text="COCO小店" />
 
-        <com.yijiago.ecstore.widget.StateButton
+        <cn.walmart.app.widget.StateButton
             android:id="@+id/tv_look_at_shop"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

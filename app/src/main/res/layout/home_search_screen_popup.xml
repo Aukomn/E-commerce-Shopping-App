@@ -15,7 +15,7 @@
         android:background="@drawable/bg_arrival_shop_bottom"
         android:orientation="vertical">
 
-        <com.yijiago.ecstore.widget.view.MaxHeightRecyclerView
+        <cn.walmart.app.widget.view.MaxHeightRecyclerView
             android:id="@+id/recycler"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

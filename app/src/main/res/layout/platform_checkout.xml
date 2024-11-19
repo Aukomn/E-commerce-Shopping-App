@@ -48,7 +48,7 @@
 
             <include layout="@layout/platform_checkout_sum" />
 
-            <com.yijiago.ecstore.order.layout.ImportPersonAgreeLayout
+            <cn.walmart.app.order.layout.ImportPersonAgreeLayout
                 android:id="@+id/ipal_agree"
                 android:layout_width="match_parent"
                 android:layout_marginTop="-8dp"
@@ -58,7 +58,7 @@
 
     </androidx.core.widget.NestedScrollView>
 
-    <com.yijiago.ecstore.order.layout.BottomSubmitLayout
+    <cn.walmart.app.order.layout.BottomSubmitLayout
         android:id="@+id/bsl_submit"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_56"

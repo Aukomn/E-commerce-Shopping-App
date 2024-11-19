@@ -19,7 +19,7 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
--keep class !com.yijiago.ecstore.**,** {*;}
+-keep class !cn.walmart.app.**,** {*;}
 #bugly
 -dontwarn com.tencent.bugly.**
 -keep public class com.tencent.bugly.**{*;}
@@ -210,7 +210,7 @@ public static final android.os.Parcelable$Creator *;
 -keep class sun.misc.Unsafe { *; }
 -keep class com.idea.fifaalarmclock.entity.***
 -keep class com.google.gson.stream.** { *; }
--keep class com.yijiago.ecstore.bean.** { *; }
+-keep class cn.walmart.app.bean.** { *; }
 
 
 #OkHttp3
@@ -240,6 +240,6 @@ public static final android.os.Parcelable$Creator *;
  -keep class com.bumptech.glide.**{*;}
 
  #bean
- -keep class com.yijiago.ecstore.**.bean.** { *; }
- -keep class com.yijiago.ecstore.**.**.bean.** { *; }
- -keep class com.yijiago.ecstore.widget.tabBar.**{*;}
+ -keep class cn.walmart.app.**.bean.** { *; }
+ -keep class cn.walmart.app.**.**.bean.** { *; }
+ -keep class cn.walmart.app.widget.tabBar.**{*;}

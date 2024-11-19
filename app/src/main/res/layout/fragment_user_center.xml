@@ -52,7 +52,7 @@
                     android:padding="@dimen/dp_8"
                     android:src="@mipmap/iv_message_black" />
 
-                <com.yijiago.ecstore.widget.BadgeValueTextView
+                <cn.walmart.app.widget.BadgeValueTextView
                     android:id="@+id/tv_message_badge_a"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

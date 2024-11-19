@@ -39,7 +39,7 @@
         android:layout_height="45dp"
         android:layout_below="@id/ly_title_bar" />
 
-    <com.yijiago.ecstore.widget.listview.StickListView
+    <cn.walmart.app.widget.listview.StickListView
         android:id="@+id/list_view"
         style="@style/listview"
         android:layout_width="match_parent"

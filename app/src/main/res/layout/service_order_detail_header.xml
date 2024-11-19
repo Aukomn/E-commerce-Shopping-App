@@ -26,7 +26,7 @@
             android:paddingTop="@dimen/dp_6"
             android:paddingBottom="@dimen/dp_6">
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/shop_type"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

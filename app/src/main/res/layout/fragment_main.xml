@@ -25,7 +25,7 @@
             android:layout_height="wrap_content"
             android:scaleType="fitXY" />
 
-        <com.yijiago.ecstore.widget.tabBar.TabLayout
+        <cn.walmart.app.widget.tabBar.TabLayout
             android:id="@+id/ly_main_tabs"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

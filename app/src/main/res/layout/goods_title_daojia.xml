@@ -128,7 +128,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content">
 
-            <com.yijiago.ecstore.widget.business.BuyWidget
+            <cn.walmart.app.widget.business.BuyWidget
                 android:id="@+id/ly_buy_widget"
                 android:gravity="center"
                 android:layout_width="wrap_content"

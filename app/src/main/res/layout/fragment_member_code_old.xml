@@ -470,7 +470,7 @@
                                 android:textColor="@color/color_666666"
                                 android:textSize="12sp" />
 
-                            <com.yijiago.ecstore.widget.BadgeValueTextView
+                            <cn.walmart.app.widget.BadgeValueTextView
                                 android:id="@+id/coupones_count"
                                 style="@style/badge_value"
                                 android:layout_width="wrap_content"
@@ -499,7 +499,7 @@
                                 android:textColor="@color/color_666666"
                                 android:textSize="12sp" />
 
-                            <com.yijiago.ecstore.widget.BadgeValueTextView
+                            <cn.walmart.app.widget.BadgeValueTextView
                                 android:id="@+id/card_count"
                                 style="@style/badge_value"
                                 android:layout_width="wrap_content"

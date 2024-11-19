@@ -14,7 +14,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <com.yijiago.ecstore.widget.RatioImageView
+        <cn.walmart.app.widget.RatioImageView
             android:id="@+id/iv_picture"
             android:layout_width="@dimen/dp_80"
             android:layout_height="@dimen/dp_80"
@@ -82,7 +82,7 @@
                 </LinearLayout>
 
 
-                <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+                <cn.walmart.app.widget.recyclerView.NoRecyclerView
                     android:id="@+id/rv_consume_promise_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

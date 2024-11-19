@@ -77,7 +77,7 @@
                 android:textSize="13sp" />
         </LinearLayout>
 
-        <com.yijiago.ecstore.widget.business.BuyWidget
+        <cn.walmart.app.widget.business.BuyWidget
             android:id="@+id/ly_buy_widget"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/dp_24"

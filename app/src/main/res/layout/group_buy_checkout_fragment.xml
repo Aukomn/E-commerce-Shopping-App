@@ -154,7 +154,7 @@
 
             </LinearLayout>
 
-            <com.yijiago.ecstore.order.layout.ReceiverAddressLayout
+            <cn.walmart.app.order.layout.ReceiverAddressLayout
                 android:id="@+id/ral_address_info"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
@@ -179,27 +179,27 @@
                 android:paddingRight="7dp"
                 android:showDividers="middle">
 
-                <com.yijiago.ecstore.order.layout.GoodsTotalLayout
+                <cn.walmart.app.order.layout.GoodsTotalLayout
                     android:id="@+id/gtl_goods_total"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
-                <com.yijiago.ecstore.order.layout.FreightFeeTotalLayout
+                <cn.walmart.app.order.layout.FreightFeeTotalLayout
                     android:id="@+id/fftl_freight"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
-                <com.yijiago.ecstore.order.layout.CouponLayout
+                <cn.walmart.app.order.layout.CouponLayout
                     android:id="@+id/cl_coupon"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
-                <com.yijiago.ecstore.order.layout.PromotionLayout
+                <cn.walmart.app.order.layout.PromotionLayout
                     android:id="@+id/pl_promotion"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
-                <com.yijiago.ecstore.order.layout.NewComersLayout
+                <cn.walmart.app.order.layout.NewComersLayout
                     android:id="@+id/ncl_new_comers"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
@@ -213,7 +213,7 @@
                 android:paddingLeft="7dp"
                 android:paddingRight="7dp">
 
-                <com.yijiago.ecstore.order.layout.InvoiceLayout
+                <cn.walmart.app.order.layout.InvoiceLayout
                     android:id="@+id/il_invoice"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
@@ -221,7 +221,7 @@
             </LinearLayout>
 
             <!--进口协议-->
-            <com.yijiago.ecstore.order.layout.ImportPersonAgreeLayout
+            <cn.walmart.app.order.layout.ImportPersonAgreeLayout
                 android:id="@+id/ipal_agree"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -273,7 +273,7 @@
 
     </LinearLayout>
 
-    <com.yijiago.ecstore.order.layout.BottomSubmitLayout
+    <cn.walmart.app.order.layout.BottomSubmitLayout
         android:id="@+id/bsl_submit"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_56"

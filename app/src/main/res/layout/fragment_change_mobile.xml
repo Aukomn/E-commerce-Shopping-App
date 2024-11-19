@@ -51,7 +51,7 @@
 
     </FrameLayout>
 
-    <com.yijiago.ecstore.widget.SeaEditText
+    <cn.walmart.app.widget.SeaEditText
         android:id="@+id/et_mobile"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

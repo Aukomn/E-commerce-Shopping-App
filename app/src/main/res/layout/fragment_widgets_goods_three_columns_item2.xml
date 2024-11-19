@@ -84,7 +84,7 @@
                     android:visibility="gone"
                     tools:visibility="visible" />
 
-                <com.yijiago.ecstore.widget.CircularCoverView
+                <cn.walmart.app.widget.CircularCoverView
                     android:id="@+id/tv_failure_state_bg"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"

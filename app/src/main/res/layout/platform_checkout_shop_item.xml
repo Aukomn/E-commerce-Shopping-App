@@ -158,7 +158,7 @@
                     tools:visibility="visible"
                     android:orientation="horizontal">
 
-                    <com.yijiago.ecstore.widget.StateButton
+                    <cn.walmart.app.widget.StateButton
                         android:id="@+id/rb_delivery_express"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -176,7 +176,7 @@
                         app:normalTextColor="#FF2942"
                         app:radius="@dimen/dp_16"/>
 
-                    <com.yijiago.ecstore.widget.StateButton
+                    <cn.walmart.app.widget.StateButton
                         android:id="@+id/rb_delivery_freedom"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -304,12 +304,12 @@
                 android:visibility="gone"
                 tools:visibility="visible" />
 
-            <com.yijiago.ecstore.order.layout.FreightFeeLayout
+            <cn.walmart.app.order.layout.FreightFeeLayout
                 android:id="@+id/ffl_freight"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
 
-            <com.yijiago.ecstore.order.layout.RemarkLayout
+            <cn.walmart.app.order.layout.RemarkLayout
                 android:id="@+id/rl_remark"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>

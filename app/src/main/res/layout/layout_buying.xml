@@ -105,7 +105,7 @@
 
                 </LinearLayout>
 
-                <com.yijiago.ecstore.widget.BadgeValueTextView
+                <cn.walmart.app.widget.BadgeValueTextView
                     android:id="@+id/tv_cart_badge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -132,7 +132,7 @@
                 android:animateLayoutChanges="true"
                 android:orientation="horizontal">
 
-                <com.yijiago.ecstore.widget.StateButton
+                <cn.walmart.app.widget.StateButton
                     android:id="@+id/btn_add_cart"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
@@ -146,7 +146,7 @@
                     app:normalTextColor="@color/color_white"
                     tools:visibility="visible" />
 
-                <com.yijiago.ecstore.widget.StateButton
+                <cn.walmart.app.widget.StateButton
                     android:id="@+id/btn_buying_now"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
@@ -178,7 +178,7 @@
                         android:textColor="@color/color_white"
                         android:textSize="@dimen/sp_13" />
 
-                    <com.yijiago.ecstore.widget.timber.TimerWidget
+                    <cn.walmart.app.widget.timber.TimerWidget
                         android:id="@+id/ly_active_timer"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -214,7 +214,7 @@
 
             </LinearLayout>
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/btn_sold_out"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"

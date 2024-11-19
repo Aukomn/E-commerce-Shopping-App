@@ -162,7 +162,7 @@
                 android:textSize="12sp"
                 tools:text="距结束时间还剩" />
 
-            <com.yijiago.ecstore.widget.timber.TimerWidget
+            <cn.walmart.app.widget.timber.TimerWidget
                 android:id="@+id/tw_time_active_timer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -194,7 +194,7 @@
                 app:timeTextSize="@dimen/sp_11" />
         </LinearLayout>
 
-        <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+        <cn.walmart.app.widget.recyclerView.NoRecyclerView
             android:id="@+id/rv_list_one"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

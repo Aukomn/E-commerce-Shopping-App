@@ -24,7 +24,7 @@
         android:layout_centerInParent="true"
         tools:src="@drawable/image_placeholder" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/tv_start_video"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/dp_20"

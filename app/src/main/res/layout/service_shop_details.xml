@@ -71,7 +71,7 @@
                 tools:itemCount="1"
                 tools:listitem="@layout/home_detail_ticket_container" />
 
-            <com.yijiago.ecstore.widget.recyclerView.itemdecoration.sticky.StickyHeadContainer
+            <cn.walmart.app.widget.recyclerView.itemdecoration.sticky.StickyHeadContainer
                 android:id="@+id/ly_sticky"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -88,7 +88,7 @@
 
                 </LinearLayout>
 
-            </com.yijiago.ecstore.widget.recyclerView.itemdecoration.sticky.StickyHeadContainer>
+            </cn.walmart.app.widget.recyclerView.itemdecoration.sticky.StickyHeadContainer>
 
         </RelativeLayout>
 

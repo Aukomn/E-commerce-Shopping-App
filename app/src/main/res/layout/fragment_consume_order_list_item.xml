@@ -80,7 +80,7 @@
                     android:textSize="@dimen/sp_13"
                     tools:text="廖记小味鲜（快乐城店）" />
 
-                <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+                <cn.walmart.app.widget.recyclerView.NoRecyclerView
                     android:id="@+id/rv_promise_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -186,7 +186,7 @@
             android:visibility="gone"
             tools:visibility="visible" />
 
-        <com.yijiago.ecstore.widget.timber.TimerWidget
+        <cn.walmart.app.widget.timber.TimerWidget
             android:id="@+id/ly_payment_timeout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

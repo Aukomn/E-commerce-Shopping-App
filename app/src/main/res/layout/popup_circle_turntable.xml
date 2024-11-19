@@ -34,7 +34,7 @@
         android:background="@color/transparent"
         android:layout_below="@id/iv_poster">
 
-        <com.yijiago.ecstore.activities.view.LuckyPanView
+        <cn.walmart.app.activities.view.LuckyPanView
             android:id="@+id/surface_pan"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

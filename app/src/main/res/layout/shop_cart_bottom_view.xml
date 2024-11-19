@@ -158,7 +158,7 @@
         android:layout_marginTop="@dimen/dp_10"
         android:src="@mipmap/ic_markets_cart_empty_new" />
 
-    <com.yijiago.ecstore.widget.BadgeValueTextView
+    <cn.walmart.app.widget.BadgeValueTextView
         android:id="@+id/count"
         style="@style/badge_value"
         android:layout_width="wrap_content"

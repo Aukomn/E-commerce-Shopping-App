@@ -48,7 +48,7 @@
 
         </RelativeLayout>
 
-        <com.yijiago.ecstore.widget.SeaEditText
+        <cn.walmart.app.widget.SeaEditText
             android:id="@+id/edt_order_num"
             android:layout_width="match_parent"
             android:layout_height="39dp"
@@ -70,7 +70,7 @@
             android:textSize="14sp"
             app:clear_icon="@mipmap/clear_btn" />
 
-        <com.yijiago.ecstore.widget.SeaEditText
+        <cn.walmart.app.widget.SeaEditText
             android:id="@+id/edt_phone_num"
             android:layout_width="match_parent"
             android:layout_height="40dp"
@@ -189,7 +189,7 @@
                 app:max_select_range="-1"
                 app:min_select_range="-1"
                 app:min_year="2004"
-                app:month_view="com.yijiago.ecstore.widget.canlendar.CustomRangeMonthView"
+                app:month_view="cn.walmart.app.widget.canlendar.CustomRangeMonthView"
                 app:month_view_show_mode="mode_fix"
                 app:other_month_text_color="#e1e1e1"
                 app:scheme_text="假"
@@ -200,7 +200,7 @@
                 app:selected_theme_color="#FF4050"
                 app:week_background="#fff"
                 app:week_text_color="#111"
-                app:week_view="com.yijiago.ecstore.widget.canlendar.CustomRangeWeekView"
+                app:week_view="cn.walmart.app.widget.canlendar.CustomRangeWeekView"
                 app:year_view_day_text_color="#333333"
                 app:year_view_day_text_size="9sp"
                 app:year_view_month_text_color="#ff0000"

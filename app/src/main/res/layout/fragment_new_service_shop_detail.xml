@@ -275,7 +275,7 @@
                                     android:visibility="gone"
                                     tools:visibility="visible">
 
-                                    <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+                                    <cn.walmart.app.widget.recyclerView.NoRecyclerView
                                         android:id="@+id/rv_coupons"
                                         android:layout_width="0dp"
                                         android:layout_height="wrap_content"

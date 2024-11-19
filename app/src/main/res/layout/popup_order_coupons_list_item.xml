@@ -43,7 +43,7 @@
                     android:textStyle="bold"
                     android:visibility="gone" />
 
-                <com.yijiago.ecstore.widget.TagTextView
+                <cn.walmart.app.widget.TagTextView
                     android:id="@+id/tv_coupons_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -174,7 +174,7 @@
                     android:visibility="gone"
                     tools:visibility="visible"/>
 
-                <com.yijiago.ecstore.widget.StateButton
+                <cn.walmart.app.widget.StateButton
                     android:id="@+id/btn_coupons_state"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

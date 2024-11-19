@@ -1,0 +1,45 @@
+package cn.walmart.app.bean;
+
+import org.json.JSONObject;
+
+public class JsRO {
+
+    public static final String TYPE_PAYMENT = "pay";
+    public static final String TYPE_BROWSER = "browser";
+    public static final String TYPE_BACK = "goback";
+    public static final String TYPE_HIDE = "title";
+    public static final String TYPE_GO_MY_COUPON= "goMyCoupon";
+    public static final String TYPE_CASH_COUPON= "cashCouponRecharge";
+    public static final String TYPE_GO_DETAILS= "goDetails";
+    public static final String TYPE_PHONE_INFO= "phoneInfo";
+    public static final String TYPE_ENTRY_TERMS= "entryTerms";
+
+    public static final String TYPE_MEMBER_CODE= "memberCode";
+
+    public static final String TYPE_SHARE_FRIEND= "shareFriend";
+
+    private String type;
+    private String data;
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public JSONObject getData() {
+        try {
+            return new JSONObject(data);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return new JSONObject();
+    }
+
+    public void setData(String data) {
+        this.data = data;
+    }
+
+}

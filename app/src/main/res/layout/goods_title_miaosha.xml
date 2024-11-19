@@ -63,7 +63,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
 
-        <com.yijiago.ecstore.widget.timber.TimerWidget
+        <cn.walmart.app.widget.timber.TimerWidget
             android:id="@+id/ly_active_timer"
             android:layout_alignParentRight="true"
             android:layout_marginRight="12dp"

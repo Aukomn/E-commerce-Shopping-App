@@ -83,7 +83,7 @@
                         android:visibility="invisible"
                         tools:text="￥ 139.00" />
 
-                    <com.yijiago.ecstore.widget.business.BuyWidget
+                    <cn.walmart.app.widget.business.BuyWidget
                         android:id="@+id/ly_buy_widget"
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/dp_24"
@@ -106,7 +106,7 @@
 
     </LinearLayout>
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/tv_limit"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

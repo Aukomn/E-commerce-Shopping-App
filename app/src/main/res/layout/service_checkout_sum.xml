@@ -9,7 +9,7 @@
     android:showDividers="middle">
 
     <!--商品总额-->
-    <com.yijiago.ecstore.order.layout.GoodsTotalLayout
+    <cn.walmart.app.order.layout.GoodsTotalLayout
         android:id="@+id/gtl_goods_total"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -17,7 +17,7 @@
         android:layout_marginRight="7dp"/>
 
     <!--优惠券-->
-    <com.yijiago.ecstore.order.layout.CouponLayout
+    <cn.walmart.app.order.layout.CouponLayout
         android:id="@+id/cl_coupon"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -25,7 +25,7 @@
         android:layout_marginRight="7dp" />
 
     <!--促销优惠-->
-    <com.yijiago.ecstore.order.layout.PromotionLayout
+    <cn.walmart.app.order.layout.PromotionLayout
         android:id="@+id/pl_promotion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -33,7 +33,7 @@
         android:layout_marginRight="7dp" />
 
     <!--新人立减-->
-    <com.yijiago.ecstore.order.layout.NewComersLayout
+    <cn.walmart.app.order.layout.NewComersLayout
         android:id="@+id/ncl_new_comers"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

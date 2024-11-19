@@ -203,7 +203,7 @@
                     android:layout_marginLeft="@dimen/dp_30"
                     android:layout_marginTop="@dimen/dp_8">
 
-                    <com.yijiago.ecstore.widget.SeaEditText
+                    <cn.walmart.app.widget.SeaEditText
                         android:id="@+id/user_mobile"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -285,7 +285,7 @@
                         android:layout_marginBottom="@dimen/dp_8"
                         android:background="@drawable/bg_ff4050_recharge_custom_bg">
 
-                        <com.yijiago.ecstore.widget.SeaEditText
+                        <cn.walmart.app.widget.SeaEditText
                             android:id="@+id/user_custom_amount"
                             android:layout_width="wrap_content"
                             android:layout_height="match_parent"
@@ -365,7 +365,7 @@
                 android:paddingLeft="15dp"
                 android:paddingRight="15dp">
 
-                <com.yijiago.ecstore.widget.StateButton
+                <cn.walmart.app.widget.StateButton
                     android:id="@+id/recharge_btn"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
