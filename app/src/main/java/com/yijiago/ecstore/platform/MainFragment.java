@@ -53,8 +53,10 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import butterknife.BindView;
+import io.flutter.embedding.android.FlutterActivity;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -281,10 +283,9 @@ public class MainFragment extends BaseFragment {
     }
 
     private void startScanBuy() {
-        FlutterEngineHandler.instance().setSgoStartRoute("/sgo/main?uid=18607558156&mobile=18607558156&token=token&latitude=22.55552594&longitude=114.0333038");
-        Intent intent = new Intent(getActivity(), HyperFlutterActivity.class);
-        intent.putExtra(FlutterEngineHandler.KEY_ENGINE, FlutterEngineHandler.ENGINE_ID_SGO);
-        intent.putExtra(FlutterEngineHandler.KEY_ENTRY, FlutterEngineHandler.ENTRY_SGO);
+        Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_SGO).build(Objects.requireNonNull(getActivity()));
+//        Intent intent = new Intent(getActivity(), HyperFlutterActivity.class);
+//        intent.putExtra(FlutterEngineHandler.KEY_ENGINE, FlutterEngineHandler.ENGINE_ID_SGO);
         startActivity(intent);
     }
 

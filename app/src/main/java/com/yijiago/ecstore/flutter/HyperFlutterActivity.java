@@ -11,12 +11,9 @@ import androidx.annotation.Nullable;
 import com.chinapay.mobilepayment.global.ResultInfo;
 import com.chinapay.mobilepayment.utils.Utils;
 
-import java.util.Objects;
-
 import cn.walmart.flutter.plugin_chinapay.ChinaPayPlugin;
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
-import io.flutter.embedding.engine.dart.DartExecutor;
 
 /**
  * @author j0d0pdy
@@ -47,17 +44,10 @@ public class HyperFlutterActivity extends FlutterActivity {
         }
     }
 
-    @Nullable
-    @Override
-    public FlutterEngine provideFlutterEngine(@NonNull Context context) {
-        String engineId = getIntent().getStringExtra(FlutterEngineHandler.KEY_ENGINE);
-        return FlutterEngineHandler.instance().getEngine(engineId);
-    }
-
-    @Override
-    public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
-        super.configureFlutterEngine(flutterEngine);
-        flutterEngine.getDartExecutor().executeDartEntrypoint(new DartExecutor.DartEntrypoint(getAppBundlePath(),
-                Objects.requireNonNull(getIntent().getStringExtra(FlutterEngineHandler.KEY_ENTRY))));
-    }
+//    @Nullable
+//    @Override
+//    public FlutterEngine provideFlutterEngine(@NonNull Context context) {
+//        String engineId = getIntent().getStringExtra(FlutterEngineHandler.KEY_ENGINE);
+//        return FlutterEngineHandler.instance().getEngine(engineId);
+//    }
 }

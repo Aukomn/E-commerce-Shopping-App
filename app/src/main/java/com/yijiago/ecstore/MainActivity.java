@@ -19,16 +19,13 @@ import com.yijiago.ecstore.event.PayEvent;
 import com.yijiago.ecstore.flutter.FlutterEngineHandler;
 import com.yijiago.ecstore.launcher.LauncherFragment;
 import com.yijiago.ecstore.launcher.PrivacyPolicyFragment;
-import com.yijiago.ecstore.messagecenter.fragment.MessageCenterFragment;
 import com.yijiago.ecstore.utils.CacheUtil;
 import com.yijiago.ecstore.utils.JiGuangJumpHelper;
-import com.yijiago.ecstore.utils.ToastUtil;
 
 import org.greenrobot.eventbus.EventBus;
 
 import cn.jpush.android.api.JPushInterface;
 import me.yokeyword.fragmentation.ISupportFragment;
-import me.yokeyword.fragmentation.SupportFragment;
 
 /**
  * @author : LiChao
@@ -42,8 +39,7 @@ public class MainActivity extends BaseActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         setTheme(R.style.splashTheme_content);
         super.onCreate(savedInstanceState);
-        FlutterEngineHandler.instance().initFlutterEngine(this);
-        FlutterEngineHandler.instance().initOrderFlutterEngine(this);
+        FlutterEngineHandler.instance().init(this);
         handleIntent(false);
     }
 
@@ -62,7 +58,7 @@ public class MainActivity extends BaseActivity {
 //        loadRootFragment(R.id.ly_container, new LauncherFragment());
         /*String registrationID = JPushInterface.getRegistrationID(this);
         Log.d("极光推送registrationID", registrationID);*/
-        JPushInterface.setBadgeNumber(this,0);
+        JPushInterface.setBadgeNumber(this, 0);
         // 只有在测试环境才打开bugly
         if (BuildConfig.DEBUG) {
             CrashReport.initCrashReport(this, "57e74a863a", true);
@@ -81,20 +77,20 @@ public class MainActivity extends BaseActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        if(intent != null){
+        if (intent != null) {
             try {
                 Uri uri = intent.getData();
-                if(uri != null){
+                if (uri != null) {
                     String url = uri.toString();
                     String errCode = uri.getQueryParameter("errCode");
                     String errStr = uri.getQueryParameter("errStr");
-                    if("0000".equals(errCode)){
+                    if ("0000".equals(errCode)) {
                         EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_SUCCESS));
-                    }else if("1000".equals(errCode)){
+                    } else if ("1000".equals(errCode)) {
                         EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_CANCEL));
                     }
                 }
-            }catch (Exception e){
+            } catch (Exception e) {
 
             }
             handleIntent(true);
@@ -112,11 +108,11 @@ public class MainActivity extends BaseActivity {
             data = getIntent().getExtras().getString("JMessageExtra");
         }
 
-        if(!newIntent && !TextUtils.isEmpty(data) && data.contains("n_extras")){
+        if (!newIntent && !TextUtils.isEmpty(data) && data.contains("n_extras")) {
             CacheUtil.savePrefs(App.getInstance(), "com.yijiago.jiguang.data", data);
         }
 
-        Log.v("jiguangdata","data=="+data);
+        Log.v("jiguangdata", "data==" + data);
 
         if (!TextUtils.isEmpty(data) && newIntent && data.contains("n_extras")) {
             final ISupportFragment topFragment = getTopFragment();

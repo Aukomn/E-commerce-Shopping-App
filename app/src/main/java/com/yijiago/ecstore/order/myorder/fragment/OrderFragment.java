@@ -32,8 +32,10 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import butterknife.OnClick;
+import io.flutter.embedding.android.FlutterActivity;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**
@@ -143,10 +145,9 @@ public class OrderFragment extends BaseFragment {
 
         binding.radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == R.id.rbtn_store_order) {
-                FlutterEngineHandler.instance().setOrderStartRoute("/sgo/order?uid=18607558156&mobile=18607558156&token=token&latitude=22.55552594&longitude=114.0333038");
-                Intent intent = new Intent(getActivity(), HyperFlutterActivity.class);
-                intent.putExtra(FlutterEngineHandler.KEY_ENGINE, FlutterEngineHandler.ENGINE_ID_ORDER);
-                intent.putExtra(FlutterEngineHandler.KEY_ENTRY, FlutterEngineHandler.ENTRY_ORDER);
+                Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_ORDER).build(Objects.requireNonNull(getActivity()));
+//        Intent intent = new Intent(getActivity(), HyperFlutterActivity.class);
+//        intent.putExtra(FlutterEngineHandler.KEY_ENGINE, FlutterEngineHandler.ENGINE_ID_SGO);
                 startActivity(intent);
             }
         });
