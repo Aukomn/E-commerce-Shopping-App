@@ -7,10 +7,8 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.yijiago.ecstore.base.App;
 
-import io.flutter.FlutterInjector;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.embedding.engine.FlutterEngineCache;
-import io.flutter.embedding.engine.dart.DartExecutor;
 import io.flutter.plugin.common.MethodChannel;
 import kotlin.UninitializedPropertyAccessException;
 import timber.log.Timber;
@@ -19,9 +17,15 @@ import timber.log.Timber;
  * @author j0d0pdy
  */
 public final class FlutterEngineHandler {
-    public static final String ENGINE_KEY = "engineId";
+    public static final String KEY_ENGINE = "engineId";
+    public static final String KEY_ENTRY = "entry";
+
     public static final String ENGINE_ID_SGO = "ScanFlutterEngine";
     public static final String ENGINE_ID_ORDER = "OrderFlutterEngine";
+
+    public static final String ENTRY_SGO = "mainSgo";
+    public static final String ENTRY_ORDER = "mainOrder";
+
     private static final String NATIVE_TO_FLUTTER_CHANNEL = "cn.walmart.scan/routeChannel";
 
     private FlutterEngine flutterEngine;
@@ -43,7 +47,7 @@ public final class FlutterEngineHandler {
 
     public void initFlutterEngine(Context context) {
         flutterEngine = new FlutterEngine(context);
-        flutterEngine.getDartExecutor().executeDartEntrypoint(new DartExecutor.DartEntrypoint(FlutterInjector.instance().flutterLoader().findAppBundlePath(), "mainSgo"));
+//        flutterEngine.getDartExecutor().executeDartEntrypoint(new DartExecutor.DartEntrypoint(FlutterInjector.instance().flutterLoader().findAppBundlePath(), "mainSgo"));
         FlutterEngineCache
                 .getInstance()
                 .put(ENGINE_ID_SGO, flutterEngine);
@@ -67,7 +71,7 @@ public final class FlutterEngineHandler {
 
     public void initOrderFlutterEngine(Context context) {
         orderFlutterEngine = new FlutterEngine(context);
-        orderFlutterEngine.getDartExecutor().executeDartEntrypoint(new DartExecutor.DartEntrypoint(FlutterInjector.instance().flutterLoader().findAppBundlePath(), "mainOrder"));
+//        orderFlutterEngine.getDartExecutor().executeDartEntrypoint(new DartExecutor.DartEntrypoint(FlutterInjector.instance().flutterLoader().findAppBundlePath(), "mainOrder"));
         FlutterEngineCache
                 .getInstance()
                 .put(ENGINE_ID_ORDER, orderFlutterEngine);

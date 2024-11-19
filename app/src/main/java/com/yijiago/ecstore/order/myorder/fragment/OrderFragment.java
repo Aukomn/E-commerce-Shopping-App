@@ -145,7 +145,8 @@ public class OrderFragment extends BaseFragment {
             if (checkedId == R.id.rbtn_store_order) {
                 FlutterEngineHandler.instance().setOrderStartRoute("/sgo/order?uid=18607558156&mobile=18607558156&token=token&latitude=22.55552594&longitude=114.0333038");
                 Intent intent = new Intent(getActivity(), HyperFlutterActivity.class);
-                intent.putExtra(FlutterEngineHandler.ENGINE_KEY, FlutterEngineHandler.ENGINE_ID_ORDER);
+                intent.putExtra(FlutterEngineHandler.KEY_ENGINE, FlutterEngineHandler.ENGINE_ID_ORDER);
+                intent.putExtra(FlutterEngineHandler.KEY_ENTRY, FlutterEngineHandler.ENTRY_ORDER);
                 startActivity(intent);
             }
         });

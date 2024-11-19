@@ -283,7 +283,8 @@ public class MainFragment extends BaseFragment {
     private void startScanBuy() {
         FlutterEngineHandler.instance().setSgoStartRoute("/sgo/main?uid=18607558156&mobile=18607558156&token=token&latitude=22.55552594&longitude=114.0333038");
         Intent intent = new Intent(getActivity(), HyperFlutterActivity.class);
-        intent.putExtra(FlutterEngineHandler.ENGINE_KEY, FlutterEngineHandler.ENGINE_ID_SGO);
+        intent.putExtra(FlutterEngineHandler.KEY_ENGINE, FlutterEngineHandler.ENGINE_ID_SGO);
+        intent.putExtra(FlutterEngineHandler.KEY_ENTRY, FlutterEngineHandler.ENTRY_SGO);
         startActivity(intent);
     }
 
