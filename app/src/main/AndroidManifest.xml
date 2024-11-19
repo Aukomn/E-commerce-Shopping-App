@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.yijiago.ecstore">
+    package="cn.walmart.com">
 
     <queries>
         <!-- 声明所要进行交互的应用名 -->
