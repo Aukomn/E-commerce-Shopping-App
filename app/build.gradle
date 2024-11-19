@@ -8,7 +8,7 @@ android {
     ndkVersion "21.1.6352462"
 
     defaultConfig {
-        applicationId "cn.walmart.com"
+        applicationId "cn.walmart.app"
         minSdkVersion 21
         targetSdkVersion 30
         versionCode 4089
