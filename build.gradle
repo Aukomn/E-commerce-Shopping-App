@@ -48,7 +48,7 @@ allprojects {
             allowInsecureProtocol = true
             url 'http://developer.huawei.com/repo/'}
         maven {
-            url '/Users/vn53el6/project/hyper-app-scango/build/host/outputs/repo'
+            url '../../hyper-app-repo'
         }
         maven {
             url "$storageUrl/download.flutter.io"
