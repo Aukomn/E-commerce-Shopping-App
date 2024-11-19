@@ -31,11 +31,14 @@ import org.greenrobot.eventbus.ThreadMode;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 import butterknife.OnClick;
 import io.flutter.embedding.android.FlutterActivity;
+import io.flutter.embedding.engine.FlutterEngine;
+import io.flutter.embedding.engine.dart.DartExecutor;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**
@@ -145,7 +148,12 @@ public class OrderFragment extends BaseFragment {
 
         binding.radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == R.id.rbtn_store_order) {
-                Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_ORDER).build(Objects.requireNonNull(getActivity()));
+                FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_ORDER);
+                engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=18607558156&mobile=18607558156&token=token&latitude=22.55552594&longitude=114.0333038");
+                engine.getDartExecutor()
+                        .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("order"));
+                Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_ORDER)
+                        .build(Objects.requireNonNull(getActivity()));
                 startActivity(intent);
             }
         });

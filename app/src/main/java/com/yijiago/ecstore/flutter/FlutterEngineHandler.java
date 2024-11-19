@@ -42,8 +42,6 @@ public final class FlutterEngineHandler {
 
     private void initOrderFlutterEngine(Context context) {
         FlutterEngine orderFlutterEngine = new FlutterEngine(context);
-        orderFlutterEngine.getDartExecutor()
-                .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("order"));
         FlutterEngineCache
                 .getInstance()
                 .put(ENGINE_ID_ORDER, orderFlutterEngine);
