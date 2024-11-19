@@ -49,6 +49,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -57,6 +58,8 @@ import java.util.Objects;
 
 import butterknife.BindView;
 import io.flutter.embedding.android.FlutterActivity;
+import io.flutter.embedding.engine.FlutterEngine;
+import io.flutter.embedding.engine.dart.DartExecutor;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -283,9 +286,11 @@ public class MainFragment extends BaseFragment {
     }
 
     private void startScanBuy() {
+        FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_SGO);
+        engine.getNavigationChannel().setInitialRoute("/sgo/main?uid=18607558156&mobile=18607558156&token=token&latitude=22.55552594&longitude=114.0333038");
+        engine.getDartExecutor()
+                .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("main"));
         Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_SGO).build(Objects.requireNonNull(getActivity()));
-//        Intent intent = new Intent(getActivity(), HyperFlutterActivity.class);
-//        intent.putExtra(FlutterEngineHandler.KEY_ENGINE, FlutterEngineHandler.ENGINE_ID_SGO);
         startActivity(intent);
     }
 

@@ -35,8 +35,6 @@ public final class FlutterEngineHandler {
 
     private void initSgoFlutterEngine(Context context) {
         FlutterEngine sgoFlutterEngine = new FlutterEngine(context);
-        sgoFlutterEngine.getDartExecutor()
-                .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("main"));
         FlutterEngineCache
                 .getInstance()
                 .put(ENGINE_ID_SGO, sgoFlutterEngine);

@@ -146,8 +146,6 @@ public class OrderFragment extends BaseFragment {
         binding.radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == R.id.rbtn_store_order) {
                 Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_ORDER).build(Objects.requireNonNull(getActivity()));
-//        Intent intent = new Intent(getActivity(), HyperFlutterActivity.class);
-//        intent.putExtra(FlutterEngineHandler.KEY_ENGINE, FlutterEngineHandler.ENGINE_ID_SGO);
                 startActivity(intent);
             }
         });
