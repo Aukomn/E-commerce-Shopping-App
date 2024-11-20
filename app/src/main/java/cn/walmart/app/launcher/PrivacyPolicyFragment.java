@@ -99,8 +99,7 @@ public class PrivacyPolicyFragment extends BaseFragment {
 
     @SuppressLint("CheckResult")
     private void initPrivacy() {
-
-
+        //                    startMainPageIfNotNeedGuide();
         RetrofitClient.getInstance().getNewApiService()
                 .getEntryTermsList(1, 1, new int[]{1001})
                 .map(new ResultCodeTransformFunction<String>())
@@ -133,10 +132,7 @@ public class PrivacyPolicyFragment extends BaseFragment {
                     content.loadData(privacyString, "text/html; charset=utf-8", "UTF-8"); // 加载本地HTML文件
 
 //                    text_counter.setText(privacyString.toString());
-                }, throwable -> {
-//                    startMainPageIfNotNeedGuide();
-                    Timber.e(throwable, throwable.getMessage());
-                }, () -> {
+                }, Timber::e, () -> {
                     Timber.e("初始化结束");
                 });
 

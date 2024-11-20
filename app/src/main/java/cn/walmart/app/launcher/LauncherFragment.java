@@ -4,10 +4,9 @@ import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
-import android.view.View;
 
-import com.azhon.appupdate.utils.LogUtil;
-import com.baidu.mobstat.StatService;
+import androidx.annotation.Nullable;
+
 import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.helipay.sdk.minipay.api.MNApi;
@@ -19,6 +18,13 @@ import com.sobot.chat.api.apiUtils.SobotBaseUrl;
 import com.sobot.chat.api.enumtype.SobotChatAvatarDisplayMode;
 import com.sobot.chat.api.enumtype.SobotChatTitleDisplayMode;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+
+import cn.jiguang.api.utils.JCollectionAuth;
+import cn.jpush.android.api.JPushInterface;
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
@@ -27,7 +33,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.fragment.PrivacyAgreementText;
@@ -39,22 +44,10 @@ import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
 import cn.walmart.app.widget.keyboad.KeyboardVisibilityObserver;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.TimeUnit;
-
-import androidx.annotation.Nullable;
-
-import cn.jiguang.api.utils.JCollectionAuth;
-import cn.jpush.android.api.JPushInterface;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.anim.DefaultNoAnimator;
-import retrofit2.http.GET;
 import timber.log.Timber;
 
 public class LauncherFragment extends BaseFragment {
@@ -73,16 +66,14 @@ public class LauncherFragment extends BaseFragment {
 
         //未申请权限前，不要去定位
 //        LocationHelper.getInstance().startLocation();
-        getHomeAndGetWel();
-        /*if (CacheUtil.loadPrefsBoolean(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
+//        getHomeAndGetWel();
+        if (CacheUtil.loadPrefsBoolean(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
 
         } else {
             //getMessageInfo();
             privacyAgreementDialog2();
-        }*/
+        }
 //        privacyAgreementPermissions();
-
-
     }
 
     boolean isClickLink = false;
@@ -114,7 +105,8 @@ public class LauncherFragment extends BaseFragment {
             @Override
             public void onPositiveClick() {
                 CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
-                Log.e("隐私政策"," dialog.setOnClickBottom");     initThirdPartySDK();
+                Log.e("隐私政策", " dialog.setOnClickBottom");
+                initThirdPartySDK();
                 privacyAgreementPermissions();
                 dialog.dismiss();
             }
@@ -154,7 +146,8 @@ public class LauncherFragment extends BaseFragment {
             @Override
             public void onPositiveClick() {
                 CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
-                Log.e("隐私政策"," dialog.setOnClickBottom157");      initThirdPartySDK();
+                Log.e("隐私政策", " dialog.setOnClickBottom157");
+                initThirdPartySDK();
                 privacyAgreementPermissions();
                 dialog.dismiss();
             }
@@ -175,7 +168,7 @@ public class LauncherFragment extends BaseFragment {
 
     //同意隐私后，再初始化第三方sdk
     public void initThirdPartySDK() {
-        JCollectionAuth.setAuth(App.getInstance(),true);
+        JCollectionAuth.setAuth(App.getInstance(), true);
         JCollectionAuth.enableAutoWakeup(App.getInstance(), false);
         JPushInterface.init(App.getInstance());
         JPushInterface.setDebugMode(BuildConfig.DEBUG);
@@ -392,9 +385,9 @@ public class LauncherFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(releasePageBean -> {
 
-                    if(releasePageBean == null || releasePageBean.getData() == null){
+                    if (releasePageBean == null || releasePageBean.getData() == null) {
                         getHomeAndGetWel();
-                    }else {
+                    } else {
                         if (!TextUtils.isEmpty(releasePageBean.getData().getTitle())) {
                             if (!TextUtils.isEmpty(releasePageBean.getData().getContent())) {
                                 privacyAgreementDialog2(releasePageBean.getData().getContent(), releasePageBean.getData().getTitle());
@@ -422,7 +415,7 @@ public class LauncherFragment extends BaseFragment {
             //说明没有走同意隐私政策那一步（没配置）
             if (!CacheUtil.loadPrefsBoolean(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
                 CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
-                Log.e("隐私政策","说明没有走同意隐私政策那一步（没配置）");
+                Log.e("隐私政策", "说明没有走同意隐私政策那一步（没配置）");
                 initThirdPartySDK();
             }
             // 首次进入不展示广告页

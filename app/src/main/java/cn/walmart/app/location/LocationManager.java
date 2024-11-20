@@ -13,16 +13,6 @@ import com.amap.api.location.AMapLocationClientOption;
 import com.amap.api.location.AMapLocationListener;
 import com.amap.api.maps2d.AMapUtils;
 import com.amap.api.maps2d.model.LatLng;
-import cn.walmart.app.BuildConfig;
-import cn.walmart.app.R;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.event.AppEvent;
-import cn.walmart.app.popup.PermissionExplainPopup;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtilWhite;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -31,6 +21,12 @@ import org.greenrobot.eventbus.ThreadMode;
 import java.util.HashSet;
 import java.util.List;
 
+import cn.walmart.app.R;
+import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.event.AppEvent;
+import cn.walmart.app.popup.PermissionExplainPopup;
+import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.utils.StringUtil;
 import pub.devrel.easypermissions.AfterPermissionGranted;
 import pub.devrel.easypermissions.EasyPermissions;
 
@@ -188,13 +184,13 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
             int code = aMapLocation.getErrorCode();
             if (code == 0) {
                 LatLng lastLatLng = null;
-                if(mIsBackTop && mLatLng != null){
+                if (mIsBackTop && mLatLng != null) {
                     //回到前台，记录上次经纬度
                     lastLatLng = mLatLng;
                 }
                 mLatLng = new LatLng(aMapLocation.getLatitude(), aMapLocation.getLongitude());
-                if(mIsBackTop && mLatLng != null){
-                    LineDistance(lastLatLng,mLatLng);
+                if (mIsBackTop && mLatLng != null) {
+                    LineDistance(lastLatLng, mLatLng);
                     mIsBackTop = false;
                 }
                 Log.v("abcc", "55mLatLng==" + mLatLng);
@@ -243,23 +239,24 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
         onLocateFinish();
     }
 
-    public void LineDistance(LatLng lastLatLng,LatLng latLng){
-        float distance = AMapUtils.calculateLineDistance(lastLatLng,latLng);
-        if(distance > 200){
+    public void LineDistance(LatLng lastLatLng, LatLng latLng) {
+        float distance = AMapUtils.calculateLineDistance(lastLatLng, latLng);
+        if (distance > 200) {
             mShouldCallAddressChange = true;
-        }else {
+        } else {
             mShouldCallAddressChange = false;
         }
     }
 
-    /*
-     开始定位会返回位置和定位信息
-
-     @param shouldCallAddressChange 是否需要调用地址改变，首页 购物车需要调用代理
+    /**
+     * 开始定位会返回位置和定位信息
+     *
+     * @param shouldCallAddressChange 是否需要调用地址改变，首页 购物车需要调用代理
      */
     public void startLocation(boolean shouldCallAddressChange, @NonNull LocationPermissionHandler handler) {
-        if (mLocating)
+        if (mLocating) {
             return;
+        }
         mShouldCallAddressChange = shouldCallAddressChange;
         mLocationPermissionHandler = handler;
         if (locationEnable()) {
@@ -268,7 +265,7 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
             mLocationClient.setLocationListener(this);
             mLocationClient.setLocationOption(mLocationClientOption);
 
-            if (mLocationHandlers.size() > 0) {
+            if (!mLocationHandlers.isEmpty()) {
                 HashSet<LocationHandler> handlers = new HashSet<>(mLocationHandlers.size());
                 handlers.addAll(mLocationHandlers);
                 for (LocationHandler locationHandler : handlers) {
@@ -286,7 +283,9 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
                     , necessaryPermissions());
         }
     }
+
     PermissionExplainPopup permissionExplainPopup;
+
     public void startLocation(@NonNull LocationPermissionHandler handler) {
         startLocation(false, handler);
     }
@@ -307,7 +306,7 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
             generateLocationAddressInfo();
         }
 
-        if (mLocationHandlers.size() > 0) {
+        if (!mLocationHandlers.isEmpty()) {
             HashSet<LocationHandler> handlers = new HashSet<>(mLocationHandlers.size());
             handlers.addAll(mLocationHandlers);
 
@@ -327,21 +326,23 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
 
     //添加回调 不会添加重复的
     public void addLocationHandler(LocationHandler locationHandler) {
-        if (locationHandler == null)
+        if (locationHandler == null) {
             return;
+        }
         mLocationHandlers.add(locationHandler);
     }
 
     //移除回调
     public void removeHandler(LocationHandler locationHandler) {
-        if (mLocationHandlers.size() == 0)
+        if (mLocationHandlers.isEmpty()) {
             return;
+        }
         mLocationHandlers.remove(locationHandler);
     }
 
     //通知地址改变
     public void callAddressChange() {
-        if (mLocationHandlers.size() > 0) {
+        if (!mLocationHandlers.isEmpty()) {
             HashSet<LocationHandler> handlers = new HashSet<>(mLocationHandlers.size());
             handlers.addAll(mLocationHandlers);
             for (LocationHandler handler : handlers) {
@@ -391,14 +392,14 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
     @Override
     public void onPermissionsGranted(int requestCode, @NonNull List<String> perms) {
 //        Log.d("onPermissionsGranted", "onPermissionsGranted");
-        if(permissionExplainPopup != null && permissionExplainPopup.isShowing()){
+        if (permissionExplainPopup != null && permissionExplainPopup.isShowing()) {
             permissionExplainPopup.dismiss();
         }
     }
 
     @Override
     public void onPermissionsDenied(int requestCode, @NonNull List<String> perms) {
-        if(permissionExplainPopup != null && permissionExplainPopup.isShowing()){
+        if (permissionExplainPopup != null && permissionExplainPopup.isShowing()) {
             permissionExplainPopup.dismiss();
         }
         if (locationEnable()) {

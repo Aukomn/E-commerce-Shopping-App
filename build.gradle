@@ -40,9 +40,9 @@ allprojects {
             url 'http://developer.huawei.com/repo/'
         }
         maven {
-            url '../../hyper-app-repo'
+//            url '../../hyper-app-repo'
             //本地有扫码购代码使用下面的url, 注意扫码购根目录要和本工程根目录平级
-//            url '../../hyper-app-scango/build/host/outputs/repo'
+            url '../../hyper-app-scango/build/host/outputs/repo'
         }
         maven {
             url "$storageUrl/download.flutter.io"
