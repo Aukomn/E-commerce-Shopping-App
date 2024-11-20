@@ -37,7 +37,7 @@
         android:layout_weight="1"
         android:orientation="horizontal">
 
-        <com.yijiago.ecstore.widget.RatioImageView
+        <cn.walmart.app.widget.RatioImageView
             android:id="@+id/iv_picture"
             android:layout_width="@dimen/dp_80"
             android:layout_height="@dimen/dp_80"
@@ -99,7 +99,7 @@
                     android:layout_weight="1" />
 
 
-                <com.yijiago.ecstore.widget.business.BuyWidget2
+                <cn.walmart.app.widget.business.BuyWidget2
                     android:id="@+id/ly_choice_count"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/dp_24"

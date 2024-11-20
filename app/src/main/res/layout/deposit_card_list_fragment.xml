@@ -4,7 +4,7 @@
               android:layout_height="match_parent">
 
     <!--listview-->
-    <com.yijiago.ecstore.widget.listview.StickListView
+    <cn.walmart.app.widget.listview.StickListView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginTop="6dp"

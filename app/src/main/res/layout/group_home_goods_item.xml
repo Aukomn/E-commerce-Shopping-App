@@ -36,7 +36,7 @@
                     android:layout_marginRight="@dimen/dp_8"
                     android:src="@mipmap/group_kuai_di_icon"/>
 
-            <com.yijiago.ecstore.widget.TagTextView
+            <cn.walmart.app.widget.TagTextView
                 android:id="@+id/title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -141,7 +141,7 @@
                     android:textSize="@dimen/sp_12"
                     android:textStyle="bold" />
 
-                <com.yijiago.ecstore.widget.timber.TimerWidget
+                <cn.walmart.app.widget.timber.TimerWidget
                     android:id="@+id/ly_active_timer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

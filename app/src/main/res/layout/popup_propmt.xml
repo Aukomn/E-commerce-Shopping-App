@@ -42,7 +42,7 @@
             android:layout_height="@dimen/dp_40"
             android:orientation="horizontal">
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/btn_cancel"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
@@ -57,7 +57,7 @@
                 app:normalBackgroundColor="@color/color_white"
                 app:normalTextColor="@color/color_333333" />
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/btn_known"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
@@ -74,7 +74,7 @@
                 app:normalTextColor="@color/color_ff101b"
                 tools:visibility="visible" />
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/btn_confirm"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"

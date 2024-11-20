@@ -29,7 +29,7 @@
         android:layout_toRightOf="@+id/iv_goods_cover"
         android:orientation="vertical">
 
-        <com.yijiago.ecstore.widget.TagTextView
+        <cn.walmart.app.widget.TagTextView
             android:id="@+id/ttv_shop_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -100,7 +100,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <com.yijiago.ecstore.platform.search.widget.CouponView
+            <cn.walmart.app.platform.search.widget.CouponView
                 android:id="@+id/cv_1"
                 android:layout_width="wrap_content"
                 android:layout_height="17dp"

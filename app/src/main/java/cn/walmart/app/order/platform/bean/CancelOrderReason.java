@@ -1,0 +1,15 @@
+package cn.walmart.app.order.platform.bean;
+
+import java.io.Serializable;
+
+public class CancelOrderReason implements Serializable {
+
+    public String code;
+    public String value;
+    public boolean isCheck;
+
+    public CancelOrderReason(String code, String value) {
+        this.code = code;
+        this.value = value;
+    }
+}

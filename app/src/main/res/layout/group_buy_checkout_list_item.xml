@@ -196,13 +196,13 @@
         android:showDividers="middle">
 
         <!--运费-->
-        <com.yijiago.ecstore.order.layout.FreightFeeLayout
+        <cn.walmart.app.order.layout.FreightFeeLayout
             android:id="@+id/ffl_freight"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
         <!--订单备注-->
-        <com.yijiago.ecstore.order.layout.RemarkLayout
+        <cn.walmart.app.order.layout.RemarkLayout
             android:id="@+id/rl_remark"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />

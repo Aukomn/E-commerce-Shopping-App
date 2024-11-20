@@ -20,7 +20,7 @@
             android:textColor="#00B14F"
             android:textSize="10dp"
             android:visibility="gone" />
-        <com.yijiago.ecstore.platform.search.widget.CouponView
+        <cn.walmart.app.platform.search.widget.CouponView
             android:id="@+id/couponview1"
             android:layout_width="wrap_content"
             android:layout_height="17dp"

@@ -69,7 +69,7 @@
                 android:textSize="14sp"
                 tools:text="亲爱的用户，感谢您信任并使用沃尔玛!" />
 
-            <com.yijiago.ecstore.widget.MyWebView
+            <cn.walmart.app.widget.MyWebView
                 android:id="@+id/content"
 
                 android:layout_width="match_parent"

@@ -2,11 +2,13 @@ apply plugin: 'com.android.application'
 apply plugin: 'com.huawei.agconnect'
 
 android {
-    compileSdkVersion 30
+    compileSdkVersion 34
     buildToolsVersion "30.0.2"
 
+    ndkVersion "21.1.6352462"
+
     defaultConfig {
-        applicationId "com.yijiago.ecstore"
+        applicationId "cn.walmart.app"
         minSdkVersion 21
         targetSdkVersion 30
         versionCode 4089
@@ -66,19 +68,19 @@ android {
         }
     }
 
-    applicationVariants.all { variant ->
-        variant.outputs.all { output ->
-            if (variant.buildType.name == 'release') {
-                variant.packageApplicationProvider.get().outputDirectory = new File(project.rootDir.absolutePath + "/apk")
-
-                def appName = '沃尔玛'
-                def appVersionName = getVersionName()
-                def releaseTime = new Date().format("yyyy-MM-dd", TimeZone.getTimeZone("UTC"))
-
-                outputFileName = appName + "_" + appVersionName + "_" + releaseTime + "_" + variant.buildType.name + ".apk"
-            }
-        }
-    }
+//    applicationVariants.all { variant ->
+//        variant.outputs.all { output ->
+//            if (variant.buildType.name == 'release') {
+//                variant.packageApplicationProvider.get().outputDirectory = new File(project.rootDir.absolutePath + "/apk")
+//
+//                def appName = '沃尔玛'
+//                def appVersionName = getVersionName()
+//                def releaseTime = new Date().format("yyyy-MM-dd", TimeZone.getTimeZone("UTC"))
+//
+//                outputFileName = appName + "_" + appVersionName + "_" + releaseTime + "_" + variant.buildType.name + ".apk"
+//            }
+//        }
+//    }
 
     buildTypes {
         release {
@@ -327,5 +329,9 @@ dependencies {
     implementation 'com.baidu.mobstat:mtj-sdk-circle:latest.integration'
 
     implementation(name: 'MobilePayment-v2.1.0', ext: 'aar')
+
+    debugImplementation 'cn.walmart.app:flutter_debug:1.0'
+//    profileImplementation 'cn.walmart.app:flutter_profile:1.0'
+    releaseImplementation 'cn.walmart.app:flutter_release:1.0'
 }
 

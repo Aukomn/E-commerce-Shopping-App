@@ -284,7 +284,7 @@
         android:layout_height="wrap_content"
         android:padding="@dimen/dp_12">
 
-        <com.yijiago.ecstore.widget.StateButton
+        <cn.walmart.app.widget.StateButton
             android:id="@+id/btn_confirm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

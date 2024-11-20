@@ -9,7 +9,7 @@
     android:orientation="horizontal"
     android:showDividers="middle">
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_sun_order"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -31,7 +31,7 @@
         app:radius="@dimen/dp_16"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_cancel_order"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -53,7 +53,7 @@
         app:radius="@dimen/dp_16"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_apply_refund"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -75,7 +75,7 @@
         app:radius="34dp"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_delete_order"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -97,7 +97,7 @@
         app:radius="34dp"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_refund_detail"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -119,7 +119,7 @@
         app:radius="34dp"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_contract_service"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -141,7 +141,7 @@
         app:radius="34dp"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_delivery"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -163,7 +163,7 @@
         app:radius="34dp"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_apply_after_sales"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -185,7 +185,7 @@
         app:radius="34dp"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_delivery_check"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -207,7 +207,7 @@
         app:radius="34dp"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_apply_cancel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -229,7 +229,7 @@
         app:radius="34dp"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_immediately_payment"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -251,7 +251,7 @@
         app:radius="34dp"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_logistics_track"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -273,7 +273,7 @@
         app:radius="34dp"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_confirm_order"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -295,7 +295,7 @@
         app:radius="@dimen/dp_16"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_immediately_rate"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -317,7 +317,7 @@
         app:radius="@dimen/dp_16"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_add_rate"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -339,7 +339,7 @@
         app:radius="@dimen/dp_16"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_to_complain"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -361,7 +361,7 @@
         app:radius="@dimen/dp_16"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_choose_door_method"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -383,7 +383,7 @@
         app:radius="@dimen/dp_16"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_waiting_for_doorstep"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -405,7 +405,7 @@
         app:radius="@dimen/dp_16"
         tools:visibility="visible" />
 
-    <com.yijiago.ecstore.widget.StateButton
+    <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_buy_again"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

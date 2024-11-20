@@ -17,7 +17,7 @@
 
     </LinearLayout>
 
-    <com.yijiago.ecstore.widget.RatioImageView
+    <cn.walmart.app.widget.RatioImageView
         android:id="@+id/iv_banner_picture"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

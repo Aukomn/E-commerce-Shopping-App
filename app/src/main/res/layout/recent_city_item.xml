@@ -18,7 +18,7 @@
         android:textSize="14dp"
         android:textColor="#333333"/>
 
-    <com.yijiago.ecstore.platform.home.selectcity.view.ScrollWithGridView
+    <cn.walmart.app.platform.home.selectcity.view.ScrollWithGridView
         android:id="@+id/recent_city_gv"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

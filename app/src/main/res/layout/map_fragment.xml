@@ -38,7 +38,7 @@
             android:layout_height="@dimen/divider_size"
             android:background="@color/color_e8e8e8" />
 
-        <com.yijiago.ecstore.widget.listview.StickListView
+        <cn.walmart.app.widget.listview.StickListView
             android:id="@+id/list_view"
             style="@style/listview"
             android:layout_width="match_parent"

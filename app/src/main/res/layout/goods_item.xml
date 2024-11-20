@@ -121,7 +121,7 @@
                 android:textColor="@color/white"
                 android:textSize="10sp" />
 
-            <com.yijiago.ecstore.widget.timber.TimerWidget
+            <cn.walmart.app.widget.timber.TimerWidget
                 android:id="@+id/ly_active_timer"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
@@ -300,7 +300,7 @@
 
         <!--        </LinearLayout>-->
 
-        <!--        <com.yijiago.ecstore.platform.search.widget.CouponView-->
+        <!--        <cn.walmart.app.platform.search.widget.CouponView-->
         <!--            android:id="@+id/cv_1"-->
         <!--            android:layout_width="wrap_content"-->
         <!--            android:layout_height="17dp"-->
@@ -310,7 +310,7 @@
         <!--            android:orientation="horizontal"-->
         <!--            android:visibility="visible" />-->
 
-        <!--        <com.yijiago.ecstore.platform.search.widget.CouponView-->
+        <!--        <cn.walmart.app.platform.search.widget.CouponView-->
         <!--            android:id="@+id/cv_2"-->
         <!--            android:layout_width="wrap_content"-->
         <!--            android:layout_height="17dp"-->
@@ -503,7 +503,7 @@
             android:layout_height="0.5dp"
             android:background="@color/color_eeeeee" />
 
-        <com.yijiago.ecstore.widget.RatioImageView
+        <cn.walmart.app.widget.RatioImageView
             android:id="@+id/iv_shop_cover"
             android:layout_width="40dp"
             android:layout_height="40dp"

@@ -39,7 +39,7 @@
                 android:textSize="18sp"/>
         </RelativeLayout>
 
-        <com.yijiago.ecstore.widget.view.MaxHeightRecyclerView
+        <cn.walmart.app.widget.view.MaxHeightRecyclerView
             android:id="@+id/rv_list"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -64,7 +64,7 @@
             android:textColor="#CC222222"
             android:textSize="11sp" />
 
-        <com.yijiago.ecstore.widget.StateButton
+        <cn.walmart.app.widget.StateButton
             android:layout_width="170dp"
             android:layout_height="35dp"
             android:layout_gravity="center_horizontal"

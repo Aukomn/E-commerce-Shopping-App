@@ -61,7 +61,7 @@
         app:tl_textUnselectColor="@color/color_333333"
         app:tl_textsize="@dimen/sp_14" />
 
-    <com.yijiago.ecstore.group.widget.NoScrollViewPager2
+    <cn.walmart.app.group.widget.NoScrollViewPager2
         android:id="@+id/view_pager_coupons"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

@@ -131,7 +131,7 @@
             android:layout_height="wrap_content"
             android:paddingBottom="@dimen/dp_4">
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/tv_limit"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -159,7 +159,7 @@
                 android:gravity="right"
                 android:orientation="horizontal">
 
-                <com.yijiago.ecstore.widget.StateButton
+                <cn.walmart.app.widget.StateButton
                     android:id="@+id/tv_postage_free"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -176,7 +176,7 @@
                     app:normalTextColor="@color/color_white"
                     app:radius="@dimen/dp_2" />
 
-                <com.yijiago.ecstore.widget.StateButton
+                <cn.walmart.app.widget.StateButton
                     android:id="@+id/tv_integral"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -232,7 +232,7 @@
                 android:textSize="@dimen/sp_12"
                 tools:text="￥ 139.00" />
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/tv_ser_limit"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

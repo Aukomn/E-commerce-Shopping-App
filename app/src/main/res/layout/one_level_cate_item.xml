@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.yijiago.ecstore.platform.search.widget.OneLevelCateItem xmlns:android="http://schemas.android.com/apk/res/android"
+<cn.walmart.app.platform.search.widget.OneLevelCateItem xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -19,4 +19,4 @@
         android:textSize="16sp"
         android:text="综合"/>
 
-</com.yijiago.ecstore.platform.search.widget.OneLevelCateItem>
+</cn.walmart.app.platform.search.widget.OneLevelCateItem>

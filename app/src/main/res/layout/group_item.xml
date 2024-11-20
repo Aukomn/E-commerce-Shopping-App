@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.yijiago.ecstore.group.widget.GroupItemView xmlns:android="http://schemas.android.com/apk/res/android"
+<cn.walmart.app.group.widget.GroupItemView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/ly_item"
@@ -100,7 +100,7 @@
                 android:textSize="@dimen/sp_12"
                 android:text="仅剩" />
 
-            <com.yijiago.ecstore.widget.timber.TimerWidget
+            <cn.walmart.app.widget.timber.TimerWidget
                 android:id="@+id/ly_active_timer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -142,4 +142,4 @@
 
     </RelativeLayout>
 
-</com.yijiago.ecstore.group.widget.GroupItemView>
+</cn.walmart.app.group.widget.GroupItemView>

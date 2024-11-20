@@ -1,0 +1,91 @@
+package cn.walmart.app.order.myorder.bean;
+
+import java.io.Serializable;
+import java.util.List;
+
+public class OrderListEntity implements Serializable {
+    public String orderCode;
+    public String parentOrderCode;
+    public Integer isLeaf;
+    public Integer orderType;
+    public String orderSourceCode;
+    public Integer orderStatus;
+    public String orderStatusStr;
+    public Double itemsTotalCount;
+    public List<OrdersDTO> orders;
+    public String storeName;
+    public Double paymentAmount;
+    public OperationsDTO operations;
+    public Double remainPaymentAmount;
+    public Object presell;
+    public Object vCardType;
+    public List<ItemsDTO> allItems;
+    public Integer orderSource;
+    public Integer orderPaymentStatus;
+    public Long storeId;
+    public String fullGoodReceiverAddress;
+    public String goodReceiverName;
+    public String goodReceiverMobile;
+    public Double orderBeforeDeliveryFee;
+    public Integer pmUsedPoints;
+    public Object delayReceiveDays;
+    public Object soVerificationCodeList;
+
+    public int getItemsTotalCount() {
+        if (itemsTotalCount == null) {
+            return 0;
+        }
+        return (int) itemsTotalCount.longValue();
+    }
+
+    public static class OperationsDTO {
+        public OperationDTO canPay;
+        public OperationDTO canPayRemaining;
+        public OperationDTO canPayBooking;
+        public OperationDTO canRecart;
+        public OperationDTO canShowInvoice;
+        public OperationDTO canInviteFriend;
+        public OperationDTO canGetCarmine;
+        public OperationDTO canAfterSale;
+        public OperationDTO canImmediatelyEvaluate;
+        public OperationDTO canConfirmReceive;
+        public OperationDTO canViewCoupon;
+        public OperationDTO canDelete;
+        public OperationDTO canUpdateServiceDate;
+        public OperationDTO canQueryShipping;
+        public OperationDTO canUpdateAddress;
+        public OperationDTO canCancel;
+        public OperationDTO canRequireInvoice;
+
+    }
+
+    public static class OperationDTO {
+        public Boolean display;
+        public Object sort;
+    }
+
+
+    public static class OrdersDTO {
+        public String orderCode;
+        public String parentOrderCode;
+        public String storeName;
+        public Integer isLeaf;
+        public Object orderSourceCode;
+        public List<ItemsDTO> items;
+        public Integer orderStatus;
+        public String orderStatusStr;
+        public Object orderCommunityGroupon;
+
+    }
+
+    public static class ItemsDTO {
+        public String productPicPath;
+        public String productCname;
+        public Object standard;
+        public Long storeMpId;
+        public Long seriesParentId;
+        public Double productPriceSale;
+        public String unit;
+        public Double productItemNum;
+    }
+}

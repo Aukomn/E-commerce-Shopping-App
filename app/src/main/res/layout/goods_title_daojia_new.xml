@@ -82,7 +82,7 @@
                     android:layout_centerVertical="true"
                     android:layout_marginRight="12dp">
 
-                    <com.yijiago.ecstore.widget.business.BuyWidgetNew
+                    <cn.walmart.app.widget.business.BuyWidgetNew
                         android:id="@+id/ly_buy_widget"
                         android:layout_width="102dp"
                         android:layout_height="32dp"

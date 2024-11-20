@@ -45,7 +45,7 @@
 
         </RelativeLayout>
 
-        <com.yijiago.ecstore.widget.view.MaxHeightRecyclerView
+        <cn.walmart.app.widget.view.MaxHeightRecyclerView
             android:id="@+id/ly_self_station"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

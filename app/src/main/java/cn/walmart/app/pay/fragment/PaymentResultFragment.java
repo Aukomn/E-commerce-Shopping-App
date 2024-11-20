@@ -1,0 +1,774 @@
+package cn.walmart.app.pay.fragment;
+
+import android.annotation.SuppressLint;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.Bundle;
+import android.text.Html;
+import android.text.TextUtils;
+import android.util.Base64;
+import android.util.Log;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.azhon.appupdate.utils.LogUtil;
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.target.SimpleTarget;
+import com.bumptech.glide.request.transition.Transition;
+import com.gyf.immersionbar.ImmersionBar;
+import com.trello.rxlifecycle3.android.FragmentEvent;
+import cn.walmart.app.R;
+import cn.walmart.app.activities.bean.LotteryListBean;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.Constant;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.HttpObserver;
+import cn.walmart.app.base.network.HttpSchedulers;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.bean.ShareInfoBean;
+import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.group.bean.GroupGoodsListBean;
+import cn.walmart.app.group.bean.ShareRequestItem;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.bean.UserInfoBean;
+import cn.walmart.app.order.myorder.bean.OrderListBean;
+import cn.walmart.app.order.myorder.bean.SoVerificationCodeBean;
+import cn.walmart.app.order.myorder.fragment.OrderFragment;
+import cn.walmart.app.order.paybill.fragment.PayBillOrderDetailFragment;
+import cn.walmart.app.order.platform.bean2.CheckoutBean;
+import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
+import cn.walmart.app.order.service.fragment.ServiceOrderDetailFragment;
+import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.platform.goods.bean.ShareData;
+import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
+import cn.walmart.app.popup.ShareNavPopup;
+import cn.walmart.app.popup.TurntablePopup;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.ShareWXHelper;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.StateButton;
+
+import org.greenrobot.eventbus.EventBus;
+
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.schedulers.Schedulers;
+import timber.log.Timber;
+
+/**
+ * 支付成功页面
+ */
+public class PaymentResultFragment extends BaseFragment {
+
+    public static final String EXTRA_ORDER_CODE = "orderCode";
+    public static final String EXTRA_ORDER_MERCHANTLIST_INFO = "merchantList";
+    public static final String EXTRA_ORDER_ORDERAMOUNT_INFO = "orderAmount";
+    public static final String EXTRA_PAY_SUCCESS = "paySuccess";
+    String orderCode;
+    //单店铺的店铺信息，支付成功页面用
+    private CheckoutBean.MerchantList mMerchantList;
+
+    Bitmap mSharedBitmap = null;
+
+    boolean paySuccess;
+
+    public static PaymentResultFragment newInstance(String orderCode) {
+        final PaymentResultFragment fragment = new PaymentResultFragment();
+
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_ORDER_CODE, orderCode);
+        fragment.setArguments(bundle);
+
+        return fragment;
+    }
+
+    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount) {
+        final PaymentResultFragment fragment = new PaymentResultFragment();
+
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_ORDER_CODE, orderCode);
+        bundle.putParcelable(EXTRA_ORDER_MERCHANTLIST_INFO, merchantList);
+        bundle.putString(EXTRA_ORDER_ORDERAMOUNT_INFO, orderAmount);
+        fragment.setArguments(bundle);
+
+        return fragment;
+    }
+
+    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success) {
+        final PaymentResultFragment fragment = new PaymentResultFragment();
+
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_ORDER_CODE, orderCode);
+        bundle.putParcelable(EXTRA_ORDER_MERCHANTLIST_INFO, merchantList);
+        bundle.putString(EXTRA_ORDER_ORDERAMOUNT_INFO, orderAmount);
+        bundle.putBoolean(EXTRA_PAY_SUCCESS, success);
+        fragment.setArguments(bundle);
+
+        return fragment;
+    }
+
+    @BindView(R.id.tv_pay_money)
+    TextView mPayAmountMoneyTV;
+
+    @BindView(R.id.iv_payment_state)
+    ImageView mPaymentState;
+
+    @BindView(R.id.tv_payment_desc)
+    TextView mPaymentDescTV;
+
+//    @BindView(R.id.btn_go_share_layout)
+//    LinearLayout mOrderShareLayout;
+
+    @BindView(R.id.btn_look_at_order)
+    StateButton mLookAtOrderBtn;
+
+    @BindView(R.id.btn_go_to_share)
+    StateButton mGoToShare;
+
+    @BindView(R.id.ll_pay_success)
+    LinearLayout ll_pay_success;
+
+    @BindView(R.id.btn_restart_pay)
+    StateButton btn_restart_pay;
+
+    @BindView(R.id.ll_pay_info)
+    LinearLayout ll_pay_info;
+
+    @BindView(R.id.tv_pay_fail)
+    TextView tv_pay_fail;
+
+    //详情
+    OrderListBean.Data detailInfo;
+    private String mShareCode;
+
+    private Bitmap shareBitmap;
+    long startTime;
+    long endTime;
+
+    String activityText;
+    private String orderId;//订单id
+    private String goodsId;
+    String parentOrderCode;//订单父code，区别于子code，用于多店铺订单
+    private ShareData shareData = new ShareData();
+    private ShareNavPopup shareNavPopup;//分享弹窗
+    List<OrderListBean.Items> goodsBeanList;
+    private String shareCardUrl;//分享的卡片
+
+    @OnClick({R.id.iv_goback, R.id.btn_go_home, R.id.btn_look_at_order, R.id.btn_go_to_share})
+    void onClick(View view) {
+        switch (view.getId()) {
+            case R.id.iv_goback:
+                pop();
+                break;
+
+            case R.id.btn_go_home:
+
+                popTo(MainFragment.class, false);
+
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                        .setIndex(MainFragment.TAB_INDEX_HOME));
+                break;
+            case R.id.btn_look_at_order:
+                if (mMerchantList != null) {
+                    gotoOrderDetail(mMerchantList);
+                } else {
+                    startWithPop(new OrderFragment());
+                }
+                break;
+
+
+            case R.id.btn_go_to_share:
+                shareOrder();
+                break;
+        }
+    }
+
+    private void shareOrder() {
+        if (shareData != null) {
+            goodsId = detailInfo.getOrders().get(0).getSoCommunityGroupon().getId();
+            getSearchHeaderInfo(detailInfo.getOrders().get(0).getSoCommunityGroupon().getHermesId(), detailInfo);
+
+        }
+    }
+
+    @Override
+    protected int getLayoutId() {
+        return R.layout.fragment_payment_result;
+    }
+
+    @Override
+    public boolean onBackPressedSupport() {
+        return true;
+    }
+
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_title_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_white)
+                .init();
+    }
+
+    @Override
+    public void onLazyInitView(@Nullable Bundle savedInstanceState) {
+        super.onLazyInitView(savedInstanceState);
+
+        if (getArguments() != null) {
+            orderCode = getArguments().getString(EXTRA_ORDER_CODE);
+            //订单金额
+            String orderAmount = getArguments().getString(EXTRA_ORDER_ORDERAMOUNT_INFO);
+            //可能为null
+            mMerchantList = getArguments().getParcelable(EXTRA_ORDER_MERCHANTLIST_INFO);
+            paySuccess = getArguments().getBoolean(EXTRA_PAY_SUCCESS);
+            Log.v("dsassss","www=="+orderAmount);
+            //String amount = "<font color=\"#757575\">订单金额： </font><font color=\"#FF2832\">" + orderAmount + "</font>";
+            mPayAmountMoneyTV.setText(Html.fromHtml(orderAmount));
+            mPayAmountMoneyTV.setVisibility(View.VISIBLE);
+        }
+        if (!paySuccess) {
+            ll_pay_success.setVisibility(View.GONE);
+            btn_restart_pay.setVisibility(View.VISIBLE);
+            ll_pay_info.setVisibility(View.GONE);
+            tv_pay_fail.setVisibility(View.VISIBLE);
+            mPaymentDescTV.setText("支付失败");
+        }
+        getGoodList();
+        getShowPopup();
+        lotteryThemeWrite();
+        if(mMerchantList != null){
+            int operateType = mMerchantList.getOperateType();
+            if(operateType == 0){
+                addOrderArrivalWithTx();
+            }
+        }
+
+    }
+
+    private void addOrderArrivalWithTx() {
+        Map<String, Object> option = new HashMap<>();
+        option.put("orderCode", orderCode);
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .addOrderArrivalWithTx(option)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
+    String[] mStrs = new String[6];
+    String[] mImgs = new String[6];
+    Long[] prizeId = new Long[6];
+    private Bitmap[] mImgsBitmap = new Bitmap[6];
+    private Bitmap bgBitmap;
+    long themeRefId;
+    int luckNum;
+    String topPoster;
+    private void lotteryThemeWrite() {
+        Map<String, Object> options = new HashMap<>();
+        String userId = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
+        options.put("orderCode", orderCode);
+        options.put("userId", userId);
+        RetrofitClient.getInstance().getNewApiService()
+                .lotteryThemeWrite(options)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    luckNum = result.getData().getLuckNum();
+                    if(luckNum > 0){
+                        themeRefId = result.getData().getThemeRefId();
+                        topPoster = result.getData().getTopPoster();
+                        List<LotteryListBean.LotteryAwardsPOList> lotteryAwardsPOList = result.getData().getLotteryAwardsPOList();
+                        String background = result.getData().getBackground();
+                        Glide.with(getContext()).asBitmap().load(background).into(new SimpleTarget<Bitmap>() {
+                            @Override
+                            public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+                                bgBitmap = resource;
+                            }
+                        });
+                        for(int i = 0; i<lotteryAwardsPOList.size(); i++){
+                            mStrs[i] = lotteryAwardsPOList.get(i).getAwardsRefName();
+                            mImgs[i] = lotteryAwardsPOList.get(i).getAwardsPicUrl();
+                            prizeId[i] = lotteryAwardsPOList.get(i).getId();
+                            int finalI = i;
+                            Glide.with(getContext()).asBitmap().load(mImgs[i]).into(new SimpleTarget<Bitmap>() {
+                                @Override
+                                public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+                                    mImgsBitmap[finalI] = resource;
+                                    if(finalI == 5){
+                                        TurntablePopup turntablePopup = new TurntablePopup(PaymentResultFragment.this,getContext(),mStrs,mImgsBitmap,bgBitmap,themeRefId,luckNum,prizeId,topPoster);
+                                        if (!turntablePopup.isShowing()) {
+                                            turntablePopup.showPopupWindow();
+                                        }
+                                    }
+                                }
+                            });
+                        }
+                    }
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                    ToastUtil.alert(getContext(), throwable.getMessage());
+                });
+    }
+
+    /**
+     * 跳转订单详情
+     */
+    private void gotoOrderDetail(CheckoutBean.MerchantList item) {
+        int operateType = item.getOperateType();
+        //跳转订单详情
+        // 0：到家商家1：实物类商家2：跨境购商家3：服务类商家4：全平台
+        switch (operateType) {
+            case 0:
+            case 1:
+            case 2:
+            case 4:
+                //由于订单详情里面那个接口不返回物流信息，这里需要判断一下，如果有，把查物流的code带过去
+//                final List<OrderListBean.Orders> ordersBeanList = item.getOrders();
+//                OrderListBean.Orders ordersBean = ordersBeanList.get(0);
+//                if (ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_LOGISTICS)) {
+//                    List<OrderListBean.PackageList> packageCodeList = ordersBean.getPackageList();
+//                    ArrayList<String> codeList = new ArrayList<>();
+//                    for (OrderListBean.PackageList packageList : packageCodeList) {
+//                        codeList.add(packageList.getPackageCode());
+//                    }
+//                    ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderCode, codeList));
+//                } else {
+                startWithPop(PlatformOrderDetailFragment.newInstance(orderCode, false));
+//                }
+                break;
+            case 3:
+                if ("买单".equals(item.getIconText())) {
+                    startWithPop(PayBillOrderDetailFragment.newInstance(orderCode));
+                } else {
+                    startWithPop(ServiceOrderDetailFragment.newInstance(orderCode));
+                }
+                break;
+        }
+    }
+
+
+    /**
+     * 订单详情接口调用
+     */
+    @SuppressLint("CheckResult")
+    private void getGoodList() {
+        Map<String, Object> options = new HashMap<>();
+        options.put("flag", "fdpimcsr");
+        options.put("orderCode", orderCode);
+        options.put("platformId", 3);
+        showLoading();
+        RetrofitClient.getInstance().getNewApiService()
+                .getOrderDetails(options)
+                .map(new ResultCodeTransformFunction<>())
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    hideLoading();
+                    parentOrderCode = result.getOrderCode();
+                    detailInfo = result;
+                    if (detailInfo.getOrders().get(0).getSoCommunityGroupon() != null) {
+                        if (!TextUtils.isEmpty(detailInfo.getOrders().get(0).getSoCommunityGroupon().getCaptainId())) {
+                            mGoToShare.setVisibility(View.VISIBLE);
+                        } else {
+                            mGoToShare.setVisibility(View.GONE);
+                        }
+                    } else {
+                        mGoToShare.setVisibility(View.GONE);
+                    }
+
+
+                    bindData(result);
+
+
+                }, throwable -> {
+                    hideLoading();
+                    ToastUtil.alert(getContext(), "系统异常！");
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
+
+    /**
+     * 是否弹出领红包
+     * @param result
+     */
+
+    /**
+     * 订单详情接口调用
+     */
+    @SuppressLint("CheckResult")
+    private void getShowPopup() {
+        Map<String, Object> options = new HashMap<>();
+        options.put("activityCode", "202204141654210021");
+        options.put("orderCode", orderCode);
+        showLoading();
+        RetrofitClient.getInstance().getNewApiService()
+                .getShowPopup(options)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    hideLoading();
+                    if ("0".equals(result.getCode())&"true".equals(result.getData().getShowFlag())) {
+                        //弹出领取红包
+                        PromptReceiveRedEnvelopePopup promptReceiveRedEnvelopePopup = new PromptReceiveRedEnvelopePopup(getContext());
+                        promptReceiveRedEnvelopePopup.showPopupWindow();
+                        Glide.with(getContext()).load(result.getData().getSharePicUrl2()).into(promptReceiveRedEnvelopePopup.tvContentShare);
+                        promptReceiveRedEnvelopePopup.setGoodsOnClickListener(new PromptReceiveRedEnvelopePopup.GoodsOnClickListener() {
+                            @Override
+                            public void onClick(View v) {
+                                if (v.getId() == R.id.tv_content_share) {
+                                    showPopShare(orderCode, result.getData().getSharePicUrl1(), promptReceiveRedEnvelopePopup);
+                                } else if (v.getId() == R.id.tv_content_close) {
+                                    promptReceiveRedEnvelopePopup.dismiss();
+                                }
+                            }
+                        });
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    ToastUtil.alert(getContext(), "系统异常！");
+                    Timber.e(throwable, throwable.getMessage());
+                });
+
+    }
+
+    /* 分享弹窗
+     */
+    private void showPopShare(String getOrderCode, String sharedImageURL, PromptReceiveRedEnvelopePopup promptReceiveRedEnvelopePopup) {
+        UserInfoBean.UserInfo userinfo = null;
+        try {
+            userinfo = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if (userinfo == null) {
+            return;
+        }
+        String title = userinfo.getNickname() + "给你发红包啦，快来领取吧！ 比比谁最大~";
+        String mSharedContent = "领红包啦";
+        Glide.with(getContext()).asBitmap().load(sharedImageURL).into(new SimpleTarget<Bitmap>() {
+            @Override
+            public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+                mSharedBitmap = resource;
+                ShareWXHelper.getInstance().shareMimiProgramShopAndRedBackageActive(getContext(), mSharedBitmap, title, mSharedContent, sharedImageURL, getOrderCode);
+//                promptReceiveRedEnvelopePopup.dismiss();
+            }
+        });
+
+//
+    }
+
+
+    private void bindData(OrderListBean.Data result) {
+
+        final List<OrderListBean.Orders> ordersBeanList = result.getOrders();
+        OrderListBean.Orders ordersBean = ordersBeanList.get(0);
+        orderId = result.getOrderCode();
+        //商品信息列表
+        goodsBeanList = ordersBean.getItems();
+        if (goodsBeanList == null && goodsBeanList.isEmpty()) {
+            return;
+        }
+
+        List<SoVerificationCodeBean> soVerificationCodeList = ordersBean.getSoVerificationCodeList();
+
+
+        if (soVerificationCodeList != null && !soVerificationCodeList.isEmpty()) {
+            for (OrderListBean.Items item : goodsBeanList) {
+                int getRefundedNumCount = 0;
+                int getRefundingNumCount = 0;
+                for (SoVerificationCodeBean soVerification : soVerificationCodeList) {
+                    if (soVerification.getBusinessId() == item.getSoItemId()) {
+                        item.setCanVerifyNum(soVerification.getCanVerifyNum() - soVerification.getRefundingNum());
+                        getRefundingNumCount = getRefundingNumCount + soVerification.getRefundingNum();
+                        getRefundedNumCount = getRefundedNumCount + soVerification.getRefundedNum();
+                        item.setRefundingNum(getRefundingNumCount);
+                        item.setRefundedNum(getRefundedNumCount);
+                    }
+                }
+            }
+        }
+//        orderDetailItemAdapter.setNewData(goodsBeanList);
+    }
+
+
+    /**
+     * 获取头部信息
+     */
+    @SuppressLint("CheckResult")
+    private void getSearchHeaderInfo(String promotionId, OrderListBean.Data result) {
+        showLoading();
+        RetrofitClient.getInstance().getNewApiService()
+                .getGroupSearchHeaderInfo(promotionId)
+                .compose(HttpSchedulers.applySchedulers())
+                .subscribe(new HttpObserver<GroupGoodsListBean>(_mActivity) {
+                    @Override
+                    public void onSuccess(GroupGoodsListBean groupGoodsListBean) {
+                        if (groupGoodsListBean != null) {
+                            long getStart = Long.parseLong(groupGoodsListBean.startTime);
+                            long getEnd = Long.parseLong(groupGoodsListBean.endTime);
+
+                            String time = DateUtil.getTime(getStart, 18);
+                            startTime = getStart;
+                            String time1 = DateUtil.getTime(getEnd, 19);
+                            endTime = getEnd;
+                            activityText = time + "-" + time1;
+                            getShareImg(result);
+                        }
+
+                    }
+                });
+    }
+
+
+    /**
+     * 获取分享数据--shareCode
+     * 分联盛团和非联盛团两种
+     */
+    private void getShareImg(OrderListBean.Data result) {
+//        Log.e("ssss", "shareBitmap:" + shareBitmap);
+        final String userId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.id", "");
+        Map<String, Object> options = new HashMap<>();
+        options.put("type", "52");
+        options.put("platformId", "3");
+        options.put("companyId", "2100001");
+        options.put("guid", userId);
+        options.put("bizValue", result.getOrders().get(0).getSoCommunityGroupon().getHermesId());
+        if (!TextUtils.isEmpty(result.getOrders().get(0).getSoCommunityGroupon().getCaptainId())) {
+            options.put("paramId", result.getOrders().get(0).getSoCommunityGroupon().getCaptainId());
+        }
+        RetrofitClient.getInstance().getNewApiService()
+                .getShareDataNew(options)
+                .compose(HttpSchedulers.applySchedulers())
+                .subscribe(new HttpObserver<ShareInfoBean>(_mActivity) {
+                    @Override
+                    public void onSuccess(ShareInfoBean shareInfoBean) {
+                        mShareCode = shareInfoBean != null ? shareInfoBean.shareCode : "";
+                        shareData.title = "我刚在联盛团下单啦！\n超实惠！快到团里来";
+                        shareData.content = shareInfoBean.content;
+                        shareData.sharePicUrl = shareInfoBean.sharePicUrl;
+                        shareData.linkUrl = shareInfoBean.linkUrl;
+
+
+                        getShareImgReal(shareInfoBean, result);
+                        getShareImgCardReal(shareInfoBean, result);
+
+                    }
+                });
+
+        if (shareBitmap != null) return;
+
+    }
+
+
+    //联盛团分享图片
+    private void getShareImgReal(ShareInfoBean shareInfoBean, OrderListBean.Data result) {
+        if (TextUtils.isEmpty(activityText)) return;
+        UserInfoBean.UserInfo userinfo = null;
+        try {
+            userinfo = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if (userinfo == null) {
+            return;
+        }
+        String mMobile = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
+        Map<String, Object> options = new HashMap<>();
+        String scene = "";
+        if (!TextUtils.isEmpty(shareInfoBean.shareCode)) {
+            scene = shareInfoBean.shareCode + "," + result.getOrders().get(0).getSoCommunityGroupon().getId();
+        } else {
+            scene = result.getOrders().get(0).getSoCommunityGroupon().getId();
+        }
+        options.put("scene", shareInfoBean.shareCode);//mpid=123456&code=xxxxxx
+        options.put("name", userinfo.getNickname());
+        options.put("path", Constant.web.URL_GROUP_INDEX_PAGE);
+        options.put("userHead", userinfo.getHeadPicUrl());
+        options.put("activityTimeStart", startTime);
+        options.put("activityTimeEnd", endTime);
+        options.put("savePrice", zHuan2(String.valueOf(result.getOrderPromotionDiscount() + result.getOrderPaidByCoupon())));
+        options.put("itemNum", result.getOrders().get(0).getTotalProductNum());
+
+
+        ArrayList<ShareRequestItem> items = new ArrayList<>();
+
+        for (int i = 0; i < goodsBeanList.size(); i++) {
+            ShareRequestItem shareRequestItem = new ShareRequestItem();
+            shareRequestItem.setTitle(goodsBeanList.get(i).getProductCname());
+            shareRequestItem.setImageUrl(goodsBeanList.get(i).getProductPicPath());
+            shareRequestItem.setPrice(PriceUtils.zHuan2(goodsBeanList.get(i).getProductPriceSale()));
+            shareRequestItem.setOldPrice(PriceUtils.zHuan2(goodsBeanList.get(i).getProductPriceOriginal()));
+            shareRequestItem.setTop(0);
+            items.add(shareRequestItem);
+        }
+
+        options.put("items", items);
+
+        RetrofitClient.getInstance().getNewApiService()
+                .getOrderPosterShare(options)
+//                .map(new ResultCodeTransformFunction<>())
+//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(share -> {
+                    getPicUrl(share.getData());
+                    showShare();
+                }, throwable -> {
+                    hideLoading();
+                    Log.e("szfdzf", "share ：" + throwable.getMessage());
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
+    /**
+     * 将后台返回的base64格式的数据转为bitmap格式
+     */
+    public void getCardPicUrl(String url) {
+        shareCardUrl = url;
+    }
+
+
+    //联盛团分享卡片
+    private void getShareImgCardReal(ShareInfoBean shareInfoBean, OrderListBean.Data result) {
+
+        if (TextUtils.isEmpty(activityText)) return;
+        UserInfoBean.UserInfo userinfo = null;
+        try {
+            userinfo = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        if (userinfo == null) {
+            return;
+        }
+        Map<String, Object> options = new HashMap<>();
+        String scene = "";
+//        if (!TextUtils.isEmpty(shareInfoBean.shareCode)) {
+//            scene = shareInfoBean.shareCode + "," + goodsId;
+//        } else {
+//            scene = goodsId;
+//        }
+        options.put("scene", shareInfoBean.shareCode);//mpid=123456&code=xxxxxx
+        options.put("name", userinfo.getNickname());
+        options.put("userHead", userinfo.getHeadPicUrl());
+        options.put("activityTimeStart", startTime);
+        options.put("activityTimeEnd", endTime);
+        options.put("path", Constant.web.URL_GROUP_INDEX_PAGE);
+        options.put("savePrice", zHuan2(String.valueOf(result.getOrderPromotionDiscount() + result.getOrderPaidByCoupon())));
+        options.put("itemNum", result.getOrders().get(0).getTotalProductNum());
+
+        ArrayList<ShareRequestItem> items = new ArrayList<>();
+        for (int i = 0; i < goodsBeanList.size(); i++) {
+            ShareRequestItem shareRequestItem = new ShareRequestItem();
+            shareRequestItem.setTitle(goodsBeanList.get(i).getProductCname());
+            shareRequestItem.setImageUrl(goodsBeanList.get(i).getProductPicPath());
+            shareRequestItem.setPrice(PriceUtils.zHuan2(goodsBeanList.get(i).getProductPriceSale()));
+            shareRequestItem.setOldPrice(PriceUtils.zHuan2(goodsBeanList.get(i).getProductPriceOriginal()));
+            shareRequestItem.setTop(0);
+            items.add(shareRequestItem);
+        }
+        options.put("items", items);
+
+        RetrofitClient.getInstance().getNewApiService()
+                .getOrderCardShare(options)
+//                .map(new ResultCodeTransformFunction<>())
+//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(share -> {
+                    getCardPicUrl(share.getData());
+                    showShare();
+                }, throwable -> {
+                    hideLoading();
+                    Log.e("szfdzf", "share ：" + throwable.getMessage());
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
+
+    /**
+     * 分享弹窗
+     */
+    private void showShare() {
+        hideLoading();
+        if (shareBitmap == null) return;
+        if (shareData != null) {
+            if (shareNavPopup == null) {
+                shareNavPopup = new ShareNavPopup(getContext());
+            }
+            shareNavPopup.setShareType(ShareNavPopup.TYPE_ORDER);
+            shareNavPopup.setGoodId(goodsId);
+            shareNavPopup.setPlaybillBitmap(shareBitmap);
+            shareNavPopup.setSharedTitle(shareData.title);
+            shareNavPopup.setSharedContent(shareData.content);
+            shareNavPopup.setSharedImageURL(shareCardUrl);
+//            shareNavPopup.setSharedCardImage(shareCardBitmap);
+            shareNavPopup.setSharedURL(String.format(Constant.web.URL_GROUP_ACTIVE, detailInfo.getOrders().get(0).getSoCommunityGroupon().getHermesId(), mShareCode));
+            shareNavPopup.setShareCode(mShareCode);
+            shareNavPopup.showPopupWindow();
+        }
+    }
+
+
+    /**
+     * 将后台返回的base64格式的数据转为bitmap格式
+     *
+     * @param base64
+     */
+    public void getPicUrl(String base64) {
+        String s = base64.replace("data:image/png;base64,", "");
+        byte[] decodedString = Base64.decode(s, Base64.DEFAULT);
+        Bitmap decodedByte = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
+        shareBitmap = decodedByte;
+        if (shareNavPopup != null) {
+            shareNavPopup.setPlaybillBitmap(shareBitmap);
+        }
+    }
+
+
+    public String zHuan(double f) {
+        DecimalFormat df = new DecimalFormat("#.00");
+        return df.format(f);
+
+    }
+
+    public String zHuan(String f) {
+        DecimalFormat format = new DecimalFormat("0.00");
+        String a = format.format(new BigDecimal(f));
+        return a;
+    }
+
+    public String zHuan2(String f) {
+        DecimalFormat format = new DecimalFormat("0.##");
+        String a = format.format(new BigDecimal(f));
+        return a;
+    }
+
+
+}

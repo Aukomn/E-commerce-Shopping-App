@@ -177,7 +177,7 @@
 
         <!--        </LinearLayout>-->
 
-<!--        <com.yijiago.ecstore.platform.search.widget.CouponView-->
+<!--        <cn.walmart.app.platform.search.widget.CouponView-->
 <!--            android:id="@+id/cv_1"-->
 <!--            android:layout_width="wrap_content"-->
 <!--            android:layout_height="17dp"-->
@@ -187,7 +187,7 @@
 <!--            android:orientation="horizontal"-->
 <!--            android:visibility="visible" />-->
 
-<!--        <com.yijiago.ecstore.platform.search.widget.CouponView-->
+<!--        <cn.walmart.app.platform.search.widget.CouponView-->
 <!--            android:id="@+id/cv_2"-->
 <!--            android:layout_width="wrap_content"-->
 <!--            android:layout_height="17dp"-->
@@ -367,7 +367,7 @@
                 android:layout_height="19.5dp"
                 android:src="@mipmap/icon_add" />
 
-            <com.yijiago.ecstore.widget.business.BuyWidget
+            <cn.walmart.app.widget.business.BuyWidget
                 android:id="@+id/ly_buy_widget"
                 android:visibility="gone"
                 android:layout_width="wrap_content"
@@ -398,7 +398,7 @@
             android:layout_height="0.5dp"
             android:background="@color/color_eeeeee" />
 
-        <com.yijiago.ecstore.widget.RatioImageView
+        <cn.walmart.app.widget.RatioImageView
             android:id="@+id/iv_shop_cover"
             android:layout_width="40dp"
             android:layout_height="40dp"

@@ -67,7 +67,7 @@
                     android:layout_toRightOf="@id/tv_86"
                     android:background="#AFB4B6" />
 
-                <com.yijiago.ecstore.widget.SeaEditText
+                <cn.walmart.app.widget.SeaEditText
                     android:id="@+id/phone_number"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
@@ -111,7 +111,7 @@
                 android:layout_height="40dp"
                 android:layout_marginTop="2dp">
 
-                <com.yijiago.ecstore.widget.SeaEditText
+                <cn.walmart.app.widget.SeaEditText
                     android:id="@+id/phone_code"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
@@ -128,7 +128,7 @@
                     android:textSize="16sp"
                     app:clear_icon="@mipmap/clear_btn" />
 
-                <com.yijiago.ecstore.login.fragment.CountDownTimerButton
+                <cn.walmart.app.login.fragment.CountDownTimerButton
                     android:id="@+id/count_down_text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -166,7 +166,7 @@
                 android:layout_height="40dp"
                 android:layout_marginTop="2dp">
 
-                <com.yijiago.ecstore.widget.SeaEditText
+                <cn.walmart.app.widget.SeaEditText
                     android:id="@+id/invitation_code"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
@@ -229,7 +229,7 @@
 
             </LinearLayout>
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/bt_login"
                 android:layout_width="match_parent"
                 android:layout_height="49dp"

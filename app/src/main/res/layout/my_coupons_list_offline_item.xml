@@ -150,7 +150,7 @@
                     android:textColor="@color/white"
                     android:textSize="11dp" />
 
-                <com.yijiago.ecstore.widget.StateButton
+                <cn.walmart.app.widget.StateButton
                     android:id="@+id/get_coupon"
                     android:layout_width="60dp"
                     android:layout_height="19dp"

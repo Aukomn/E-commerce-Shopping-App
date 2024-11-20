@@ -70,7 +70,7 @@
                 android:textSize="@dimen/sp_12"
                 android:textStyle="bold" />
 
-            <com.yijiago.ecstore.widget.timber.TimerWidget
+            <cn.walmart.app.widget.timber.TimerWidget
                 android:id="@+id/ly_active_timer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

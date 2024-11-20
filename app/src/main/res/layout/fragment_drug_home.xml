@@ -114,7 +114,7 @@
                 android:src="@mipmap/ic_home_message"
                 android:gravity="center"/>
 
-            <com.yijiago.ecstore.widget.BadgeValueTextView
+            <cn.walmart.app.widget.BadgeValueTextView
                 android:id="@+id/tv_message_badge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

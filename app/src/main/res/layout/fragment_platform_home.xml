@@ -142,7 +142,7 @@
                 android:gravity="center"
                 android:src="@mipmap/ic_home_message" />
 
-            <com.yijiago.ecstore.widget.BadgeValueTextView
+            <cn.walmart.app.widget.BadgeValueTextView
                 android:id="@+id/tv_message_badge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -240,7 +240,7 @@
                     android:gravity="center"
                     android:src="@mipmap/ic_home_message" />
 
-                <com.yijiago.ecstore.widget.BadgeValueTextView
+                <cn.walmart.app.widget.BadgeValueTextView
                     android:id="@+id/tv_message_badge_style_A"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

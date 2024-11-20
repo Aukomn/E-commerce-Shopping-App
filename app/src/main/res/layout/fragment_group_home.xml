@@ -128,7 +128,7 @@
                     </LinearLayout>
 
 
-                    <com.yijiago.ecstore.widget.BadgeValueTextView
+                    <cn.walmart.app.widget.BadgeValueTextView
                         android:id="@+id/tv_pre_comment_badge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -275,7 +275,7 @@
                 app:cardCornerRadius="@dimen/dp_5"
                 app:cardElevation="@dimen/dp_0">
 
-                <com.yijiago.ecstore.group.widget.GroupBannerLayoutView
+                <cn.walmart.app.group.widget.GroupBannerLayoutView
                     android:id="@+id/cbl_banner"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
@@ -299,7 +299,7 @@
                         tools:layout_marginBottom="@dimen/dp_1_half" />
 
 
-                </com.yijiago.ecstore.group.widget.GroupBannerLayoutView>
+                </cn.walmart.app.group.widget.GroupBannerLayoutView>
 
             </androidx.cardview.widget.CardView>
 
@@ -313,7 +313,7 @@
                 android:paddingBottom="@dimen/dp_1"
                 android:visibility="gone">
 
-                <com.yijiago.ecstore.widget.tabBar.ScrollerTabLayout
+                <cn.walmart.app.widget.tabBar.ScrollerTabLayout
                     android:id="@+id/ly_tab_bar"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -342,7 +342,7 @@
             </LinearLayout>
 
 
-            <com.yijiago.ecstore.widget.AutofitViewPager
+            <cn.walmart.app.widget.AutofitViewPager
                 android:id="@+id/vp_list"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -412,7 +412,7 @@
         android:paddingBottom="@dimen/dp_2"
         android:visibility="gone">
 
-        <com.yijiago.ecstore.widget.tabBar.ScrollerTabLayout
+        <cn.walmart.app.widget.tabBar.ScrollerTabLayout
             android:id="@+id/ly_tab_title_bar"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

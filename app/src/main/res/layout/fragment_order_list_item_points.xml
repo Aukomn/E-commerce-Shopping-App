@@ -27,7 +27,7 @@
             android:paddingLeft="@dimen/dp_10"
             android:paddingRight="@dimen/dp_10">
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/shop_type_points"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -49,7 +49,7 @@
                 app:normalTextColor="@color/color_ff4050"
                 app:radius="@dimen/dp_4" />
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/shop_type"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -137,7 +137,7 @@
                     android:layout_weight="1"
                     android:orientation="horizontal">
 
-                    <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+                    <cn.walmart.app.widget.recyclerView.NoRecyclerView
                         android:id="@+id/rv_goods_list"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -202,7 +202,7 @@
                             tools:text="雅戈尔男士man年轻帅气的北欧风格西装服饰" />
 
 
-                        <com.yijiago.ecstore.widget.recyclerView.NoRecyclerView
+                        <cn.walmart.app.widget.recyclerView.NoRecyclerView
                             android:id="@+id/rv_consume_promise_list"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -288,7 +288,7 @@
                 android:visibility="gone"
                 tools:visibility="visible" />
 
-            <com.yijiago.ecstore.widget.timber.TimerWidget
+            <cn.walmart.app.widget.timber.TimerWidget
                 android:id="@+id/ly_payment_timeout"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

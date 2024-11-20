@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.yijiago.ecstore.login.fragment.WXLoginItem xmlns:android="http://schemas.android.com/apk/res/android"
+<cn.walmart.app.login.fragment.WXLoginItem xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/wx_login_item_ly"
     android:layout_width="match_parent"
     android:orientation="vertical"
@@ -57,4 +57,4 @@
         </LinearLayout>
 
     </LinearLayout>
-</com.yijiago.ecstore.login.fragment.WXLoginItem>
+</cn.walmart.app.login.fragment.WXLoginItem>

@@ -175,7 +175,7 @@
                         android:textColor="@color/color_333333"
                         android:textSize="@dimen/sp_13" />
 
-                    <com.yijiago.ecstore.widget.SeaEditText
+                    <cn.walmart.app.widget.SeaEditText
                         android:id="@+id/pick_name_edit"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -301,7 +301,7 @@
                 android:textColor="@color/color_333333"
                 android:textSize="@dimen/sp_13" />
 
-            <com.yijiago.ecstore.widget.SeaEditText
+            <cn.walmart.app.widget.SeaEditText
                 android:id="@+id/detailed_address_edit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

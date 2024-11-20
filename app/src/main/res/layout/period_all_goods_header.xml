@@ -42,7 +42,7 @@
                 android:textColor="#222222"
                 android:textSize="@dimen/sp_14" />
 
-            <com.yijiago.ecstore.widget.timber.TimerWidget
+            <cn.walmart.app.widget.timber.TimerWidget
                 android:id="@+id/ly_active_timer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -104,7 +104,7 @@
         </LinearLayout>
     </RelativeLayout>
 
-    <com.yijiago.ecstore.group.widget.GroupListBannerLayoutView
+    <cn.walmart.app.group.widget.GroupListBannerLayoutView
         android:id="@+id/cbl_banner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -125,7 +125,7 @@
             app:is_auto_loop="true"
             tools:background="@drawable/image_placeholder"
             tools:layout_marginBottom="@dimen/dp_1_half" />
-    </com.yijiago.ecstore.group.widget.GroupListBannerLayoutView>
+    </cn.walmart.app.group.widget.GroupListBannerLayoutView>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -138,7 +138,7 @@
         android:paddingRight="@dimen/dp_10"
         android:paddingBottom="8dp">
 
-        <com.yijiago.ecstore.widget.TagTextView
+        <cn.walmart.app.widget.TagTextView
             android:id="@+id/tv_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

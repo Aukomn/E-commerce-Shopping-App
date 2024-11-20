@@ -60,3 +60,5 @@ app/release
 /.idea/
 /.idea
 /app/debug
+
+hyper-app.keystore

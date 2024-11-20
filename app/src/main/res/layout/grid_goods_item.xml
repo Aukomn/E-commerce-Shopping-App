@@ -204,7 +204,7 @@
         android:textColor="@color/white"
         android:textSize="@dimen/sp_9" />
 
-    <!--    <com.yijiago.ecstore.platform.search.widget.CouponView-->
+    <!--    <cn.walmart.app.platform.search.widget.CouponView-->
     <!--        android:layout_width="wrap_content"-->
     <!--        android:layout_height="17dp"-->
     <!--        android:layout_below="@+id/tv_title"-->
@@ -472,7 +472,7 @@
             android:textColor="@color/white"
             android:textSize="12sp" />
 
-        <com.yijiago.ecstore.widget.timber.TimerWidget
+        <cn.walmart.app.widget.timber.TimerWidget
             android:id="@+id/ly_active_timer"
             android:layout_width="0dp"
             android:layout_height="match_parent"

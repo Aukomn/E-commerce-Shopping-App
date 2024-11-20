@@ -73,7 +73,7 @@
             android:textColor="@color/color_ff101b"
             android:textSize="@dimen/sp_12" />
 
-        <com.yijiago.ecstore.widget.StateButton
+        <cn.walmart.app.widget.StateButton
             android:id="@+id/btn_immediately_payment"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

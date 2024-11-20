@@ -79,7 +79,7 @@
             android:paddingBottom="@dimen/dp_24">
 
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/btn_recharge"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

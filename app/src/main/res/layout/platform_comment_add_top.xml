@@ -52,7 +52,7 @@
             android:textSize="15sp"/>
 
 
-        <com.yijiago.ecstore.order.comment.widget.GoodsCommentAddScoreView
+        <cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView
             android:id="@+id/shop_score"
             android:layout_width="wrap_content"
             android:layout_height="30dp"
@@ -76,7 +76,7 @@
             android:textSize="15sp"/>
 
 
-        <com.yijiago.ecstore.order.comment.widget.GoodsCommentAddScoreView
+        <cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView
             android:id="@+id/logistics_score"
             android:layout_width="wrap_content"
             android:layout_height="30dp"

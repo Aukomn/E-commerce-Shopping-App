@@ -56,7 +56,7 @@
         tools:itemCount="1"
         tools:listitem="@layout/fragment_new_home_shop_list_item" />
 
-    <com.yijiago.ecstore.utils.DrawableCenterTextView
+    <cn.walmart.app.utils.DrawableCenterTextView
         android:id="@+id/load_tips"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

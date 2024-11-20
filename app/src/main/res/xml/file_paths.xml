@@ -5,5 +5,5 @@
         path="pictures" />
     <external-path
         name="my_images"
-        path="Android/data/com.yijiago.ecstore/files/Pictures" />
+        path="Android/data/cn.walmart.app/files/Pictures" />
 </paths>

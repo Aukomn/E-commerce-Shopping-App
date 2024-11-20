@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.yijiago.ecstore.group.widget.PeriodAllGoodsItemView xmlns:android="http://schemas.android.com/apk/res/android"
+<cn.walmart.app.group.widget.PeriodAllGoodsItemView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/ly_item"
@@ -109,4 +109,4 @@
     </LinearLayout>
     </LinearLayout>
 
-</com.yijiago.ecstore.group.widget.PeriodAllGoodsItemView>
+</cn.walmart.app.group.widget.PeriodAllGoodsItemView>

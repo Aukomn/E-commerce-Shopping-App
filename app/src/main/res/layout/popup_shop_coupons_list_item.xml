@@ -117,7 +117,7 @@
 
             </LinearLayout>
 
-            <com.yijiago.ecstore.widget.StateButton
+            <cn.walmart.app.widget.StateButton
                 android:id="@+id/btn_coupons_state"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/dp_24"

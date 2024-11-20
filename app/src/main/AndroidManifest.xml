@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.yijiago.ecstore">
+    package="cn.walmart.app">
 
     <queries>
         <!-- 声明所要进行交互的应用名 -->
@@ -89,7 +89,7 @@
         <!-- since 3.0.9 Required SDK 核心功能-->
         <provider
             android:name="cn.jpush.android.service.DataProvider"
-            android:authorities="com.yijiago.ecstore.DataProvider"
+            android:authorities="cn.walmart.app.DataProvider"
             android:exported="false"
             tools:replace="android:exported" />
 
@@ -109,7 +109,7 @@
         <!-- since 3.1.0 Required SDK 核心功能-->
         <provider
             android:name="cn.jpush.android.service.DownloadProvider"
-            android:authorities="com.yijiago.ecstore.DownloadProvider"
+            android:authorities="cn.walmart.app.DownloadProvider"
             android:exported="false" />
 
 
@@ -121,7 +121,7 @@
             android:exported="false">
             <intent-filter android:priority="1000">
                 <action android:name="cn.jpush.android.intent.NOTIFICATION_RECEIVED_PROXY" />
-                <category android:name="com.yijiago.ecstore" />
+                <category android:name="cn.walmart.app" />
             </intent-filter>
             <!-- Optional -->
         </receiver>
@@ -138,7 +138,7 @@
             <intent-filter>
                 <action android:name="cn.jpush.android.intent.JNotifyActivity" />
                 <category android:name="android.intent.category.DEFAULT" /><!--Required SDK核心功能 since 4.2.2-->
-                <category android:name="com.yijiago.ecstore" />
+                <category android:name="cn.walmart.app" />
             </intent-filter>
         </activity>
 
@@ -160,7 +160,7 @@
                 <action android:name="cn.jpush.android.ui.PushActivity" />
 
                 <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="com.yijiago.ecstore" />
+                <category android:name="cn.walmart.app" />
             </intent-filter>
         </activity>
 
@@ -172,7 +172,7 @@
 
             <intent-filter>
                 <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="com.yijiago.ecstore" />
+                <category android:name="cn.walmart.app" />
             </intent-filter>
         </activity>
 
@@ -189,8 +189,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.DEFAULT" />
 
-                <action android:name="com.yijiago.ecstore.MainActivity" />
-                <category android:name="com.yijiago.ecstore" />
+                <action android:name="cn.walmart.app.MainActivity" />
+                <category android:name="cn.walmart.app" />
             </intent-filter>
 
             <!-- scheme设置 -->
@@ -208,7 +208,7 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="lianshenghlb" android:host="com.yijiago.ecstore"/>
+                <data android:scheme="lianshenghlb" android:host="cn.walmart.app"/>
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
@@ -248,14 +248,14 @@
             android:exported="true"
             android:label="@string/app_name"
             android:launchMode="singleTask"
-            android:taskAffinity="com.yijiago.ecstore"
+            android:taskAffinity="cn.walmart.app"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" /> <!-- 高德service -->
 
 
 
 
         <activity
-            android:name="com.yijiago.ecstore.category.CategoryActivity"
+            android:name="cn.walmart.app.category.CategoryActivity"
             android:exported="false"
             android:theme="@style/splashTheme_start"/>
 
@@ -281,7 +281,7 @@
             android:value="6eed973aa6d7206c087b5e0ff8530d7e" /> <!-- 微信分享 -->
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.yijiago.ecstore.fileprovider"
+            android:authorities="cn.walmart.app.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
@@ -308,7 +308,7 @@
             android:exported="false">
             <intent-filter>
                 <action android:name="cn.jpush.android.intent.RECEIVE_MESSAGE" />
-                <category android:name="com.yijiago.ecstore" />
+                <category android:name="cn.walmart.app" />
             </intent-filter>
         </receiver>
 
@@ -384,6 +384,22 @@
             android:windowSoftInputMode="adjustUnspecified|stateHidden"
             android:theme="@android:style/Theme.NoTitleBar"/>
 
+        <activity android:name=".flutter.HyperFlutterActivity"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:exported="true"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <meta-data
+                android:name="io.flutter.app.android.SplashScreenUntilFirstFrame"
+                android:value="true" />
+        </activity>
+
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
     </application>
 
 </manifest>
