@@ -1,18 +1,14 @@
 package cn.walmart.app.base;
 
 import android.app.Activity;
+import android.app.Application;
 import android.content.Context;
 import android.content.IntentFilter;
 import android.content.res.Resources;
 import android.text.TextUtils;
 
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-import androidx.multidex.MultiDex;
-import androidx.multidex.MultiDexApplication;
 
-import com.baidu.mobstat.StatService;
-import com.gnete.upbc.cashier.GneteEnv;
-import com.gnete.upbc.cashier.GnetePayConfig;
 import com.helipay.sdk.minipay.api.MNApi;
 import com.helipay.zsppay_lib.ZSPPayApi;
 import com.kk.taurus.playerbase.config.PlayerConfig;
@@ -31,6 +27,9 @@ import com.sobot.chat.ZCSobotApi;
 import com.sobot.chat.api.apiUtils.SobotBaseUrl;
 import com.sobot.chat.api.enumtype.SobotChatAvatarDisplayMode;
 import com.sobot.chat.api.enumtype.SobotChatTitleDisplayMode;
+
+import cn.jiguang.api.utils.JCollectionAuth;
+import cn.jpush.android.api.JPushInterface;
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
 import cn.walmart.app.location.LocationManager;
@@ -40,19 +39,15 @@ import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.receiver.ApplicationLifecycleListener;
 import cn.walmart.app.receiver.ForegroundChangedReceiver;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DebuggerUtils;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.widget.keyboad.KeyboardVisibilityObserver;
 import cn.walmart.app.widget.refresh.HomeRefreshHeader;
-
-import cn.jiguang.api.utils.JCollectionAuth;
-import cn.jpush.android.api.JPushInterface;
 import me.yokeyword.fragmentation.Fragmentation;
 import me.yokeyword.fragmentation.helper.ExceptionHandler;
 import timber.log.Timber;
 
 
-public class App extends MultiDexApplication {
+public class App extends Application {
 
     // 清空信息
     public static boolean clsMsg = false;
@@ -85,12 +80,6 @@ public class App extends MultiDexApplication {
             resources.updateConfiguration(configuration, resources.getDisplayMetrics());
         }
         return resources;
-    }
-
-    @Override
-    protected void attachBaseContext(Context base) {
-        super.attachBaseContext(base);
-        MultiDex.install(this);
     }
 
     @Override

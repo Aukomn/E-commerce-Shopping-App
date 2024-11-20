@@ -2,24 +2,19 @@ apply plugin: 'com.android.application'
 apply plugin: 'com.huawei.agconnect'
 
 android {
-    compileSdkVersion 34
-    buildToolsVersion "30.0.2"
-
+    namespace "cn.walmart.app"
+    compileSdk 34
     ndkVersion "21.1.6352462"
-
     defaultConfig {
         applicationId "cn.walmart.app"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode 4089
-        versionName "4.0.89"
-
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        versionCode 100
+        versionName "1.0.0"
 
         aaptOptions.cruncherEnabled = false
         aaptOptions.useNewCruncher = false
         flavorDimensions "versionCode"
-        multiDexEnabled true
 
         ndk {
             //设置支持的SO库架构（开发者可以根据需要，选择一个或多个平台的so）
@@ -86,31 +81,10 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            multiDexEnabled = true
             signingConfig signingConfigs.releaseConfig
         }
         debug {
             signingConfig signingConfigs.releaseConfig
-        }
-    }
-//    productFlavors {
-//        walmart {
-//            applicationId "cn.walmart.app"
-//        }
-//
-//    }
-//
-//    flavorDimensions "default"
-//
-//    productFlavors.all {
-//        flavor -> flavor.manifestPlaceholders = [APP_CHANNEL: name]
-//    }
-
-
-    sourceSets {
-        main {
-            res.srcDirs = ['src/main/res', 'src/main/res/color']
-            jniLibs.srcDirs = ['libs']
         }
     }
 
@@ -120,14 +94,10 @@ android {
         doNotStrip "**/lib*Captcha*.so"
     }
 
-    repositories {
-        flatDir {
-            dirs 'libs'
-        }
-    }
     buildFeatures {
         viewBinding true
     }
+
     configurations.all {
         resolutionStrategy {
             force 'androidx.core:core:1.6.0'
@@ -137,10 +107,8 @@ android {
 
 }
 dependencies {
-    implementation fileTree(dir: "libs", include: ["*.jar"])
-    implementation(name: 'w_auth-release_v153_sec', ext: 'aar')
-    //顶像验证
-    implementation(name: 'dx-captcha-v5.3.3r.61eb6809', ext: 'aar')
+    implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
+
     implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
     implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.0.0'
@@ -161,13 +129,8 @@ dependencies {
 
     implementation 'com.google.android:flexbox:1.0.0'
     implementation project(path: ':appupdateX')
-    testImplementation 'junit:junit:4.12'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.2'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
-
 
     implementation 'androidx.recyclerview:recyclerview:1.3.0'
-    implementation 'androidx.multidex:multidex:2.0.1'
 
     // Fragment 管理
     implementation 'me.xuexuan:fragmentationx:1.0.5'
@@ -250,7 +213,6 @@ dependencies {
     // 微信
 
     // 招行
-    implementation(name: 'cmbsdk-release-1.1.7', ext: 'aar')
 
     // 工行
     implementation project(path: ':icbcPaySDK')
@@ -313,22 +275,15 @@ dependencies {
     // 其中latest.release指代最新Bugly NDK版本号，也可以指定明确的版本号，例如3.0
     api 'com.tencent.bugly:crashreport:latest.release'
 
-    implementation(name: 'gnete-pay-plugin-2.1.1', ext: 'aar')
-    implementation(name: 'qmf-ppplugin-android-3.1.6', ext: 'aar')
-
-    implementation(name: 'minipay-release', ext: 'aar')
     //implementation 'com.tencent.mm.opensdk:wechat-sdk-android-without-mta:6.6.4'
     api 'com.tencent.mm.opensdk:wechat-sdk-android:+'
 
-    implementation(name: 'zsppay_lib-release', ext: 'aar')
     implementation 'androidx.core:core-ktx:1.3.2'
     api 'com.lzy.net:okgo:3.0.4'
     api 'com.google.code.gson:gson:2.8.0'
     api 'com.squareup.picasso:picasso:2.5.2'
 
     implementation 'com.baidu.mobstat:mtj-sdk-circle:latest.integration'
-
-    implementation(name: 'MobilePayment-v2.1.0', ext: 'aar')
 
     debugImplementation 'cn.walmart.app:flutter_debug:1.0'
 //    profileImplementation 'cn.walmart.app:flutter_profile:1.0'
