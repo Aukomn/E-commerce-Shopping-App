@@ -56,7 +56,6 @@
     <string name="str_rebate_vouchers">返利券</string>
     <string name="str_gift_card">电子购物卡</string>
 
-
     <string name="str_recharge">点击可充值</string>
     <string name="str_integral">积分</string>
     <string name="str_deposit_card">通用储值卡</string>
@@ -74,7 +73,6 @@
     <string name="str_join_plus_member">加入Plus会员</string>
     <string name="str_shopping_rebate_immediately">立享购物返利</string>
     <string name="str_cooperation_purchase">合作购</string>
-
 
     <!-- 首页 -->
     <string name="str_change_password">修改密码</string>
@@ -197,7 +195,6 @@
         <item>分类</item>
     </string-array>
 
-
     <!--loading-->
     <string-array name="tabs_food_home">
         <item>外卖到家</item>
@@ -261,6 +258,5 @@
     <string name="price_from_low_to_high">价格从低到高</string>
     <string name="default_sort">默认排序</string>
     <string name="done">完成</string>
-
 
 </resources>

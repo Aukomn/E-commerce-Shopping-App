@@ -7,7 +7,7 @@
         <package android:name="com.android.bankabc" />
         <package android:name="cmb.pb" />
         <package android:name="com.unionpay" />
-        <package android:name="com.eg.android.AlipayGphone"/>
+        <package android:name="com.eg.android.AlipayGphone" />
     </queries>
 
     <queries>
@@ -20,10 +20,10 @@
         <package android:name="com.tencent.mm" />
     </queries>
     <queries>
-        <package android:name="cn.cyberIdentity.certification"/>
+        <package android:name="cn.cyberIdentity.certification" />
     </queries>
 
-    <uses-permission android:name="com.huawei.android.launcher.permission.CHANGE_BADGE "/>
+    <uses-permission android:name="com.huawei.android.launcher.permission.CHANGE_BADGE " />
     <uses-permission android:name="com.vivo.notification.permission.BADGE_ICON" />
 
     <uses-permission android:name="android.permission.FLASHLIGHT" />
@@ -50,7 +50,8 @@
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.WRITE_SETTINGS"
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.GET_TASKS" />
 
@@ -69,7 +70,6 @@
         android:usesCleartextTraffic="true"
         tools:replace="android:allowBackup,icon,android:theme">
 
-
         <!-- Required SDK 核心功能-->
         <!-- 可配置 android:process 参数将 PushService 放在其他进程中 -->
         <service
@@ -84,14 +84,12 @@
             </intent-filter>
         </service>
 
-
         <!-- since 3.0.9 Required SDK 核心功能-->
         <provider
             android:name="cn.jpush.android.service.DataProvider"
             android:authorities="cn.walmart.app.DataProvider"
             android:exported="false"
             tools:replace="android:exported" />
-
 
         <!-- since 1.8.0 option 可选项。用于同一设备中不同应用的 JPush 服务相互拉起的功能。 -->
         <!-- 若不启用该功能可删除该组件，或把 enabled 设置成 false ；App 不会被其他 App 拉起，但会拉起其他的 App。 -->
@@ -111,7 +109,6 @@
             android:authorities="cn.walmart.app.DownloadProvider"
             android:exported="false" />
 
-
         <!-- Required SDK 核心功能-->
         <receiver
             android:name="cn.jpush.android.service.PushReceiver"
@@ -125,8 +122,9 @@
             <!-- Optional -->
         </receiver>
 
-        <receiver android:name="cn.jpush.android.service.AlarmReceiver" tools:node="remove"/>
-
+        <receiver
+            android:name="cn.jpush.android.service.AlarmReceiver"
+            tools:node="remove" />
 
         <!--Required SDK核心功能 since 3.3.0-->
         <activity
@@ -177,9 +175,9 @@
 
         <activity
             android:name=".MainActivity"
-            android:screenOrientation="portrait"
-            android:launchMode="singleTop"
             android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
             android:theme="@style/splashTheme_start"
             android:windowSoftInputMode="adjustPan|adjustResize">
             <intent-filter>
@@ -194,25 +192,29 @@
 
             <!-- scheme设置 -->
             <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="apppaytest"/>
+                <data android:scheme="apppaytest" />
             </intent-filter>
             <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="liansheng"/>
+                <data android:scheme="liansheng" />
             </intent-filter>
             <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="lianshenghlb" android:host="cn.walmart.app"/>
+
+                <data
+                    android:host="cn.walmart.app"
+                    android:scheme="lianshenghlb" />
             </intent-filter>
             <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="lianshengshenghuo"/>
+                <data android:scheme="lianshengshenghuo" />
             </intent-filter>
         </activity>
         <activity
@@ -250,13 +252,10 @@
             android:taskAffinity="cn.walmart.app"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" /> <!-- 高德service -->
 
-
-
-
         <activity
             android:name="cn.walmart.app.category.CategoryActivity"
             android:exported="false"
-            android:theme="@style/splashTheme_start"/>
+            android:theme="@style/splashTheme_start" />
 
         <activity
             android:name=".popup.LogisticsFillPopup"
@@ -311,13 +310,12 @@
             </intent-filter>
         </receiver>
 
-
         <!--        //小米推送-->
         <receiver
             android:name="cn.jpush.android.service.PushReceiver"
             android:enabled="true"
-            tools:node="replace"
-            android:exported="false">
+            android:exported="false"
+            tools:node="replace">
             <intent-filter android:priority="1000">
                 <action android:name="cn.jpush.android.intent.NOTIFICATION_RECEIVED_PROXY" />
                 <!--Required  显示通知栏 -->
@@ -327,10 +325,16 @@
         </receiver>
 
         <!--集成qmf-ppplugin-android-3.1.1.aar需要添加声明-->
-        <meta-data android:name="PPPaySDK" android:value="true" />
-        <meta-data android:name="CurrentEnvironment" android:value="PROD" />
+        <meta-data
+            android:name="PPPaySDK"
+            android:value="true" />
+        <meta-data
+            android:name="CurrentEnvironment"
+            android:value="PROD" />
 
-        <uses-library android:name="org.simalliance.openmobileapi" android:required="false" />
+        <uses-library
+            android:name="org.simalliance.openmobileapi"
+            android:required="false" />
         <activity
             android:name="com.unionpay.UPPayWapActivity"
             android:configChanges="orientation|keyboardHidden"
@@ -375,20 +379,26 @@
         <activity
             android:name="com.chinapay.mobilepayment.activity.MainActivity"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustUnspecified|stateHidden"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
         <activity
             android:name="com.chinapay.mobilepayment.activity.WebViewActivity"
             android:screenOrientation="portrait"
+            android:theme="@android:style/Theme.NoTitleBar"
+            android:windowSoftInputMode="adjustUnspecified|stateHidden" />
+        <activity
+            android:name="cn.walmart.app.activities.BannerImageDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustUnspecified|stateHidden"
-            android:theme="@android:style/Theme.NoTitleBar"/>
-
-        <activity android:name=".flutter.HyperFlutterActivity"
+            />
+        <activity
+            android:name=".flutter.HyperFlutterActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:exported="true"
+            android:hardwareAccelerated="true"
             android:launchMode="singleTop"
             android:theme="@style/LaunchTheme"
-            android:exported="true"
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
-            android:hardwareAccelerated="true"
             android:windowSoftInputMode="adjustResize">
 
             <meta-data

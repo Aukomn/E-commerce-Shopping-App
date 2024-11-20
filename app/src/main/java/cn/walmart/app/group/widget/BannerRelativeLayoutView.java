@@ -3,10 +3,7 @@ package cn.walmart.app.group.widget;
 import android.content.Context;
 import android.media.MediaMetadataRetriever;
 import android.os.Build;
-import android.os.Bundle;
-import android.text.SpannableString;
 import android.text.TextUtils;
-import android.text.style.AbsoluteSizeSpan;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.View;
@@ -19,31 +16,22 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.kk.taurus.playerbase.assist.InterEvent;
-import com.kk.taurus.playerbase.assist.OnVideoViewEventHandler;
 import com.kk.taurus.playerbase.entity.DataSource;
 import com.kk.taurus.playerbase.event.OnPlayerEventListener;
 import com.kk.taurus.playerbase.receiver.ReceiverGroup;
 import com.kk.taurus.playerbase.widget.BaseVideoView;
+
 import cn.walmart.app.R;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
-import cn.walmart.app.platform.home.bean.PictureListBean;
-import cn.walmart.app.platform.home.bean.PlatformPageSectionMultiItem;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.video.DataInter;
-import cn.walmart.app.widget.RatioImageView;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+
 import com.youth.banner.Banner;
 import com.youth.banner.adapter.BannerAdapter;
-import com.youth.banner.indicator.CircleIndicator;
 import com.youth.banner.listener.OnBannerListener;
 import com.youth.banner.listener.OnPageChangeListener;
 
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -53,6 +41,16 @@ import me.yokeyword.fragmentation.SupportFragment;
 //联盛团banner
 public class BannerRelativeLayoutView extends RelativeLayout {
 
+    public interface OnBannerRelativeLayoutViewClickListener {
+        void onBannerClick(int position, GoodsBannerBean data);
+    }
+
+    private OnBannerRelativeLayoutViewClickListener listener;
+
+    public void setListener(
+            OnBannerRelativeLayoutViewClickListener listener) {
+        this.listener = listener;
+    }
 
     private SupportFragment fragment;
     private Banner mBannerLy;
@@ -70,7 +68,8 @@ public class BannerRelativeLayoutView extends RelativeLayout {
         super(context, attrs);
     }
 
-    public BannerRelativeLayoutView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
+    public BannerRelativeLayoutView(@NonNull Context context, @Nullable AttributeSet attrs,
+                                    int defStyleAttr) {
         super(context, attrs, defStyleAttr);
     }
 
@@ -80,7 +79,8 @@ public class BannerRelativeLayoutView extends RelativeLayout {
     }
 
 
-    public void setMultiItem(BaseViewHolderExt helper, List<GoodsBannerBean> item, SupportFragment fragment, int picHeight) {
+    public void setMultiItem(BaseViewHolderExt helper, List<GoodsBannerBean> item,
+                             SupportFragment fragment, int picHeight) {
         this.fragment = fragment;
         this.videoPicHeight = picHeight;
         mBannerLy = helper.getView(R.id.ly_banner);
@@ -97,11 +97,15 @@ public class BannerRelativeLayoutView extends RelativeLayout {
             @Override
             public void OnBannerClick(GoodsBannerBean data, int position) {
 //                ToastUtil.alert(fragment.getContext(), "position:" + position + "  " + data.pictureUrl);
+                if (listener != null) {
+                    listener.onBannerClick(position, data);
+                }
             }
         });
         mBannerLy.addOnPageChangeListener(new OnPageChangeListener() {
             @Override
-            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+            public void onPageScrolled(int position, float positionOffset,
+                                       int positionOffsetPixels) {
 
             }
 
@@ -131,7 +135,8 @@ public class BannerRelativeLayoutView extends RelativeLayout {
 
     }
 
-    private void setIndicate(int position, List<GoodsBannerBean> list, TextView indicate, TextView videoView) {
+    private void setIndicate(int position, List<GoodsBannerBean> list, TextView indicate,
+                             TextView videoView) {
         if (list.get(position).isVideo) {
             videoView.setVisibility(View.VISIBLE);
         } else {
@@ -159,7 +164,8 @@ public class BannerRelativeLayoutView extends RelativeLayout {
         }
 
         @Override
-        public void onBindView(BaseViewHolderExt holder, GoodsBannerBean data, int position, int size) {
+        public void onBindView(BaseViewHolderExt holder, GoodsBannerBean data, int position,
+                               int size) {
             holder.loadImage(R.id.iv_banner_picture, getContext(), data.pictureUrl);
             String uri = data.videoUrl;
             TextView startVideoTV = holder.getView(R.id.tv_play);
@@ -183,7 +189,7 @@ public class BannerRelativeLayoutView extends RelativeLayout {
 
             LayoutParams layoutParams = new
                     LayoutParams(LayoutParams.MATCH_PARENT,
-                    LayoutParams.WRAP_CONTENT);
+                                 LayoutParams.WRAP_CONTENT);
             layoutParams.height = ViewGroup.LayoutParams.MATCH_PARENT;
             layoutParams.width = ViewGroup.LayoutParams.MATCH_PARENT;
             pic.setLayoutParams(layoutParams);
@@ -196,13 +202,14 @@ public class BannerRelativeLayoutView extends RelativeLayout {
                 if (videoPicHeight > 0) {
                     LayoutParams lp = new
                             LayoutParams(LayoutParams.MATCH_PARENT,
-                            LayoutParams.WRAP_CONTENT);
+                                         LayoutParams.WRAP_CONTENT);
                     lp.addRule(RelativeLayout.CENTER_VERTICAL);
                     lp.height = videoPicHeight;
                     lp.width = ViewGroup.LayoutParams.MATCH_PARENT;
                     pic.setLayoutParams(lp);
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                        rl_item.setBackgroundColor(fragment.getContext().getColor(R.color.color_black));
+                        rl_item.setBackgroundColor(
+                                fragment.getContext().getColor(R.color.color_black));
                     }
                 }
 
@@ -234,25 +241,25 @@ public class BannerRelativeLayoutView extends RelativeLayout {
 //                    }
 //                });
 
-
                 Observable.just(uri)
-                        .map(url -> {
-                            String duration = "0";
-                            try {
-                                HashMap<String, String> headers = new HashMap<>();
-                                MediaMetadataRetriever mmr = new MediaMetadataRetriever();
-                                mmr.setDataSource(url, headers);
-                                duration = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
-                            } catch (Exception e) {
-                                e.printStackTrace();
-                            }
+                          .map(url -> {
+                              String duration = "0";
+                              try {
+                                  HashMap<String, String> headers = new HashMap<>();
+                                  MediaMetadataRetriever mmr = new MediaMetadataRetriever();
+                                  mmr.setDataSource(url, headers);
+                                  duration = mmr.extractMetadata(
+                                          MediaMetadataRetriever.METADATA_KEY_DURATION);
+                              } catch (Exception e) {
+                                  e.printStackTrace();
+                              }
 
-                            return Long.parseLong(duration);
-                        })
-                        .subscribeOn(Schedulers.io())
-                        .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(aLong -> {
-                        });
+                              return Long.parseLong(duration);
+                          })
+                          .subscribeOn(Schedulers.io())
+                          .observeOn(AndroidSchedulers.mainThread())
+                          .subscribe(aLong -> {
+                          });
                 startVideoLL.setVisibility(TextUtils.isEmpty(data.videoUrl) ? GONE : View.VISIBLE);
                 startVideoLL.setOnClickListener(v -> {
                     startVideoLL.setVisibility(View.GONE);
@@ -270,7 +277,8 @@ public class BannerRelativeLayoutView extends RelativeLayout {
                     currPos = position;
                 });
             } else {
-                Log.e("ffff-------", "position:" + position + "  size:" + size + "  data:" + data.videoUrl);
+                Log.e("ffff-------",
+                      "position:" + position + "  size:" + size + "  data:" + data.videoUrl);
                 startVideoLL.setVisibility(View.GONE);
                 mVideoLy.setVisibility(View.GONE);
 
