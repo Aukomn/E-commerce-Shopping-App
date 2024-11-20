@@ -207,7 +207,7 @@
             android:layout_marginLeft="@dimen/dp_2"
             android:layout_marginRight="@dimen/dp_2"
             android:layout_weight="1"
-            android:background="@drawable/bg_ff2942_r22"
+            android:background="@drawable/shape_bg_button_0787f3_r24"
             android:gravity="center"
             android:text="同意并进入"
             android:textColor="#FFFFFF"
