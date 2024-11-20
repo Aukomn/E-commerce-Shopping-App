@@ -888,10 +888,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
         String sessionId1 = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
         LatLng latLng = ShareInfo.getInstance().getLatLng();
+//        LatLng latLng = ShareInfo.getInstance().get();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .cartWalmart("1", "1", "", "31", "310000",
-                        "310115", "2410170000000004-1-0", "114.012133", "22.544656", "2411130000024320")
+                .cartWalmart("1", "1", "", ShareInfo.getInstance().getPriceAreaCode(), "310000",
+                        "310115", ShareInfo.getInstance().getPositioner(), "114.012133", "22.544656", ShareInfo.getInstance().getAddressInfo()!=null? ShareInfo.getInstance().getAddressInfo().id:"")
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
