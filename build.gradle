@@ -49,6 +49,7 @@ allprojects {
             url 'http://developer.huawei.com/repo/'}
         maven {
             url '../../hyper-app-repo'
+//            url '../hyper-app-scango/build/host/outputs/repo'
         }
         maven {
             url "$storageUrl/download.flutter.io"
