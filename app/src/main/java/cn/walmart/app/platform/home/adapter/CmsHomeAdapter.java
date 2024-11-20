@@ -247,7 +247,8 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         //跑马灯消息
         mProviderDelegate.registerProvider(new BulletinProvider(mFragment));
         //功能导航
-        mProviderDelegate.registerProvider(new FuncBannerProvider(mFragment));
+        //mProviderDelegate.registerProvider(new FuncBannerProvider(mFragment));
+        mProviderDelegate.registerProvider(new MainNavigationProvider(mFragment));
         //热图
         mProviderDelegate.registerProvider(new HeatMapProvider(mFragment));
         //单列多图
