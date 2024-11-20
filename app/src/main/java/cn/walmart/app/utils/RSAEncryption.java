@@ -1,6 +1,10 @@
 package cn.walmart.app.utils;
 
+import android.annotation.SuppressLint;
 import android.os.Build;
+import android.util.Base64;
+
+import androidx.annotation.RequiresApi;
 
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
@@ -8,8 +12,8 @@ import java.security.KeyFactory;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.PublicKey;
+import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
-import java.util.Base64;
 
 import javax.crypto.Cipher;
 
@@ -46,9 +50,9 @@ public class RSAEncryption {
     public static String getRSAEncryption(String version, String publicKeyStr, String phone) {
         try {
             PublicKey publicKey = getPublicKey(publicKeyStr);
-            System.out.println("测试11"
-                    +publicKey.getEncoded().toString()); // 输出加密后的结果
+            System.out.println("测试11" +publicKey.getEncoded().toString()); // 输出加密后的结果
             String encryptedPhone = encrypt(phone, publicKey);
+
             System.out.println("测试22"
                     +encryptedPhone.toString());
             String result = version + encryptedPhone;
@@ -62,15 +66,14 @@ public class RSAEncryption {
     }
 
 
+
     private static PublicKey getPublicKey(String publicKeyStr) throws Exception {
         byte[] keyBytes = new byte[0];
-
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-            keyBytes = Base64.getDecoder().decode(publicKeyStr);
-        }
-
-        System.out.println("测试11"
-                +keyBytes.toString());
+//        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+//                keyBytes = java.util.Base64.getDecoder().decode(publicKeyStr);
+//        }
+        keyBytes=  com.huawei.hms.support.log.common.Base64.decode(publicKeyStr);
+        System.out.println("测试00" +keyBytes.toString());
         X509EncodedKeySpec spec = new X509EncodedKeySpec(keyBytes);
         KeyFactory keyFactory = KeyFactory.getInstance("RSA");
         return keyFactory.generatePublic(spec);
@@ -80,10 +83,10 @@ public class RSAEncryption {
         Cipher cipher = Cipher.getInstance("RSA/ECB/PKCS1Padding");
         cipher.init(Cipher.ENCRYPT_MODE, publicKey);
         byte[] cipherData = cipher.doFinal(data.getBytes());
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            return Base64.getEncoder().encodeToString(cipherData);
-        }
-        return "";
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+//            return java.util.Base64.getEncoder().encodeToString(cipherData);
+//        }
+            return com.huawei.hms.support.log.common.Base64.encode(cipherData);
     }
 
 }
