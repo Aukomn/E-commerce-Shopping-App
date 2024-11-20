@@ -24,7 +24,7 @@
             android:src="@mipmap/back_icon"
             android:visibility="gone"
             app:tint="@color/color_333333"
-            tools:visibility="visible" />
+             />
 
         <TextView
             android:id="@+id/tv_title"
