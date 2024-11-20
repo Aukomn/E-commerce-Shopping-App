@@ -14,6 +14,20 @@ import androidx.annotation.Nullable;
 import com.alibaba.fastjson.JSON;
 import com.bumptech.glide.Glide;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
+import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -40,23 +54,10 @@ import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.ShakeHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToMemberCodeUtil;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.TabLayout;
 import cn.walmart.app.widget.tabBar.TabWalmartBean;
-
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-
-import butterknife.BindView;
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.embedding.engine.dart.DartExecutor;
@@ -252,7 +253,12 @@ public class MainFragment extends BaseFragment {
                 if (position == TAB_INDEX_MEMBER_CODE) {
 
                     //startPartnerCodePage(false);
-                    startScanBuy();
+                    if (AccountHelper.getInstance().isLogin()) {
+                        startScanBuy(AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile(),
+                                AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getId());
+                    } else {
+                        ToastUtil.alertCenter(getContext(), "请先登录");
+                    }
 
                     return true;
                 } else if (position == TAB_INDEX_DISCOVER) {
@@ -285,9 +291,9 @@ public class MainFragment extends BaseFragment {
         };
     }
 
-    private void startScanBuy() {
+    private void startScanBuy(String mobile, String giftCardId) {
         FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_SGO);
-        engine.getNavigationChannel().setInitialRoute("/sgo/main?uid=18607558156&mobile=18607558156&token=token&latitude=22.55552594&longitude=114.0333038");
+        engine.getNavigationChannel().setInitialRoute("/sgo/main?uid=0&mobile=" + mobile + "&token=token&gift=" + giftCardId + "&latitude=22.55552594&longitude=114.0333038");
         engine.getDartExecutor()
                 .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("main"));
         Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_SGO).build(Objects.requireNonNull(getActivity()));

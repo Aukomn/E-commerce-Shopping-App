@@ -1,8 +1,5 @@
 package cn.walmart.app.base;
 
-import cn.walmart.app.BuildConfig;
-import cn.walmart.app.utils.CacheUtil;
-
 ///常量
 public interface Constant {
 
@@ -161,9 +158,9 @@ public interface Constant {
 
     interface sdk {
         interface tencent {
-            String WE_CHAT_APP_ID = "wx4145da3baa17d077";
+            String WE_CHAT_APP_ID = "wxbb30c30e6704ff16";
 
-            String WE_CHAT_APPSECRET = "e86823cc032ddc3903144bdb86c5b20d";
+            String WE_CHAT_APPSECRET = "abc3afaa8b6a682e17f599d85781a338";
 
             String MINI_APP_ID = "gh_2bdd4e3d12f4";
         }

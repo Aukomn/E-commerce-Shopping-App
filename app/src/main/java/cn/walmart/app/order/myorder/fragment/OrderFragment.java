@@ -10,19 +10,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.gyf.immersionbar.ImmersionBar;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.databinding.FragmentOrderBinding;
-import cn.walmart.app.event.OrderEvent;
-import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.flutter.FlutterEngineHandler;
-import cn.walmart.app.flutter.HyperFlutterActivity;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
-import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
-import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -36,6 +23,20 @@ import java.util.List;
 import java.util.Objects;
 
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.cmsformat.CmsFormatFragment;
+import cn.walmart.app.databinding.FragmentOrderBinding;
+import cn.walmart.app.event.OrderEvent;
+import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.flutter.FlutterEngineHandler;
+import cn.walmart.app.flutter.HyperFlutterActivity;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
+import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.embedding.engine.dart.DartExecutor;
@@ -148,13 +149,19 @@ public class OrderFragment extends BaseFragment {
 
         binding.radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == R.id.rbtn_store_order) {
-                FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_ORDER);
-                engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=18607558156&mobile=18607558156&token=token&latitude=22.55552594&longitude=114.0333038");
-                engine.getDartExecutor()
-                        .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("order"));
-                Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_ORDER)
-                        .build(Objects.requireNonNull(getActivity()));
-                startActivity(intent);
+                if (AccountHelper.getInstance().isLogin()) {
+                    FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_ORDER);
+                    engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=0&mobile="
+                            + AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile() + "&token=token&gift="
+                            + AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getId());
+                    engine.getDartExecutor()
+                            .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("order"));
+                    Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_ORDER)
+                            .build(Objects.requireNonNull(getActivity()));
+                    startActivity(intent);
+                } else {
+                    ToastUtil.alertCenter(getContext(), "请先登录");
+                }
             }
         });
     }

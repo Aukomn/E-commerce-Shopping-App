@@ -40,6 +40,7 @@ public class UserInfoBean {
 
     public static class UserInfo {
 
+        private String id;
         private String headPicUrl;
         private long identityTypeCode;
         private int memberNumber;
@@ -51,6 +52,15 @@ public class UserInfoBean {
         private long birthday;
         private String realName;
         private String userAddress;
+
+        public String getId() {
+            return id;
+        }
+
+        public void setId(String id) {
+            this.id = id;
+        }
+
         public void setUserAddress(String userAddress) {
             this.userAddress = userAddress;
         }
@@ -58,6 +68,7 @@ public class UserInfoBean {
         public String getUserAddress() {
             return userAddress;
         }
+
         public void setRealName(String realName) {
             this.realName = realName;
         }
