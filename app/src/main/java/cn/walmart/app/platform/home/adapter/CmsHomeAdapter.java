@@ -33,6 +33,7 @@ import cn.walmart.app.platform.home.provider.FuncBannerProvider;
 import cn.walmart.app.platform.home.provider.HeatMapProvider;
 import cn.walmart.app.platform.home.provider.LianShengGroupPagingProvider;
 import cn.walmart.app.platform.home.provider.LianShengGroupProvider;
+import cn.walmart.app.platform.home.provider.MainNavigationProvider;
 import cn.walmart.app.platform.home.provider.MultiPicProvider;
 import cn.walmart.app.platform.home.provider.NavSearchProviderStyle1;
 import cn.walmart.app.platform.home.provider.NavSearchProviderStyle2;

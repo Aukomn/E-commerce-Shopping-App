@@ -2,14 +2,14 @@ package cn.walmart.app.platform.home.adapter;
 
 import android.widget.ImageView;
 
-import com.yijiago.ecstore.R;
-
 import androidx.annotation.NonNull;
 
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
-import com.yijiago.ecstore.platform.home.bean.MainNavAdapterBean;
+
+import cn.walmart.app.R;
+import cn.walmart.app.platform.home.bean.MainNavAdapterBean;
 
 public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseViewHolder> {
 

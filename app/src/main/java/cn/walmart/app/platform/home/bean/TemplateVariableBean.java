@@ -111,6 +111,33 @@ public class TemplateVariableBean {
     private String rightIcon;
     private List<LeftIcon> leftIcon;
     private String backgroundColor;
+    private int row;
+    private int column;
+    private boolean showAtom;
+
+    public int getRow() {
+        return row;
+    }
+
+    public void setRow(int row) {
+        this.row = row;
+    }
+
+    public int getColumn() {
+        return column;
+    }
+
+    public void setColumn(int column) {
+        this.column = column;
+    }
+
+    public boolean isShowAtom() {
+        return showAtom;
+    }
+
+    public void setShowAtom(boolean showAtom) {
+        this.showAtom = showAtom;
+    }
 
     public void setRightIcon(String  rightIcon) {
         this.rightIcon = rightIcon;

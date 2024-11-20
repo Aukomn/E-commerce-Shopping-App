@@ -2,29 +2,30 @@ package cn.walmart.app.platform.home.provider;
 
 
 
+import cn.walmart.app.R;
+
 import android.view.View;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
-import com.google.gson.Gson;
-import com.yijiago.ecstore.R;
+import com.chad.library.adapter.base.provider.BaseItemProvider;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.chad.library.adapter.base.provider.BaseItemProvider;
-import com.yijiago.ecstore.base.fragment.BaseFragment;
-import com.yijiago.ecstore.platform.home.adapter.CmsHomeAdapter;
-import com.yijiago.ecstore.platform.home.adapter.MainNavAdapter;
-import com.yijiago.ecstore.platform.home.bean.ListBean;
-import com.yijiago.ecstore.platform.home.bean.MainNavAdapterBean;
-import com.yijiago.ecstore.platform.home.bean.PlatformPageMultiItem;
-import com.yijiago.ecstore.platform.home.bean.TemplateVariableBean;
-import com.yijiago.ecstore.widget.recyclerView.viewholder.BaseViewHolderExt;
-
 import java.util.ArrayList;
+
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
+import cn.walmart.app.platform.home.adapter.MainNavAdapter;
+import cn.walmart.app.platform.home.bean.ListBean;
+import cn.walmart.app.platform.home.bean.MainNavAdapterBean;
+import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
+import cn.walmart.app.platform.home.bean.TemplateVariableBean;
+import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
     private BaseFragment mFragment;
