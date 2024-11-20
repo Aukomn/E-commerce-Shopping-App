@@ -8,10 +8,12 @@ buildscript {
         maven { url 'https://jitpack.io' }
         maven {
             allowInsecureProtocol = true
-            url "http://lib.gcssloop.com:8081/repository/gcssloop-central/" }
+            url "http://lib.gcssloop.com:8081/repository/gcssloop-central/"
+        }
         maven {
             allowInsecureProtocol = true
-            url 'http://developer.huawei.com/repo/'}
+            url 'http://developer.huawei.com/repo/'
+        }
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:7.4.2'
@@ -31,13 +33,16 @@ allprojects {
         maven { url 'https://jitpack.io' }
         maven {
             allowInsecureProtocol = true
-            url "http://lib.gcssloop.com:8081/repository/gcssloop-central/" }
+            url "http://lib.gcssloop.com:8081/repository/gcssloop-central/"
+        }
         maven {
             allowInsecureProtocol = true
-            url 'http://developer.huawei.com/repo/'}
+            url 'http://developer.huawei.com/repo/'
+        }
         maven {
             url '../../hyper-app-repo'
-//            url '../hyper-app-scango/build/host/outputs/repo'
+            //本地有扫码购代码使用下面的url, 注意扫码购根目录要和本工程根目录平级
+//            url '../../hyper-app-scango/build/host/outputs/repo'
         }
         maven {
             url "$storageUrl/download.flutter.io"
