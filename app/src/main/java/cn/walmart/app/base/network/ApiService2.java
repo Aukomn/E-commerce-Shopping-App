@@ -56,6 +56,8 @@ import cn.walmart.app.group.bean.ZiTiScanResult;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.launcher.bean.LauncherMessageBean;
+import cn.walmart.app.launcher.bean.SignEntry;
+import cn.walmart.app.launcher.bean.SignEntryResponse;
 import cn.walmart.app.login.bean.DXVerificationResultsBean;
 import cn.walmart.app.login.bean.EncryptionBean;
 import cn.walmart.app.login.bean.LoginResult;
@@ -447,6 +449,7 @@ public interface ApiService2 {
                                             @Query("captchas") String captchas,
                                             @Query("platformId") String platformId
     );
+
     //微信和手机号绑定
     @POST("ouser-web/frontapi/bind/mobile/captchas/update")
     Observable<LoginResult> bindUnionMobileNew(
@@ -2679,6 +2682,9 @@ public interface ApiService2 {
             @Query("terminal") int terminal,
             @Query("entryTypes") int... entryTypes
     );
+
+    @POST("ouser-web/frontapi/common/entryTerms/sign")
+    Observable<SignEntryResponse> signEntryTerms(@Body List<SignEntry> signEntries);
 
     @POST("frontier-trade-web/frontapi/cashier/pay/add")
     Observable<String> payAdd(
