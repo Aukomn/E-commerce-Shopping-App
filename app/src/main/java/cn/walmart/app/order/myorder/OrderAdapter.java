@@ -4,6 +4,8 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
 import android.text.style.AbsoluteSizeSpan;
+import android.util.Log;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -20,6 +22,8 @@ import cn.walmart.app.order.myorder.bean.OrderListEntity;
 import cn.walmart.app.utils.StringUtil;
 
 public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHolder> {
+    boolean isshowMore=false;
+
     public OrderAdapter() {
         super(R.layout.item_order);
     }
@@ -29,7 +33,6 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         ImageView deliveryLabel = holder.getView(R.id.iv_delivery_type);
         setDeliveryLabel(deliveryLabel, 0);
         setOrderState(holder.getView(R.id.tv_order_state), item.orderStatus);
-
         RecyclerView recyclerView = holder.getView(R.id.rv_picture);
         OrderImageAdapter imageAdapter = new OrderImageAdapter();
         LinearLayoutManager layoutManager = new LinearLayoutManager(mContext);
@@ -49,8 +52,108 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         tvPrice.setText(stringBuilder);
         tvPrice.setMovementMethod(LinkMovementMethod.getInstance());
 
-        holder.setText(R.id.tv_order_time, "下单时间：" + "");
+        holder.setText(R.id.tv_order_time, "下单时间：" +item.orderCreateTimeStr);
+        //删除订单
+        holder.getView(R.id.btn_remove_order).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onRemoveOrder(item,holder.getLayoutPosition());
+            }
+        });
+        //再次购买
+        holder.getView(R.id.btn_buy_again).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.buyAgain(item,holder.getLayoutPosition());
+            }
+        });
+        //开发票
+        holder.getView(R.id.btn_make_invoice).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.goMakeInvoice(item,holder.getLayoutPosition());
 
+            }
+        });
+        //去评价
+        holder.getView(R.id.btn_evaluate).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onCommon(item,holder.getLayoutPosition());
+            }
+        });
+        //取消订单
+        holder.getView(R.id.btn_cancel).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onCancel(item,holder.getLayoutPosition());
+            }
+        });
+        //去支付
+        holder.getView(R.id.btn_go_pay).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.goPay(item,holder.getLayoutPosition());
+
+            }
+        });
+        holder.getView(R.id.btn_more).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(isshowMore){
+                    isshowMore=false;
+                    holder.getView(R.id.cardview_more).setVisibility(View.GONE);
+                }else {
+                    isshowMore=true;
+                    holder.getView(R.id.cardview_more).setVisibility(View.VISIBLE);
+                }
+            }
+        });
+        switch (item.orderStatus) {
+            case 1010: // 待支付
+                holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+                holder.getView(R.id.btn_buy_again).setVisibility(View.GONE);
+                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+                holder.getView(R.id.btn_evaluate).setVisibility(View.GONE);
+                holder.getView(R.id.btn_cancel).setVisibility(View.VISIBLE);
+                holder.getView(R.id.btn_go_pay).setVisibility(View.VISIBLE);
+                break;
+            case 1050://待发货
+                holder.getView(R.id.btn_go_pay).setVisibility(View.GONE);
+                holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+                holder.getView(R.id.btn_buy_again).setVisibility(View.GONE);
+                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+                holder.getView(R.id.btn_evaluate).setVisibility(View.GONE);
+                holder.getView(R.id.btn_cancel).setVisibility(View.VISIBLE);
+                break;
+            case 1060: //待收货
+                holder.getView(R.id.btn_cancel).setVisibility(View.GONE);
+                holder.getView(R.id.btn_go_pay).setVisibility(View.GONE);
+                holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+                holder.getView(R.id.btn_buy_again).setVisibility(View.GONE);
+                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+                holder.getView(R.id.btn_evaluate).setVisibility(View.GONE);
+                break;
+            case 1999://已完成
+                holder.getView(R.id.btn_cancel).setVisibility(View.GONE);
+                holder.getView(R.id.btn_go_pay).setVisibility(View.GONE);
+                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+                holder.getView(R.id.btn_evaluate).setVisibility(View.VISIBLE);
+                holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
+                holder.getView(R.id.btn_buy_again).setVisibility(View.VISIBLE);
+//                holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
+                break;
+            case 9000://已取消
+                holder.getView(R.id.btn_go_pay).setVisibility(View.GONE);
+                holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+                holder.getView(R.id.btn_evaluate).setVisibility(View.GONE);
+                holder.getView(R.id.btn_cancel).setVisibility(View.GONE);
+                holder.getView(R.id.btn_remove_order).setVisibility(View.VISIBLE);
+                holder.getView(R.id.btn_buy_again).setVisibility(View.VISIBLE);
+                break;
+            default:
+                break;
+        }
     }
 
     private void setDeliveryLabel(ImageView imageView, int type) {
@@ -76,6 +179,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             case 1050://待发货
                 textView.setText("待发货");
                 textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_0787f3));
+
                 break;
             case 1060: //待收货
                 textView.setText("待收货");
@@ -85,7 +189,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 textView.setText("已完成");
                 textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_111314));
                 break;
-            case 9999:
+            case 9000:
                 textView.setText("已取消");
                 textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_111314));
                 break;
@@ -100,7 +204,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         this.onActionListener = onActionListener;
     }
 
-    interface OnActionListener {
+    public interface OnActionListener {
         /**
          * 去支付
          */
@@ -125,6 +229,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
          * 取消
          */
         void onCancel(OrderListEntity item, int position);
+        void onRemoveOrder(OrderListEntity item, int position);
 
         void onMore();
     }

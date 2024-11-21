@@ -57,6 +57,7 @@ import cn.walmart.app.order.myorder.OrderViewModel;
 import cn.walmart.app.order.myorder.TipsClass;
 import cn.walmart.app.order.myorder.bean.ExtFieldBean;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
+import cn.walmart.app.order.myorder.bean.OrderListEntity;
 import cn.walmart.app.order.myorder.bean.OrderReq;
 import cn.walmart.app.order.paybill.fragment.PayBillOrderDetailFragment;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
@@ -125,7 +126,6 @@ public class OrderListFragment extends BaseFragment {
 
     @BindView(R.id.rv_order_list)
     RecyclerView mOrderListRV;
-    String[] toBeUsed = new String[]{"105"};
 
     private String payOrder;
 
@@ -204,7 +204,45 @@ public class OrderListFragment extends BaseFragment {
             ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
 
         });
+        mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
+            @Override
+            public void goPay(OrderListEntity item, int position) {
+                showPaymentPopup(item.orderCode, item.paymentAmount, true);
 
+            }
+
+            @Override
+            public void goMakeInvoice(OrderListEntity item, int position) {
+
+            }
+
+            @Override
+            public void buyAgain(OrderListEntity item, int position) {
+
+            }
+
+            @Override
+            public void onCommon(OrderListEntity item, int position) {
+
+            }
+
+            @Override
+            public void onCancel(OrderListEntity item, int position) {
+                cancelOrder(item.orderCode, true);
+            }
+
+            @Override
+            public void onRemoveOrder(OrderListEntity item, int position) {
+                Log.d("===删除==","===22");
+                doDeleteOrder(position,item.orderCode);
+
+            }
+
+            @Override
+            public void onMore() {
+
+            }
+        });
         mOrderListRV.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
                 .sizeResId(R.dimen.dp_6)
                 .colorResId(R.color.color_transparent)
@@ -214,6 +252,10 @@ public class OrderListFragment extends BaseFragment {
         mOrderListRV.setAdapter(mAdapter);
         viewModel.orderList.observe(getViewLifecycleOwner(), data -> {
             if (params.getCurrentPage() == 1) {
+                if(mRefreshLy!=null){
+                mRefreshLy.finishRefresh();
+                mRefreshLy.finishLoadMore();
+            }
                 mAdapter.setNewData(data);
                 return;
             }
@@ -409,7 +451,10 @@ public class OrderListFragment extends BaseFragment {
         if (viewModel == null) {
             return;
         }
+
         viewModel.getOrderList(OrderListFragment.this, params, loading);
+
+
     }
 
 
@@ -514,7 +559,7 @@ public class OrderListFragment extends BaseFragment {
                             .subscribe(result -> {
                                 DialogUtil.dismissYJGLoadingDialog();
                                 if (result.getCode() == 0) {
-//                                    mOrderItemAdapter.remove(position);
+                                    mAdapter.remove(position);
                                     showToast("删除订单成功");
                                 }
                             }, throwable -> {
@@ -565,6 +610,7 @@ public class OrderListFragment extends BaseFragment {
                                     EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA));
                                     //getOrderListByType(true, false);
 //                                    mOrderItemAdapter.notifyDataSetChanged();
+                                    getOrderList(false);
                                 }, throwable -> {
                                     DialogUtil.dismissYJGLoadingDialog();
                                     Timber.e(throwable, throwable.getMessage());

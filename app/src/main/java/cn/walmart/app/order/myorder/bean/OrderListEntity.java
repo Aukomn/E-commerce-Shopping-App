@@ -11,6 +11,8 @@ public class OrderListEntity implements Serializable {
     public String orderSourceCode;
     public Integer orderStatus;
     public String orderStatusStr;
+    public String orderCreateTimeStr;
+
     public Double itemsTotalCount;
     public List<OrdersDTO> orders;
     public String storeName;
