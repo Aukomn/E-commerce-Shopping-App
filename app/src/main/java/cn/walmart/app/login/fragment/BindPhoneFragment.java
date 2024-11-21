@@ -23,21 +23,31 @@ import androidx.annotation.RequiresApi;
 import com.geetest.onelogin.OneLoginHelper;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.bean.EncryptionBean;
 import cn.walmart.app.utils.PushUtils;
+import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
 
 import org.greenrobot.eventbus.EventBus;
 
+import java.security.KeyFactory;
+import java.security.PublicKey;
+import java.security.spec.X509EncodedKeySpec;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 
+import javax.crypto.Cipher;
+
 import butterknife.BindView;
+import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -157,7 +167,7 @@ public class BindPhoneFragment extends LoginBaseFragment implements View.OnClick
                 } else {
                     tv_phone_error.setVisibility(View.INVISIBLE);
                 }
-                if(!cb_item_choice.isChecked()){
+                if (!cb_item_choice.isChecked()) {
                     privacyAgreementDialog();
                     return;
                 }
@@ -165,7 +175,7 @@ public class BindPhoneFragment extends LoginBaseFragment implements View.OnClick
                 break;
             case R.id.bt_login:
                 // 同意协议并登录
-                if(!cb_item_choice.isChecked()){
+                if (!cb_item_choice.isChecked()) {
                     showToast("请阅读并勾选用户协议");
                     return;
                 }
@@ -175,6 +185,7 @@ public class BindPhoneFragment extends LoginBaseFragment implements View.OnClick
                 break;
         }
     }
+
     private void privacyAgreementDialog() {
         PrivacyPolicyDialog dialog = new PrivacyPolicyDialog(_mActivity, R.layout.not_agree_description_dialog);
         dialog.setTitle("温馨提示");
@@ -209,6 +220,15 @@ public class BindPhoneFragment extends LoginBaseFragment implements View.OnClick
     }
 
 
+    private Observable<EncryptionBean> getEncryption() {
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getEncryption()
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
+    }
+
 
     /**
      * 微信和手机号绑定
@@ -217,28 +237,31 @@ public class BindPhoneFragment extends LoginBaseFragment implements View.OnClick
     @RequiresApi(api = Build.VERSION_CODES.M)
     public void verifySms() {
         showLoading();
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .bindUnionMobile(unionLoginId, phone_number.getText().toString(), phone_code.getText().toString(), "0")
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-
+        getEncryption()
+                .flatMap(it -> {
+                    Map<String, Object> options = new HashMap<>();
+                    options.put("captchas", phone_code.getText().toString());
+                    options.put("mobile", RSAEncryption.getRSAEncryption(
+                            it.getData().getVersion(),
+                            it.getData().getPublicKey(),
+                            phone_number.getText().toString()
+                    ));
+                    options.put("unionLoginId", unionLoginId);
+                    options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
+                    return RetrofitClient.getInstance()
+                            .getNewApiService()
+                            .bindUnionMobileNew(options)
+                            .compose(this.bindUntilEvent(FragmentEvent.DESTROY))
+                            .subscribeOn(Schedulers.io())
+                            .observeOn(AndroidSchedulers.mainThread());
+                }).subscribe(result -> {
                     hideLoading();
-
                     if (result != null && result.isSuccessful()) {
-
                         showToast("绑定成功");
-                        //绑定成功，去登录
                         String token = result.getUt();
-//                        EventBus.getDefault().post(new LoginSuccessEvent(token,this));
-                        //这个页面在直接一键登录界面点击微信的的时候，LoginFragment还没创建，接收不到通知，手动处理成功操作
-
                         AccountHelper.getInstance().login(BindPhoneFragment.this, token);
                         setJiguang(getContext());
                         onLogin();
-
                     } else {
                         if (!TextUtils.isEmpty(result.getMessage())) {
                             showToast(result.getMessage());
@@ -256,9 +279,7 @@ public class BindPhoneFragment extends LoginBaseFragment implements View.OnClick
 
     protected void onLogin() {
         EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGIN));
-        //销毁登录相关页面
         finishAllActivities(Activity.RESULT_OK);
-        //将一键登录页面隐藏
         OneLoginHelper.with().dismissAuthActivity();
     }
 
@@ -274,35 +295,37 @@ public class BindPhoneFragment extends LoginBaseFragment implements View.OnClick
     @SuppressLint("CheckResult")
     public void getSmsCode() {
         showLoading();
+        getEncryption()
+                .flatMap(it -> {
+                    Map<String, Object> options = new HashMap<>();
+                    options.put("mobile", RSAEncryption.getRSAEncryption(
+                            it.getData().getVersion(),
+                            it.getData().getPublicKey(),
+                            phone_number.getText().toString()
+                    ));
+                    options.put("scene", 9);
+                    return RetrofitClient.getInstance()
+                            .getNewApiService()
+                            .sendCaptchasNew(options)
+                            .compose(this.bindUntilEvent(FragmentEvent.DESTROY))
+                            .subscribeOn(Schedulers.io())
+                            .observeOn(AndroidSchedulers.mainThread());
+                })
+                .subscribe(
+                        MmsCode -> {
 
-        Map<String, Object> options = new HashMap<>();
-        options.put("mobile", phone_number.getText().toString());
-        options.put("captchasType", 5);
-        options.put("type", 6);
-        options.put("platformId", 3);
+                            hideLoading();
+                            countDownTimerButton.setStartTimerFlag(true);
+                            countDownTimerButton.startTimer();
+                            countDownTimerButton.setTextColor(Color.parseColor("#111314"));
+                        }, throwable -> {
+                            hideLoading();
+                            Timber.e(throwable, throwable.getMessage());
+                            showToast(throwable.getMessage());
+                        }
+                );
 
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .sendCaptchas(options)
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(MmsCode -> {
 
-                    hideLoading();
-                    countDownTimerButton.setStartTimerFlag(true);
-                    countDownTimerButton.startTimer();
-                    countDownTimerButton.setTextColor(Color.parseColor("#111314"));
-                    /*Intent intent = LoginBaseActivity.getIntentWithFragment(getActivity(), BindPhoneCodeFragment.class);
-                    intent.putExtra(BindPhoneCodeFragment.MOBILE, phone_number.getText().toString());
-                    intent.putExtra(BindPhoneCodeFragment.USER_UNION_LOGIN_ID, unionLoginId);
-                    getActivity().startActivity(intent);*/
-
-                }, throwable -> {
-                    hideLoading();
-                    Timber.e(throwable, throwable.getMessage());
-                    showToast(throwable.getMessage());
-                });
     }
 
 }

@@ -276,7 +276,7 @@
         </activity> <!-- 微信 -->
         <meta-data
             android:name="com.amap.api.v2.apikey"
-            android:value="6eed973aa6d7206c087b5e0ff8530d7e" /> <!-- 微信分享 -->
+            android:value="cce5a16046deca93607b6d0960178da1" /> <!-- 微信分享 -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="cn.walmart.app.fileprovider"

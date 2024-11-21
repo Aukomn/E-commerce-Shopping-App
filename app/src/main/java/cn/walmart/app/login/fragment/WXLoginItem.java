@@ -24,6 +24,7 @@ import com.tencent.mm.opensdk.modelmsg.SendAuth;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
@@ -101,14 +102,14 @@ public class WXLoginItem extends LinearLayout implements View.OnClickListener {
         int id = view.getId();
         switch (id) {
             case R.id.wx_login:
-                if(mFragment instanceof LoginFragment){
-                    if(!((LoginFragment) mFragment).getCbChoice()){
+                if (mFragment instanceof LoginFragment) {
+                    if (!((LoginFragment) mFragment).getCbChoice()) {
                         mFragment.showToast("请阅读并勾选用户协议");
                         return;
                     }
                 }
-                if(isOneLogin){
-                    if(!isChecked){
+                if (isOneLogin) {
+                    if (!isChecked) {
                         mFragment.showToast("请阅读并勾选用户协议");
                         return;
                     }
@@ -154,9 +155,7 @@ public class WXLoginItem extends LinearLayout implements View.OnClickListener {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(wXAccessTokenBean -> {
-
                     LoginWX(wXAccessTokenBean);
-
                 }, throwable -> {
                     mFragment.hideLoading();
                     Timber.e(throwable, throwable.getMessage());
@@ -166,26 +165,24 @@ public class WXLoginItem extends LinearLayout implements View.OnClickListener {
 
     @SuppressLint("CheckResult")
     private void LoginWX(WXAccessTokenBean wxAccessTokenBean) {
+        Map<String, Object> options = new HashMap<>();
+        options.put("openId",wxAccessTokenBean.getOpenid());
+        options.put("token",wxAccessTokenBean.getAccess_token());
+        options.put("deviceInfo","{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}" );
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .appLoginWX(
-                        wxAccessTokenBean.getUnionid(),
-                        wxAccessTokenBean.getOpenid(),
-                        Constant.sdk.tencent.WE_CHAT_APP_ID,
-                        wxAccessTokenBean.getAccess_token(),
-                        "0"
-                )
+                .appLoginWXNew(options)
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(resultBean -> {
+                .subscribe(result -> {
 
-                    if (resultBean != null && resultBean.getNeedBind()) {
+                    if (result != null && result.getData().getNeedBind()) {
                         Intent intent = LoginBaseActivity.getIntentWithFragment(mFragment.getActivity(), BindPhoneFragment.class);
-                        intent.putExtra(BindPhoneFragment.USER_UNION_LOGIN_ID, resultBean.getUnionLoginId());
+                        intent.putExtra(BindPhoneFragment.USER_UNION_LOGIN_ID, result.getData().getUnionLoginId());
                         mFragment.getActivity().startActivity(intent);
                     } else {
-                        String token = resultBean.getUt();
+                        String token = result.getData().getUt();
                         EventBus.getDefault().post(new LoginSuccessEvent(token, mFragment));
                     }
 

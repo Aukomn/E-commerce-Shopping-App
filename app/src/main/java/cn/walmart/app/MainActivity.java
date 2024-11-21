@@ -60,7 +60,7 @@ public class MainActivity extends BaseActivity {
         JPushInterface.setBadgeNumber(this, 0);
         // 只有在测试环境才打开bugly
         if (BuildConfig.DEBUG) {
-            CrashReport.initCrashReport(this, "57e74a863a", true);
+            CrashReport.initCrashReport(this, "2fcd91acd3", true);
         }
     }
 

@@ -193,7 +193,7 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
                     LineDistance(lastLatLng, mLatLng);
                     mIsBackTop = false;
                 }
-                Log.v("abcc", "55mLatLng==" + mLatLng);
+                Log.v("LocationManager", "55mLatLng==" + mLatLng);
                 mHistoryLatLng = mLatLng;
 
                 //一开始进入主页设置当前的城市位置和编码
