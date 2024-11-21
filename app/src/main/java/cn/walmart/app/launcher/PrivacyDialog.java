@@ -38,6 +38,8 @@ import cn.walmart.app.utils.ToastUtil;
  * @author j0d0pdy
  */
 public class PrivacyDialog extends DialogFragment {
+    public static final String KEY_PRIVACY_POLICY = "privatePolicy";
+
     private static final String KEY_TITLE = "title";
     private static final String KEY_CONTENT = "privacy_content";
     private FragmentDialogPrivacyPolicyBinding mBinding;
@@ -120,6 +122,7 @@ public class PrivacyDialog extends DialogFragment {
                 return;
             }
 
+//            CacheUtil.savePrefs(App.getInstance(), KEY_PRIVACY_POLICY, new Gson().toJson(mContent));
             mOnConfirmListener.onConfirm(true);
             dismiss();
         });

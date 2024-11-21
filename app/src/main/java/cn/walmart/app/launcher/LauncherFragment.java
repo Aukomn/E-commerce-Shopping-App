@@ -20,6 +20,7 @@ import com.sobot.chat.api.enumtype.SobotChatTitleDisplayMode;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -34,6 +35,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
+import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.fragment.PrivacyAgreementText;
 import cn.walmart.app.login.onekey.utils.OneLoginUtils;
@@ -46,6 +48,7 @@ import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
 import cn.walmart.app.widget.keyboad.KeyboardVisibilityObserver;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.anim.DefaultNoAnimator;
 import timber.log.Timber;
@@ -73,7 +76,8 @@ public class LauncherFragment extends BaseFragment {
 //            //getMessageInfo();
 //            privacyAgreementDialog2();
 //        }
-        startMainPageIfNotNeedGuide();
+        getPrivacyPolicy();
+
 //        privacyAgreementPermissions();
     }
 
@@ -439,8 +443,69 @@ public class LauncherFragment extends BaseFragment {
         }
     }
 
+    private void getPrivacyPolicy() {
+        Disposable subscribe = RetrofitClient.getInstance().getNewApiService()
+                .getEntryTermsList(1, 1, new int[]{1001, 1002, 1003, 1004})
+                .map(new ResultCodeTransformFunction<List<EntryTerm>>())
+                .timeout(5, TimeUnit.SECONDS)
+                .compose(bindUntilEvent(FragmentEvent.DESTROY))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(terms -> {
+                            final boolean needUpdate = compareVersion(terms);
+                            if (needUpdate) {
+                                PrivacyDialog dialog = PrivacyDialog.instance("隐私协议", terms);
+                                dialog.setOnConfirmListener(agree -> {
+                                    if (agree) {
+                                        CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
+                                        startMainPageIfNotNeedGuide();
+                                    } else {
+                                        System.exit(0);
+                                    }
+
+                                });
+                                dialog.show(getChildFragmentManager(), PrivacyDialog.class.getName());
+                            } else {
+                                startMainPageIfNotNeedGuide();
+                            }
+                        },
+                        throwable -> {
+                            Timber.tag("==========>").e(throwable);
+                            startMainPageIfNotNeedGuide();
+                        },
+                        () -> Timber.d("get content of privacy policy finished"));
+    }
+
+    private boolean compareVersion(List<EntryTerm> serverTerms) {
+//        String json = CacheUtil.loadPrefsString(App.getInstance(), PrivacyDialog.KEY_PRIVACY_POLICY, null);
+//        if (StringUtil.isEmpty(json)) {
+//            return true;
+//        }
+//
+//        Map<Integer, EntryTerm> savedMap = new Gson().fromJson(json, new TypeToken<Map<Integer, EntryTerm>>() {
+//        }.getType());
+//
+//        for (EntryTerm serverTerm : serverTerms) {
+//            if (savedMap.containsKey(serverTerm.getEntryType())) {
+//                EntryTerm savedTerm = savedMap.get(serverTerm.getEntryType());
+//                if (savedTerm.getVersionNo() < serverTerm.getVersionNo()) {
+//                    return true;
+//                }
+//
+//            } else {
+//                return true;
+//            }
+//        }
+//
+        for (EntryTerm entryTerm : serverTerms) {
+            if (entryTerm.isRequireUpdate()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public interface LaunchOnClickListener {
         public void launchOnClick();
     }
-
 }
