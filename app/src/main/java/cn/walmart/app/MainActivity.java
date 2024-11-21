@@ -1,5 +1,6 @@
 package cn.walmart.app;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -10,22 +11,35 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
 import com.tencent.bugly.crashreport.CrashReport;
+import com.trello.rxlifecycle3.android.ActivityEvent;
+
+import org.greenrobot.eventbus.EventBus;
+
+import java.util.concurrent.TimeUnit;
+
+import cn.jpush.android.api.JPushInterface;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.launcher.LauncherFragment;
+import cn.walmart.app.launcher.PrivacyDialog;
 import cn.walmart.app.launcher.PrivacyPolicyFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
-
-import org.greenrobot.eventbus.EventBus;
-
-import cn.jpush.android.api.JPushInterface;
+import io.reactivex.Observable;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
+import timber.log.Timber;
 
 /**
  * @author : LiChao
@@ -34,6 +48,8 @@ import me.yokeyword.fragmentation.ISupportFragment;
  * @description : 项目单Activity架构容器
  */
 public class MainActivity extends BaseActivity {
+    static final Integer DELAYS = 1;
+    String privacyString = "";
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -53,7 +69,8 @@ public class MainActivity extends BaseActivity {
         if (CacheUtil.loadPrefsBoolean(this, Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
             loadRootFragment(R.id.ly_container, new LauncherFragment());
         } else {
-            loadRootFragment(R.id.ly_container, new PrivacyPolicyFragment());
+//            loadRootFragment(R.id.ly_container, new PrivacyPolicyFragment());
+            initPrivacy();
         }
 //        loadRootFragment(R.id.ly_container, new LauncherFragment());
         /*String registrationID = JPushInterface.getRegistrationID(this);
@@ -136,5 +153,47 @@ public class MainActivity extends BaseActivity {
         } else if ("cancel".equalsIgnoreCase(pay_result)) {
             EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_CANCEL));
         }
+    }
+
+    @SuppressLint("CheckResult")
+    private void initPrivacy() {
+        //                    startMainPageIfNotNeedGuide();
+        RetrofitClient.getInstance().getNewApiService()
+                .getEntryTermsList(1, 1, new int[]{1001})
+                .map(new ResultCodeTransformFunction<String>())
+                .timeout(5, TimeUnit.SECONDS)
+                .flatMap(jsonStr -> {
+
+                    try {
+                        JSONArray jsonArray = JSON.parseArray(jsonStr);
+                        for (int i = 0; i < jsonArray.size(); i++) {
+                            JSONObject jsonObject = jsonArray.getJSONObject(i);
+                            int entryType = jsonObject.getIntValue("entryType");
+                            String contentStr = jsonObject.getString("content");
+                            if (entryType == 1001) {
+                                Log.e("隐私政策", contentStr);
+                                privacyString = contentStr;
+                            }
+                        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+
+
+                    return Observable.timer(DELAYS, TimeUnit.SECONDS);
+                })
+                .compose(this.bindUntilEvent(ActivityEvent.DESTROY))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(o -> {
+//                    startMainPageIfNotNeedGuide();
+//                    content.loadData(privacyString, "text/html; charset=utf-8", "UTF-8"); // 加载本地HTML文件
+                    PrivacyDialog.instance(privacyString).show(getSupportFragmentManager(), "privacy");
+
+//                    text_counter.setText(privacyString.toString());
+                }, Timber::e, () -> {
+                    Timber.e("初始化结束");
+                });
+
     }
 }
