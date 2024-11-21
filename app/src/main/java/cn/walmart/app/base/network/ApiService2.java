@@ -1032,9 +1032,11 @@ public interface ApiService2 {
             @Query("businessType") String businessType,
             @Query("activityPlatform") String activityPlatform,
             @Query("sessionId") String sessionId,
-            @Query("provinceCode") String provinceCode, @Query("cityCode") String cityCode,
+            @Query("provinceCode") String provinceCode,
+            @Query("cityCode") String cityCode,
             @Query("regionCode") String regionCode,
-            @Query("positioner") String positioner, @Query("longitude") String longitude,
+            @Query("positioner") String positioner,
+            @Query("longitude") String longitude,
             @Query("latitude") String latitude,
             @Query("userAddressId") String userAddressId
     );

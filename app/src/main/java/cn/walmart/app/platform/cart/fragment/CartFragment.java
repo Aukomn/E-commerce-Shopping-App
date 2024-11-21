@@ -40,6 +40,7 @@ import com.mcxtzhang.swipemenulib.SwipeMenuLayout;
 import com.nostra13.universalimageloader.utils.L;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
@@ -365,8 +366,17 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     DialogUtil.dismissYJGLoadingDialog();
+                    if (result.getErrorcode() == 0) {
+                        if (result.getData().getOrderWeight() == 1) {
+                            //超重
+                            confirmOwenWeightDialog((result.getData().getChannelCode().
+                                    equals("1003"))?1:0,"超重提示","订单商品总重：30.99kg，已超过20.99kg\n" +
+                                    "请调整购物车");
+                            return;
+                        }
+                    }
                     ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(result.getData()));
-                    Log.v(TAG,"checkoutBean=="+JSONObject.toJSONString(result.getData()));
+                    Log.v(TAG, "checkoutBean==" + JSONObject.toJSONString(result.getData()));
 
 //                    Log.e(TAG, result.toString());
                 }, throwable -> {
@@ -826,6 +836,29 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     }
 
     /**
+     * 超重 type=1 极速达
+     */
+    protected void confirmOwenWeightDialog(int type, String title, String message) {
+        promptNewPopup = new PromptNewPopup(getContext())
+                .setImg()
+                .setContent(message)
+                .setRightText("调整商品")
+                .setTitle(title)
+                .withRightClick(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        if (promptNewPopup != null) {
+                            promptNewPopup.dismiss();
+                        }
+//                        getShopcarInfo();
+                    }
+                })
+                .setNewDismiss(false);
+        if (type == 1) promptNewPopup.setLeftText("去自提");
+        promptNewPopup.showPopupWindow();
+    }
+
+    /**
      * 结算 - 跳转 订单确认页
      */
     public void doSettlement(CartListBean.MerchantList mBean, ArrayList<String> itemIds) {
@@ -888,11 +921,14 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
         String sessionId1 = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
         LatLng latLng = ShareInfo.getInstance().getLatLng();
+
 //        LatLng latLng = ShareInfo.getInstance().get();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .cartWalmart("1", "1", "", ShareInfo.getInstance().getPriceAreaCode(), "310000",
-                        "310115", ShareInfo.getInstance().getPositioner(), "114.012133", "22.544656", ShareInfo.getInstance().getAddressInfo()!=null? ShareInfo.getInstance().getAddressInfo().id:"")
+//                .cartWalmart("1", "1", "", "31", "310000",
+//                        "310115", "2410170000000004-1-0", "114.012133", "22.544656", "2411130000024320")
+                .cartWalmart("1", "1", "","310000",  ShareInfo.getInstance().getAddressInfo()!=null? ShareInfo.getInstance().getAreaCode():"310000",
+                        ShareInfo.getInstance().getPriceAreaCode(), ShareInfo.getInstance().getPositioner(),latLng!=null?""+ latLng.longitude: "114.012133", latLng!=null?""+ latLng.latitude: "22.544656", ShareInfo.getInstance().getAddressInfo()!=null? ShareInfo.getInstance().getAddressInfo().id:"")
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -1383,11 +1419,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                     swipeMenuLayout.smoothClose();
                                 }
                             }).withLeftClick(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View view) {
-                            swipeMenuLayout.smoothClose();
-                        }
-                    })
+                                @Override
+                                public void onClick(View view) {
+                                    swipeMenuLayout.smoothClose();
+                                }
+                            })
                             .showPopupWindow();
 
                 }
