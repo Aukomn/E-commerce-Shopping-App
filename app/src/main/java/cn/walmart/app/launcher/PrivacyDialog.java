@@ -1,6 +1,7 @@
 package cn.walmart.app.launcher;
 
 import android.app.Dialog;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -168,14 +169,13 @@ public class PrivacyDialog extends DialogFragment {
                     TextUtils.isEmpty(o1.getTitle())
                             ? defaultTitle1
                             : getString(R.string.protocol_of, o1.getTitle()),
-                    () -> {
+                    () -> viewDetail(o1),
 
-                    }, TextUtils.isEmpty(o2.getTitle())
+                    TextUtils.isEmpty(o2.getTitle())
                             ? defaultTitle2
                             : getString(R.string.protocol_of, o2.getTitle()),
-                    () -> {
-
-                    });
+                    () -> viewDetail(o2)
+            );
         }
     }
 
@@ -221,6 +221,12 @@ public class PrivacyDialog extends DialogFragment {
         textView.setMovementMethod(LinkMovementMethod.getInstance());
         // 防止点击时出现背景色
         textView.setHighlightColor(Color.TRANSPARENT);
+    }
+
+    private void viewDetail(EntryTerm term) {
+        Intent viewIntent = new Intent(getActivity(), ProtocolDetailActivity.class);
+        viewIntent.putExtra("detail", term);
+        startActivity(viewIntent);
     }
 
     public interface OnConfirmListener {

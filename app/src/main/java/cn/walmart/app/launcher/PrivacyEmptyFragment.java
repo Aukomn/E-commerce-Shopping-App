@@ -82,7 +82,7 @@ public class PrivacyEmptyFragment extends BaseFragment {
                             dialog.show(getChildFragmentManager(), PrivacyDialog.class.getName());
                         },
                         throwable -> Timber.tag("==========>").e(throwable),
-                        () -> Timber.d("初始化结束"));
+                        () -> Timber.d("get content of privacy policy finished"));
 
     }
 
