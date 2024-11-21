@@ -4,11 +4,36 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/intro_rv"
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:padding="@dimen/dp_16">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="沃尔玛网上超市为顾客提供丰富的商品选择，将门店在售的万余种高品质商品“搬到”线上，主打鲜食、母婴、粮油、零食酒水、个护日化、家居清洁和服装等品类，一站式满足繁忙家庭日常所需。" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_16"
+                android:text="1、为保护您的个人信息，《沃尔玛小程序隐私政策》依据法律规定明确各业务场景下处理的个人信息及规则、小程序申请使用的系统权限等内容，请您理解。" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_16"
+                android:text="2、在您勾选同意《沃尔玛小程序隐私政策》相关文件后，我们才能根据您的选择为您判断和匹配附近的沃尔玛门店/仓库，为您展示相应的商品或服务。" />
+        </LinearLayout>
+    </ScrollView>
+
 
     <TextView
         android:id="@+id/go_shopping_btn"
