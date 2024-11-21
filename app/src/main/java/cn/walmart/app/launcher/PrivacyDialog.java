@@ -15,7 +15,9 @@ import androidx.fragment.app.DialogFragment;
 
 import java.util.Objects;
 
+import cn.walmart.app.R;
 import cn.walmart.app.databinding.FragmentDialogPrivacyPolicyBinding;
+import cn.walmart.app.utils.ToastUtil;
 
 /**
  * 用户隐私协议
@@ -80,6 +82,11 @@ public class PrivacyDialog extends DialogFragment {
             dismiss();
         });
         mBinding.agree.setOnClickListener(v -> {
+            if (!mBinding.agreePolicyBtn.isChecked() || !mBinding.agreeSdkBtn.isChecked()) {
+                ToastUtil.alertCenter(getContext(), getString(R.string.pls_read_and_agree_customer_policy));
+                return;
+            }
+
             mOnConfirmListener.onConfirm(true);
             dismiss();
         });
