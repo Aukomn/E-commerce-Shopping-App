@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="privacy_policy">隐私政策</string>
     <string name="agree_and_continue">同意并继续使用</string>
     <string name="disagree">不同意</string>
+    <string name="read_and_agree_privacy_policy_customer_service_protocol">已阅读并同意《隐私政策》和《用户服务协议》</string>
+    <string name="read_and_agree_sdk_privacy">已阅读并同意《SDK获取个人信息条款》和《第三方共享信息条款》</string>
 </resources>

@@ -1,6 +1,8 @@
 package cn.walmart.app.launcher;
 
 import android.app.Dialog;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,7 +15,6 @@ import androidx.fragment.app.DialogFragment;
 
 import java.util.Objects;
 
-import cn.walmart.app.R;
 import cn.walmart.app.databinding.FragmentDialogPrivacyPolicyBinding;
 
 /**
@@ -53,14 +54,16 @@ public class PrivacyDialog extends DialogFragment {
         super.onStart();
         Window window = Objects.requireNonNull(getDialog()).getWindow();
         assert window != null;
-        window.setLayout(getResources().getDimensionPixelSize(R.dimen.privacy_dialog_width),
-                getResources().getDimensionPixelSize(R.dimen.privacy_dialog_height));
+        window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
         Dialog dialog = super.onCreateDialog(savedInstanceState);
+        Objects.requireNonNull(dialog.getWindow())
+                .setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         dialog.setCancelable(false);
         dialog.setCanceledOnTouchOutside(false);
         return dialog;
