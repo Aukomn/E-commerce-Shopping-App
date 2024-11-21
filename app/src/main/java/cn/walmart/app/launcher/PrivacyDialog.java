@@ -14,7 +14,7 @@ import androidx.fragment.app.DialogFragment;
 import java.util.Objects;
 
 import cn.walmart.app.R;
-import cn.walmart.app.databinding.FragmentPrivacyPolicyBinding;
+import cn.walmart.app.databinding.FragmentDialogPrivacyPolicyBinding;
 
 /**
  * 用户隐私协议
@@ -23,7 +23,11 @@ import cn.walmart.app.databinding.FragmentPrivacyPolicyBinding;
  */
 public class PrivacyDialog extends DialogFragment {
     private static final String KEY_CONTENT = "privacy_content";
-    private FragmentPrivacyPolicyBinding mBinding;
+    private FragmentDialogPrivacyPolicyBinding mBinding;
+
+    private OnConfirmListener mOnConfirmListener;
+
+    private String mContent;
 
     public static PrivacyDialog instance(String content) {
         Bundle arguments = new Bundle();
@@ -32,6 +36,16 @@ public class PrivacyDialog extends DialogFragment {
         final PrivacyDialog dialog = new PrivacyDialog();
         dialog.setArguments(arguments);
         return dialog;
+    }
+
+    public void setOnConfirmListener(OnConfirmListener listener) {
+        mOnConfirmListener = listener;
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        mContent = Objects.requireNonNull(getArguments()).getString(KEY_CONTENT);
     }
 
     @Override
@@ -46,16 +60,27 @@ public class PrivacyDialog extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
-        return super.onCreateDialog(savedInstanceState);
-
-
+        Dialog dialog = super.onCreateDialog(savedInstanceState);
+        dialog.setCancelable(false);
+        dialog.setCanceledOnTouchOutside(false);
+        return dialog;
     }
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        mBinding = FragmentPrivacyPolicyBinding.inflate(inflater);
-        mBinding.content.loadData(getArguments().getString(KEY_CONTENT), "text/html; charset=utf-8", "UTF-8"); // 加载本地HTML文件;
+        mBinding = FragmentDialogPrivacyPolicyBinding.inflate(inflater);
+        mBinding.content.loadData(mContent, "text/html; charset=utf-8", "UTF-8");
+
+        mBinding.refuse.setOnClickListener(v -> {
+            mOnConfirmListener.onConfirm(false);
+            dismiss();
+        });
+        mBinding.agree.setOnClickListener(v -> {
+            mOnConfirmListener.onConfirm(true);
+            dismiss();
+        });
+
         return mBinding.getRoot();
     }
 
@@ -63,5 +88,9 @@ public class PrivacyDialog extends DialogFragment {
     public void onDestroyView() {
         super.onDestroyView();
         mBinding = null;
+    }
+
+    public interface OnConfirmListener {
+        void onConfirm(boolean agree);
     }
 }
