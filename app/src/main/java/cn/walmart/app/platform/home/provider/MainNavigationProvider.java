@@ -60,9 +60,9 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 if(data.isShowAtom()){
                     index = jsonArray.size() - column;
                 }
-                for (Object obj : jsonArray) {
-                    ListBean bean = JSON.parseObject(obj.toString(), ListBean.class);
-                    //if (bean.getOpen()){
+                for (int j = 0;j<jsonArray.size();j++) {
+                    ListBean bean = JSON.parseObject(jsonArray.get(j).toString(), ListBean.class);
+                    if (bean.getOpen()){
                         MainNavAdapterBean b = new MainNavAdapterBean();
                         b.setName(bean.getName());
                         b.setIcon(bean.getImg());
@@ -71,19 +71,32 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                         }else{
                             smallList.add(b);
                         }
-                    //}
+                    }
                 }
             }
-            GridLayoutManager gm;
-            if (bigList.size() > row*column){
-                gm = new GridLayoutManager(mContext,row,RecyclerView.HORIZONTAL,false);
-            }else{
-                gm = new GridLayoutManager(mContext,column,RecyclerView.VERTICAL,false);
+            //设置大金刚区数据
+            //每行显示的数量
+            int clo = bigList.size() / row;
+            if (row > 1){
+                if (bigList.size() % row > 0){
+                    clo++;
+                }
+                if (clo>5){//横向滑动
+                    rvBig.setLayoutManager(new GridLayoutManager(mContext,row,RecyclerView.VERTICAL,false));
+                }else{//均分
+                    rvBig.setLayoutManager(new GridLayoutManager(mContext,clo));
+                }
+            }else {
+                if (clo>5){//横向滑动
+                    rvBig.setLayoutManager(new LinearLayoutManager(mContext,RecyclerView.HORIZONTAL,false));
+                }else {//整屏均分
+                    rvBig.setLayoutManager(new GridLayoutManager(mContext,bigList.size()));
+                }
             }
-            rvBig.setLayoutManager(gm);
             MainNavAdapter bigAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav);
             rvBig.setAdapter(bigAdapter);
             bigAdapter.setNewData(bigList);
+            //设置小金刚区数据
             if (smallList.isEmpty()){
                 rvSmall.setVisibility(View.GONE);
             }else{
