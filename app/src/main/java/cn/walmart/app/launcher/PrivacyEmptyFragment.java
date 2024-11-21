@@ -68,7 +68,7 @@ public class PrivacyEmptyFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(terms -> {
-                            PrivacyDialog dialog = PrivacyDialog.instance("隐私协议", terms);
+                            PrivacyDialog dialog = PrivacyDialog.instance(getString(R.string.privacy_policy), terms);
                             dialog.setOnConfirmListener(agree -> {
                                 if (agree) {
                                     CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);

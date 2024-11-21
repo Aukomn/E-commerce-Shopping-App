@@ -452,9 +452,9 @@ public class LauncherFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(terms -> {
-                            final boolean needUpdate = compareVersion(terms);
+                            final boolean needUpdate = checkUpdate(terms);
                             if (needUpdate) {
-                                PrivacyDialog dialog = PrivacyDialog.instance("隐私协议", terms);
+                                PrivacyDialog dialog = PrivacyDialog.instance(getString(R.string.privacy_policy_update), terms);
                                 dialog.setOnConfirmListener(agree -> {
                                     if (agree) {
                                         CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
@@ -476,7 +476,7 @@ public class LauncherFragment extends BaseFragment {
                         () -> Timber.d("get content of privacy policy finished"));
     }
 
-    private boolean compareVersion(List<EntryTerm> serverTerms) {
+    private boolean checkUpdate(List<EntryTerm> serverTerms) {
 //        String json = CacheUtil.loadPrefsString(App.getInstance(), PrivacyDialog.KEY_PRIVACY_POLICY, null);
 //        if (StringUtil.isEmpty(json)) {
 //            return true;
