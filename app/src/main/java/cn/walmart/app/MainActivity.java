@@ -23,7 +23,6 @@ import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyEmptyFragment;
-import cn.walmart.app.launcher.PrivacyPolicyFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import me.yokeyword.fragmentation.ISupportFragment;

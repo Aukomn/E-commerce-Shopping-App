@@ -1,8 +1,6 @@
 package cn.walmart.app.launcher;
 
-import android.annotation.SuppressLint;
 import android.os.Bundle;
-import android.util.Log;
 
 import androidx.annotation.Nullable;
 
@@ -39,6 +37,7 @@ import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.widget.keyboad.KeyboardVisibilityObserver;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
 
@@ -53,32 +52,16 @@ public class PrivacyEmptyFragment extends BaseFragment {
         super.onLazyInitView(savedInstanceState);
         ImmersionBar.with(this).hideBar(BarHide.FLAG_HIDE_BAR).init();
 
-// 或 webView.loadData(htmlString, "text/html; charset=utf-8", "UTF-8"); // 加载HTML字符串
         initPrivacy();
-//        content.loadData(PrivacyAgreementText.geFileFromAssetsForAS(getContext(), "protocol2.txt"),"text/html; charset=utf-8", "UTF-8");
-        //"PrivacyAgreementText.getClickableHtml( getContext(), this, new LauncherFragment.LaunchOnClickListener() {
-//
-//            @Override
-//            public void launchOnClick() {
-//
-//            }
-//        }));
-        //这一句很重要，否则ClickableSpan内的onClick方法将无法触发！！
-//        text_counter.setMovementMethod(LinkMovementMethod.getInstance());
-//        text_counter.setHighlightColor(getContext().getResources().getColor(R.color.transparent));
-//        text_counter.setLinkTextColor(getContext().getResources().getColor(R.color.blue));
-
     }
 
     static final Integer DELAYS = 1;
     String privacyString = "";
 
-    @SuppressLint("CheckResult")
     private void initPrivacy() {
-        //                    startMainPageIfNotNeedGuide();
-        RetrofitClient.getInstance().getNewApiService()
+        Disposable subscribe = RetrofitClient.getInstance().getNewApiService()
                 .getEntryTermsList(1, 1, new int[]{1001})
-                .map(new ResultCodeTransformFunction<String>())
+                .map(new ResultCodeTransformFunction<>())
                 .timeout(5, TimeUnit.SECONDS)
                 .flatMap(jsonStr -> {
 
@@ -89,14 +72,12 @@ public class PrivacyEmptyFragment extends BaseFragment {
                             int entryType = jsonObject.getIntValue("entryType");
                             String contentStr = jsonObject.getString("content");
                             if (entryType == 1001) {
-                                Log.e("隐私政策", contentStr);
                                 privacyString = contentStr;
                             }
                         }
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        Timber.e(e, "get privacy content error");
                     }
-
 
                     return Observable.timer(DELAYS, TimeUnit.SECONDS);
                 })
@@ -104,24 +85,18 @@ public class PrivacyEmptyFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(o -> {
-//                    startMainPageIfNotNeedGuide();
                     PrivacyDialog dialog = PrivacyDialog.instance(privacyString);
-                    dialog.setOnConfirmListener(new PrivacyDialog.OnConfirmListener() {
-                        @Override
-                        public void onConfirm(boolean agree) {
-                            if (agree) {
-                                CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
-                                Log.e("隐私政策", "R.id.agree同意隐私政策");
-                                initThirdPartySDK();
-                                startWithPop(new SplashFragment());
-                            } else {
-                                System.exit(0);
-                            }
-
+                    dialog.setOnConfirmListener(agree -> {
+                        if (agree) {
+                            CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
+                            initThirdPartySDK();
+                            startWithPop(new SplashFragment());
+                        } else {
+                            System.exit(0);
                         }
+
                     });
                     dialog.show(getChildFragmentManager(), "");
-//                    text_counter.setText(privacyString.toString());
                 }, Timber::e, () -> {
                     Timber.e("初始化结束");
                 });
@@ -144,8 +119,10 @@ public class PrivacyEmptyFragment extends BaseFragment {
         initSobotApp();
         setSobotUIConfig();
 
-        LocationManager.init(App.getInstance());// 定位
-        ImageLoaderUtil.initialize(App.getInstance());// 图片加载
+        // 定位
+        LocationManager.init(App.getInstance());
+        // 图片加载
+        ImageLoaderUtil.initialize(App.getInstance());
         //StatService.autoTrace(App.getInstance(), true, false);
 
         ZSPPayApi.INSTANCE.init(App.getInstance());
