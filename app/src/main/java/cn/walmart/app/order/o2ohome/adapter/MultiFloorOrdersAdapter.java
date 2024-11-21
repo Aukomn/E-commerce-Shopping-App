@@ -68,7 +68,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         int deliveryType = item.getDeliveryType();
         helper.setGone(R.id.iv_reach_time_arrow, deliveryType == 1);
         if(deliveryType == 1){
-            helper.setBackgroundRes(R.id.tv_shop_type, R.mipmap.delivery_type_2_icon);
+            helper.setBackgroundRes(R.id.tv_shop_type, R.mipmap.delivery_type_1_icon);
         } else if (deliveryType == 2) {
             helper.setBackgroundRes(R.id.tv_shop_type, R.mipmap.delivery_type_2_icon);
         } else if (deliveryType == 3) {
