@@ -109,8 +109,10 @@ public class PrivacyDialog extends DialogFragment {
                 mContent.get(1004), getString(R.string.protocol_of_third_party_sharing));
 
         mBinding.refuse.setOnClickListener(v -> {
-            mOnConfirmListener.onConfirm(false);
-            dismiss();
+//            mOnConfirmListener.onConfirm(false);
+//            dismiss();
+            Intent intent = new Intent(getActivity(), ProtocolExplainActivity.class);
+            startActivity(intent);
         });
         mBinding.agree.setOnClickListener(v -> {
             if (!mBinding.agreePolicyBtn.isChecked() || !mBinding.agreeSdkBtn.isChecked()) {

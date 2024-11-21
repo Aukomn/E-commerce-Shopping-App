@@ -11,4 +11,5 @@
     <string name="protocol_of_sdk_get_personal_info">《SDK获取个人信息条款》</string>
     <string name="protocol_of_third_party_sharing">《第三方共享信息条款》</string>
     <string name="protocol_of">《%s》</string>
+    <string name="go_shopping">去选购商品</string>
 </resources>
