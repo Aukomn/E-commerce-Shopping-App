@@ -156,16 +156,11 @@ public class PrivacyDialog extends DialogFragment {
             }
             String subContent = entryTerm.getContent();
             if (!TextUtils.isEmpty(set.getValue().getContent())) {
-                content.append(subContent).append("\n");
+                content.append(subContent);
             }
         }
 
-        String result = content.toString();
-        if (!result.isEmpty()) {
-            return result.substring(0, result.lastIndexOf("\n"));
-        }
-
-        return result;
+        return content.toString();
     }
 
     private void bindDesc(TextView textView, EntryTerm o1, String defaultTitle1, EntryTerm o2, String defaultTitle2) {
