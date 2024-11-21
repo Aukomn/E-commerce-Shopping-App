@@ -125,7 +125,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 if (smallList.size() > 5){
                     LinearLayoutManager lm = new LinearLayoutManager(mContext,RecyclerView.HORIZONTAL,false);
                     rvSmall.setLayoutManager(lm);
-                    rvSmall.addItemDecoration(new SpaceItemDecoration2(0,20,0,0));
+                    //rvSmall.addItemDecoration(new SpaceItemDecoration2(0,20,0,0));
                 }else{
                     GridLayoutManager lm = new GridLayoutManager(mContext,smallList.size());
                     rvSmall.setLayoutManager(lm);
