@@ -4,19 +4,31 @@ import android.app.Dialog;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.FragmentDialogPrivacyPolicyBinding;
+import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.utils.ToastUtil;
 
 /**
@@ -25,16 +37,19 @@ import cn.walmart.app.utils.ToastUtil;
  * @author j0d0pdy
  */
 public class PrivacyDialog extends DialogFragment {
+    private static final String KEY_TITLE = "title";
     private static final String KEY_CONTENT = "privacy_content";
     private FragmentDialogPrivacyPolicyBinding mBinding;
 
     private OnConfirmListener mOnConfirmListener;
 
-    private String mContent;
+    private String mTitle;
+    private Map<Integer, EntryTerm> mContent;
 
-    public static PrivacyDialog instance(String content) {
+    public static PrivacyDialog instance(String title, List<EntryTerm> content) {
         Bundle arguments = new Bundle();
-        arguments.putString(KEY_CONTENT, content);
+        arguments.putString(KEY_TITLE, title);
+        arguments.putParcelableArrayList(KEY_CONTENT, new ArrayList<>(content));
 
         final PrivacyDialog dialog = new PrivacyDialog();
         dialog.setArguments(arguments);
@@ -48,7 +63,9 @@ public class PrivacyDialog extends DialogFragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        mContent = Objects.requireNonNull(getArguments()).getString(KEY_CONTENT);
+
+        mTitle = Objects.requireNonNull(getArguments()).getString(KEY_TITLE);
+        mContent = convert();
     }
 
     @Override
@@ -75,7 +92,20 @@ public class PrivacyDialog extends DialogFragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mBinding = FragmentDialogPrivacyPolicyBinding.inflate(inflater);
-        mBinding.content.loadData(mContent, "text/html; charset=utf-8", "UTF-8");
+
+        mBinding.titleTv.setText(mTitle);
+
+
+        mBinding.content.loadData(getFullContent(), "text/html; charset=utf-8", "UTF-8");
+
+        bindDesc(mBinding.policyTv,
+                mContent.get(1001), getString(R.string.protocol_privacy_policy),
+                mContent.get(1002), getString(R.string.protocol_of_user_service));
+
+
+        bindDesc(mBinding.sdkTv,
+                mContent.get(1003), getString(R.string.protocol_of_sdk_get_personal_info),
+                mContent.get(1004), getString(R.string.protocol_of_third_party_sharing));
 
         mBinding.refuse.setOnClickListener(v -> {
             mOnConfirmListener.onConfirm(false);
@@ -98,6 +128,99 @@ public class PrivacyDialog extends DialogFragment {
     public void onDestroyView() {
         super.onDestroyView();
         mBinding = null;
+    }
+
+    private Map<Integer, EntryTerm> convert() {
+        List<EntryTerm> list = Objects.requireNonNull(getArguments()).getParcelableArrayList(KEY_CONTENT);
+        Map<Integer, EntryTerm> result = new LinkedHashMap<>();
+
+        for (EntryTerm term : list) {
+            result.put(term.getEntryType(), term);
+        }
+        return result;
+    }
+
+    private String getFullContent() {
+        final StringBuilder content = new StringBuilder();
+
+        for (Map.Entry<Integer, EntryTerm> set : mContent.entrySet()) {
+            EntryTerm entryTerm = set.getValue();
+            if (entryTerm == null) {
+                continue;
+            }
+            String subContent = entryTerm.getContent();
+            if (!TextUtils.isEmpty(set.getValue().getContent())) {
+                content.append(subContent).append("\n");
+            }
+        }
+
+        String result = content.toString();
+        if (!result.isEmpty()) {
+            return result.substring(0, result.lastIndexOf("\n"));
+        }
+
+        return result;
+    }
+
+    private void bindDesc(TextView textView, EntryTerm o1, String defaultTitle1, EntryTerm o2, String defaultTitle2) {
+        if (o1 != null && o2 != null) {
+            setDesc(textView,
+                    TextUtils.isEmpty(o1.getTitle())
+                            ? defaultTitle1
+                            : getString(R.string.protocol_of, o1.getTitle()),
+                    () -> {
+
+                    }, TextUtils.isEmpty(o2.getTitle())
+                            ? defaultTitle2
+                            : getString(R.string.protocol_of, o2.getTitle()),
+                    () -> {
+
+                    });
+        }
+    }
+
+    private void setDesc(TextView textView, String linkText1, Runnable action1, String linkText2, Runnable action2) {
+        String content = getString(R.string.read_and_agree_format, linkText1, linkText2);
+        SpannableString spannableString = new SpannableString(content);
+
+        int start1 = content.indexOf(linkText1);
+        int end1 = start1 + linkText1.length();
+        spannableString.setSpan(new ClickableSpan() {
+            @Override
+            public void onClick(@NonNull View widget) {
+                action1.run();
+            }
+
+            @Override
+            public void updateDrawState(@NonNull TextPaint ds) {
+                super.updateDrawState(ds);
+                ds.setColor(Color.parseColor("#0787F3")); // 设置文本颜色
+                ds.setUnderlineText(false); // 去掉下划线
+            }
+        }, start1, end1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        int start2 = content.indexOf(linkText2);
+        int end2 = start2 + linkText2.length();
+        spannableString.setSpan(new ClickableSpan() {
+            @Override
+            public void onClick(@NonNull View widget) {
+                action2.run();
+            }
+
+            @Override
+            public void updateDrawState(@NonNull TextPaint ds) {
+                super.updateDrawState(ds);
+                ds.setColor(Color.parseColor("#0787F3")); // 设置文本颜色
+                ds.setUnderlineText(false); // 去掉下划线
+            }
+        }, start2, end2, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        // 设置TextView的文本
+        textView.setText(spannableString);
+        // 使TextView可点击
+        textView.setMovementMethod(LinkMovementMethod.getInstance());
+        // 防止点击时出现背景色
+        textView.setHighlightColor(Color.TRANSPARENT);
     }
 
     public interface OnConfirmListener {

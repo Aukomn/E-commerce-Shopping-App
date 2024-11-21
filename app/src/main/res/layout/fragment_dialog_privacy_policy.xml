@@ -19,7 +19,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:text="@string/privacy_policy"
             android:textColor="@color/color_111314"
             android:textSize="@dimen/sp_16"
             android:textStyle="bold" />
@@ -58,7 +57,6 @@
                 android:layout_marginStart="@dimen/dp_8"
                 android:layout_toEndOf="@id/agree_policy_btn"
                 android:gravity="center_vertical"
-                android:text="@string/read_and_agree_privacy_policy_customer_service_protocol"
                 android:textColor="@color/color_888E91"
                 android:textSize="@dimen/sp_13" />
         </RelativeLayout>
@@ -83,7 +81,6 @@
                 android:layout_marginStart="@dimen/dp_8"
                 android:layout_toEndOf="@id/agree_sdk_btn"
                 android:gravity="center_vertical"
-                android:text="@string/read_and_agree_sdk_privacy"
                 android:textColor="@color/color_888E91"
                 android:textSize="@dimen/sp_13" />
         </RelativeLayout>

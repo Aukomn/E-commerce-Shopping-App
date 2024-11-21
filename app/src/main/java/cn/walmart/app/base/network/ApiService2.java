@@ -54,6 +54,7 @@ import cn.walmart.app.group.bean.WithdrawalDetailListBean;
 import cn.walmart.app.group.bean.WithdrawalResultBean;
 import cn.walmart.app.group.bean.ZiTiScanResult;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
+import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.launcher.bean.LauncherMessageBean;
 import cn.walmart.app.login.bean.DXVerificationResultsBean;
 import cn.walmart.app.login.bean.EncryptionBean;
@@ -2656,7 +2657,7 @@ public interface ApiService2 {
 
     //    获取隐私协议
     @GET("/ouser-web/frontapi/common/entryTerms/list")
-    Observable<ResultCode<String>> getEntryTermsList(
+    Observable<ResultCode<List<EntryTerm>>> getEntryTermsList(
             @Query("platform") int platform,
             @Query("terminal") int terminal,
             @Query("entryTypes") int... entryTypes

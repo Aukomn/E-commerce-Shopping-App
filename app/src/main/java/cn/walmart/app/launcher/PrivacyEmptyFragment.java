@@ -1,12 +1,10 @@
 package cn.walmart.app.launcher;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 
 import androidx.annotation.Nullable;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
 import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.helipay.sdk.minipay.api.MNApi;
@@ -19,6 +17,7 @@ import com.sobot.chat.api.enumtype.SobotChatAvatarDisplayMode;
 import com.sobot.chat.api.enumtype.SobotChatTitleDisplayMode;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import cn.jiguang.api.utils.JCollectionAuth;
@@ -30,18 +29,22 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.onekey.utils.OneLoginUtils;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.widget.keyboad.KeyboardVisibilityObserver;
-import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
 
+/**
+ * @author j0d0pdy
+ */
 public class PrivacyEmptyFragment extends BaseFragment {
+
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_empty;
@@ -55,51 +58,31 @@ public class PrivacyEmptyFragment extends BaseFragment {
         initPrivacy();
     }
 
-    static final Integer DELAYS = 1;
-    String privacyString = "";
-
+    @SuppressLint("CheckResult")
     private void initPrivacy() {
         Disposable subscribe = RetrofitClient.getInstance().getNewApiService()
-                .getEntryTermsList(1, 1, new int[]{1001})
-                .map(new ResultCodeTransformFunction<>())
+                .getEntryTermsList(1, 1, new int[]{1001, 1002, 1003, 1004})
+                .map(new ResultCodeTransformFunction<List<EntryTerm>>())
                 .timeout(5, TimeUnit.SECONDS)
-                .flatMap(jsonStr -> {
-
-                    try {
-                        JSONArray jsonArray = JSON.parseArray(jsonStr);
-                        for (int i = 0; i < jsonArray.size(); i++) {
-                            JSONObject jsonObject = jsonArray.getJSONObject(i);
-                            int entryType = jsonObject.getIntValue("entryType");
-                            String contentStr = jsonObject.getString("content");
-                            if (entryType == 1001) {
-                                privacyString = contentStr;
-                            }
-                        }
-                    } catch (Exception e) {
-                        Timber.e(e, "get privacy content error");
-                    }
-
-                    return Observable.timer(DELAYS, TimeUnit.SECONDS);
-                })
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .compose(bindUntilEvent(FragmentEvent.DESTROY))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(o -> {
-                    PrivacyDialog dialog = PrivacyDialog.instance(privacyString);
-                    dialog.setOnConfirmListener(agree -> {
-                        if (agree) {
-                            CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
-                            initThirdPartySDK();
-                            startWithPop(new SplashFragment());
-                        } else {
-                            System.exit(0);
-                        }
+                .subscribe(terms -> {
+                            PrivacyDialog dialog = PrivacyDialog.instance("隐私协议", terms);
+                            dialog.setOnConfirmListener(agree -> {
+                                if (agree) {
+                                    CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
+                                    initThirdPartySDK();
+                                    startWithPop(new SplashFragment());
+                                } else {
+                                    System.exit(0);
+                                }
 
-                    });
-                    dialog.show(getChildFragmentManager(), "");
-                }, Timber::e, () -> {
-                    Timber.e("初始化结束");
-                });
+                            });
+                            dialog.show(getChildFragmentManager(), PrivacyDialog.class.getName());
+                        },
+                        throwable -> Timber.tag("==========>").e(throwable),
+                        () -> Timber.d("初始化结束"));
 
     }
 

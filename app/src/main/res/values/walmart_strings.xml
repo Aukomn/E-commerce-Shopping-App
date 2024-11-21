@@ -3,7 +3,12 @@
     <string name="privacy_policy">隐私政策</string>
     <string name="agree_and_continue">同意并继续使用</string>
     <string name="disagree">不同意</string>
-    <string name="read_and_agree_privacy_policy_customer_service_protocol">已阅读并同意《隐私政策》和《用户服务协议》</string>
-    <string name="read_and_agree_sdk_privacy">已阅读并同意《SDK获取个人信息条款》和《第三方共享信息条款》</string>
     <string name="pls_read_and_agree_customer_policy">请阅读并勾选用户协议</string>
+    <string name="read_and_agree_format">已阅读并同意%s和%s</string>
+
+    <string name="protocol_privacy_policy">《隐私政策》</string>
+    <string name="protocol_of_user_service">《用户服务协议》</string>
+    <string name="protocol_of_sdk_get_personal_info">《SDK获取个人信息条款》</string>
+    <string name="protocol_of_third_party_sharing">《第三方共享信息条款》</string>
+    <string name="protocol_of">《%s》</string>
 </resources>
