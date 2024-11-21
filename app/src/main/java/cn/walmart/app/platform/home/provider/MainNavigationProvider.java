@@ -9,6 +9,8 @@ import android.view.View;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
+import com.sobot.chat.widget.horizontalgridpage.SpaceItemDecoration;
+import com.sobot.chat.widget.horizontalgridpage.SpaceItemDecoration2;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -76,26 +78,45 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
             }
             //设置大金刚区数据
             //每行显示的数量
-            int clo = bigList.size() / row;
-            if (row > 1){
-                if (bigList.size() % row > 0){
-                    clo++;
-                }
-                if (clo>5){//横向滑动
-                    rvBig.setLayoutManager(new GridLayoutManager(mContext,row,RecyclerView.VERTICAL,false));
-                }else{//均分
-                    rvBig.setLayoutManager(new GridLayoutManager(mContext,clo));
-                }
-            }else {
-                if (clo>5){//横向滑动
-                    rvBig.setLayoutManager(new LinearLayoutManager(mContext,RecyclerView.HORIZONTAL,false));
-                }else {//整屏均分
-                    rvBig.setLayoutManager(new GridLayoutManager(mContext,bigList.size()));
-                }
+            //todo 制造假数据，调整UI
+            /*bigList.clear();
+            smallList.clear();
+            for (int i = 0; i < 9;i++){
+                MainNavAdapterBean b = new MainNavAdapterBean();
+                b.setName("name"+i);
+                bigList.add(b);
             }
-            MainNavAdapter bigAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav);
-            rvBig.setAdapter(bigAdapter);
-            bigAdapter.setNewData(bigList);
+            for (int i = 0; i < 5;i++){
+                MainNavAdapterBean b = new MainNavAdapterBean();
+                b.setName("name"+i);
+                smallList.add(b);
+            }*/
+            int clo = bigList.size() / row;
+            if (bigList.size()>0){
+                rvBig.setVisibility(View.VISIBLE);
+                if (row > 1){
+                    if (bigList.size() % row > 0){
+                        clo++;
+                    }
+                    if (clo>5){//横向滑动
+                        rvBig.setLayoutManager(new GridLayoutManager(mContext,row,RecyclerView.VERTICAL,false));
+                    }else{//均分
+                        rvBig.setLayoutManager(new GridLayoutManager(mContext,clo));
+                    }
+                }else {
+                    if (clo>5){//横向滑动
+                        rvBig.setLayoutManager(new LinearLayoutManager(mContext,RecyclerView.HORIZONTAL,false));
+                    }else {//整屏均分
+                        rvBig.setLayoutManager(new GridLayoutManager(mContext,bigList.size()));
+                    }
+                }
+                MainNavAdapter bigAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav);
+                rvBig.setAdapter(bigAdapter);
+                bigAdapter.setNewData(bigList);
+            }else {
+                rvBig.setVisibility(View.GONE);
+            }
+
             //设置小金刚区数据
             if (smallList.isEmpty()){
                 rvSmall.setVisibility(View.GONE);
@@ -104,11 +125,12 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 if (smallList.size() > 5){
                     LinearLayoutManager lm = new LinearLayoutManager(mContext,RecyclerView.HORIZONTAL,false);
                     rvSmall.setLayoutManager(lm);
+                    rvSmall.addItemDecoration(new SpaceItemDecoration2(0,20,0,0));
                 }else{
-                    GridLayoutManager lm = new GridLayoutManager(mContext,clo);
+                    GridLayoutManager lm = new GridLayoutManager(mContext,smallList.size());
                     rvSmall.setLayoutManager(lm);
                 }
-                MainNavAdapter smallAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav);
+                MainNavAdapter smallAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav_small);
                 rvSmall.setAdapter(smallAdapter);
                 smallAdapter.setNewData(smallList);
             }

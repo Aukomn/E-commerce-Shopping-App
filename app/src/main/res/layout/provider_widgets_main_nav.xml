@@ -95,11 +95,10 @@
             android:layout_height="wrap_content"
             android:paddingTop="@dimen/dp_4"
             android:paddingLeft="@dimen/dp_12"
-            android:paddingRight="@dimen/dp_12"
             android:orientation="vertical"
             android:overScrollMode="never"
             app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-            tools:itemCount="10"
+            tools:itemCount="6"
             app:spanCount="5"
             tools:listitem="@layout/item_widgets_main_nav" />
 
@@ -114,7 +113,7 @@
             android:overScrollMode="never"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:itemCount="2"
-            tools:listitem="@layout/fragment_new_home_navigation_function_item" />
+            tools:listitem="@layout/item_widgets_main_nav_small" />
 
     </RelativeLayout>
 
