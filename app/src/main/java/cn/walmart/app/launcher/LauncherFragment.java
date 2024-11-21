@@ -67,12 +67,13 @@ public class LauncherFragment extends BaseFragment {
         //未申请权限前，不要去定位
 //        LocationHelper.getInstance().startLocation();
 //        getHomeAndGetWel();
-        if (CacheUtil.loadPrefsBoolean(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
-
-        } else {
-            //getMessageInfo();
-            privacyAgreementDialog2();
-        }
+//        if (CacheUtil.loadPrefsBoolean(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
+//
+//        } else {
+//            //getMessageInfo();
+//            privacyAgreementDialog2();
+//        }
+        startMainPageIfNotNeedGuide();
 //        privacyAgreementPermissions();
     }
 
