@@ -66,7 +66,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                         MainNavAdapterBean b = new MainNavAdapterBean();
                         b.setName(bean.getName());
                         b.setIcon(bean.getImg());
-                        if (i<index){
+                        if (j<index){
                             bigList.add(b);
                         }else{
                             smallList.add(b);
@@ -105,7 +105,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                     LinearLayoutManager lm = new LinearLayoutManager(mContext,RecyclerView.HORIZONTAL,false);
                     rvSmall.setLayoutManager(lm);
                 }else{
-                    GridLayoutManager lm = new GridLayoutManager(mContext,row,RecyclerView.HORIZONTAL,false);
+                    GridLayoutManager lm = new GridLayoutManager(mContext,clo);
                     rvSmall.setLayoutManager(lm);
                 }
                 MainNavAdapter smallAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav);
