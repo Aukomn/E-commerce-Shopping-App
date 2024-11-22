@@ -1835,8 +1835,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         options.put("estimateEndTime", estimateEndTime);
         options.put("sessionId", sessionId);
         options.put("activityPlatform", 1);
-        options.put("businessType", 10);//快速购买
-        //options.put("businessType", 1);//普通购物车结算
+        if(checkoutInfo != null){
+            options.put("businessType", 1);//普通购物车结算
+        } else {
+            options.put("businessType", 10);//快速购买
+        }
         HttpObserver<WalmartCheckoutBean> httpObserver = new HttpObserver<WalmartCheckoutBean>(_mActivity) {
             @Override
             public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
