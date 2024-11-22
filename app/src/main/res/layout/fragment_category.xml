@@ -21,7 +21,6 @@
             android:layout_marginStart="@dimen/dp_12"
             android:layout_marginTop="@dimen/dp_48"
             android:layout_marginEnd="@dimen/dp_12"
-            android:layout_marginBottom="@dimen/dp_8"
             android:gravity="center"
             android:orientation="horizontal">
 
@@ -97,25 +96,23 @@
                 android:layout_toStartOf="@id/btn_all"
                 android:background="@drawable/shape_bg_gradient_5c6163" />
         </RelativeLayout>
-
-
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@+id/ll_top"
-        android:layout_marginTop="-15dp"
+        android:layout_marginTop="-25dp"
         android:background="@drawable/shape_bg_white_top_co_12"
         android:orientation="horizontal">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_secondary_category"
-            android:layout_width="@dimen/dp_80"
+            android:layout_width="@dimen/dp_86"
             android:layout_height="match_parent"
             android:background="@drawable/shape_bg_f3f5f6_top_left_12"
             android:overScrollMode="never"
-            tools:itemCount="3"
+            tools:itemCount="10"
             tools:listitem="@layout/item_secondary_category" />
 
         <LinearLayout

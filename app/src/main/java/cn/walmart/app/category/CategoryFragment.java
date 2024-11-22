@@ -503,7 +503,6 @@ public class CategoryFragment extends BaseFragment {
             params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
             List<SecondaryCategoryEntity> threeCategory = secondaryCategoryAdapter.getItem(0).getChildren();
             setThreeCategoryData(threeCategory);
-
         });
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {

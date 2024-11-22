@@ -1,40 +1,25 @@
 package cn.walmart.app.category;
 
 import android.annotation.SuppressLint;
-import android.net.Uri;
 import android.util.ArrayMap;
-import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
 
 import com.blankj.utilcode.util.GsonUtils;
 import com.blankj.utilcode.util.ObjectUtils;
-import com.google.gson.reflect.TypeToken;
-import com.helipay.sdk.minipay.fastjson.JSON;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.base.BaseReq;
-import cn.walmart.app.base.BaseViewModel;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.utils.ToastUtil;
 
-import java.net.URL;
-import java.net.URLEncoder;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
-import io.reactivex.Observable;
-import io.reactivex.ObservableSource;
+import cn.walmart.app.base.BaseViewModel;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.functions.Function;
 import io.reactivex.schedulers.Schedulers;
-import retrofit2.http.Url;
 
 @SuppressLint("CheckResult")
 public class CategoryViewModel extends BaseViewModel {

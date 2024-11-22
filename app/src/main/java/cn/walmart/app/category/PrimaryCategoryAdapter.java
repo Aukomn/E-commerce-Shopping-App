@@ -1,7 +1,6 @@
 package cn.walmart.app.category;
 
 import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
@@ -23,7 +22,6 @@ public class PrimaryCategoryAdapter extends BaseQuickAdapter<CategoryEntity.Cate
     @Override
     protected void convert(@NonNull BaseViewHolder holder, CategoryEntity.CategoryList item) {
         ImageView imageView = holder.getView(R.id.iv_icon);
-        TextView titleView = holder.getView(R.id.tv_title);
 
         Glide.with(mContext)
                 .load(item.getPictureUrl())
