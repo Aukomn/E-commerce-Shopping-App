@@ -53,6 +53,11 @@ public class PrivacyEmptyFragment extends BaseFragment {
 
         PrivacyViewModel viewModel = new ViewModelProvider(this).get(PrivacyViewModel.class);
         viewModel.termsLiveData.observe(this, entryTerms -> {
+            if (entryTerms == null) {
+                //TODO
+                return;
+            }
+
             PrivacyDialog dialog = PrivacyDialog.instance(getString(R.string.privacy_policy), entryTerms);
             dialog.setOnConfirmListener(agree -> {
                 if (agree) {

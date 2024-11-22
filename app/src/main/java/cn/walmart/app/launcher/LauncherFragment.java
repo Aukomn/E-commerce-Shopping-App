@@ -446,6 +446,11 @@ public class LauncherFragment extends BaseFragment {
     private void getPrivacyPolicy() {
         PrivacyViewModel viewModel = new ViewModelProvider(this).get(PrivacyViewModel.class);
         viewModel.termsLiveData.observe(this, entryTerms -> {
+            if (entryTerms == null) {
+                startMainPageIfNotNeedGuide();
+                return;
+            }
+
             final boolean needUpdate = checkUpdate(entryTerms);
             if (needUpdate) {
                 PrivacyDialog dialog = PrivacyDialog.instance(getString(R.string.privacy_policy_update), entryTerms);
@@ -462,8 +467,6 @@ public class LauncherFragment extends BaseFragment {
                 startMainPageIfNotNeedGuide();
             }
         });
-
-        viewModel.failedLiveData.observe(this, unused -> startMainPageIfNotNeedGuide());
 
         viewModel.getPrivacy(this);
     }

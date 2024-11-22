@@ -94,6 +94,83 @@ public class CategoryFragment extends BaseFragment {
         });
         binding.etKey.setOnClickListener(v -> start(PlatformSearchFragment.newInstance()));
 
+        setPrimary();
+        setSecondary();
+        setThird();
+
+        setProductList();
+
+        binding.btnVeryFastAccess.setOnClickListener(v -> {
+            //TODO 急速達
+            binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+            binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
+            binding.tvPrice.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
+
+//                params.firstPage();
+//                getProducts();
+        });
+        //銷量
+        binding.btnSalesVolume.setOnClickListener(v -> {
+            binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
+            binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+            binding.tvPrice.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
+            params.setField(FieldType.SALE_NUM);
+            params.setSortBy(SortType.DEC);
+            //params.setSortType(15);
+            params.firstPage();
+            getProducts();
+        });
+
+        binding.btnPrice.setOnClickListener(v -> {
+            binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
+            binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+            binding.tvPrice.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
+            binding.cbPrice.setChecked(true);
+            CategoryPopup.showPriceSort(requireContext(), binding.llSort, (type, low, high) -> {
+                binding.cbPrice.setChecked(false);
+                if (low != 0 || high != 0) {
+                    params.setPriceRange(low + "," + high);
+                }
+                params.firstPage();
+                params.setSortBy(type);
+                params.setField(FieldType.PRICE);
+                getProducts();
+
+            });
+        });
+
+        binding.btnScreen.setOnClickListener(v -> {
+            //筛选
+            if (filterList.isEmpty()) {
+                return;
+            }
+            CategoryPopup.showFilter(requireContext(), binding.llSort, filterList, (item, position) -> {
+                for (int i = 0; i < filterList.size(); i++) {
+                    if (position > 0) {
+                        filterList.get(i).isSelected = i == position;
+                    } else {
+                        filterList.get(i).isSelected = false;
+                    }
+                }
+                if (item != null) {
+                    params.setDeliveryCode(item.deliveryCode);
+                } else {
+                    params.setDeliveryCode(0);
+                }
+                getProducts();
+
+            });
+        });
+
+        binding.ivDown.setOnClickListener(v -> CategoryPopup.showAllThreeCategory(requireContext(),
+                binding.topLine, threeCategoryAdapter.getData(), (item, position) -> {
+                    threeIndex = position;
+                    updateThreeData();
+                    refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+                }));
+    }
+
+    private void setPrimary() {
         binding.btnAll.setOnClickListener(v -> {
             // 显示全部一级分类
             List<CategoryEntity.CategoryList> data = primaryCategoryAdapter.getData();
@@ -136,7 +213,9 @@ public class CategoryFragment extends BaseFragment {
             mViewModel.getNextLevelCateList(CategoryFragment.this, id);
 
         });
+    }
 
+    private void setSecondary() {
         binding.rvSecondaryCategory.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
@@ -157,7 +236,9 @@ public class CategoryFragment extends BaseFragment {
             }
             setThreeCategoryData(children);
         });
+    }
 
+    private void setThird() {
         FlexboxLayoutManager flexboxLayoutManager = new FlexboxLayoutManager(requireContext());
         flexboxLayoutManager.setFlexWrap(FlexWrap.WRAP);
         flexboxLayoutManager.setFlexDirection(FlexDirection.ROW);
@@ -178,7 +259,9 @@ public class CategoryFragment extends BaseFragment {
             threeIndex = position;
             getProducts();
         });
+    }
 
+    private void setProductList() {
         binding.rvProduct.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvProduct.setAdapter(productAdapter);
         productAdapter.setOnAddShoppingListener((item, position) -> {
@@ -338,74 +421,6 @@ public class CategoryFragment extends BaseFragment {
                 refreshLayout.finishRefresh();
             }
         });
-
-        binding.btnVeryFastAccess.setOnClickListener(v -> {
-            //TODO 急速達
-            binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-            binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
-            binding.tvPrice.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
-
-//                params.firstPage();
-//                getProducts();
-        });
-        //銷量
-        binding.btnSalesVolume.setOnClickListener(v -> {
-            binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
-            binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-            binding.tvPrice.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
-            params.setField(FieldType.SALE_NUM);
-            params.setSortBy(SortType.DEC);
-            //params.setSortType(15);
-            params.firstPage();
-            getProducts();
-        });
-
-        binding.btnPrice.setOnClickListener(v -> {
-            binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
-            binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-            binding.tvPrice.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
-            binding.cbPrice.setChecked(true);
-            CategoryPopup.showPriceSort(requireContext(), binding.llSort, (type, low, high) -> {
-                binding.cbPrice.setChecked(false);
-                if (low != 0 || high != 0) {
-                    params.setPriceRange(low + "," + high);
-                }
-                params.firstPage();
-                params.setSortBy(type);
-                params.setField(FieldType.PRICE);
-                getProducts();
-
-            });
-        });
-
-        binding.btnScreen.setOnClickListener(v -> {
-            //筛选
-            if (filterList.isEmpty()) {
-                return;
-            }
-            CategoryPopup.showFilter(requireContext(), binding.llSort, filterList, (item, position) -> {
-                for (int i = 0; i < filterList.size(); i++) {
-                    if (position > 0) {
-                        filterList.get(i).isSelected = i == position;
-                    } else {
-                        filterList.get(i).isSelected = false;
-                    }
-                }
-                if (item != null) {
-                    params.setDeliveryCode(item.deliveryCode);
-                } else {
-                    params.setDeliveryCode(0);
-                }
-                getProducts();
-
-            });
-        });
-
-        binding.ivDown.setOnClickListener(v -> CategoryPopup.showAllThreeCategory(requireContext(), binding.topLine, threeCategoryAdapter.getData(), (item, position) -> {
-            threeIndex = position;
-            updateThreeData();
-            refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
-        }));
     }
 
     @Override

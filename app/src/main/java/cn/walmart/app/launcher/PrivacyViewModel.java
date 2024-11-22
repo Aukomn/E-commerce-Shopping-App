@@ -25,7 +25,6 @@ import timber.log.Timber;
 @SuppressLint("CheckResult")
 public class PrivacyViewModel extends BaseViewModel {
     public final MutableLiveData<List<EntryTerm>> termsLiveData = new MutableLiveData<>();
-    public final MutableLiveData<Void> failedLiveData = new MutableLiveData<>();
 
     public void getPrivacy(BaseFragment context) {
         showLoading(context.requireContext());
@@ -45,7 +44,7 @@ public class PrivacyViewModel extends BaseViewModel {
                             Timber.tag("privacy").e(throwable);
                             ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                             hideLoading();
-                            failedLiveData.setValue(null);
+                            termsLiveData.setValue(null);
                         },
                         () -> Timber.tag("privacy").d("get content of privacy policy finished")
                 );
