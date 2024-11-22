@@ -56,10 +56,7 @@ public class CategoryViewModel extends BaseViewModel {
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    categoryData.setValue(result.getData());
-
-                }, throwable -> {
+                .subscribe(result -> categoryData.setValue(result.getData()), throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     hideLoading();
                 });

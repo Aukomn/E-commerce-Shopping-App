@@ -264,11 +264,12 @@
                     android:background="@color/white"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:visibility="gone">
+                    android:visibility="visible">
 
                     <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
+                        android:layout_width="141dp"
+                        android:layout_height="141dp"
+                        android:src="@drawable/icon_request_failed" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -287,13 +288,13 @@
 
                     <TextView
                         android:id="@+id/btn_reload"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="128dp"
+                        android:layout_height="40dp"
                         android:layout_marginTop="@dimen/dp_16"
-                        android:background="@drawable/shape_bg_e6f3f6_co_34"
+                        android:background="@drawable/bg_line_c9cdcf_r20"
                         android:gravity="center"
                         android:text="@string/reload"
-                        android:textColor="@color/color_0787f3" />
+                        android:textColor="@color/color_111314" />
                 </LinearLayout>
             </RelativeLayout>
         </LinearLayout>

@@ -192,7 +192,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvCategory.addItemDecoration(
                 new VerticalDividerItemDecoration.Builder(getContext())
                         .color(Color.TRANSPARENT)
-                        .size(getResources().getDimensionPixelSize(R.dimen.dp_8))
+                        .size(getResources().getDimensionPixelSize(R.dimen.dp_2))
                         .showFirstDivider()
                         .showLastDivider()
                         .build()
@@ -508,20 +508,23 @@ public class CategoryFragment extends BaseFragment {
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
             if (ObjectUtils.isEmpty(data)) {
-                if (productAdapter.getData().isEmpty()) {
+//                if (productAdapter.getData().isEmpty()) {
                     binding.llDefault.setVisibility(View.VISIBLE);
-                }
+//                }
                 return;
             }
+
             lastPage = data.size() < params.getPageSize();
             binding.llDefault.setVisibility(View.GONE);
-            if (params.getPageNum() == 1) {
-                CategoryProductEntity item = new CategoryProductEntity();
-                item.categoryName = data.get(0).categoryName;
-                productAdapter.addData(item);
-            }
-            productAdapter.addData(data);
+
+//            if (params.getPageNum() == 1) {
+//                CategoryProductEntity item = new CategoryProductEntity();
+//                item.categoryName = data.get(0).categoryName;
+//                productAdapter.addData(item);
+//            }
+            productAdapter.setNewData(data);
         });
+
         mViewModel.refreshOrLoadMore.observe(getViewLifecycleOwner(), aBoolean -> {
             if (aBoolean) {
                 binding.refreshLayout.finishRefresh();
