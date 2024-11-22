@@ -392,6 +392,7 @@ public class CategoryFragment extends BaseFragment {
                 return;
             }
         }
+
         threeIndex = -1;
         //没三级分类 有二级分类
         if (!secondaryCategoryAdapter.getData().isEmpty()) {
@@ -415,6 +416,7 @@ public class CategoryFragment extends BaseFragment {
             }
             return;
         }
+
         threeIndex = -1;
         secondIndex = -1;
         if (firstIndex > 0) {
@@ -464,7 +466,7 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private void getProducts() {
-        mViewModel.getItemCateData(CategoryFragment.this, params);
+        mViewModel.getProducts(CategoryFragment.this, params);
     }
 
     private void refreshData(long id, int level) {
@@ -506,8 +508,7 @@ public class CategoryFragment extends BaseFragment {
         super.onActivityCreated(savedInstanceState);
 
         mViewModel = new ViewModelProvider(this).get(CategoryViewModel.class);
-        mViewModel.getCateList(this);
-        mViewModel.getFilter(this);
+
         mViewModel.categoryData.observe(getViewLifecycleOwner(), data -> {
             List<CategoryEntity.CategoryList> list = data.getCategoryList();
             if (!ObjectUtils.isEmpty(list)) {
@@ -560,6 +561,9 @@ public class CategoryFragment extends BaseFragment {
         });
 
         mViewModel.filterData.observe(getViewLifecycleOwner(), data -> this.filterList = data);
+
+        mViewModel.getCateList(this);
+        mViewModel.getFilter(this);
     }
 
     private void setThreeCategoryData(List<SecondaryCategoryEntity> data) {

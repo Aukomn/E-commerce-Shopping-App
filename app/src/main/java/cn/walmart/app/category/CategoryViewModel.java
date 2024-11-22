@@ -61,13 +61,15 @@ public class CategoryViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    if (result.isSuccess() && result.getData() != null || result.getData().containsKey(String.valueOf(cateId))) {
+                    if (result.isSuccess() && result.getData() != null
+                            || result.getData().containsKey(String.valueOf(cateId))) {
+
                         String str = result.getData().get(String.valueOf(cateId));
                         SecondaryCategoryEntity entity = GsonUtils.fromJson(str, SecondaryCategoryEntity.class);
                         secondaryCategory.postValue(entity);
-                        return;
+                    } else {
+                        secondaryCategory.postValue(null);
                     }
-                    secondaryCategory.postValue(null);
 
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
@@ -76,7 +78,7 @@ public class CategoryViewModel extends BaseViewModel {
                 });
     }
 
-    public void getItemCateData(BaseFragment context, CategoryProductReq body) {
+    public void getProducts(BaseFragment context, CategoryProductReq body) {
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProducts(body.getParams())
@@ -161,11 +163,9 @@ public class CategoryViewModel extends BaseViewModel {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        this.filterData.setValue(result.getData().deliveryFilterCriteria);
+                        filterData.setValue(result.getData().deliveryFilterCriteria);
                     }
 
-                }, throwable -> {
-                    this.filterData.setValue(new ArrayList<>());
-                });
+                }, throwable -> filterData.setValue(new ArrayList<>()));
     }
 }
