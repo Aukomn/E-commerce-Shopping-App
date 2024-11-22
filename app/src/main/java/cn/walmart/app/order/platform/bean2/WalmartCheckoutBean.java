@@ -3,6 +3,8 @@ package cn.walmart.app.order.platform.bean2;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import androidx.annotation.NonNull;
+
 import java.util.List;
 
 public class WalmartCheckoutBean implements Parcelable {
@@ -2277,7 +2279,7 @@ public class WalmartCheckoutBean implements Parcelable {
 
     }
 
-    public static class ReceiveAddress {
+    public static class ReceiveAddress implements Parcelable {
 
         private long id;
         private double longitude;
@@ -2295,6 +2297,38 @@ public class WalmartCheckoutBean implements Parcelable {
         private String addressLabel;
         private int sex;
         private int isDefault;
+
+        protected ReceiveAddress(Parcel in) {
+            id = in.readLong();
+            longitude = in.readDouble();
+            latitude = in.readDouble();
+            userId = in.readLong();
+            userName = in.readString();
+            provinceName = in.readString();
+            provinceCode = in.readLong();
+            cityName = in.readString();
+            cityCode = in.readLong();
+            regionName = in.readString();
+            regionCode = in.readLong();
+            detailAddress = in.readString();
+            mobile = in.readString();
+            addressLabel = in.readString();
+            sex = in.readInt();
+            isDefault = in.readInt();
+        }
+
+        public static final Creator<ReceiveAddress> CREATOR = new Creator<ReceiveAddress>() {
+            @Override
+            public ReceiveAddress createFromParcel(Parcel in) {
+                return new ReceiveAddress(in);
+            }
+
+            @Override
+            public ReceiveAddress[] newArray(int size) {
+                return new ReceiveAddress[size];
+            }
+        };
+
         public void setId(long id) {
             this.id = id;
         }
@@ -2407,6 +2441,30 @@ public class WalmartCheckoutBean implements Parcelable {
             return isDefault;
         }
 
+        @Override
+        public int describeContents() {
+            return 0;
+        }
+
+        @Override
+        public void writeToParcel(@NonNull Parcel parcel, int i) {
+            parcel.writeLong(id);
+            parcel.writeDouble(longitude);
+            parcel.writeDouble(latitude);
+            parcel.writeLong(userId);
+            parcel.writeString(userName);
+            parcel.writeString(provinceName);
+            parcel.writeLong(provinceCode);
+            parcel.writeString(cityName);
+            parcel.writeLong(cityCode);
+            parcel.writeString(regionName);
+            parcel.writeLong(regionCode);
+            parcel.writeString(detailAddress);
+            parcel.writeString(mobile);
+            parcel.writeString(addressLabel);
+            parcel.writeInt(sex);
+            parcel.writeInt(isDefault);
+        }
     }
 
     public static class OrderConfig {

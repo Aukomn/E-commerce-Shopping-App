@@ -303,16 +303,16 @@ public class PlatformHomeFragment extends BaseFragment {
             case R.id.ly_message_style_A:
                 //startMessageIfLogin();
                 ArrayList<MpListBean> mpListBeans = new ArrayList<>();
-                MpListBean mpListBean = new MpListBean();
+                /*MpListBean mpListBean = new MpListBean();
                 mpListBean.setStoreMpId("2411130000009062");
                 mpListBean.setNum(1);
                 mpListBeans.add(mpListBean);
                 MpListBean mpListBean2 = new MpListBean();
                 mpListBean2.setStoreMpId("2411130000008963");
                 mpListBean2.setNum(1);
-                mpListBeans.add(mpListBean2);
+                mpListBeans.add(mpListBean2);*/
                 MpListBean mpListBean3 = new MpListBean();
-                mpListBean3.setStoreMpId("2411130000008816");
+                mpListBean3.setStoreMpId("2411130000008590");
                 mpListBean3.setNum(1);
                 mpListBeans.add(mpListBean3);
                 String userAddressId = "2411130000024320";
@@ -1191,16 +1191,24 @@ public class PlatformHomeFragment extends BaseFragment {
         getCheckCaptain();
         Map<String, Object> map = new HashMap<>();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
-        double longitude = 0;
-        double latitude = 0;
+//        double longitude = 0;
+//        double latitude = 0;
+        double longitude = 114.0295;
+        double latitude = 22.609875;
         if (latLng != null) {
             longitude = latLng.longitude;
             latitude = latLng.latitude;
         }
+        String areaCode = ShareInfo.getInstance().getAreaCode();
+        if (areaCode.isEmpty()){
+            //areaCode = "310115";
+            areaCode = "440309";
+        }
+        areaCode = "440309";
         String positioner = ShareInfo.getInstance().getPositioner();
         RetrofitClient.getInstance().getNewApiService()
 //                .getReleasePage("2", "zh_CN", "0", "1", "3")
-                .getPage("2", "1", "310115",positioner)
+                .getPageWidget("zh_CN", "1", areaCode,latitude,longitude,positioner,null,null,null)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -1921,15 +1929,17 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     public void getTip(){
-        Map<String, Object> params = new ArrayMap<>();
-        params.put("positioner", ShareInfo.getInstance().getPositioner());
+        String positioner = ShareInfo.getInstance().getPositioner();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getDeliveryTime(params)
+                .getDeliveryTime(positioner,"")
+                .map(new ResultCodeTransformFunction<>())
                 .compose(bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
+                .subscribe(GetDeliveryTimeBean -> {
+                    int type = GetDeliveryTimeBean.getDeliveryday();//0：当天 1：明天 2：后天
+
                 }, throwable -> {
                 });
     }

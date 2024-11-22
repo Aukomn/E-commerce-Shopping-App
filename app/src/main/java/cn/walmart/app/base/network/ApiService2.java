@@ -203,6 +203,7 @@ import cn.walmart.app.platform.usercenter.bean.CompanyListBean;
 import cn.walmart.app.platform.usercenter.bean.ConsumptionDetailsBean;
 import cn.walmart.app.platform.usercenter.bean.CouponNumBean;
 import cn.walmart.app.platform.usercenter.bean.EquityUsageRecordsBean;
+import cn.walmart.app.platform.usercenter.bean.GetDeliveryTimeBean;
 import cn.walmart.app.platform.usercenter.bean.GetMyCustomerBean;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.platform.usercenter.bean.GroupOrderBean;
@@ -303,6 +304,31 @@ public interface ApiService2 {
             @Query("type") String type,
             @Query("cityCode") String cityCode,
             @Query("positioner") String positioner
+    );
+    /**
+     * 各业态平台首页（沃尔玛最新）
+     * @param lang 语言 暂定 zh_CN
+     * @param type 页面类型1：平台首页，2：平台营销页，3：平台积分商城首页，8：资讯详情页，11：店铺首页，12：店铺营销页，21：平台固定启动页，22：平台固定平台首页，
+     * 23：平台固定平台分类，24：平台固定商品详情页，25：平台固定购物车，26：平台固定个人中心，27：平台固定悬浮窗，28：平台固定店铺头部，41：店铺固定首页，
+     * 42：店铺固定分类页，43：店铺固定悬浮窗
+     * @param positioner  (storeId-deliveryType-distance,..,)  NEW-定位结果，(店铺-配送方式-距离，逗号隔开，支持传多个)
+     * @param areaCode 区域编码
+     * 不必须的
+     * @param id 页面ID
+     * @param channelCode 渠道编码
+     * @param domainInfoId 域名ID
+     */
+    @GET("/cms-web/frontapi/common/page/get")
+    Observable<ResultCode<ReleasePageBean>> getPageWidget(
+            @Query("lang") String lang,
+            @Query("type") String type,
+            @Query("areaCode") String areaCode,
+            @Query("longitude") double longitude,
+            @Query("latitude") double latitude,
+            @Query("positioner") String positioner,
+            @Query("id") String id,
+            @Query("channelCode") String channelCode,
+            @Query("domainInfoId") String domainInfoId
     );
 
     //店铺首页
@@ -2727,8 +2753,14 @@ public interface ApiService2 {
     @POST("/api/fileUpload/putStringWithForm.do")
     Observable<ResultCode<GetUrlPicBean>> updatePersonAvatar(@Body Map<String, Object> map);
 
-    @POST("/ouser-web/frontapi/coverage/getDeliveryTime")
-    Observable<ResultCode<GetUrlPicBean>> getDeliveryTime(@Body Map<String, Object> map);
+    /**
+     * 获取预计送达时间
+     * @param positioner
+     * @param storeId
+     * @return
+     */
+    @GET("/ouser-web/frontapi/coverage/getDeliveryTime")
+    Observable<ResultCode<GetDeliveryTimeBean>> getDeliveryTime(@Query("positioner")String positioner, @Query("storeId")String storeId);
 
     //选择配送时间
     @POST("/frontier-trade-web/frontapi/checkout/user/delivery/update")
