@@ -25,7 +25,7 @@ public class WalmartCheckoutBean implements Parcelable {
     private String withoutFreeShippingSkuList;
     private String usedHermesList;
     private int additionalAmount;
-    private int packageAmount;
+    private double packageAmount;
     private double productOriginalAmount;
     private double totalAmount;
     private double orderAmount;
@@ -104,6 +104,8 @@ public class WalmartCheckoutBean implements Parcelable {
 
     private SpecifyLocation specifyLocation;
 
+    private StoreInfo storeInfo;
+
     protected WalmartCheckoutBean(Parcel in) {
         userId = in.readLong();
         cashier = in.readString();
@@ -121,7 +123,7 @@ public class WalmartCheckoutBean implements Parcelable {
         withoutFreeShippingSkuList = in.readString();
         usedHermesList = in.readString();
         additionalAmount = in.readInt();
-        packageAmount = in.readInt();
+        packageAmount = in.readDouble();
         productOriginalAmount = in.readDouble();
         totalAmount = in.readDouble();
         orderAmount = in.readDouble();
@@ -192,6 +194,13 @@ public class WalmartCheckoutBean implements Parcelable {
             return new WalmartCheckoutBean[size];
         }
     };
+
+    public void setStoreInfo(StoreInfo storeInfo) {
+        this.storeInfo = storeInfo;
+    }
+    public StoreInfo getStoreInfo() {
+        return storeInfo;
+    }
 
     public void setSpecifyLocation(SpecifyLocation specifyLocation) {
         this.specifyLocation = specifyLocation;
@@ -365,10 +374,10 @@ public class WalmartCheckoutBean implements Parcelable {
         return additionalAmount;
     }
 
-    public void setPackageAmount(int packageAmount) {
+    public void setPackageAmount(double packageAmount) {
         this.packageAmount = packageAmount;
     }
-    public int getPackageAmount() {
+    public double getPackageAmount() {
         return packageAmount;
     }
 
@@ -864,7 +873,7 @@ public class WalmartCheckoutBean implements Parcelable {
         parcel.writeString(withoutFreeShippingSkuList);
         parcel.writeString(usedHermesList);
         parcel.writeInt(additionalAmount);
-        parcel.writeInt(packageAmount);
+        parcel.writeDouble(packageAmount);
         parcel.writeDouble(productOriginalAmount);
         parcel.writeDouble(totalAmount);
         parcel.writeDouble(orderAmount);
@@ -975,7 +984,7 @@ public class WalmartCheckoutBean implements Parcelable {
         private int num;
         private String packagingFee;
         private String packageNum;
-        private int packageAmount;
+        private double packageAmount;
         private int productGrossWeight;
         private String productVolume;
         private String freightTemplateId;
@@ -1169,10 +1178,10 @@ public class WalmartCheckoutBean implements Parcelable {
             return packageNum;
         }
 
-        public void setPackageAmount(int packageAmount) {
+        public void setPackageAmount(double packageAmount) {
             this.packageAmount = packageAmount;
         }
-        public int getPackageAmount() {
+        public double getPackageAmount() {
             return packageAmount;
         }
 

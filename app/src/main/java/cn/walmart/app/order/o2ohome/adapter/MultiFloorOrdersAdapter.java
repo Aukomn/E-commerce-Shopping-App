@@ -27,6 +27,7 @@ import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.bean.ShopBean;
 import cn.walmart.app.popup.ShopListPopup;
+import cn.walmart.app.popup.StoreInfoPopup;
 import cn.walmart.app.popup.TemporaryStoragePopup;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -90,6 +91,11 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                     if(estimateDateTimeList != null && estimateDateTimeList.size() > 0){
                         showDeliveryTime(estimateDateTimeList, item);
                     }
+                })
+                .setOnClickListener(R.id.tv_store_info, v -> {
+                    WalmartCheckoutBean.StoreInfo storeInfo = item.getStoreInfo();
+                    StoreInfoPopup storeInfoPopup = new StoreInfoPopup(fragment.getContext(), storeInfo);
+                    storeInfoPopup.showPopupWindow();
                 });
 
     }

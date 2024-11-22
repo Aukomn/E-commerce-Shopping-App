@@ -69,6 +69,7 @@
         android:paddingRight="12dp">
 
         <TextView
+            android:id="@+id/tv_store_info"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:drawableRight="@mipmap/settlement_page_about_icon"
