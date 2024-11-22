@@ -391,8 +391,10 @@ public class CategoryFragment extends BaseFragment {
                 updateFirstData();
                 params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
                 mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
+            } else {
+                refreshLayout.finishRefresh();
+                return;
             }
-            return;
         }
         threeIndex = -1;
         //没三级分类 有二级分类
