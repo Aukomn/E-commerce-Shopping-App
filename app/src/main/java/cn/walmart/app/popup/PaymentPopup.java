@@ -300,7 +300,7 @@ public class PaymentPopup extends BasePopupWindow {
         Map<String, Object> options = new HashMap<>();
         long paymentConfigId = choiceChannel.getPaymentConfigId();
         options.put("paymentConfigId", paymentConfigId);
-        String choiceOuterAppId = choiceChannel.getApp_id();
+        String choiceOuterAppId = choiceChannel.getPayChannel();
         options.put("activityPlatform", "1");
         options.put("orderCode", orderCode);
         options.put("orderAmount", amount);
@@ -311,12 +311,11 @@ public class PaymentPopup extends BasePopupWindow {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    Log.v("daasaaa","daasaaa2=="+choiceOuterAppId);
                     DialogUtil.dismissYJGLoadingDialog();
+                    Log.v("=======",PaymentChannelVO.TYPE_ALI_PAY+"result=="+choiceOuterAppId);
                     if(PaymentChannelVO.TYPE_ALI_PAY.equals(choiceOuterAppId) ||PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterAppId)){
-                        PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result, getContext(), false);
+                        PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result,getContext(), false);
                     } else if (PaymentChannelVO.TYPE_DD_YL_YSF.equals(choiceOuterAppId)) {
-                        Log.v("daasaaa","result=="+result);
                         JSONObject jsonObject = JSONObject.parseObject(result);
                         JSONObject dataJSON = jsonObject.getJSONObject("data");
                         JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");

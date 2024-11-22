@@ -234,12 +234,12 @@ public class OrderListFragment extends BaseFragment {
 
             @Override
             public void onCancel(OrderListEntity item, int position) {
-                cancelOrder(item.orderCode, true);
+//                cancelOrder(item.orderCode, true);
+                getCancelReason(item.orderCode);
             }
 
             @Override
             public void onRemoveOrder(OrderListEntity item, int position) {
-                Log.d("===删除==","===22");
                 doDeleteOrder(position,item.orderCode);
 
             }
@@ -466,7 +466,6 @@ public class OrderListFragment extends BaseFragment {
         if (viewModel == null) {
             return;
         }
-        Log.d("====取消订单==","==22=");
 
         viewModel.getOrderList(OrderListFragment.this, params, loading);
 
@@ -705,7 +704,6 @@ public class OrderListFragment extends BaseFragment {
                             .observeOn(AndroidSchedulers.mainThread())
                             .subscribe(result -> {
                                 hideLoading();
-                                Log.d("====取消订单==","==11=");
                                 EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
                                 showToast("取消订单成功");
                             }, throwable -> {

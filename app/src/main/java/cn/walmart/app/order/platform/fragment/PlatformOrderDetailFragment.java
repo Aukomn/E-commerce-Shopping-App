@@ -490,7 +490,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //                } else {
 //                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), false);
 //                }
-//                showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount());
+                showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(),true);
                 break;
             case R.id.btn_nav:
                 if (!TextUtils.isEmpty(captainMobile)) {
@@ -1098,9 +1098,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         binding.actionBtns.btnImmediatelyPayment.setVisibility(View.GONE);
         binding.actionBtns.btnConfirmOrder.setVisibility(View.GONE);
         binding.actionBtns.btnBuyAgain.setVisibility(View.GONE);
+        Log.d("===订单状态===","=="+result.getOrderStatus());
         switch (result.getOrderStatus()) {
             case 1010:
                 binding.tvTips.setText("请及时付款");
+                binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
+                binding.actionBtns.btnImmediatelyPayment.setVisibility(View.VISIBLE);
                 break;
             case 1050:
                 binding.tvTips.setText("订单已提交");
@@ -1110,6 +1113,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             case 1060:
                 binding.tvTips.setText("等待揽件配送");
                 binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
+                binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
                 break;
             case 1999:
                 binding.tvTips.setText("感谢在沃尔玛购物，欢迎下次光临");
@@ -1123,13 +1127,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 binding.tvTips.setText("");
                 break;
         }
-        if (!TextUtils.isEmpty(result.getShipTimeStr())) {
-            binding.viewDelivery.tvDeliveryTime.setText("预计送达时间：" + result.getShipTimeStr());
+        if (!TextUtils.isEmpty(result.getExpectArrivalStartTime())) {
+            binding.viewDelivery.tvDeliveryTime.setText("预计送达时间：" + result.getExpectArrivalStartTime());
         } else {
-            binding.viewDelivery.tvDeliveryTime.setText("预计送达时间：");
+            binding.viewDelivery.tvDeliveryTime.setText("预计送达时间：暂无");
         }
 
-        binding.viewDelivery.tvCreateTime.setText(result.getOrderCreateTime());
+        binding.viewDelivery.tvCreateTime.setText(result.getOrderCreateTimeStr());
         binding.viewAddress.tvUserName.setText(result.getGoodReceiverName());
         binding.viewAddress.tvUserPhone.setText(result.getGoodReceiverMobile());
         binding.viewAddress.tvUserAddress.setText(result.getFullGoodReceiverAddress());
@@ -1159,13 +1163,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         SpannableString span4 = StringUtil.changTVsize("-￥" + result.getOrderPromotionDiscount(), 0.83f);
         tv_cuxiao.setText(span4);
         SpannableString span6;
+        Log.d("===title_status===","=="+result.getOrderStatusStr());
         if (!TextUtils.isEmpty(result.getOrderStatusStr())) {
             //title
             helper.setText(R.id.title_status, result.getOrderStatusStr());
             helper.setGone(R.id.ll_time_remaining, false);
             helper.setGone(R.id.ll_amoun_to_be_paid, result.getOrderStatusStr().contains("待付款"));
-            if (result.getOrderStatusStr().contains("待付款")) {
-                helper.setText(R.id.title_status, "等待支付");
+            if (result.getOrderStatusStr().contains("待支付")) {
                 span6 = StringUtil.changTVsize("￥" + result.getNeedPaymentAmount(), 0.7f);
                 helper.setText(R.id.tv_sfje_tips, "剩余应付金额:");
                 helper.setText(R.id.tv_sfje_tips_new, "待付金额");
@@ -1189,6 +1193,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     helper.setGone(R.id.ll_time_remaining, true);
                     helper.setText(R.id.tv_estimated_delivery_time, "送达时间");
                     helper.setText(R.id.time_remaining, "完成时间：" + result.getOrderCompleteDateStr());
+                }else if (result.getOrderStatusStr().contains("待配送")) {
+                    if (!TextUtils.isEmpty(result.getExpectArrivalStartTime())) {
+//                        long zitiTime = DateUtil.timestampFromTime(result.getExpectArrivalStartTime(), DateUtil.DateFormatYMdHms);
+                        helper.setText(R.id.tv_delivery_time, "预计送达时间："+result.getExpectArrivalStartTime());
+                    }
                 }
                 span6 = StringUtil.changTVsize("￥" + result.getPaymentAmount(), 0.7f);
                 helper.setText(R.id.tv_sfje_tips, "实付金额:");
@@ -1552,7 +1561,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         helper
 //                .setGone(R.id.btn_cancel_order, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_CANCEL))
                 .setGone(R.id.btn_sun_order, detailInfo.getOrders().get(0).getSoCommunityGroupon() != null && detailInfo.getOrders().get(0).getSoCommunityGroupon().getHermesId() != null)
-                .setGone(R.id.btn_immediately_payment, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_PAY))
+//                .setGone(R.id.btn_immediately_payment, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_PAY))
 //                .setGone(R.id.btn_delete_order, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_DELETE))
                 .setGone(R.id.btn_contract_service, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_CONTRACT_SERVICE))
                 .setGone(R.id.btn_apply_refund, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_APPLY_REFUND))

@@ -2116,6 +2116,7 @@ public class OrderListBean {
 
     public static class Data {
 
+
         private int countDownType;
         private String countDownTypeStr;
         private String countDownEndTimeStr;
@@ -2239,6 +2240,15 @@ public class OrderListBean {
         private int isKowloonPay;
         //是否支付内部资产抵扣运费
         private int isDeductPackingFee;
+        private String orderReceiveDateStr;
+
+        public String getOrderReceiveDateStr() {
+            return orderReceiveDateStr;
+        }
+
+        public void setOrderReceiveDateStr(String orderReceiveDateStr) {
+            this.orderReceiveDateStr = orderReceiveDateStr;
+        }
 
         private double availableReturnProductAmount;
 

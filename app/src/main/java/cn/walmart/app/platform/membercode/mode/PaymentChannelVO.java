@@ -118,8 +118,18 @@ public class PaymentChannelVO {
     private String img;
     private long paymentConfigId;
     private int paymentGateway;
+    private String payChannel;
+
 
     private int platformId;
+
+    public String getPayChannel() {
+        return payChannel;
+    }
+
+    public void setPayChannel(String payChannel) {
+        this.payChannel = payChannel;
+    }
 
     public void setPlatformId(int platformId) {
         this.platformId = platformId;
