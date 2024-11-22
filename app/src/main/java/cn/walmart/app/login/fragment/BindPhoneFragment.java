@@ -7,7 +7,6 @@ import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
-import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.text.method.LinkMovementMethod;
 import android.view.View;
@@ -24,29 +23,21 @@ import com.geetest.onelogin.OneLoginHelper;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import org.greenrobot.eventbus.EventBus;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.launcher.LauncherFragment;
-import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.EncryptionBean;
 import cn.walmart.app.utils.PushUtils;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
-
-import org.greenrobot.eventbus.EventBus;
-
-import java.security.KeyFactory;
-import java.security.PublicKey;
-import java.security.spec.X509EncodedKeySpec;
-import java.util.Base64;
-import java.util.HashMap;
-import java.util.Map;
-
-import javax.crypto.Cipher;
-
-import butterknife.BindView;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -256,19 +247,19 @@ public class BindPhoneFragment extends LoginBaseFragment implements View.OnClick
                             .observeOn(AndroidSchedulers.mainThread());
                 }).subscribe(result -> {
                     hideLoading();
-                    if (result != null && result.isSuccessful()) {
-                        showToast("绑定成功");
-                        String token = result.getUt();
-                        AccountHelper.getInstance().login(BindPhoneFragment.this, token);
-                        setJiguang(getContext());
-                        onLogin();
-                    } else {
-                        if (!TextUtils.isEmpty(result.getMessage())) {
-                            showToast(result.getMessage());
-                        } else {
-                            showToast("绑定失败");
-                        }
-                    }
+//                    if (result != null && result.isSuccessful()) {
+//                        showToast("绑定成功");
+//                        String token = result.getUt();
+//                        AccountHelper.getInstance().login(BindPhoneFragment.this, token);
+//                        setJiguang(getContext());
+//                        onLogin();
+//                    } else {
+//                        if (!TextUtils.isEmpty(result.getMessage())) {
+//                            showToast(result.getMessage());
+//                        } else {
+//                            showToast("绑定失败");
+//                        }
+//                    }
 
                 }, throwable -> {
                     hideLoading();
