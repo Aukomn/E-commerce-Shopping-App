@@ -21,7 +21,7 @@ public class SecondaryCategoryAdapter extends BaseQuickAdapter<SecondaryCategory
     @Override
     protected void convert(@NonNull BaseViewHolder holder, SecondaryCategoryEntity item) {
         holder.setText(R.id.tv_content, item.getName());
-        holder.setGone(R.id.indicator, item.isSelected());
+        holder.setVisible(R.id.indicator, item.isSelected());
         holder.setGone(R.id.iv_recommend, holder.getLayoutPosition() == 0);
 
         TextView contentView = holder.getView(R.id.tv_content);

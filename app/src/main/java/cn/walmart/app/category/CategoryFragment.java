@@ -366,24 +366,15 @@ public class CategoryFragment extends BaseFragment {
         //如果二级分类加载完就加载一级分类前一个分类的数据
         if (!threeCategoryAdapter.getData().isEmpty()) {//第三级有数据的情况
             if (threeIndex > 0) {
-                threeIndex -= 1;
-                updateThreeData();
-                refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+                refreshThird();
                 return;
             }
+
             if (secondIndex > 0) {
-                secondIndex -= 1;
-                updateSecondData();
-                threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
-                if (!threeCategoryAdapter.getData().isEmpty()) {
-                    threeIndex = 0;
-                    refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
-                    return;
-                }
-                threeIndex = -1;
-                refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
+                refreshSecondary();
                 return;
             }
+
             threeIndex = -1;
             secondIndex = -1;
             if (firstIndex > 0) {
@@ -391,7 +382,9 @@ public class CategoryFragment extends BaseFragment {
                 updateFirstData();
                 params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
                 mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
+
             } else {
+                //TODO
                 refreshLayout.finishRefresh();
                 return;
             }
@@ -430,6 +423,29 @@ public class CategoryFragment extends BaseFragment {
         }
         showToast("已是最新数据");
         refreshLayout.finishRefresh();
+    }
+
+    private void refreshThird() {
+        threeIndex -= 1;
+        updateThreeData();
+        refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+    }
+
+    private void refreshSecondary() {
+        secondIndex -= 1;
+        updateSecondData();
+        threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
+        if (!threeCategoryAdapter.getData().isEmpty()) {
+            threeIndex = 0;
+            refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+            return;
+        }
+        threeIndex = -1;
+        refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
+    }
+
+    private void refreshPrimary() {
+
     }
 
     @Override
