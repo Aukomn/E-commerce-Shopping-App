@@ -67,7 +67,7 @@ public class PrivacyEmptyFragment extends BaseFragment {
         });
 
 
-        viewModel.initPrivacy(this);
+        viewModel.getPrivacy(this);
     }
 
     //同意隐私后，再初始化第三方sdk

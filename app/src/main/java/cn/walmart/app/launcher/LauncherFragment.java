@@ -6,6 +6,7 @@ import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
@@ -48,7 +49,6 @@ import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
 import cn.walmart.app.widget.keyboad.KeyboardVisibilityObserver;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.anim.DefaultNoAnimator;
 import timber.log.Timber;
@@ -444,59 +444,31 @@ public class LauncherFragment extends BaseFragment {
     }
 
     private void getPrivacyPolicy() {
-        Disposable subscribe = RetrofitClient.getInstance().getNewApiService()
-                .getEntryTermsList(1, 1, new int[]{1001, 1002, 1003, 1004})
-                .map(new ResultCodeTransformFunction<List<EntryTerm>>())
-                .timeout(5, TimeUnit.SECONDS)
-                .compose(bindUntilEvent(FragmentEvent.DESTROY))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(terms -> {
-                            final boolean needUpdate = checkUpdate(terms);
-                            if (needUpdate) {
-                                PrivacyDialog dialog = PrivacyDialog.instance(getString(R.string.privacy_policy_update), terms);
-                                dialog.setOnConfirmListener(agree -> {
-                                    if (agree) {
-                                        CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
-                                        startMainPageIfNotNeedGuide();
-                                    } else {
-                                        System.exit(0);
-                                    }
+        PrivacyViewModel viewModel = new ViewModelProvider(this).get(PrivacyViewModel.class);
+        viewModel.termsLiveData.observe(this, entryTerms -> {
+            final boolean needUpdate = checkUpdate(entryTerms);
+            if (needUpdate) {
+                PrivacyDialog dialog = PrivacyDialog.instance(getString(R.string.privacy_policy_update), entryTerms);
+                dialog.setOnConfirmListener(agree -> {
+                    if (agree) {
+                        CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
+                        startMainPageIfNotNeedGuide();
+                    } else {
+                        System.exit(0);
+                    }
+                });
+                dialog.show(getChildFragmentManager(), PrivacyDialog.class.getName());
+            } else {
+                startMainPageIfNotNeedGuide();
+            }
+        });
 
-                                });
-                                dialog.show(getChildFragmentManager(), PrivacyDialog.class.getName());
-                            } else {
-                                startMainPageIfNotNeedGuide();
-                            }
-                        },
-                        throwable -> {
-                            Timber.tag("==========>").e(throwable);
-                            startMainPageIfNotNeedGuide();
-                        },
-                        () -> Timber.d("get content of privacy policy finished"));
+        viewModel.failedLiveData.observe(this, unused -> startMainPageIfNotNeedGuide());
+
+        viewModel.getPrivacy(this);
     }
 
     private boolean checkUpdate(List<EntryTerm> serverTerms) {
-//        String json = CacheUtil.loadPrefsString(App.getInstance(), PrivacyDialog.KEY_PRIVACY_POLICY, null);
-//        if (StringUtil.isEmpty(json)) {
-//            return true;
-//        }
-//
-//        Map<Integer, EntryTerm> savedMap = new Gson().fromJson(json, new TypeToken<Map<Integer, EntryTerm>>() {
-//        }.getType());
-//
-//        for (EntryTerm serverTerm : serverTerms) {
-//            if (savedMap.containsKey(serverTerm.getEntryType())) {
-//                EntryTerm savedTerm = savedMap.get(serverTerm.getEntryType());
-//                if (savedTerm.getVersionNo() < serverTerm.getVersionNo()) {
-//                    return true;
-//                }
-//
-//            } else {
-//                return true;
-//            }
-//        }
-//
         for (EntryTerm entryTerm : serverTerms) {
             if (entryTerm.isRequireUpdate()) {
                 return true;
