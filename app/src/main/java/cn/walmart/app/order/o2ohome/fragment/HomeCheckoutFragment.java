@@ -610,7 +610,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             case R.id.tv_show_bubble:
                 //选择收货选择地址
                 if (walmartCheckoutBean != null) {
-                    start(CheckoutAddressFragment.newInstance(walmartCheckoutBean.getReceiveAddress()));
+                    //start(CheckoutAddressFragment.newInstance(walmartCheckoutBean.getReceiveAddress()));
                     /*String receiverId = mCurrentBean.getReceiver().getReceiverId() + "";
                     String storeId = mCurrentBean.getMerchantList().get(0).getStoreId();
                     startForResult(AddressManagerFragment.newInstance(receiverId, storeId), REQUEST_CODE_SELECT_ADDRESS);*/
@@ -1741,11 +1741,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    Log.v("daasaaa","daasaaa2=="+choiceOuterAppId);
+                    Log.v("dsaaaaa","daasaaa2=="+choiceOuterAppId);
                     if(PaymentChannelVO.TYPE_ALI_PAY.equals(choiceOuterAppId) ||PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterAppId)){
                         PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result, getActivity(), false);
                     } else if (PaymentChannelVO.TYPE_DD_YL_YSF.equals(choiceOuterAppId)) {
-                        Log.v("daasaaa","result=="+result);
+                        Log.v("dsaaaaa","result=="+result);
                         JSONObject jsonObject = JSONObject.parseObject(result);
                         JSONObject dataJSON = jsonObject.getJSONObject("data");
                         JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");

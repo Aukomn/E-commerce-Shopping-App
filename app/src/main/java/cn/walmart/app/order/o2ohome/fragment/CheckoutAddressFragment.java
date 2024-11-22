@@ -18,14 +18,14 @@ public class CheckoutAddressFragment extends BaseFragment {
 
     public static final String EXTRA_ADDRESS_BEAN = "address_bean";
 
-    public static CheckoutAddressFragment newInstance(WalmartCheckoutBean.ReceiveAddress receiveAddress) {
+    /*public static CheckoutAddressFragment newInstance(WalmartCheckoutBean.ReceiveAddress receiveAddress) {
         Bundle bundle = new Bundle();
         Log.i("从购物车加载","checkoutBean==="+ JSONObject.toJSONString(receiveAddress));
         bundle.putParcelable(EXTRA_ADDRESS_BEAN, receiveAddress);
         CheckoutAddressFragment fragment = new CheckoutAddressFragment();
         fragment.setArguments(bundle);
         return fragment;
-    }
+    }*/
 
     @Override
     protected int getLayoutId() {

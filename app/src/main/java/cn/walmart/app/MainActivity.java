@@ -10,7 +10,10 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.chinapay.mobilepayment.global.ResultInfo;
+import com.chinapay.mobilepayment.utils.Utils;
 import com.tencent.bugly.crashreport.CrashReport;
+import com.trello.rxlifecycle3.android.ActivityEvent;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -136,4 +139,20 @@ public class MainActivity extends BaseActivity {
             EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_CANCEL));
         }
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        //云闪付结果
+        ResultInfo resultInfo = Utils.getResultInfo();
+        if(resultInfo != null){
+            String respCode = resultInfo.getRespCode();//0000成功，其他失败
+            if ("0000".equals(respCode)) {
+                EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_SUCCESS));
+            } else {
+                EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_FAIL));
+            }
+        }
+    }
+
 }

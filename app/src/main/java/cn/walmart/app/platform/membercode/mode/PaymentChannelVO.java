@@ -22,7 +22,7 @@ public class PaymentChannelVO {
     public static final String TYPE_CZ_YL_YSF = "208"; //充值-银联-云闪付
     public static final String TYPE_DD_YL_ALI_PAY = "203"; //订单-银联-支付宝
     public static final String TYPE_DD_YL_WE_CHAT = "202"; //订单-银联-微信
-    public static final String TYPE_DD_YL_YSF = "WFT_GIFT_CARD"; //订单-银联-云闪付
+    public static final String TYPE_DD_YL_YSF = "UNION_CHINA_PAY_UP"; //订单-银联-云闪付
     public static final String TYPE_KJ_YL_ALI_PAY = "303"; //跨境-银联-支付宝
     public static final String TYPE_KJ_YL_WE_CHAT = "302"; //跨境-银联-微信
     public static final String TYPE_KJ_YL_YSF = "304"; //跨境-银联-云闪付
