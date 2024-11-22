@@ -104,10 +104,10 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
         }else {
             rlHeadView.setVisibility(View.GONE);
         }
-
-        //获取
+        //获取字体数据
         String fontColor = data.getColor();
         int fontSize = data.getFontSize()/2;
+        //遍历处理数据
         if (data.getList()!= null && data.getList().size()>0){
             llView.setVisibility(View.VISIBLE);
             int row = data.getRow();
@@ -149,7 +149,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
             //设置大金刚区数据
             //每行显示的数量
             //todo 制造假数据，调整UI
-//            bigList = setNavList(14);
+//            bigList = setNavList(13);
 //            smallList = setNavList(4);
             int clo = bigList.size() / row;
             if (bigList.size()>0){

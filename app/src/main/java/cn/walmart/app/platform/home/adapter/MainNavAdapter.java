@@ -6,6 +6,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -23,6 +24,16 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
 
     @Override
     protected void convert(@NonNull BaseViewHolder holder, MainNavAdapterBean item) {
+        /*ConstraintLayout clItem = holder.getView(R.id.clItem);
+        if (holder.getLayoutPosition() == 0){
+            ConstraintLayout.LayoutParams lp = new ConstraintLayout.LayoutParams(clItem.getLayoutParams());
+            lp.setMarginStart(0);
+            clItem.setLayoutParams(lp);
+        }else if (holder.getLayoutPosition() == getData().size()-1){
+            ConstraintLayout.LayoutParams lp = new ConstraintLayout.LayoutParams(clItem.getLayoutParams());
+            lp.setMarginEnd(0);
+            clItem.setLayoutParams(lp);
+        }*/
         TextView tvName = holder.getView(R.id.tvName);
         if (item.getName()!= null && item.getName().isEmpty()){
             tvName.setText("name为空");
