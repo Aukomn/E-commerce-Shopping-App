@@ -1296,8 +1296,8 @@ public interface ApiService2 {
     //获取收货地址列表
     @GET("/crm-web/frontapi/myaddress/address/list")
     Observable<AddressListBean> getAddressList(
-            @Query("latitude") double latitude,
-            @Query("longitude") double longitude
+            @Query("latitude") Double latitude,
+            @Query("longitude") Double longitude
     );
 
     //获取收货地址列表2

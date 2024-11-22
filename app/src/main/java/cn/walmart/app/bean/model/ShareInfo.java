@@ -3,6 +3,7 @@ package cn.walmart.app.bean.model;
 import android.text.TextUtils;
 
 import com.amap.api.maps2d.model.LatLng;
+
 import cn.walmart.app.address.bean.AutoAddressBean;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
 import cn.walmart.app.location.AddressInfo;
@@ -121,8 +122,50 @@ public class ShareInfo {
         return null;
     }
 
+    //当前省名称
+    public String getProvinceName() {
+        if (mAddressInfo != null) {
+            return mAddressInfo.provinceName;
+        } else if (mLocationAddressInfo != null) {
+            return mLocationAddressInfo.provinceName;
+        }
+        return null;
+    }
+
+    //当前市名称
+    public String getCityName() {
+        if (mAddressInfo != null) {
+            return mAddressInfo.cityName;
+        } else if (mLocationAddressInfo != null) {
+            return mLocationAddressInfo.cityName;
+        }
+        return null;
+    }
+
+    //当前省code
+    public String getProvinceCode() {
+        if (mAddressInfo != null) {
+            return mAddressInfo.provinceCode;
+        } else if (mLocationAddressInfo != null) {
+            return mLocationAddressInfo.provinceCode;
+        }
+        return null;
+    }
+
+    //当前市code
+    public String getCityCode() {
+        if (mAddressInfo != null) {
+            return mAddressInfo.cityCode;
+        } else if (mLocationAddressInfo != null) {
+            return mLocationAddressInfo.cityCode;
+        }
+        return null;
+    }
+
     public String getAreaName() {
-        if (mLocationAddressInfo != null) {
+        if (mAddressInfo != null) {
+            return mAddressInfo.regionName;
+        } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.areaName;
         }
         return null;
@@ -144,9 +187,15 @@ public class ShareInfo {
         //设置默认编码为九江，防止为空
         return "360400";*/
         //区号改为到家区号
-        if (mLocationAddressInfo != null && !TextUtils.isEmpty(mLocationAddressInfo.areaCode)) {
+//        if (mLocationAddressInfo != null && !TextUtils.isEmpty(mLocationAddressInfo.areaCode)) {
+//            return mLocationAddressInfo.areaCode;
+//        }
+        if (mAddressInfo != null) {
+            return mAddressInfo.regionCode;
+        } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.areaCode;
         }
+
         //设置默认编码为九江浔阳区，防止为空
         return "360403";
     }
@@ -215,6 +264,7 @@ public class ShareInfo {
     public void setSelectCity(String selectCity) {
         selectCityName = selectCity;
     }
+
     //设置查询的城市
     public String getSelectCity() {
         return selectCityName;

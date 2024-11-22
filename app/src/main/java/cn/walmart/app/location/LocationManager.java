@@ -97,6 +97,12 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
     //当前区域名称
     private String areaName;
 
+    //当前省名称
+    public String provinceName;
+    //当前省code
+    public String provinceCode;
+    //当前市code
+    public String cityCode;
     //当前定位信息
     private AMapLocation mLocation;
 
@@ -129,6 +135,18 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
 
     public String getCity() {
         return mCity;
+    }
+
+    public String getProvinceName() {
+        return provinceName;
+    }
+
+    public String getProvinceCode() {
+        return provinceCode;
+    }
+
+    public String getCityCode() {
+        return cityCode;
     }
 
     public String getAreaCode() {
@@ -197,8 +215,14 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
                 mHistoryLatLng = mLatLng;
 
                 //一开始进入主页设置当前的城市位置和编码
+                if (!StringUtil.isEmpty(aMapLocation.getProvince())) {
+                    provinceName = aMapLocation.getProvince();
+                }
                 if (!StringUtil.isEmpty(aMapLocation.getCity())) {
                     mCity = aMapLocation.getCity();
+                }
+                if (!StringUtil.isEmpty(aMapLocation.getCityCode()) && aMapLocation.getCityCode().length() > 4) {
+                    cityCode = aMapLocation.getCityCode();
                 }
                 if (!StringUtil.isEmpty(aMapLocation.getAdCode()) && aMapLocation.getAdCode().length() > 4) {
                     //区域编码转化为城市编码（暂用区域编码）
