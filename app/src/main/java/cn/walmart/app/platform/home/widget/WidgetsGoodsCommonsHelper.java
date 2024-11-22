@@ -525,6 +525,7 @@ public class WidgetsGoodsCommonsHelper {
                     mFragment.hideLoading();
                     if(result.isSuccess()){
                         mFragment.showToast("加入购物车成功");
+                        EventBus.getDefault().post(new CartNumberEvent());
                     } else {
                         mFragment.showToast("加入购物车失败");
                     }
