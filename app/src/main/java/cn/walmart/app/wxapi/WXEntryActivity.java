@@ -21,11 +21,12 @@ import com.tencent.mm.opensdk.modelmsg.SendAuth;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.IWXAPIEventHandler;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
+
+import org.greenrobot.eventbus.EventBus;
+
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.event.AuthEvent;
 import cn.walmart.app.event.PayEvent;
-
-import org.greenrobot.eventbus.EventBus;
 
 
 /**

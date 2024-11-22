@@ -339,7 +339,7 @@ public interface ApiService2 {
 
     //注册/登录发送验证码
     @POST("ouser-web/frontapi/captchas/mobile/add")
-    Observable<Result2> sendCaptchasNew(
+    Observable<LoginResult> sendCaptchasNew(
             @Body Map<String, Object> options
     );
 
@@ -452,7 +452,7 @@ public interface ApiService2 {
 
     //微信和手机号绑定
     @POST("ouser-web/frontapi/bind/mobile/captchas/update")
-    Observable<LoginResult> bindUnionMobileNew(
+    Observable<LoginUTBean> bindUnionMobileNew(
             @Body Map<String, Object> options
     );
 

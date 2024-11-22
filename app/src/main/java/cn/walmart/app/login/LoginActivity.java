@@ -1,0 +1,446 @@
+package cn.walmart.app.login;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.gyf.immersionbar.ImmersionBar;
+import com.tencent.mm.opensdk.modelmsg.SendAuth;
+import com.tencent.mm.opensdk.openapi.IWXAPI;
+import com.tencent.mm.opensdk.openapi.WXAPIFactory;
+import com.trello.rxlifecycle3.android.ActivityEvent;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.TimeUnit;
+
+import cn.walmart.app.R;
+import cn.walmart.app.base.Constant;
+import cn.walmart.app.base.activity.HyperBaseActivity;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.bean.ResultCode;
+import cn.walmart.app.databinding.ActivityLoginBinding;
+import cn.walmart.app.event.AuthEvent;
+import cn.walmart.app.event.LoginSuccessEvent;
+import cn.walmart.app.event.UserEvent;
+import cn.walmart.app.login.bean.EncryptionBean;
+import cn.walmart.app.login.bean.LoginResult;
+import cn.walmart.app.login.bean.LoginUTBean;
+import cn.walmart.app.login.bean.WXAccessTokenBean;
+import cn.walmart.app.login.bean.WXLoginResultBean;
+import cn.walmart.app.utils.PushUtils;
+import cn.walmart.app.utils.RSAEncryption;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
+import io.reactivex.Observable;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.disposables.Disposable;
+import io.reactivex.schedulers.Schedulers;
+import timber.log.Timber;
+
+public class LoginActivity extends HyperBaseActivity {
+
+    private ActivityLoginBinding binding;
+
+    private Disposable smsCodeDisposable;
+
+    private boolean authing;
+    private String unionLoginId;
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        ImmersionBar.with(this)
+                .statusBarColor("#0787F3")
+                .fitsSystemWindows(true)
+                .init();
+        binding = ActivityLoginBinding.inflate(LayoutInflater.from(this));
+        setContentView(binding.getRoot());
+        initView();
+        initListener();
+        EventBus.getDefault().register(this);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (smsCodeDisposable != null && !smsCodeDisposable.isDisposed()) {
+            smsCodeDisposable.dispose();
+        }
+        EventBus.getDefault().unregister(this);
+    }
+
+    private void initListener() {
+        binding.ivLoginBack.setOnClickListener(v -> finish());
+        binding.btnLogin.setOnClickListener(this::login);
+        binding.tvLoginSmsCode.setOnClickListener(this::fetchSmsCode);
+        binding.ivLoginWechat.setOnClickListener(this::wechatClick);
+        binding.tvLoginWechat.setOnClickListener(this::wechatClick);
+        binding.editPhoneNumber.addTextChangedListener(new OnSimpleTextWatcher() {
+            @Override
+            public void afterTextChanged(Editable s) {
+                binding.btnLogin.setEnabled(s.length() == 11 && Objects.requireNonNull(binding.editPhoneSmsCode.getText()).length() == 6);
+            }
+        });
+        binding.editPhoneSmsCode.addTextChangedListener(new OnSimpleTextWatcher() {
+            @Override
+            public void afterTextChanged(Editable s) {
+                binding.btnLogin.setEnabled(s.length() == 6 && Objects.requireNonNull(binding.editPhoneNumber.getText()).length() == 11);
+            }
+        });
+    }
+
+    private void initView() {
+        initPrivacyText();
+        initSDKText();
+    }
+
+    private void switchBindPhoneModel() {
+        binding.groupRegister.setVisibility(View.VISIBLE);
+        binding.groupWechatLogin.setVisibility(View.GONE);
+    }
+
+    private void wechatClick(View view) {
+        if (!(binding.boxPrivacy.isChecked() && binding.boxSdk.isChecked())) {
+            showTipsDialog(1);
+            return;
+        }
+        IWXAPI api = WXAPIFactory.createWXAPI(this, Constant.sdk.tencent.WE_CHAT_APP_ID);
+        SendAuth.Req req = new SendAuth.Req();
+        req.scope = "snsapi_userinfo";
+        req.state = getString(R.string.app_name) + "微信登录";
+        authing = api.sendReq(req);
+    }
+
+    private void login(View view) {
+        if (!(binding.boxPrivacy.isChecked() && binding.boxSdk.isChecked())) {
+            showTipsDialog(0);
+            return;
+        }
+        if (!StringUtil.isMoile(Objects.requireNonNull(binding.editPhoneNumber.getText()).toString())) {
+            showToast("请输入正确手机号");
+            return;
+        }
+        showLoading();
+        Disposable subscribe = (binding.groupRegister.getVisibility() == View.VISIBLE ? bindPhone() : gotoLogin()).subscribe(result -> {
+                    if (result != null && result.getSuccess()) {
+                        if (binding.groupRegister.getVisibility() == View.VISIBLE) {
+                            showToast("绑定成功");
+                        }
+                        PushUtils.setNoticeAndZD(this);
+                        EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
+                    } else {
+                        assert result != null;
+                        if (result.getCode().equals("010019")) {
+                            showToast("验证码输入错误，请重新输入");
+                        } else {
+                            showToast(result.getMessage());
+                        }
+                    }
+                }, throwable -> {
+                    Timber.e(throwable);
+                    showToast(throwable.getMessage());
+                }, this::hideLoading
+        );
+    }
+
+    private void fetchSmsCode(View view) {
+        if (!StringUtil.isMoile(Objects.requireNonNull(binding.editPhoneNumber.getText()).toString())) {
+            showToast("请输入正确手机号");
+            return;
+        }
+        showLoading();
+        Disposable subscribe = getSmsCode(binding.groupRegister.getVisibility() == View.VISIBLE ? 9 : 6)
+                .subscribe(
+                        result -> {
+                            if (!result.getSuccess()) {
+                                showToast(result.getErrorMessage());
+                            } else {
+                                binding.tvLoginSmsCode.setTextColor(Color.parseColor("#111314"));
+                                binding.tvLoginSmsCode.setOnClickListener(null);
+                                smsCodeDisposable = createSmsCodeDisposable().subscribe(
+                                        timeLeft -> {
+                                            binding.tvLoginSmsCode.setText(String.format(Locale.getDefault(), "%d S", timeLeft));
+                                        },
+                                        t -> {
+                                        },
+                                        () -> {
+                                            binding.tvLoginSmsCode.setText("获取验证码");
+                                            binding.tvLoginSmsCode.setTextColor(Color.parseColor("#0787F3"));
+                                            binding.tvLoginSmsCode.setOnClickListener(this::fetchSmsCode);
+                                        }
+                                );
+                            }
+                        }, throwable -> {
+                            Timber.e(throwable);
+                            showToast(throwable.getMessage());
+                        },
+                        this::hideLoading
+                );
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onLoginSuccess(LoginSuccessEvent event) {
+        AccountHelper.getInstance().login(null, event.getToken());
+        EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGIN));
+        setResult(Activity.RESULT_OK);
+        finish();
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onAuthEvent(AuthEvent event) {
+        if (authing) {
+            authing = false;
+            showLoading();
+            Disposable subscribe = wxLogin(event.getCode())
+                    .subscribe(
+                            result -> {
+                                if (result != null) {
+                                    if (result.getData().getNeedBind()) {
+                                        unionLoginId = result.getData().getUnionLoginId();
+                                        switchBindPhoneModel();
+                                    } else {
+                                        EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
+                                    }
+                                } else {
+                                    showToast("登录失败,数据对象为空");
+                                }
+                            }, throwable -> {
+                                Timber.e(throwable);
+                                showToast(throwable.getMessage());
+                            }, this::hideLoading
+                    );
+        }
+    }
+
+    private Observable<Long> createSmsCodeDisposable() {
+        return Observable.interval(0, 1, TimeUnit.SECONDS)
+                .take(60)
+                .map(aLong -> 60 - aLong)
+                .observeOn(AndroidSchedulers.mainThread());
+    }
+
+    private void initPrivacyText() {
+        textSpannable(
+                binding.tvLoginPrivacy,
+                "我已认真阅读并同意沃尔玛到家《隐私政策》、《用户服务协议》并授权沃尔玛到家使用该账号信息",
+                new String[]{"《隐私政策》", "《用户服务协议》"},
+                new View.OnClickListener[]{
+                        view -> {
+                            showToast("隐私政策");
+                        },
+                        view -> {
+                            showToast("用户服务协议");
+                        }
+                }
+        );
+    }
+
+    private void initSDKText() {
+        textSpannable(
+                binding.tvLoginSdk,
+                "我已认真阅读并同意沃尔玛到家《SDK获取个人信息条款》和《与第三方共享信息条款》",
+                new String[]{"《SDK获取个人信息条款》", "《与第三方共享信息条款》"},
+                new View.OnClickListener[]{
+                        view -> {
+                            showToast("SDK获取个人信息条款");
+                        },
+                        view -> {
+                            showToast("与第三方共享信息条款");
+                        }
+                }
+        );
+    }
+
+    public Observable<LoginUTBean> gotoLogin() {
+        return getEncryption()
+                .flatMap(it -> {
+                    String mobile = RSAEncryption.getRSAEncryption(
+                            it.getData().getVersion(),
+                            it.getData().getPublicKey(),
+                            Objects.requireNonNull(binding.editPhoneNumber.getText()).toString()
+                    );
+                    String phoneCode = Objects.requireNonNull(binding.editPhoneSmsCode.getText()).toString();
+                    Map<String, Object> options = new HashMap<>();
+                    options.put("mobile", mobile);
+                    options.put("captchas", phoneCode);
+                    options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
+                    return RetrofitClient.getInstance()
+                            .getNewApiService()
+                            .updateLogin(options)
+                            .compose(this.bindUntilEvent(ActivityEvent.DESTROY))
+                            .subscribeOn(Schedulers.io())
+                            .observeOn(AndroidSchedulers.mainThread());
+                });
+    }
+
+    public Observable<LoginResult> getSmsCode(int scene) {
+        return getEncryption()
+                .flatMap(it -> {
+                    Map<String, Object> options = new HashMap<>();
+                    options.put("mobile", RSAEncryption.getRSAEncryption(
+                            it.getData().getVersion(),
+                            it.getData().getPublicKey(),
+                            Objects.requireNonNull(binding.editPhoneNumber.getText()).toString()
+                    ));
+                    options.put("scene", scene);
+                    return RetrofitClient.getInstance()
+                            .getNewApiService()
+                            .sendCaptchasNew(options)
+                            .compose(this.bindUntilEvent(ActivityEvent.DESTROY))
+                            .subscribeOn(Schedulers.io())
+                            .observeOn(AndroidSchedulers.mainThread());
+                });
+
+
+    }
+
+    private Observable<EncryptionBean> getEncryption() {
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getEncryption()
+                .compose(this.bindUntilEvent(ActivityEvent.DESTROY))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
+    }
+
+    public Observable<WXAccessTokenBean> getToken(String code) {
+        String url = "https://api.weixin.qq.com/sns/oauth2/access_token?appid="
+                + Constant.sdk.tencent.WE_CHAT_APP_ID
+                + "&secret=" + Constant.sdk.tencent.WE_CHAT_APPSECRET
+                + "&code=" + code + "&grant_type=authorization_code";
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getWXToken(url)
+                .compose(this.bindUntilEvent(ActivityEvent.DESTROY))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
+    }
+
+    private Observable<ResultCode<WXLoginResultBean>> wxLogin(String code) {
+        return getToken(code)
+                .flatMap(it -> {
+                    Map<String, Object> options = new HashMap<>();
+                    options.put("openId", it.getOpenid());
+                    options.put("token", it.getAccess_token());
+                    options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
+                    return RetrofitClient.getInstance()
+                            .getNewApiService()
+                            .appLoginWXNew(options)
+                            .compose(this.bindUntilEvent(ActivityEvent.DESTROY))
+                            .subscribeOn(Schedulers.io())
+                            .observeOn(AndroidSchedulers.mainThread());
+                });
+    }
+
+    private Observable<LoginUTBean> bindPhone() {
+        return getEncryption()
+                .flatMap(it -> {
+                    Map<String, Object> options = new HashMap<>();
+                    options.put("captchas", Objects.requireNonNull(binding.editPhoneSmsCode.getText()).toString());
+                    options.put("mobile", RSAEncryption.getRSAEncryption(
+                            it.getData().getVersion(),
+                            it.getData().getPublicKey(),
+                            Objects.requireNonNull(binding.editPhoneNumber.getText()).toString()
+                    ));
+                    options.put("unionLoginId", unionLoginId);
+                    options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
+                    return RetrofitClient.getInstance()
+                            .getNewApiService()
+                            .bindUnionMobileNew(options)
+                            .compose(this.bindUntilEvent(ActivityEvent.DESTROY))
+                            .subscribeOn(Schedulers.io())
+                            .observeOn(AndroidSchedulers.mainThread());
+                });
+    }
+
+    private void showTipsDialog(int source) {
+        Dialog dialog = new Dialog(this);
+        dialog.setContentView(R.layout.dialog_layout);
+        Objects.requireNonNull(dialog.getWindow()).setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+        params.width = WindowManager.LayoutParams.MATCH_PARENT;
+        dialog.getWindow().setAttributes(params);
+        Button cancelButton = dialog.findViewById(R.id.btn_cancel);
+        Button confirmButton = dialog.findViewById(R.id.btn_ok);
+        TextView textView = dialog.findViewById(R.id.message);
+        textSpannable(
+                textView,
+                "请阅读并同意沃尔玛到家《隐私政策》、《用户服务协议》、《SDK获取个人信息条款》、《与第三方共享信息条款》并授权沃尔玛到家使用该账号信息",
+                new String[]{"《隐私政策》", "《用户服务协议》", "《SDK获取个人信息条款》", "《与第三方共享信息条款》"},
+                new View.OnClickListener[]{
+                        view -> {
+                        },
+                        view -> {
+                        },
+                        view -> {
+                        },
+                        view -> {
+                        }
+                }
+        );
+        cancelButton.setOnClickListener(v -> dialog.dismiss());
+        confirmButton.setOnClickListener(v -> {
+            binding.boxSdk.setChecked(true);
+            binding.boxPrivacy.setChecked(true);
+            if (source == 0) {
+                login(null);
+            } else {
+                wechatClick(null);
+            }
+            dialog.dismiss();
+        });
+        dialog.show();
+    }
+
+    private void textSpannable(TextView textView, String content, String[] links, View.OnClickListener[] listener) {
+        SpannableString spannableString = new SpannableString(content);
+        for (int i = 0; i < links.length; i++) {
+            String link = links[i];
+            int start = content.indexOf(link);
+            int end = start + link.length();
+            int finalI = i;
+            spannableString.setSpan(new ClickableSpan() {
+                @Override
+                public void onClick(@NonNull View widget) {
+                    if (listener != null && listener[finalI] != null) {
+                        listener[finalI].onClick(widget);
+                    }
+                }
+
+                @Override
+                public void updateDrawState(@NonNull TextPaint textPaint) {
+                    super.updateDrawState(textPaint);
+                    textPaint.setColor(Color.parseColor("#0787F3"));
+                    textPaint.setUnderlineText(false);
+                }
+            }, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        textView.setText(spannableString);
+        textView.setMovementMethod(LinkMovementMethod.getInstance());
+        textView.setHighlightColor(Color.TRANSPARENT);
+    }
+
+}
