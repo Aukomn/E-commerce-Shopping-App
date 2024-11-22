@@ -191,6 +191,7 @@ public class CategoryFragment extends BaseFragment {
 
         LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
         layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
+        binding.rvCategory.setItemAnimator(null);
         binding.rvCategory.setLayoutManager(layoutManager);
         binding.rvCategory.addItemDecoration(
                 new VerticalDividerItemDecoration.Builder(getContext())
@@ -220,6 +221,7 @@ public class CategoryFragment extends BaseFragment {
 
     private void setSecondary() {
         binding.rvSecondaryCategory.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.rvSecondaryCategory.setItemAnimator(null);
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             //   刷新三级分类列表、商品列表
@@ -248,6 +250,7 @@ public class CategoryFragment extends BaseFragment {
         flexboxLayoutManager.setAlignItems(AlignItems.STRETCH);
         flexboxLayoutManager.setJustifyContent(JustifyContent.FLEX_START);
         binding.rvThreeCategory.setLayoutManager(flexboxLayoutManager);
+        binding.rvThreeCategory.setItemAnimator(null);
         binding.rvThreeCategory.setAdapter(threeCategoryAdapter);
         threeCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             //  刷新商品数据

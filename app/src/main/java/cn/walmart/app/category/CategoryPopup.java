@@ -39,6 +39,7 @@ public class CategoryPopup {
         binding.btnPackUp.setOnClickListener(v -> popupWindow.dismiss());
         PrimaryCategoryAdapter adapter = new PrimaryCategoryAdapter();
         binding.recyclerView.setLayoutManager(new GridLayoutManager(context, 5));
+        binding.recyclerView.setItemAnimator(null);
         binding.recyclerView.setAdapter(adapter);
         adapter.setNewData(data);
         adapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
@@ -70,6 +71,7 @@ public class CategoryPopup {
         flexboxLayoutManager.setAlignItems(AlignItems.STRETCH);
         flexboxLayoutManager.setJustifyContent(JustifyContent.FLEX_START);
         binding.recyclerView.setLayoutManager(flexboxLayoutManager);
+        binding.recyclerView.setItemAnimator(null);
         binding.recyclerView.setAdapter(adapter);
         adapter.setNewData(data);
         adapter.setOnItemClickListener((baseQuickAdapter, view1, i) -> {
@@ -126,6 +128,7 @@ public class CategoryPopup {
         popupWindow.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT);
         popupWindow.showAsDropDown(view);
         binding.recyclerView.setLayoutManager(new GridLayoutManager(context, 3));
+        binding.recyclerView.setItemAnimator(null);
         FilterAdapter adapter = new FilterAdapter();
         binding.recyclerView.setAdapter(adapter);
         adapter.addData(data);
