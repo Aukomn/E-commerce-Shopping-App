@@ -1,12 +1,16 @@
 package cn.walmart.app.platform.home.adapter;
 
+import android.graphics.Color;
+import android.util.TypedValue;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+import com.sobot.chat.utils.ScreenUtils;
 
 import cn.walmart.app.R;
 import cn.walmart.app.platform.home.bean.MainNavAdapterBean;
@@ -19,13 +23,20 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
 
     @Override
     protected void convert(@NonNull BaseViewHolder holder, MainNavAdapterBean item) {
-        if (item.getName().isEmpty()){
-            holder.setText(R.id.tvName,"");
+        TextView tvName = holder.getView(R.id.tvName);
+        if (item.getName()!= null && item.getName().isEmpty()){
+            tvName.setText("name为空");
         }else {
-            holder.setText(R.id.tvName,item.getName());
+            tvName.setText(item.getName());
         }
+        if (item.getFontColor()!= null && !item.getFontColor().isEmpty()){
+            tvName.setTextColor(Color.parseColor(item.getFontColor()));
+        }
+        /*if (item.getFontSize() > 0){
+            tvName.setTextSize(ScreenUtils.dip2px(mContext, item.getFontSize()));
+        }*/
         ImageView iv = holder.getView(R.id.ivIcon);
-        if (item.getIcon().isEmpty()){
+        if (item.getIcon()!= null && item.getIcon().isEmpty()){
             Glide.with(mContext).load(mContext.getResources().getDrawable(R.mipmap.app_icon)).into(iv);
         }else {
             Glide.with(mContext).load(item.getIcon()).into(iv);

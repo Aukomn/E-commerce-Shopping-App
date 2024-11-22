@@ -1199,13 +1199,14 @@ public class PlatformHomeFragment extends BaseFragment {
             longitude = latLng.longitude;
             latitude = latLng.latitude;
         }
-        String areaCode = ShareInfo.getInstance().getAreaCode();
-        if (areaCode.isEmpty()){
-            //areaCode = "310115";
-            areaCode = "440309";
+        String areaCode = "440309";
+        if(!StringUtil.isEmpty(SysGlobal.getAreaCode())){
+            areaCode = SysGlobal.getAreaCode();
         }
-        areaCode = "440309";
         String positioner = ShareInfo.getInstance().getPositioner();
+        if (positioner == null ||positioner.isEmpty()){
+            positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
+        }
         RetrofitClient.getInstance().getNewApiService()
 //                .getReleasePage("2", "zh_CN", "0", "1", "3")
                 .getPageWidget("zh_CN", "1", areaCode,latitude,longitude,positioner,null,null,null)

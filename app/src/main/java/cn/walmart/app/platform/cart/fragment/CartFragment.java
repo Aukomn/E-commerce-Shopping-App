@@ -1202,7 +1202,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      * 设置空数据状态布局
      */
     private void bindEmptyView() {
-        if (firstItemAdapter.getEmptyView() == null) {
+        if (firstItemAdapter!= null && firstItemAdapter.getEmptyView() == null) {
             bottom_view.setVisibility(View.GONE);
             ticket_rl.setVisibility(View.GONE);
             YJGEmptyView emptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_SHOP_CART);

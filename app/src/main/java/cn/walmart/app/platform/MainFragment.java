@@ -137,8 +137,8 @@ public class MainFragment extends BaseFragment {
         mShakeHelper.setShakeHandler(() -> {
             //startPartnerCodePage(true);
         });
-
-        getPageFooterConfig();
+        //暂时没用
+        //getPageFooterConfig();
     }
 
     boolean isNetTab = false;//导航是否网络获取

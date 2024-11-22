@@ -4,7 +4,25 @@ public class MainNavAdapterBean {
     String id;
     String icon;
     String name;
-    String click;
+    String fontColor;
+    int fontSize;
+    LinkBean link;
+
+    public String getFontColor() {
+        return fontColor;
+    }
+
+    public void setFontColor(String fontColor) {
+        this.fontColor = fontColor;
+    }
+
+    public int getFontSize() {
+        return fontSize;
+    }
+
+    public void setFontSize(int fontSize) {
+        this.fontSize = fontSize;
+    }
 
     public String getId() {
         return id;
@@ -30,11 +48,11 @@ public class MainNavAdapterBean {
         this.name = name;
     }
 
-    public String getClick() {
-        return click;
+    public LinkBean getLink() {
+        return link;
     }
 
-    public void setClick(String click) {
-        this.click = click;
+    public void setLink(LinkBean click) {
+        this.link = click;
     }
 }
