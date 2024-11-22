@@ -501,7 +501,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                        }
 //                        cartAdSourceList.add(cartAdSourceItemBean);
 //                    }
-        bindEmptyView();
+//        bindEmptyView();
         getShopcarInfo();
 //                    List<CartAdSourceBean.ShiliOldStreetPlus> ShiliOldStreetPlus = result.getData().getShiliOldStreetPlus();
 //                    if (ShiliOldStreetPlus != null && ShiliOldStreetPlus.size() > 0) {
@@ -931,8 +931,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 .getNewApiService()
 //                .cartWalmart("1", "1", "", "31", "310000",
 //                        "310115", "2410170000000004-1-0", "114.012133", "22.544656", "2411130000024320")
-                .cartWalmart("1", "1", "", "310000", ShareInfo.getInstance().getAddressInfo() != null ? ShareInfo.getInstance().getAreaCode() : "310000",
-                        ShareInfo.getInstance().getPriceAreaCode(), ShareInfo.getInstance().getPositioner(), latLng != null ? "" + latLng.longitude : "114.012133", latLng != null ? "" + latLng.latitude : "22.544656", ShareInfo.getInstance().getAddressInfo() != null ? ShareInfo.getInstance().getAddressInfo().id : "")
+                .cartWalmart("1", "1", "", ShareInfo.getInstance().getProvinceCode()==null?"310000":ShareInfo.getInstance().getProvinceCode(), ShareInfo.getInstance().getCityCode() != null ? ShareInfo.getInstance().getCityCode() : "310000",
+                        ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner(), latLng != null ? "" + latLng.longitude : "114.012133", latLng != null ? "" + latLng.latitude : "22.544656", ShareInfo.getInstance().getAddressInfo() != null ? ShareInfo.getInstance().getAddressInfo().id : "")
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
