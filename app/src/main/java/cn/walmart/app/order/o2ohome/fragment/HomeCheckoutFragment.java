@@ -286,6 +286,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     RecyclerView rv_checkout_multi_floor_list;
     @BindView(R.id.tv_actual_price)
     TextView tv_actual_price;
+    @BindView(R.id.ll_exchange_goods_describe)
+    LinearLayout ll_exchange_goods_describe;
+    @BindView(R.id.cb_checkbox_exchange_goods)
+    CheckBox cb_checkbox_exchange_goods;
     private List<String> cartIds;
     private DeliveryTimeListDialog timeListDialog;
     /**
@@ -644,6 +648,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 /*if (isVerifyCommit()) {
                     startPaymentPage();
                 }*/
+                if(mRechargeChannelItemAdapter.getChoiceOuterChannel() == null){
+                    showToast("请选择支付方式");
+                    return;
+                }
+                if(ll_exchange_goods_describe.getVisibility() == View.VISIBLE && !cb_checkbox_exchange_goods.isChecked()){
+                    showToast("请勾选后支付");
+                    return;
+                }
                 submitorderPost();
                 //getItemCateData();
                 break;
