@@ -251,6 +251,7 @@ public class PaymentResultFragment extends BaseFragment {
             ll_pay_info.setVisibility(View.GONE);
             tv_pay_fail.setVisibility(View.VISIBLE);
             mPaymentDescTV.setText("支付失败");
+            mPaymentState.setImageResource(R.mipmap.icon_pay_fail_new);
         }
         getGoodList();
         getShowPopup();

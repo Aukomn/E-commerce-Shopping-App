@@ -19,9 +19,7 @@
             android:layout_width="@dimen/dp_48"
             android:layout_height="@dimen/dp_48"
             android:scaleType="centerInside"
-            android:src="@mipmap/back_icon"
-            android:visibility="gone"
-            app:tint="@color/color_333333" />
+            android:src="@mipmap/back_black_icon"/>
 
         <View
             style="@style/Separator.Horizontal"
