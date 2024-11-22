@@ -41,7 +41,7 @@ public class YJGEmptyView extends RelativeLayout {
 
     public static final EmptyType TYPE_LOGISTICS = new EmptyType(R.mipmap.img_empty_not_found, "对不起，无法查看物流信息");
 
-    public static final EmptyType TYPE_ORDER = new EmptyType(R.mipmap.img_empty_no_order, "您还没有相关订单");
+    public static final EmptyType TYPE_ORDER = new EmptyType(R.mipmap.img_empty_no_order_zw, "您还没有相关订单");
 
     public static final EmptyType TYPE_COLLECTION_SHOP = new EmptyType(R.mipmap.img_empty_no_collection, "暂时没有收藏的店铺");
 

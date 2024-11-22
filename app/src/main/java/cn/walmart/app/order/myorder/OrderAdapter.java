@@ -31,7 +31,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
     @Override
     protected void convert(@NonNull BaseViewHolder holder, OrderListEntity item) {
         ImageView deliveryLabel = holder.getView(R.id.iv_delivery_type);
-        setDeliveryLabel(deliveryLabel, 0);
+        setDeliveryLabel(deliveryLabel, item.extField1);
         setOrderState(holder.getView(R.id.tv_order_state), item.orderStatus);
         RecyclerView recyclerView = holder.getView(R.id.rv_picture);
         OrderImageAdapter imageAdapter = new OrderImageAdapter();
@@ -109,6 +109,21 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 }
             }
         });
+        //删除订单
+        holder.getView(R.id.tv_shanchudingdan).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onRemoveOrder(item,holder.getLayoutPosition());
+            }
+        });
+        //申请售后
+        holder.getView(R.id.tv_shenqingshou).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onSHOrder(item,holder.getLayoutPosition());
+
+            }
+        });
         switch (item.orderStatus) {
             case 1010: // 待支付
                 holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
@@ -141,7 +156,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 holder.getView(R.id.btn_evaluate).setVisibility(View.VISIBLE);
                 holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
                 holder.getView(R.id.btn_buy_again).setVisibility(View.VISIBLE);
-//                holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
+                holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
                 break;
             case 9000://已取消
                 holder.getView(R.id.btn_go_pay).setVisibility(View.GONE);
@@ -156,16 +171,17 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }
     }
 
-    private void setDeliveryLabel(ImageView imageView, int type) {
-        switch (type) {
-            case 1:
-                imageView.setImageResource(R.drawable.ic_order_global_shopping);
+    private void setDeliveryLabel(ImageView imageView, String type) {
+        switch (type) {//1-极速达 2-半日达 3-全城配
+            case "1":
+            case "2":
+                imageView.setImageResource(R.drawable.ic_order_fast_access);
                 break;
-            case 2:
+            case "3":
                 imageView.setImageResource(R.drawable.ic_citywide_delivery);
                 break;
             default:
-                imageView.setImageResource(R.drawable.ic_order_fast_access);
+                imageView.setImageResource(R.drawable.ic_order_global_shopping);
                 break;
         }
     }
@@ -230,6 +246,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
          */
         void onCancel(OrderListEntity item, int position);
         void onRemoveOrder(OrderListEntity item, int position);
+        void onSHOrder(OrderListEntity item, int position);
 
         void onMore();
     }

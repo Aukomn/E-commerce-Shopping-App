@@ -1499,7 +1499,7 @@ public interface ApiService2 {
     @GET("oms-api/frontapi/myorder/query/list")
     Observable<BaseReq<List<OrderListEntity>>> getOrderList(@QueryMap Map<String, Object> options);
 
-    //付款详情
+    //订单详情
     @GET("oms-api/frontapi/myorderdetail/order/info/get")
     Observable<ResultCode<OrderListBean.Data>> getOrderDetails(
             @QueryMap Map<String, Object> options);

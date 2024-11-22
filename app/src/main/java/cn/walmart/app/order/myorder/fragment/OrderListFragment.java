@@ -10,6 +10,7 @@ import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
+import android.util.ArrayMap;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -21,6 +22,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.azhon.appupdate.utils.LogUtil;
+import com.blankj.utilcode.util.ObjectUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chaoliu.spanlite.SpanBuilder;
 import com.google.gson.Gson;
@@ -60,6 +62,8 @@ import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.myorder.bean.OrderListEntity;
 import cn.walmart.app.order.myorder.bean.OrderReq;
 import cn.walmart.app.order.paybill.fragment.PayBillOrderDetailFragment;
+import cn.walmart.app.order.platform.bean.CancelOrderReason;
+import cn.walmart.app.order.platform.dialog.CancelOrderReasonDialog;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.order.service.fragment.ServiceOrderDetailFragment;
 import cn.walmart.app.pay.bean.OrderVO;
@@ -141,6 +145,7 @@ public class OrderListFragment extends BaseFragment {
                 mPaymentPopup.dismiss();
             }
             params.firstPage();
+            params.setOrderStatus(orderTradeType);
             getOrderList(true);
         }
     }
@@ -192,11 +197,12 @@ public class OrderListFragment extends BaseFragment {
 
         mAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER));
         mAdapter.setLoadMoreView(new YJGLoadMoreView());
-        mAdapter.setEnableLoadMore(false);
-        mAdapter.setOnLoadMoreListener(() -> {
-            params.nextPage();
-            getOrderList(false);
-        });
+        mAdapter.setEnableLoadMore(true);
+        mAdapter.setUpFetchEnable(true);
+//        mAdapter.setOnLoadMoreListener(() -> {
+//            params.nextPage();
+//            getOrderList(false);
+//        });
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情
             String orderId = mAdapter.getItem(i).orderCode;
@@ -235,6 +241,11 @@ public class OrderListFragment extends BaseFragment {
             public void onRemoveOrder(OrderListEntity item, int position) {
                 Log.d("===删除==","===22");
                 doDeleteOrder(position,item.orderCode);
+
+            }
+
+            @Override
+            public void onSHOrder(OrderListEntity item, int position) {
 
             }
 
@@ -446,14 +457,18 @@ public class OrderListFragment extends BaseFragment {
                 .show();
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+    }
 
     private void getOrderList(boolean loading) {
         if (viewModel == null) {
             return;
         }
+        Log.d("====取消订单==","==22=");
 
         viewModel.getOrderList(OrderListFragment.this, params, loading);
-
 
     }
 
@@ -588,33 +603,33 @@ public class OrderListFragment extends BaseFragment {
                     .setRightText("确定")
                     .withRightClick(v -> {
                         DialogUtil.showYJGLoadingDialog(this.getContext());
-
-                        Map<String, Object> options = new HashMap<>();
-                        options.put("orderCanceOperateType", "0");
-                        options.put("orderCancelReasonId", "4");
-                        options.put("orderCsCancelReason", "");
-                        options.put("platformId", 3);
-                        options.put("orderCode", orderNo);
-
-                        RetrofitClient.getInstance().getNewApiService()
-                                .cancelOrder(options)
-                                //.map(new ResultCodeTransformFunction<>())
-                                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                                .subscribeOn(Schedulers.io())
-                                .observeOn(AndroidSchedulers.mainThread())
-                                .subscribe(result -> {
-                                    DialogUtil.dismissYJGLoadingDialog();
-                                    if (isShowToast) {
-                                        showToast("订单已取消");
-                                    }
-                                    EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA));
-                                    //getOrderListByType(true, false);
-//                                    mOrderItemAdapter.notifyDataSetChanged();
-                                    getOrderList(false);
-                                }, throwable -> {
-                                    DialogUtil.dismissYJGLoadingDialog();
-                                    Timber.e(throwable, throwable.getMessage());
-                                });
+                        getCancelReason(orderNo);
+//                        Map<String, Object> options = new HashMap<>();
+//                        options.put("orderCanceOperateType", "0");
+//                        options.put("orderCancelReasonId", "4");
+//                        options.put("orderCsCancelReason", "");
+//                        options.put("platformId", 3);
+//                        options.put("orderCode", orderNo);
+//
+//                        RetrofitClient.getInstance().getNewApiService()
+//                                .cancelOrder(options)
+//                                //.map(new ResultCodeTransformFunction<>())
+//                                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+//                                .subscribeOn(Schedulers.io())
+//                                .observeOn(AndroidSchedulers.mainThread())
+//                                .subscribe(result -> {
+//                                    DialogUtil.dismissYJGLoadingDialog();
+//                                    if (isShowToast) {
+//                                        showToast("订单已取消");
+//                                    }
+//                                    EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA));
+//                                    //getOrderListByType(true, false);
+////                                    mOrderItemAdapter.notifyDataSetChanged();
+//                                    getOrderList(false);
+//                                }, throwable -> {
+//                                    DialogUtil.dismissYJGLoadingDialog();
+//                                    Timber.e(throwable, throwable.getMessage());
+//                                });
                     })
                     .showPopupWindow();
         } else {
@@ -648,6 +663,56 @@ public class OrderListFragment extends BaseFragment {
 
         }
 
+    }
+    @SuppressLint("CheckResult")
+    private void getCancelReason(String orderNo) {
+        List<String> list = new ArrayList<>();
+        list.add("ORDER_CANCEL_REASON_NEW");
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("categorys", list);
+        params.put("platformId", 3);
+        showLoading();
+        RetrofitClient.getInstance().getNewApiService()
+                .getCancelReason(params)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    hideLoading();
+                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
+                        showCancelDialog(orderNo, result.getData().getCancelReasonList());
+                    }
+                }, throwable -> {
+                    hideLoading();
+
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+    @SuppressLint("CheckResult")
+    private void showCancelDialog(String orderNo, List<CancelOrderReason> list) {
+        CancelOrderReasonDialog.newInstance(getContext(), list)
+                .setOnCheckListener(item -> {
+                    Map<String, Object> options = new HashMap<>();
+                    options.put("orderCancelReasonId", item.code);
+                    options.put("orderCsCancelReason", item.value);
+                    options.put("platformId", 3);
+                    options.put("orderCode", orderNo);
+                    showLoading();
+                    RetrofitClient.getInstance().getNewApiService()
+                            .cancelOrder(options)
+                            .compose(OrderListFragment.this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                            .subscribeOn(Schedulers.io())
+                            .observeOn(AndroidSchedulers.mainThread())
+                            .subscribe(result -> {
+                                hideLoading();
+                                Log.d("====取消订单==","==11=");
+                                EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
+                                showToast("取消订单成功");
+                            }, throwable -> {
+                                hideLoading();
+                                Timber.e(throwable, throwable.getMessage());
+                            });
+                }).show();
     }
 
     /**

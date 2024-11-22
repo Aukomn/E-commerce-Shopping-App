@@ -1677,6 +1677,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                                 if (result.getCode() == 0) {
                                     pop();
+                                    EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
                                     showToast("删除订单成功");
                                 }
                             }, throwable -> {
