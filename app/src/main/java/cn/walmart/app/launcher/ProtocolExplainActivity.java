@@ -20,6 +20,8 @@ public class ProtocolExplainActivity extends AppCompatActivity {
 
         mViewBinding = ActivityProtocolExplainBinding.inflate(LayoutInflater.from(this));
         setContentView(mViewBinding.getRoot());
+
+        mViewBinding.goShoppingBtn.setOnClickListener(v -> finish());
     }
 
     @Override

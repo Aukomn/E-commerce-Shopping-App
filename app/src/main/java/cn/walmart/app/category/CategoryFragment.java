@@ -102,7 +102,6 @@ public class CategoryFragment extends BaseFragment {
                     primaryCategoryAdapter.getData().get(i).setChecked(i == position);
                     primaryCategoryAdapter.notifyItemChanged(i);
                 }
-
             });
         });
 

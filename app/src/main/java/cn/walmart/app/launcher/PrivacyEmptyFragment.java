@@ -1,9 +1,11 @@
 package cn.walmart.app.launcher;
 
-import android.annotation.SuppressLint;
 import android.os.Bundle;
+import android.view.View;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
@@ -15,10 +17,6 @@ import com.sobot.chat.ZCSobotApi;
 import com.sobot.chat.api.apiUtils.SobotBaseUrl;
 import com.sobot.chat.api.enumtype.SobotChatAvatarDisplayMode;
 import com.sobot.chat.api.enumtype.SobotChatTitleDisplayMode;
-import com.trello.rxlifecycle3.android.FragmentEvent;
-
-import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 import cn.jiguang.api.utils.JCollectionAuth;
 import cn.jpush.android.api.JPushInterface;
@@ -27,18 +25,11 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.onekey.utils.OneLoginUtils;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.ImageLoaderUtil;
 import cn.walmart.app.widget.keyboad.KeyboardVisibilityObserver;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.disposables.Disposable;
-import io.reactivex.schedulers.Schedulers;
-import timber.log.Timber;
 
 /**
  * @author j0d0pdy
@@ -54,36 +45,29 @@ public class PrivacyEmptyFragment extends BaseFragment {
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         ImmersionBar.with(this).hideBar(BarHide.FLAG_HIDE_BAR).init();
-
-        initPrivacy();
     }
 
-    @SuppressLint("CheckResult")
-    private void initPrivacy() {
-        Disposable subscribe = RetrofitClient.getInstance().getNewApiService()
-                .getEntryTermsList(1, 1, new int[]{1001, 1002, 1003, 1004})
-                .map(new ResultCodeTransformFunction<List<EntryTerm>>())
-                .timeout(5, TimeUnit.SECONDS)
-                .compose(bindUntilEvent(FragmentEvent.DESTROY))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(terms -> {
-                            PrivacyDialog dialog = PrivacyDialog.instance(getString(R.string.privacy_policy), terms);
-                            dialog.setOnConfirmListener(agree -> {
-                                if (agree) {
-                                    CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
-                                    initThirdPartySDK();
-                                    startWithPop(new SplashFragment());
-                                } else {
-                                    System.exit(0);
-                                }
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
-                            });
-                            dialog.show(getChildFragmentManager(), PrivacyDialog.class.getName());
-                        },
-                        throwable -> Timber.tag("==========>").e(throwable),
-                        () -> Timber.d("get content of privacy policy finished"));
+        PrivacyViewModel viewModel = new ViewModelProvider(this).get(PrivacyViewModel.class);
+        viewModel.termsLiveData.observe(this, entryTerms -> {
+            PrivacyDialog dialog = PrivacyDialog.instance(getString(R.string.privacy_policy), entryTerms);
+            dialog.setOnConfirmListener(agree -> {
+                if (agree) {
+                    CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
+                    initThirdPartySDK();
+                    startWithPop(new SplashFragment());
+                } else {
+                    System.exit(0);
+                }
+            });
+            dialog.show(getChildFragmentManager(), PrivacyDialog.class.getName());
+        });
 
+
+        viewModel.initPrivacy(this);
     }
 
     //同意隐私后，再初始化第三方sdk
