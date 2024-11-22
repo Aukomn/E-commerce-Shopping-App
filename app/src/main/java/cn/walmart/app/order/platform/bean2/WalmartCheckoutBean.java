@@ -183,6 +183,7 @@ public class WalmartCheckoutBean implements Parcelable {
         deliveryType = in.readInt();
         totalNum = in.readInt();
         totalSavedAmount = in.readDouble();
+        //this.receiveAddress = in.readParcelable(ReceiveAddress.class.getClassLoader());
     }
 
     public static final Creator<WalmartCheckoutBean> CREATOR = new Creator<WalmartCheckoutBean>() {
@@ -933,6 +934,7 @@ public class WalmartCheckoutBean implements Parcelable {
         parcel.writeInt(deliveryType);
         parcel.writeInt(totalNum);
         parcel.writeDouble(totalSavedAmount);
+        //parcel.writeParcelable(this.receiveAddress, i);
     }
 
     public static class VirtualPays {
@@ -2279,7 +2281,7 @@ public class WalmartCheckoutBean implements Parcelable {
 
     }
 
-    public static class ReceiveAddress implements Parcelable {
+    public static class ReceiveAddress/* implements Parcelable */{
 
         private long id;
         private double longitude;
@@ -2298,7 +2300,7 @@ public class WalmartCheckoutBean implements Parcelable {
         private int sex;
         private int isDefault;
 
-        protected ReceiveAddress(Parcel in) {
+        /*protected ReceiveAddress(Parcel in) {
             id = in.readLong();
             longitude = in.readDouble();
             latitude = in.readDouble();
@@ -2327,7 +2329,7 @@ public class WalmartCheckoutBean implements Parcelable {
             public ReceiveAddress[] newArray(int size) {
                 return new ReceiveAddress[size];
             }
-        };
+        };*/
 
         public void setId(long id) {
             this.id = id;
@@ -2441,7 +2443,7 @@ public class WalmartCheckoutBean implements Parcelable {
             return isDefault;
         }
 
-        @Override
+        /*@Override
         public int describeContents() {
             return 0;
         }
@@ -2464,7 +2466,7 @@ public class WalmartCheckoutBean implements Parcelable {
             parcel.writeString(addressLabel);
             parcel.writeInt(sex);
             parcel.writeInt(isDefault);
-        }
+        }*/
     }
 
     public static class OrderConfig {
