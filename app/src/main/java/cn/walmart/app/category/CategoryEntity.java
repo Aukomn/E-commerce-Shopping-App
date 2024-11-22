@@ -30,8 +30,6 @@ public class CategoryEntity extends BaseReq<CategoryEntity> implements Serializa
         this.categoryList = categoryList;
     }
 
-
-
     public static class CategoryList implements Serializable {
         private Long id;
         private String categoryCode;

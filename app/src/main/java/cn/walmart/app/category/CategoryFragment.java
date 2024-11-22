@@ -1,5 +1,6 @@
 package cn.walmart.app.category;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -19,16 +20,17 @@ import com.google.android.flexbox.JustifyContent;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.databinding.FragmentCategoryBinding;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.databinding.FragmentCategoryBinding;
+import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
+import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
 public class CategoryFragment extends BaseFragment {
 
@@ -36,22 +38,25 @@ public class CategoryFragment extends BaseFragment {
     private CategoryViewModel mViewModel;
 
     private boolean showBack = false;
-    private CategoryProductReq params = new CategoryProductReq();
+    private final CategoryProductReq params = new CategoryProductReq();
 
-    private PrimaryCategoryAdapter primaryCategoryAdapter = new PrimaryCategoryAdapter();
+    private final PrimaryCategoryAdapter primaryCategoryAdapter = new PrimaryCategoryAdapter();
 
-    private SecondaryCategoryAdapter secondaryCategoryAdapter = new SecondaryCategoryAdapter();
+    private final SecondaryCategoryAdapter secondaryCategoryAdapter = new SecondaryCategoryAdapter();
 
-    private ThreeCategoryAdapter threeCategoryAdapter = new ThreeCategoryAdapter();
+    private final ThreeCategoryAdapter threeCategoryAdapter = new ThreeCategoryAdapter();
 
-    private List<CategoryProductEntity> categoryProducts = new ArrayList();
-    private CategoryProductAdapter productAdapter = new CategoryProductAdapter(categoryProducts);
+    private final List<CategoryProductEntity> categoryProducts = new ArrayList<>();
+    private final CategoryProductAdapter productAdapter = new CategoryProductAdapter(categoryProducts);
 
-    private int firstIndex = 0; // 标记1级分类的当前选定的index
-    private int secondIndex = -1;// 标记2级分类的当前选定的index 没有二级分类index为-1
-    private int threeIndex = -1;// 标记3级分类的当前选定的index  没有三级分类index为-1
-
-    private boolean lastPage = false; // 最后一页
+    // 标记1级分类的当前选定的index
+    private int firstIndex = 0;
+    // 标记2级分类的当前选定的index 没有二级分类index为-1
+    private int secondIndex = -1;
+    // 标记3级分类的当前选定的index  没有三级分类index为-1
+    private int threeIndex = -1;
+    // 最后一页
+    private boolean lastPage = false;
 
     private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
 
@@ -76,7 +81,6 @@ public class CategoryFragment extends BaseFragment {
             return;
         }
         showBack = bundle.getBoolean("showBack");
-
     }
 
     @Override
@@ -108,6 +112,14 @@ public class CategoryFragment extends BaseFragment {
         LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
         layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
         binding.rvCategory.setLayoutManager(layoutManager);
+        binding.rvCategory.addItemDecoration(
+                new VerticalDividerItemDecoration.Builder(getContext())
+                        .color(Color.TRANSPARENT)
+                        .size(getResources().getDimensionPixelSize(R.dimen.dp_8))
+                        .showFirstDivider()
+                        .showLastDivider()
+                        .build()
+        );
         binding.rvCategory.setAdapter(primaryCategoryAdapter);
 
         primaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
@@ -166,7 +178,6 @@ public class CategoryFragment extends BaseFragment {
             threeIndex = position;
             getProducts();
         });
-
 
         binding.rvProduct.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvProduct.setAdapter(productAdapter);
@@ -349,7 +360,6 @@ public class CategoryFragment extends BaseFragment {
             getProducts();
         });
 
-
         binding.btnPrice.setOnClickListener(v -> {
             binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
             binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
@@ -389,7 +399,6 @@ public class CategoryFragment extends BaseFragment {
                 getProducts();
 
             });
-
         });
 
         binding.ivDown.setOnClickListener(v -> CategoryPopup.showAllThreeCategory(requireContext(), binding.topLine, threeCategoryAdapter.getData(), (item, position) -> {
@@ -402,7 +411,7 @@ public class CategoryFragment extends BaseFragment {
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
-        Log.e("luo","onSupportInvisible--------");
+        Log.e("luo", "onSupportInvisible--------");
         ImmersionBar.with(this)
                 .fitsSystemWindows(true)
                 .titleBar(R.id.ll_top)
@@ -452,6 +461,7 @@ public class CategoryFragment extends BaseFragment {
     @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
+
         mViewModel = new ViewModelProvider(this).get(CategoryViewModel.class);
         mViewModel.getCateList(this);
         mViewModel.getFilter(this);
@@ -464,6 +474,7 @@ public class CategoryFragment extends BaseFragment {
                 mViewModel.getNextLevelCateList(CategoryFragment.this, list.get(0).getId());
             }
         });
+
         mViewModel.secondaryCategory.observe(getViewLifecycleOwner(), data -> {
             if (data == null || ObjectUtils.isEmpty(data.getChildren())) {
                 secondaryCategoryAdapter.setNewData(new ArrayList<>());
@@ -504,9 +515,7 @@ public class CategoryFragment extends BaseFragment {
         });
 
         mViewModel.filterData.observe(getViewLifecycleOwner(), data -> this.filterList = data);
-
     }
-
 
     private void setThreeCategoryData(List<SecondaryCategoryEntity> data) {
         if (!ObjectUtils.isEmpty(data)) {
@@ -542,6 +551,4 @@ public class CategoryFragment extends BaseFragment {
             threeCategoryAdapter.notifyItemChanged(i);
         }
     }
-
-
 }

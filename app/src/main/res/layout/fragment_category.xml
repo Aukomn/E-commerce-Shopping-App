@@ -29,7 +29,7 @@
                 android:id="@+id/btn_back"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginRight="@dimen/dp_6"
+                android:layout_marginEnd="@dimen/dp_6"
                 android:src="@mipmap/ic_back_blank"
                 android:visibility="gone"
                 tools:visibility="visible" />
@@ -54,32 +54,22 @@
                 android:id="@+id/btn_cart"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="@dimen/dp_16"
+                android:layout_marginStart="@dimen/dp_16"
                 android:src="@mipmap/ic_cart_blank"
                 android:visibility="gone"
                 tools:visibility="visible" />
-
         </LinearLayout>
-
 
         <!-- 头部总分类-->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_category"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:overScrollMode="never"
-                tools:itemCount="1"
-                tools:listitem="@layout/item_primary_category" />
-
             <TextView
                 android:id="@+id/btn_all"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentRight="true"
+                android:layout_alignParentEnd="true"
                 android:drawableBottom="@mipmap/ic_more"
                 android:drawablePadding="@dimen/dp_2"
                 android:padding="@dimen/dp_12"
@@ -87,10 +77,24 @@
                 android:textColor="@color/color_111314"
                 android:textSize="12sp" />
 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_category"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:layout_toStartOf="@id/btn_all"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                tools:ignore="RtlSymmetry"
+                tools:itemCount="1"
+                tools:listitem="@layout/item_primary_category" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_toLeftOf="@id/btn_all"
+                android:layout_toStartOf="@id/btn_all"
                 android:background="@drawable/shape_bg_gradient_5c6163" />
         </RelativeLayout>
 
@@ -134,7 +138,7 @@
                     android:id="@+id/rv_three_category"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginLeft="@dimen/dp_12"
+                    android:layout_marginStart="@dimen/dp_12"
                     android:layout_weight="1"
                     android:overScrollMode="never"
                     tools:itemCount="1"
@@ -144,9 +148,9 @@
                     android:id="@+id/iv_down"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingLeft="9dp"
+                    android:paddingStart="9dp"
                     android:paddingTop="@dimen/dp_8"
-                    android:paddingRight="@dimen/dp_6"
+                    android:paddingEnd="@dimen/dp_6"
                     android:paddingBottom="@dimen/dp_8"
                     android:src="@mipmap/ic_down_blank" />
             </LinearLayout>
@@ -199,7 +203,7 @@
                         android:id="@+id/cb_price"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="@dimen/dp_2"
+                        android:layout_marginStart="@dimen/dp_2"
                         android:button="@drawable/select_array" />
                 </LinearLayout>
 
@@ -209,7 +213,8 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    tools:ignore="UseCompoundDrawables">
 
                     <TextView
                         android:id="@+id/tv_screen"
@@ -290,12 +295,7 @@
                         android:text="@string/reload"
                         android:textColor="@color/color_0787f3" />
                 </LinearLayout>
-
             </RelativeLayout>
-
         </LinearLayout>
-
     </LinearLayout>
-
-
 </RelativeLayout>

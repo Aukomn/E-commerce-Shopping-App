@@ -1,6 +1,5 @@
 package cn.walmart.app.category;
 
-import android.util.Log;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -9,6 +8,7 @@ import androidx.core.content.ContextCompat;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+
 import cn.walmart.app.R;
 import cn.walmart.app.utils.GlideUtils;
 
@@ -33,6 +33,5 @@ public class PrimaryCategoryAdapter extends BaseQuickAdapter<CategoryEntity.Cate
         }
         holder.setText(R.id.tv_title, item.getName());
         holder.setChecked(R.id.tv_title, item.isChecked());
-
     }
 }

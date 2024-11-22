@@ -3,7 +3,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_marginLeft="@dimen/dp_8"
     android:gravity="center"
     android:orientation="vertical"
     android:paddingTop="@dimen/dp_8"
@@ -11,8 +10,8 @@
 
     <ImageView
         android:id="@+id/iv_icon"
-        android:layout_width="@dimen/dp_48"
-        android:layout_height="@dimen/dp_48"
+        android:layout_width="@dimen/dp_40"
+        android:layout_height="@dimen/dp_40"
         android:background="@drawable/shape_border_078773"
         android:padding="@dimen/dp_4"
         android:src="@mipmap/ic_launcher" />
@@ -30,5 +29,4 @@
         android:textColor="@drawable/select_text_color_white_323638"
         android:textSize="12sp"
         tools:text="生鲜果蔬" />
-
 </LinearLayout>
