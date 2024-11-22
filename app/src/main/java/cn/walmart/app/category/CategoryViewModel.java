@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -39,6 +40,7 @@ public class CategoryViewModel extends BaseViewModel {
                 .getNewApiService()
                 .getCategoryList(params)
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> categoryData.setValue(result.getData()), throwable -> {
@@ -55,6 +57,7 @@ public class CategoryViewModel extends BaseViewModel {
                 .getNewApiService()
                 .getNextLevelCategoryList(params)
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
@@ -78,6 +81,7 @@ public class CategoryViewModel extends BaseViewModel {
                 .getNewApiService()
                 .getProducts(body.getParams())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
@@ -102,6 +106,7 @@ public class CategoryViewModel extends BaseViewModel {
                 .getNewApiService()
                 .getProductPrice(getParams(list))
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
@@ -151,6 +156,7 @@ public class CategoryViewModel extends BaseViewModel {
                 .getNewApiService()
                 .getFilterList()
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {

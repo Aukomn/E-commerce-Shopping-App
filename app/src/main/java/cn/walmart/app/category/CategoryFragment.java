@@ -33,7 +33,6 @@ import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
 public class CategoryFragment extends BaseFragment {
-
     private FragmentCategoryBinding binding;
     private CategoryViewModel mViewModel;
 
@@ -87,8 +86,10 @@ public class CategoryFragment extends BaseFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         binding = FragmentCategoryBinding.bind(view);
+
         binding.btnBack.setVisibility(showBack ? View.VISIBLE : View.GONE);
         binding.btnBack.setOnClickListener(v -> pop());
+
         binding.btnCart.setOnClickListener(v -> {
             //进入购物车
         });
@@ -168,6 +169,8 @@ public class CategoryFragment extends BaseFragment {
                     updateThreeData();
                     refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
                 }));
+
+        binding.btnReload.setOnClickListener(v -> refresh(binding.refreshLayout));
     }
 
     private void setPrimary() {
@@ -352,75 +355,79 @@ public class CategoryFragment extends BaseFragment {
 
             @Override
             public void onRefresh(@NonNull RefreshLayout refreshLayout) {
-                // 下拉刷新时，加载前一个三级分类数据，如果没有三级分类或者三级分类已加载完，
-                // 就加载二级分类前一个类的数据（此时三级分类默认加载第一个）
-                //如果二级分类加载完就加载一级分类前一个分类的数据
-                if (!threeCategoryAdapter.getData().isEmpty()) {//第三级有数据的情况
-                    if (threeIndex > 0) {
-                        threeIndex -= 1;
-                        updateThreeData();
-                        refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
-                        return;
-                    }
-                    if (secondIndex > 0) {
-                        secondIndex -= 1;
-                        updateSecondData();
-                        threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
-                        if (!threeCategoryAdapter.getData().isEmpty()) {
-                            threeIndex = 0;
-                            refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
-                            return;
-                        }
-                        threeIndex = -1;
-                        refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
-                        return;
-                    }
-                    threeIndex = -1;
-                    secondIndex = -1;
-                    if (firstIndex > 0) {
-                        firstIndex -= 1;
-                        updateFirstData();
-                        params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
-                        mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
-                    }
-                    return;
-                }
-                threeIndex = -1;
-                //没三级分类 有二级分类
-                if (!secondaryCategoryAdapter.getData().isEmpty()) {
-                    if (secondIndex > 0) {
-                        secondIndex -= 1;
-                        updateSecondData();
-                        threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
-                        if (!threeCategoryAdapter.getData().isEmpty()) {
-                            threeIndex = 0;
-                            refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
-                            return;
-                        }
-                        refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
-                        return;
-                    }
-                    if (firstIndex > 0) {
-                        firstIndex -= 1;
-                        updateFirstData();
-                        params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
-                        mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
-                    }
-                    return;
-                }
-                threeIndex = -1;
-                secondIndex = -1;
-                if (firstIndex > 0) {
-                    firstIndex -= 1;
-                    updateFirstData();
-                    params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
-                    mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
-                    return;
-                }
-                showToast("已是最新数据");
-                refreshLayout.finishRefresh();
+                refresh(refreshLayout);
             }
         });
+    }
+
+    private void refresh(@NonNull RefreshLayout refreshLayout) {
+        // 下拉刷新时，加载前一个三级分类数据，如果没有三级分类或者三级分类已加载完，
+        // 就加载二级分类前一个类的数据（此时三级分类默认加载第一个）
+        //如果二级分类加载完就加载一级分类前一个分类的数据
+        if (!threeCategoryAdapter.getData().isEmpty()) {//第三级有数据的情况
+            if (threeIndex > 0) {
+                threeIndex -= 1;
+                updateThreeData();
+                refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+                return;
+            }
+            if (secondIndex > 0) {
+                secondIndex -= 1;
+                updateSecondData();
+                threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
+                if (!threeCategoryAdapter.getData().isEmpty()) {
+                    threeIndex = 0;
+                    refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+                    return;
+                }
+                threeIndex = -1;
+                refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
+                return;
+            }
+            threeIndex = -1;
+            secondIndex = -1;
+            if (firstIndex > 0) {
+                firstIndex -= 1;
+                updateFirstData();
+                params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
+            }
+            return;
+        }
+        threeIndex = -1;
+        //没三级分类 有二级分类
+        if (!secondaryCategoryAdapter.getData().isEmpty()) {
+            if (secondIndex > 0) {
+                secondIndex -= 1;
+                updateSecondData();
+                threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
+                if (!threeCategoryAdapter.getData().isEmpty()) {
+                    threeIndex = 0;
+                    refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+                    return;
+                }
+                refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
+                return;
+            }
+            if (firstIndex > 0) {
+                firstIndex -= 1;
+                updateFirstData();
+                params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
+            }
+            return;
+        }
+        threeIndex = -1;
+        secondIndex = -1;
+        if (firstIndex > 0) {
+            firstIndex -= 1;
+            updateFirstData();
+            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+            mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
+            return;
+        }
+        showToast("已是最新数据");
+        refreshLayout.finishRefresh();
     }
 
     @Override
