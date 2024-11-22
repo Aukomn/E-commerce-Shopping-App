@@ -378,6 +378,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     //选中的是否应用于全单
     WalmartCheckoutBean.ScopeList checkScopeItem;
 
+    WalmartCheckoutBean walmartCheckoutBean;
+
     public static HomeCheckoutFragment newInstance(ArrayList<MpListBean> mpListInfo, String userAddressId) {
         Bundle bundle = new Bundle();
         bundle.putParcelableArrayList(EXTRA_STORE_MP_NUM, mpListInfo);
@@ -607,10 +609,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             case R.id.rl_distribute_address_info:
             case R.id.tv_show_bubble:
                 //选择收货选择地址
-                if (mCurrentBean != null) {
-                    String receiverId = mCurrentBean.getReceiver().getReceiverId() + "";
+                if (walmartCheckoutBean != null) {
+                    start(CheckoutAddressFragment.newInstance(walmartCheckoutBean.getReceiveAddress()));
+                    /*String receiverId = mCurrentBean.getReceiver().getReceiverId() + "";
                     String storeId = mCurrentBean.getMerchantList().get(0).getStoreId();
-                    startForResult(AddressManagerFragment.newInstance(receiverId, storeId), REQUEST_CODE_SELECT_ADDRESS);
+                    startForResult(AddressManagerFragment.newInstance(receiverId, storeId), REQUEST_CODE_SELECT_ADDRESS);*/
                 }
                 break;
             case R.id.rl_ziti_address_info:
@@ -965,6 +968,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         }
         try {
             //mCurrentBean = checkoutBean;
+            this.walmartCheckoutBean = walmartCheckoutBean;
             llContainer.setVisibility(View.VISIBLE);
             emptyView.setVisibility(View.GONE);
             sessionId = walmartCheckoutBean.getSessionId();

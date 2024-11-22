@@ -45,7 +45,7 @@ public class StoreInfoPopup extends BasePopupWindow {
     public StoreInfoPopup(Context context, WalmartCheckoutBean.StoreInfo storeInfo) {
         super(context);
         this.storeInfo = storeInfo;
-        setOutSideDismiss(false);
+        setOutSideDismiss(true);
         initView();
     }
 
