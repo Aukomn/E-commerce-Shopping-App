@@ -127,7 +127,8 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 }
                 for (int j = 0;j<jsonArray.size();j++) {
                     ListBean bean = JSON.parseObject(jsonArray.get(j).toString(), ListBean.class);
-                    if (bean != null && bean.getImg()!= null && bean.getOpen() && !bean.getImg().isEmpty()){
+                    //暂时放开不判断 bean.getOpen()
+                    if (bean != null && bean.getImg()!= null  && !bean.getImg().isEmpty()){
                         MainNavAdapterBean b = new MainNavAdapterBean();
                         b.setName(bean.getName());
                         b.setIcon(bean.getImg());
