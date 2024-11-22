@@ -21,4 +21,13 @@ public class LocationAddressInfo {
     public String areaName;
 
     public String mCity;
+    //当前省名称
+    public String provinceName;
+    //当前省code
+    public String provinceCode;
+    //当前市名称
+    public String cityName;
+    //当前市code
+    public String cityCode;
+
 }

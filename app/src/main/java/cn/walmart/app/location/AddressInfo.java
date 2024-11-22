@@ -43,6 +43,20 @@ public class AddressInfo implements Parcelable {
     //门牌号 单元
     public String number;
 
+    //当前省名称
+    public String provinceName;
+    //当前省code
+    public String provinceCode;
+    //当前市名称
+    public String cityName;
+    //当前市code
+    public String cityCode;
+    //当前区名称
+    public String regionName;
+    //当前区code
+    public String regionCode;
+
+
     public AddressInfo() {
     }
 
@@ -57,6 +71,12 @@ public class AddressInfo implements Parcelable {
         sex = object.optInt("sex");
 
         area = object.optString("areas");
+        provinceName = object.optString("provinceName");
+        provinceCode = object.optString("provinceCode");
+        cityName = object.optString("cityName");
+        cityCode = object.optString("cityCode");
+        regionName = object.optString("regionName");
+        regionCode = object.optString("regionCode");
     }
 
     //性别字符串
