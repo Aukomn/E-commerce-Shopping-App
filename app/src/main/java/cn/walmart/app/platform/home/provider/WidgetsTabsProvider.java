@@ -3,13 +3,18 @@ package cn.walmart.app.platform.home.provider;
 
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.text.TextPaint;
 import android.util.Log;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -36,13 +41,18 @@ import cn.walmart.app.platform.home.bean.SubDefaultColorBean;
 import cn.walmart.app.platform.home.bean.TabsBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
+import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
+import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetsSkipHelper;
 import cn.walmart.app.widget.drawable.CornerBorderDrawable;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -164,6 +174,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
         pageBgColor = item.getModuleListBean().getPageBgColor();
+        pageBgColor = "#F3F5F6";
         tabId = module.getId();
         cmsPageType = item.getCmsPageType();
         isLastWidgets = item.getIsLastWidgets();
@@ -195,9 +206,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             cmsTabHomeAdapter = new CmsTabHomeAdapter(mFragment);
             mGoodsRV.setAdapter(cmsTabHomeAdapter);
         }
-        //页签rv
+        //页签rv 首页商品列表tab
         mCategoryFilterRV = helper.getView(R.id.rv_category_filter);
-        LinearLayout ll_tab_bg = helper.getView(R.id.ll_tab_bg);
+        FrameLayout ll_tab_bg = helper.getView(R.id.ll_tab_bg);
         if(!StringUtil.isEmpty(pageBgColor)) {
             ll_tab_bg.setBackgroundColor(Color.parseColor(pageBgColor));
         }
@@ -308,7 +319,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 }
                 mAdapter = new TabAdapterStyle2(allCate);
                 mCategoryFilterRV.setAdapter(mAdapter);
-                mCategoryFilterRV.setBackgroundColor(mContext.getResources().getColor(R.color.color_f5f5f5));
+//                mCategoryFilterRV.setBackgroundColor(mContext.getResources().getColor(R.color.color_f5f5f5));
             }
 
             //当tabStyle == 1 || tabStyle == 3时，默认放第一个tab的数据
@@ -318,9 +329,15 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             }
 
         }
-
+        ImageView ivTabRow = helper.getView(R.id.iv_tab_arrow);
+        RelativeLayout rlAllKindsTab = helper.getView(R.id.layout_all_kinds);
+        ImageView ivTabClose = helper.getView(R.id.iv_close);
+        RecyclerView rvAllKindsTab = helper.getView(R.id.rv_all_tabs);
+        ivTabRow.setOnClickListener(v -> rlAllKindsTab.setVisibility(View.VISIBLE));
+        ivTabClose.setOnClickListener(v -> rlAllKindsTab.setVisibility(View.GONE));
     }
 
+    //  首页 tab标签 adapter
     public class TabAdapterStyle2 extends BaseQuickAdapter<ThreeColumnsTitle, BaseViewHolderExt>{
         public TabAdapterStyle2(@Nullable List<ThreeColumnsTitle> data) {
             super(R.layout.fragment_new_home_goods_two_columns_item, data);
@@ -338,13 +355,17 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                 Color.parseColor(activeColorBean.getActiveFontColor())
                                 : *//*Color.parseColor(defaultColorBean.getFontColor()))*/
                         .setOnClickListener(R.id.ly_cate, v -> {
+                            ToastUtils.show(cate.getTitle());
                             refreshThreeColumns(cate);
                         });
 
 
                 TextView tv_category_name = helper.getView(R.id.tv_category_name);
                 LinearLayout ly_cate = helper.getView(R.id.ly_cate);
+                ImageView ivSelectFire = helper.getView(R.id.iv_select_fire);
+                TextView tvTitle = helper.getView(R.id.tv_category_name);
                 if (cate.getCheck()) {
+                    LogUtils.d(TAG,cate.getTitle()+" is checked");
                     /*if (!StringUtil.isEmpty(subActiveColorBean.getActiveSubBgColor())) {
                         CornerBorderDrawable.setDrawable(tv_category_name,
                                 SizeUtil.pxFormDip(10, mContext),
@@ -353,12 +374,20 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     /*if (!StringUtil.isEmpty(activeColorBean.getActiveBgColor())) {
                         ly_cate.setBackgroundColor(Color.parseColor(activeColorBean.getActiveBgColor()));
                     }*/
+                    tvTitle.setTextSize(DisplayUtil.px2sp(mContext,16));
+                    tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
+                    ivSelectFire.setVisibility(View.VISIBLE);
                 } else {
+                    LogUtils.d(TAG,cate.getTitle()+" is unchecked");
                     //CornerBorderDrawable.setDrawable(tv_category_name,
                        //     SizeUtil.pxFormDip(10, mContext),
                         //    Color.parseColor(StringUtil.isEmpty(subDefaultColorBean.getSubBgColor()) ? "#00000000" : subDefaultColorBean.getSubBgColor()));//没选中，子标题背景色设置为透明
-                    ly_cate.setBackgroundColor(Color.parseColor("#00000000"));
+//                    ly_cate.setBackgroundColor(Color.parseColor("#00000000"));
+                    ivSelectFire.setVisibility(View.INVISIBLE);
+                    tvTitle.setTextSize(DisplayUtil.px2sp(mContext,14));
+                    tvTitle.setTypeface(Typeface.DEFAULT);
                 }
+                ly_cate.setGravity(Gravity.CENTER_VERTICAL);
 
             } catch (Exception e) {
                 e.printStackTrace();
