@@ -205,7 +205,7 @@
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/btn_screen"
+                    android:id="@+id/btn_filter"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -214,7 +214,7 @@
                     tools:ignore="UseCompoundDrawables">
 
                     <TextView
-                        android:id="@+id/tv_screen"
+                        android:id="@+id/tv_filter"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:gravity="center"
@@ -223,7 +223,7 @@
                         android:textSize="13sp" />
 
                     <ImageView
-                        android:id="@+id/iv_screen"
+                        android:id="@+id/iv_filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:src="@mipmap/ic_screen" />

@@ -140,7 +140,7 @@ public class CategoryFragment extends BaseFragment {
             });
         });
 
-        binding.btnScreen.setOnClickListener(v -> {
+        binding.btnFilter.setOnClickListener(v -> {
             //筛选
             if (filterList.isEmpty()) {
                 return;

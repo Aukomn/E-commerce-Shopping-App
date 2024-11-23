@@ -1,11 +1,9 @@
 package cn.walmart.app.o2ohome.shopdetails.fragment;
 
 import android.annotation.SuppressLint;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.CheckBox;
@@ -21,12 +19,10 @@ import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.LinearSmoothScroller;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.entity.MultiItemEntity;
-import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
@@ -40,32 +36,25 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryPopup;
 import cn.walmart.app.category.CategoryViewModel;
-import cn.walmart.app.globalshop.fragment.GlobalShopHomeWidgetFragment;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllHotWorkRecommendAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
-import cn.walmart.app.o2ohome.shopdetails.adapter.HotWorkRecommendAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.HotWorkRecommendIconAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.ShopAllCateDataAdapter;
 import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
 import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.goods.event.RefreshCartInfo;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.CenterLinearLayoutManager;
-
-import org.greenrobot.eventbus.Subscribe;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -78,7 +67,6 @@ import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
 import me.yokeyword.fragmentation.SupportFragment;
-import razerdp.util.PopupUtils;
 import timber.log.Timber;
 
 /**
@@ -100,7 +88,7 @@ public class NewHomeShopAllCateFragment extends HomeShopBaseFragment implements 
     @BindView(R.id.tv_sort_price)
     TextView tvSortPrice;
 
-    @BindView(R.id.tv_screen)
+    @BindView(R.id.tv_filter)
     TextView tvScreen;
     @BindView(R.id.sort_line)
     View sortLine;
@@ -1206,7 +1194,7 @@ public class NewHomeShopAllCateFragment extends HomeShopBaseFragment implements 
                 bean.setmSortType(1);
                 break;
 
-            case R.id.btn_screen:
+            case R.id.btn_filter:
 //                CategoryPopup.showFilter(requireContext(), sortLine, new ArrayList<>());
                 break;
         }
@@ -1563,7 +1551,7 @@ public class NewHomeShopAllCateFragment extends HomeShopBaseFragment implements 
         }
     }
 
-    @OnClick({R.id.btn_very_fast_access, R.id.tv_sort_sold, R.id.btn_price, R.id.btn_screen, R.id.iv_open, R.id.fl_all_kind_holder, R.id.iv_close, R.id.iv_back, R.id.ly_search, R.id.go_to_home})
+    @OnClick({R.id.btn_very_fast_access, R.id.tv_sort_sold, R.id.btn_price, R.id.btn_filter, R.id.iv_open, R.id.fl_all_kind_holder, R.id.iv_close, R.id.iv_back, R.id.ly_search, R.id.go_to_home})
     public void onViewClicked(View view) {
         switch (view.getId()) {
             case R.id.iv_open:
@@ -1593,7 +1581,7 @@ public class NewHomeShopAllCateFragment extends HomeShopBaseFragment implements 
             case R.id.btn_very_fast_access:
             case R.id.tv_sort_sold:
             case R.id.btn_price:
-            case R.id.btn_screen:
+            case R.id.btn_filter:
                 ChildCategoryBean.DataBean dataBean = mAllCategoryBean.getData().get(mLeftTagSelectPos);
                 reloadDataBySortType(view, dataBean);
                 break;
