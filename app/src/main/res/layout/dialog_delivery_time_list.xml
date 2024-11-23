@@ -11,8 +11,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="244dp"
-        android:orientation="vertical"
-        android:paddingBottom="15dp">
+        android:orientation="vertical">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -46,11 +45,17 @@
             android:textColor="#888E91"
             android:textSize="12sp" />
 
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginTop="12dp"
+            android:background="#E3E5E6" />
+
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_height="match_parent"
             android:orientation="horizontal">
+
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_catalogue"
@@ -58,6 +63,7 @@
                 android:layout_height="match_parent"
                 android:background="#F3F5F6"
                 android:overScrollMode="never"
+                tools:itemCount="2"
                 tools:listitem="@layout/dialog_delivery_time_list_item_1" />
 
             <androidx.recyclerview.widget.RecyclerView
@@ -78,7 +84,7 @@
         android:layout_height="48dp"
         android:layout_below="@id/container"
         android:layout_marginLeft="22.5dp"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="5dp"
         android:layout_marginRight="22.5dp"
         android:stateListAnimator="@null"
         android:text="确定"
