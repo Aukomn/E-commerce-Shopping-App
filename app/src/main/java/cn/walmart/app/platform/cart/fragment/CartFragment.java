@@ -1063,7 +1063,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         mList = result.getCartStoreList();
                         firstItemAdapter = new FirstItemAdapter(mList);
                         cartBean = result;
-                        totalPrice.setText(result.getCartSummary().getTotalOriginalAmount() + "");
+                        totalPrice.setText(result.getCartSummary().getTotalAmount() + "");
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
                         rvListOne.setAdapter(firstItemAdapter);
                         if (result.getHermesList() != null && result.getHermesList().size() > 0) {
