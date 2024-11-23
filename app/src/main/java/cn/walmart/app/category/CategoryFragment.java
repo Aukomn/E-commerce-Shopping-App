@@ -101,25 +101,36 @@ public class CategoryFragment extends BaseFragment {
 
         setProductList();
 
+        // 急速達
         binding.btnVeryFastAccess.setOnClickListener(v -> {
-            //TODO 急速達
-            binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-            binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
-            binding.tvPrice.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
+            if (binding.btnVeryFastAccess.isChecked()) {
+                Log.d("category_filter", "fast checked");
+            } else {
+                Log.d("category_filter", "fast unchecked");
+            }
+
+//            binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+//            binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
+//            binding.tvPrice.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
 
 //                params.firstPage();
 //                getProducts();
         });
         //銷量
         binding.btnSalesVolume.setOnClickListener(v -> {
-            binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
-            binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-            binding.tvPrice.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
-            params.setField(FieldType.SALE_NUM);
-            params.setSortBy(SortType.DEC);
-            //params.setSortType(15);
-            params.firstPage();
-            getProducts();
+            if (binding.btnSalesVolume.isChecked()) {
+                Log.d("category_filter", "volume checked");
+            } else {
+                Log.d("category_filter", "volume unchecked");
+            }
+//            binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
+//            binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+//            binding.tvPrice.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
+//            params.setField(FieldType.SALE_NUM);
+//            params.setSortBy(SortType.DEC);
+//            //params.setSortType(15);
+//            params.firstPage();
+//            getProducts();
         });
 
         binding.btnPrice.setOnClickListener(v -> {

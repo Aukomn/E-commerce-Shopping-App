@@ -158,26 +158,29 @@
                 android:layout_height="34dp"
                 android:orientation="horizontal">
 
-                <TextView
+                <CheckBox
                     android:id="@+id/btn_very_fast_access"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
+                    android:background="@color/transparent"
+                    android:button="@null"
                     android:gravity="center"
                     android:text="@string/very_fast_access"
-                    android:textColor="@color/color_888e91"
+                    android:textColor="@color/sel_0787f3_5c6163"
                     android:textSize="13sp" />
 
-                <TextView
+                <CheckBox
                     android:id="@+id/btn_sales_volume"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
+                    android:background="@color/transparent"
+                    android:button="@null"
                     android:gravity="center"
                     android:text="@string/sales_volume"
-                    android:textColor="@color/color_888e91"
+                    android:textColor="@color/sel_0787f3_5c6163"
                     android:textSize="13sp" />
-
 
                 <LinearLayout
                     android:id="@+id/btn_price"
