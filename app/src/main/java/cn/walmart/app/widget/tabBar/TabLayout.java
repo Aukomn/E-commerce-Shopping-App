@@ -1,5 +1,8 @@
 package cn.walmart.app.widget.tabBar;
 
+import static cn.walmart.app.platform.MainFragment.TAB_INDEX_HOME;
+import static cn.walmart.app.platform.MainFragment.TAB_INDEX_MEMBER_CODE;
+
 import android.animation.TypeEvaluator;
 import android.animation.ValueAnimator;
 import android.content.Context;
@@ -240,6 +243,13 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
                 tabView = View.inflate(mContext, R.layout.layout_tab_top_ext, null);
             }
             tabView.setTag(i);
+            /*if (i == 2){
+                LinearLayout llTapCur = tabView.findViewById(R.id.ll_tap);
+                ImageView ivHolderCur = tabView.findViewById(R.id.iv_holder);
+                llTapCur.setVisibility(View.GONE);
+                ivHolderCur.setVisibility(View.VISIBLE);
+                Glide.with(getContext()).load(mTabEntitys.get(i).getSelectedIconUrl()).into(ivHolderCur);
+            }*/
             addTab(i, tabView);
         }
 
@@ -827,6 +837,7 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
 
     public View getTabView(int tab) {
         View tabView = mTabsContainer.getChildAt(tab);
+        if (tabView == null) return null;
         View tabLy = tabView.findViewById(R.id.ly_tab);
         return tabLy;
     }

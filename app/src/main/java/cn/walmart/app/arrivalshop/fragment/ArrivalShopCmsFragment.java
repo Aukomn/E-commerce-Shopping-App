@@ -459,7 +459,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
                         }
                         //附近有收货地址，需要改变位置
                         ShareInfo info = ShareInfo.getInstance();
-                        LocationAddressInfo addressInfo = new LocationAddressInfo();
+                        LocationAddressInfo addressInfo = new LocationAddressInfo(false);
                         addressInfo.address = detail;
                         addressInfo.latLng = new LatLng(addressItem.getLatitude(), addressItem.getLongitude());
                         addressInfo.error = LocationManager.ERROR_NOT;

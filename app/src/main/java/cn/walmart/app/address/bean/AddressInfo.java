@@ -2,12 +2,8 @@ package cn.walmart.app.address.bean;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.text.TextUtils;
 
 import com.amap.api.maps2d.model.LatLng;
-import com.amap.api.services.core.LatLonPoint;
-
-import org.json.JSONObject;
 
 //收货地址信息
 public class AddressInfo implements Parcelable {
@@ -50,6 +46,8 @@ public class AddressInfo implements Parcelable {
     public int isDefault;
 
     public long receiverId;
+    /** 地址标签 */
+    public String addressLabel;
 
     public AddressInfo() {
     }
@@ -64,9 +62,35 @@ public class AddressInfo implements Parcelable {
         return isDefault == 1 ? true : false;
     }
 
+    public LatLng getLatLng() {
+        return new LatLng(latitude, longitude);
+    }
+
+
     @Override
     public int describeContents() {
         return 0;
+    }
+
+    public static AddressInfo buildAddressInfo(AddressListItem info) {
+        AddressInfo addressInfo = new AddressInfo();
+        addressInfo.id = info.getId();
+        addressInfo.userName = info.getUserName();
+        addressInfo.address = info.getDetailAddress();
+        addressInfo.detailAddress = info.getDetailAddress();
+        addressInfo.mobile = info.getMobile();
+        addressInfo.isDefault = info.getIsDefault();
+        addressInfo.latitude = info.getLatitude();
+        addressInfo.longitude = info.getLongitude();
+        addressInfo.provinceName = info.getProvinceName();
+        addressInfo.cityName = info.getCityName();
+        addressInfo.regionName = info.getRegionName();
+        addressInfo.provinceCode = info.getProvinceCode();
+        addressInfo.cityCode = info.getCityCode();
+        addressInfo.regionCode = info.getRegionCode();
+        addressInfo.sex = "1".equals(info.getSex()) ? 1 : 0;
+        addressInfo.addressLabel = info.getAddressLabel();
+        return addressInfo;
     }
 
     @Override
@@ -87,6 +111,7 @@ public class AddressInfo implements Parcelable {
         dest.writeString(this.mobile);
         dest.writeInt(this.isDefault);
         dest.writeLong(this.receiverId);
+        dest.writeString(this.addressLabel);
     }
 
     protected AddressInfo(Parcel in) {
@@ -106,6 +131,7 @@ public class AddressInfo implements Parcelable {
         this.mobile = in.readString();
         this.isDefault = in.readInt();
         this.receiverId = in.readLong();
+        this.addressLabel = in.readString();
     }
 
     public static final Creator<AddressInfo> CREATOR = new Creator<AddressInfo>() {

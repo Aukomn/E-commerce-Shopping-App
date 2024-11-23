@@ -5,6 +5,10 @@ import com.amap.api.maps2d.model.LatLng;
 //当前定位地址信息
 public class LocationAddressInfo {
 
+    public LocationAddressInfo(boolean autoLocation) {
+        this.autoLocation = autoLocation;
+    }
+
     ///当前位置
     public LatLng latLng;
 
@@ -29,5 +33,7 @@ public class LocationAddressInfo {
     public String cityName;
     //当前市code
     public String cityCode;
+    /** 自动定位的数据 */
+    public boolean autoLocation;
 
 }

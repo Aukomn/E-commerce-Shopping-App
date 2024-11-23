@@ -42,6 +42,7 @@ import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AddressInfo;
 import cn.walmart.app.address.bean.AutoAddressBean;
@@ -50,12 +51,11 @@ import cn.walmart.app.address.model.PoiInfo;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.order.o2ohome.model.LocationNameBean;
-import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.popup.PromptNewPopup;
-import cn.walmart.app.popup.TemporaryStoragePopup;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.StateButton;
@@ -89,6 +89,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 
     //要编辑的地址信息
     public static final String EDIT_ADDRESS_INFO = "com.yijiago.EDIT_ADDRESS_INFO";
+    public static final String IS_SAVE_LOCATION = "com.yijiago.IS_SAVE_LOCATION";
     //店铺id
     public static final String SHOP_ID = "shopId";
     String shopId;
@@ -135,6 +136,10 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 
     private int sexInt = 1;
     private AutoAddressBean autoAddressBean;
+    /** 标签值 */
+    private String labelLocation;
+    /** 是否保存当前的地址定位到全局定位 */
+    private boolean isSaveLocation;
 
     List<LocationNameBean> location = new ArrayList<>();
     private RecyclerView locationRecyclerView;
@@ -149,7 +154,18 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         return YJGAddressEditFragment;
     }
 
-    public static AddressEditFragment newInstance(String shopId,boolean isCheckout) {
+    public static AddressEditFragment newInstance(@Nullable AddressInfo addressInfo, boolean isSaveLocation) {
+        final Bundle bundle = new Bundle();
+        bundle.putParcelable(EDIT_ADDRESS_INFO, addressInfo);
+        bundle.putBoolean(IS_SAVE_LOCATION, isSaveLocation);
+
+        AddressEditFragment YJGAddressEditFragment = new AddressEditFragment();
+        YJGAddressEditFragment.setArguments(bundle);
+
+        return YJGAddressEditFragment;
+    }
+
+    public static AddressEditFragment newInstance(String shopId, boolean isCheckout) {
         final Bundle bundle = new Bundle();
         bundle.putString(SHOP_ID, shopId);
 
@@ -210,7 +226,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
             }
             break;
             case R.id.et_address_title:
-            case R.id.address_change:{
+            case R.id.address_change: {
                 //选择地址
                 startForResult(new MapFragment(), MapFragment.TYPE_SELECT_POI);
             }
@@ -231,7 +247,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    if(result != null && result.success){
+                    if (result != null && result.success) {
                         showToast("删除成功");
                         Bundle bundle = new Bundle();
                         setFragmentResult(Activity.RESULT_OK, bundle);
@@ -252,6 +268,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         final Bundle arguments = getArguments();
         if (arguments != null) {
             mAddressInfo = getArguments().getParcelable(EDIT_ADDRESS_INFO);
+            isSaveLocation = getArguments().getBoolean(IS_SAVE_LOCATION, true);
             shopId = getArguments().getString(SHOP_ID);
         }
 
@@ -316,7 +333,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                 }
             }
             cb_item_choice.setChecked(mAddressInfo.getIsChecked());
-
+            labelLocation = mAddressInfo.addressLabel;
             verifyInput();
         } else {
             //searchNear();
@@ -328,17 +345,19 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 
         locationRecyclerView = findViewById(R.id.rv_location_list);
         locationRecyclerView.setLayoutManager(new FlexboxLayoutManager(getContext(), FlexDirection.ROW, FlexWrap.WRAP));
-        LocationNameBean locationNameBean1 = new LocationNameBean();
-        locationNameBean1.setName("住宅");
-        location.add(locationNameBean1);
-        LocationNameBean locationNameBean2 = new LocationNameBean();
-        locationNameBean2.setName("公司");
-        location.add(locationNameBean2);
-        LocationNameBean locationNameBean3 = new LocationNameBean();
-        locationNameBean3.setName("学校");
-        location.add(locationNameBean3);
+
+        location.add(buildLocationNameBean("住宅"));
+        location.add(buildLocationNameBean("公司"));
+        location.add(buildLocationNameBean("学校"));
         LocationItemAdapter adapter = new LocationItemAdapter(location);
         locationRecyclerView.setAdapter(adapter);
+    }
+
+    private LocationNameBean buildLocationNameBean(String name) {
+        LocationNameBean locationNameBean = new LocationNameBean();
+        locationNameBean.setName(name);
+        locationNameBean.isSelect = locationNameBean.getName().equals(labelLocation);
+        return locationNameBean;
     }
 
     //限制只能输入中文，英文，数字
@@ -355,7 +374,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
     //搜索周边
     private void searchNear() {
         AutoAddressBean autoAddressBean = ShareInfo.getInstance().getAutoAddressBean();
-        if(autoAddressBean != null){
+        if (autoAddressBean != null) {
             latLng = ShareInfo.getInstance().getLatLng();
             this.autoAddressBean = autoAddressBean;
             if (mRegionTV != null) {
@@ -368,7 +387,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                 }
             }
             verifyInput();
-        }else {
+        } else {
             if (mPoiSearch != null) {
                 mPoiSearch.setOnPoiSearchListener(null);
             }
@@ -389,6 +408,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 
     String version;
     String publicKey;
+
     private void getEncryption() {
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -398,7 +418,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
 
-                    if(result != null && result.getData() != null){
+                    if (result != null && result.getData() != null) {
                         version = result.getData().getVersion();
                         publicKey = result.getData().getPublicKey();
                     }
@@ -451,6 +471,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         }
     }
 
+    @SuppressLint("Range")
     private void parseContractInfo(Intent data) {
         Uri uri = data.getData();
         ContentResolver contentResolver = getContext().getContentResolver();
@@ -491,6 +512,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
     }
 
     PermissionExplainPopup permissionExplainPopup;
+
     private void choiceContractInfo() {
         final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
                 .with(getView(), "权限被拒绝，请授权后使用")
@@ -507,7 +529,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                     @Override
                     public void onPermissionGranted(PermissionGrantedResponse response) {
                         super.onPermissionGranted(response);
-                        if(permissionExplainPopup != null && permissionExplainPopup.isShowing()){
+                        if (permissionExplainPopup != null && permissionExplainPopup.isShowing()) {
                             permissionExplainPopup.dismiss();
                         }
 
@@ -518,10 +540,11 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 
                         startActivityForResult(intent, REQUEST_CODE_READ_CONTRACT);
                     }
+
                     @Override
                     public void onPermissionDenied(PermissionDeniedResponse response) {
                         super.onPermissionDenied(response);
-                        if(permissionExplainPopup != null && permissionExplainPopup.isShowing()){
+                        if (permissionExplainPopup != null && permissionExplainPopup.isShowing()) {
                             permissionExplainPopup.dismiss();
                         }
                     }
@@ -591,9 +614,9 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                 info.longitude = latLng.longitude;
             }
         }
-        if(!TextUtils.isEmpty(shopId)){
+        if (!TextUtils.isEmpty(shopId)) {
             checkIsIntersection(info);
-        }else {
+        } else {
             saveAddress();
         }
 
@@ -638,22 +661,22 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         }
         if (mAddressInfo != null) {
             Map<String, Object> options = new HashMap<>();
-            options.put("id",mAddressInfo.id);
-            options.put("userName",info.userName);
-            options.put("sex",sexInt);
+            options.put("id", mAddressInfo.id);
+            options.put("userName", info.userName);
+            options.put("sex", sexInt);
             //options.put("selectCity",cities);
-            options.put("regionCode",mAddressInfo.regionCode);
-            options.put("regionName",mAddressInfo.regionName);
-            options.put("provinceName",mAddressInfo.provinceName);
-            options.put("provinceCode",mAddressInfo.provinceCode);
+            options.put("regionCode", mAddressInfo.regionCode);
+            options.put("regionName", mAddressInfo.regionName);
+            options.put("provinceName", mAddressInfo.provinceName);
+            options.put("provinceCode", mAddressInfo.provinceCode);
             options.put("mobile", RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
-            options.put("latitude",info.latitude);
-            options.put("longitude",info.longitude);
-            options.put("isDefault",cb_item_choice.isChecked() ? 1 : 0);
-            options.put("detailAddress",info.detailAddress);
-            options.put("cityName",mAddressInfo.cityName);
-            options.put("cityCode",mAddressInfo.cityCode);
-            options.put("addressLabel",StringUtil.isEmpty(labelLocation) ? "家" : labelLocation);
+            options.put("latitude", info.latitude);
+            options.put("longitude", info.longitude);
+            options.put("isDefault", cb_item_choice.isChecked() ? 1 : 0);
+            options.put("detailAddress", info.detailAddress);
+            options.put("cityName", mAddressInfo.cityName);
+            options.put("cityCode", mAddressInfo.cityCode);
+            options.put("addressLabel", StringUtil.isEmpty(labelLocation) ? "家" : labelLocation);
             RetrofitClient.getInstance().getNewApiService()
                     /*.updateAddressForm(mAddressInfo.id, info.userName, info.mobile,
                             mAddressInfo.provinceName, mAddressInfo.cityName, mAddressInfo.regionName,
@@ -673,6 +696,12 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                             final Bundle bundle = new Bundle();
                             bundle.putParcelable(EDIT_ADDRESS_INFO, info);
                             setFragmentResult(Activity.RESULT_OK, bundle);
+                            CurrentAddressInfo currentAddressInfo = new CurrentAddressInfo();
+                            currentAddressInfo.deliveryAddressInfo = info;
+                            if (isSaveLocation) {
+                                ShareInfo.getInstance().setCurrentAddressInfo(currentAddressInfo);
+                                LocationManager.getInstance().callAddressChange();
+                            }
                             pop();
                         }
                     }, throwable -> {
@@ -731,21 +760,21 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         city3.setName("黄浦区");
         cities.add(city3);
         Map<String, Object> options = new HashMap<>();
-        options.put("userName",info.userName);
-        options.put("sex",sexInt);
+        options.put("userName", info.userName);
+        options.put("sex", sexInt);
         //options.put("selectCity",cities);
-        options.put("regionCode",autoAddressBean.getAdCode());
-        options.put("regionName",autoAddressBean.getAdName());
-        options.put("provinceName",autoAddressBean.getProvinceName());
-        options.put("provinceCode",autoAddressBean.getProvinceCode());
+        options.put("regionCode", autoAddressBean.getAdCode());
+        options.put("regionName", autoAddressBean.getAdName());
+        options.put("provinceName", autoAddressBean.getProvinceName());
+        options.put("provinceCode", autoAddressBean.getProvinceCode());
         options.put("mobile", RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
-        options.put("latitude",info.latitude);
-        options.put("longitude",info.longitude);
-        options.put("isDefault",cb_item_choice.isChecked() ? 1 : 0);
-        options.put("detailAddress",info.detailAddress);
-        options.put("cityName",autoAddressBean.getCityName());
-        options.put("cityCode",autoAddressBean.getCityCode());
-        options.put("addressLabel","家");
+        options.put("latitude", info.latitude);
+        options.put("longitude", info.longitude);
+        options.put("isDefault", cb_item_choice.isChecked() ? 1 : 0);
+        options.put("detailAddress", info.detailAddress);
+        options.put("cityName", autoAddressBean.getCityName());
+        options.put("cityCode", autoAddressBean.getCityCode());
+        options.put("addressLabel", "家");
 
         RetrofitClient.getInstance().getNewApiService()
                 /*.addAddressForm(info.userName, info.mobile, info.detailAddress,
@@ -881,7 +910,6 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                 .showPopupWindow();
     }
 
-    String labelLocation;
     class LocationItemAdapter extends BaseQuickAdapter<LocationNameBean, BaseViewHolderExt> {
         public LocationItemAdapter(@Nullable List<LocationNameBean> data) {
             super(R.layout.delivery_location_name, data);
@@ -904,7 +932,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
             if (bean.isSelect) {//如果已经选择 再次点击直接取消
                 bean.isSelect = false;
             } else {
-                for (LocationNameBean locationNameBean : location){
+                for (LocationNameBean locationNameBean : location) {
                     locationNameBean.isSelect = false;
                 }
                 bean.isSelect = true;

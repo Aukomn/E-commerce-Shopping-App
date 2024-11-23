@@ -89,11 +89,11 @@ public class CategoryPopup {
         popupWindow.setWidth(view.getWidth());
         popupWindow.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT);
         popupWindow.showAsDropDown(view);
-        AtomicInteger type = new AtomicInteger(SortType.ASC);
+        AtomicInteger type = new AtomicInteger(SortType.DEFAULT);
         binding.radioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
             if (checkedId == R.id.btn_high_to_low) {
                 type.set(SortType.DEC);
-            } else {
+            } else if (checkedId == R.id.btn_low_to_high) {
                 type.set(SortType.ASC);
             }
         });

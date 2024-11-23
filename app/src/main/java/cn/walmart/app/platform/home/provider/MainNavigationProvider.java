@@ -63,6 +63,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
     public void convert(@NonNull BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
         LinearLayout llView = helper.getView(R.id.ly_func_bg);
         RelativeLayout rlHeadView = helper.getView(R.id.rlHeadView);
+        RelativeLayout ly_nav = helper.getView(R.id.ly_nav);
         ImageView ivBg = helper.getView(R.id.iv_navigation_bg);
         RecyclerView rvBig = helper.getView(R.id.rv_big_function);
         RecyclerView rvSmall = helper.getView(R.id.rv_small_function);
@@ -103,6 +104,9 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
             rlHeadView.setVisibility(View.VISIBLE);
         }else {
             rlHeadView.setVisibility(View.GONE);
+            RelativeLayout.LayoutParams rlm = (RelativeLayout.LayoutParams) ly_nav.getLayoutParams();
+            rlm.setMargins(0,0,0,0);
+            ly_nav.setLayoutParams(rlm);
         }
         //获取字体数据
         String fontColor = data.getColor();

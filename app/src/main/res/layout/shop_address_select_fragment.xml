@@ -77,6 +77,13 @@
 
     </androidx.core.widget.NestedScrollView>
 
+    <include layout="@layout/no_location_permission"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/search_bar"
+        android:id="@+id/no_permission"/>
+
     <View
         android:id="@+id/translucent_view"
         android:layout_width="match_parent"
@@ -91,13 +98,6 @@
         android:layout_height="match_parent"
         android:layout_below="@id/search_bar"
         android:visibility="gone" />
-
-    <include layout="@layout/no_location_permission"
-        android:visibility="gone"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@id/search_bar"
-        android:id="@+id/no_permission"/>
 
     <include
         android:id="@+id/address_bottom"

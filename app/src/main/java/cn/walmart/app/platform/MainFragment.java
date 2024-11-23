@@ -8,6 +8,7 @@ import android.util.ArrayMap;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -150,7 +151,6 @@ public class MainFragment extends BaseFragment {
      */
     @SuppressLint("CheckResult")
     private void getReleasePageFooter() {
-
         if (!isNetTab) {
             mTabLayout.setTabData(getTabEntities(null));
             mTabLayout.setOnTabSelectListener(getTabSelectListener());
@@ -202,6 +202,7 @@ public class MainFragment extends BaseFragment {
                             // 设置底导航数据
                             mTabLayout.setTabData(getTabEntities(tabWalmartList));
                             mTabLayout.setOnTabSelectListener(getTabSelectListener());
+                            //updateTabViewHolder(isShowScrollTop,TAB_INDEX_HOME);
                             // 会员码中心凸起处理
                             /*ImageView iconView = mTabLayout.getIconView(2);
                             ViewGroup.LayoutParams layoutParams = iconView.getLayoutParams();
@@ -270,9 +271,7 @@ public class MainFragment extends BaseFragment {
         return new TabLayout.OnSimpleTabSelectListener() {
             @Override
             public boolean onTabSelect(int position) {
-
                 if (position == TAB_INDEX_MEMBER_CODE) {
-
                     //startPartnerCodePage(false);
                     if (AccountHelper.getInstance().isLogin()) {
                         startScanBuy(AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile(),
@@ -280,7 +279,6 @@ public class MainFragment extends BaseFragment {
                     } else {
                         ToastUtil.alertCenter(getContext(), "请先登录");
                     }
-
                     return true;
                 } else if (position == TAB_INDEX_DISCOVER) {
                     showHideFragment(mFragments.get(position));
@@ -289,19 +287,14 @@ public class MainFragment extends BaseFragment {
                     // 已经登录不拦截 tab 切换
                     //final boolean isLogin = AccountHelper.getInstance().doLoginIfNeed(MainFragment.this, (currentFragment) -> {
                     mTabLayout.setCurrentTab(TAB_INDEX_CART);
-
                     showHideFragment(mFragments.get(position));
-
                     updateTabViewHolder(false, position);
                     //});
-
                     return false;
                 }
 
                 showHideFragment(mFragments.get(position));
-
                 updateTabViewHolder(false, position);
-
                 return super.onTabSelect(position);
             }
 
@@ -334,7 +327,7 @@ public class MainFragment extends BaseFragment {
 
     private ArrayList<TabEntity> getTabEntities(List<TabWalmartBean> listTab) {
 
-        int[] selectedIcons = {R.mipmap.ic_tab_home_active
+        int[] selectedIcons = {R.mipmap.ic_tab_home_normal
                 , R.mipmap.ic_tab_category_active
                 , R.mipmap.ic_tab_membership
                 , R.mipmap.ic_tab_shop_cart_action
@@ -349,9 +342,7 @@ public class MainFragment extends BaseFragment {
         };
 
         String[] tabTitles = getResources().getStringArray(R.array.tabs_home);
-
         ArrayList<TabEntity> tabs = new ArrayList<>();
-
         for (int i = 0; i < tabTitles.length; i++) {
             String title = tabTitles[i];
             int selectedIcon = selectedIcons[i];
@@ -375,22 +366,42 @@ public class MainFragment extends BaseFragment {
     }
 
     private void updateTabViewHolder(boolean holderVisible, int currPosition) {
-        if (currPosition == TAB_INDEX_HOME && holderVisible != isShowScrollTop) {
+        if (holderVisible != isShowScrollTop){
             holderVisible = isShowScrollTop;
         }
-
         final View homeTabLy = mTabLayout.getTabView(TAB_INDEX_HOME);
-        homeTabLy.findViewById(R.id.ll_tap).setVisibility(holderVisible ? View.INVISIBLE : View.VISIBLE);
+        if (homeTabLy == null) return;
+        LinearLayout llTap = homeTabLy.findViewById(R.id.ll_tap);
         ImageView iv_holder = homeTabLy.findViewById(R.id.iv_holder);
-        if (!StringUtil.isEmpty(backTopIcon)) {
-            Glide.with(getContext()).load(backTopIcon).into(iv_holder);
-        }
-        homeTabLy.findViewById(R.id.iv_holder).setOnClickListener(v -> {
-            if (mHomeFragment != null) {
-                mHomeFragment.rollBackTop();
+        if (currPosition == TAB_INDEX_HOME){
+            if (isShowScrollTop){
+                if (!StringUtil.isEmpty(backTopIcon)) {
+                    Glide.with(getContext()).load(backTopIcon).into(iv_holder);
+                }
+            }else {
+                Glide.with(getContext()).load(R.mipmap.ic_tab_home_active).into(iv_holder);
             }
-        });
-        iv_holder.setVisibility(holderVisible ? View.VISIBLE : View.GONE);
+            iv_holder.setVisibility(View.VISIBLE);
+            llTap.setVisibility(View.INVISIBLE);
+            homeTabLy.findViewById(R.id.iv_holder).setOnClickListener(v -> {
+                if (mHomeFragment != null && isShowScrollTop) {
+                    mHomeFragment.rollBackTop();
+                }
+            });
+        }else {
+            llTap.setVisibility(View.VISIBLE);
+            iv_holder.setVisibility(View.GONE);
+        }
+
+        final View curTabLy = mTabLayout.getTabView(TAB_INDEX_MEMBER_CODE);
+        if (curTabLy == null) return;
+        LinearLayout llTapCur = curTabLy.findViewById(R.id.ll_tap);
+        ImageView ivHolderCur = curTabLy.findViewById(R.id.iv_holder);
+        llTapCur.setVisibility(View.GONE);
+        ivHolderCur.setVisibility(View.VISIBLE);
+        Glide.with(getContext()).load(R.mipmap.ic_tab_membership).into(ivHolderCur);
+
+
     }
 
     public void setBackTopIcon(String icon) {

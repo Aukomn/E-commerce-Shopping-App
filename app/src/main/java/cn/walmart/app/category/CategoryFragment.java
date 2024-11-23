@@ -7,7 +7,6 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -101,34 +100,46 @@ public class CategoryFragment extends BaseFragment {
 
         setProductList();
 
+        // 急速達
         binding.btnVeryFastAccess.setOnClickListener(v -> {
-            //TODO 急速達
-            binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-            binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
-            binding.tvPrice.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
+            if (binding.btnVeryFastAccess.isChecked()) {
+                //TODO
+                params.setPositioner("" + "-1");
+            } else {
+                //TODO
+                params.setPositioner("" + "-0");
+            }
 
-//                params.firstPage();
-//                getProducts();
+            params.firstPage();
+            getProducts();
         });
+
         //銷量
         binding.btnSalesVolume.setOnClickListener(v -> {
-            binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
-            binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-            binding.tvPrice.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
-            params.setField(FieldType.SALE_NUM);
+            if (binding.btnSalesVolume.isChecked()) {
+                binding.tvPrice.setChecked(false);
+
+                params.setField(FieldType.SALE_NUM);
+            } else {
+                params.setField(null);
+            }
             params.setSortBy(SortType.DEC);
-            //params.setSortType(15);
             params.firstPage();
             getProducts();
         });
 
         binding.btnPrice.setOnClickListener(v -> {
-            binding.btnVeryFastAccess.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
-            binding.btnSalesVolume.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-            binding.tvPrice.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_888e91));
             binding.cbPrice.setChecked(true);
             CategoryPopup.showPriceSort(requireContext(), binding.llSort, (type, low, high) -> {
                 binding.cbPrice.setChecked(false);
+
+                if (type != SortType.DEFAULT || low != 0 || high != 0) {
+                    binding.tvPrice.setChecked(true);
+                    binding.btnSalesVolume.setChecked(false);
+                } else {
+                    binding.tvPrice.setChecked(false);
+                }
+
                 if (low != 0 || high != 0) {
                     params.setPriceRange(low + "," + high);
                 }
@@ -136,11 +147,10 @@ public class CategoryFragment extends BaseFragment {
                 params.setSortBy(type);
                 params.setField(FieldType.PRICE);
                 getProducts();
-
             });
         });
 
-        binding.btnScreen.setOnClickListener(v -> {
+        binding.btnFilter.setOnClickListener(v -> {
             //筛选
             if (filterList.isEmpty()) {
                 return;
