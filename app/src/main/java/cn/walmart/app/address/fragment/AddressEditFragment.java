@@ -50,12 +50,9 @@ import cn.walmart.app.address.model.PoiInfo;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.order.o2ohome.model.LocationNameBean;
-import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.popup.PromptNewPopup;
-import cn.walmart.app.popup.TemporaryStoragePopup;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.StateButton;
@@ -135,6 +132,8 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 
     private int sexInt = 1;
     private AutoAddressBean autoAddressBean;
+    /** 标签值 */
+    private String labelLocation;
 
     List<LocationNameBean> location = new ArrayList<>();
     private RecyclerView locationRecyclerView;
@@ -316,7 +315,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                 }
             }
             cb_item_choice.setChecked(mAddressInfo.getIsChecked());
-
+            labelLocation = mAddressInfo.addressLabel;
             verifyInput();
         } else {
             //searchNear();
@@ -328,17 +327,19 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 
         locationRecyclerView = findViewById(R.id.rv_location_list);
         locationRecyclerView.setLayoutManager(new FlexboxLayoutManager(getContext(), FlexDirection.ROW, FlexWrap.WRAP));
-        LocationNameBean locationNameBean1 = new LocationNameBean();
-        locationNameBean1.setName("住宅");
-        location.add(locationNameBean1);
-        LocationNameBean locationNameBean2 = new LocationNameBean();
-        locationNameBean2.setName("公司");
-        location.add(locationNameBean2);
-        LocationNameBean locationNameBean3 = new LocationNameBean();
-        locationNameBean3.setName("学校");
-        location.add(locationNameBean3);
+
+        location.add(buildLocationNameBean("住宅"));
+        location.add(buildLocationNameBean("公司"));
+        location.add(buildLocationNameBean("学校"));
         LocationItemAdapter adapter = new LocationItemAdapter(location);
         locationRecyclerView.setAdapter(adapter);
+    }
+
+    private LocationNameBean buildLocationNameBean(String name) {
+        LocationNameBean locationNameBean = new LocationNameBean();
+        locationNameBean.setName(name);
+        locationNameBean.isSelect = locationNameBean.getName().equals(labelLocation);
+        return locationNameBean;
     }
 
     //限制只能输入中文，英文，数字
@@ -451,6 +452,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         }
     }
 
+    @SuppressLint("Range")
     private void parseContractInfo(Intent data) {
         Uri uri = data.getData();
         ContentResolver contentResolver = getContext().getContentResolver();
@@ -881,7 +883,6 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                 .showPopupWindow();
     }
 
-    String labelLocation;
     class LocationItemAdapter extends BaseQuickAdapter<LocationNameBean, BaseViewHolderExt> {
         public LocationItemAdapter(@Nullable List<LocationNameBean> data) {
             super(R.layout.delivery_location_name, data);

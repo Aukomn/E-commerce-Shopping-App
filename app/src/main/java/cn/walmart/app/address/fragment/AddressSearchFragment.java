@@ -136,8 +136,8 @@ public class AddressSearchFragment extends BaseFragment implements PoiSearch.OnP
         if (mAdapter == null) {
             mAdapter = new AddressSearchAdapter(mContext);
         }
-        LatLng latLng = LocationManager.getInstance().getHistoryLatLng();
-        if (latLng != null) {
+//        LatLng latLng = LocationManager.getInstance().getHistoryLatLng();
+//        if (latLng != null) {
             if (StringUtil.isEmpty(mSearchKey)) {
                 mAdapter.setLoadMoreEnable(false);
                 mAdapter.setShouldDisplayEmptyView(false);
@@ -154,11 +154,11 @@ public class AddressSearchFragment extends BaseFragment implements PoiSearch.OnP
                 mPoiSearch.setOnPoiSearchListener(this);
                 mPoiSearch.searchPOIAsyn();
             }
-        } else {
-            mAdapter.setLoadMoreEnable(false);
-            mAdapter.setShouldDisplayEmptyView(true);
-            mAdapter.notifyDataSetChanged();
-        }
+//        } else {
+//            mAdapter.setLoadMoreEnable(false);
+//            mAdapter.setShouldDisplayEmptyView(true);
+//            mAdapter.notifyDataSetChanged();
+//        }
     }
 
     @Override
