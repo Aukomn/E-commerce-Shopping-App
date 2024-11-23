@@ -163,6 +163,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     RelativeLayout bottom_view;
     @BindView(R.id.ticket_rl)
     RelativeLayout ticket_rl;
+    @BindView(R.id.discount_money)
+    TextView discount_money;
+    @BindView(R.id.pay_detail)
+    TextView pay_detail;
 
     // 记录选中的商品
     Set<String> checkedList = new LinkedHashSet<>();
@@ -366,7 +370,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 .subscribe(result -> {
                     DialogUtil.dismissYJGLoadingDialog();
                     if (result.getErrorcode() == 0) {
-                        WalmartCheckoutBean bean=JSONObject.parseObject(result.getData(),WalmartCheckoutBean.class);
+                        WalmartCheckoutBean bean = JSONObject.parseObject(result.getData(), WalmartCheckoutBean.class);
                         if (bean.getOrderWeight() == 1) {
                             //超重
                             confirmOwenWeightDialog((bean.getChannelCode().
@@ -1064,6 +1068,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         firstItemAdapter = new FirstItemAdapter(mList);
                         cartBean = result;
                         totalPrice.setText(result.getCartSummary().getTotalAmount() + "");
+                        discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
                         rvListOne.setAdapter(firstItemAdapter);
                         if (result.getHermesList() != null && result.getHermesList().size() > 0) {
@@ -1079,11 +1084,15 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         mRefreshLy.finishRefresh();
                         totalPrice.setText("0");
                         goPay.setText("去结算(0)");
+                        discount_money.setText("已减¥" + "0");
+
                         firstItemAdapter.notifyDataSetChanged();
 //                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
                         totalPrice.setText(result.getCartSummary().getTotalAmount() + "");
+                        discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
+
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
                         ticket_rl.setVisibility(View.VISIBLE);
                         firstItemAdapter.notifyDataSetChanged();
