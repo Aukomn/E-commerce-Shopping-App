@@ -2769,7 +2769,7 @@ public interface ApiService2 {
     //删除收货地址
     @POST("/crm-web/frontapi/myaddress/address/delete")
     Observable<AddAddressFromBean> addressDelete(@Body Map<String, Object> options);
-    
+
     /**
      * 获取首页广告弹窗列表
      */
@@ -2777,7 +2777,8 @@ public interface ApiService2 {
     Observable<ResultCode<HomePopupADListBean>> getHomePopupADList(
             @Query("pageNo") int pageNo,
             @Query("pageSize") int pageSize,
-            @Query("space") int space
+            @Query("space") int space,
+            @Query("companyId") String companyId
     );
 
     //购物须知

@@ -826,12 +826,13 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     //首页广告
+    @SuppressLint("CheckResult")
     private void getWidgetsInfo() {
 
 
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getHomePopupADList(1, 1, 204)
+                .getHomePopupADList(1, 1, 204,"3000")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -856,7 +857,6 @@ public class PlatformHomeFragment extends BaseFragment {
                         return;
                     }
 
-                    HomePopupADListBean.AdInfo HomePopupBean = widgetsList.getData().getAdInfos().get(0);
                     String imageUrl = picture.getImg();
                     String linkUrl = picture.getLinkUrl();
 
