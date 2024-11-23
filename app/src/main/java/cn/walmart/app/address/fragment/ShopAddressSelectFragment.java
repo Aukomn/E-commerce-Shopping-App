@@ -18,6 +18,14 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.annotation.ColorInt;
+import androidx.annotation.ColorRes;
+import androidx.annotation.DrawableRes;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+
 import com.amap.api.maps2d.model.LatLng;
 import com.amap.api.services.core.LatLonPoint;
 import com.amap.api.services.core.PoiItem;
@@ -30,8 +38,15 @@ import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import org.greenrobot.eventbus.EventBus;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.activities.bean.FloorStoreListBean;
 import cn.walmart.app.address.bean.AddressInfo;
 import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.address.model.PoiInfo;
@@ -42,22 +57,12 @@ import cn.walmart.app.address.widget.ShopNearAddressItem;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.category.CategoryActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.order.comment.fragment.AddToCommentFragment;
-import cn.walmart.app.order.comment.fragment.CommentFragment;
-import cn.walmart.app.order.comment.fragment.PlatformCommentFragment;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.o2ohome.model.ShopInfo;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.popup.CommonPopup;
-import cn.walmart.app.popup.CreateGoodsListPopup;
-import cn.walmart.app.popup.PromptNewPopup;
-import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
@@ -68,26 +73,8 @@ import cn.walmart.app.widget.listview.StickListView;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.viewHoler.ViewHolder;
-
-import org.greenrobot.eventbus.EventBus;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-
-import androidx.annotation.ColorInt;
-import androidx.annotation.ColorRes;
-import androidx.annotation.DrawableRes;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
-import androidx.recyclerview.widget.LinearLayoutManager;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import pub.devrel.easypermissions.EasyPermissions;
 import timber.log.Timber;
 
@@ -219,7 +206,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 break;
             case R.id.tv_load_location:
                 showLoading();
-                locate();
+                locate(false);
                 break;
             case R.id.rl_expand:
                 mAddressExpand = !mAddressExpand;
@@ -334,7 +321,8 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         mAdapter = new ShopAddressSelectAdapter(getContext());
         //mListView.setAdapter(mAdapter);
         tv_shipping_address.setText(ShareInfo.getInstance().getAddress());
-        locate();
+//        locate();
+        loadAddressList(true);
     }
 
     private BaseQuickAdapter.OnItemChildClickListener getOnItemChildClickListener() {
@@ -379,7 +367,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             try {
                 switch (requestCode) {
                     case EDIT_ADDRESS:
-                        loadShopList();
+                        loadShopList(1);
                         break;
                     case REQUEST_CODE_OPEN_GPS:
                         startLocation();
@@ -403,25 +391,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     //编辑地址
     private void editAddress(AddressListItem info) {
         if (info != null) {
-            AddressInfo addressInfo = new AddressInfo();
-
-            addressInfo.id = info.getId();
-            addressInfo.userName = info.getUserName();
-            addressInfo.address = info.getCityName();
-            addressInfo.detailAddress = info.getDetailAddress();
-            addressInfo.mobile = info.getMobile();
-            addressInfo.isDefault = info.getIsDefault();
-            addressInfo.latitude = info.getLatitude();
-            addressInfo.longitude = info.getLongitude();
-            addressInfo.provinceName = info.getProvinceName();
-            addressInfo.cityName = info.getCityName();
-            addressInfo.regionName = info.getRegionName();
-            addressInfo.provinceCode = info.getProvinceCode();
-            addressInfo.cityCode = info.getCityCode();
-            addressInfo.regionCode = info.getRegionCode();
-            addressInfo.sex = "1".equals(info.getSex()) ? 1 : 0;
-
-
+            AddressInfo addressInfo = AddressInfo.buildAddressInfo(info);
             startForResult(AddressEditFragment.newInstance(addressInfo), EDIT_ADDRESS);
         } else {
             startForResult(AddressEditFragment.newInstance(null), EDIT_ADDRESS);
@@ -430,39 +400,49 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
 
     //定位
-    private void locate() {
+    private void locate(boolean isFirst) {
         if (mLocating)
             return;
         if (!locationEnable()) {
-            CommonPopup commonPopup = new CommonPopup(getContext());
-            commonPopup.setCloseListener(new CommonPopup.OnCloseListener() {
-                @Override
-                public void close() {
+            if (isFirst && !hasAddressInfo()) {
+                no_permission.setVisibility(View.VISIBLE);
+                showNoAddressLocationPopup(false);
+            }
+            loadAddressList(false);
+        } else {
+            no_permission.setVisibility(View.GONE);
+            startLocation();
+            if (isFirst && !hasAddressInfo()) {
+                showNoAddressLocationPopup(true);
+            }
+        }
+    }
+
+    //是否有地址
+    private boolean hasAddressInfo() {
+        return addressVOList != null && !addressVOList.isEmpty();
+    }
+
+    private void showNoAddressLocationPopup(boolean isOpenLocation) {
+        CommonPopup commonPopup = new CommonPopup(getContext());
+        commonPopup.setCloseListener(new CommonPopup.OnCloseListener() {
+            @Override
+            public void close() {
+                if (!isOpenLocation) {
                     no_permission.setVisibility(View.VISIBLE);
                 }
-            });
-            commonPopup.setTitle("未找到您的收货地址")
-                    .setContent("未开启定位，建议您开启定位或者维护收货地址，便于我们为您推荐更精准的商品")
-                    .setTopText("开启定位")
-                    .setBottomText("新增收货地址")
-                    .withTopClick(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View v) {
-                            doApplyPermissions();
-                        }
-                    })
-                    .withBottomClick(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View v) {
-                            AccountHelper.getInstance().doLoginIfNeed(ShopAddressSelectFragment.this, (currentFragment) -> {
-                                editAddress(null);
-                            });
-                        }
-                    })
-                    .showPopupWindow();
-        } else {
-            startLocation();
+            }
+        });
+        commonPopup.setTitle("未找到您的收货地址");
+        commonPopup.setContent(isOpenLocation ? "建议您新增收货地址\n便于我们更准确地为您展示商品" : "建议您开启定位或新增收货地址\n便于我们更准确地为您展示商品");
+        if (!isOpenLocation) {
+            commonPopup.setTopText("开启定位").withTopClick(v -> doApplyPermissions());
         }
+        commonPopup.setBottomText("新增收货地址")
+                .withBottomClick(v -> AccountHelper.getInstance().doLoginIfNeed(ShopAddressSelectFragment.this, (currentFragment) -> {
+                    editAddress(null);
+                }))
+                .showPopupWindow();
     }
 
     private void doApplyPermissions() {
@@ -526,12 +506,12 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     private void onLocateFinish() {
         mPoiInfos = null;
         mCurPage = App.HttpFirstPage - 1;
-        loadShopList();
+        loadShopList(2);
         if (mLocationError == LocationManager.ERROR_NOT) {
             mAdapter.setLoadMoreEnable(false);
             mAdapter.notifyDataSetChanged();
             if (AccountHelper.getInstance().isLogin() && addressVOList == null) {
-                loadShopList();
+                loadShopList(3);
             }
 
         }
@@ -540,7 +520,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             mAdapter.setLoadMoreEnable(false);
             mAdapter.notifyDataSetChanged();
             if (AccountHelper.getInstance().isLogin() && addressVOList == null) {
-                loadShopList();
+                loadShopList(4);
             }
 
         } else {
@@ -649,14 +629,14 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
 
-    private void loadShopList() {
+    private void loadShopList(int source) {
         onLoadFinish();
     }
 
     //加载完成
     private void onLoadFinish() {
         mLoadShop = true;
-        loadAddressList();
+        loadAddressList(false);
         if (mLocationError == LocationManager.ERROR_NOT) {
             mOutside = !isInside(mLatLng.latitude, mLatLng.longitude);
             searchNear();
@@ -664,7 +644,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
     //加载地址列表
-    private void loadAddressList() {
+    private void loadAddressList(boolean isFirst) {
         if (!AccountHelper.getInstance().isLogin())
             return;
 
@@ -691,10 +671,17 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                         if (addressVOList.size() > 5) {
                             rl_expand.setVisibility(View.VISIBLE);
                         }
+                    } else if (addressVOList != null && addressVOList.size() == 0) {
+                        addressListItemAdapter.setNewData(addressVOList);
+                    }
+                    if (isFirst) {
+                        locate(isFirst);
                     }
                 }, throwable -> {
                     hideLoading();
-
+                    if (isFirst) {
+                        locate(false);
+                    }
                     Timber.e(throwable, throwable.getMessage());
                 });
 
@@ -809,7 +796,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 //mCurPage++;
                 searchNear();
             } else {
-                loadShopList();
+                loadShopList(5);
             }
         }
 
@@ -825,7 +812,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                             @Override
                             public void onSingleClick(View v) {
                                 //刷新地址
-                                locate();
+                                locate(false);
                             }
                         });
                     }
