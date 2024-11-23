@@ -682,7 +682,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
             options.put("detailAddress", info.detailAddress);
             options.put("cityName", mAddressInfo.cityName);
             options.put("cityCode", mAddressInfo.cityCode);
-            options.put("addressLabel", StringUtil.isEmpty(labelLocation) ? "家" : labelLocation);
+            options.put("addressLabel", StringUtil.isEmpty(labelLocation) ? "" : labelLocation);
             RetrofitClient.getInstance().getNewApiService()
                     /*.updateAddressForm(mAddressInfo.id, info.userName, info.mobile,
                             mAddressInfo.provinceName, mAddressInfo.cityName, mAddressInfo.regionName,
@@ -768,7 +768,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         options.put("detailAddress", info.detailAddress);
         options.put("cityName", autoAddressBean.getCityName());
         options.put("cityCode", autoAddressBean.getCityCode());
-        options.put("addressLabel", "家");
+        options.put("addressLabel", StringUtil.isEmpty(labelLocation) ? "" : labelLocation);
 
         RetrofitClient.getInstance().getNewApiService()
                 /*.addAddressForm(info.userName, info.mobile, info.detailAddress,

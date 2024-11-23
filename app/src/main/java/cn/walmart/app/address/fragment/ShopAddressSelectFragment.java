@@ -597,12 +597,20 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 }
                 mAddressTextView.setText(detail);
             } else {
-                mAddressTextView.setText(String.format(Locale.getDefault(), "%s  %s", item.getExactAddress(), item.getDetailAddress()));
+                mAddressTextView.setText(String.format(Locale.getDefault(), "%s  %s ", item.getExactAddress(), item.getDetailAddress()));
             }
 
+            String phoneNumber = item.getMobile().replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
             helper.setText(R.id.name, item.getUserName())
-                    .setText(R.id.mobile, item.getMobile())
+                    .setText(R.id.mobile, phoneNumber)
+                    .setGone(R.id.address_default, item.getIsDefault() == 1)
+                    .setGone(R.id.address_tag, !TextUtils.isEmpty(item.getAddressLabel()))
                     .addOnClickListener(R.id.edit);
+
+            String addressLabel = item.getAddressLabel();
+            if (!TextUtils.isEmpty(addressLabel)) {
+                helper.setText(R.id.address_tag, addressLabel);
+            }
         }
     }
 
