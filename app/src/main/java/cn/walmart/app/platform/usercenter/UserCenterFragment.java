@@ -314,9 +314,8 @@ public class UserCenterFragment extends BaseFragment {
         if (AccountHelper.getInstance().isLogin()) {
             try {
                 final String headPicUrl = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.headPicUrl", "");
-                Glide.with(_mActivity).load(headPicUrl).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);//暂时不用远端太丑的图片该功能暂时注释
-//                Glide.with(_mActivity).load(new File(getMipmapToUri(R.mipmap.default_avatar_icon))).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);
-                 Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).into(mAvatarIV);
+//                Glide.with(_mActivity).load(headPicUrl).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);//暂时不用远端太丑的图片该功能暂时注释
+                 Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }
