@@ -2769,6 +2769,10 @@ public interface ApiService2 {
     @POST("/frontier-trade-web/frontapi/checkout/user/delivery/update")
     Observable<HttpResponse<WalmartCheckoutBean>> deliveryUpdate(@Body Map<String, Object> options);
 
+    //选择指定时间
+    @POST("/frontier-trade-web/frontapi/checkout/user/specifylocation/update")
+    Observable<HttpResponse<WalmartCheckoutBean>> specifylocationUpdate(@Body Map<String, Object> options);
+
     //删除收货地址
     @POST("/crm-web/frontapi/myaddress/address/delete")
     Observable<AddAddressFromBean> addressDelete(@Body Map<String, Object> options);

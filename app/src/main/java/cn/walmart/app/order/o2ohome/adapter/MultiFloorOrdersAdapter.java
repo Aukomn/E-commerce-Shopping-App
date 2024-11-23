@@ -76,6 +76,17 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             helper.setBackgroundRes(R.id.tv_shop_type, R.mipmap.delivery_type_3_icon);
         }
         WalmartCheckoutBean.SpecifyLocation specifyLocation = item.getSpecifyLocation();
+        if(specifyLocation != null){
+            String placeCode = specifyLocation.getPlaceCode();
+            List<WalmartCheckoutBean.PlaceList> placeList = specifyLocation.getPlaceList();
+            if(placeCode != null && placeList != null && placeList.size() > 0){
+                for(WalmartCheckoutBean.PlaceList placeItem : placeList){
+                    if(placeCode.equals(placeItem.getCode())){
+                        helper.setText(R.id.tv_location_index, placeItem.getName());
+                    }
+                }
+            }
+        }
         helper.setText(R.id.tv_shop_name, item.getStoreName())
                 .setOnClickListener(R.id.tv_location_index, v -> {
                     TemporaryStoragePopup temporaryStoragePopup = new TemporaryStoragePopup(fragment.getContext(), fragment, specifyLocation);
