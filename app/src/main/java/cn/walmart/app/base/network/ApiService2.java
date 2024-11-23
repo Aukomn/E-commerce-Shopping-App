@@ -159,6 +159,7 @@ import cn.walmart.app.platform.home.bean.BirthdayBenefitsBean;
 import cn.walmart.app.platform.home.bean.CmsCouponBean;
 import cn.walmart.app.platform.home.bean.CmsGroupBean;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
+import cn.walmart.app.platform.home.bean.HomePopupADListBean;
 import cn.walmart.app.platform.home.bean.HomePromotionBean;
 import cn.walmart.app.platform.home.bean.HomepageStoreBean;
 import cn.walmart.app.platform.home.bean.HoverWindowBean;
@@ -2769,5 +2770,14 @@ public interface ApiService2 {
     @POST("/crm-web/frontapi/myaddress/address/delete")
     Observable<AddAddressFromBean> addressDelete(@Body Map<String, Object> options);
 
+    /**
+     * 获取首页广告弹窗列表
+     */
+    @GET("/search/ad/search")
+    Observable<ResultCode<HomePopupADListBean>> getHomePopupADList(
+            @Query("pageNo") int pageNo,
+            @Query("pageSize") int pageSize,
+            @Query("space") int space
+    );
 
 }

@@ -74,6 +74,7 @@ import cn.walmart.app.platform.home.bean.BackTopBean;
 import cn.walmart.app.platform.home.bean.BackgroundBean;
 import cn.walmart.app.platform.home.bean.BtnShowBean;
 import cn.walmart.app.platform.home.bean.DefaultColorBean;
+import cn.walmart.app.platform.home.bean.HomePopupADListBean;
 import cn.walmart.app.platform.home.bean.HomepageStoreBean;
 import cn.walmart.app.platform.home.bean.HoverWindowBean;
 import cn.walmart.app.platform.home.bean.LeftIcon;
@@ -826,25 +827,38 @@ public class PlatformHomeFragment extends BaseFragment {
 
     //首页广告
     private void getWidgetsInfo() {
-        if(closeApi){
-            return;
-        }
+
+        
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .homeGetGroupBannerList("HOME", "home_popup", "3")
+                .getHomePopupADList(1, 1, 204)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(widgetsList -> {
-                    if (widgetsList == null || widgetsList.getData() == null
-                            || widgetsList.getData().getHome_popup() == null ||
-                            widgetsList.getData().getHome_popup().size() == 0) {
+                    HomePopupADListBean.AdInfo adInfo = null;
+                    HomePopupADListBean.AdInfo.AdMaterial adMaterial = null;
+                    HomePopupADListBean.AdInfo.AdMaterial.MaterialContent.Picture picture = null;
+
+                    if (widgetsList != null&&widgetsList.getData() != null
+                            &&widgetsList.getData().getAdInfos() != null&&
+                            widgetsList.getData().getAdInfos().size() > 0){
+                        adInfo = widgetsList.getData().getAdInfos().get(0);
+                        if(adInfo.getAdMaterialList()!=null&&adInfo.getAdMaterialList().size()>0){
+                            adMaterial = adInfo.getAdMaterialList().get(0);
+                            if(adMaterial.getMaterialContent()!=null&&
+                                    adMaterial.getMaterialContent().getPicture()!=null){
+                                picture = adMaterial.getMaterialContent().getPicture();
+                            }
+                        }
+                    }
+                    if(null == picture||TextUtils.isEmpty(picture.getImg())){
                         return;
                     }
 
-                    UserCenterHomePageAdPager.DataBean.PERSIONALHOMEPAGEBean HomePopupBean = widgetsList.getData().getHome_popup().get(0);
-                    String imageUrl = HomePopupBean.getImageUrl();
-                    String linkUrl = HomePopupBean.getLinkUrl();
+                    HomePopupADListBean.AdInfo HomePopupBean = widgetsList.getData().getAdInfos().get(0);
+                    String imageUrl = picture.getImg();
+                    String linkUrl = picture.getLinkUrl();
 
                     ImagePopup adImagePopup = new ImagePopup(getContext());
                     adImagePopup.setImg(imageUrl, v -> {
