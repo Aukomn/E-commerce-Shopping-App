@@ -1,9 +1,11 @@
 package cn.walmart.app.base.activity;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.View;
 
 import androidx.annotation.CheckResult;
@@ -11,11 +13,16 @@ import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.alex.apps.lib.logcat.logcatDialog.LogFilter;
+import com.alex.apps.lib.logcat.logcatDialog.LogcatDialog;
 import com.trello.rxlifecycle3.LifecycleProvider;
 import com.trello.rxlifecycle3.LifecycleTransformer;
 import com.trello.rxlifecycle3.RxLifecycle;
 import com.trello.rxlifecycle3.android.ActivityEvent;
 import com.trello.rxlifecycle3.android.RxLifecycleAndroid;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import butterknife.ButterKnife;
 import butterknife.Unbinder;
@@ -116,6 +123,25 @@ public abstract class BaseActivity extends SupportActivity implements LifecycleP
         if (mUnbinder != null) {
             mUnbinder.unbind();
         }
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
+            showLogDialog(this);
+        }
+//        if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
+//            startActivity(new Intent(this, GoodsDetailActivity.class));
+//        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    public static void showLogDialog(Activity activity) {
+        List<LogFilter> logFilters = new ArrayList<>();
+        List<LogFilter> filterLog = new ArrayList<>();
+        logFilters.add(new LogFilter("网络", null, 'a').setContainTag("OkHttp").setMerge(false));
+        filterLog.add(new LogFilter("过滤", "Geetest_OneLogin", 'a'));
+        new LogcatDialog(activity, logFilters, filterLog).show();
     }
 
     @Override
