@@ -82,6 +82,7 @@
 
         </LinearLayout>
         <LinearLayout
+            android:id="@+id/ll_ZDDH"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
             android:gravity="center_vertical"
@@ -162,6 +163,7 @@
 
         </LinearLayout>
         <LinearLayout
+            android:id="@+id/ll_CanCleTime"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
             android:gravity="center_vertical"
@@ -242,6 +244,7 @@
 
         </LinearLayout>
         <LinearLayout
+            android:id="@+id/ll_QeshTime"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
             android:gravity="center_vertical"
