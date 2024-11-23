@@ -31,6 +31,8 @@
             android:layout_height="@dimen/dp_24"
             android:gravity="center"
             android:singleLine="true"
+            android:textSize="@dimen/sp_10"
+            android:textColor="#5C6163"
             tools:text="首页" />
     </LinearLayout>
 
@@ -52,10 +54,10 @@
 
     <ImageView
         android:id="@+id/iv_holder"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_centerInParent="true"
-        android:src="@mipmap/ic_roll_top"
+        android:src="@mipmap/ic_tab_home_scroll_top"
         android:visibility="gone"
         tools:visibility="visible" />
 
