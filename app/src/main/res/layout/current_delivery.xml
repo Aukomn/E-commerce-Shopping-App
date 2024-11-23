@@ -26,7 +26,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="当前配送至:"
-            android:textColor="#ff323638"
+            android:textColor="@color/color_323638"
             android:textSize="16sp" />
 
         <TextView
@@ -35,7 +35,8 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="4dp"
             android:text="众和壹家公寓"
-            android:textColor="#ff111314"
+            android:textStyle="bold"
+            android:textColor="@color/main_tv_color"
             android:textSize="16sp" />
 
     </LinearLayout>
@@ -52,7 +53,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="小柒"
-            android:textColor="#ff5c6163"
+            android:textColor="@color/color_5c6163"
             android:textSize="14sp" />
 
         <TextView
@@ -61,7 +62,7 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"
             android:text="186****5865"
-            android:textColor="#ff5c6163"
+            android:textColor="@color/color_5c6163"
             android:textSize="14sp" />
 
     </LinearLayout>
