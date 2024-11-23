@@ -2680,7 +2680,7 @@ public interface ApiService2 {
     );
 
     @POST("frontier-trade-web/frontapi/checkout/initorder/post")
-    Observable<ResultCode<WalmartCheckoutBean>> initordernew(
+    Observable<ResultCode<String>> initordernew(
             @Body Map<String, String> options
     );
 
