@@ -391,7 +391,17 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             try {
                 switch (requestCode) {
                     case EDIT_ADDRESS:
-                        loadShopList(1);
+                        if (data != null && data.getBoolean(AddressEditFragment.IS_DELETE_CURRENT_LOCATION, false)) {
+                            ShareInfo.getInstance().setCurrentAddressInfo(null);
+                            LocationManager.getInstance().fetchAddress(() -> {
+                                return ShopAddressSelectFragment.this;
+                            });
+                        } else {
+                            locate(false);
+                        }
+                        setDeliveryAddress(4);
+                        loadAddressList(false);
+
                         break;
                     case REQUEST_CODE_OPEN_GPS:
                         startLocation();
@@ -431,9 +441,6 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             if (isFirst && !hasAddressInfo()) {
                 no_permission.setVisibility(View.VISIBLE);
                 showNoAddressLocationPopup(false);
-            }
-            if (AccountHelper.getInstance().isLogin()) {
-                loadAddressList(false);
             }
         } else {
             no_permission.setVisibility(View.GONE);
@@ -663,7 +670,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     //加载完成
     private void onLoadFinish() {
         mLoadShop = true;
-        loadAddressList(false);
+//        loadAddressList(false);
         if (mLocationError == LocationManager.ERROR_NOT) {
             mOutside = !isInside(mLatLng.latitude, mLatLng.longitude);
             searchNear();

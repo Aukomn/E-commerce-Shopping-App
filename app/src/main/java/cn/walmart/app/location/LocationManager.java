@@ -384,10 +384,6 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
     //生成定位信息
     public void generateLocationAddressInfo() {
         ShareInfo info = ShareInfo.getInstance();
-        if (!info.isAutoLocation()) {
-            //已经选了选了定位,不能通过自动定位更改
-            return;
-        }
         LocationAddressInfo addressInfo = new LocationAddressInfo(true);
         addressInfo.address = getAddress();
         addressInfo.latLng = getLatLng();

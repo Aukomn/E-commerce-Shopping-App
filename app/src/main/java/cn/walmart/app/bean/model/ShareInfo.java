@@ -100,19 +100,6 @@ public class ShareInfo {
         return positioner;
     }
 
-    /**
-     * 是否是自动定位的地址
-     */
-    public boolean isAutoLocation() {
-        if (mAddressInfo != null) {
-            return false;
-        }
-        if (mLocationAddressInfo == null) {
-            return true;
-        }
-        return mLocationAddressInfo.autoLocation;
-    }
-
     //当前位置（涉及到传经纬度，优先用收货地址的经纬度，如果没有，选择当前定位经纬度）
     public LatLng getLatLng() {
         if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
@@ -254,8 +241,9 @@ public class ShareInfo {
     }
 
     public String getAddressId() {
-        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
-            return mAddressInfo.deliveryAddressInfo.id;
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null
+                && mAddressInfo.deliveryAddressInfo.receiverId != 0) {
+            return mAddressInfo.deliveryAddressInfo.receiverId + "";
         }
         return "";
     }
@@ -266,12 +254,13 @@ public class ShareInfo {
 
     public void setCurrentAddressInfo(CurrentAddressInfo addressInfo) {
         mAddressInfo = addressInfo;
-        mLocationAddressInfo = null;
     }
 
     public void setLocationAddressInfo(LocationAddressInfo locationAddressInfo) {
         mLocationAddressInfo = locationAddressInfo;
-        mAddressInfo = null;
+        if (!mLocationAddressInfo.autoLocation) {
+            mAddressInfo = null;
+        }
     }
 
     public void setAutoAddressBean(AutoAddressBean autoAddressBean) {
