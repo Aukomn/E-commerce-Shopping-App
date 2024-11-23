@@ -21,16 +21,21 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
+
+import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.HeatMapCoordinate;
 import cn.walmart.app.platform.home.bean.HeatMapDataBean;
 import cn.walmart.app.platform.home.bean.Link;
+import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.ListBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
+import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
+import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.WidgetsSkipHelper;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -65,9 +70,10 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         showChoice = data.getModuleListBean().getShowChoice();
         showYun = data.getModuleListBean().getShowYun();
         ReleasePageBean.ModuleListBean module = data.getModuleListBean();
-        final String bgimgUrl = urlSwitch(module.getTemplateVariable().getSrc());
+        TemplateVariableBean temp = module.getTemplateVariable();
+        final String bgimgUrl = urlSwitch(temp.getSrc());
 
-        List<String> listOfStrings = module.getTemplateVariable().getList();
+        List<String> listOfStrings = temp.getList();
         List<HeatMapDataBean> heatMapDataList = new ArrayList<>();
         if (!listOfStrings.isEmpty()) {
             for (String obj : listOfStrings) {
@@ -75,9 +81,27 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
                 heatMapDataList.add(bean);
             }
         }
-        //List<HeatMapDataBean> heatMapDataList = module.getTemplateVariable().getData();
+        LinearLayout llView = helper.getView(R.id.ly_nav);
+        if(!StringUtil.isEmpty(pageBgColor)) {
+            llView.setBackgroundColor(Color.parseColor(pageBgColor));
+        }
+
+        /*int bgMarginTop = Integer.parseInt(temp.getMarginTop());
+        int bgMarginBottom = Integer.parseInt(temp.getMarginBottom());
+        int bgMarginHor = Integer.parseInt(temp.getPageMargin());//左右边距
+        ViewGroup.MarginLayoutParams bgLayoutParams = (ViewGroup.MarginLayoutParams) llView.getLayoutParams();
+        if (bgMarginHor > 0){
+            bgLayoutParams.leftMargin = ScreenUtil.px2dp(bgMarginHor);
+            bgLayoutParams.rightMargin = ScreenUtil.px2dp(bgMarginHor);
+        }
+        if (bgMarginTop > 0){
+            bgLayoutParams.topMargin = ScreenUtil.px2dp(bgMarginTop);
+        }
+        if (bgMarginBottom > 0){
+            bgLayoutParams.bottomMargin = ScreenUtil.px2dp(bgMarginBottom);
+        }*/
+
         ImageView imageView = helper.getView(R.id.iv_bg);
-        //Glide.with(mFragment).load(bgimgUrl).into(imageView);
         int screenWidth = ScreenUtils.getScreenWidth();
         int itemWidth = screenWidth - ScreenUtils.dp2px(16);
         Glide.with(mFragment).asBitmap().load(bgimgUrl).into(new SimpleTarget<Bitmap>() {
@@ -91,9 +115,6 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
                     params.width = LinearLayout.LayoutParams.MATCH_PARENT;
                     params.height = itemWidth * height / width;
                     linearLayout.setLayoutParams(params);
-                    //Glide.with(mFragment).load(bgimgUrl).into(imageView);
-                    /*resource = zoomImg(resource, itemWidth- ScreenUtils.dp2px(16), params.height);
-                    imageView.setImageBitmap(resource);*/
                     ViewGroup.LayoutParams params2 =  imageView.getLayoutParams();
                     params2.width = LinearLayout.LayoutParams.MATCH_PARENT;
                     params2.height = itemWidth * height / width;
@@ -102,10 +123,6 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
                 }
             }
         });
-
-        if(!StringUtil.isEmpty(pageBgColor)) {
-            helper.setBackgroundColor(R.id.ly_nav, Color.parseColor(pageBgColor));
-        }
 
         imageView.setOnTouchListener(new View.OnTouchListener() {
             @Override
@@ -180,10 +197,11 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         for(HeatMapCoordinate heatMapCoordinate : heatMapCoordinatesList){
             if((heatMapCoordinate.getX2() >= dstX && dstX >= heatMapCoordinate.getX1())&&(heatMapCoordinate.getY2() >= dstY && dstY >= heatMapCoordinate.getY1())) {
                 WidgetsSkipHelper widgetsSkipHelper = new WidgetsSkipHelper(mFragment);
-                /*Link link = heatMapCoordinate.getLink();
-                link.setShowChoice(showChoice);
+                LinkBean link = heatMapCoordinate.getLink();
+                /*link.setShowChoice(showChoice);
                 link.setShowYun(showYun);
                 widgetsSkipHelper.skipFragment(link);*/
+                LinkDataUtil.setLinkClick(mFragment,link);
             }
         }
 

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:paddingRight="@dimen/dp_12"
+    android:paddingLeft="12dp"
+    android:orientation="vertical">
+    <LinearLayout
+        android:id="@+id/ll_itemOnclick"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+        <CheckBox
+            android:id="@+id/checkbox_shop"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/select_check_btn"
+            android:button="@null"
+            android:enabled="false" />
+        <LinearLayout
+            android:id="@+id/ly_order_item"
+            android:layout_width="match_parent"
+            android:layout_marginLeft="9dp"
+            android:layout_height="76dp"
+            android:orientation="horizontal">
+
+            <RelativeLayout
+                android:layout_width="76dp"
+                android:layout_height="wrap_content">
+                <cn.walmart.app.widget.RatioImageView
+                    android:id="@+id/iv_picture_shop"
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:scaleType="fitCenter"
+                    app:riv_ratio="0"
+                    tools:src="@drawable/image_placeholder" />
+                <TextView
+                    android:id="@+id/tv_shopstatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dp_25"
+                    android:layout_marginLeft="@dimen/dp_8"
+                    android:layout_marginRight="8dp"
+                    android:gravity="center"
+                    android:textSize="@dimen/dp_12"
+                    android:textColor="@color/white"
+                    android:text="补货中"
+                    android:background="@drawable/buhuo_zhuantai_bg"
+                    android:layout_centerInParent="true"/>
+            </RelativeLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingLeft="8dp"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tv_title_shop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textColor="@color/color_111314"
+                    android:textSize="14sp"
+                    tools:text="雅戈尔男士man年轻帅气的北欧风格西装服饰" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_price_shop"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#ED220B"
+                        android:layout_weight="1"
+                        android:textSize="16dp"
+                        android:textStyle="bold"
+                        tools:text="￥ 0.00" />
+
+                    <TextView
+                        android:id="@+id/tv_count_shop"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/color_111314"
+                        android:textSize="@dimen/sp_13"
+                        tools:text="x1" />
+
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="@dimen/dp_12"
+        android:layout_marginBottom="@dimen/dp_12"
+        android:background="#E3E5E6"/>
+
+
+
+
+</LinearLayout>

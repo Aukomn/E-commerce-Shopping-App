@@ -502,12 +502,12 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     List<WalmartCheckoutBean.PlaceList> placeList = specifyLocation.getPlaceList();
                     List<WalmartCheckoutBean.ScopeList> scopeList = specifyLocation.getScopeList();
                     for (WalmartCheckoutBean.PlaceList placeItem : placeList){
-                        if(placeItem.getChecked() == 0){
+                        if(placeItem.getChecked() == 1){
                             checkPlaceItem = placeItem;
                         }
                     }
                     for (WalmartCheckoutBean.ScopeList scopeItem : scopeList){
-                        if(scopeItem.getChecked() == 0){
+                        if(scopeItem.getChecked() == 1){
                             checkScopeItem = scopeItem;
                         }
                     }
@@ -1882,10 +1882,13 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         options.put("sessionId", sessionId);
         options.put("placeCode", checkPlaceItem.getCode());
         options.put("scopeCode", checkScopeItem.getCode());
-        options.put("enable", "1".equals(checkScopeItem.getCode()));
+        options.put("enable", true);
         options.put("activityPlatform", 1);
-        options.put("businessType", 10);//快速购买
-        //options.put("businessType", 1);//普通购物车结算
+        if(checkoutInfo != null){
+            options.put("businessType", 1);//普通购物车结算
+        } else {
+            options.put("businessType", 10);//快速购买
+        }
         HttpObserver<WalmartCheckoutBean> httpObserver = new HttpObserver<WalmartCheckoutBean>(_mActivity) {
             @Override
             public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
@@ -1908,7 +1911,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         //设置网络请求错误不提示toast
         httpObserver.setToastErro(false);
         RetrofitClient.getInstance().getNewApiService()
-                .deliveryUpdate(options)
+                .specifylocationUpdate(options)
                 .compose(HttpSchedulers.applySchedulers())
                 .subscribe(httpObserver);
     }

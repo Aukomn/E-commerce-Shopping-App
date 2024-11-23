@@ -377,6 +377,8 @@ public class MainFragment extends BaseFragment {
             if (isShowScrollTop){
                 if (!StringUtil.isEmpty(backTopIcon)) {
                     Glide.with(getContext()).load(backTopIcon).into(iv_holder);
+                }else {
+                    Glide.with(getContext()).load(R.mipmap.ic_tab_home_scroll_top).into(iv_holder);
                 }
             }else {
                 Glide.with(getContext()).load(R.mipmap.ic_tab_home_active).into(iv_holder);
