@@ -1,5 +1,6 @@
 package cn.walmart.app.platform.cart.bean;
 
+import java.io.Serializable;
 import java.util.List;
 
 public class NewCartBean {
@@ -24,7 +25,7 @@ public class NewCartBean {
     private List<CartStoreListBean> cartStoreList;
     private List<?> invalidCartStoreList;
     private List<?> invalidItemList;
-    private List<?> hermesList;
+    private List<HermesBean> hermesList;
 
     public Object getRefId() {
         return refId;
@@ -90,11 +91,138 @@ public class NewCartBean {
         this.invalidItemList = invalidItemList;
     }
 
-    public List<?> getHermesList() {
+    public List<HermesBean> getHermesList() {
         return hermesList;
     }
+public static class HermesBean implements Serializable {
+    /**
+     * hermesId : 9020017034940800001
+     * type : 1000
+     * subType : 1003
+     * tagName : 满减
+     * tagDesc : 每满50元减11元,可享22次
+     * satisfy : true
+     * satisfyLimit : true
+     * tips : 已达活动上限，可立减22元
+     * hasGift : 0
+     * hasExchange : 0
+     * storeMpIds : [2411130000008590,2411130000008795]
+     */
 
-    public void setHermesList(List<?> hermesList) {
+    public String hermesId;
+    public int type;
+    public int subType;
+    public String tagName;
+    public String tagDesc;
+    public boolean satisfy;
+    public boolean satisfyLimit;
+    public String tips;
+    public int hasGift;
+    public int hasExchange;
+    public List<Long> storeMpIds;
+
+    public String getHermesId() {
+        return hermesId;
+    }
+
+    public void setHermesId(String hermesId) {
+        this.hermesId = hermesId;
+    }
+
+    public int getType() {
+        return type;
+    }
+
+    public void setType(int type) {
+        this.type = type;
+    }
+
+    public int getSubType() {
+        return subType;
+    }
+
+    public void setSubType(int subType) {
+        this.subType = subType;
+    }
+
+    public String getTagName() {
+        return tagName;
+    }
+
+    public void setTagName(String tagName) {
+        this.tagName = tagName;
+    }
+
+    public String getTagDesc() {
+        return tagDesc;
+    }
+
+    public void setTagDesc(String tagDesc) {
+        this.tagDesc = tagDesc;
+    }
+
+    public boolean isSatisfy() {
+        return satisfy;
+    }
+
+    public void setSatisfy(boolean satisfy) {
+        this.satisfy = satisfy;
+    }
+
+    public boolean isSatisfyLimit() {
+        return satisfyLimit;
+    }
+
+    public void setSatisfyLimit(boolean satisfyLimit) {
+        this.satisfyLimit = satisfyLimit;
+    }
+
+    public String getTips() {
+        return tips;
+    }
+
+    public void setTips(String tips) {
+        this.tips = tips;
+    }
+
+    public int getHasGift() {
+        return hasGift;
+    }
+
+    public void setHasGift(int hasGift) {
+        this.hasGift = hasGift;
+    }
+
+    public int getHasExchange() {
+        return hasExchange;
+    }
+
+    public void setHasExchange(int hasExchange) {
+        this.hasExchange = hasExchange;
+    }
+
+    public List<Long> getStoreMpIds() {
+        return storeMpIds;
+    }
+
+    public void setStoreMpIds(List<Long> storeMpIds) {
+        this.storeMpIds = storeMpIds;
+    }
+//    {
+//        "hermesId": "9020017034940800001",
+//            "type": 1000,
+//            "subType": 1003,
+//            "tagName": "满减",
+//            "tagDesc": "每满50元减11元,可享22次",
+//            "satisfy": true,
+//            "satisfyLimit": true,
+//            "tips": "已达活动上限，可立减22元",
+//            "hasGift": 0,
+//            "hasExchange": 0,
+//            "storeMpIds": [2411130000008590, 2411130000008795]
+//    }
+}
+    public void setHermesList(List<HermesBean> hermesList) {
         this.hermesList = hermesList;
     }
 
@@ -388,7 +516,7 @@ public class NewCartBean {
         private Object refId;
         private Object liveId;
         private int deliveryType;
-        private Object deliverDesc;
+        private String deliveryDesc;
         private int freight;
         private Object freightDesc;
         private Object freightCategoryList;
@@ -501,12 +629,12 @@ public class NewCartBean {
             this.deliveryType = deliveryType;
         }
 
-        public Object getDeliverDesc() {
-            return deliverDesc;
+        public String getDeliveryDesc() {
+            return deliveryDesc;
         }
 
-        public void setDeliverDesc(Object deliverDesc) {
-            this.deliverDesc = deliverDesc;
+        public void setDeliveryDesc(String deliveryDesc) {
+            this.deliveryDesc = deliveryDesc;
         }
 
         public int getFreight() {
@@ -747,7 +875,7 @@ public class NewCartBean {
                 private Object bondedWarehouseName;
                 private List<?> combinationGroupList;
                 private List<?> singleDiscountTagList;
-                private List<?> optionalDeliveryTypeList;
+                private List<OptionalDeliveryTypeListBean> optionalDeliveryTypeList;
 
                 public String getItemId() {
                     return itemId;
@@ -1157,12 +1285,57 @@ public class NewCartBean {
                     this.singleDiscountTagList = singleDiscountTagList;
                 }
 
-                public List<?> getOptionalDeliveryTypeList() {
+                public List<OptionalDeliveryTypeListBean> getOptionalDeliveryTypeList() {
                     return optionalDeliveryTypeList;
                 }
 
-                public void setOptionalDeliveryTypeList(List<?> optionalDeliveryTypeList) {
+                public void setOptionalDeliveryTypeList(List<OptionalDeliveryTypeListBean> optionalDeliveryTypeList) {
                     this.optionalDeliveryTypeList = optionalDeliveryTypeList;
+                }
+
+                public class OptionalDeliveryTypeListBean {
+                    //    {
+//        "deliveryType": 3,
+//            "storeMpId": 2411130000008975,
+//            "deliveryDesc": "预计最快明天送达",
+//            "deliveryName": "全城配"
+//    }
+                    private int deliveryType;
+                    private long storeMpId;
+                    private String deliveryDesc;
+                    private String deliveryName;
+
+                    public int getDeliveryType() {
+                        return deliveryType;
+                    }
+
+                    public void setDeliveryType(int deliveryType) {
+                        this.deliveryType = deliveryType;
+                    }
+
+                    public long getStoreMpId() {
+                        return storeMpId;
+                    }
+
+                    public void setStoreMpId(long storeMpId) {
+                        this.storeMpId = storeMpId;
+                    }
+
+                    public String getDeliveryDesc() {
+                        return deliveryDesc;
+                    }
+
+                    public void setDeliveryDesc(String deliveryDesc) {
+                        this.deliveryDesc = deliveryDesc;
+                    }
+
+                    public String getDeliveryName() {
+                        return deliveryName;
+                    }
+
+                    public void setDeliveryName(String deliveryName) {
+                        this.deliveryName = deliveryName;
+                    }
                 }
             }
         }

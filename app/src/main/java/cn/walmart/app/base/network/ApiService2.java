@@ -1094,7 +1094,6 @@ public interface ApiService2 {
     );    // 切换配送方式Q
 
     @Headers({"Content-Type:application/json;charset=UTF-8", "Accept:application/json"})
-
     @POST("/frontier-trade-web/frontapi/cart/change/deliveryType/update")
     Observable<Result2> changeDeliveryTypeUpdate(
             @Body Map<String, Object> options
