@@ -100,6 +100,19 @@ public class ShareInfo {
         return positioner;
     }
 
+    /**
+     * 是否是自动定位的地址
+     */
+    public boolean isAutoLocation() {
+        if (mAddressInfo != null) {
+            return false;
+        }
+        if (mLocationAddressInfo == null) {
+            return true;
+        }
+        return mLocationAddressInfo.autoLocation;
+    }
+
     //当前位置（涉及到传经纬度，优先用收货地址的经纬度，如果没有，选择当前定位经纬度）
     public LatLng getLatLng() {
         if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {

@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -170,6 +171,15 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     @BindView(R.id.tv_shipping_address)
     TextView tv_shipping_address;
+    /** 配送信息布局 */
+    @BindView(R.id.ll_delivery_info)
+    LinearLayout ll_delivery_info;
+    /** 配送姓名 */
+    @BindView(R.id.tv_address_name)
+    TextView tv_address_name;
+    /** 配送手机号 */
+    @BindView(R.id.tv_address_mobile)
+    TextView tv_address_mobile;
 
     @BindView(R.id.ll_harvest_address)
     LinearLayout ll_harvest_address;
@@ -272,7 +282,9 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             public void onSelectAddress(PoiInfo info) {
                 LatLonPoint point = info.poiItem.getLatLonPoint();
                 generateLocationAddress(new LatLng(point.getLatitude(), point
-                        .getLongitude()), info.getProvinceName(), info.getProvinceCode(), info.getCityName(), info.getCityCode(), info.getAdName(), info.getAdCode(), info.poiItem.getTitle());
+                                .getLongitude()), info.getProvinceName(), info.getProvinceCode(),
+                        info.getCityName(), info.getCityCode(), info.getAdName(), info.getAdCode(),
+                        info.poiItem.getTitle(), 1);
                 pop();
             }
         });
@@ -306,17 +318,35 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                 PoiInfo info = (PoiInfo) locationListItemAdapter.getData().get(i);
                 LatLonPoint point = info.poiItem.getLatLonPoint();
-                generateLocationAddress(new LatLng(point.getLatitude(), point.getLongitude()), info.getProvinceName(), info.getProvinceCode(), info.getCityName()
-                        , info.getCityCode(), info.getAdName(), info.getAdCode(), info.poiItem.getTitle());
+                generateLocationAddress(new LatLng(point.getLatitude(), point.getLongitude()),
+                        info.getProvinceName(), info.getProvinceCode(), info.getCityName()
+                        , info.getCityCode(), info.getAdName(), info.getAdCode(), info.poiItem.getTitle(), 2);
                 pop();
             }
         });
 
         mAdapter = new ShopAddressSelectAdapter(getContext());
         //mListView.setAdapter(mAdapter);
-        tv_shipping_address.setText(ShareInfo.getInstance().getAddress());
+        setDeliveryAddress(1);
 //        locate();
         loadAddressList(true);
+    }
+
+    private void setDeliveryAddress(int source) {
+        CurrentAddressInfo addressInfo = ShareInfo.getInstance().getAddressInfo();
+        if (addressInfo != null && addressInfo.deliveryAddressInfo != null) {
+            ll_delivery_info.setVisibility(View.VISIBLE);
+            tv_address_name.setText(addressInfo.deliveryAddressInfo.userName);
+            String phoneNumber = addressInfo.deliveryAddressInfo.mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+            tv_address_mobile.setText(phoneNumber);
+        } else {
+            ll_delivery_info.setVisibility(View.GONE);
+        }
+        String address = ShareInfo.getInstance().getAddress();
+        if (!TextUtils.isEmpty(address)) {
+            ll_current_address.setVisibility(View.VISIBLE);
+            tv_shipping_address.setText(address);
+        }
     }
 
     private BaseQuickAdapter.OnItemChildClickListener getOnItemChildClickListener() {
@@ -402,7 +432,9 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 no_permission.setVisibility(View.VISIBLE);
                 showNoAddressLocationPopup(false);
             }
-            loadAddressList(false);
+            if (AccountHelper.getInstance().isLogin()) {
+                loadAddressList(false);
+            }
         } else {
             no_permission.setVisibility(View.GONE);
             startLocation();
@@ -576,7 +608,8 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         }
         if (!StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
             ll_current_address.setVisibility(View.VISIBLE);
-            tv_shipping_address.setText(ShareInfo.getInstance().getAddress());
+//            tv_shipping_address.setText(ShareInfo.getInstance().getAddress());
+            setDeliveryAddress(2);
         }
     }
 
@@ -639,9 +672,10 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     //加载地址列表
     private void loadAddressList(boolean isFirst) {
-        if (!AccountHelper.getInstance().isLogin())
+        if (!AccountHelper.getInstance().isLogin()) {
+            locate(false);
             return;
-
+        }
         Double latitude = null;
         Double longitude = null;
         if (mLatLng != null) {
@@ -724,7 +758,8 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 locationListItemAdapter.setNewData(mPoiInfos);
                 if (!StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
                     ll_current_address.setVisibility(View.VISIBLE);
-                    tv_shipping_address.setText(ShareInfo.getInstance().getAddress());
+//                    tv_shipping_address.setText(ShareInfo.getInstance().getAddress());
+                    setDeliveryAddress(3);
                 }
                 if (!StringUtil.isEmpty(ShareInfo.getInstance().getSelectCity())) {
                     city_name.setText(ShareInfo.getInstance().getSelectCity());
@@ -768,11 +803,11 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     //生成定位地址信息
     private void generateLocationAddress(LatLng latLng, String provinceName, String provinceCode,
-                                         String cityName, String cityCode, String areaName, String areaCode, String address) {
+                                         String cityName, String cityCode, String areaName, String areaCode, String address, int source) {
 
         mAlreadySelectAddress = true;
         ShareInfo info = ShareInfo.getInstance();
-        LocationAddressInfo addressInfo = new LocationAddressInfo();
+        LocationAddressInfo addressInfo = new LocationAddressInfo(false);
         addressInfo.provinceName = provinceName;
         addressInfo.provinceCode = provinceCode;
         addressInfo.cityName = cityName;
@@ -978,7 +1013,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 case 0: {
                     ShopAddressSelectLocationItem item = (ShopAddressSelectLocationItem) view;
                     if (item.isSelectEnable()) {
-                        generateLocationAddress(mLatLng, provinceName, provinceCode, cityName, cityCode, areaName, areaCode, mAddress);
+                        generateLocationAddress(mLatLng, provinceName, provinceCode, cityName, cityCode, areaName, areaCode, mAddress, 3);
                         pop();
                     } else if (item.isOutside()) {
                         ToastUtil.alert(getContext(), "该地址附近暂无服务门店，请重新选择!");
@@ -995,7 +1030,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                         }
                     }
                     generateLocationAddress(new LatLng(info.getLatitude(), info.getLongitude()), info.getProvinceName(), info.getProvinceCode(), info.getCityName(), info.getCityCode(),
-                            info.getRegionName(), info.getRegionCode(), detail);
+                            info.getRegionName(), info.getRegionCode(), detail, 4);
                     pop();
                 }
                 break;
@@ -1007,7 +1042,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 //                    }
                     LatLonPoint point = info.poiItem.getLatLonPoint();
                     generateLocationAddress(new LatLng(point.getLatitude(), point.getLongitude()), info.getProvinceName(), info.getProvinceCode(), info.getCityName(), info.getCityCode(),
-                            info.getAdName(), info.getAdCode(), info.poiItem.getTitle());
+                            info.getAdName(), info.getAdCode(), info.poiItem.getTitle(), 5);
                     pop();
                     //back();
                 }
