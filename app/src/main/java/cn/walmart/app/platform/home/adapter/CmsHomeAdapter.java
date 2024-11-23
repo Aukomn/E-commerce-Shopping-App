@@ -82,13 +82,19 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
 
     VideoProvider videoProvider;
 
-    public static final int ITEM_BANNER = 1;// banner
     public static final int ITEM_FUNC_BANNER = 2;// 功能导航
+    public static final int ITEM_HEAT_MAP = 19;//热图区
+    public static final int ITEM_TABS = 21;//页签
+    public static final int ITEM_COUPON = 29;//优惠券
+    public static final int ITEM_GOODS_R1C2 = 31;//一行两列
+    //未分页的情况，单独处理下(固定数量)
+    public static final int ITEM_GOODS_R1C2_FIX_NUM = 41;//一行两列
+
+    public static final int ITEM_BANNER = 1;// banner
     public static final int ITEM_BULLETIN = 3;// 跑马灯消息
     public static final int ITEM_TITLE = 4;// 标题挂件
     public static final int ITEM_VIDEO = 5;//视频
     public static final int ITEM_MULTI_PIC = 6;//单列多图
-
     //魔方
     public static final int ITEM_CDATA_0 = 7;
     public static final int ITEM_CDATA_1 = 8;
@@ -101,23 +107,17 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     public static final int ITEM_CDATA_8 = 15;
     public static final int ITEM_CDATA_9 = 16;
     public static final int ITEM_CDATA_10 = 17;
-
     public static final int ITEM_SLIDE_SHOW = 18;//单行多图
-    public static final int ITEM_HEAT_MAP = 19;//热图区
     public static final int ITEM_GOODS_R1C3 = 20;//一行三列商品
-    public static final int ITEM_TABS = 21;//页签
     public static final int SINGLE_ROLLING_SHOP = 22;//单行滚动店铺
     public static final int RECTANGLE_SHOP = 23;//矩形店铺
     public static final int SHOP_LIST = 24;//店铺列表
     public static final int COUNT_DOWN = 25;//倒计时挂件
-
     public static final int SINGLE_ROLLING_GOODS = 26;//单行滚动商品
     public static final int SINGLE_LARGE = 27;//单行大图
     public static final int LIAN_SHENG_GROUP_PAGING = 47;//联盛团分页
     public static final int SINGLE_SMALL = 28;//单行小图
-    public static final int ITEM_COUPON = 29;//优惠券
     public static final int LIAN_SHENG_GROUP = 30;//联盛团
-    public static final int ITEM_GOODS_R1C2 = 31;//一行两列
     public static final int SEC_KILL = 32;//秒杀
     public static final int  NAV_SEARCH_1 = 33;//搜索框样式1
     public static final int  NAV_SEARCH_2 = 34;//搜索框样式2
@@ -126,9 +126,6 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     public static final int  NEAR_SHOPS = 37;//附近商店
     public static final int  RICH_TEXT = 38;//富文本
     public static final int  DEFAULT_TYPE = 39;//默认type，防止出现未定义的type，出现闪退
-
-    //未分页的情况，单独处理下(固定数量)
-    public static final int ITEM_GOODS_R1C2_FIX_NUM = 41;//一行两列
     public static final int ITEM_GOODS_R1C3_FIX_NUM = 42;//一行三列商品
     public static final int SINGLE_LARGE_FIX_NUM = 43;//单行大图
     public static final int SINGLE_SMALL_FIX_NUM = 44;//单行小图
@@ -243,30 +240,38 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
 
     @Override
     public void registerItemProvider() {
-        //首页banner
-        mProviderDelegate.registerProvider(new BannerProvider(mFragment));
-        //跑马灯消息
-        mProviderDelegate.registerProvider(new BulletinProvider(mFragment));
         //功能导航
         //mProviderDelegate.registerProvider(new FuncBannerProvider(mFragment));
         mProviderDelegate.registerProvider(new MainNavigationProvider(mFragment));
         //热图
         mProviderDelegate.registerProvider(new HeatMapProvider(mFragment));
+        //页签
+        widgetsTabsProvider = new WidgetsTabsProvider(mFragment,this);
+        mProviderDelegate.registerProvider(widgetsTabsProvider);
+        //一行两列
+        twoColumnsPagingProvider = new TwoColumnsPagingProvider(mFragment);
+        mProviderDelegate.registerProvider(twoColumnsPagingProvider);
+        //一行三列
+        threeColumnsPagingProvider = new ThreeColumnsPagingProvider(mFragment);
+        mProviderDelegate.registerProvider(threeColumnsPagingProvider);
+        //优惠劵
+        mProviderDelegate.registerProvider(new CouponProvider(mFragment));
+        //辅助空白
+        mProviderDelegate.registerProvider(new BlankSpaceProvider(mFragment));
+
+        //首页banner
+        mProviderDelegate.registerProvider(new BannerProvider(mFragment));
+        //跑马灯消息
+//        mProviderDelegate.registerProvider(new BulletinProvider(mFragment));
         //单列多图
         mProviderDelegate.registerProvider(new MultiPicProvider(mFragment));
         //标题挂件---更多》》
         mProviderDelegate.registerProvider(new TitleProvider(mFragment));
         //视频
-        videoProvider = new VideoProvider();
-        mProviderDelegate.registerProvider(videoProvider);
-        //页签
-        widgetsTabsProvider = new WidgetsTabsProvider(mFragment,this);
-        mProviderDelegate.registerProvider(widgetsTabsProvider);
+//        videoProvider = new VideoProvider();
+//        mProviderDelegate.registerProvider(videoProvider);
         //单行多图
         mProviderDelegate.registerProvider(new SlideProvider(mFragment));
-        //一行三列
-        threeColumnsPagingProvider = new ThreeColumnsPagingProvider(mFragment);
-        mProviderDelegate.registerProvider(threeColumnsPagingProvider);
         //魔方0
         mProviderDelegate.registerProvider(new Cdata0Provider(mFragment));
         //魔方1
@@ -305,18 +310,13 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         singleLargePagingProvider = new SingleLargePagingProvider(mFragment);
         mProviderDelegate.registerProvider(singleLargePagingProvider);
         //连胜团（分页）
-        lianShengGroupPagingProvider = new LianShengGroupPagingProvider(mFragment);
-        mProviderDelegate.registerProvider(lianShengGroupPagingProvider);
+//        lianShengGroupPagingProvider = new LianShengGroupPagingProvider(mFragment);
+//        mProviderDelegate.registerProvider(lianShengGroupPagingProvider);
         //单行小图
         singleSmallPagingProvider = new SingleSmallPagingProvider(mFragment);
         mProviderDelegate.registerProvider(singleSmallPagingProvider);
-        //优惠劵
-        mProviderDelegate.registerProvider(new CouponProvider(mFragment));
         //联盛团
-        mProviderDelegate.registerProvider(new LianShengGroupProvider(mFragment));
-        //一行两列
-        twoColumnsPagingProvider = new TwoColumnsPagingProvider(mFragment);
-        mProviderDelegate.registerProvider(twoColumnsPagingProvider);
+//        mProviderDelegate.registerProvider(new LianShengGroupProvider(mFragment));
         //秒杀
         mProviderDelegate.registerProvider(new SecKillProvider(mFragment));
         //搜索框样式1
@@ -325,8 +325,6 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         mProviderDelegate.registerProvider(new NavSearchProviderStyle2(mFragment));
         //店铺轮播
         mProviderDelegate.registerProvider(new ShopBannerProvider(mFragment));
-        //辅助空白
-        mProviderDelegate.registerProvider(new BlankSpaceProvider(mFragment));
         //附近推荐
         nearbyShopsPagingProvider = new NearbyShopsPagingProvider(mFragment,this);
         mProviderDelegate.registerProvider(nearbyShopsPagingProvider);
@@ -334,7 +332,6 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         mProviderDelegate.registerProvider(new RichTextProvider(mFragment));
         //默认类型
         mProviderDelegate.registerProvider(new DefaultProvider());
-
         //一行两列未分页
         mProviderDelegate.registerProvider(new TwoColumnsProvider(mFragment));
         //一行三列未分页

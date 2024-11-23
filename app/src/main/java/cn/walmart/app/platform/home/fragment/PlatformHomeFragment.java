@@ -1189,17 +1189,15 @@ public class PlatformHomeFragment extends BaseFragment {
 
         //检测一下是否是团长，挂件分享赚要用到
         getCheckCaptain();
-        Map<String, Object> map = new HashMap<>();
-        LatLng latLng = ShareInfo.getInstance().getLatLng();
-//        double longitude = 0;
-//        double latitude = 0;
+        //默认深圳北站
         double longitude = 114.0295;
         double latitude = 22.609875;
+        String areaCode = "440309";
+        LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng != null) {
             longitude = latLng.longitude;
             latitude = latLng.latitude;
         }
-        String areaCode = "440309";
         if(!StringUtil.isEmpty(SysGlobal.getAreaCode())){
             areaCode = SysGlobal.getAreaCode();
         }
@@ -1248,13 +1246,15 @@ public class PlatformHomeFragment extends BaseFragment {
      * @return
      */
     private List<PlatformPageMultiItem> transformDataForProvider(ReleasePageBean releasePageBean) {
-        String bgColor = releasePageBean.getBgColor();
-        //pageBgColor = bgColor;
         pageBgColor = "#F3F5F6";
+        String bgColor = releasePageBean.getBgColor();
+        if (bgColor != null && !bgColor.isEmpty()){
+            pageBgColor = bgColor;
+        }
         final List<PlatformPageMultiItem> multiItems = new ArrayList<>();
         itemIds.clear();
 
-        if (releasePageBean != null && releasePageBean.getModuleList().size() != 0) {
+        if (releasePageBean.getModuleList().size() != 0) {
             lastCmsType = releasePageBean.getModuleList().get(releasePageBean.getModuleList().size() - 1).getTemplateCode();
             long id = releasePageBean.getModuleList().get(releasePageBean.getModuleList().size() - 1).getId();
             for (ReleasePageBean.ModuleListBean module : releasePageBean.getModuleList()) {
@@ -1264,14 +1264,46 @@ public class PlatformHomeFragment extends BaseFragment {
                 itemIds.add(module.getId());
                 final String widgets_type = module.getTemplateCode();
                 Log.v("accv2", "widgets_type==" + widgets_type);
-                if ("slider".equals(widgets_type)) { // banner
+                //功能导航(金刚区)img-text-nav, 橱窗组件 showcase, 商品推荐组件 goods-recommend, 商品模块组件 goods, 商品分栏组件 tabs, 热区图组件 img-map, 优惠券组件 coupon
+                if ("img-text-nav".equals(widgets_type)) {// 功能导航
+                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_FUNC_BANNER, module));
+                } else if ("tabs".equals(widgets_type)) {//页签
+                    PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_TABS, module);
+                    if (id == module.getId()) {
+                        platformPageMultiItem.setIsLastWidgets(true);
+                        lastCmsTypeNum = CmsHomeAdapter.ITEM_TABS;
+                    }
+                    multiItems.add(platformPageMultiItem);
+                    tabTVB = module.getTemplateVariable();
+                } else if ("goods".equals(widgets_type)) {//商品模块组件 一行两列商品
+                    PlatformPageMultiItem platformPageMultiItem;
+                    if (id == module.getId()) {
+                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2, module);
+                        platformPageMultiItem.setIsLastWidgets(true);
+                        lastCmsTypeNum = CmsHomeAdapter.ITEM_GOODS_R1C2;
+                    } else {
+                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2_FIX_NUM, module);
+                        platformPageMultiItem.setIsLastWidgets(false);
+                    }
+                    multiItems.add(platformPageMultiItem);
+                }else if("img-map".equals(widgets_type)){//热区图组件
+                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
+                }else if("showcase-map".equals(widgets_type)){//橱窗组件
+                    final int type = module.getTemplateVariable().getLayout();
+                    Log.v("acc22", "type==" + type);
+                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_CDATA_0 + type, module));
+                }else if("goods-recommend".equals(widgets_type)){//商品推荐组件
+
+                }else if("coupon".equals(widgets_type)){//优惠券组件
+                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_COUPON, module));
+                }
+
+                /*else if ("slider".equals(widgets_type)) { // banner
                     if (module.getTemplateVariable().getPictureList() != null
                             && module.getTemplateVariable().getPictureList().size() != 0
                             && !"".equals(module.getTemplateVariable().getPictureList().get(0).getSrc())) {
                         multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_BANNER, module));
                     }
-                } else if ("img-text-nav".equals(widgets_type)) {// 功能导航
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_FUNC_BANNER, module));
                 } else if ("bulletin".equals(widgets_type)) {// 跑马灯消息
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_BULLETIN, module));
                 } else if ("title".equals(widgets_type)) {// 标题挂件
@@ -1288,11 +1320,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_CDATA_0 + type, module));
                 } else if ("slide-show".equals(widgets_type)) {//单行多图
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_SLIDE_SHOW, module));
-                } else if ("img-map".equals(widgets_type)) {//热图
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
                 } else if ("goods-r1c3".equals(widgets_type)) {//一行三列商品
                     PlatformPageMultiItem platformPageMultiItem;
-                    if (/*"goods-r1c3".equals(lastCmsType)*/id == module.getId()) {
+                    if (*//*"goods-r1c3".equals(lastCmsType)*//*id == module.getId()) {
                         platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C3, module);
                         platformPageMultiItem.setIsLastWidgets(true);
                         lastCmsTypeNum = CmsHomeAdapter.ITEM_GOODS_R1C3;
@@ -1301,19 +1331,11 @@ public class PlatformHomeFragment extends BaseFragment {
                         platformPageMultiItem.setIsLastWidgets(false);
                     }
                     multiItems.add(platformPageMultiItem);
-                } else if ("tabs".equals(widgets_type)) {//页签
-                    PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_TABS, module);
-                    if (/*"tabs".equals(lastCmsType)*/id == module.getId()) {
-                        platformPageMultiItem.setIsLastWidgets(true);
-                        lastCmsTypeNum = CmsHomeAdapter.ITEM_TABS;
-                    }
-                    multiItems.add(platformPageMultiItem);
-                    tabTVB = module.getTemplateVariable();
-                } else if ("shop-r1cn".equals(widgets_type)) {//单行滚动店铺
+                }  else if ("shop-r1cn".equals(widgets_type)) {//单行滚动店铺
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.SINGLE_ROLLING_SHOP, module));
                 } else if ("shop-r1c2".equals(widgets_type)) {//矩形店铺
                     PlatformPageMultiItem platformPageMultiItem;
-                    if (/*"shop-r1c2".equals(lastCmsType)*/id == module.getId()) {
+                    if (*//*"shop-r1c2".equals(lastCmsType)*//*id == module.getId()) {
                         platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.RECTANGLE_SHOP, module);
                         platformPageMultiItem.setIsLastWidgets(true);
                         lastCmsTypeNum = CmsHomeAdapter.RECTANGLE_SHOP;
@@ -1324,7 +1346,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     multiItems.add(platformPageMultiItem);
                 } else if ("shop-r1c1s".equals(widgets_type)) {//店铺列表
                     PlatformPageMultiItem platformPageMultiItem;
-                    if (/*"shop-r1c1s".equals(lastCmsType)*/id == module.getId()) {
+                    if (*//*"shop-r1c1s".equals(lastCmsType)*//*id == module.getId()) {
                         platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.SHOP_LIST, module);
                         platformPageMultiItem.setIsLastWidgets(true);
                         lastCmsTypeNum = CmsHomeAdapter.SHOP_LIST;
@@ -1339,7 +1361,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.SINGLE_ROLLING_GOODS, module));
                 } else if ("goods-r1c1b".equals(widgets_type)) {//单行大图
                     PlatformPageMultiItem platformPageMultiItem;
-                    if (/*"goods-r1c1b".equals(lastCmsType)*/id == module.getId()) {
+                    if (*//*"goods-r1c1b".equals(lastCmsType)*//*id == module.getId()) {
                         platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.SINGLE_LARGE, module);
                         platformPageMultiItem.setIsLastWidgets(true);
                         lastCmsTypeNum = CmsHomeAdapter.SINGLE_LARGE;
@@ -1350,7 +1372,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     multiItems.add(platformPageMultiItem);
                 } else if ("goods-r1c1s".equals(widgets_type)) {//单行小图
                     PlatformPageMultiItem platformPageMultiItem;
-                    if (/*"goods-r1c1s".equals(lastCmsType)*/id == module.getId()) {
+                    if (*//*"goods-r1c1s".equals(lastCmsType)*//*id == module.getId()) {
                         platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.SINGLE_SMALL, module);
                         platformPageMultiItem.setIsLastWidgets(true);
                         lastCmsTypeNum = CmsHomeAdapter.SINGLE_SMALL;
@@ -1363,7 +1385,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_COUPON, module));
                 } else if ("groupon".equals(widgets_type)) {//联盛团
                     PlatformPageMultiItem platformPageMultiItem;
-                    if (/*"goods-r1c1b".equals(lastCmsType)*/id == module.getId()) {
+                    if (*//*"goods-r1c1b".equals(lastCmsType)*//*id == module.getId()) {
                         platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.LIAN_SHENG_GROUP_PAGING, module);
                         platformPageMultiItem.setIsLastWidgets(true);
                         lastCmsTypeNum = CmsHomeAdapter.LIAN_SHENG_GROUP_PAGING;
@@ -1372,32 +1394,21 @@ public class PlatformHomeFragment extends BaseFragment {
                         platformPageMultiItem.setIsLastWidgets(false);
                     }
                     multiItems.add(platformPageMultiItem);
-                } else if ("goods".equals(widgets_type)) {//一行两列商品
-                    PlatformPageMultiItem platformPageMultiItem;
-                    if (/*"goods".equals(lastCmsType)*/id == module.getId()) {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2, module);
-                        platformPageMultiItem.setIsLastWidgets(true);
-                        lastCmsTypeNum = CmsHomeAdapter.ITEM_GOODS_R1C2;
-                    } else {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2_FIX_NUM, module);
-                        platformPageMultiItem.setIsLastWidgets(false);
-                    }
-                    multiItems.add(platformPageMultiItem);
-                } else if ("seckill".equals(widgets_type)) {//秒杀
+                }  else if ("seckill".equals(widgets_type)) {//秒杀
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.SEC_KILL, module));
                 } else if ("header".equals(widgets_type)) {//导航搜索
                     TemplateVariableBean templateVariable = module.getTemplateVariable();
                     setStatusBarStyle(templateVariable.getManner(), module.getTemplateVariable());
                     //multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.NAV_SEARCH_1, module));
-                } /*else if ("header".equals(widgets_type) && templateVariable.getStyle() == 2) {//导航搜索2
+                } else if ("header".equals(widgets_type) && templateVariable.getStyle() == 2) {//导航搜索2
                     //multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.NAV_SEARCH_2, module));
-                }*/ else if ("shop-single-carousel".equals(widgets_type)) {//店铺轮播
+                } else if ("shop-single-carousel".equals(widgets_type)) {//店铺轮播
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.SHOP_BANNER, module));
                 } else if ("spacing".equals(widgets_type)) {//辅助空白
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.BLANK_SPACE, module));
                 } else if ("rich-text".equals(widgets_type)) {//富文本
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.RICH_TEXT, module));
-                } /*else {
+                } else {
                     //默认
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DEFAULT_TYPE, module));
                 }*/
