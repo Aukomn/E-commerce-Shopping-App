@@ -118,6 +118,7 @@ import cn.walmart.app.order.platform.bean.OnSiteInfoBean;
 import cn.walmart.app.order.platform.bean.OnSiteSubmissionBean;
 import cn.walmart.app.order.platform.bean.PickUpTimeBean;
 import cn.walmart.app.order.platform.bean.ReceiveAddressBean;
+import cn.walmart.app.order.platform.bean.ReturnAgainCartDataBean;
 import cn.walmart.app.order.platform.bean2.CheckoutBean;
 import cn.walmart.app.order.platform.bean2.OrderCodeBean;
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
@@ -2495,6 +2496,8 @@ public interface ApiService2 {
     //判断京东订单是取消订单/申请售后接口
     @GET("oms-api/jd/order/getReturnDetailByOrderCode")
     Observable<JdReturnTypeBean> getReturnDetailByOrderCode(@Query("orderCode") String orderCode);
+    @POST("frontier-trade-web/frontapi/cart/again/update")
+    Observable<ReturnAgainCartDataBean> getReturnAgainUpdate(@Body Map<String, Object> options);
 
     //京东取消订单/申请售后原因列表
     @POST("oms-api/jd/order/getApplyReason")
