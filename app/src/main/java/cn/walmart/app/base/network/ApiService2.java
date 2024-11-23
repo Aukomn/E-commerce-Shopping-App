@@ -2769,5 +2769,9 @@ public interface ApiService2 {
     @POST("/crm-web/frontapi/myaddress/address/delete")
     Observable<AddAddressFromBean> addressDelete(@Body Map<String, Object> options);
 
+    //购物须知
+    @GET("ouser-web/frontapi/common/entryTerms/get")
+    Observable<ResultCode<ShuiFeiContent>> getEntryTermNew(@Query("entryType")String entryType);
+
 
 }
