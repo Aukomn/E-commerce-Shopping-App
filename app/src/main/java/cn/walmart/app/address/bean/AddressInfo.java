@@ -3,6 +3,8 @@ package cn.walmart.app.address.bean;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import com.amap.api.maps2d.model.LatLng;
+
 //收货地址信息
 public class AddressInfo implements Parcelable {
 
@@ -60,6 +62,11 @@ public class AddressInfo implements Parcelable {
         return isDefault == 1 ? true : false;
     }
 
+    public LatLng getLatLng() {
+        return new LatLng(latitude, longitude);
+    }
+
+
     @Override
     public int describeContents() {
         return 0;
@@ -69,7 +76,7 @@ public class AddressInfo implements Parcelable {
         AddressInfo addressInfo = new AddressInfo();
         addressInfo.id = info.getId();
         addressInfo.userName = info.getUserName();
-        addressInfo.address = info.getCityName();
+        addressInfo.address = info.getDetailAddress();
         addressInfo.detailAddress = info.getDetailAddress();
         addressInfo.mobile = info.getMobile();
         addressInfo.isDefault = info.getIsDefault();

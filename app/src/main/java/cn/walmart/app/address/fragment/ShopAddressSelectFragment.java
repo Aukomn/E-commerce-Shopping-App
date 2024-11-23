@@ -57,6 +57,7 @@ import cn.walmart.app.address.widget.ShopNearAddressItem;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
@@ -291,15 +292,8 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             @Override
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                 AddressListItem info = (AddressListItem) addressListItemAdapter.getData().get(i);
-                String detail = "";
-                if (info.getDetailAddress() != null) {
-                    String[] arrs = info.getDetailAddress().split(" ");
-                    if (arrs != null && arrs.length >= 3) {
-                        detail = arrs[1];
-                    }
-                }
-                generateLocationAddress(new LatLng(info.getLatitude(), info.getLongitude()), info.getProvinceName(), info.getProvinceCode(),
-                        info.getCityName(), info.getCityCode(), info.getRegionName(), info.getRegionCode(), detail);
+                AddressInfo addressInfo = AddressInfo.buildAddressInfo(info);
+                generateDeliveryAddress(addressInfo);
                 pop();
             }
         });
@@ -760,6 +754,16 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             }
         }
         return true;
+    }
+
+    //生成定位地址信息
+    private void generateDeliveryAddress(AddressInfo addressInfo) {
+        mAlreadySelectAddress = true;
+        ShareInfo info = ShareInfo.getInstance();
+        CurrentAddressInfo currentAddressInfo = new CurrentAddressInfo();
+        currentAddressInfo.deliveryAddressInfo = addressInfo;
+        info.setCurrentAddressInfo(currentAddressInfo);
+        LocationManager.getInstance().callAddressChange();
     }
 
     //生成定位地址信息
