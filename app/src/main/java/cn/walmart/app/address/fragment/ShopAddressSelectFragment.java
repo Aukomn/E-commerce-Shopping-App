@@ -92,6 +92,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     public static final int REQUEST_CODE_SELECT_CITY = 1;
     private static final int EDIT_ADDRESS = 2;
     private static final int REQUEST_CODE_OPEN_GPS = 3;
+    public static final int EXPAND_SIZE = 3;
 
     //适配器
     private ShopAddressSelectAdapter mAdapter;
@@ -238,7 +239,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
     private void setAddressDate() {
-        int showItem = mAddressExpand ? addressVOList.size() : 5;
+        int showItem = mAddressExpand ? addressVOList.size() : 3;
         addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
     }
 
@@ -709,9 +710,9 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                     addressVOList = infos;
                     if (addressVOList != null && addressVOList.size() > 0) {
                         ll_harvest_address.setVisibility(View.VISIBLE);
-                        int showItem = Math.min(addressVOList.size(), 5);
+                        int showItem = Math.min(addressVOList.size(), EXPAND_SIZE);
                         addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
-                        if (addressVOList.size() > 5) {
+                        if (addressVOList.size() > EXPAND_SIZE) {
                             rl_expand.setVisibility(View.VISIBLE);
                         }
                     } else if (addressVOList != null && addressVOList.size() == 0) {
@@ -1075,7 +1076,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 }
                 case 1: {
                     if (addressVOList != null) {
-                        return mAddressExpand ? addressVOList.size() : Math.min(addressVOList.size(), 5);
+                        return mAddressExpand ? addressVOList.size() : Math.min(addressVOList.size(), EXPAND_SIZE);
                     }
                 }
                 break;
@@ -1120,7 +1121,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 }
                 break;
                 case 1: {
-                    return addressVOList != null && addressVOList.size() > 5;
+                    return addressVOList != null && addressVOList.size() > EXPAND_SIZE;
                 }
             }
             return false;
