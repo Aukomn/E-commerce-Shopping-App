@@ -828,7 +828,7 @@ public class PlatformHomeFragment extends BaseFragment {
     //首页广告
     private void getWidgetsInfo() {
 
-        
+
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getHomePopupADList(1, 1, 204)

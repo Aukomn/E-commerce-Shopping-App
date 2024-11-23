@@ -6,7 +6,7 @@ import com.amap.api.maps2d.model.LatLng;
 
 import cn.walmart.app.address.bean.AutoAddressBean;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
-import cn.walmart.app.location.AddressInfo;
+import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
@@ -48,7 +48,7 @@ public class ShareInfo {
     private String selectCityName;
 
     //当前收货地址信息 优先使用（涉及到传经纬度，优先用收货地址的经纬度，如果没有，选择当前定位经纬度）
-    private AddressInfo mAddressInfo;
+    private CurrentAddressInfo mAddressInfo;
 
     //是否点击了商圈气泡
     public boolean isClickPopup;
@@ -100,10 +100,23 @@ public class ShareInfo {
         return positioner;
     }
 
+    /**
+     * 是否是自动定位的地址
+     */
+    public boolean isAutoLocation() {
+        if (mAddressInfo != null) {
+            return false;
+        }
+        if (mLocationAddressInfo == null) {
+            return true;
+        }
+        return mLocationAddressInfo.autoLocation;
+    }
+
     //当前位置（涉及到传经纬度，优先用收货地址的经纬度，如果没有，选择当前定位经纬度）
     public LatLng getLatLng() {
-        if (mAddressInfo != null) {
-            return mAddressInfo.latLng;
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.getLatLng();
         } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.latLng;
         }
@@ -113,8 +126,15 @@ public class ShareInfo {
 
     //当前地址
     public String getAddress() {
-        if (mAddressInfo != null) {
-            return mAddressInfo.address;
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            String detail = mAddressInfo.deliveryAddressInfo.detailAddress;
+            if (detail != null) {
+                String[] arrs = detail.split(" ");
+                if (arrs != null && arrs.length >= 3) {
+                    detail = arrs[1];
+                }
+            }
+            return TextUtils.isEmpty(detail) ? "未获取到地址" : detail;
         } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.address;
         }
@@ -124,8 +144,8 @@ public class ShareInfo {
 
     //当前省名称
     public String getProvinceName() {
-        if (mAddressInfo != null) {
-            return mAddressInfo.provinceName;
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.provinceName;
         } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.provinceName;
         }
@@ -134,8 +154,8 @@ public class ShareInfo {
 
     //当前市名称
     public String getCityName() {
-        if (mAddressInfo != null) {
-            return mAddressInfo.cityName;
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.cityName;
         } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.cityName;
         }
@@ -144,8 +164,8 @@ public class ShareInfo {
 
     //当前省code
     public String getProvinceCode() {
-        if (mAddressInfo != null) {
-            return mAddressInfo.provinceCode;
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.provinceCode;
         } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.provinceCode;
         }
@@ -154,8 +174,8 @@ public class ShareInfo {
 
     //当前市code
     public String getCityCode() {
-        if (mAddressInfo != null) {
-            return mAddressInfo.cityCode;
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.cityCode;
         } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.cityCode;
         }
@@ -163,8 +183,8 @@ public class ShareInfo {
     }
 
     public String getAreaName() {
-        if (mAddressInfo != null) {
-            return mAddressInfo.regionName;
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.regionName;
         } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.areaName;
         }
@@ -190,8 +210,8 @@ public class ShareInfo {
 //        if (mLocationAddressInfo != null && !TextUtils.isEmpty(mLocationAddressInfo.areaCode)) {
 //            return mLocationAddressInfo.areaCode;
 //        }
-        if (mAddressInfo != null) {
-            return mAddressInfo.regionCode;
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.regionCode;
         } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.areaCode;
         }
@@ -233,11 +253,18 @@ public class ShareInfo {
         return mAddressInfo != null;
     }
 
-    public AddressInfo getAddressInfo() {
+    public String getAddressId() {
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.id;
+        }
+        return "";
+    }
+
+    public CurrentAddressInfo getAddressInfo() {
         return mAddressInfo;
     }
 
-    public void setAddressInfo(AddressInfo addressInfo) {
+    public void setCurrentAddressInfo(CurrentAddressInfo addressInfo) {
         mAddressInfo = addressInfo;
         mLocationAddressInfo = null;
     }

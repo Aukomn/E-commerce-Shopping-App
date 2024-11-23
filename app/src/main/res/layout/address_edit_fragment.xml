@@ -381,7 +381,7 @@
                     android:layout_marginLeft="16dp"
                     android:layout_marginTop="14dp"
                     android:textStyle="bold"
-                    android:text="收货地址"
+                    android:text="标签"
                     android:textColor="#111314"
                     android:textSize="14sp" />
 

@@ -290,6 +290,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     LinearLayout ll_exchange_goods_describe;
     @BindView(R.id.cb_checkbox_exchange_goods)
     CheckBox cb_checkbox_exchange_goods;
+    @BindView(R.id.tv_buyer_reading)
+    TextView tv_buyer_reading;
     private List<String> cartIds;
     private DeliveryTimeListDialog timeListDialog;
     /**
@@ -523,7 +525,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 .build());
         mRechargeChannelRV.setAdapter(mRechargeChannelItemAdapter);
 
-        //getPayGatewayNew();
+        tv_buyer_reading.getPaint().setFlags(Paint.UNDERLINE_TEXT_FLAG); //下划线
+
 
         if(checkoutInfo != null){
             bindGoodsInfo(checkoutInfo);
@@ -550,7 +553,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     @OnClick({R.id.iv_goback, R.id.rl_go_home, R.id.rl_let_me, R.id.tv_add, R.id.rl_distribute_address_info,
             R.id.rl_ziti_address_info, R.id.iv_ziti_address_arrow, R.id.tv_contact_mobile, R.id.tv_ziti_reach_time, R.id.ll_prescription,
             R.id.ll_choice_coupons, R.id.tv_commit, R.id.iv_dismiss_bubble, R.id.ly_show_bubble, R.id.tv_show_bubble,
-            R.id.user_protocol, R.id.iv_rule, R.id.iv_explain})
+            R.id.user_protocol, R.id.iv_rule, R.id.iv_explain, R.id.tv_buyer_reading})
     public void onViewClick(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
@@ -677,6 +680,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             case R.id.iv_rule:
             case R.id.iv_explain:
                 start(UserAgreementInfoFragment.newInstance(SysGlobal.EntryType.TYPE_26));
+                break;
+            case R.id.tv_buyer_reading:
+                start(AgreementInfoFragment.newInstance("1011"));
                 break;
         }
     }

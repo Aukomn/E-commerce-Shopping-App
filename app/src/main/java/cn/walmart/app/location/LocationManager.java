@@ -20,6 +20,7 @@ import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.concurrent.Executors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.bean.model.ShareInfo;
@@ -284,19 +285,24 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
         mShouldCallAddressChange = shouldCallAddressChange;
         mLocationPermissionHandler = handler;
         if (locationEnable()) {
-            mLocating = true;
-            mLocationClient = new AMapLocationClient(mContext);
-            mLocationClient.setLocationListener(this);
-            mLocationClient.setLocationOption(mLocationClientOption);
+            Executors.newSingleThreadExecutor().submit(new Runnable() {
+                @Override
+                public void run() {
+                    mLocating = true;
+                    mLocationClient = new AMapLocationClient(mContext);
+                    mLocationClient.setLocationListener(LocationManager.this);
+                    mLocationClient.setLocationOption(mLocationClientOption);
 
-            if (!mLocationHandlers.isEmpty()) {
-                HashSet<LocationHandler> handlers = new HashSet<>(mLocationHandlers.size());
-                handlers.addAll(mLocationHandlers);
-                for (LocationHandler locationHandler : handlers) {
-                    locationHandler.onLocationManagerStart();
+                    if (!mLocationHandlers.isEmpty()) {
+                        HashSet<LocationHandler> handlers = new HashSet<>(mLocationHandlers.size());
+                        handlers.addAll(mLocationHandlers);
+                        for (LocationHandler locationHandler : handlers) {
+                            locationHandler.onLocationManagerStart();
+                        }
+                    }
+                    mLocationClient.startLocation();
                 }
-            }
-            mLocationClient.startLocation();
+            });
         } else {
             //ToastUtilWhite.alertCenterLong(mContext,"位置权限使用说明：\n用于获取附近店铺");
             permissionExplainPopup = new PermissionExplainPopup(mContext);
@@ -378,7 +384,11 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
     //生成定位信息
     public void generateLocationAddressInfo() {
         ShareInfo info = ShareInfo.getInstance();
-        LocationAddressInfo addressInfo = new LocationAddressInfo();
+        if (!info.isAutoLocation()) {
+            //已经选了选了定位,不能通过自动定位更改
+            return;
+        }
+        LocationAddressInfo addressInfo = new LocationAddressInfo(true);
         addressInfo.address = getAddress();
         addressInfo.latLng = getLatLng();
         addressInfo.error = getError();

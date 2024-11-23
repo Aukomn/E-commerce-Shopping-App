@@ -158,26 +158,29 @@
                 android:layout_height="34dp"
                 android:orientation="horizontal">
 
-                <TextView
+                <CheckBox
                     android:id="@+id/btn_very_fast_access"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
+                    android:background="@color/transparent"
+                    android:button="@null"
                     android:gravity="center"
                     android:text="@string/very_fast_access"
-                    android:textColor="@color/color_888e91"
+                    android:textColor="@color/sel_0787f3_5c6163"
                     android:textSize="13sp" />
 
-                <TextView
+                <CheckBox
                     android:id="@+id/btn_sales_volume"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
+                    android:background="@color/transparent"
+                    android:button="@null"
                     android:gravity="center"
                     android:text="@string/sales_volume"
-                    android:textColor="@color/color_888e91"
+                    android:textColor="@color/sel_0787f3_5c6163"
                     android:textSize="13sp" />
-
 
                 <LinearLayout
                     android:id="@+id/btn_price"
@@ -187,13 +190,16 @@
                     android:gravity="center"
                     android:orientation="horizontal">
 
-                    <TextView
+                    <CheckBox
                         android:id="@+id/tv_price"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
+                        android:background="@color/transparent"
+                        android:button="@null"
+                        android:clickable="false"
                         android:gravity="center"
                         android:text="@string/price"
-                        android:textColor="@color/color_888e91"
+                        android:textColor="@color/sel_0787f3_5c6163"
                         android:textSize="13sp" />
 
                     <CheckBox
@@ -201,11 +207,13 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/dp_2"
-                        android:button="@drawable/select_array" />
+                        android:background="@color/transparent"
+                        android:button="@drawable/select_array"
+                        android:clickable="false" />
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/btn_screen"
+                    android:id="@+id/btn_filter"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -214,7 +222,7 @@
                     tools:ignore="UseCompoundDrawables">
 
                     <TextView
-                        android:id="@+id/tv_screen"
+                        android:id="@+id/tv_filter"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:gravity="center"
@@ -223,7 +231,7 @@
                         android:textSize="13sp" />
 
                     <ImageView
-                        android:id="@+id/iv_screen"
+                        android:id="@+id/iv_filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:src="@mipmap/ic_screen" />
