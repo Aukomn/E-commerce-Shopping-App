@@ -27,6 +27,7 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
             android:text="注销账号"
+            android:textStyle="bold"
             android:textColor="@color/main_tv_color"
             android:textSize="18sp" />
     </RelativeLayout>
@@ -60,6 +61,7 @@
                 android:layout_marginTop="@dimen/dp_8"
                 android:layout_marginHorizontal="@dimen/dp_16"
                 android:id="@+id/phone"
+                android:textStyle="bold"
                 android:text="将 157****6932 所绑定的账号注销"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
@@ -69,6 +71,7 @@
                 android:layout_marginTop="@dimen/dp_12"
                 android:layout_marginHorizontal="@dimen/dp_16"
                 android:text="注意须知"
+                android:textStyle="bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
             <TextView
