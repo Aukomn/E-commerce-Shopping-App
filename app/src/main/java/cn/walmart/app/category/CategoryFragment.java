@@ -103,14 +103,15 @@ public class CategoryFragment extends BaseFragment {
         // 急速達
         binding.btnVeryFastAccess.setOnClickListener(v -> {
             if (binding.btnVeryFastAccess.isChecked()) {
-
+                //TODO
+                params.setPositioner("" + "-1");
             } else {
-
+                //TODO
+                params.setPositioner("" + "-0");
             }
 
-
-//                params.firstPage();
-//                getProducts();
+            params.firstPage();
+            getProducts();
         });
 
         //銷量
@@ -119,10 +120,8 @@ public class CategoryFragment extends BaseFragment {
                 binding.tvPrice.setChecked(false);
 
                 params.setField(FieldType.SALE_NUM);
-//                params.setSortBy(SortType.DEC);
-//                //params.setSortType(15);
-//                params.firstPage();
-//                getProducts();
+            } else {
+                params.setField(null);
             }
             params.setSortBy(SortType.DEC);
             params.firstPage();
