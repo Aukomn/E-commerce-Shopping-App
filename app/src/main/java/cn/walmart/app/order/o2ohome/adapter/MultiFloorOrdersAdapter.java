@@ -3,6 +3,7 @@ package cn.walmart.app.order.o2ohome.adapter;
 
 import android.graphics.Paint;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -11,6 +12,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -24,6 +26,7 @@ import cn.walmart.app.order.layout.DistributeFeeLayout;
 import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
 import cn.walmart.app.order.platform.bean2.CheckoutBean;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.bean.ShopBean;
 import cn.walmart.app.popup.ShopListPopup;
@@ -49,8 +52,14 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     @Override
     protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean item) {
         //判断是否是多个商品，展示UI不同
-        List<WalmartCheckoutBean.MpList> mpList = item.getMpList();
-        handlerGoodsInfo(helper, mpList);
+        if(item.getMpListSplitOrder() != null && item.getMpListSplitOrder().size() > 0){
+            RecyclerView rv_order_goods_list = helper.getView(R.id.rv_order_goods_list);
+            OrderGoodsItemAdapter orderGoodsItemAdapter = new OrderGoodsItemAdapter(item.getMpListSplitOrder());
+            rv_order_goods_list.setAdapter(orderGoodsItemAdapter);
+        } else {
+            List<WalmartCheckoutBean.MpList> mpList = item.getMpList();
+            handlerGoodsInfo(helper, mpList);
+        }
         //预计送达时间
         WalmartCheckoutBean.DeliveryInfo deliveryInfo = item.getDeliveryInfo();
         String deliverDesc = deliveryInfo.getDeliveryDesc();
@@ -109,6 +118,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                     storeInfoPopup.showPopupWindow();
                 });
 
+
     }
 
     /**
@@ -120,6 +130,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         RoundedImageView ivMultiCover1 = helper.getView(R.id.iv_multi_cover_1);
         RoundedImageView ivMultiCover2 = helper.getView(R.id.iv_multi_cover_2);
         RoundedImageView ivMultiCover3 = helper.getView(R.id.iv_multi_cover_3);
+        TextView tv_multi_count = helper.getView(R.id.tv_multi_count);
         List<RoundedImageView> ivMultiCovers = new ArrayList<>();
         ivMultiCovers.add(ivMultiCover1);
         ivMultiCovers.add(ivMultiCover2);
@@ -130,6 +141,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         TextView tvGoodsMarketPrice = helper.getView(R.id.tv_goods_market_price);
         TextView tvGoodsCount = helper.getView(R.id.tv_goods_count);
         TextView tvGoodsSpecs = helper.getView(R.id.tv_goods_specs);
+        tv_multi_count.setText("共" + productList.size() + "件商品");
         if (productList != null && productList.size() > 1) {
             //多商品类表信息
             DataHolder.getInstance().setProductList(productList);
@@ -203,6 +215,22 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         //item点击
         void onItemClick(WalmartCheckoutBean.EstimateTimeList data, WalmartCheckoutBean item);
         void onItemPosition(WalmartCheckoutBean item);
+    }
+
+    public class OrderGoodsItemAdapter extends BaseQuickAdapter<List<WalmartCheckoutBean.MpList>, BaseViewHolderExt> {
+
+        int interestsIndex = 1;
+        public OrderGoodsItemAdapter(@Nullable List<List<WalmartCheckoutBean.MpList>> data) {
+            super(R.layout.order_goods_list_item, data);
+        }
+
+        @Override
+        protected void convert(@NonNull BaseViewHolderExt helper, List<WalmartCheckoutBean.MpList> item) {
+            helper.setText(R.id.tv_order_num, "配送单"+interestsIndex);
+            interestsIndex++;
+            handlerGoodsInfo(helper, item);
+        }
+
     }
 
 }

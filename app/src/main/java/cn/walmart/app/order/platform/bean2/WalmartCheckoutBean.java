@@ -18,6 +18,8 @@ public class WalmartCheckoutBean implements Parcelable {
     private long merchantId;
     private String channelCode;
     private List<MpList> mpList;
+
+    private List<List<MpList>> mpListSplitOrder;
     private int freight;
     private int freightDiscount;
     private double freightAmount;
@@ -93,6 +95,7 @@ public class WalmartCheckoutBean implements Parcelable {
     private String needTotalPrice;
     private String pointPriceType;
     private boolean consolidatedSettlement;
+    private boolean ignoreChildrenOnSummary;
     private String selfLiftingId;
     private String groupBuyCode;
 
@@ -178,6 +181,7 @@ public class WalmartCheckoutBean implements Parcelable {
         needTotalPrice = in.readString();
         pointPriceType = in.readString();
         consolidatedSettlement = in.readByte() != 0;
+        ignoreChildrenOnSummary = in.readByte() != 0;
         selfLiftingId = in.readString();
         groupBuyCode = in.readString();
         deliveryType = in.readInt();
@@ -312,6 +316,13 @@ public class WalmartCheckoutBean implements Parcelable {
     }
     public List<MpList> getMpList() {
         return mpList;
+    }
+
+    public void setMpListSplitOrder(List<List<MpList>> mpListSplitOrder) {
+        this.mpListSplitOrder = mpListSplitOrder;
+    }
+    public List<List<MpList>> getMpListSplitOrder() {
+        return mpListSplitOrder;
     }
 
     public void setFreight(int freight) {
@@ -839,6 +850,13 @@ public class WalmartCheckoutBean implements Parcelable {
         return consolidatedSettlement;
     }
 
+    public void setIgnoreChildrenOnSummary(boolean ignoreChildrenOnSummary) {
+        this.ignoreChildrenOnSummary = ignoreChildrenOnSummary;
+    }
+    public boolean getIgnoreChildrenOnSummary() {
+        return ignoreChildrenOnSummary;
+    }
+
     public void setSelfLiftingId(String selfLiftingId) {
         this.selfLiftingId = selfLiftingId;
     }
@@ -929,6 +947,7 @@ public class WalmartCheckoutBean implements Parcelable {
         parcel.writeString(needTotalPrice);
         parcel.writeString(pointPriceType);
         parcel.writeByte((byte) (consolidatedSettlement ? 1 : 0));
+        parcel.writeByte((byte) (ignoreChildrenOnSummary ? 1 : 0));
         parcel.writeString(selfLiftingId);
         parcel.writeString(groupBuyCode);
         parcel.writeInt(deliveryType);
