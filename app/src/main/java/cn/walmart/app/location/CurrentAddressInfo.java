@@ -9,6 +9,7 @@ import org.json.JSONObject;
 import java.io.Serializable;
 
 import cn.walmart.app.address.bean.AddressInfo;
+import cn.walmart.app.address.bean.AddressListItem;
 
 //收货地址信息
 public class CurrentAddressInfo implements Serializable {
@@ -53,6 +54,18 @@ public class CurrentAddressInfo implements Serializable {
         deliveryAddressInfo.cityCode = object.optString("cityCode");
         deliveryAddressInfo.regionName = object.optString("regionName");
         deliveryAddressInfo.regionCode = object.optString("regionCode");
+    }
+
+    public static CurrentAddressInfo buildCurrentAddressInfo(AddressListItem addressListItem) {
+        CurrentAddressInfo currentAddressInfo = new CurrentAddressInfo();
+        currentAddressInfo.deliveryAddressInfo = AddressInfo.buildAddressInfo(addressListItem);
+        return currentAddressInfo;
+    }
+
+    public static CurrentAddressInfo buildCurrentAddressInfo(AddressInfo addressInfo) {
+        CurrentAddressInfo currentAddressInfo = new CurrentAddressInfo();
+        currentAddressInfo.deliveryAddressInfo = addressInfo;
+        return currentAddressInfo;
     }
 
     public void setId_me(String id_me) {

@@ -239,7 +239,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
     private void setAddressDate() {
-        int showItem = mAddressExpand ? addressVOList.size() : 3;
+        int showItem = mAddressExpand ? addressVOList.size() : EXPAND_SIZE;
         addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
     }
 
@@ -506,7 +506,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     public void startLocation() {
         LocationManager.getInstance().addLocationHandler(this);
-        LocationManager.getInstance().startLocation(true, new LocationManager.LocationPermissionHandler() {
+        LocationManager.getInstance().startLocation(false, new LocationManager.LocationPermissionHandler() {
             @Override
             public BaseFragment getFragment() {
                 return ShopAddressSelectFragment.this;
@@ -712,9 +712,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                         ll_harvest_address.setVisibility(View.VISIBLE);
                         int showItem = Math.min(addressVOList.size(), EXPAND_SIZE);
                         addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
-                        if (addressVOList.size() > EXPAND_SIZE) {
-                            rl_expand.setVisibility(View.VISIBLE);
-                        }
+                        rl_expand.setVisibility(addressVOList.size() > EXPAND_SIZE ? View.VISIBLE : View.GONE);
                     } else if (addressVOList != null && addressVOList.size() == 0) {
                         addressListItemAdapter.setNewData(addressVOList);
                     }

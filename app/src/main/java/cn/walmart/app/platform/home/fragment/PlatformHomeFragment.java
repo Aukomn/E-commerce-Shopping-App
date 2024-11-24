@@ -50,6 +50,7 @@ import com.scwang.smartrefresh.layout.constant.RefreshState;
 import com.scwang.smartrefresh.layout.listener.SimpleMultiPurposeListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
+import cn.walmart.app.address.AddressManager;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
@@ -286,6 +287,8 @@ public class PlatformHomeFragment extends BaseFragment {
     boolean locationEnable;
     boolean goToLocation;
 
+    boolean manualCloseLocationTip = false;
+
     @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
             R.id.ly_message, R.id.ly_message_style_A,R.id.tv_location_open,
             R.id.city_name, R.id.city_name_style_A,R.id.location_view_close,
@@ -372,8 +375,9 @@ public class PlatformHomeFragment extends BaseFragment {
                 doApplyPermissions();
                 break;
             case R.id.location_view_close:
-                if(rl_new_location !=null && rl_new_location.getVisibility() == View.VISIBLE){
+                if (rl_new_location != null && rl_new_location.getVisibility() == View.VISIBLE) {
                     rl_new_location.setVisibility(View.GONE);
+                    manualCloseLocationTip = true;
                 }
                 break;
         }
@@ -524,13 +528,14 @@ public class PlatformHomeFragment extends BaseFragment {
         if (locationEnable() && isGpsOPen(getContext())) {
             rl_new_location.setVisibility(View.GONE);
             locationEnable = true;
-            homePageLocation();
+            homePageLocation(true);
         } else {
             rl_new_location.setVisibility(View.VISIBLE);
             mRefreshLy.setEnableRefresh(false);
-            city_name.setText("深圳印力中心");
-            city_name_style_A.setText("深圳印力中心");
-            getPositioner();
+//            city_name.setText("深圳印力中心");
+//            city_name_style_A.setText("深圳印力中心");
+//            getPositioner();
+            homePageLocation(true);
             //positioning_failed.setVisibility(View.VISIBLE);
             //ly_positioning_instructions.setVisibility(View.VISIBLE);
             getWidgetsInfo(true);
@@ -691,13 +696,21 @@ public class PlatformHomeFragment extends BaseFragment {
         selectAddressPopup.showPopupWindow();
     }
 
-    public void homePageLocation() {
+    public void homePageLocation(){
+        homePageLocation(false);
+    }
+
+    public void homePageLocation(boolean reqAddress) {
         city_name_style_A.setText(R.string.str_locating);
         DialogUtil.showYJGLoadingDialog(getContext());
         LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener());
-        LocationManager.getInstance().fetchAddress(() -> {
-            return PlatformHomeFragment.this;
-        });
+        if (reqAddress) {
+            AddressManager.getInstance().initAddress(locationEnable() && isGpsOPen(getContext()), this, this.bindUntilEvent(FragmentEvent.DESTROY_VIEW));
+        }else {
+            LocationManager.getInstance().fetchAddress(() -> {
+                return PlatformHomeFragment.this;
+            });
+        }
     }
 
     /**
@@ -717,7 +730,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         if(permissionExplainPopup != null && permissionExplainPopup.isShowing()){
                             permissionExplainPopup.dismiss();
                         }
-                        if (report.areAllPermissionsGranted()) {
+                        if (report.isAnyPermissionPermanentlyDenied()) {
                             if (isGpsOPen(getContext())) {
                                 homePageLocation();
                                 positioning_failed.setVisibility(View.GONE);
@@ -773,9 +786,11 @@ public class PlatformHomeFragment extends BaseFragment {
                 if (city_name_style_A != null) {
                     city_name_style_A.setText(ShareInfo.getInstance().getAddress());
                 }
-                if(rl_new_location !=null && rl_new_location.getVisibility() == View.VISIBLE){
-                    rl_new_location.setVisibility(View.GONE);
-                }
+//                if (rl_new_location != null && rl_new_location.getVisibility() == View.VISIBLE) {
+//                    rl_new_location.setVisibility(View.GONE);
+//                }
+                rl_new_location.setVisibility(manualCloseLocationTip || (locationEnable() && isGpsOPen(getContext())) ? View.GONE : View.VISIBLE);
+
                 getPositioner();
             }
 
