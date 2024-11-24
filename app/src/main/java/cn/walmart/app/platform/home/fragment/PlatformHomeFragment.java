@@ -896,7 +896,7 @@ public class PlatformHomeFragment extends BaseFragment {
                             }
                         });
                     String prefKey = "latest_"+adMaterial.getId();
-                   if(/*isNeedShowADPop(prefKey)&&*/!homeAdPopup.isShowing()){
+                   if(isNeedShowADPop(prefKey)&&!homeAdPopup.isShowing()){
                        homeAdPopup.showPopupWindow();
                        PreferenceUtil.putLong(getContext(),prefKey,Calendar.getInstance().getTimeInMillis());
                     }
@@ -915,6 +915,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 return false;
             }
         }
+        PreferenceUtil.clearStartWithSpecificKey(getContext(),"latest_");
         return true;
     }
 
@@ -1259,7 +1260,6 @@ public class PlatformHomeFragment extends BaseFragment {
             positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
         }
         RetrofitClient.getInstance().getNewApiService()
-//                .getReleasePage("2", "zh_CN", "0", "1", "3")
                 .getPageWidget("zh_CN", "1", areaCode,latitude,longitude,positioner,null,null,null)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
@@ -1283,7 +1283,6 @@ public class PlatformHomeFragment extends BaseFragment {
                     mCmsHomeAdapter.setEmptyView(new YJGEmptyView(getContext()));
                     mCmsHomeAdapter.setNewData(multiItems);
                     mCmsHomeAdapter.loadMoreEnd();
-                    //mSearchBarLy.setVisibility(View.VISIBLE);
                 }, throwable -> {
                     Log.v("daasssaa","=="+throwable.getMessage());
                     DialogUtil.dismissYJGLoadingDialog();

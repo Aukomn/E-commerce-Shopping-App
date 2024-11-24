@@ -965,6 +965,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     List<PayGatewayListBean.PayGatewayList> payGatewayList;
+    boolean ignoreChildrenOnSummary;
     /**
      * 绑定商品信息
      */
@@ -985,10 +986,37 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             setPaymentChannelVOList(PayGatewayInfo.getInstance().getPayGatewayListNew(payGatewayList, false, false));
             List<WalmartCheckoutBean> checkoutBeanList = new ArrayList<>();
             List<WalmartCheckoutBean> children = walmartCheckoutBean.getChildren();
-            if(children != null && children.size() > 0){
-                checkoutBeanList.addAll(children);
-            } else {
+            ignoreChildrenOnSummary = walmartCheckoutBean.getIgnoreChildrenOnSummary();
+            if(ignoreChildrenOnSummary){
+                List<List<WalmartCheckoutBean.MpList>> mpListSplitOrder = new ArrayList<>();
+                if(children != null && children.size() > 0){
+                    for (WalmartCheckoutBean checkoutItem : children) {
+                        List<WalmartCheckoutBean.MpList> mpList = checkoutItem.getMpList();
+                        mpListSplitOrder.add(mpList);
+                    }
+                    walmartCheckoutBean.setMpListSplitOrder(mpListSplitOrder);
+                }
                 checkoutBeanList.add(walmartCheckoutBean);
+            } else {
+                if(children != null && children.size() > 0){
+                    for (WalmartCheckoutBean checkoutItem : children) {
+                        ignoreChildrenOnSummary = checkoutItem.getIgnoreChildrenOnSummary();
+                        if(ignoreChildrenOnSummary){
+                            List<List<WalmartCheckoutBean.MpList>> mpListSplitOrder = new ArrayList<>();
+                            List<WalmartCheckoutBean> childrenItemList = checkoutItem.getChildren();
+                            if(childrenItemList != null && childrenItemList.size() > 0){
+                                for (WalmartCheckoutBean checkoutListItem : childrenItemList) {
+                                    List<WalmartCheckoutBean.MpList> mpList = checkoutListItem.getMpList();
+                                    mpListSplitOrder.add(mpList);
+                                }
+                                checkoutItem.setMpListSplitOrder(mpListSplitOrder);
+                            }
+                        }
+                    }
+                    checkoutBeanList.addAll(children);
+                } else {
+                    checkoutBeanList.add(walmartCheckoutBean);
+                }
             }
             if(checkoutBeanList.size() > 0){
                 WalmartCheckoutBean.DeliveryInfo deliveryInfo = checkoutBeanList.get(0).getDeliveryInfo();
@@ -1747,6 +1775,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         options.put("orderCode", orderCode);
         options.put("orderAmount", orderAmount);
         options.put("userAgent", "APP");
+        //options.put("wftGitfCardPwd", "111111");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .payAdd(options)
@@ -1795,6 +1824,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         options.put("activityPlatform", "1");
         options.put("sessionId", sessionId);
         options.put("positioner", positioner);
+        if(checkoutInfo != null){
+            options.put("businessType", 1);//普通购物车结算
+        } else {
+            options.put("businessType", 10);//快速购买
+        }
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .submitorderPost(options)

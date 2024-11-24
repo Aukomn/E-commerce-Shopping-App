@@ -1,6 +1,7 @@
 package cn.walmart.app.platform.home.provider;
 
 
+import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -20,6 +21,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -31,6 +33,7 @@ import com.chad.library.adapter.base.provider.BaseItemProvider;
 import com.kk.taurus.playerbase.assist.InterEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.o2ohome.shopdetails.adapter.AllKindsTabAdapter;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.ActiveColorBean;
 import cn.walmart.app.platform.home.bean.DefaultColorBean;
@@ -86,6 +89,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
     //背景色
     String pageBgColor;
+    private RecyclerView rvAllKindsTab;
+    private AllKindsTabAdapter mAllKindsAdapter;
+    private String TAG = this.getClass().getSimpleName();
 
     public WidgetsTabsProvider(BaseFragment mFragment, CmsHomeAdapter cmsHomeAdapter) {
         this.mFragment = mFragment;
@@ -310,12 +316,14 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 if (mCategoryFilterRV.getItemDecorationCount() == 0) {
                     mCategoryFilterRV.addItemDecoration(new VerticalDividerItemDecoration.Builder(mContext)
                             .colorResId(R.color.color_transparent)
-                            .sizeResId(R.dimen.dp_16)
+                            .sizeResId(R.dimen.dp_3)
                             .build());
                 }
                 allCate.clear();
                 for (int i = 0; i < tabs.size(); i++) {
-                    allCate.add(new ThreeColumnsTitle(tabs.get(i).getTitle(), tabs.get(i).getSubtitle(), i == defaultTab));
+                    ThreeColumnsTitle threeColumnsTitle = new ThreeColumnsTitle(tabs.get(i).getTitle(), tabs.get(i).getSubtitle(), i == defaultTab);
+                    threeColumnsTitle.setPic(tabs.get(i).getPic());
+                    allCate.add(threeColumnsTitle);
                 }
                 mAdapter = new TabAdapterStyle2(allCate);
                 mCategoryFilterRV.setAdapter(mAdapter);
@@ -329,12 +337,22 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             }
 
         }
+        //  右边箭头点击 展开tab事件处理
         ImageView ivTabRow = helper.getView(R.id.iv_tab_arrow);
         RelativeLayout rlAllKindsTab = helper.getView(R.id.layout_all_kinds);
         ImageView ivTabClose = helper.getView(R.id.iv_close);
-        RecyclerView rvAllKindsTab = helper.getView(R.id.rv_all_tabs);
+        rvAllKindsTab = helper.getView(R.id.rv_all_tabs);
+        rvAllKindsTab.setLayoutManager(new GridLayoutManager(mContext, 3));
         ivTabRow.setOnClickListener(v -> rlAllKindsTab.setVisibility(View.VISIBLE));
         ivTabClose.setOnClickListener(v -> rlAllKindsTab.setVisibility(View.GONE));
+        mAllKindsAdapter = new AllKindsTabAdapter(allCate);
+        rvAllKindsTab.setAdapter(mAllKindsAdapter);
+        mAllKindsAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
+            LogUtils.d(TAG,"pos=="+i);
+            ThreeColumnsTitle threeColumnsTitle = allCate.get(i);
+            refreshThreeColumns(threeColumnsTitle);
+            mAllKindsAdapter.notifyDataSetChanged();
+        });
     }
 
     //  首页 tab标签 adapter
@@ -342,12 +360,25 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         public TabAdapterStyle2(@Nullable List<ThreeColumnsTitle> data) {
             super(R.layout.fragment_new_home_goods_two_columns_item, data);
         }
+        @SuppressLint("NotifyDataSetChanged")
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, ThreeColumnsTitle cate) {
             try {
+                ImageView tabIcon = helper.getView(R.id.iv_tab_icon);
+                TextView tvTitle = helper.getView(R.id.tv_category_title);
+                if(StringUtil.isEmpty(cate.getPic())){
+                    tabIcon.setVisibility(View.GONE);
+                    tvTitle.setVisibility(View.VISIBLE);
+                }else {
+                    tabIcon.setVisibility(View.VISIBLE);
+                    Glide.with(mContext).load(cate.getPic()).into(tabIcon);
+                    tvTitle.setVisibility(View.GONE);
+                }
+
                 helper.setText(R.id.tv_category_title, cate.getTitle())
                         .setText(R.id.tv_category_name, cate.getName())
                         .setChecked(R.id.tv_category_name, cate.getCheck())
+                        .addOnClickListener(R.id.ly_cate)
                         /*.setTextColor(R.id.tv_category_name, cate.getCheck() ?
                                 Color.parseColor(subActiveColorBean.getActiveSubFontColor())
                                 : Color.parseColor(subDefaultColorBean.getSubFontColor()))
@@ -355,15 +386,14 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                 Color.parseColor(activeColorBean.getActiveFontColor())
                                 : *//*Color.parseColor(defaultColorBean.getFontColor()))*/
                         .setOnClickListener(R.id.ly_cate, v -> {
-                            ToastUtils.show(cate.getTitle());
                             refreshThreeColumns(cate);
+                            if(mAllKindsAdapter != null){
+                                mAllKindsAdapter.notifyDataSetChanged();
+                            }
                         });
 
-
-                TextView tv_category_name = helper.getView(R.id.tv_category_name);
-                LinearLayout ly_cate = helper.getView(R.id.ly_cate);
+                RelativeLayout ly_cate = helper.getView(R.id.ly_cate);
                 ImageView ivSelectFire = helper.getView(R.id.iv_select_fire);
-                TextView tvTitle = helper.getView(R.id.tv_category_name);
                 if (cate.getCheck()) {
                     LogUtils.d(TAG,cate.getTitle()+" is checked");
                     /*if (!StringUtil.isEmpty(subActiveColorBean.getActiveSubBgColor())) {
@@ -374,7 +404,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     /*if (!StringUtil.isEmpty(activeColorBean.getActiveBgColor())) {
                         ly_cate.setBackgroundColor(Color.parseColor(activeColorBean.getActiveBgColor()));
                     }*/
-                    tvTitle.setTextSize(DisplayUtil.px2sp(mContext,16));
+                    tvTitle.setTextSize(16);
                     tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
                     ivSelectFire.setVisibility(View.VISIBLE);
                 } else {
@@ -384,7 +414,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         //    Color.parseColor(StringUtil.isEmpty(subDefaultColorBean.getSubBgColor()) ? "#00000000" : subDefaultColorBean.getSubBgColor()));//没选中，子标题背景色设置为透明
 //                    ly_cate.setBackgroundColor(Color.parseColor("#00000000"));
                     ivSelectFire.setVisibility(View.INVISIBLE);
-                    tvTitle.setTextSize(DisplayUtil.px2sp(mContext,14));
+                    tvTitle.setTextSize(14);
                     tvTitle.setTypeface(Typeface.DEFAULT);
                 }
                 ly_cate.setGravity(Gravity.CENTER_VERTICAL);
@@ -407,6 +437,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 }*/
             }
         }
+
     }
 
     public void refreshThreeColumns(ThreeColumnsTitle cate) {

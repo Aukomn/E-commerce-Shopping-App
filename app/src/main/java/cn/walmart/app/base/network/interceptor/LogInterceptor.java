@@ -31,7 +31,7 @@ public class LogInterceptor implements Interceptor {
         Request request = chain.request();
         long t1 = System.nanoTime();
         String url = request.url().toString();
-        url = request.url().toString().replace("https://api-qa-hyper.walmartmobile.cn", "");
+//        url = request.url().toString().replace("https://api-qa-hyper.walmartmobile.cn", "");
         Log.i("httpLog", "[req     ]" + url + "\n\tparams = " + getRequestParmas(request));
         Response response = chain.proceed(request);
 //        long t2 = System.nanoTime();

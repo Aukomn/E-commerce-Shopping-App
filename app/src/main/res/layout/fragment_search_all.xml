@@ -39,7 +39,7 @@
             android:paddingEnd="@dimen/dp_14"
             android:textColor="@color/color_888E91"
             android:textSize="13sp"
-            tools:text="秋月梨礼盒59.99/2.4kg" />
+            tools:text="" />
 
         <RelativeLayout
             android:layout_width="wrap_content"

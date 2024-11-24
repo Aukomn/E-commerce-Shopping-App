@@ -1,8 +1,6 @@
 package cn.walmart.app.utils;
 
 import android.text.TextUtils;
-import android.util.Log;
-
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
@@ -15,18 +13,11 @@ import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFragment;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.platform.search.fragment.NewPlatformSearchResultFragment;
-import cn.walmart.app.platform.search.fragment.PlatformSearchResultFragment;
-import cn.walmart.app.platform.usercenter.JiuLongVipFragment;
 import cn.walmart.app.seckill.fragment.SeckillFragment;
-
 import org.greenrobot.eventbus.EventBus;
-
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
-import java.util.HashMap;
-import java.util.Map;
 
 import timber.log.Timber;
 

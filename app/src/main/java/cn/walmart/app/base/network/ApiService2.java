@@ -95,8 +95,10 @@ import cn.walmart.app.order.comment.bean.CommentGoodsBean;
 import cn.walmart.app.order.comment.bean.QSInfoBean;
 import cn.walmart.app.order.groupbuy.bean.MerchantSelfBean;
 import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
+import cn.walmart.app.order.map.DeliveryPSListtBean;
 import cn.walmart.app.order.map.DeliverySelectBean;
 import cn.walmart.app.order.map.DeliverySelectListtBean;
+import cn.walmart.app.order.map.TransportDataBean;
 import cn.walmart.app.order.map.TransportTypeBean;
 import cn.walmart.app.order.myorder.bean.JdReturnTypeBean;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
@@ -2015,6 +2017,13 @@ public interface ApiService2 {
     @POST("oms-dataex/transport/api/deliveryList")
     Observable<ResultCode<List<DeliverySelectListtBean>>> deliverySelectList(
             @Body Map<String, Object> options);
+    //获取骑手位置
+    @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
+    Observable<TransportDataBean> transportGetType(@QueryMap Map<String, Object> options);
+
+    //物流查询
+    @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
+    Observable<DeliveryPSListtBean> deliveryNewSelectList(@QueryMap Map<String, Object> options);
 
 
     //查询支付密码有没有设置

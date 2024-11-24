@@ -367,12 +367,12 @@ public static class HermesBean implements Serializable {
              * itemIdSet : ["0_ed9e0d3677af4b0d972c48d3ae8f5c13_ed9e0d3677af4b0d972c48d3ae8f5c13"]
              * storeMpIdSet : [2410170000000195]
              * subNum : 2
-             * subOriginalAmount : 99.98
-             * subCouponDiscountAmount : 0.0
-             * subHermesDiscountAmount : 0.0
-             * subFreight : 2.0
-             * subPackageFee : 1.0
-             * subOrderAmount : 102.98
+             * subOriginalAmount : 商品总金额99.98
+             * subCouponDiscountAmount : 优惠券优惠金额0.0
+             * subHermesDiscountAmount :促销优惠金额 0.0
+             * subFreight : 运费2.0
+             * subPackageFee : 包装费	1.0
+             * subOrderAmount :订单合计	 102.98
              * group : 全球购
              */
 
@@ -709,7 +709,7 @@ public static class HermesBean implements Serializable {
             private Object exchangeList;
             private String createTime;
             private List<ItemListBean> itemList;
-            private List<?> hermesList;
+            private List<HermesListBean> hermesList;
             private List<?> giftList;
 
             public String getCartHermesId() {
@@ -752,11 +752,19 @@ public static class HermesBean implements Serializable {
                 this.itemList = itemList;
             }
 
-            public List<?> getHermesList() {
+            public List<HermesListBean> getHermesList() {
                 return hermesList;
             }
+            public static class HermesListBean {
+                private long hermesId;
+                private int type;
+                private String tagName;
+                private String tips;
+                private int totalNum;
+                private int discountAmount;
 
-            public void setHermesList(List<?> hermesList) {
+            }
+            public void setHermesList(List<HermesListBean> hermesList) {
                 this.hermesList = hermesList;
             }
 

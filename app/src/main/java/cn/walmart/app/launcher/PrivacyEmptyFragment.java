@@ -53,7 +53,7 @@ public class PrivacyEmptyFragment extends BaseFragment {
 
         PrivacyViewModel viewModel = new ViewModelProvider(this).get(PrivacyViewModel.class);
         viewModel.termsLiveData.observe(this, entryTerms -> {
-            if (entryTerms == null) {
+            if (!LauncherFragment.isNeedShow(getContext(),entryTerms)) {
                 //TODO
                 return;
             }
@@ -63,6 +63,7 @@ public class PrivacyEmptyFragment extends BaseFragment {
                 if (agree) {
                     CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
                     initThirdPartySDK();
+                    LauncherFragment.savePrivacyVersion(getContext(),entryTerms);
                     startWithPop(new SplashFragment());
                 } else {
                     System.exit(0);

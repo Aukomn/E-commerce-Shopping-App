@@ -24,7 +24,9 @@ import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
+import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.App;
@@ -100,7 +102,7 @@ import timber.log.Timber;
 /**
  * 搜索结果全部展示fragment  全球购商铺搜索结果页复用该页面
  */
-public class SearchAllFragment extends BaseFragment implements OnRefreshListener, OnLoadMoreListener, IGoodsCallback {
+public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMoreListener, IGoodsCallback {
 
     private static final String EXTRA_NAVCATEGORYIDS = "navCategoryIds";
     private static final String EXTRA_KEY_WORD = "keyword";
@@ -231,7 +233,6 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
         storeId = getArguments().getString(STOREID);
         params.firstPage();
         params.setKeyword(mKeyword);
-
     }
 
     @Override
@@ -266,6 +267,9 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
             case R.id.tv_delivery:
                 //极速达
                 updateTab(0);
+                params.setDeliveryCode(1);
+                params.firstPage();
+                search(true);
                 break;
             case R.id.tv_sale_num:
                 //销量
@@ -408,6 +412,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
             params.detail = req;
             detailsViewModel.addCart(SearchAllFragment.this, params);
         });
+        refreshLayout.setOnRefreshLoadMoreListener(this);
 
         //监听滑动的距离，判断"滑动到顶部"的按钮是否显示
         //列表布局和橱窗布局的判断方法不同
@@ -455,6 +460,9 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
                 } else {
                     mAdapter.addData(data);
                 }
+//                if (data.size() < 10) {
+//                    refreshLayout.finishLoadMoreWithNoMoreData();
+//                }
             }
         });
 
@@ -802,6 +810,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
     public void onRefresh(@NonNull @NotNull RefreshLayout refreshLayout) {
         params.firstPage();
         search(false);
+        refreshLayout.finishRefresh();
     }
 
     /**
@@ -811,6 +820,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
     public void onLoadMore(@NonNull @NotNull RefreshLayout refreshLayout) {
         params.nextPage();
         search(false);
+        refreshLayout.finishLoadMore();
     }
 
     /**

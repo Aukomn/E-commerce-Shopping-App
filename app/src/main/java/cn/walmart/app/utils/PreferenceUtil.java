@@ -7,6 +7,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStreamReader;
+import java.util.Map;
 
 public class PreferenceUtil {
     /**
@@ -137,6 +138,20 @@ public class PreferenceUtil {
     public static void deleShareAll(Context mContext) {
         SharedPreferences sp = mContext.getSharedPreferences(APP_CACHE_NAME, Context.MODE_PRIVATE);
         sp.edit().clear().commit();
+    }
+
+
+    public static void clearStartWithSpecificKey(Context mContext, String keyPrefix) {
+        SharedPreferences sp = mContext.getSharedPreferences(APP_CACHE_NAME, Context.MODE_PRIVATE);
+        Map<String, ?> allEntries = sp.getAll();
+        SharedPreferences.Editor editor = sp.edit();
+
+        for (Map.Entry<String, ?> entry : allEntries.entrySet()) {
+            if (entry.getKey().startsWith(keyPrefix)) {
+                editor.remove(entry.getKey());
+            }
+        }
+        editor.apply();
     }
 
     /**

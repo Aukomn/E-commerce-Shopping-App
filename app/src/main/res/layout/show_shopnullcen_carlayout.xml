@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    >
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/dp_32"
+        android:layout_marginRight="@dimen/dp_32"
+        android:background="@drawable/shop_null_bg"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="订单中的商品都失效了，去逛逛看一下其他商品吧"
+            android:textSize="16dp"
+            android:textColor="#111314"
+            android:gravity="center"
+            android:layout_margin="24dp"/>
+        <TextView
+            android:id="@+id/tv_goKuangKuang"
+            android:layout_width="180dp"
+            android:layout_height="48dp"
+            android:text="去逛逛"
+            android:textSize="18dp"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/qukuang_bgs"
+            android:layout_gravity="center_horizontal"/>
+
+    </LinearLayout>
+
+</LinearLayout>

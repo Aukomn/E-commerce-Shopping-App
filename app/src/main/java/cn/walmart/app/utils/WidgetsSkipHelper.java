@@ -318,9 +318,7 @@ public class WidgetsSkipHelper {
                 return;
             }
             String pageId = appData.substring(appData.indexOf("id=") + 3, appData.length());
-
             mFragment.start(CmsFormatFragment.newInstance(pageId, link.getShowYun()));
-
         }
 
         //商品
