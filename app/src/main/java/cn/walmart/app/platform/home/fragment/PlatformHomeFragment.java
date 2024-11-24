@@ -35,6 +35,7 @@ import com.amap.api.maps2d.model.LatLng;
 import com.azhon.appupdate.config.UpdateConfiguration;
 import com.azhon.appupdate.manager.DownloadManager;
 import com.azhon.appupdate.utils.ApkUtil;
+import com.azhon.appupdate.utils.SharePreUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
@@ -104,6 +105,7 @@ import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.LinkJumpHelper;
+import cn.walmart.app.utils.PreferenceUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
@@ -124,6 +126,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -877,13 +880,27 @@ public class PlatformHomeFragment extends BaseFragment {
                                 }
                             }
                         });
-
-                        if (!homeAdPopup.isShowing()) {
-                            homeAdPopup.showPopupWindow();
-                        }
+                    String prefKey = "latest_"+adMaterial.getId();
+                   if(isNeedShowADPop(prefKey)&&!homeAdPopup.isShowing()){
+                       homeAdPopup.showPopupWindow();
+                       PreferenceUtil.putLong(getContext(),prefKey,Calendar.getInstance().getTimeInMillis());
+                    }
                 }, throwable -> {
                     Timber.e(throwable.getMessage());
                 });
+    }
+
+    private boolean isNeedShowADPop(String prefKey){
+        long lastShown =PreferenceUtil.getLong(getContext(),prefKey,-1);
+        Calendar calendar = Calendar.getInstance();
+        long currentTime = calendar.getTimeInMillis();
+        if(lastShown>0){
+            // 判断是否已经过了24小时
+            if (currentTime - lastShown <= 24 * 60 * 60 * 1000) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private void hoverWindow() {
