@@ -4,8 +4,17 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
+    <View
+        android:layout_width="88dp"
+        android:layout_height="1dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/shape_goods_detail_line_0"
+        app:layout_constraintBottom_toBottomOf="@id/tv_goods_detail_tips"
+        app:layout_constraintEnd_toStartOf="@id/tv_goods_detail_tips"
+        app:layout_constraintTop_toTopOf="@id/tv_goods_detail_tips" />
+
     <TextView
-        android:id="@+id/tips"
+        android:id="@+id/tv_goods_detail_tips"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -17,14 +26,23 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <View
+        android:layout_width="88dp"
+        android:layout_height="1dp"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/shape_goods_detail_line_180"
+        app:layout_constraintBottom_toBottomOf="@id/tv_goods_detail_tips"
+        app:layout_constraintStart_toEndOf="@id/tv_goods_detail_tips"
+        app:layout_constraintTop_toTopOf="@id/tv_goods_detail_tips" />
+
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="1700dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
         android:background="#44123456"
         android:contentDescription="@string/app_name"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tips" />
+        app:layout_constraintTop_toBottomOf="@id/tv_goods_detail_tips" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

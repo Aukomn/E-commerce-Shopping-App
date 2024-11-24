@@ -7,7 +7,9 @@
     <com.youth.banner.Banner
         android:id="@+id/banner"
         android:layout_width="match_parent"
-        android:layout_height="375dp" />
+        android:layout_height="375dp"
+        app:delay_time="5000"
+        app:is_auto_loop="true" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_product_info"

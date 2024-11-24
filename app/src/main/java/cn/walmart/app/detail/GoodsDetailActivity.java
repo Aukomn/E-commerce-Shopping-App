@@ -24,7 +24,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
     private ActivityGoodsDetailBinding binding;
     private GoodsDetailViewModel viewModel;
 
-    private ModuleProductInfo moduleProductInfo;
+    private ModuleProduct moduleProduct;
     private ModuleReviews moduleReviews;
     private ModuleFeature moduleFeature;
 
@@ -77,7 +77,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("评价"));
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("详情"));
 
-        moduleProductInfo = new ModuleProductInfo(this, viewModel, binding.moduleProductInfo);
+        moduleProduct = new ModuleProduct(this, viewModel, binding.moduleProductInfo);
         moduleReviews = new ModuleReviews(this, viewModel, binding.moduleReviews);
         moduleFeature = new ModuleFeature(this, viewModel, binding.moduleFeature);
 
@@ -99,13 +99,13 @@ public class GoodsDetailActivity extends HyperBaseActivity {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             binding.nestedScrollView.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
-                float alpha = Math.min(1, scrollY / (300 * getResources().getDisplayMetrics().density));
+                float alpha = Math.min(1, scrollY / (250 * getResources().getDisplayMetrics().density));
                 binding.tabLayout.setAlpha(alpha);
                 updateTabSelection(scrollY);
             });
         } else {
             binding.nestedScrollView.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
-                float alpha = Math.min(1, scrollY / (300 * getResources().getDisplayMetrics().density));
+                float alpha = Math.min(1, scrollY / (250 * getResources().getDisplayMetrics().density));
                 binding.tabLayout.setAlpha(alpha);
                 updateTabSelection(scrollY);
             });
@@ -141,6 +141,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
             public void onTabReselected(TabLayout.Tab tab) {
             }
         });
+        binding.fab.setOnClickListener(v -> binding.nestedScrollView.smoothScrollTo(0, productInfoTop));
     }
 
     private void initData() {
@@ -151,10 +152,13 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         int targetScrollY = scrollY + appBarHeight;
         if (targetScrollY < reviewsTop) {
             binding.tabLayout.setScrollPosition(0, 0, true);
+            binding.fab.setVisibility(View.GONE);
         } else if (targetScrollY < featureTop) {
             binding.tabLayout.setScrollPosition(1, 0, true);
+            binding.fab.setVisibility(View.VISIBLE);
         } else {
             binding.tabLayout.setScrollPosition(2, 0, true);
+            binding.fab.setVisibility(View.VISIBLE);
         }
     }
 
