@@ -108,7 +108,7 @@ public class AddressManager {
     }
 
     //定位失败
-    private void locationFail() {
+    public void locationFail() {
         AddressListItem recentAddress = getRecentAddress();
         if (recentAddress != null) {
             ShareInfo.getInstance().setCurrentAddressInfo(CurrentAddressInfo.buildCurrentAddressInfo(recentAddress));
