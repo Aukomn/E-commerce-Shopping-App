@@ -896,7 +896,7 @@ public class PlatformHomeFragment extends BaseFragment {
                             }
                         });
                     String prefKey = "latest_"+adMaterial.getId();
-                   if(isNeedShowADPop(prefKey)&&!homeAdPopup.isShowing()){
+                   if(/*isNeedShowADPop(prefKey)&&*/!homeAdPopup.isShowing()){
                        homeAdPopup.showPopupWindow();
                        PreferenceUtil.putLong(getContext(),prefKey,Calendar.getInstance().getTimeInMillis());
                     }

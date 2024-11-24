@@ -30,9 +30,10 @@ public class LinkJumpHelper {
             linkParam.setData(JsonUtil.optString(linkJsonObj,"data"));
             linkParam.setPageType(JsonUtil.optString(linkJsonObj,"pageType"));
             linkParam.setType(JsonUtil.optString(linkJsonObj,"type"));
+
             if (ActivityLinkBean.LINK_TYPE_H5.equals(linkParam.getType())) {
                 String linkUrl = linkParam.getData();
-                if(TextUtils.isEmpty(linkUrl)&&(linkUrl.contains("https:") || linkUrl.contains("http:"))){
+                if(!TextUtils.isEmpty(linkUrl)&&(linkUrl.contains("https:") || linkUrl.contains("http:"))){
                     mFragment.start(H5WebFragment.getInstance(urlSwitch(linkUrl)));
                 }
             }else if(ActivityLinkBean.LINK_TYPE_COMMONDITY.equals(linkParam.getType())){
