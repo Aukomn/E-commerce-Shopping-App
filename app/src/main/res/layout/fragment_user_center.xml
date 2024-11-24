@@ -224,6 +224,10 @@
                     android:layout_below="@+id/v5"
                     android:layout_marginLeft="@dimen/dp_22"
                     android:layout_toRightOf="@+id/v4"
+                    tools:itemCount="4"
+                    android:orientation="horizontal"
+                    tools:listitem="@layout/fragment_coupon_list_item"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"/>
             </RelativeLayout>

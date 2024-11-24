@@ -1,5 +1,7 @@
 package cn.walmart.app.platform.usercenter;
 
+import static cn.walmart.app.qrcode.fragment.QRCodeScanFragment.TYPE_UNKNOWN;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ContentResolver;
@@ -20,9 +22,11 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -31,6 +35,7 @@ import com.bumptech.glide.request.RequestOptions;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
@@ -48,6 +53,8 @@ import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.CouponBean;
+import cn.walmart.app.base.network.CouponData;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
@@ -96,7 +103,7 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetJumpHelper;
 import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.widget.YJGEmptyView;
 import com.youth.banner.Banner;
 import com.youth.banner.indicator.CircleIndicator;
 
@@ -316,6 +323,7 @@ public class UserCenterFragment extends BaseFragment {
         //loadMemberCashCoupon();
         //未读消息
         getMsgCount();
+
         bindBuyCouponAction(null);
 
         if (AccountHelper.getInstance().isLogin()) {
@@ -709,7 +717,7 @@ public class UserCenterFragment extends BaseFragment {
                 .subscribe(result -> {
                     if (result != null && result.getData() != null && !result.getData().isEmpty()) {
 //                        setBuyCoupon(true);
-                        bindBuyCoupon(result.getData());
+                        /*bindBuyCoupon(result.getData());*/
                     } else {
 //                        setBuyCoupon(false);
                     }
@@ -719,9 +727,9 @@ public class UserCenterFragment extends BaseFragment {
                 });
     }
 
-    CouponItemAdapter couponItemAdapter;
+    /*CouponItemAdapter couponItemAdapter;*/
 
-    private void bindBuyCoupon(List<BuyCouponBean.Data> data) {
+   /* private void bindBuyCoupon(List<BuyCouponBean.Data> data) {
         couponItemAdapter = new CouponItemAdapter((ArrayList<BuyCouponBean.Data>) data);
         couponItemAdapter.setOnItemChildClickListener((adapter, view, position) -> {
             switch (view.getId()) {
@@ -739,9 +747,10 @@ public class UserCenterFragment extends BaseFragment {
 //                    .build());
 //        }
 //        rv_buy_coupon.setAdapter(couponItemAdapter);
-    }
+    }*/
 
     private void bindBuyCouponAction(List<BuyCouponBean.Data> data){
+        data = new ArrayList<>();
         BuyCouponBean.Data data1 = new BuyCouponBean.Data();
         data1.setActivityCode("1元");
         BuyCouponBean.Data data2 = new BuyCouponBean.Data();
@@ -754,13 +763,16 @@ public class UserCenterFragment extends BaseFragment {
         couponListAdapter = new CouponListAdapter((ArrayList<BuyCouponBean.Data>) data);
         couponListAdapter.setOnItemChildClickListener((adapter, view, position) -> {
             switch (view.getId()) {
-                case R.id.tv_buy_coupon:
-                    BuyCouponBean.Data dataItem = couponListAdapter.getItem(position);
-                    toBuyCashCoupon(dataItem);
+                case R.id.ll_coupon_item:
+                    Toast.makeText(getContext(),"暂时未开放",Toast.LENGTH_SHORT).show();
                     break;
             }
         });
+        ticketRecycler.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
         ticketRecycler.setAdapter(couponListAdapter);
+        couponListAdapter.setNewData(data);
+        couponListAdapter.notifyDataSetChanged();
+
     }
 
     private void toBuyCashCoupon(BuyCouponBean.Data dataItem) {
@@ -772,7 +784,7 @@ public class UserCenterFragment extends BaseFragment {
         mPaymentPopup.showPopupWindow();
     }
 
-    class CouponItemAdapter extends BaseQuickAdapter<BuyCouponBean.Data, BaseViewHolderExt> {
+  /*  class CouponItemAdapter extends BaseQuickAdapter<BuyCouponBean.Data, BaseViewHolderExt> {
         public CouponItemAdapter(@Nullable ArrayList<BuyCouponBean.Data> data) {
             super(R.layout.user_center_buy_coupon_item_center, data);
         }
@@ -800,7 +812,7 @@ public class UserCenterFragment extends BaseFragment {
                     .addOnClickListener(R.id.tv_buy_coupon);
         }
     }
-
+*/
     private SpannableString getPrice2(String price) {
         SpannableString spanColor = new SpannableString(price);
         if (price.contains(".")) {
@@ -1095,6 +1107,7 @@ public class UserCenterFragment extends BaseFragment {
     ///最后的点击时间
     private long mLastTouchTime = 0;
 
+    @SuppressLint("WrongConstant")
     private void initServiceNav(boolean isCaptain) {
         if (serviceNavList != null && serviceNavList.size() > 0) {
             /*if(isCaptain){
@@ -1158,7 +1171,7 @@ public class UserCenterFragment extends BaseFragment {
                     ((SupportFragment) getParentFragment()).start(new PrizeCenterFragment());
                 }
                 if ("扫一扫".equals(item.getTitle())) {
-                    ((SupportFragment) getParentFragment()).start(QRCodeScanFragment.newInstance(QRCodeScanFragment.TYPE_UNKNOWN).setBaseFragment(this));
+                    ((SupportFragment) getParentFragment()).start(QRCodeScanFragment.newInstance(TYPE_UNKNOWN).setBaseFragment(this));
                 }
                 if ("团长中心".equals(item.getTitle())) {
                     ((SupportFragment) getParentFragment()).start(new PartnerHomePageFragment());
@@ -1353,13 +1366,13 @@ public class UserCenterFragment extends BaseFragment {
                 });
     }
 
-    class CouponListAdapter extends BaseQuickAdapter<BuyCouponBean.Data, BaseViewHolderExt> {
+    class CouponListAdapter extends BaseQuickAdapter<BuyCouponBean.Data, BaseViewHolder> {
         public CouponListAdapter(@Nullable List<BuyCouponBean.Data> data) {
             super(R.layout.fragment_coupon_list_item, data);
         }
 
         @Override
-        protected void convert(@NonNull BaseViewHolderExt helper, BuyCouponBean.Data item) {
+        protected void convert(@NonNull BaseViewHolder helper, BuyCouponBean.Data item) {
             helper.setVisible(R.id.rl_coupon_limit_time, true)
                     .setText(R.id.tv_coupon_value, "8")
                     .setText(R.id.tv_coupon_notice, "满100元可用")
