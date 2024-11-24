@@ -5,6 +5,8 @@ import android.util.Log;
 
 import java.io.IOException;
 import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.List;
 
 import okhttp3.Interceptor;
 import okhttp3.MediaType;
@@ -23,27 +25,48 @@ import okio.BufferedSource;
  */
 public class LogInterceptor implements Interceptor {
 
+
     @Override
     public Response intercept(Chain chain) throws IOException {
         Request request = chain.request();
         long t1 = System.nanoTime();
         String url = request.url().toString();
-        Log.e("TAG", String.format("Sending request %s on %s%n%s%n  请求参数为: %s", url.replace("http", "htps"), chain.connection(), request.headers(), getRequestParmas(request)));
-
+        url = request.url().toString().replace("https://api-qa-hyper.walmartmobile.cn", "");
+        Log.i("httpLog", "[req     ]" + url + "\n\tparams = " + getRequestParmas(request));
         Response response = chain.proceed(request);
-        long t2 = System.nanoTime();
+//        long t2 = System.nanoTime();
 //        LogUtils.logE("TAG", String.format("Received response for %s in %.1fms%n%s", response.request().url(), (t2 - t1) / 1e6d, response.headers()));
         //获得返回的body，注意此处不要使用responseBody.string()获取返回数据，原因在于这个方法会消耗返回结果的数据(buffer)
         ResponseBody responseBody = response.body();
-        Log.e("TAG", "code-----" + response.code());
+//        Log.e("TAG", "code-----" + response.code());
         //为了不消耗buffer，我们这里使用source先获得buffer对象，然后clone()后使用
         BufferedSource source = responseBody.source();
         source.request(Long.MAX_VALUE); // Buffer the entire body.
         //获得返回的数据
         Buffer buffer = source.buffer();
         //使用前clone()下，避免直接消耗
-        Log.e("TAG", "response:" + buffer.clone().readString(Charset.forName("UTF-8")));
+        String responseString = buffer.clone().readString(Charset.forName("UTF-8"));
+        if (responseString.length() < 4000) {
+            Log.i("httpLog", "[response]" + url + "\n\tresponse = " + responseString);
+        } else {
+            List<String> strings = splitString(responseString, 3000);
+            Log.i("httpLog", "[response]" + url);
+            for (String string : strings) {
+                Log.i("httpLog", "\t" + string);
+            }
+        }
         return response;
+    }
+
+    public List<String> splitString(String string, int cutLength) {
+        List<String> splitString = new ArrayList<>();
+        int subLength = string.length();
+        int size = subLength / cutLength;
+        for (int i = 0; i < size; i++) {
+            splitString.add(string.substring(i * cutLength, i * cutLength + cutLength));
+        }
+        splitString.add(string.substring(size * cutLength));
+        return splitString;
     }
 
     public String getRequestParmas(Request request) {

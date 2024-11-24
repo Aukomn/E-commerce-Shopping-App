@@ -348,7 +348,6 @@ public class OrderListFragment extends BaseFragment {
             int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 500, getResources().getDisplayMetrics());
             popupWindowCard.setHeight(heightInPx);
         }
-//        LinearLayout.LayoutParams layoutParams=new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,500);
         popupWindowCard.setFocusable(true);
         popupWindowCard.setOutsideTouchable(true);
         popupWindowCard.setAnimationStyle(R.style.anim_menu_bottombar);

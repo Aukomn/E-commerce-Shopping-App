@@ -98,6 +98,7 @@
         android:background="@drawable/bg_8dp_all_white"
         android:layout_marginHorizontal="@dimen/dp_8"
         android:layout_width="match_parent"
+        android:visibility="gone"
 android:id="@+id/ticket_rl"
         android:layout_height="33dp">
         <TextView
