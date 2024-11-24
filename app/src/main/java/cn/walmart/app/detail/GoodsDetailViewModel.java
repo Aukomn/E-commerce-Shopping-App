@@ -7,10 +7,10 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import cn.walmart.app.base.HyperBaseViewModel;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -26,6 +26,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
 
     public final MutableLiveData<List<GoodsBannerBean>> bannerList = new MutableLiveData<>();
     public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
+    public final MutableLiveData<List<String>> goodsFeature = new MutableLiveData<>();
 
     public void getProductDetails(String productId) {
         Map<String, Object> params = new HashMap<>();
@@ -40,21 +41,30 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .subscribe(result -> {
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
                         if (!ObjectUtils.isEmpty(result.getData().merchantProdMediaList)) {
-                            bannerList.setValue(
-                                    result.getData().merchantProdMediaList.stream().map(it -> {
-                                        GoodsBannerBean bannerBean = new GoodsBannerBean();
-                                        bannerBean.id = it.itemId;
-                                        bannerBean.pictureUrl = it.pictureUrl;
-                                        bannerBean.type = it.type;
-                                        bannerBean.sortValue = it.sortValue;
-                                        bannerBean.videoUrl = it.videoUrl;
-                                        bannerBean.merchantProductId = it.merchantProdId;
-                                        bannerBean.isMainPicture = it.isMainPicture;
-                                        bannerBean.clientType = it.clientType;
-                                        bannerBean.isVideo = !TextUtils.isEmpty(it.videoUrl);
-                                        return bannerBean;
-                                    }).collect(Collectors.toList())
-                            );
+                            List<GoodsBannerBean> list = new ArrayList<>();
+                            for (int i = 0; i < result.getData().merchantProdMediaList.size(); i++) {
+                                GoodsBannerBean bannerBean = new GoodsBannerBean();
+                                bannerBean.id = result.getData().merchantProdMediaList.get(i).itemId;
+                                bannerBean.pictureUrl = result.getData().merchantProdMediaList.get(i).pictureUrl;
+                                bannerBean.type = result.getData().merchantProdMediaList.get(i).type;
+                                bannerBean.sortValue = result.getData().merchantProdMediaList.get(i).sortValue;
+                                bannerBean.videoUrl = result.getData().merchantProdMediaList.get(i).videoUrl;
+                                bannerBean.merchantProductId = result.getData().merchantProdMediaList.get(i).merchantProdId;
+                                bannerBean.isMainPicture = result.getData().merchantProdMediaList.get(i).isMainPicture;
+                                bannerBean.clientType = result.getData().merchantProdMediaList.get(i).clientType;
+                                bannerBean.isVideo = !TextUtils.isEmpty(result.getData().merchantProdMediaList.get(i).videoUrl);
+                                list.add(bannerBean);
+                            }
+                            bannerList.setValue(list);
+                        }
+                        if (!ObjectUtils.isEmpty(result.getData().describeList)) {
+                            List<String> list = new ArrayList<>();
+                            for (int i = 0; i < result.getData().describeList.size(); i++) {
+                                if (result.getData().describeList.get(i).content != null) {
+                                    list.add(result.getData().describeList.get(i).content);
+                                }
+                            }
+                            goodsFeature.setValue(list);
                         }
                     }
                 }, throwable -> {
