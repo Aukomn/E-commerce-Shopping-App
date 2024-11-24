@@ -7,7 +7,7 @@
     android:layout_height="@dimen/dp_72"
     android:orientation="vertical"
     android:background="@mipmap/bg_coupon"
-    android:layout_marginRight="@dimen/dp_4"
+    android:layout_marginRight="@dimen/dp_9"
     android:id="@+id/ll_coupon_item">
 
     <androidx.constraintlayout.widget.ConstraintLayout
