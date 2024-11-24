@@ -92,7 +92,7 @@ public class DiscountDetailsDialog extends NewBaseDialog {
         //设置为全屏dialog
         WindowManager.LayoutParams params = window.getAttributes();
         params.width = WindowManager.LayoutParams.MATCH_PARENT;
-        params.height = (int) (ScreenUtil.getDisplayHeight() * 0.55);
+        params.height = WindowManager.LayoutParams.WRAP_CONTENT;
     }
 
 

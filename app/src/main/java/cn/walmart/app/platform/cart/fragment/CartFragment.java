@@ -68,6 +68,7 @@ import cn.walmart.app.order.platform.model.CartMode;
 import cn.walmart.app.order.platform.model.Trade;
 import cn.walmart.app.order.service.fragment.ServiceCheckoutFragment;
 import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.platform.cart.CartConstant;
 import cn.walmart.app.platform.cart.bean.CartAdSourceItemBean;
 import cn.walmart.app.platform.cart.bean.ItemDeliveryBean;
 import cn.walmart.app.platform.cart.bean.ItemList;
@@ -170,6 +171,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     //优惠明细
     @BindView(R.id.pay_detail)
     TextView pay_detail;
+    @BindView(R.id.tv_invalid)
+    TextView tv_invalid;
+    @BindView(R.id.rl_invalid)
+    RelativeLayout rl_invalid;
 
     // 记录选中的商品
     Set<String> checkedList = new LinkedHashSet<>();
@@ -177,6 +182,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     Set<String> unCheckedList = new LinkedHashSet<>();
     @BindView(R.id.rv_list_one)
     NoRecyclerView rvListOne;
+    //失效商品
+    @BindView(R.id.rv_list_invalid_product)
+    NoRecyclerView rvListInvalidProduct;
     @BindView(R.id.total_price)
     TextView totalPrice;
     @BindView(R.id.go_pay)
@@ -381,13 +389,13 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     DialogUtil.dismissYJGLoadingDialog();
                     if (result.getErrorcode() == 0) {
                         WalmartCheckoutBean bean = JSONObject.parseObject(result.getData(), WalmartCheckoutBean.class);
-                        if (bean.getOrderWeight() == 1) {
-                            //超重
-                            confirmOwenWeightDialog((bean.getChannelCode().
-                                    equals("1003")) ? 1 : 0, "超重提示", "订单商品总重：30.99kg，已超过20.99kg\n" +
-                                    "请调整购物车");
-                            return;
-                        }
+//                        if (bean.getOrderWeight() == 1) {
+//                            //超重
+//                            confirmOwenWeightDialog((bean.getChannelCode().
+//                                    equals("1003")) ? 1 : 0, "超重提示", "订单商品总重：30.99kg，已超过20.99kg\n" +
+//                                    "请调整购物车");
+//                            return;
+//                        }
                         ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(bean));
                     } else if (result.getErrorcode() == 130190) {
                         //没有收货地址，提示用户新增收货地址]
@@ -1077,6 +1085,20 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                         mList = result.getCartStoreList();
                         firstItemAdapter = new FirstItemAdapter(mList);
+                        if (result != null && result.getInvalidItemList() != null) {
+                            if (result.getInvalidItemList().size() > 0) {
+                                rl_invalid.setVisibility(View.VISIBLE);
+                                tv_invalid.setText("失效商品(" + result.getInvalidItemList().size() + ")");
+                                InvalidProductItemAdapter invalidProductItemAdapter = new InvalidProductItemAdapter(result.getInvalidItemList());
+                                rvListInvalidProduct.setAdapter(invalidProductItemAdapter);
+                            } else {
+                                rl_invalid.setVisibility(View.GONE);
+                                tv_invalid.setText("失效商品(0)");
+                            }
+                        } else {
+                            tv_invalid.setText("失效商品(0)");
+                            rl_invalid.setVisibility(View.GONE);
+                        }
                         cartBean = result;
                         totalPrice.setText(result.getCartSummary().getTotalAmount() + "");
                         discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
@@ -1587,51 +1609,56 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     doChoiceAll(position);
                 }
             });
-//            checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-//                @Override
-//                public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-//
-//                }
-//            });
-            if (itemListBeanList != null) {
-                boolean checkstate = (checkNum == itemListBeanList.size());
-                cb_item_choice.setChecked(getAllCheck());
 
-                checkBox.setChecked(checkstate);
-            }
 
         }
     }
 
-    private boolean getAllCheck() {
-        if (checkedList != null && checkedList.size() > 0) {
-            if (mList != null) {
-                int itemNum = 0;
-                int checkNum = 0;
-                for (int i = 0; i < mList.size(); i++) {
-                    if (mList.get(i).getCartStoreHermesList() != null) {
-                        for (int j = 0; j < mList.get(i).getCartStoreHermesList().size(); j++) {
-                            if (mList.get(i).getCartStoreHermesList().get(j).getItemList() != null && mList.get(i).getCartStoreHermesList().get(j).getItemList().size() > 0) {
-                                List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean> itemListBeanList = mList.get(i).getCartStoreHermesList().get(j).getItemList();
-                                itemNum = itemListBeanList.size() + itemNum;
-                                for (int k = 0; k < itemListBeanList.size(); k++) {
-                                    if (itemListBeanList.get(k).getChecked() == 1) {
-                                        checkNum++;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+    /**
+     * 购物车失效商品
+     */
+    class InvalidProductItemAdapter extends BaseQuickAdapter<NewCartBean.InvalidItemBean, BaseViewHolder> {
 
-                if (itemNum == checkNum) {
-                    return true;
-
-                }
-            }
+        public InvalidProductItemAdapter(@Nullable List<NewCartBean.InvalidItemBean> data) {
+            super(R.layout.item_cart_invalid_product, data);
         }
-        return false;
+
+        @Override
+        protected void convert(@NonNull BaseViewHolder baseViewHolder, NewCartBean.InvalidItemBean bean) {
+            ImageView pic = baseViewHolder.getView(R.id.goods_img);
+            TextView goods_des = baseViewHolder.getView(R.id.goods_des);
+            TextView status = baseViewHolder.getView(R.id.tv_invalid_status);
+
+            Glide.with(getContext()).load(bean.getPicUrl()).into(pic);
+            if (!TextUtils.isEmpty(bean.getChineseName())) {
+                goods_des.setText(bean.getChineseName());
+            }
+            //商品状态 1-正常 2-库存不足 3-库存紧张 4-商品已失效 5-不支持购买 6-不在销售区域
+            switch (bean.getStatus()) {
+                case CartConstant.CART_PRODUCT_NORMAL:
+                    status.setText("正常");
+                    break;
+                case CartConstant.CART_PRODUCT_INSUFFICIENT_INVENTORY:
+                    status.setText("库存不足");
+                    break;
+                case CartConstant.CART_PRODUCT_INVENTORY_SHORTAGE:
+                    status.setText("库存紧张");
+                    break;
+                case CartConstant.CART_PRODUCT_PRODUCT_HAS_EXPIRED:
+                    status.setText("商品已失效");
+                    break;
+                case CartConstant.CART_PRODUCT_CANNOT_BE_PURCHASED:
+                    status.setText("不支持购买");
+                    break;
+                case CartConstant.CART_PRODUCT_NOT_IN_SALES_AREA:
+                    status.setText("不在销售区域");
+                    break;
+            }
+
+
+        }
     }
+
 //    }
 //    /**
 //     * 购物车第一个适配器
@@ -1689,6 +1716,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         protected void convert(@NonNull BaseViewHolder baseViewHolder, NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean itemListBean) {
             ImageView pic = baseViewHolder.getView(R.id.goods_img);
             TextView change_trans = baseViewHolder.getView(R.id.change_trans);
+            TextView price = baseViewHolder.getView(R.id.price);
             SwipeMenuLayout swipeMenuLayout = (SwipeMenuLayout) baseViewHolder.getView(R.id.root);
             swipeMenuLayout.setSwipeEnable(true);
             if (itemListBean.getOptionalDeliveryTypeList() != null && itemListBean.getOptionalDeliveryTypeList()
@@ -1754,8 +1782,13 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
             Glide.with(getContext()).load(itemListBean.getPicUrl()).into(pic);
             baseViewHolder.setText(R.id.goods_des, itemListBean.getChineseName());
-            baseViewHolder.setText(R.id.price, itemListBean.getEstimatePrice() + "");
-            baseViewHolder.setText(R.id.price1, itemListBean.getEstimatePrice() + "111");
+            if (!TextUtils.isEmpty(itemListBean.getEstimatePrice())) {
+                baseViewHolder.setText(R.id.price, itemListBean.getEstimatePrice() + "");
+                price.setVisibility(View.VISIBLE);
+            } else {
+                price.setVisibility(View.GONE);
+            }
+            baseViewHolder.setText(R.id.price1, itemListBean.getPrice() + "");
             BuyWidgetCart buyWidget = baseViewHolder.getView(R.id.ly_buy_widget);
             buyWidget.setCurrentNumber(itemListBean.getNum());
             CheckBox cb_all_cart_type_choice = baseViewHolder.getView(R.id.cb_item_choice);

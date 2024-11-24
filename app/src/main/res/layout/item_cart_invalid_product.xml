@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.mcxtzhang.swipemenulib.SwipeMenuLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginTop="@dimen/dp_8"
+    android:background="#ffffff"
+
+    android:orientation="vertical"
+    app:ios="true"
+    app:swipeEnable="true">
+
+    <RelativeLayout
+        android:id="@+id/ll_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+
+        <TextView
+            android:id="@+id/tv_invalid_type"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:background="@drawable/shape_bg_f3f5f6"
+            android:paddingLeft="@dimen/dp_2"
+            android:paddingRight="2dp"
+            android:text="失效"
+            android:textSize="12sp"
+            android:textColor="#AFB4B6" />
+
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/goods_img"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_marginVertical="@dimen/dp_8"
+            android:layout_marginLeft="@dimen/dp_8"
+            android:layout_toRightOf="@+id/tv_invalid_type"
+            app:riv_corner_radius="@dimen/dp_8" />
+
+        <TextView
+            android:id="@+id/goods_des"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@id/goods_img"
+            android:layout_marginLeft="@dimen/dp_8"
+            android:layout_marginRight="@dimen/dp_12"
+            android:layout_toRightOf="@+id/goods_img"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="娇兰 帝皇蜂姿黄金复原蜜 第三代 50ml 25年1月至月到期"
+            android:textColor="@color/main_tv_color"
+            android:textSize="13sp" />
+
+
+        <TextView
+            android:id="@+id/tv_invalid_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/goods_des"
+            android:layout_alignLeft="@id/goods_des"
+            android:layout_marginTop="17dp"
+            android:text="商品已下架"
+
+            android:textColor="#ED220B"
+            android:textSize="12sp" />
+
+
+
+
+    </RelativeLayout>
+
+
+</com.mcxtzhang.swipemenulib.SwipeMenuLayout>

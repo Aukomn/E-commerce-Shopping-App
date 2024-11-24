@@ -24,7 +24,7 @@ public class NewCartBean {
     private Object invalidSelfLifting;
     private List<CartStoreListBean> cartStoreList;
     private List<?> invalidCartStoreList;
-    private List<?> invalidItemList;
+    private List<InvalidItemBean> invalidItemList;
     private List<HermesBean> hermesList;
 
     public Object getRefId() {
@@ -83,14 +83,149 @@ public class NewCartBean {
         this.invalidCartStoreList = invalidCartStoreList;
     }
 
-    public List<?> getInvalidItemList() {
+    public List<InvalidItemBean> getInvalidItemList() {
         return invalidItemList;
     }
 
-    public void setInvalidItemList(List<?> invalidItemList) {
+    public void setInvalidItemList(List<InvalidItemBean> invalidItemList) {
         this.invalidItemList = invalidItemList;
     }
+public class InvalidItemBean implements Serializable{
 
+    /**
+     * itemId : 0_b59cfe0f4a527bab42e5edc8cc1104c8_b59cfe0f4a527bab42e5edc8cc1104c8
+     * checked : 1
+     * storeMpId : 2411130000008674
+     * num : 1
+     * price : null
+     * chineseName : 甜椒
+     * picUrl : https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8437649993281134593.jpeg
+     * attr : null
+     * status : 6
+     * stockNum : null
+     * createTime : 2024-11-24 16:33:42
+     * refId : null
+     * parentId : 2411130000008674
+     */
+
+    private String itemId;
+    private int checked;
+    private long storeMpId;
+    private int num;
+    private Object price;
+    private String chineseName;
+    private String picUrl;
+    private Object attr;
+    private int status;
+    private Object stockNum;
+    private String createTime;
+    private Object refId;
+    private long parentId;
+
+    public String getItemId() {
+        return itemId;
+    }
+
+    public void setItemId(String itemId) {
+        this.itemId = itemId;
+    }
+
+    public int getChecked() {
+        return checked;
+    }
+
+    public void setChecked(int checked) {
+        this.checked = checked;
+    }
+
+    public long getStoreMpId() {
+        return storeMpId;
+    }
+
+    public void setStoreMpId(long storeMpId) {
+        this.storeMpId = storeMpId;
+    }
+
+    public int getNum() {
+        return num;
+    }
+
+    public void setNum(int num) {
+        this.num = num;
+    }
+
+    public Object getPrice() {
+        return price;
+    }
+
+    public void setPrice(Object price) {
+        this.price = price;
+    }
+
+    public String getChineseName() {
+        return chineseName;
+    }
+
+    public void setChineseName(String chineseName) {
+        this.chineseName = chineseName;
+    }
+
+    public String getPicUrl() {
+        return picUrl;
+    }
+
+    public void setPicUrl(String picUrl) {
+        this.picUrl = picUrl;
+    }
+
+    public Object getAttr() {
+        return attr;
+    }
+
+    public void setAttr(Object attr) {
+        this.attr = attr;
+    }
+
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
+    }
+
+    public Object getStockNum() {
+        return stockNum;
+    }
+
+    public void setStockNum(Object stockNum) {
+        this.stockNum = stockNum;
+    }
+
+    public String getCreateTime() {
+        return createTime;
+    }
+
+    public void setCreateTime(String createTime) {
+        this.createTime = createTime;
+    }
+
+    public Object getRefId() {
+        return refId;
+    }
+
+    public void setRefId(Object refId) {
+        this.refId = refId;
+    }
+
+    public long getParentId() {
+        return parentId;
+    }
+
+    public void setParentId(long parentId) {
+        this.parentId = parentId;
+    }
+}
     public List<HermesBean> getHermesList() {
         return hermesList;
     }
@@ -847,7 +982,7 @@ public static class HermesBean implements Serializable {
                 private double price;
                 private boolean useVipPrice;
                 private Object vipPrice;
-                private double estimatePrice;
+                private String estimatePrice;
                 private Object hermesPrice;
                 private Object orderStartNum;
                 private Object orderMultipleNum;
@@ -1005,11 +1140,11 @@ public static class HermesBean implements Serializable {
                     this.vipPrice = vipPrice;
                 }
 
-                public double getEstimatePrice() {
+                public String getEstimatePrice() {
                     return estimatePrice;
                 }
 
-                public void setEstimatePrice(double estimatePrice) {
+                public void setEstimatePrice(String estimatePrice) {
                     this.estimatePrice = estimatePrice;
                 }
 

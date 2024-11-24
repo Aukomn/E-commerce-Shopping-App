@@ -52,10 +52,11 @@
 
         <TextView
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_centerVertical="true"
             android:layout_marginLeft="@dimen/dp_12"
             android:text="总计"
+            android:gravity="center"
             android:textColor="@color/main_tv_color"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -63,18 +64,20 @@
         <TextView
             android:id="@+id/total_price_tv"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_alignParentRight="true"
+            android:gravity="center"
             android:layout_centerVertical="true"
             android:layout_marginRight="@dimen/dp_12"
             android:textColor="@color/coupon_red"
             android:textSize="20sp"
             android:textStyle="bold"
-            tools:text="" />
+            tools:text="dsdsdsds" />
 
         <TextView
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
             android:layout_alignBaseline="@+id/total_price_tv"
             android:layout_marginRight="@dimen/dp_2"
             android:layout_toLeftOf="@+id/total_price_tv"
