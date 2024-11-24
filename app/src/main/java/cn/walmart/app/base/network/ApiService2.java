@@ -2778,6 +2778,7 @@ public interface ApiService2 {
             @Query("pageNo") int pageNo,
             @Query("pageSize") int pageSize,
             @Query("space") int space,
+            @Query("deliveryTypes") String deliveryTypes,
             @Query("companyId") String companyId
     );
 
