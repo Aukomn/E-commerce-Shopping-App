@@ -83,7 +83,7 @@
             android:orientation="vertical"
             android:background="@mipmap/me_bg"
             android:layout_width="match_parent"
-            android:layout_height="210dp">
+            android:layout_height="230dp">
             <LinearLayout
                 android:layout_marginTop="@dimen/dp_8"
                 android:layout_width="match_parent"
@@ -171,7 +171,7 @@
                 android:layout_height="wrap_content">
                 <ImageView
                     android:id="@+id/v1"
-                    android:layout_marginTop="@dimen/dp_0"
+                    android:layout_marginTop="@dimen/dp_15"
                     android:layout_marginLeft="@dimen/dp_25"
                     android:src="@mipmap/shengqian"
                     android:layout_width="wrap_content"
@@ -179,7 +179,7 @@
                 <TextView
                     android:id="@+id/v5"
                     android:layout_marginRight="@dimen/dp_25"
-                    android:layout_marginTop="@dimen/dp_3"
+                    android:layout_marginTop="@dimen/dp_13"
                     android:layout_alignParentRight="true"
                     android:textColor="@color/white"
                     android:textSize="12sp"
