@@ -13,7 +13,7 @@ public class AddCartReq implements Serializable {
     public String positioner;
     public List<Object> materialGroupList;
     public List<Object> combinationGroupList;
-
+    public List<GoodsReq> details;
     public static AddCartReq getParams() {
         AddCartReq addCartReq = new AddCartReq();
         addCartReq.activityPlatform = 1;
@@ -23,7 +23,7 @@ public class AddCartReq implements Serializable {
         return addCartReq;
     }
 
-    private static AddressReq createAddress() {
+    public static AddressReq createAddress() {
         AddressReq address = new AddressReq();
 //        address.cityCode = ShareInfo.getInstance().getAreaCode();
 //        address.regionCode = ShareInfo.getInstance().getAreaCode();

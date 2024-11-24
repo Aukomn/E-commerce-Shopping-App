@@ -12,9 +12,9 @@
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         android:drawableRight="@mipmap/arrow_down_dark"
-        android:drawablePadding="2dp"
+        android:drawablePadding="4dp"
         android:text="展开更多地址"
-        android:textColor="@color/color_333333"
+        android:textColor="@color/color_888E91"
         android:textSize="13sp" />
 
 </RelativeLayout>

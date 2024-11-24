@@ -92,6 +92,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     public static final int REQUEST_CODE_SELECT_CITY = 1;
     private static final int EDIT_ADDRESS = 2;
     private static final int REQUEST_CODE_OPEN_GPS = 3;
+    public static final int EXPAND_SIZE = 3;
 
     //适配器
     private ShopAddressSelectAdapter mAdapter;
@@ -238,7 +239,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
     private void setAddressDate() {
-        int showItem = mAddressExpand ? addressVOList.size() : 5;
+        int showItem = mAddressExpand ? addressVOList.size() : 3;
         addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
     }
 
@@ -391,7 +392,17 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             try {
                 switch (requestCode) {
                     case EDIT_ADDRESS:
-                        loadShopList(1);
+                        if (data != null && data.getBoolean(AddressEditFragment.IS_DELETE_CURRENT_LOCATION, false)) {
+                            ShareInfo.getInstance().setCurrentAddressInfo(null);
+                            LocationManager.getInstance().fetchAddress(() -> {
+                                return ShopAddressSelectFragment.this;
+                            });
+                        } else {
+                            locate(false);
+                        }
+                        setDeliveryAddress(4);
+                        loadAddressList(false);
+
                         break;
                     case REQUEST_CODE_OPEN_GPS:
                         startLocation();
@@ -431,9 +442,6 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             if (isFirst && !hasAddressInfo()) {
                 no_permission.setVisibility(View.VISIBLE);
                 showNoAddressLocationPopup(false);
-            }
-            if (AccountHelper.getInstance().isLogin()) {
-                loadAddressList(false);
             }
         } else {
             no_permission.setVisibility(View.GONE);
@@ -590,12 +598,20 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 }
                 mAddressTextView.setText(detail);
             } else {
-                mAddressTextView.setText(String.format(Locale.getDefault(), "%s  %s", item.getExactAddress(), item.getDetailAddress()));
+                mAddressTextView.setText(String.format(Locale.getDefault(), "%s  %s ", item.getExactAddress(), item.getDetailAddress()));
             }
 
+            String phoneNumber = item.getMobile().replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
             helper.setText(R.id.name, item.getUserName())
-                    .setText(R.id.mobile, item.getMobile())
+                    .setText(R.id.mobile, phoneNumber)
+                    .setGone(R.id.address_default, item.getIsDefault() == 1)
+                    .setGone(R.id.address_tag, !TextUtils.isEmpty(item.getAddressLabel()))
                     .addOnClickListener(R.id.edit);
+
+            String addressLabel = item.getAddressLabel();
+            if (!TextUtils.isEmpty(addressLabel)) {
+                helper.setText(R.id.address_tag, addressLabel);
+            }
         }
     }
 
@@ -663,7 +679,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     //加载完成
     private void onLoadFinish() {
         mLoadShop = true;
-        loadAddressList(false);
+//        loadAddressList(false);
         if (mLocationError == LocationManager.ERROR_NOT) {
             mOutside = !isInside(mLatLng.latitude, mLatLng.longitude);
             searchNear();
@@ -694,9 +710,9 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                     addressVOList = infos;
                     if (addressVOList != null && addressVOList.size() > 0) {
                         ll_harvest_address.setVisibility(View.VISIBLE);
-                        int showItem = Math.min(addressVOList.size(), 5);
+                        int showItem = Math.min(addressVOList.size(), EXPAND_SIZE);
                         addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
-                        if (addressVOList.size() > 5) {
+                        if (addressVOList.size() > EXPAND_SIZE) {
                             rl_expand.setVisibility(View.VISIBLE);
                         }
                     } else if (addressVOList != null && addressVOList.size() == 0) {
@@ -1060,7 +1076,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 }
                 case 1: {
                     if (addressVOList != null) {
-                        return mAddressExpand ? addressVOList.size() : Math.min(addressVOList.size(), 5);
+                        return mAddressExpand ? addressVOList.size() : Math.min(addressVOList.size(), EXPAND_SIZE);
                     }
                 }
                 break;
@@ -1105,7 +1121,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 }
                 break;
                 case 1: {
-                    return addressVOList != null && addressVOList.size() > 5;
+                    return addressVOList != null && addressVOList.size() > EXPAND_SIZE;
                 }
             }
             return false;

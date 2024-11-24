@@ -4,12 +4,13 @@
     android:id="@+id/ll_time"
     android:layout_height="41dp"
     android:gravity="center"
-    android:background="@color/color_f8f8f8"
+    android:background="#F3F5F6"
     android:orientation="vertical">
 
     <TextView
         android:id="@+id/tv_content"
-        style="@style/txt_style_14_33"
+        android:textSize="16dp"
+        android:textColor="#111314"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:singleLine="true"

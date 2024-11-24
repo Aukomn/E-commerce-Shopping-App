@@ -71,7 +71,7 @@ public class StateButton extends AppCompatButton {
         states = new int[4][];
 
         Drawable drawable = getBackground();
-        if (drawable != null && drawable instanceof StateListDrawable) {
+        if (drawable instanceof StateListDrawable) {
             mStateBackground = (StateListDrawable) drawable;
         } else {
             mStateBackground = new StateListDrawable();

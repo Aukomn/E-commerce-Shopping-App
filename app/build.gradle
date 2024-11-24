@@ -289,4 +289,3 @@ dependencies {
 //    profileImplementation 'cn.walmart.app:flutter_profile:1.0'
     releaseImplementation 'cn.walmart.app:flutter_release:1.0'
 }
-

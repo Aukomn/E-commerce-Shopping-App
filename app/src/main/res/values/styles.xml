@@ -26,7 +26,11 @@
         <!--默认的光标、选中的RadioButton颜色-->
         <item name="colorAccent">@color/color_ff101b</item>
     </style>
-
+    <!--设置中间弹出PopupWindow的动画-->
+    <style name="anim_popup_centerbar">
+        <item name="android:windowEnterAnimation">@anim/popup_centerbar_in</item>
+        <item name="android:windowExitAnimation">@anim/popup_centerbar_out</item>
+    </style>
     <style name="splashTheme_start" parent="Theme.AppCompat.Light.NoActionBar">
         <!--        <item name="android:windowBackground">@mipmap/launcher</item>-->
         <item name="android:windowTranslucentNavigation">true</item>
@@ -35,7 +39,11 @@
         <item name="windowActionBar">true</item>
         <item name="windowNoTitle">true</item>
     </style>
-
+    <!--popup的动画-->
+    <style name="anim_menu_bottombar">
+        <item name="android:windowEnterAnimation">@anim/jin</item>
+        <item name="android:windowExitAnimation">@anim/tui</item>
+    </style>
     <style name="splashTheme_content" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowTranslucentNavigation">true</item>
         <item name="android:windowTranslucentStatus">true</item>

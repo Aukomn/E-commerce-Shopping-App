@@ -5,11 +5,10 @@ import android.os.Parcelable;
 
 import com.amap.api.maps2d.model.LatLng;
 
+import timber.log.Timber;
+
 //收货地址信息
 public class AddressInfo implements Parcelable {
-
-    //id
-    public String id;
 
     //省份名称
     public String provinceName;
@@ -74,7 +73,11 @@ public class AddressInfo implements Parcelable {
 
     public static AddressInfo buildAddressInfo(AddressListItem info) {
         AddressInfo addressInfo = new AddressInfo();
-        addressInfo.id = info.getId();
+        try {
+            addressInfo.receiverId = Long.parseLong(info.getId());
+        } catch (NumberFormatException e) {
+            Timber.e(e, e.getMessage());
+        }
         addressInfo.userName = info.getUserName();
         addressInfo.address = info.getDetailAddress();
         addressInfo.detailAddress = info.getDetailAddress();
@@ -95,7 +98,6 @@ public class AddressInfo implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
-        dest.writeString(this.id);
         dest.writeString(this.provinceName);
         dest.writeString(this.cityName);
         dest.writeString(this.regionName);
@@ -115,7 +117,6 @@ public class AddressInfo implements Parcelable {
     }
 
     protected AddressInfo(Parcel in) {
-        this.id = in.readString();
         this.provinceName = in.readString();
         this.cityName = in.readString();
         this.regionName = in.readString();

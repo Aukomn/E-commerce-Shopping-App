@@ -53,6 +53,7 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ShareWXHelper;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 
@@ -80,6 +81,7 @@ public class PaymentResultFragment extends BaseFragment {
     public static final String EXTRA_ORDER_MERCHANTLIST_INFO = "merchantList";
     public static final String EXTRA_ORDER_ORDERAMOUNT_INFO = "orderAmount";
     public static final String EXTRA_PAY_SUCCESS = "paySuccess";
+    public static final String EXTRA_DELIVERY_DESC = "deliveryDesc";
     String orderCode;
     //单店铺的店铺信息，支付成功页面用
     private CheckoutBean.MerchantList mMerchantList;
@@ -87,6 +89,8 @@ public class PaymentResultFragment extends BaseFragment {
     Bitmap mSharedBitmap = null;
 
     boolean paySuccess;
+
+    String deliveryDesc;
 
     public static PaymentResultFragment newInstance(String orderCode) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
@@ -110,7 +114,7 @@ public class PaymentResultFragment extends BaseFragment {
         return fragment;
     }
 
-    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success) {
+    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success, String deliveryDesc) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
 
         Bundle bundle = new Bundle();
@@ -118,6 +122,7 @@ public class PaymentResultFragment extends BaseFragment {
         bundle.putParcelable(EXTRA_ORDER_MERCHANTLIST_INFO, merchantList);
         bundle.putString(EXTRA_ORDER_ORDERAMOUNT_INFO, orderAmount);
         bundle.putBoolean(EXTRA_PAY_SUCCESS, success);
+        bundle.putString(EXTRA_DELIVERY_DESC, deliveryDesc);
         fragment.setArguments(bundle);
 
         return fragment;
@@ -152,6 +157,9 @@ public class PaymentResultFragment extends BaseFragment {
 
     @BindView(R.id.tv_pay_fail)
     TextView tv_pay_fail;
+
+    @BindView(R.id.tv_delivery_desc)
+    TextView tv_delivery_desc;
 
     //详情
     OrderListBean.Data detailInfo;
@@ -244,6 +252,7 @@ public class PaymentResultFragment extends BaseFragment {
             //String amount = "<font color=\"#757575\">订单金额： </font><font color=\"#FF2832\">" + orderAmount + "</font>";
             mPayAmountMoneyTV.setText(Html.fromHtml(orderAmount));
             mPayAmountMoneyTV.setVisibility(View.VISIBLE);
+            deliveryDesc = getArguments().getString(EXTRA_DELIVERY_DESC);
         }
         if (!paySuccess) {
             ll_pay_success.setVisibility(View.GONE);
@@ -252,6 +261,10 @@ public class PaymentResultFragment extends BaseFragment {
             tv_pay_fail.setVisibility(View.VISIBLE);
             mPaymentDescTV.setText("支付失败");
             mPaymentState.setImageResource(R.mipmap.icon_pay_fail_new);
+        }
+        if(paySuccess && !StringUtil.isEmpty(deliveryDesc)){
+            tv_delivery_desc.setVisibility(View.VISIBLE);
+            tv_delivery_desc.setText(deliveryDesc);
         }
         getGoodList();
         getShowPopup();

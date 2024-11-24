@@ -1,5 +1,6 @@
 package cn.walmart.app.order.myorder;
 
+import android.content.Context;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
@@ -15,10 +16,13 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.SizeUtils;
+import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import cn.walmart.app.R;
+import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.order.myorder.bean.OrderListEntity;
+import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.StringUtil;
 
 public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHolder> {
@@ -34,16 +38,40 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         setDeliveryLabel(deliveryLabel, item.extField1);
         setOrderState(holder.getView(R.id.tv_order_state), item.orderStatus);
         RecyclerView recyclerView = holder.getView(R.id.rv_picture);
-        OrderImageAdapter imageAdapter = new OrderImageAdapter();
-        LinearLayoutManager layoutManager = new LinearLayoutManager(mContext);
+//        OrderImageAdapter imageAdapter = new OrderImageAdapter();
+//        LinearLayoutManager layoutManager = new LinearLayoutManager(mContext);
+//        layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
+//        recyclerView.setLayoutManager(layoutManager);
+        NoScrollLayoutManager layoutManager = new NoScrollLayoutManager(mContext);
         layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
         recyclerView.setLayoutManager(layoutManager);
-        recyclerView.setAdapter(imageAdapter);
-        imageAdapter.setNewData(item.allItems);
+//        recyclerView.setNestedScrollingEnabled(false);
+//        recyclerView.setAdapter(imageAdapter);
+//        imageAdapter.setNewData(item.allItems);
+        recyclerView.setAdapter(new BaseRVAdapter(mContext,item.allItems) {
+            @Override
+            public int getLayoutId(int viewType) {
+                return R.layout.item_order_image;
+            }
 
+            @Override
+            public void onBind(cn.walmart.app.baseadapter.BaseViewHolder holder2, int position) {
+                ImageView imageView = holder2.getView(R.id.imageView);
+                Glide.with(mContext)
+                        .load(item.allItems.get(position).productPicPath)
+                        .apply(GlideUtils.circleCrop(8))
+                        .into(imageView);
+                imageView.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        onActionListener.onImageClick(holder.getLayoutPosition());
+
+                    }
+                });
+            }
+        });
         holder.setText(R.id.tv_count, String.format("共%s件", item.getItemsTotalCount()));
         holder.setText(R.id.tv_freight, "");
-
 
         TextView tvPrice = holder.getView(R.id.tv_price);
         SpannableStringBuilder stringBuilder = new SpannableStringBuilder("￥");
@@ -193,7 +221,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_ed220b));
                 break;
             case 1050://待发货
-                textView.setText("待发货");
+                textView.setText("待配货");
                 textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_0787f3));
 
                 break;
@@ -247,6 +275,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         void onCancel(OrderListEntity item, int position);
         void onRemoveOrder(OrderListEntity item, int position);
         void onSHOrder(OrderListEntity item, int position);
+        void onImageClick(int itempos);
 
         void onMore();
     }

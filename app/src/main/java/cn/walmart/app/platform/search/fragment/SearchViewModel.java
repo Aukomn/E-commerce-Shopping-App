@@ -2,11 +2,13 @@ package cn.walmart.app.platform.search.fragment;
 
 import android.annotation.SuppressLint;
 import android.util.ArrayMap;
+import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -15,6 +17,7 @@ import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.platform.search.bean.FuzzySearchEntity;
+import cn.walmart.app.search.DataMaker;
 import cn.walmart.app.utils.ToastUtil;
 
 import java.util.ArrayList;
@@ -83,7 +86,8 @@ public class SearchViewModel extends BaseViewModel {
                             ToastUtil.alertCenter(context.requireContext(), "没搜到相关数据");
                         }
                         if (!isRecommended) {
-                            searchData.setValue(new ArrayList<>());
+//                            searchData.setValue(new ArrayList<>());
+                            searchData.setValue(DataMaker.getSearchResult(context.getContext()));
                         }
                         if (isLoading) {
                             hideLoading();

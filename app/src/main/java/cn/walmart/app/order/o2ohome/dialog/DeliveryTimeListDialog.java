@@ -213,8 +213,8 @@ public class DeliveryTimeListDialog extends BaseDialog {
                 holder.setTextColor(R.id.tv_content, getContext().getResources().getColor(R.color.color_0787f3));
                 holder.setBackgroundColor(R.id.ll_time, getContext().getResources().getColor(R.color.white));
             } else {
-                holder.setTextColor(R.id.tv_content, getContext().getResources().getColor(R.color.color_333333));
-                holder.setBackgroundColor(R.id.ll_time, getContext().getResources().getColor(R.color.color_f8f8f8));
+                holder.setTextColor(R.id.tv_content, getContext().getResources().getColor(R.color.color_111314));
+                holder.setBackgroundColor(R.id.ll_time, getContext().getResources().getColor(R.color.color_F3F5F6));
             }
         }
     }

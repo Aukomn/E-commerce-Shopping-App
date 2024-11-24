@@ -197,8 +197,11 @@ public class AddressManagerFragment extends BaseFragment {
 
     private void doEditAddress(AddressListItem item) {
         final AddressInfo addressInfo = new AddressInfo();
-
-        addressInfo.id = item.getId();
+        try {
+            addressInfo.receiverId = Long.parseLong(item.getId());
+        } catch (NumberFormatException e) {
+            Timber.e(e, e.getMessage());
+        }
         addressInfo.userName = item.getUserName();
         addressInfo.address = item.getCityName();
         addressInfo.detailAddress = item.getDetailAddress();

@@ -42,6 +42,8 @@ import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.RefBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.utils.ColorUtil;
+import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
@@ -61,7 +63,11 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
 
     @Override
     public void convert(@NonNull BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
-        LinearLayout llView = helper.getView(R.id.ly_func_bg);
+        String pageBgColor = item.getModuleListBean().getPageBgColor();
+        if(!StringUtil.isEmpty(pageBgColor)) {
+            helper.setBackgroundColor(R.id.ly_func_bg, Color.parseColor(pageBgColor));
+        }
+        LinearLayout llView = helper.getView(R.id.llMainNav);
         RelativeLayout rlHeadView = helper.getView(R.id.rlHeadView);
         RelativeLayout ly_nav = helper.getView(R.id.ly_nav);
         ImageView ivBg = helper.getView(R.id.iv_navigation_bg);
@@ -69,20 +75,20 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
         RecyclerView rvSmall = helper.getView(R.id.rv_small_function);
         TemplateVariableBean data = item.getModuleListBean().getTemplateVariable();
         //获取整体主题样式
-        int bgMarginTop = Integer.parseInt(data.getMarginTop())/2;
-        int bgMarginBottom = Integer.parseInt(data.getMarginBottom())/2;
-        int bgMarginHor = Integer.parseInt(data.getPageMargin())/2;//左右边距
+        int bgMarginTop = Integer.parseInt(data.getMarginTop());
+        int bgMarginBottom = Integer.parseInt(data.getMarginBottom());
+        int bgMarginHor = Integer.parseInt(data.getPageMargin());//左右边距
         int bgStyle = data.getBgStyle();
         ViewGroup.MarginLayoutParams bgLayoutParams = (ViewGroup.MarginLayoutParams) llView.getLayoutParams();
         if (bgMarginHor > 0){
-            bgLayoutParams.leftMargin = bgMarginHor;
-            bgLayoutParams.rightMargin = bgMarginHor;
+            bgLayoutParams.leftMargin = ScreenUtil.px2dp(bgMarginHor);
+            bgLayoutParams.rightMargin = ScreenUtil.px2dp(bgMarginHor);
         }
         if (bgMarginTop > 0){
-            bgLayoutParams.topMargin = bgMarginTop;
+            bgLayoutParams.topMargin = ScreenUtil.px2dp(bgMarginTop);
         }
         if (bgMarginBottom > 0){
-            bgLayoutParams.bottomMargin = bgMarginBottom;
+            bgLayoutParams.bottomMargin = ScreenUtil.px2dp(bgMarginBottom);
         }
         if (bgStyle == 2){
             String bgImg = data.getBgImg();

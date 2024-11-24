@@ -130,9 +130,6 @@ public abstract class BaseActivity extends SupportActivity implements LifecycleP
         if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
             showLogDialog(this);
         }
-//        if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-//            startActivity(new Intent(this, GoodsDetailActivity.class));
-//        }
         return super.onKeyDown(keyCode, event);
     }
 

@@ -11,6 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/ly_search_bar_style_A"
+        android:layout_marginTop="6dp"
         android:background="@color/color_f7f7f7"
         app:srlReboundDuration="600">
 
@@ -19,16 +20,16 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">-->
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_container"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@color/color_f7f7f7"
-                android:descendantFocusability="blocksDescendants"
-                android:overScrollMode="never"
-                android:scrollbars="none"
-                tools:listitem="@layout/fragment_platform_home_header" />
-       <!-- </androidx.core.widget.NestedScrollView>-->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/color_f7f7f7"
+            android:descendantFocusability="blocksDescendants"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            tools:listitem="@layout/fragment_platform_home_header" />
+        <!-- </androidx.core.widget.NestedScrollView>-->
     </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 
     <include layout="@layout/home_page_positioning_failed_view"

@@ -1,5 +1,6 @@
 package cn.walmart.app.platform.cart.fragment;
 
+
 import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -38,6 +39,7 @@ import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
+import cn.walmart.app.address.fragment.AddressEditFragment;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.App;
@@ -59,6 +61,7 @@ import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.order.groupbuy.bean.MerchantSelfBean;
 import cn.walmart.app.order.groupbuy.fragment.GroupBuyCheckoutFragment;
 import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
+import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.order.platform.fragment.PlatformCheckoutFragment;
 import cn.walmart.app.order.platform.model.CartMode;
 import cn.walmart.app.order.platform.model.Trade;
@@ -160,6 +163,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     RelativeLayout bottom_view;
     @BindView(R.id.ticket_rl)
     RelativeLayout ticket_rl;
+    @BindView(R.id.discount_money)
+    TextView discount_money;
+    @BindView(R.id.pay_detail)
+    TextView pay_detail;
 
     // 记录选中的商品
     Set<String> checkedList = new LinkedHashSet<>();
@@ -321,8 +328,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             case R.id.go_pay:
                 try {
                     //todo 跳转到结算
-
-                    checkStore();
+                    if (!ShareInfo.getInstance().hasAddress()) {
+                        notLocationDialog();
+                    } else {
+                        checkStore();
+                    }
                 } catch (NullPointerException | IndexOutOfBoundsException e) {
                     e.printStackTrace();
                     Toast.makeText(_mActivity, "结算失败，数据缺少", Toast.LENGTH_SHORT).show();
@@ -360,21 +370,34 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 .subscribe(result -> {
                     DialogUtil.dismissYJGLoadingDialog();
                     if (result.getErrorcode() == 0) {
-                        if (result.getData().getOrderWeight() == 1) {
+                        WalmartCheckoutBean bean = JSONObject.parseObject(result.getData(), WalmartCheckoutBean.class);
+                        if (bean.getOrderWeight() == 1) {
                             //超重
-                            confirmOwenWeightDialog((result.getData().getChannelCode().
+                            confirmOwenWeightDialog((bean.getChannelCode().
                                     equals("1003")) ? 1 : 0, "超重提示", "订单商品总重：30.99kg，已超过20.99kg\n" +
                                     "请调整购物车");
                             return;
                         }
+                        ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(bean));
+                    } else if (result.getErrorcode() == 130190) {
+                        //没有收货地址，提示用户新增收货地址]
+                        Toast.makeText(_mActivity, "没有收货地址，提示用户新增收货地址", Toast.LENGTH_SHORT).show();
+                        notLocationDialog();
+                    } else if (result.getErrorcode() == 130213) {
+                        //您购买的商品价格发生了变化，请重新确认
+                        confirmCancelCatDialog(result.getMsg());
+
+                    } else {
+//                        confirmCancelCatDialog(result.getMsg());
+
                     }
-                    ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(result.getData()));
                     Log.v(TAG, "checkoutBean==" + JSONObject.toJSONString(result.getData()));
 
 //                    Log.e(TAG, result.toString());
                 }, throwable -> {
                     DialogUtil.dismissYJGLoadingDialog();
-
+//                    Log.v(TAG, "checkoutBean==" + JSONObject.toJSONString(result.getData()));
+//                    ToastUtil.alert(_mActivity, throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
         Log.i("结算单", "end");
@@ -916,8 +939,42 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     }
                 })
                 .setNewDismiss(false);
-        if (type == 1) promptNewPopup.setLeftText("去自提");
         promptNewPopup.showPopupWindow();
+    }
+
+    PromptNewPopup notLocationDialog;
+
+    /**
+     * 结算时无收货地址
+     */
+    protected void notLocationDialog() {
+        notLocationDialog = new PromptNewPopup(getContext())
+                .setImg()
+                .setContent("选择收获地址")
+
+                .setLeftText("新增地址")
+                .setRightText("选择地址")
+                .withRightClick(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        notLocationDialog.dismiss();
+                        ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+
+//                        getShopcarInfo();
+                    }
+                }).withLeftClick(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        if (notLocationDialog != null) {
+                            notLocationDialog.dismiss();
+                        }
+                        startForResult(AddressEditFragment.newInstance(null), 1001);
+
+//                        getShopcarInfo();
+                    }
+                })
+                .setNewDismiss(false);
+        notLocationDialog.showPopupWindow();
     }
 
     /**
@@ -1010,7 +1067,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         mList = result.getCartStoreList();
                         firstItemAdapter = new FirstItemAdapter(mList);
                         cartBean = result;
-                        totalPrice.setText(result.getCartSummary().getTotalOriginalAmount() + "");
+                        totalPrice.setText(result.getCartSummary().getTotalAmount() + "");
+                        discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
                         rvListOne.setAdapter(firstItemAdapter);
                         if (result.getHermesList() != null && result.getHermesList().size() > 0) {
@@ -1026,11 +1084,15 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         mRefreshLy.finishRefresh();
                         totalPrice.setText("0");
                         goPay.setText("去结算(0)");
+                        discount_money.setText("已减¥" + "0");
+
                         firstItemAdapter.notifyDataSetChanged();
 //                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
                         totalPrice.setText(result.getCartSummary().getTotalAmount() + "");
+                        discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
+
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
                         ticket_rl.setVisibility(View.VISIBLE);
                         firstItemAdapter.notifyDataSetChanged();

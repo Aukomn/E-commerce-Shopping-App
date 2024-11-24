@@ -118,6 +118,7 @@ import cn.walmart.app.order.platform.bean.OnSiteInfoBean;
 import cn.walmart.app.order.platform.bean.OnSiteSubmissionBean;
 import cn.walmart.app.order.platform.bean.PickUpTimeBean;
 import cn.walmart.app.order.platform.bean.ReceiveAddressBean;
+import cn.walmart.app.order.platform.bean.ReturnAgainCartDataBean;
 import cn.walmart.app.order.platform.bean2.CheckoutBean;
 import cn.walmart.app.order.platform.bean2.OrderCodeBean;
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
@@ -2495,6 +2496,8 @@ public interface ApiService2 {
     //判断京东订单是取消订单/申请售后接口
     @GET("oms-api/jd/order/getReturnDetailByOrderCode")
     Observable<JdReturnTypeBean> getReturnDetailByOrderCode(@Query("orderCode") String orderCode);
+    @POST("frontier-trade-web/frontapi/cart/again/update")
+    Observable<ReturnAgainCartDataBean> getReturnAgainUpdate(@Body Map<String, Object> options);
 
     //京东取消订单/申请售后原因列表
     @POST("oms-api/jd/order/getApplyReason")
@@ -2677,7 +2680,7 @@ public interface ApiService2 {
     );
 
     @POST("frontier-trade-web/frontapi/checkout/initorder/post")
-    Observable<ResultCode<WalmartCheckoutBean>> initordernew(
+    Observable<ResultCode<String>> initordernew(
             @Body Map<String, String> options
     );
 
@@ -2765,6 +2768,10 @@ public interface ApiService2 {
     //选择配送时间
     @POST("/frontier-trade-web/frontapi/checkout/user/delivery/update")
     Observable<HttpResponse<WalmartCheckoutBean>> deliveryUpdate(@Body Map<String, Object> options);
+
+    //选择指定时间
+    @POST("/frontier-trade-web/frontapi/checkout/user/specifylocation/update")
+    Observable<HttpResponse<WalmartCheckoutBean>> specifylocationUpdate(@Body Map<String, Object> options);
 
     //删除收货地址
     @POST("/crm-web/frontapi/myaddress/address/delete")

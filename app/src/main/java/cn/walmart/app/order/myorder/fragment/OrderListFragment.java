@@ -12,17 +12,24 @@ import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.ArrayMap;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.WindowManager;
+import android.widget.CheckBox;
+import android.widget.ImageView;
+import android.widget.PopupWindow;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.azhon.appupdate.utils.LogUtil;
 import com.blankj.utilcode.util.ObjectUtils;
+import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chaoliu.spanlite.SpanBuilder;
 import com.google.gson.Gson;
@@ -39,6 +46,9 @@ import cn.walmart.app.R;
 import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.baseadapter.BaseRVAdapter;
+import cn.walmart.app.baseadapter.BaseViewHolder;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.PayEvent;
@@ -63,10 +73,12 @@ import cn.walmart.app.order.myorder.bean.OrderListEntity;
 import cn.walmart.app.order.myorder.bean.OrderReq;
 import cn.walmart.app.order.paybill.fragment.PayBillOrderDetailFragment;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;
+import cn.walmart.app.order.platform.bean.ReturnAgainCartDataBean;
 import cn.walmart.app.order.platform.dialog.CancelOrderReasonDialog;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.order.service.fragment.ServiceOrderDetailFragment;
 import cn.walmart.app.pay.bean.OrderVO;
+import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.platform.usercenter.fragment.NormalOrderDetailFragment;
 import cn.walmart.app.popup.ContactPopup;
@@ -79,6 +91,7 @@ import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.ColorUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
@@ -224,7 +237,7 @@ public class OrderListFragment extends BaseFragment {
 
             @Override
             public void buyAgain(OrderListEntity item, int position) {
-
+                getCartAgainPay((item.orderCode));
             }
 
             @Override
@@ -246,6 +259,13 @@ public class OrderListFragment extends BaseFragment {
 
             @Override
             public void onSHOrder(OrderListEntity item, int position) {
+
+            }
+
+            @Override
+            public void onImageClick(int itempos) {
+                String orderId = mAdapter.getItem(itempos).orderCode;
+                ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
 
             }
 
@@ -275,8 +295,214 @@ public class OrderListFragment extends BaseFragment {
 
 
     }
+    private List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS=new ArrayList<>();
+    //再次购买
+    private void getCartAgainPay(String orderCode){
+        Map<String, Object> option = new HashMap<>();
+        option.put("orderCode", orderCode);
+        AddCartReq.AddressReq params = AddCartReq.createAddress();
+        option.put("processType", "3");
+        option.put("addAddress", params);
+        option.put("businessType", "1");
+        option.put("activityPlatform", "1");
+        option.put("positioner", ShareInfo.getInstance().getPositioner());
+        option.put("areaCode", params.cityCode);
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getReturnAgainUpdate(option)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    Log.d("=====result==","=="+result.data.itemList.size());
+                    hideLoading();
+                    if (result != null && result.code.equals("0")) {
+                        if(result.data.itemList!=null&&result.data.itemList.size()>0){
+                            itemListDTOS.clear();
+                            itemListDTOS.addAll(result.data.itemList);
+                            ShowCarPayDialog(itemListDTOS);
+                        }else {
 
+                        }
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    Log.e("=====resultgetMessage==","=="+throwable.getMessage());
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+    private PopupWindow popupWindowCard;
+    private int isxuanzheShop=0;
+    //再次购买
+    private void ShowCarPayDialog(List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS){
+        if(popupWindowCard!=null){
+            if(popupWindowCard.isShowing()){
+                return;
+            }
+        }
+        isxuanzheShop=0;
+        View inflateCard = View.inflate(getActivity(), R.layout.show_activity_carlayout, null);
+        popupWindowCard = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        if(itemListDTOS.size()>=4){
+            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 500, getResources().getDisplayMetrics());
+            popupWindowCard.setHeight(heightInPx);
+        }
+        popupWindowCard.setFocusable(true);
+        popupWindowCard.setOutsideTouchable(true);
+        popupWindowCard.setAnimationStyle(R.style.anim_menu_bottombar);
+        WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+        lp.alpha = 0.8f;
+        getActivity().getWindow().setAttributes(lp);
+        popupWindowCard.setOnDismissListener(new PopupWindow.OnDismissListener() {
+            @Override
+            public void onDismiss() {
+                WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+                lp.alpha = 1f;
+                getActivity().getWindow().setAttributes(lp);
+            }
+        });
+        inflateCard.findViewById(R.id.btn_close_shop).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                popupWindowCard.dismiss();
+            }
+        });
+        RecyclerView recyclerView_shop=inflateCard.findViewById(R.id.recyclerView_shop);
+        recyclerView_shop.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
+        CheckBox checkbox_shopAll=inflateCard.findViewById(R.id.checkbox_shopAll);
 
+        TextView tv_yixuanNum=inflateCard.findViewById(R.id.tv_yixuanNum);
+//        int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 400, getResources().getDisplayMetrics());
+//        recyclerView_shop.getLayoutParams().height = heightInPx;
+//        recyclerView_shop.requestLayout();
+        inflateCard.findViewById(R.id.btn_submit_shop).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                addCart();
+            }
+        });
+        recyclerView_shop.setAdapter(new BaseRVAdapter(getActivity(),itemListDTOS) {
+            @Override
+            public int getLayoutId(int viewType) {
+                return R.layout.item_item_order_reason;
+            }
+
+            @Override
+            public void onBind(BaseViewHolder holder, int position2) {
+                TextView tv_price_shop=holder.getTextView(R.id.tv_price_shop);
+                SpannableString spanprice= StringUtil.changTVsize("￥" + itemListDTOS.get(position2).price, 0.9f);
+                tv_price_shop.setText(spanprice);
+                ImageView iv_picture_shop=holder.getImageView(R.id.iv_picture_shop);
+                TextView tv_title_shop=holder.getTextView(R.id.tv_title_shop);
+                TextView tv_count_shop=holder.getTextView(R.id.tv_count_shop);
+                Glide.with(mContext)
+                        .load(itemListDTOS.get(position2).picUrl)
+                        .apply(GlideUtils.circleCrop(8))
+                        .into(iv_picture_shop);
+                tv_title_shop.setText(itemListDTOS.get(position2).chineseName);
+                CheckBox checkbox_shop=holder.getView(R.id.checkbox_shop);
+                tv_count_shop.setText("x"+itemListDTOS.get(position2).num);
+                TextView tv_shopstatus=holder.getTextView(R.id.tv_shopstatus);
+                tv_shopstatus.setVisibility(View.VISIBLE);
+                switch (itemListDTOS.get(position2).status){//商品状态 1-正常，2-无货，3-库存紧张，4-失效
+                    case 1:
+                        itemListDTOS.get(position2).isCheckBox=true;
+                        tv_shopstatus.setVisibility(View.GONE);
+                        break;
+                    case 2:
+                        itemListDTOS.get(position2).isCheckBox=false;
+                        tv_shopstatus.setText("无货");
+                        break;
+                    case 3:
+                        itemListDTOS.get(position2).isCheckBox=true;
+                        tv_shopstatus.setText("库存紧张");
+                        break;
+                    case 4:
+                        itemListDTOS.get(position2).isCheckBox=false;
+                        tv_shopstatus.setText("已失效");
+                        break;
+                }
+                if(itemListDTOS.get(position2).isCheckBox){
+                    checkbox_shop.setChecked(true);
+                    isxuanzheShop++;
+                }else {
+                    checkbox_shop.setChecked(false);
+                    isxuanzheShop--;
+                }
+
+                if(isxuanzheShop>0){
+                    checkbox_shopAll.setChecked(true);
+                    tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
+                }else {
+                    checkbox_shopAll.setChecked(false);
+                    tv_yixuanNum.setText("已选0件");
+                }
+                holder.getView(R.id.ll_itemOnclick).setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        if(itemListDTOS.get(position2).isCheckBox){
+                            isxuanzheShop--;
+                            checkbox_shop.setChecked(false);
+                            itemListDTOS.get(position2).isCheckBox=false;
+                        }else {
+                            isxuanzheShop++;
+                            checkbox_shop.setChecked(true);
+                            itemListDTOS.get(position2).isCheckBox=true;
+                        }
+                        if(isxuanzheShop>0){
+                            checkbox_shopAll.setChecked(true);
+                            tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
+                        }else {
+                            checkbox_shopAll.setChecked(false);
+                            tv_yixuanNum.setText("已选0件");
+                        }
+                    }
+                });
+            }
+
+        });
+        popupWindowCard.showAtLocation(getActivity().findViewById(R.id.ly_pull_refresh),
+                Gravity.BOTTOM, 0, 0);
+
+    }
+    public void addCart() {
+        showLoading();
+        AddCartReq params = AddCartReq.getParams();
+        List<AddCartReq.GoodsReq> goodsReqList=new ArrayList<>();
+        for (int i=0;i<itemListDTOS.size();i++){
+            if(itemListDTOS.get(i).isCheckBox){
+                AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(
+                        0, itemListDTOS.get(i).num, itemListDTOS.get(i).storeMpId+""
+                );
+                goodsReqList.add(req);
+            }
+        }
+        params.details =goodsReqList;
+        params.positioner = ShareInfo.getInstance().getPositioner();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .addCart2(params)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    hideLoading();
+                    if(result.isSuccess()){
+                        showToast("加入购物车成功");
+                        if(popupWindowCard!=null){
+                            popupWindowCard.dismiss();
+                        }
+                    } else {
+                        showToast("加入购物车失败");
+                    }
+
+                }, throwable -> {
+                    hideLoading();
+                    showToast("加入购物车失败");
+                    ToastUtil.alertCenter(this.requireContext(), throwable.getMessage());
+                });
+    }
     private void getReturnDetailByOrderCode(OrderListBean.Data item, SupportFragment parentFragment, int position, boolean isApply) {
         showLoading();
         RetrofitClient.getInstance()

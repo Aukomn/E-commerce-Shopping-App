@@ -2241,6 +2241,15 @@ public class OrderListBean {
         //是否支付内部资产抵扣运费
         private int isDeductPackingFee;
         private String orderReceiveDateStr;
+        private String payNo;
+
+        public String getPayNo() {
+            return payNo;
+        }
+
+        public void setPayNo(String payNo) {
+            this.payNo = payNo;
+        }
 
         public String getOrderReceiveDateStr() {
             return orderReceiveDateStr;

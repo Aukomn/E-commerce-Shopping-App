@@ -28,6 +28,7 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
             android:text="个性化推荐"
+            android:textStyle="bold"
             android:textColor="@color/main_tv_color"
             android:textSize="18sp" />
     </RelativeLayout>

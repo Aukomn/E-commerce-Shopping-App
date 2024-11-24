@@ -36,7 +36,7 @@ public class CurrentAddressInfo implements Serializable {
         if (deliveryAddressInfo == null) {
             deliveryAddressInfo = new AddressInfo();
         }
-        deliveryAddressInfo.id = object.optString("addr_id");
+        deliveryAddressInfo.receiverId = object.optLong("addr_id");
         deliveryAddressInfo.userName = object.optString("name");
         deliveryAddressInfo.address = object.optString("addr");
         deliveryAddressInfo.detailAddress = object.optString("unit");

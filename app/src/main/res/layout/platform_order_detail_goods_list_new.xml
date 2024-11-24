@@ -97,17 +97,45 @@
 
         </LinearLayout>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/tv_goods_list"
+        <LinearLayout
+            android:id="@+id/ll_RecyViewMore"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:overScrollMode="never"
-            android:paddingLeft="@dimen/dp_16"
-            android:paddingRight="@dimen/dp_16"
-            android:scrollbars="none"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:itemCount="1"
-            tools:listitem="@layout/platform_order_detail_goods_list_item" />
+            android:orientation="vertical">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/tv_goods_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:overScrollMode="never"
+                android:paddingLeft="@dimen/dp_16"
+                android:layout_weight="1"
+                android:paddingRight="@dimen/dp_16"
+                android:scrollbars="none"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="1"
+                tools:listitem="@layout/platform_order_detail_goods_list_item" />
+            <LinearLayout
+                android:id="@+id/ll_LookMoreShopList"
+                android:layout_width="match_parent"
+                android:gravity="center"
+                android:visibility="gone"
+                android:orientation="horizontal"
+                android:layout_height="40dp">
+                <TextView
+                    android:id="@+id/tv_AllShopNum"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="共0件"/>
+                <ImageView
+                    android:id="@+id/iv_lookMoreIcon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:src="@mipmap/jiantou_xiangxia_icon"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
 
     </LinearLayout>
 
