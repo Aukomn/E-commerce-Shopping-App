@@ -1,6 +1,7 @@
 package cn.walmart.app.launcher;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
@@ -453,13 +454,13 @@ public class LauncherFragment extends BaseFragment {
                 return;
             }
 
-            final boolean needUpdate = isNeedShow(entryTerms);
+            final boolean needUpdate = isNeedShow(getContext(),entryTerms);
             if (needUpdate) {
                 PrivacyDialog dialog = PrivacyDialog.instance(getString(R.string.privacy_policy_update), entryTerms);
                 dialog.setOnConfirmListener(agree -> {
                     if (agree) {
                         CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
-                        savePrivacyVersion(entryTerms);
+                        savePrivacyVersion(getContext(),entryTerms);
                         startMainPageIfNotNeedGuide();
                     } else {
                         System.exit(0);
@@ -475,13 +476,16 @@ public class LauncherFragment extends BaseFragment {
         viewModel.getPrivacy(this);
     }
 
-    private boolean isNeedShow(List<EntryTerm> serverTerms) {
+    public static boolean isNeedShow(Context context, List<EntryTerm> serverTerms) {
+        if(null==serverTerms||serverTerms.size()<=0){
+            return false;
+        }
         for (EntryTerm entryTerm : serverTerms) {
             if (entryTerm!=null) {
                 String versionKey = "privacy_"+entryTerm.getEntryTermsId();
-                int cacheVersion = PreferenceUtil.getInt(getContext(),versionKey,-1);
+                int cacheVersion = PreferenceUtil.getInt(context,versionKey,-1);
                 if(entryTerm.getVersionNo()!=cacheVersion){
-                    PreferenceUtil.clearStartWithSpecificKey(getContext(),"privacy_");
+                    PreferenceUtil.clearStartWithSpecificKey(context,"privacy_");
                     return true;
                 }
             }
@@ -489,11 +493,11 @@ public class LauncherFragment extends BaseFragment {
         return false;
     }
 
-    private void savePrivacyVersion(List<EntryTerm> serverTerms) {
+    public static void savePrivacyVersion(Context context ,List<EntryTerm> serverTerms) {
         for (EntryTerm entryTerm : serverTerms) {
             if (entryTerm!=null) {
                 String versionKey = "privacy_"+entryTerm.getEntryTermsId();
-                PreferenceUtil.putInt(getContext(),versionKey,entryTerm.getVersionNo());
+                PreferenceUtil.putInt(context ,versionKey,entryTerm.getVersionNo());
             }
         }
     }
