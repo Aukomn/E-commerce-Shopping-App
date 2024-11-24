@@ -35,6 +35,9 @@ public class ModuleProduct {
                     .addBannerLifecycleObserver(activity)
                     .setIndicator(new NumIndicator(activity));
         });
+        AmountUtil.formatAmount(binding.tvGoodsPrice, 167.9);
+        binding.tvGoodsName.setText("开口熟金枕榴莲 约6斤/个");
+        binding.tvGoodsDesc.setText("青皮熟已裂口，出肉率25%-30%，建议24小时内打开食用");
     }
 
     private void initListener() {

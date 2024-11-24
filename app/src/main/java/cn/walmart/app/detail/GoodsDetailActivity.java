@@ -24,13 +24,8 @@ public class GoodsDetailActivity extends HyperBaseActivity {
     private ActivityGoodsDetailBinding binding;
     private GoodsDetailViewModel viewModel;
 
-    private ModuleProduct moduleProduct;
-    private ModuleReviews moduleReviews;
-    private ModuleFeature moduleFeature;
-
-    private int productInfoTop, reviewsTop, featureTop;
-    private int appBarHeight;
-    private int dividerHeight;
+    private int productTop, reviewsTop, featureTop;
+    private int appBarHeight, dividerHeight;
 
     public static void startActivity(Context context, String goodsId) {
         Intent intent = new Intent(context, GoodsDetailActivity.class);
@@ -79,9 +74,9 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("评价"));
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("详情"));
 
-        moduleProduct = new ModuleProduct(this, viewModel, binding.moduleProductInfo);
-        moduleReviews = new ModuleReviews(this, viewModel, binding.moduleReviews);
-        moduleFeature = new ModuleFeature(this, viewModel, binding.moduleFeature);
+        new ModuleProduct(this, viewModel, binding.moduleProduct);
+        new ModuleReviews(this, viewModel, binding.moduleReviews);
+        new ModuleFeature(this, viewModel, binding.moduleFeature);
 
         LinearLayoutCompat linearLayoutCompat = (LinearLayoutCompat) binding.nestedScrollView.getChildAt(0);
         if (linearLayoutCompat != null) {
@@ -93,7 +88,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
             public void onGlobalLayout() {
                 binding.getRoot().getViewTreeObserver().removeOnGlobalLayoutListener(this);
                 appBarHeight = binding.appBarLayout.getHeight();
-                productInfoTop = binding.moduleProductInfo.getRoot().getTop();
+                productTop = binding.moduleProduct.getRoot().getTop();
                 reviewsTop = binding.moduleReviews.getRoot().getTop() - dividerHeight;
                 featureTop = binding.moduleFeature.getRoot().getTop() - 2 * dividerHeight;
             }
@@ -119,20 +114,16 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         binding.tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
-                int position = tab.getPosition();
-                int y = 0;
-                switch (position) {
-                    case 0:
-                        y = productInfoTop;
-                        break;
+                int scrollToY = productTop;
+                switch (tab.getPosition()) {
                     case 1:
-                        y = reviewsTop;
+                        scrollToY = reviewsTop;
                         break;
                     case 2:
-                        y = featureTop;
+                        scrollToY = featureTop;
                         break;
                 }
-                binding.nestedScrollView.smoothScrollTo(0, y);
+                binding.nestedScrollView.smoothScrollTo(0, scrollToY);
             }
 
             @Override
@@ -143,7 +134,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
             public void onTabReselected(TabLayout.Tab tab) {
             }
         });
-        binding.fab.setOnClickListener(v -> binding.nestedScrollView.smoothScrollTo(0, productInfoTop));
+        binding.fab.setOnClickListener(v -> binding.nestedScrollView.smoothScrollTo(0, productTop));
         binding.btnAddCart.setOnClickListener(v -> {
             viewModel.addCart(getGoodsId(), 1);
         });
