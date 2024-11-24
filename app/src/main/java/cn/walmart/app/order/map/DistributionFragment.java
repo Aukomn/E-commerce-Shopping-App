@@ -420,7 +420,7 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
         if(bean == null){
             return;
         }
-        qsPhone = bean.getTransporterPhone();
+        qsPhone  = bean.getTransporterPhone();
         qsName = bean.getTransporterName();
         sjPhone = bean.getContactMobileNo();
         if(!StringUtil.isEmpty(qsPhone)){
