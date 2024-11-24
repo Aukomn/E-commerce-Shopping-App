@@ -1353,18 +1353,15 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             emptyView.setEmptyActionBgSe(Color.parseColor("#FFFFFF"));
             emptyView.setEmptyActionStrokeSe(Color.parseColor("#ffc9cdcf"));
             emptyView.setEmptyActionTextColorSe(Color.parseColor("#111314"));
-            emptyView.setEmptyActionListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    // 切换至首页
-                    EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_HOME));
-                    final Fragment parentFragment = getParentFragment();
-                    if (parentFragment != null && parentFragment instanceof CmsFormatFragment) {
-                        ((CmsFormatFragment) parentFragment).popTo(MainFragment.class, false);
-                    }
-                    if (parentFragment != null && parentFragment instanceof GroupFragment) {
-                        ((GroupFragment) parentFragment).popTo(MainFragment.class, false);
-                    }
+            emptyView.setEmptyActionListener(view -> {
+                // 切换至首页
+                EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_HOME));
+                final Fragment parentFragment = getParentFragment();
+                if (parentFragment != null && parentFragment instanceof CmsFormatFragment) {
+                    ((CmsFormatFragment) parentFragment).popTo(MainFragment.class, false);
+                }
+                if (parentFragment != null && parentFragment instanceof GroupFragment) {
+                    ((GroupFragment) parentFragment).popTo(MainFragment.class, false);
                 }
             });
             firstItemAdapter.setEmptyView(emptyView);
@@ -1687,7 +1684,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             rl_delete.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-//删除单个商品
+                    //删除单个商品
                     new PromptNewPopup(getContext())
                             .setContent("确定删除该商品？")
                             .setLeftText("取消")

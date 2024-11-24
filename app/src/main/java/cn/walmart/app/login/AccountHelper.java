@@ -344,15 +344,12 @@ public class AccountHelper {
             }
         } else {
             this.loginHandler = handler;
-
             // 暂时使用 Activity 跳转（Fragment）
             final Activity activity = App.getInstance().getTopActivity();
-
             //防止连点两次登录
             if (activity instanceof LoginBaseActivity) {
                 return false;
             }
-
             //老的登录
             //Intent intent = LoginBaseActivity.getIntentWithFragment(activity, OneKeyLoginFragment.class);
             //activity.startActivity(intent);

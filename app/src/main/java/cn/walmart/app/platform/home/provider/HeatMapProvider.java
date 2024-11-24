@@ -43,7 +43,10 @@ import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import java.util.ArrayList;
 import java.util.List;
 
-//首页挂件--热图
+/**
+ * 首页热图组件
+ * 单图，动态点击区域
+ */
 public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
     private BaseFragment mFragment;
     //背景色
@@ -85,10 +88,11 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         if(!StringUtil.isEmpty(pageBgColor)) {
             llView.setBackgroundColor(Color.parseColor(pageBgColor));
         }
+        ImageView imageView = helper.getView(R.id.iv_bg);
 
-        /*int bgMarginTop = Integer.parseInt(temp.getMarginTop());
+        int bgMarginTop = Integer.parseInt(temp.getMarginTop());
         int bgMarginBottom = Integer.parseInt(temp.getMarginBottom());
-        int bgMarginHor = Integer.parseInt(temp.getPageMargin());//左右边距
+        int bgMarginHor = Integer.parseInt((temp.getPageMargin() == null)? "0":temp.getPageMargin());//左右边距
         ViewGroup.MarginLayoutParams bgLayoutParams = (ViewGroup.MarginLayoutParams) llView.getLayoutParams();
         if (bgMarginHor > 0){
             bgLayoutParams.leftMargin = ScreenUtil.px2dp(bgMarginHor);
@@ -99,9 +103,9 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         }
         if (bgMarginBottom > 0){
             bgLayoutParams.bottomMargin = ScreenUtil.px2dp(bgMarginBottom);
-        }*/
+        }
 
-        ImageView imageView = helper.getView(R.id.iv_bg);
+
         int screenWidth = ScreenUtils.getScreenWidth();
         int itemWidth = screenWidth - ScreenUtils.dp2px(16);
         Glide.with(mFragment).asBitmap().load(bgimgUrl).into(new SimpleTarget<Bitmap>() {
@@ -142,6 +146,9 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
 
     }
 
+    /**
+     * 获取点击区域
+     */
     public List<HeatMapCoordinate> getCoordinateList(ImageView imageView,List<HeatMapDataBean> heatMapDataList){
         List<HeatMapCoordinate> heatMapCoordinatesList = new ArrayList<>();
         for(HeatMapDataBean heatMapDataBean : heatMapDataList){

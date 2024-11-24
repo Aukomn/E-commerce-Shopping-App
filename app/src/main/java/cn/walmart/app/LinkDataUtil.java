@@ -1,13 +1,24 @@
 package cn.walmart.app;
 
-import android.content.Context;
+import android.app.Activity;
+import android.content.Intent;
+
+import org.greenrobot.eventbus.EventBus;
 
 import java.util.List;
 
+import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.LoginActivity;
+import cn.walmart.app.login.fragment.LoginBaseActivity;
+import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.RefBean;
+import cn.walmart.app.platform.search.fragment.SearchAllFragment;
+import cn.walmart.app.utils.H5WebFragment;
 import cn.walmart.app.utils.ToastUtil;
 
 /**
@@ -21,6 +32,7 @@ public class LinkDataUtil {
         switch (bean.getType()) {
             case "1"://外链
                 String data = bean.getData();
+                mFragment.start(H5WebFragment.getInstance(data));
                 break;
             case "2"://商品详情
                 List<RefBean> ref = bean.getRef();
@@ -30,22 +42,97 @@ public class LinkDataUtil {
                 break;
             case "3"://搜索(关键字)
                 String key = bean.getData();
+                mFragment.start(SearchAllFragment.newInstance(key));
                 break;
             case "4"://站内页
+                startToAppPage(mFragment,bean);
                 break;
             case "5"://搜索(类目)
-
+                mFragment.popTo(MainFragment.class, false);
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                        .setIndex(MainFragment.TAB_INDEX_DISCOVER));
                 break;
             case "6"://营销页
                 break;
             case "7"://任务组（不清楚是什么）
                 break;
             case "8"://加车动作
+                /*WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                widgetsGoodsCommonsHelper.addCartNew(item);*/
                 break;
             default:
-                ToastUtil.alert(mFragment.getContext(),"this is link");
+                ToastUtil.alert(mFragment.getContext(),"this is link"+bean.getType());
                 break;
 
+        }
+    }
+
+
+    private static void startToAppPage(BaseFragment mFragment, LinkBean bean){
+        String pageName = bean.getData();
+        switch (pageName){
+            case "首页":
+                mFragment.popTo(MainFragment.class, false);
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                        .setIndex(MainFragment.TAB_INDEX_HOME));
+                break;
+            case "分类":
+                mFragment.popTo(MainFragment.class, false);
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                        .setIndex(MainFragment.TAB_INDEX_MEMBER_CODE));
+                break;
+            case "购物车":
+                AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
+                    mFragment.popTo(MainFragment.class, false);
+                    EventBus.getDefault().post(new TabBarEvent()
+                            .setPageType(TabBarEvent.PAGE_HOME)
+                            .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                            .setIndex(MainFragment.TAB_INDEX_CART));
+                });
+                break;
+            case "个人中心":
+                mFragment.popTo(MainFragment.class, false);
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                        .setIndex(MainFragment.TAB_INDEX_MINE));
+                break;
+            case "消息":
+
+                break;
+            case "登录":
+                // 暂时使用 Activity 跳转（Fragment）
+                final Activity activity = App.getInstance().getTopActivity();
+                //防止连点两次登录
+                if (activity instanceof LoginBaseActivity) {
+                    return;
+                }
+                //一键登录
+                if (activity != null) {
+                    activity.startActivity(new Intent(activity, LoginActivity.class));
+                }
+                break;
+            case "社区":
+
+                break;
+            case "社区团购":
+
+                break;
+            case "积分商城首页":
+
+                break;
+            case "我的订单":
+
+                break;
+            case "我的钱包":
+
+                break;
         }
     }
 }
