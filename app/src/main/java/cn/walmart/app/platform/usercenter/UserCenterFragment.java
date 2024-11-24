@@ -23,6 +23,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.CircleCrop;
@@ -43,12 +44,14 @@ import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
+import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.coupon.bean.CouponDetailBean;
 import cn.walmart.app.coupon.fragment.GetCouponFragment;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.dialog.CornerRound;
@@ -180,7 +183,8 @@ public class UserCenterFragment extends BaseFragment {
     RelativeLayout lyReceiveAddress;
     @BindView(R.id.ly_about)
     RelativeLayout lyAbout;
-
+    @BindView(R.id.ticket_recycler)
+    RecyclerView ticketRecycler;
 
     private String czz;
     private String custType;
@@ -189,6 +193,8 @@ public class UserCenterFragment extends BaseFragment {
     private boolean isCityPartner;
 
     private String partnerId;
+
+    private CouponListAdapter couponListAdapter;
 
     @OnClick({R.id.iv_message, R.id.ly_birthday_bar,
             R.id.tv_check_orders, R.id.ly_pre_payment,
@@ -310,6 +316,7 @@ public class UserCenterFragment extends BaseFragment {
         //loadMemberCashCoupon();
         //未读消息
         getMsgCount();
+        bindBuyCouponAction(null);
 
         if (AccountHelper.getInstance().isLogin()) {
             try {
@@ -732,6 +739,28 @@ public class UserCenterFragment extends BaseFragment {
 //                    .build());
 //        }
 //        rv_buy_coupon.setAdapter(couponItemAdapter);
+    }
+
+    private void bindBuyCouponAction(List<BuyCouponBean.Data> data){
+        BuyCouponBean.Data data1 = new BuyCouponBean.Data();
+        data1.setActivityCode("1元");
+        BuyCouponBean.Data data2 = new BuyCouponBean.Data();
+        data1.setActivityCode("2元");
+        BuyCouponBean.Data data3 = new BuyCouponBean.Data();
+        data1.setActivityCode("3元");
+        data.add(data1);
+        data.add(data2);
+        data.add(data3);
+        couponListAdapter = new CouponListAdapter((ArrayList<BuyCouponBean.Data>) data);
+        couponListAdapter.setOnItemChildClickListener((adapter, view, position) -> {
+            switch (view.getId()) {
+                case R.id.tv_buy_coupon:
+                    BuyCouponBean.Data dataItem = couponListAdapter.getItem(position);
+                    toBuyCashCoupon(dataItem);
+                    break;
+            }
+        });
+        ticketRecycler.setAdapter(couponListAdapter);
     }
 
     private void toBuyCashCoupon(BuyCouponBean.Data dataItem) {
@@ -1322,6 +1351,20 @@ public class UserCenterFragment extends BaseFragment {
                     }
                 }, throwable -> {
                 });
+    }
+
+    class CouponListAdapter extends BaseQuickAdapter<BuyCouponBean.Data, BaseViewHolderExt> {
+        public CouponListAdapter(@Nullable List<BuyCouponBean.Data> data) {
+            super(R.layout.fragment_coupon_list_item, data);
+        }
+
+        @Override
+        protected void convert(@NonNull BaseViewHolderExt helper, BuyCouponBean.Data item) {
+            helper.setVisible(R.id.rl_coupon_limit_time, true)
+                    .setText(R.id.tv_coupon_value, "8")
+                    .setText(R.id.tv_coupon_notice, "满100元可用")
+                    .addOnClickListener(R.id.ll_coupon_item);
+        }
     }
 
 }
