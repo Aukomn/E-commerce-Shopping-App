@@ -51,6 +51,15 @@ public class HomePopupADListBean {
 
 
             private int sort;
+            private int buttonPosition;
+
+            public int getButtonPosition() {
+                return buttonPosition;
+            }
+
+            public void setButtonPosition(int buttonPosition) {
+                this.buttonPosition = buttonPosition;
+            }
 
             public long getId() { return id; }
             public void setId(long id) { this.id = id; }
@@ -72,6 +81,15 @@ public class HomePopupADListBean {
                 private int type;
 
                 private Picture picture;
+                private int buttonPosition;
+
+                public int getButtonPosition() {
+                    return buttonPosition;
+                }
+
+                public void setButtonPosition(int buttonPosition) {
+                    this.buttonPosition = buttonPosition;
+                }
 
                 public Coupon getCoupon() { return coupon; }
                 public void setCoupon(Coupon coupon) { this.coupon = coupon; }

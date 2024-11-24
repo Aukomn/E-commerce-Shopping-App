@@ -323,7 +323,7 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
     //获取地址 如果地址为空会先去定位 然后调用代理
     public void fetchAddress(LocationPermissionHandler handler) {
         ShareInfo info = ShareInfo.getInstance();
-        if (info.hasAddress()) {
+        if (info.hasAddress() && !info.isDefaultLocation()) {
             callAddressChange();
         } else {
             startLocation(true, handler);

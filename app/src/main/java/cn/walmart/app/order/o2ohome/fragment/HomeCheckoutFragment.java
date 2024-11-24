@@ -382,6 +382,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     WalmartCheckoutBean walmartCheckoutBean;
 
+    //预计送达时间
+    String deliveryDesc;
+
     public static HomeCheckoutFragment newInstance(ArrayList<MpListBean> mpListInfo, String userAddressId) {
         Bundle bundle = new Bundle();
         bundle.putParcelableArrayList(EXTRA_STORE_MP_NUM, mpListInfo);
@@ -986,6 +989,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 checkoutBeanList.addAll(children);
             } else {
                 checkoutBeanList.add(walmartCheckoutBean);
+            }
+            if(checkoutBeanList.size() > 0){
+                WalmartCheckoutBean.DeliveryInfo deliveryInfo = checkoutBeanList.get(0).getDeliveryInfo();
+                deliveryDesc = deliveryInfo.getDeliveryDesc();
             }
             multiFloorOrdersAdapter.setNewData(checkoutBeanList);
             //设置地址
@@ -1812,12 +1819,12 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             switch (event.getType()) {
                 case PayEvent.TYPE_PAY_SUCCESS:
                     showToast("支付成功");
-                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true));
+                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true, deliveryDesc));
                     break;
                 case PayEvent.TYPE_PAY_FAIL:
                     //cancelOrder();
                     showToast("支付失败");
-                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false));
+                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc));
                     break;
                 case PayEvent.TYPE_PAY_CANCEL:
                     EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));

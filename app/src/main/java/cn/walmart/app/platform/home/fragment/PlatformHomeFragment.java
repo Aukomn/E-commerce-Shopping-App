@@ -35,6 +35,7 @@ import com.amap.api.maps2d.model.LatLng;
 import com.azhon.appupdate.config.UpdateConfiguration;
 import com.azhon.appupdate.manager.DownloadManager;
 import com.azhon.appupdate.utils.ApkUtil;
+import com.azhon.appupdate.utils.SharePreUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
@@ -50,6 +51,7 @@ import com.scwang.smartrefresh.layout.constant.RefreshState;
 import com.scwang.smartrefresh.layout.listener.SimpleMultiPurposeListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
+import cn.walmart.app.address.AddressManager;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
@@ -92,6 +94,7 @@ import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.platform.usercenter.bean.EquityUsageRecordsBean;
 import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
+import cn.walmart.app.popup.HomeAdPopup;
 import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.popup.PromptNewPopup;
@@ -102,6 +105,8 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.JsonHelper;
+import cn.walmart.app.utils.LinkJumpHelper;
+import cn.walmart.app.utils.PreferenceUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
@@ -122,6 +127,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -286,6 +292,8 @@ public class PlatformHomeFragment extends BaseFragment {
     boolean locationEnable;
     boolean goToLocation;
 
+    boolean manualCloseLocationTip = false;
+
     @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
             R.id.ly_message, R.id.ly_message_style_A,R.id.tv_location_open,
             R.id.city_name, R.id.city_name_style_A,R.id.location_view_close,
@@ -372,8 +380,9 @@ public class PlatformHomeFragment extends BaseFragment {
                 doApplyPermissions();
                 break;
             case R.id.location_view_close:
-                if(rl_new_location !=null && rl_new_location.getVisibility() == View.VISIBLE){
+                if (rl_new_location != null && rl_new_location.getVisibility() == View.VISIBLE) {
                     rl_new_location.setVisibility(View.GONE);
+                    manualCloseLocationTip = true;
                 }
                 break;
         }
@@ -524,13 +533,14 @@ public class PlatformHomeFragment extends BaseFragment {
         if (locationEnable() && isGpsOPen(getContext())) {
             rl_new_location.setVisibility(View.GONE);
             locationEnable = true;
-            homePageLocation();
+            homePageLocation(true);
         } else {
             rl_new_location.setVisibility(View.VISIBLE);
             mRefreshLy.setEnableRefresh(false);
-            city_name.setText("深圳印力中心");
-            city_name_style_A.setText("深圳印力中心");
-            getPositioner();
+//            city_name.setText("深圳印力中心");
+//            city_name_style_A.setText("深圳印力中心");
+//            getPositioner();
+            homePageLocation(true);
             //positioning_failed.setVisibility(View.VISIBLE);
             //ly_positioning_instructions.setVisibility(View.VISIBLE);
             getWidgetsInfo(true);
@@ -691,13 +701,21 @@ public class PlatformHomeFragment extends BaseFragment {
         selectAddressPopup.showPopupWindow();
     }
 
-    public void homePageLocation() {
+    public void homePageLocation(){
+        homePageLocation(false);
+    }
+
+    public void homePageLocation(boolean reqAddress) {
         city_name_style_A.setText(R.string.str_locating);
         DialogUtil.showYJGLoadingDialog(getContext());
         LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener());
-        LocationManager.getInstance().fetchAddress(() -> {
-            return PlatformHomeFragment.this;
-        });
+        if (reqAddress) {
+            AddressManager.getInstance().initAddress(locationEnable() && isGpsOPen(getContext()), this, this.bindUntilEvent(FragmentEvent.DESTROY_VIEW));
+        }else {
+            LocationManager.getInstance().fetchAddress(() -> {
+                return PlatformHomeFragment.this;
+            });
+        }
     }
 
     /**
@@ -717,7 +735,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         if(permissionExplainPopup != null && permissionExplainPopup.isShowing()){
                             permissionExplainPopup.dismiss();
                         }
-                        if (report.areAllPermissionsGranted()) {
+                        if (report.isAnyPermissionPermanentlyDenied()) {
                             if (isGpsOPen(getContext())) {
                                 homePageLocation();
                                 positioning_failed.setVisibility(View.GONE);
@@ -773,9 +791,11 @@ public class PlatformHomeFragment extends BaseFragment {
                 if (city_name_style_A != null) {
                     city_name_style_A.setText(ShareInfo.getInstance().getAddress());
                 }
-                if(rl_new_location !=null && rl_new_location.getVisibility() == View.VISIBLE){
-                    rl_new_location.setVisibility(View.GONE);
-                }
+//                if (rl_new_location != null && rl_new_location.getVisibility() == View.VISIBLE) {
+//                    rl_new_location.setVisibility(View.GONE);
+//                }
+                rl_new_location.setVisibility(manualCloseLocationTip || (locationEnable() && isGpsOPen(getContext())) ? View.GONE : View.VISIBLE);
+
                 getPositioner();
             }
 
@@ -832,13 +852,14 @@ public class PlatformHomeFragment extends BaseFragment {
 
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getHomePopupADList(1, 1, 204,"3000")
+                .getHomePopupADList(1, 1, 204,"1,2,3","3000")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(widgetsList -> {
                     HomePopupADListBean.AdInfo adInfo = null;
                     HomePopupADListBean.AdInfo.AdMaterial adMaterial = null;
+                    HomePopupADListBean.AdInfo.AdMaterial.MaterialContent materialContent=null ;
                     HomePopupADListBean.AdInfo.AdMaterial.MaterialContent.Picture picture = null;
 
                     if (widgetsList != null&&widgetsList.getData() != null
@@ -847,7 +868,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         adInfo = widgetsList.getData().getAdInfos().get(0);
                         if(adInfo.getAdMaterialList()!=null&&adInfo.getAdMaterialList().size()>0){
                             adMaterial = adInfo.getAdMaterialList().get(0);
-                            if(adMaterial.getMaterialContent()!=null&&
+                            if((materialContent=adMaterial.getMaterialContent())!=null&&
                                     adMaterial.getMaterialContent().getPicture()!=null){
                                 picture = adMaterial.getMaterialContent().getPicture();
                             }
@@ -857,26 +878,44 @@ public class PlatformHomeFragment extends BaseFragment {
                         return;
                     }
 
-                    String imageUrl = picture.getImg();
+                    final String imageUrl = picture.getImg();
                     String linkUrl = picture.getLinkUrl();
 
-                    ImagePopup adImagePopup = new ImagePopup(getContext());
-                    adImagePopup.setImg(imageUrl, v -> {
+                    HomeAdPopup homeAdPopup = new HomeAdPopup(getContext(),materialContent.getButtonPosition());
+                    homeAdPopup.setPopupFadeEnable(true);
+                    homeAdPopup.setBackgroundColor(Color.parseColor("#af000000"));
+                    homeAdPopup.setImg(imageUrl, v -> {
                             if (v.getId() == R.id.iv_image) {
-                                WidgetJumpHelper widgetJumpHelper = new WidgetJumpHelper((BaseFragment) getParentFragment());
-                                widgetJumpHelper.linkJump(linkUrl);
-                                if (adImagePopup != null) {
-                                    adImagePopup.dismiss();
+                                LinkJumpHelper linkJumpHelper = new LinkJumpHelper((BaseFragment) getParentFragment());
+                                if(!TextUtils.isEmpty(linkUrl)){
+                                    linkJumpHelper.linkJump(linkUrl);
+                                    if (homeAdPopup != null) {
+                                        homeAdPopup.dismiss();
+                                    }
                                 }
                             }
                         });
-
-                        if (!adImagePopup.isShowing()) {
-                            adImagePopup.showPopupWindow();
-                        }
+                    String prefKey = "latest_"+adMaterial.getId();
+                   if(isNeedShowADPop(prefKey)&&!homeAdPopup.isShowing()){
+                       homeAdPopup.showPopupWindow();
+                       PreferenceUtil.putLong(getContext(),prefKey,Calendar.getInstance().getTimeInMillis());
+                    }
                 }, throwable -> {
                     Timber.e(throwable.getMessage());
                 });
+    }
+
+    private boolean isNeedShowADPop(String prefKey){
+        long lastShown =PreferenceUtil.getLong(getContext(),prefKey,-1);
+        Calendar calendar = Calendar.getInstance();
+        long currentTime = calendar.getTimeInMillis();
+        if(lastShown>0){
+            // 判断是否已经过了24小时
+            if (currentTime - lastShown <= 24 * 60 * 60 * 1000) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private void hoverWindow() {
