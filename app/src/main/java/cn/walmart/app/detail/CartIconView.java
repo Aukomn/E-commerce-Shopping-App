@@ -19,7 +19,7 @@ public class CartIconView extends View {
     private Paint badgeTextPaint; // 用于绘制徽标数字
     private Paint labelTextPaint; // 用于绘制底部文字
 
-    private int badgeCount = 1; // 默认徽标数字
+    private int badgeCount = 0; // 默认徽标数字
 
     private int iconSize; // 图标大小
     private int badgeRadius; // 徽标半径

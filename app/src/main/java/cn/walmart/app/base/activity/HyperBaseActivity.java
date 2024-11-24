@@ -15,6 +15,7 @@ import com.trello.rxlifecycle3.RxLifecycle;
 import com.trello.rxlifecycle3.android.ActivityEvent;
 import com.trello.rxlifecycle3.android.RxLifecycleAndroid;
 
+import cn.walmart.app.base.HyperBaseViewModel;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.Observable;
@@ -92,6 +93,14 @@ public abstract class HyperBaseActivity extends SupportActivity implements Lifec
     protected void onDestroy() {
         lifecycleSubject.onNext(ActivityEvent.DESTROY);
         super.onDestroy();
+    }
+
+    protected void initBaseViewModel(HyperBaseViewModel model) {
+        model.loading.observe(this, it -> {
+            if (it) showLoading();
+            else hideLoading();
+        });
+        model.toast.observe(this, this::showToast);
     }
 
     public void showToast(CharSequence charSequence) {
