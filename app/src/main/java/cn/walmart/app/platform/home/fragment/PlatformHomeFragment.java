@@ -50,6 +50,7 @@ import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.constant.RefreshState;
 import com.scwang.smartrefresh.layout.listener.SimpleMultiPurposeListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.address.AddressManager;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
@@ -295,8 +296,8 @@ public class PlatformHomeFragment extends BaseFragment {
     boolean manualCloseLocationTip = false;
 
     @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
-            R.id.ly_message, R.id.ly_message_style_A,R.id.tv_location_open,
-            R.id.city_name, R.id.city_name_style_A,R.id.location_view_close,
+            R.id.ly_message, R.id.ly_message_style_A, R.id.tv_location_open,
+            R.id.city_name, R.id.city_name_style_A, R.id.location_view_close,
             R.id.tv_select_location, R.id.tv_open_positioning, R.id.rl_new_user_login})
     public void onClick(View view) {
         switch (view.getId()) {
@@ -472,11 +473,11 @@ public class PlatformHomeFragment extends BaseFragment {
 
         getQrCodeConfig();
 
-        if(city_name_style_A != null && !StringUtil.isEmpty(ShareInfo.getInstance().getAddress())){
+        if (city_name_style_A != null && !StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
             city_name_style_A.setText(ShareInfo.getInstance().getAddress());
         }
 
-        if(!locationEnable && goToLocation && locationEnable()){
+        if (!locationEnable && goToLocation && locationEnable()) {
             locationEnable = true;
             goToLocation = false;
             getPositioner();
@@ -486,6 +487,7 @@ public class PlatformHomeFragment extends BaseFragment {
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
+        setRlNewLocationVisible();
     }
 
     @Override
@@ -567,7 +569,7 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     private void getCheckCaptain() {
-        if(closeApi){
+        if (closeApi) {
             return;
         }
 
@@ -600,7 +602,7 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     @SuppressLint("CheckResult")
     private void updataAPKData() {
-        if(closeApi){
+        if (closeApi) {
             return;
         }
         RetrofitClient.getInstance()
@@ -611,7 +613,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 .subscribe(result -> {
                     if (result.isSuccessful()) {
                         String name = "v" + AppUtil.getAppVersionName(getContext());
-                        if(!StringUtil.isEmpty(result.getData().forcedUpdateVersionCode)){
+                        if (!StringUtil.isEmpty(result.getData().forcedUpdateVersionCode)) {
                             final int netForcedUpdateVersionCode = StringUtil.parseInt(result.getData().forcedUpdateVersionCode.replace(".", ""));
                             if (netForcedUpdateVersionCode > ApkUtil.getVersionCode(getContext())) {
                                 result.getData().updateFlag = 1;
@@ -639,7 +641,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
     private void updateAPK(String url, String describe, boolean forcedUpgrade, String versionCode, String forcedUpdateVersionCode) {
         final int netVersion = StringUtil.parseInt(versionCode.replace(".", ""));
-        if(!StringUtil.isEmpty(forcedUpdateVersionCode)) {
+        if (!StringUtil.isEmpty(forcedUpdateVersionCode)) {
             final int netForcedUpdateVersionCode = StringUtil.parseInt(forcedUpdateVersionCode.replace(".", ""));
             if (netForcedUpdateVersionCode > ApkUtil.getVersionCode(getContext())) {
                 forcedUpgrade = true;
@@ -701,7 +703,7 @@ public class PlatformHomeFragment extends BaseFragment {
         selectAddressPopup.showPopupWindow();
     }
 
-    public void homePageLocation(){
+    public void homePageLocation() {
         homePageLocation(false);
     }
 
@@ -711,7 +713,7 @@ public class PlatformHomeFragment extends BaseFragment {
         LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener());
         if (reqAddress) {
             AddressManager.getInstance().initAddress(locationEnable() && isGpsOPen(getContext()), this, this.bindUntilEvent(FragmentEvent.DESTROY_VIEW));
-        }else {
+        } else {
             LocationManager.getInstance().fetchAddress(() -> {
                 return PlatformHomeFragment.this;
             });
@@ -732,7 +734,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     @Override
                     public void onPermissionsChecked(MultiplePermissionsReport report) {
                         super.onPermissionsChecked(report);
-                        if(permissionExplainPopup != null && permissionExplainPopup.isShowing()){
+                        if (permissionExplainPopup != null && permissionExplainPopup.isShowing()) {
                             permissionExplainPopup.dismiss();
                         }
                         if (report.isAnyPermissionPermanentlyDenied()) {
@@ -774,7 +776,7 @@ public class PlatformHomeFragment extends BaseFragment {
         return new LocationManager.LocationHandler() {
             @Override
             public void onLocationManagerAddressChange() {
-                Log.v("sdaa","0001onLocationManagerAddressChange==");
+                Log.v("sdaa", "0001onLocationManagerAddressChange==");
                 city_name.setText(R.string.str_locating);
                 city_name_style_A.setText(R.string.str_locating);
 
@@ -794,7 +796,7 @@ public class PlatformHomeFragment extends BaseFragment {
 //                if (rl_new_location != null && rl_new_location.getVisibility() == View.VISIBLE) {
 //                    rl_new_location.setVisibility(View.GONE);
 //                }
-                rl_new_location.setVisibility(manualCloseLocationTip || (locationEnable() && isGpsOPen(getContext())) ? View.GONE : View.VISIBLE);
+                setRlNewLocationVisible();
 
                 getPositioner();
             }
@@ -816,8 +818,13 @@ public class PlatformHomeFragment extends BaseFragment {
         };
     }
 
+    /** 开启定位是否显示 */
+    private void setRlNewLocationVisible() {
+        rl_new_location.setVisibility(manualCloseLocationTip || (locationEnable() && isGpsOPen(getContext())) ? View.GONE : View.VISIBLE);
+    }
+
     private void collectAreaInfo() {
-        if(closeApi){
+        if (closeApi) {
             return;
         }
         Map<String, Object> map = new HashMap<>();
@@ -852,75 +859,75 @@ public class PlatformHomeFragment extends BaseFragment {
 
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getHomePopupADList(1, 1, 204,"1,2,3","3000")
+                .getHomePopupADList(1, 1, 204, "1,2,3", "3000")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(widgetsList -> {
                     HomePopupADListBean.AdInfo adInfo = null;
                     HomePopupADListBean.AdInfo.AdMaterial adMaterial = null;
-                    HomePopupADListBean.AdInfo.AdMaterial.MaterialContent materialContent=null ;
+                    HomePopupADListBean.AdInfo.AdMaterial.MaterialContent materialContent = null;
                     HomePopupADListBean.AdInfo.AdMaterial.MaterialContent.Picture picture = null;
 
-                    if (widgetsList != null&&widgetsList.getData() != null
-                            &&widgetsList.getData().getAdInfos() != null&&
-                            widgetsList.getData().getAdInfos().size() > 0){
+                    if (widgetsList != null && widgetsList.getData() != null
+                            && widgetsList.getData().getAdInfos() != null &&
+                            widgetsList.getData().getAdInfos().size() > 0) {
                         adInfo = widgetsList.getData().getAdInfos().get(0);
-                        if(adInfo.getAdMaterialList()!=null&&adInfo.getAdMaterialList().size()>0){
+                        if (adInfo.getAdMaterialList() != null && adInfo.getAdMaterialList().size() > 0) {
                             adMaterial = adInfo.getAdMaterialList().get(0);
-                            if((materialContent=adMaterial.getMaterialContent())!=null&&
-                                    adMaterial.getMaterialContent().getPicture()!=null){
+                            if ((materialContent = adMaterial.getMaterialContent()) != null &&
+                                    adMaterial.getMaterialContent().getPicture() != null) {
                                 picture = adMaterial.getMaterialContent().getPicture();
                             }
                         }
                     }
-                    if(null == picture||TextUtils.isEmpty(picture.getImg())){
+                    if (null == picture || TextUtils.isEmpty(picture.getImg())) {
                         return;
                     }
 
                     final String imageUrl = picture.getImg();
                     String linkUrl = picture.getLinkUrl();
 
-                    HomeAdPopup homeAdPopup = new HomeAdPopup(getContext(),materialContent.getButtonPosition());
+                    HomeAdPopup homeAdPopup = new HomeAdPopup(getContext(), materialContent.getButtonPosition());
                     homeAdPopup.setPopupFadeEnable(true);
                     homeAdPopup.setBackgroundColor(Color.parseColor("#af000000"));
                     homeAdPopup.setImg(imageUrl, v -> {
-                            if (v.getId() == R.id.iv_image) {
-                                LinkJumpHelper linkJumpHelper = new LinkJumpHelper((BaseFragment) getParentFragment());
-                                if(!TextUtils.isEmpty(linkUrl)){
-                                    linkJumpHelper.linkJump(linkUrl);
-                                    if (homeAdPopup != null) {
-                                        homeAdPopup.dismiss();
-                                    }
+                        if (v.getId() == R.id.iv_image) {
+                            LinkJumpHelper linkJumpHelper = new LinkJumpHelper((BaseFragment) getParentFragment());
+                            if (!TextUtils.isEmpty(linkUrl)) {
+                                linkJumpHelper.linkJump(linkUrl);
+                                if (homeAdPopup != null) {
+                                    homeAdPopup.dismiss();
                                 }
                             }
-                        });
-                    String prefKey = "latest_"+adMaterial.getId();
-                   if(isNeedShowADPop(prefKey)&&!homeAdPopup.isShowing()){
-                       homeAdPopup.showPopupWindow();
-                       PreferenceUtil.putLong(getContext(),prefKey,Calendar.getInstance().getTimeInMillis());
+                        }
+                    });
+                    String prefKey = "latest_" + adMaterial.getId();
+                    if (isNeedShowADPop(prefKey) && !homeAdPopup.isShowing()) {
+                        homeAdPopup.showPopupWindow();
+                        PreferenceUtil.putLong(getContext(), prefKey, Calendar.getInstance().getTimeInMillis());
                     }
                 }, throwable -> {
                     Timber.e(throwable.getMessage());
                 });
     }
 
-    private boolean isNeedShowADPop(String prefKey){
-        long lastShown =PreferenceUtil.getLong(getContext(),prefKey,-1);
+    private boolean isNeedShowADPop(String prefKey) {
+        long lastShown = PreferenceUtil.getLong(getContext(), prefKey, -1);
         Calendar calendar = Calendar.getInstance();
         long currentTime = calendar.getTimeInMillis();
-        if(lastShown>0){
+        if (lastShown > 0) {
             // 判断是否已经过了24小时
             if (currentTime - lastShown <= 24 * 60 * 60 * 1000) {
                 return false;
             }
         }
-        PreferenceUtil.clearStartWithSpecificKey(getContext(),"latest_");
+        PreferenceUtil.clearStartWithSpecificKey(getContext(), "latest_");
         return true;
     }
 
     private void hoverWindow() {
-        if(closeApi){
+        if (closeApi) {
             return;
         }
         RetrofitClient.getInstance().getNewApiService()
@@ -956,7 +963,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     adImagePopup.setOnDismissListener(new BasePopupWindow.OnDismissListener() {
                         @Override
                         public void onDismiss() {
-                            if(!isClosePopup[0]){
+                            if (!isClosePopup[0]) {
                                 if (iv_hover_Window_small_picture.getVisibility() != View.VISIBLE) {
                                     iv_hover_Window_small_picture.setVisibility(View.VISIBLE);
                                 }
@@ -982,7 +989,7 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     private void closeHoverWindow(long id) {
-        if(closeApi){
+        if (closeApi) {
             return;
         }
         RetrofitClient.getInstance().getNewApiService()
@@ -1003,7 +1010,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
 
     private void promotionQueryPromotionPackageInfo() {
-        if(closeApi){
+        if (closeApi) {
             return;
         }
 
@@ -1115,11 +1122,11 @@ public class PlatformHomeFragment extends BaseFragment {
 
                     String imageUrl = "";
                     int themeId = 0;
-                    if(result != null && result.getData() != null && !result.getData().isEmpty()){
+                    if (result != null && result.getData() != null && !result.getData().isEmpty()) {
                         imageUrl = result.getData().get(0).getBigImgurl();
                         themeId = result.getData().get(0).getThemeId();
                     }
-                    if (StringUtil.isEmpty(imageUrl)){
+                    if (StringUtil.isEmpty(imageUrl)) {
                         return;
                     }
 
@@ -1143,11 +1150,11 @@ public class PlatformHomeFragment extends BaseFragment {
                 });
     }
 
-    public void mktCustomRecevie(int themeId){
+    public void mktCustomRecevie(int themeId) {
         showLoading();
         Map<String, Object> option = new HashMap<>();
         List themeIds = new ArrayList<>();
-        themeIds.add(0,themeId);
+        themeIds.add(0, themeId);
         option.put("themeIds", themeIds);
         RetrofitClient.getInstance().getNewApiService()
                 .mktCustomRecevie(option)
@@ -1155,7 +1162,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     DialogUtil.dismissLoadingDialog();
-                    if(result != null && "0".equals(result.getCode())){
+                    if (result != null && "0".equals(result.getCode())) {
                         ToastUtil.alert(getContext(), result.getData());
                     }
                 }, throwable -> {
@@ -1171,7 +1178,7 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     @SuppressLint("CheckResult")
     private void PromotionPackageInfoForLogin() {
-        if(closeApi){
+        if (closeApi) {
             return;
         }
 
@@ -1201,7 +1208,7 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     @SuppressLint("CheckResult")
     private void promotionReceiveCouponPackage(long id) {
-        if(closeApi){
+        if (closeApi) {
             return;
         }
 
@@ -1252,15 +1259,15 @@ public class PlatformHomeFragment extends BaseFragment {
             longitude = latLng.longitude;
             latitude = latLng.latitude;
         }
-        if(!StringUtil.isEmpty(SysGlobal.getAreaCode())){
+        if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
             areaCode = SysGlobal.getAreaCode();
         }
         String positioner = ShareInfo.getInstance().getPositioner();
-        if (positioner == null ||positioner.isEmpty()){
+        if (positioner == null || positioner.isEmpty()) {
             positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
         }
         RetrofitClient.getInstance().getNewApiService()
-                .getPageWidget("zh_CN", "1", areaCode,latitude,longitude,positioner,null,null,null)
+                .getPageWidget("zh_CN", "1", areaCode, latitude, longitude, positioner, null, null, null)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -1284,7 +1291,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     mCmsHomeAdapter.setNewData(multiItems);
                     mCmsHomeAdapter.loadMoreEnd();
                 }, throwable -> {
-                    Log.v("daasssaa","=="+throwable.getMessage());
+                    Log.v("daasssaa", "==" + throwable.getMessage());
                     DialogUtil.dismissYJGLoadingDialog();
                     mRefreshLy.finishRefresh();
                     Timber.e(throwable, throwable.getMessage());
@@ -1292,6 +1299,7 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     String pageBgColor;
+
     /**
      * 数据结构转换，非常重要，全部数据模型，并在 adapter 中区分对应数据
      *
@@ -1300,7 +1308,7 @@ public class PlatformHomeFragment extends BaseFragment {
     private List<PlatformPageMultiItem> transformDataForProvider(ReleasePageBean releasePageBean) {
         pageBgColor = "#F3F5F6";
         String bgColor = releasePageBean.getBgColor();
-        if (bgColor != null && !bgColor.isEmpty()){
+        if (bgColor != null && !bgColor.isEmpty()) {
             pageBgColor = bgColor;
         }
         final List<PlatformPageMultiItem> multiItems = new ArrayList<>();
@@ -1338,15 +1346,15 @@ public class PlatformHomeFragment extends BaseFragment {
                         platformPageMultiItem.setIsLastWidgets(false);
                     }
                     multiItems.add(platformPageMultiItem);
-                }else if("img-map".equals(widgets_type)){//热区图组件
+                } else if ("img-map".equals(widgets_type)) {//热区图组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
-                }else if("showcase-map".equals(widgets_type)){//橱窗组件
+                } else if ("showcase-map".equals(widgets_type)) {//橱窗组件
                     final int type = module.getTemplateVariable().getLayout();
                     Log.v("acc22", "type==" + type);
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_CDATA_0 + type, module));
-                }else if("goods-recommend".equals(widgets_type)){//商品推荐组件
+                } else if ("goods-recommend".equals(widgets_type)) {//商品推荐组件
 
-                }else if("coupon".equals(widgets_type)){//优惠券组件
+                } else if ("coupon".equals(widgets_type)) {//优惠券组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_COUPON, module));
                 }
 
@@ -1651,8 +1659,8 @@ public class PlatformHomeFragment extends BaseFragment {
      * set搜索栏
      */
     public void setSearchStyle(TemplateVariableBean templateVariable) {
-        Log.v("dsfdsdss","templateVariable=="+templateVariable);
-        Log.v("dsfdsdss","templateVariable=="+templateVariable.getTitle());
+        Log.v("dsfdsdss", "templateVariable==" + templateVariable);
+        Log.v("dsfdsdss", "templateVariable==" + templateVariable.getTitle());
         setStatusBarStyle(/*templateVariable.getManner()*/1, templateVariable);
     }
 
@@ -1748,12 +1756,12 @@ public class PlatformHomeFragment extends BaseFragment {
                 final LinearLayoutManager linearLayoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
                 final int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();
                 if (firstVisibleItemPosition == recyclerView.getLayoutManager().getItemCount() - 1 && lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS) {
-                    if(rv_category_filter != null) {
+                    if (rv_category_filter != null) {
                         showTab();
                         rv_category_filter.setVisibility(View.VISIBLE);
                     }
                 } else {
-                    if(rv_category_filter != null) rv_category_filter.setVisibility(View.GONE);
+                    if (rv_category_filter != null) rv_category_filter.setVisibility(View.GONE);
                 }
 
             }
@@ -1775,7 +1783,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     .sizeResId(R.dimen.dp_16)
                     .build());
         }
-        if(!StringUtil.isEmpty(pageBgColor)) {
+        if (!StringUtil.isEmpty(pageBgColor)) {
             rv_category_filter.setBackgroundColor(Color.parseColor(pageBgColor));
         }
         rv_category_filter.setAdapter(mTabAdapter);
@@ -1911,7 +1919,7 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     private void getQrCodeConfig() {
-        if(closeApi){
+        if (closeApi) {
             return;
         }
         RetrofitClient.getInstance()
@@ -1939,7 +1947,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 });
     }
 
-    private void getPositioner(){
+    private void getPositioner() {
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         double latitude = 22.544656;
         double longitude = 114.012133;
@@ -1948,7 +1956,7 @@ public class PlatformHomeFragment extends BaseFragment {
             longitude = latLng.longitude;
         }
         String areaCode = "310115";
-        if(!StringUtil.isEmpty(SysGlobal.getAreaCode())){
+        if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
             areaCode = SysGlobal.getAreaCode();
         }
         RetrofitClient.getInstance()
@@ -1958,10 +1966,10 @@ public class PlatformHomeFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    if(result != null && result.getData() != null){
+                    if (result != null && result.getData() != null) {
                         List<StoreIdTypeBean> storeIdTypeList = new ArrayList<>();
                         List<HomepageStoreBean.DeliveryStoreList> deliveryStoreList = result.getData().getDeliveryStoreList();
-                        if (deliveryStoreList != null && deliveryStoreList.size() > 0){
+                        if (deliveryStoreList != null && deliveryStoreList.size() > 0) {
                             for (HomepageStoreBean.DeliveryStoreList deliveryStore : deliveryStoreList) {
                                 long storeId2 = deliveryStore.getStoreId();
                                 int deliveryType2 = deliveryStore.getDeliveryType();
@@ -1992,11 +2000,11 @@ public class PlatformHomeFragment extends BaseFragment {
                 });
     }
 
-    public void getTip(){
+    public void getTip() {
         String positioner = ShareInfo.getInstance().getPositioner();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getDeliveryTime(positioner,"")
+                .getDeliveryTime(positioner, "")
                 .map(new ResultCodeTransformFunction<>())
                 .compose(bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())

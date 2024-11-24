@@ -32,9 +32,9 @@
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
                 android:text="新增收货地址"
-                android:textStyle="bold"
                 android:textColor="#111314"
-                android:textSize="@dimen/sp_18" />
+                android:textSize="@dimen/sp_18"
+                android:textStyle="bold" />
 
         </RelativeLayout>
 
@@ -93,11 +93,11 @@
             </LinearLayout>
 
             <RelativeLayout
+                android:id="@+id/address_change"
                 android:layout_width="72dp"
                 android:layout_height="30dp"
                 android:layout_alignParentRight="true"
                 android:layout_centerVertical="true"
-                android:id="@+id/address_change"
                 android:layout_marginRight="@dimen/dp_12"
                 android:background="@drawable/bg_ff4050_1dp_group_50dp_bg">
 
@@ -129,8 +129,8 @@
                 android:layout_marginLeft="@dimen/dp_12"
                 android:layout_marginTop="@dimen/dp_20"
                 android:layout_marginRight="@dimen/dp_12"
-                android:visibility="gone"
-                android:background="@drawable/bg_ff4050_1dp_group_bg">
+                android:background="@drawable/bg_ff4050_1dp_group_bg"
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/address_title2"
@@ -149,14 +149,14 @@
                 android:id="@+id/ll_tips"
                 android:layout_width="match_parent"
                 android:layout_height="36dp"
-                android:layout_marginTop="12dp"
                 android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginTop="12dp"
                 android:layout_marginRight="@dimen/dp_12"
                 android:layout_marginBottom="@dimen/dp_7"
                 android:background="@drawable/bg_fffbe6_r8"
-                android:visibility="gone"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:visibility="gone">
 
                 <ImageView
                     android:id="@+id/iv_time"
@@ -184,10 +184,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="16dp"
                     android:layout_marginTop="14dp"
-                    android:textStyle="bold"
                     android:text="收货地址"
                     android:textColor="#111314"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <EditText
                     android:id="@+id/et_address_title"
@@ -197,9 +197,9 @@
                     android:layout_marginTop="14dp"
                     android:layout_marginRight="15dp"
                     android:layout_marginBottom="14dp"
-                    android:focusable="false"
                     android:background="@null"
                     android:ellipsize="end"
+                    android:focusable="false"
                     android:hint="小区/写字楼/学校"
                     android:maxLength="50"
                     android:maxLines="2"
@@ -218,10 +218,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="16dp"
                     android:layout_marginTop="14dp"
-                    android:textStyle="bold"
                     android:text="门牌号"
                     android:textColor="#CC222222"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <EditText
                     android:id="@+id/number"
@@ -233,7 +233,7 @@
                     android:layout_marginBottom="14dp"
                     android:background="@null"
                     android:ellipsize="end"
-                    android:hint="详细具体的地址、门牌号，如1层101室"
+                    android:hint="例: 8楼325"
                     android:maxLength="50"
                     android:maxLines="3"
                     android:textColor="#CC222222"
@@ -253,10 +253,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="16dp"
                     android:layout_marginTop="14dp"
-                    android:textStyle="bold"
                     android:text="收货人"
                     android:textColor="#111314"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <EditText
                     android:id="@+id/consignee"
@@ -282,9 +282,9 @@
                     android:id="@+id/ly_sex"
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
-                    android:visibility="gone"
                     android:layout_alignParentRight="true"
-                    android:layout_marginRight="@dimen/dp_12">
+                    android:layout_marginRight="@dimen/dp_12"
+                    android:visibility="gone">
 
                     <TextView
                         android:id="@+id/male"
@@ -323,10 +323,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="16dp"
                     android:layout_marginTop="14dp"
-                    android:textStyle="bold"
                     android:text="手机号"
                     android:textColor="#111314"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <EditText
                     android:id="@+id/mobile"
@@ -353,9 +353,9 @@
                     android:id="@+id/contact"
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
-                    android:visibility="gone"
                     android:layout_alignParentRight="true"
-                    android:layout_marginRight="@dimen/dp_12">
+                    android:layout_marginRight="@dimen/dp_12"
+                    android:visibility="gone">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -380,18 +380,18 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="16dp"
                     android:layout_marginTop="14dp"
-                    android:textStyle="bold"
                     android:text="标签"
                     android:textColor="#111314"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rv_location_list"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="16dp"
-                    android:layout_marginRight="16dp"
                     android:layout_marginTop="8dp"
+                    android:layout_marginRight="16dp"
                     android:overScrollMode="never"
                     android:scrollbars="none"
                     tools:itemCount="2"
@@ -415,8 +415,8 @@
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_gravity="center_vertical"
+                    android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
@@ -430,6 +430,7 @@
 
 
                 </LinearLayout>
+
                 <CheckBox
                     android:id="@+id/cb_item_choice"
                     android:layout_width="56.5dp"
