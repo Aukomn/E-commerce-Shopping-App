@@ -2,6 +2,7 @@ package cn.walmart.app.platform.cart.fragment;
 
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.os.Build;
@@ -74,6 +75,7 @@ import cn.walmart.app.platform.cart.bean.ItemNumList;
 import cn.walmart.app.platform.cart.bean.NewCartBean;
 import cn.walmart.app.platform.cart.bean.PlusVipBean;
 import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.platform.dialog.DiscountDetailsDialog;
 import cn.walmart.app.platform.dialog.SwitchYtaiDialog;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.search.fragment.classify.PromotionGoodsFragment;
@@ -165,6 +167,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     RelativeLayout ticket_rl;
     @BindView(R.id.discount_money)
     TextView discount_money;
+    //优惠明细
     @BindView(R.id.pay_detail)
     TextView pay_detail;
 
@@ -190,6 +193,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     private boolean isToLogin = false; // 兼容一下从登录页返回的情况
     private boolean isCouponGoods;//券商品
     String TAG = "购物车";
+    private DiscountDetailsDialog discountDetailsDialog;
 
     /**
      * 容器子类 , 用于有父级容器添加使用 , 严禁直接跳转此类 , 跳转需要使用 CartContainerFragment
@@ -297,7 +301,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         }
     }
 
-    @OnClick({R.id.iv_goback, R.id.tv_bot_all_del, R.id.ll_cart_locate, R.id.buy_coupon_cart, R.id.go_pay, R.id.cb_edit})
+    @OnClick({R.id.iv_goback, R.id.tv_bot_all_del, R.id.ll_cart_locate, R.id.buy_coupon_cart, R.id.go_pay, R.id.cb_edit, R.id.pay_detail})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
@@ -328,7 +332,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             case R.id.go_pay:
                 try {
                     //todo 跳转到结算
-                    if (!ShareInfo.getInstance().hasAddress()) {
+                    if (null == ShareInfo.getInstance().getAddressInfo()) {
                         notLocationDialog();
                     } else {
                         checkStore();
@@ -341,6 +345,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             case R.id.buy_coupon_cart:
 
                 ((SupportFragment) getParentFragment()).start(new BuyCouponListFragment());
+                break;
+            case R.id.pay_detail:
+                if (cartBean != null && cartBean.getCartSummary() != null) {
+                    showDiscountDetailsDialog(cartBean.getCartSummary());
+//                ((SupportFragment) getParentFragment()).start(new BuyCouponListFragment());
+                }
                 break;
         }
     }
@@ -1064,6 +1074,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                    bindCartInfo(result);
                     mList.clear();
                     try {
+
                         mList = result.getCartStoreList();
                         firstItemAdapter = new FirstItemAdapter(mList);
                         cartBean = result;
@@ -1094,7 +1105,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
 
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
-                        ticket_rl.setVisibility(View.VISIBLE);
+//                        ticket_rl.setVisibility(View.VISIBLE);
                         firstItemAdapter.notifyDataSetChanged();
                     }
                 }, throwable -> {
@@ -1221,6 +1232,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
     private int channelTypeTemp = -1;
     private long promotionId = 0;
+//
+//    @Override
+//    public void startActivityForResult(Intent intent, int requestCode) {
+//        super.startActivityForResult(intent, requestCode);
+//    }
 
     /**
      * 设置购物车列表数据
@@ -1464,6 +1480,33 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             case 5: // 联盛团
                 fragment.start(new GroupFragment());
                 break;
+        }
+    }
+
+    /**
+     * 优惠明细
+     */
+    private void showDiscountDetailsDialog(
+            NewCartBean.CartSummaryBean bean) {
+        if (bean == null) {
+            return;
+        }
+        discountDetailsDialog = new DiscountDetailsDialog(getContext(), bean);
+        discountDetailsDialog.setCanceledOnTouchOutside(true);
+        discountDetailsDialog.setCancelable(true);
+//            dialog.setOrderId(optionalDeliveryTypeList);
+//            dialog.setUpdateCallBack(new DiscountDetailsDialog.UpdateCallBack() {
+//                @Override
+//                public void onCallBack(NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean.OptionalDeliveryTypeListBean bean) {
+//                    //切换业态
+//                    if (bean != null) {
+//                        changeDeliveryType(itemListBean, bean.getDeliveryType());
+//                    }
+//                }
+//
+//            });
+        if (!discountDetailsDialog.isShowing()) {
+            discountDetailsDialog.show();
         }
     }
 
@@ -1820,6 +1863,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 dialog.show();
             }
         }
+
 
         /**
          * 单项删除
