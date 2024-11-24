@@ -67,6 +67,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
 import cn.walmart.app.popup.CommonPopup;
+import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
@@ -198,6 +199,14 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     @BindView(R.id.tv_open_positioning)
     TextView tv_open_positioning;
+    /** 定位失败布局 */
+    @BindView(R.id.ll_location_fail)
+    LinearLayout ll_location_fail;
+    /** 定位失败提示 */
+    @BindView(R.id.tv_location_fail)
+    TextView tv_location_fail;
+
+
     /** 附近地址adapter */
     LocationListItemAdapter locationListItemAdapter;
     /** 收货地址adapter */
@@ -210,7 +219,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         return R.layout.shop_address_select_fragment;
     }
 
-    @OnClick({R.id.iv_goback, R.id.address_bottom, R.id.tv_load_location, R.id.rl_expand, R.id.tv_open_positioning})
+    @OnClick({R.id.iv_goback, R.id.address_bottom, R.id.tv_load_location, R.id.rl_expand, R.id.tv_open_positioning, R.id.tv_re_location})
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.iv_goback:
@@ -241,6 +250,24 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 break;
             case R.id.tv_open_positioning:
                 doApplyPermissions();
+                break;
+            case R.id.tv_re_location:
+                if (!(locationEnable() && isGpsOPen(getContext()))) {
+                    new PromptNewPopup(getContext())
+                            .setTitle("提示")
+                            .setContent("获取当前地理位置失败，请确定您已打开定位服务")
+                            .setLeftText("取消")
+                            .setRightText("设置")
+                            .withRightClick(new View.OnClickListener() {
+                                @Override
+                                public void onClick(View v) {
+                                    doApplyPermissions();
+                                }
+                            })
+                            .showPopupWindow();
+                } else {
+                    startLocation();
+                }
                 break;
             default:
                 throw new IllegalStateException("Unexpected value: " + v.getId());
@@ -444,6 +471,24 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         }
     }
 
+    private void setLocationFailVisible(int source) {
+        if (!hasAddressInfo()) {
+            ll_location_fail.setVisibility(View.GONE);
+            return;
+        }
+        if (isGpsOPen(getContext()) && locationEnable()) {
+            if (mLocationError == LocationManager.ERROR_NOT) {
+                ll_location_fail.setVisibility(View.GONE);
+            } else {
+                ll_location_fail.setVisibility(View.VISIBLE);
+                tv_location_fail.setText("定位失败...");
+            }
+        } else {
+            ll_location_fail.setVisibility(View.VISIBLE);
+            tv_location_fail.setText("未授权定位服务");
+        }
+    }
+
     @Override
     public void onDestroy() {
         super.onDestroy();
@@ -470,6 +515,9 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         if (!(locationEnable() && isGpsOPen(getContext()))) {
             if (isFirst && !hasAddressInfo()) {
                 showNoAddressLocationPopup(false);
+            }
+            if (isFirst) {
+                setLocationFailVisible(2);
             }
         } else {
             startLocation();
@@ -697,7 +745,10 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         cityName = manager.getCity();
         areaName = manager.getAreaName();
         areaCode = manager.getAreaCode();
+        LocationManager.getInstance().generateLocationAddressInfo();
+        onLocationManagerAddressChange();
         onLocateFinish();
+        setLocationFailVisible(1);
     }
 
     @Override
