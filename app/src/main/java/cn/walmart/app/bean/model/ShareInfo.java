@@ -79,6 +79,11 @@ public class ShareInfo {
         return mAddressInfo != null || mLocationAddressInfo != null;
     }
 
+    //默认地址
+    public boolean isDefaultLocation() {
+        return mLocationAddressInfo != null && mLocationAddressInfo.isDefault;
+    }
+
     //欢迎页广告
     public ADInfoPhp welcomeAdInfo;
 
