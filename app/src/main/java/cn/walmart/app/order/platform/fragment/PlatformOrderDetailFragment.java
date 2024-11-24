@@ -28,6 +28,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -63,6 +64,7 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.PlatformOrderDetailFragmentBinding;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.OrderEvent;
+import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
@@ -88,6 +90,7 @@ import cn.walmart.app.order.platform.bean.PackageInfoBean;
 import cn.walmart.app.order.platform.bean.ReturnAgainCartDataBean;
 import cn.walmart.app.order.platform.dialog.CancelOrderReasonDialog;
 import cn.walmart.app.pay.bean.PaymentResultPopBean;
+import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cart.bean.CartAdSourceBean;
 import cn.walmart.app.platform.cart.bean.PlusVipBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
@@ -133,6 +136,7 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
+import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import razerdp.util.SimpleAnimationUtils;
@@ -259,6 +263,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     TextView tv_AllShopNum;
     @BindView(R.id.ll_LookMoreShopList)
     LinearLayout ll_LookMoreShopList;
+    @BindView(R.id.ll_peisongXQ)
+    ConstraintLayout ll_peisongXQ;
 
     private String shareCardUrl;//分享的卡片
 
@@ -381,7 +387,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             , R.id.btn_apply_refund, R.id.btn_apply_after_sales, R.id.btn_refund_detail, R.id.btn_immediately_rate, R.id.btn_add_rate, R.id.user_protocol,
             R.id.btn_delivery_check, R.id.btn_logistics_track, R.id.btn_confirm_order, R.id.ll_right, R.id.tv_order_code_copy, R.id.ll_right_sun, R.id.order_detail_phone_linear, R.id.order_detail_wecht_linear,
             R.id.order_detail_red_package_fragment, R.id.order_detail_red_package_close, R.id.fr_lucky, R.id.btn_sun_order, R.id.tv_more_details
-    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList})
+    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.ll_peisongXQ})
     void onClick(View view) {
         switch (view.getId()) {
 
@@ -421,8 +427,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     contactPopup.showPopupWindow();
                     break;
                 }
-
-
                 if (shopPhone.size() > 1) {
                     ContactPopup contactPopup = new ContactPopup(getContext(), this, shopKfId, shopPhone);
                     contactPopup.showPopupWindow();
@@ -539,10 +543,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             case R.id.ll_right_sun:
             case R.id.btn_sun_order:
                 if (shareData != null) {
-
                     goodsId = detailInfo.getOrders().get(0).getSoCommunityGroupon().getId();
                     getSearchHeaderInfo(detailInfo.getOrders().get(0).getSoCommunityGroupon().getHermesId(), detailInfo);
-
                 }
 
                 break;
@@ -627,7 +629,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     iv_lookMoreIcon.setImageResource(R.mipmap.jiantou_xiangshang_icon);
 
                 }
-
+                break;
+            case R.id.ll_peisongXQ:
+                start(DistributionFragment.newInstance(orderId));
                 break;
 
         }
@@ -660,7 +664,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                             itemListDTOS.addAll(result.data.itemList);
                             ShowCarPayDialog(itemListDTOS);
                         }else {
-
+                            ShowDialogShopNull();
                         }
                     }
                 }, throwable -> {
@@ -802,6 +806,48 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 Gravity.BOTTOM, 0, 0);
 
     }
+
+    private PopupWindow popupWindowNull;
+    private void ShowDialogShopNull(){
+        if(popupWindowNull!=null){
+            if(popupWindowNull.isShowing()){
+                return;
+            }
+        }
+        View inflateCard = View.inflate(getActivity(), R.layout.show_shopnullcen_carlayout, null);
+        popupWindowNull = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        popupWindowNull.setFocusable(true);
+        popupWindowNull.setOutsideTouchable(true);
+        popupWindowNull.setAnimationStyle(R.style.anim_popup_centerbar);
+        WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+        lp.alpha = 0.8f;
+        getActivity().getWindow().setAttributes(lp);
+        popupWindowNull.setOnDismissListener(new PopupWindow.OnDismissListener() {
+            @Override
+            public void onDismiss() {
+                WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+                lp.alpha = 1f;
+                getActivity().getWindow().setAttributes(lp);
+            }
+        });
+        inflateCard.findViewById(R.id.tv_goKuangKuang).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                popupWindowNull.dismiss();
+//                getActivity().getSupportFragmentManager().popBackStack();
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                        .setIndex(MainFragment.TAB_INDEX_HOME));
+                popTo(MainFragment.class,false);
+
+
+            }
+        });
+        popupWindowNull.showAtLocation(getActivity().findViewById(R.id.ly_pull_refresh),
+                Gravity.CENTER, 0, 0);
+    }
+
     public void addCart() {
         showLoading();
         AddCartReq params = AddCartReq.getParams();

@@ -38,40 +38,46 @@
         android:background="@color/color_F3F5F6"
         app:layout_constraintTop_toBottomOf="@id/iv_delivery" />
 
-    <TextView
-        android:id="@+id/tv_state"
-        android:layout_width="wrap_content"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ll_peisongXQ"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/dp_12"
-        android:text="商品准备中"
-        android:textColor="@color/color_111314"
-        android:textSize="@dimen/sp_14"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/line" />
+        android:paddingTop="@dimen/dp_12"
+        app:layout_constraintTop_toBottomOf="@id/line">
+        <TextView
+            android:id="@+id/tv_state"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="商品准备中"
+            android:textColor="@color/color_111314"
+            android:textSize="@dimen/sp_14"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent" />
 
-    <TextView
-        android:id="@+id/tv_delivery_details"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/dp_12"
-        android:drawableRight="@mipmap/ic_arrow_right_big"
-        android:drawablePadding="@dimen/dp_4"
-        android:text="配送详情"
-        android:textColor="@color/color_0787f3"
-        android:textSize="13sp"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/line" />
+        <TextView
+            android:id="@+id/tv_delivery_details"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_12"
+            android:drawableRight="@mipmap/ic_arrow_right_big"
+            android:drawablePadding="@dimen/dp_4"
+            android:text="配送详情"
+            android:textColor="@color/color_0787f3"
+            android:textSize="13sp"
+            app:layout_constraintRight_toRightOf="parent"/>
 
-    <TextView
-        android:id="@+id/tv_create_time"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/dp_4"
-        android:text="2024-10-17 09:13:02"
-        android:textColor="@color/color_888E91"
-        android:textSize="@dimen/sp_12"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_state" />
+        <TextView
+            android:id="@+id/tv_create_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_4"
+            android:text="2024-10-17 09:13:02"
+            android:textColor="@color/color_888E91"
+            android:textSize="@dimen/sp_12"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_state" />
 
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

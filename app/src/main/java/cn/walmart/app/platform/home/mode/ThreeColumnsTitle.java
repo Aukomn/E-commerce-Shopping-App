@@ -8,6 +8,9 @@ public class ThreeColumnsTitle {
 
     private boolean check;
 
+    //  tab图片地址链接
+    private String pic;
+
     public ThreeColumnsTitle(String title, String name, boolean check) {
         this.title = title;
         this.name = name;
@@ -36,5 +39,13 @@ public class ThreeColumnsTitle {
 
     public void setCheck(boolean check) {
         this.check = check;
+    }
+
+    public String getPic() {
+        return pic;
+    }
+
+    public void setPic(String pic) {
+        this.pic = pic;
     }
 }

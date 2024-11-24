@@ -999,6 +999,20 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 checkoutBeanList.add(walmartCheckoutBean);
             } else {
                 if(children != null && children.size() > 0){
+                    for (WalmartCheckoutBean checkoutItem : children) {
+                        ignoreChildrenOnSummary = checkoutItem.getIgnoreChildrenOnSummary();
+                        if(ignoreChildrenOnSummary){
+                            List<List<WalmartCheckoutBean.MpList>> mpListSplitOrder = new ArrayList<>();
+                            List<WalmartCheckoutBean> childrenItemList = checkoutItem.getChildren();
+                            if(childrenItemList != null && childrenItemList.size() > 0){
+                                for (WalmartCheckoutBean checkoutListItem : childrenItemList) {
+                                    List<WalmartCheckoutBean.MpList> mpList = checkoutListItem.getMpList();
+                                    mpListSplitOrder.add(mpList);
+                                }
+                                checkoutItem.setMpListSplitOrder(mpListSplitOrder);
+                            }
+                        }
+                    }
                     checkoutBeanList.addAll(children);
                 } else {
                     checkoutBeanList.add(walmartCheckoutBean);
@@ -1810,6 +1824,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         options.put("activityPlatform", "1");
         options.put("sessionId", sessionId);
         options.put("positioner", positioner);
+        if(checkoutInfo != null){
+            options.put("businessType", 1);//普通购物车结算
+        } else {
+            options.put("businessType", 10);//快速购买
+        }
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .submitorderPost(options)

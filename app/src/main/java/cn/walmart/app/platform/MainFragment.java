@@ -22,6 +22,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -144,7 +145,7 @@ public class MainFragment extends BaseFragment {
         //getPageFooterConfig();
     }
 
-    boolean isNetTab = false;//导航是否网络获取
+    boolean isNetTab = true;//导航是否网络获取
 
     /**
      * 接口请求 - 获取底导航数据
@@ -255,24 +256,29 @@ public class MainFragment extends BaseFragment {
         return true;
     }
 
+    /**
+     * 设置底部导航对应fragment
+     * @return
+     */
     private Map<Integer, SupportFragment> getFragments() {
         final LinkedHashMap<Integer, SupportFragment> map = new LinkedHashMap<>();
-
         map.put(TAB_INDEX_HOME, mHomeFragment = new PlatformHomeFragment());
         map.put(TAB_INDEX_DISCOVER, CategoryFragment.newInstance(false));
         map.put(TAB_INDEX_MEMBER_CODE, new MemberCodeFragment());
         map.put(TAB_INDEX_CART, new CartFragment());
         map.put(TAB_INDEX_MINE, new UserCenterFragment());
-
         return map;
     }
 
+    /**
+     * 底部导航栏的监听
+     * @return
+     */
     private TabLayout.OnSimpleTabSelectListener getTabSelectListener() {
         return new TabLayout.OnSimpleTabSelectListener() {
             @Override
             public boolean onTabSelect(int position) {
                 if (position == TAB_INDEX_MEMBER_CODE) {
-                    //startPartnerCodePage(false);
                     if (AccountHelper.getInstance().isLogin()) {
                         startScanBuy(AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile(),
                                 AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getId());
@@ -305,6 +311,9 @@ public class MainFragment extends BaseFragment {
         };
     }
 
+    /**
+     * 开始扫码购
+     */
     private void startScanBuy(String mobile, String giftCardId) {
         FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_SGO);
         engine.getNavigationChannel().setInitialRoute("/sgo/main?uid=0&mobile=" + mobile + "&token=token&gift=" + giftCardId + "&latitude=22.55552594&longitude=114.0333038");
@@ -325,43 +334,55 @@ public class MainFragment extends BaseFragment {
         });
     }
 
+    /**
+     * 设置底部导航栏数据
+     * @param listTab
+     * @return
+     */
+    private String bigHomeIcon = "";
     private ArrayList<TabEntity> getTabEntities(List<TabWalmartBean> listTab) {
-
         int[] selectedIcons = {R.mipmap.ic_tab_home_normal
                 , R.mipmap.ic_tab_category_active
                 , R.mipmap.ic_tab_membership
                 , R.mipmap.ic_tab_shop_cart_action
                 , R.mipmap.ic_tab_mine_active
         };
-
         int[] unselectedIcons = {R.mipmap.ic_tab_home_normal
                 , R.mipmap.ic_tab_category_normal
                 , R.mipmap.ic_tab_membership
                 , R.mipmap.ic_tab_shop_cart_normal
                 , R.mipmap.ic_tab_mine_normal
         };
-
         String[] tabTitles = getResources().getStringArray(R.array.tabs_home);
         ArrayList<TabEntity> tabs = new ArrayList<>();
         for (int i = 0; i < tabTitles.length; i++) {
             String title = tabTitles[i];
             int selectedIcon = selectedIcons[i];
             int unselectedIcon = unselectedIcons[i];
-
             TabEntity tabEntity = new TabEntity(title, selectedIcon, unselectedIcon);
+
             if (listTab != null && listTab.size() > 0) {
-                TabWalmartBean tabVO = listTab.get(Math.min(i, listTab.size()));
-                tabEntity.setTitle(tabVO.getText());
-                tabEntity.setNormalIconUrl(tabVO.getDefaultIconPath());
-                tabEntity.setSelectedIconUrl(tabVO.getSelectedIconPath());
+                //后台没有返回扫码购，临时处理绕过
+                int listTabIndex = i;
+                if (listTab.size()< tabTitles.length){
+                    if (i > 1){
+                        listTabIndex = i - tabTitles.length - listTab.size();
+                    }
+                }
+                if (!title.equals("扫码购")) {//过滤扫码购
+                    TabWalmartBean tabVO = listTab.get(listTabIndex);
+                    if (i == 0){
+                        bigHomeIcon = tabVO.getSelectedIconPath();
+                    }
+                    tabEntity.setTitle(tabVO.getText());
+                    tabEntity.setNormalIconUrl(tabVO.getDefaultIconPath());
+                    tabEntity.setSelectedIconUrl(tabVO.getSelectedIconPath());
+                }
+
             }
 
             tabs.add(tabEntity);
         }
-        /*if (tabBar != null) {
-            Glide.with(getContext()).load(tabBar.getBackground()).into(mTabBgIV);
-        }*/
-
         return tabs;
     }
 
@@ -381,7 +402,11 @@ public class MainFragment extends BaseFragment {
                     Glide.with(getContext()).load(R.mipmap.ic_tab_home_scroll_top).into(iv_holder);
                 }
             }else {
-                Glide.with(getContext()).load(R.mipmap.ic_tab_home_active).into(iv_holder);
+                if (bigHomeIcon.isEmpty()){
+                    Glide.with(getContext()).load(R.mipmap.ic_tab_home_active).into(iv_holder);
+                }else {
+                    Glide.with(getContext()).load(bigHomeIcon).into(iv_holder);
+                }
             }
             iv_holder.setVisibility(View.VISIBLE);
             llTap.setVisibility(View.INVISIBLE);
