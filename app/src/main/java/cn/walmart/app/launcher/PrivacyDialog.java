@@ -21,6 +21,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
+import com.google.gson.Gson;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -28,8 +30,10 @@ import java.util.Map;
 import java.util.Objects;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
 import cn.walmart.app.databinding.FragmentDialogPrivacyPolicyBinding;
 import cn.walmart.app.launcher.bean.EntryTerm;
+import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.ToastUtil;
 
 /**
@@ -121,8 +125,7 @@ public class PrivacyDialog extends DialogFragment {
                 ToastUtil.alertCenter(getContext(), getString(R.string.pls_read_and_agree_customer_policy));
                 return;
             }
-
-//            CacheUtil.savePrefs(App.getInstance(), KEY_PRIVACY_POLICY, new Gson().toJson(mContent));
+           CacheUtil.savePrefs(App.getInstance(), KEY_PRIVACY_POLICY, new Gson().toJson(mContent));
             mOnConfirmListener.onConfirm(true);
             dismiss();
         });
