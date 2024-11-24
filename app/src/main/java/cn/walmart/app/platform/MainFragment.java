@@ -340,6 +340,7 @@ public class MainFragment extends BaseFragment {
      * @return
      */
     private String bigHomeIcon = "";
+    private String scangoIcon = "";
     private ArrayList<TabEntity> getTabEntities(List<TabWalmartBean> listTab) {
         int[] selectedIcons = {R.mipmap.ic_tab_home_normal
                 , R.mipmap.ic_tab_category_active
@@ -361,24 +362,17 @@ public class MainFragment extends BaseFragment {
             int unselectedIcon = unselectedIcons[i];
             TabEntity tabEntity = new TabEntity(title, selectedIcon, unselectedIcon);
 
-            if (listTab != null && listTab.size() > 0) {
-                //后台没有返回扫码购，临时处理绕过
-                int listTabIndex = i;
-                if (listTab.size()< tabTitles.length){
-                    if (i > 1){
-                        listTabIndex = i - tabTitles.length - listTab.size();
-                    }
+            if (listTab != null && listTab.size() > 0 && listTab.size() >= tabTitles.length) {
+                TabWalmartBean tabVO = listTab.get(i);
+                if (i == 0){
+                    bigHomeIcon = tabVO.getSelectedIconPath();
                 }
-                if (!title.equals("扫码购")) {//过滤扫码购
-                    TabWalmartBean tabVO = listTab.get(listTabIndex);
-                    if (i == 0){
-                        bigHomeIcon = tabVO.getSelectedIconPath();
-                    }
-                    tabEntity.setTitle(tabVO.getText());
-                    tabEntity.setNormalIconUrl(tabVO.getDefaultIconPath());
-                    tabEntity.setSelectedIconUrl(tabVO.getSelectedIconPath());
+                if (tabVO.getText().equals("扫码购")){
+                    scangoIcon = tabVO.getSelectedIconPath();
                 }
-
+                tabEntity.setTitle(tabVO.getText());
+                tabEntity.setNormalIconUrl(tabVO.getIconPath());
+                tabEntity.setSelectedIconUrl(tabVO.getSelectedIconPath());
             }
 
             tabs.add(tabEntity);
@@ -426,7 +420,11 @@ public class MainFragment extends BaseFragment {
         ImageView ivHolderCur = curTabLy.findViewById(R.id.iv_holder);
         llTapCur.setVisibility(View.GONE);
         ivHolderCur.setVisibility(View.VISIBLE);
-        Glide.with(getContext()).load(R.mipmap.ic_tab_membership).into(ivHolderCur);
+        if (scangoIcon.isEmpty()){
+            Glide.with(getContext()).load(R.mipmap.ic_tab_membership).into(ivHolderCur);
+        }else {
+            Glide.with(getContext()).load(scangoIcon).into(ivHolderCur);
+        }
 
 
     }
