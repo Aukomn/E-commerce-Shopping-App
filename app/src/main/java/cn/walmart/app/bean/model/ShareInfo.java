@@ -253,6 +253,7 @@ public class ShareInfo {
         return "";
     }
 
+    /** 获取当前选中的收货地址,null则没有选收货地址 */
     public CurrentAddressInfo getAddressInfo() {
         return mAddressInfo;
     }

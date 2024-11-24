@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.text.Html;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -48,6 +49,7 @@ import java.util.Locale;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
+import cn.walmart.app.address.AddressManager;
 import cn.walmart.app.address.bean.AddressInfo;
 import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.address.model.PoiInfo;
@@ -196,9 +198,12 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     @BindView(R.id.tv_open_positioning)
     TextView tv_open_positioning;
-
+    /** 附近地址adapter */
     LocationListItemAdapter locationListItemAdapter;
+    /** 收货地址adapter */
     AddressListItemAdapter addressListItemAdapter;
+    /** 跳转到设置,返回不走回调,需要手动处理 */
+    private boolean toLocationSetting = false;
 
     @Override
     protected int getLayoutId() {
@@ -212,9 +217,14 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 pop();
                 break;
             case R.id.address_bottom:
-                AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-                    editAddress(null);
-                });
+                String selectCity = ShareInfo.getInstance().getSelectCity();
+                if (TextUtils.isEmpty(selectCity)) {
+                    showToast("请先选择收货城市 ");
+                } else {
+                    AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+                        editAddress(null);
+                    });
+                }
                 break;
             case R.id.tv_load_location:
                 showLoading();
@@ -252,7 +262,13 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.color_white)
                 .init();
-
+        if (toLocationSetting) {
+            toLocationSetting = false;
+            setNoPermissionVisible(1);
+            if (locationEnable() && isGpsOPen(getContext())) {
+                startLocation();
+            }
+        }
     }
 
     //获取颜色
@@ -344,7 +360,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             ll_delivery_info.setVisibility(View.GONE);
         }
         String address = ShareInfo.getInstance().getAddress();
-        if (!TextUtils.isEmpty(address)) {
+        if ((isGpsOPen(getContext()) && locationEnable()) && !TextUtils.isEmpty(address) && !ShareInfo.getInstance().isDefaultLocation()) {
             ll_current_address.setVisibility(View.VISIBLE);
             tv_shipping_address.setText(address);
         }
@@ -370,6 +386,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         Intent intent = new Intent(getContext(), SelectCityActivity.class);
         intent.putExtra("form", "addressSelect");
         startActivityForResult(intent, REQUEST_CODE_SELECT_CITY);
+        toLocationSetting = true;
     }
 
     @Override
@@ -405,6 +422,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
                         break;
                     case REQUEST_CODE_OPEN_GPS:
+                        setNoPermissionVisible(2);
                         startLocation();
                         break;
                     default:
@@ -413,6 +431,16 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             } catch (Exception e) {
                 e.printStackTrace();
             }
+        }
+    }
+
+    private void setNoPermissionVisible(int source) {
+        ShareInfo shareInfo = ShareInfo.getInstance();
+        if ((isGpsOPen(getContext()) && locationEnable()) || hasAddressInfo() || (mPoiInfos != null && !mPoiInfos.isEmpty())
+                || (shareInfo.hasAddress() && !shareInfo.isDefaultLocation())) {
+            no_permission.setVisibility(View.GONE);
+        } else {
+            no_permission.setVisibility(View.VISIBLE);
         }
     }
 
@@ -438,13 +466,12 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     private void locate(boolean isFirst) {
         if (mLocating)
             return;
-        if (!locationEnable()) {
+        setNoPermissionVisible(3);
+        if (!(locationEnable() && isGpsOPen(getContext()))) {
             if (isFirst && !hasAddressInfo()) {
-                no_permission.setVisibility(View.VISIBLE);
                 showNoAddressLocationPopup(false);
             }
         } else {
-            no_permission.setVisibility(View.GONE);
             startLocation();
             if (isFirst && !hasAddressInfo()) {
                 showNoAddressLocationPopup(true);
@@ -490,13 +517,14 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                     @Override
                     public void onPermissionsChecked(MultiplePermissionsReport report) {
                         super.onPermissionsChecked(report);
-                        if (report.areAllPermissionsGranted()) {
-                            no_permission.setVisibility(View.GONE);
+                        if (report.isAnyPermissionPermanentlyDenied()) {
+//                            no_permission.setVisibility(View.GONE);
                             if (isGpsOPen(getContext())) {
                                 startLocation();
                             } else {
                                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                                 startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                                toLocationSetting = true;
                             }
                         }
                     }
@@ -542,6 +570,11 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         mCurPage = App.HttpFirstPage - 1;
         loadShopList(2);
         if (mLocationError == LocationManager.ERROR_NOT) {
+            if (!ShareInfo.getInstance().hasAddress() || ShareInfo.getInstance().isDefaultLocation()) {
+                LocationManager.getInstance().generateLocationAddressInfo();
+                LocationManager.getInstance().callAddressChange();
+                setDeliveryAddress(6);
+            }
             mAdapter.setLoadMoreEnable(false);
             mAdapter.notifyDataSetChanged();
             if (AccountHelper.getInstance().isLogin() && addressVOList == null) {
@@ -575,7 +608,9 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, PoiInfo item) {
-            helper.setText(R.id.tv_location_poi, item.poiItem.getTitle())
+            int position = helper.getLayoutPosition();
+            helper.setText(R.id.tv_location_poi, Html.fromHtml(position == 0
+                            ? "<font color='#5C6163'>[当前位置]</font>" + item.poiItem.getTitle() : item.poiItem.getTitle()))
                     .setText(R.id.tv_location_detail, item.poiItem.getSnippet());
         }
     }
@@ -650,6 +685,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     @Override
     public void onLocationManagerFinish() {
+        hideLoading();
         mLocating = false;
         LocationManager manager = LocationManager.getInstance();
         mLocationError = manager.getError();
@@ -680,6 +716,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     private void onLoadFinish() {
         mLoadShop = true;
 //        loadAddressList(false);
+        setDeliveryAddress(5);
         if (mLocationError == LocationManager.ERROR_NOT) {
             mOutside = !isInside(mLatLng.latitude, mLatLng.longitude);
             searchNear();
@@ -692,41 +729,32 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             locate(false);
             return;
         }
-        Double latitude = null;
-        Double longitude = null;
-        if (mLatLng != null) {
-            latitude = mLatLng.latitude;
-            longitude = mLatLng.longitude;
-        }
-        RetrofitClient.getInstance().getNewApiService()
-//                .getAllAddressForm("3")
-                .getAddressList(latitude, longitude)
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    hideLoading();
-                    List<AddressListItem> infos = result.getData();
-                    addressVOList = infos;
-                    if (addressVOList != null && addressVOList.size() > 0) {
-                        ll_harvest_address.setVisibility(View.VISIBLE);
-                        int showItem = Math.min(addressVOList.size(), EXPAND_SIZE);
-                        addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
-                        rl_expand.setVisibility(addressVOList.size() > EXPAND_SIZE ? View.VISIBLE : View.GONE);
-                    } else if (addressVOList != null && addressVOList.size() == 0) {
-                        addressListItemAdapter.setNewData(addressVOList);
-                    }
-                    if (isFirst) {
-                        locate(isFirst);
-                    }
-                }, throwable -> {
-                    hideLoading();
-                    if (isFirst) {
-                        locate(false);
-                    }
-                    Timber.e(throwable, throwable.getMessage());
-                });
+        AddressManager.getInstance().getAddressList(mLatLng, this.bindUntilEvent(FragmentEvent.DESTROY_VIEW), new AddressManager.AddressListener() {
+            @Override
+            public void getAddressListComplete(List<AddressListItem> infos) {
+                hideLoading();
+                addressVOList = infos;
+                if (addressVOList != null && addressVOList.size() > 0) {
+                    ll_harvest_address.setVisibility(View.VISIBLE);
+                    int showItem = Math.min(addressVOList.size(), EXPAND_SIZE);
+                    addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
+                    rl_expand.setVisibility(addressVOList.size() > EXPAND_SIZE ? View.VISIBLE : View.GONE);
+                } else if (addressVOList != null && addressVOList.size() == 0) {
+                    addressListItemAdapter.setNewData(addressVOList);
+                }
+                if (isFirst) {
+                    locate(isFirst);
+                }
+            }
 
+            @Override
+            public void getAddressListFail(String failMsg) {
+                hideLoading();
+                if (isFirst) {
+                    locate(false);
+                }
+            }
+        });
     }
 
     //搜索周边
