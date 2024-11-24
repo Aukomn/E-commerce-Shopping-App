@@ -93,6 +93,7 @@ import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.platform.usercenter.bean.EquityUsageRecordsBean;
 import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
+import cn.walmart.app.popup.HomeAdPopup;
 import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.popup.PromptNewPopup;
@@ -103,6 +104,7 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.JsonHelper;
+import cn.walmart.app.utils.LinkJumpHelper;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
@@ -847,13 +849,14 @@ public class PlatformHomeFragment extends BaseFragment {
 
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getHomePopupADList(1, 1, 204,"3000")
+                .getHomePopupADList(1, 1, 204,"1,2,3","3000")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(widgetsList -> {
                     HomePopupADListBean.AdInfo adInfo = null;
                     HomePopupADListBean.AdInfo.AdMaterial adMaterial = null;
+                    HomePopupADListBean.AdInfo.AdMaterial.MaterialContent materialContent=null ;
                     HomePopupADListBean.AdInfo.AdMaterial.MaterialContent.Picture picture = null;
 
                     if (widgetsList != null&&widgetsList.getData() != null
@@ -862,7 +865,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         adInfo = widgetsList.getData().getAdInfos().get(0);
                         if(adInfo.getAdMaterialList()!=null&&adInfo.getAdMaterialList().size()>0){
                             adMaterial = adInfo.getAdMaterialList().get(0);
-                            if(adMaterial.getMaterialContent()!=null&&
+                            if((materialContent=adMaterial.getMaterialContent())!=null&&
                                     adMaterial.getMaterialContent().getPicture()!=null){
                                 picture = adMaterial.getMaterialContent().getPicture();
                             }
@@ -872,22 +875,26 @@ public class PlatformHomeFragment extends BaseFragment {
                         return;
                     }
 
-                    String imageUrl = picture.getImg();
+                    final String imageUrl = picture.getImg();
                     String linkUrl = picture.getLinkUrl();
 
-                    ImagePopup adImagePopup = new ImagePopup(getContext());
-                    adImagePopup.setImg(imageUrl, v -> {
+                    HomeAdPopup homeAdPopup = new HomeAdPopup(getContext(),materialContent.getButtonPosition());
+                    homeAdPopup.setPopupFadeEnable(true);
+                    homeAdPopup.setBackgroundColor(Color.parseColor("#af000000"));
+                    homeAdPopup.setImg(imageUrl, v -> {
                             if (v.getId() == R.id.iv_image) {
-                                WidgetJumpHelper widgetJumpHelper = new WidgetJumpHelper((BaseFragment) getParentFragment());
-                                widgetJumpHelper.linkJump(linkUrl);
-                                if (adImagePopup != null) {
-                                    adImagePopup.dismiss();
+                                LinkJumpHelper linkJumpHelper = new LinkJumpHelper((BaseFragment) getParentFragment());
+                                if(!TextUtils.isEmpty(linkUrl)){
+                                    linkJumpHelper.linkJump(linkUrl);
+                                    if (homeAdPopup != null) {
+                                        homeAdPopup.dismiss();
+                                    }
                                 }
                             }
                         });
 
-                        if (!adImagePopup.isShowing()) {
-                            adImagePopup.showPopupWindow();
+                        if (!homeAdPopup.isShowing()) {
+                            homeAdPopup.showPopupWindow();
                         }
                 }, throwable -> {
                     Timber.e(throwable.getMessage());
