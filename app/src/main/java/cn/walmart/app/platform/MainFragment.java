@@ -22,6 +22,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -144,7 +145,7 @@ public class MainFragment extends BaseFragment {
         //getPageFooterConfig();
     }
 
-    boolean isNetTab = false;//导航是否网络获取
+    boolean isNetTab = true;//导航是否网络获取
 
     /**
      * 接口请求 - 获取底导航数据
@@ -338,6 +339,7 @@ public class MainFragment extends BaseFragment {
      * @param listTab
      * @return
      */
+    private String bigHomeIcon = "";
     private ArrayList<TabEntity> getTabEntities(List<TabWalmartBean> listTab) {
         int[] selectedIcons = {R.mipmap.ic_tab_home_normal
                 , R.mipmap.ic_tab_category_active
@@ -360,12 +362,23 @@ public class MainFragment extends BaseFragment {
             TabEntity tabEntity = new TabEntity(title, selectedIcon, unselectedIcon);
 
             if (listTab != null && listTab.size() > 0) {
+                //后台没有返回扫码购，临时处理绕过
+                int listTabIndex = i;
+                if (listTab.size()< tabTitles.length){
+                    if (i > 1){
+                        listTabIndex = i - tabTitles.length - listTab.size();
+                    }
+                }
                 if (!title.equals("扫码购")) {//过滤扫码购
-                    TabWalmartBean tabVO = listTab.get(Math.min(i, listTab.size()));
+                    TabWalmartBean tabVO = listTab.get(listTabIndex);
+                    if (i == 0){
+                        bigHomeIcon = tabVO.getSelectedIconPath();
+                    }
                     tabEntity.setTitle(tabVO.getText());
                     tabEntity.setNormalIconUrl(tabVO.getDefaultIconPath());
                     tabEntity.setSelectedIconUrl(tabVO.getSelectedIconPath());
                 }
+
             }
 
             tabs.add(tabEntity);
@@ -389,7 +402,11 @@ public class MainFragment extends BaseFragment {
                     Glide.with(getContext()).load(R.mipmap.ic_tab_home_scroll_top).into(iv_holder);
                 }
             }else {
-                Glide.with(getContext()).load(R.mipmap.ic_tab_home_active).into(iv_holder);
+                if (bigHomeIcon.isEmpty()){
+                    Glide.with(getContext()).load(R.mipmap.ic_tab_home_active).into(iv_holder);
+                }else {
+                    Glide.with(getContext()).load(bigHomeIcon).into(iv_holder);
+                }
             }
             iv_holder.setVisibility(View.VISIBLE);
             llTap.setVisibility(View.INVISIBLE);
