@@ -10,6 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.blankj.utilcode.util.CollectionUtils;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.google.android.flexbox.AlignItems;
 import com.google.android.flexbox.FlexDirection;
@@ -30,6 +31,7 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
 public class CategoryFragment extends BaseFragment {
@@ -103,12 +105,17 @@ public class CategoryFragment extends BaseFragment {
 
         // 急速達
         binding.btnVeryFastAccess.setOnClickListener(v -> {
-            if (binding.btnVeryFastAccess.isChecked()) {
-                params.setPositioner(ShareInfo.getInstance().getPositioner() + "-1");
-            } else {
-                params.setPositioner(ShareInfo.getInstance().getPositioner() + "-0");
+            List<String> positionnerStoreIds = ShareInfo.getInstance().getPositionnerStoreIds();
+            if (CollectionUtils.isEmpty(positionnerStoreIds)) {
+                //TODO 异常处理
+                ToastUtil.alertCenter(requireContext(), "当前位置不在配送范围");
+                return;
             }
 
+            final String positioner = getPositioner(positionnerStoreIds);
+            Log.d("category list", "positioner:" + positioner);
+
+            params.setPositioner(positioner);
             params.firstPage();
             getProducts();
         });
@@ -135,6 +142,8 @@ public class CategoryFragment extends BaseFragment {
                 if (type != SortType.DEFAULT || low != 0 || high != 0) {
                     binding.tvPrice.setChecked(true);
                     binding.btnSalesVolume.setChecked(false);
+                    params.setSortBy(type);
+                    params.setField(FieldType.PRICE);
                 } else {
                     binding.tvPrice.setChecked(false);
                 }
@@ -142,9 +151,8 @@ public class CategoryFragment extends BaseFragment {
                 if (low != 0 || high != 0) {
                     params.setPriceRange(low + "," + high);
                 }
+
                 params.firstPage();
-                params.setSortBy(type);
-                params.setField(FieldType.PRICE);
                 getProducts();
             });
         });
@@ -168,7 +176,6 @@ public class CategoryFragment extends BaseFragment {
                     params.setDeliveryCode(0);
                 }
                 getProducts();
-
             });
         });
 
@@ -180,6 +187,22 @@ public class CategoryFragment extends BaseFragment {
                 }));
 
         binding.btnReload.setOnClickListener(v -> refresh(binding.refreshLayout));
+    }
+
+    private @NonNull String getPositioner(List<String> storeIds) {
+        final StringBuilder positioner = new StringBuilder();
+        if (binding.btnVeryFastAccess.isChecked()) {
+            for (String id : storeIds) {
+                positioner.append(id).append("-").append("1").append(",");
+            }
+
+        } else {
+            for (String id : storeIds) {
+                positioner.append(id).append("-").append("0").append(",");
+            }
+        }
+
+        return positioner.toString().substring(0, positioner.lastIndexOf(","));
     }
 
     private void setPrimary() {
