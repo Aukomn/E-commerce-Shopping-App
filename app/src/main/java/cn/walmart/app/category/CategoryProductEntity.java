@@ -58,6 +58,7 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public List<ScriptsDTO> scripts;
 
     public static class ScriptsDTO {
+        // 显示类型0、无 1、主图左上 2、主图右上  3、商品名称前 4、价格区
         public Integer displayType;
         public String scriptName;
         public String scriptIconUrl;

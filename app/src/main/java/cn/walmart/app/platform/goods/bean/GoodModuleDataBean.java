@@ -202,6 +202,12 @@ public class GoodModuleDataBean {
 
         private int addCartFlag;//0是不可加购，1是可加购
 
+        // 1:极速达
+        //2:半日达
+        //3:全城配
+        //4:全球购
+        private int deliveryType;
+
         public void setAddCartFlag(int addCartFlag) {
             this.addCartFlag = addCartFlag;
         }
@@ -821,6 +827,13 @@ public class GoodModuleDataBean {
             return volume4sale;
         }
 
+        public int getDeliveryType() {
+            return deliveryType;
+        }
+
+        public void setDeliveryType(int deliveryType) {
+            this.deliveryType = deliveryType;
+        }
     }
 
     public static class NavCategoryList {

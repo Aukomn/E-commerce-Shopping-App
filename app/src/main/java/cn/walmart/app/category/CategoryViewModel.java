@@ -18,6 +18,7 @@ import java.util.concurrent.TimeUnit;
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -90,9 +91,7 @@ public class CategoryViewModel extends BaseViewModel {
                     if (!ObjectUtils.isEmpty(result) && result.getData().containsKey(body.getNavCategoryIds())) {
                         String str = result.getData().get(body.getNavCategoryIds());
                         CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
-//                        TODO待替换
-//                        List<CategoryProductEntity> list = GsonUtils.fromJson(str, new TypeToken<List<CategoryProductEntity>>() {
-//                        }.getType());
+
                         getProductsPrice(context, resp.dataList);
                     }
                     categoryProduct.postValue(new ArrayList<>());
@@ -106,7 +105,7 @@ public class CategoryViewModel extends BaseViewModel {
     private void getProductsPrice(BaseFragment context, List<CategoryProductEntity> list) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductPrice(getParams(list))
+                .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())

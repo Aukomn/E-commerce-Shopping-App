@@ -1,7 +1,6 @@
 package cn.walmart.app.category;
 
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
 import android.text.Html;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -16,20 +15,21 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.content.res.AppCompatResources;
+import androidx.annotation.Nullable;
+import androidx.core.widget.TextViewCompat;
 
+import com.blankj.utilcode.util.CollectionUtils;
 import com.blankj.utilcode.util.SizeUtils;
-import com.blankj.utilcode.util.StringUtils;
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
-import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.StringUtil;
-
-import java.util.List;
+import cn.walmart.app.widget.view.NetworkImageSpan;
 
 
 public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryProductEntity, BaseViewHolder> {
@@ -50,18 +50,18 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         Glide.with(mContext).load(item.picUrl).apply(GlideUtils.circleCrop(4)).into(imageView);
 
         ImageView ivTemperature = holder.getView(R.id.iv_label_temperature);
-//        setTemperatureLabel(ivTemperature, 0);
+        setTemperatureLabel(ivTemperature, item.scripts);
 
         TextView tvName = holder.getView(R.id.tv_title);
-        setProductName(tvName, item.mpName, 0);
+        setProductName(tvName, item.mpName, item.scripts);
 
         holder.setText(R.id.tv_dec, "");
 
-        ImageView ivDelivery = holder.getView(R.id.iv_label_delivery);
-//        setDeliveryLabel(ivDelivery, 0);
+        TextView ivDelivery = holder.getView(R.id.iv_label_delivery);
+        setDeliveryLabel(ivDelivery, item.deliveryTags);
 
         holder.setGone(R.id.tv_coupon, TextUtils.isEmpty(""));
-//        holder.setText(R.id.tv_coupon, "");
+        holder.setText(R.id.tv_coupon, "");
 
         ImageView ivPrice = holder.getView(R.id.iv_label_price);
 //        setPriceLabel(ivPrice, 0);
@@ -80,20 +80,29 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     }
 
-    //iv_label_temperature
-
     /**
      * 温度标签
      */
-    private void setTemperatureLabel(ImageView imageView, int type) {
-        switch (type) {
-            case 1:
+    private void setTemperatureLabel(ImageView imageView, List<CategoryProductEntity.ScriptsDTO> scriptsDTOList) {
+        if (CollectionUtils.isEmpty(scriptsDTOList)) {
+            imageView.setVisibility(View.GONE);
+            return;
+        }
+
+        CategoryProductEntity.ScriptsDTO tag = findTag(scriptsDTOList, 2);
+
+        if (tag == null) {
+            return;
+        }
+
+        switch (tag.scriptName) {
+            case "热食":
                 imageView.setImageResource(R.mipmap.ic_hot_food);
                 break;
-            case 2:
+            case "冷藏":
                 imageView.setImageResource(R.mipmap.ic_refrigerate);
                 break;
-            case 3:
+            case "冷冻":
                 imageView.setImageResource(R.mipmap.ic_freezing);
                 break;
         }
@@ -102,55 +111,85 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     /**
      * 商品标签及商品名称
      */
-    private void setProductName(TextView textView, String name, int label) {
-        SpannableString spannableString = new SpannableString(name);
-        Drawable drawable = null;
-        switch (label) {
-            case 1:
-                drawable = AppCompatResources.getDrawable(mContext, R.mipmap.ic_new_product);
-                break;
-            case 2:
-                drawable = AppCompatResources.getDrawable(mContext, R.mipmap.ic_presell);
-                break;
-            case 3:
-                drawable = AppCompatResources.getDrawable(mContext, R.mipmap.ic_walmart_exclusive);
-                break;
-            default:
-                break;
-        }
-        if (drawable == null) {
+    private void setProductName(TextView textView, String name,
+                                List<CategoryProductEntity.ScriptsDTO> scriptsDTOList) {
+        CategoryProductEntity.ScriptsDTO tag = findTag(scriptsDTOList, 3);
+
+//        Drawable drawable = null;
+//        switch (label) {
+//            case 1:
+//                drawable = AppCompatResources.getDrawable(mContext, R.mipmap.ic_new_product);
+//                break;
+//            case 2:
+//                drawable = AppCompatResources.getDrawable(mContext, R.mipmap.ic_presell);
+//                break;
+//            case 3:
+//                drawable = AppCompatResources.getDrawable(mContext, R.mipmap.ic_walmart_exclusive);
+//                break;
+//            default:
+//                break;
+//        }
+        if (tag == null || TextUtils.isEmpty(tag.scriptIconUrl)) {
             textView.setText(name);
             return;
         }
-        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-        ImageSpan imageSpan = new ImageSpan(drawable, ImageSpan.ALIGN_BOTTOM);
+
+        SpannableString spannableString = new SpannableString(name);
+//        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        ImageSpan imageSpan = new NetworkImageSpan(mContext, tag.scriptIconUrl);
         spannableString.setSpan(imageSpan, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         textView.setText(spannableString);
         textView.setMovementMethod(LinkMovementMethod.getInstance());
     }
 
+    @Nullable
+    private CategoryProductEntity.ScriptsDTO findTag(List<CategoryProductEntity.ScriptsDTO> scriptsDTOList, int type) {
+        if (CollectionUtils.isEmpty(scriptsDTOList)) {
+            return null;
+        }
+
+        for (CategoryProductEntity.ScriptsDTO scriptsDTO : scriptsDTOList) {
+            if (scriptsDTO.displayType == type && !TextUtils.isEmpty(scriptsDTO.scriptName)) {
+                return scriptsDTO;
+            }
+        }
+
+        return null;
+    }
+
     /**
      * 配送方式  eg：极速达、半日达、全城送...
      */
-    private void setDeliveryLabel(ImageView imageView, int deliveryType) {
-        switch (deliveryType) {
-            case 1:
-                imageView.setImageResource(R.mipmap.ic_very_fast_access);
-                break;
-            case 2:
-                imageView.setImageResource(R.mipmap.ic_half_day_delivery);
-                break;
-            case 3:
-                imageView.setImageResource(R.mipmap.ic_citywide_distribution);
-                break;
-            case 4:
-                imageView.setImageResource(R.mipmap.ic_wal_purchase);
-                break;
-            case 5:
-                imageView.setImageResource(R.mipmap.ic_global_shopping);
-                break;
+    private void setDeliveryLabel(TextView textView, List<String> deliveryTags) {
+        if (CollectionUtils.isEmpty(deliveryTags)) {
+            textView.setVisibility(View.GONE);
+            return;
         }
 
+        textView.setVisibility(View.VISIBLE);
+
+        switch (deliveryTags.get(0)) {
+            case "极速达":
+//                imageView.setImageResource(R.mipmap.ic_very_fast_access);
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagFastDelivery);
+                break;
+            case "半日达":
+//                imageView.setImageResource(R.mipmap.ic_half_day_delivery);
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagHalfDayDelivery);
+                break;
+            case "全城配":
+//                imageView.setImageResource(R.mipmap.ic_citywide_distribution);
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagCityWideDelivery);
+                break;
+            case "沃选购":
+//                imageView.setImageResource(R.mipmap.ic_wal_purchase);
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagWalCertificated);
+                break;
+            case "全球购":
+//                imageView.setImageResource(R.mipmap.ic_global_shopping);
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagGlobalPurchasing);
+                break;
+        }
     }
 
     /**
