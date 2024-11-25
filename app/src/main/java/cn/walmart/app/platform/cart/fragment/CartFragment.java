@@ -29,6 +29,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.amap.api.maps2d.model.LatLng;
 import com.bumptech.glide.Glide;
@@ -36,6 +37,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.gyf.immersionbar.ImmersionBar;
 import com.mcxtzhang.swipemenulib.SwipeMenuLayout;
+import com.nostra13.universalimageloader.utils.L;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -250,24 +252,25 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //        mShopItemAdapter.addFooterView(view);
         cb_item_choice.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-
+            public void onCheckedChanged(CompoundButton compoundButton, boolean check) {
+                doChoiceAll(-1, check);
             }
         });
         cb_item_choice.setChecked(false);
         // 编辑 - 底部全选
-        cb_item_choice.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                isDelChecked = !isDelChecked;
-//                if (isDelChecked) {
-//                    ivAllChoiceDel.setImageResource(R.mipmap.checked_icon);
-//                } else {
-//                    ivAllChoiceDel.setImageResource(R.mipmap.uncheck_icon);
-//                }
-                doChoiceAll(-1);
-            }
-        });
+//        cb_item_choice.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//
+////                isDelChecked = !isDelChecked;
+////                if (isDelChecked) {
+////                    ivAllChoiceDel.setImageResource(R.mipmap.checked_icon);
+////                } else {
+////                    ivAllChoiceDel.setImageResource(R.mipmap.uncheck_icon);
+////                }
+//
+//            }
+//        });
         RxJavaPlugins.setErrorHandler(Functions.emptyConsumer());
 
         String text = "9.9元购30元省钱包，无门槛抵现金使用";
@@ -754,7 +757,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      * isALL-1底部全选, 其余子项全选
      */
     @SuppressLint("CheckResult")
-    public void doChoiceAll(int isALL) {
+    public void doChoiceAll(int isALL, boolean check) {
         Log.e("编辑 - 全选 | 反选", "isDelChecked" + isDelChecked);
         DialogUtil.showYJGLoadingDialog(getContext());
 
@@ -771,7 +774,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //            options.put("areaCode", ShareInfo.getInstance().getAreaCode());
 //            options.put("platformId", "3");
         options.put("activityPlatform", 1);
-        options.put("checked", isDelChecked ? 0 : 1);
+        options.put("checked", check ? 1 : 0);
         options.put("businessType", 1);
 //            options.put("positioner", ShareInfo.getInstance().getPositioner());
         options.put("positioner", ShareInfo.getInstance().getPositioner());
@@ -1081,6 +1084,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                    }
 //                    bindCartInfo(result);
                     mList.clear();
+                    checkedList.clear();
+                    unCheckedList.clear();
                     try {
 
                         mList = result.getCartStoreList();
@@ -1601,12 +1606,16 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     checkNum++;
                 }
             }
+            if (null != getData()) {
+                Log.i("店铺全选","列表"+itemListBeanList.size());
+                checkBox.setChecked(checkNum == itemListBeanList.size());
+            }
             int position = baseViewHolder.getBindingAdapterPosition();
-            checkBox.setOnClickListener(new View.OnClickListener() {
+            checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
                 @Override
-                public void onClick(View view) {
-                    isDelChecked = !checkBox.isChecked();
-                    doChoiceAll(position);
+                public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                    //店铺全选
+                    doChoiceAll(position, isChecked);
                 }
             });
 
@@ -1836,7 +1845,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 updateGoodNum(itemNumList, value);
             });
             baseViewHolder.setOnCheckedChangeListener(R.id.cb_item_choice, null)
-                    .setChecked(R.id.cb_item_choice, itemListBean.getChecked() == 1 ? true : false)
+//                    .setChecked(R.id.cb_item_choice, itemListBean.getChecked() == 1 ? true : false)
                     .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
                         Log.i(TAG, "isChecked=" + isChecked);
                         if (isChecked) {
@@ -2083,7 +2092,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             options.put("businessType", 1);
 //            options.put("positioner", ShareInfo.getInstance().getPositioner());
             options.put("positioner", ShareInfo.getInstance().getPositioner());
-            options.put("itemIdList", isChecked ? itemList.toArray() : unitemList);
+            options.put("itemIdList", isChecked ? JSONArray.toJSON(itemList) : JSONArray.toJSON(unitemList) );
 
 //            options.put("checkedItemIds", checkedList);
 //            options.put("unCheckedItemIds", unCheckedList);
