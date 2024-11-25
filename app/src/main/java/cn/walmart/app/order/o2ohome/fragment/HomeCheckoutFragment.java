@@ -8,7 +8,9 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.os.Handler;
 import android.text.Editable;
 import android.text.Html;
 import android.text.SpannableString;
@@ -16,6 +18,8 @@ import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
+import android.view.Gravity;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
@@ -26,12 +30,14 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.alibaba.fastjson.JSON;
@@ -117,7 +123,9 @@ import cn.walmart.app.platform.goods.view.ConnectPop;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.helper.LabelHelper;
+import cn.walmart.app.platform.search.widget.ShopLocationPop;
 import cn.walmart.app.platform.usercenter.UserCenterFragment;
 import cn.walmart.app.platform.usercenter.bean.BuyCouponBean;
 import cn.walmart.app.platform.usercenter.fragment.CardRechargeFragment;
@@ -295,6 +303,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     CheckBox cb_checkbox_exchange_goods;
     @BindView(R.id.tv_buyer_reading)
     TextView tv_buyer_reading;
+    @BindView(R.id.ns_view)
+    NestedScrollView ns_view;
     private List<String> cartIds;
     private DeliveryTimeListDialog timeListDialog;
     /**
@@ -387,6 +397,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     //预计送达时间
     String deliveryDesc;
+
+    //是否存在 不支持7天无理由的商品 1存在，0 不存在
+    int hasNotSupportReturnPolicy;
 
     public static HomeCheckoutFragment newInstance(ArrayList<MpListBean> mpListInfo, String userAddressId) {
         Bundle bundle = new Bundle();
@@ -666,7 +679,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     return;
                 }
                 if(ll_exchange_goods_describe.getVisibility() == View.VISIBLE && !cb_checkbox_exchange_goods.isChecked()){
-                    showToast("请勾选后支付");
+                    ns_view.smoothScrollTo(0, ns_view.getBottom());
+                    // 延时300毫秒后显示弹窗
+                    new Handler().postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            showPopupAboveView(cb_checkbox_exchange_goods);
+                        }
+                    }, 300); // 延时300毫秒
                     return;
                 }
                 submitorderPost();
@@ -977,6 +997,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         try {
             //mCurrentBean = checkoutBean;
             this.walmartCheckoutBean = walmartCheckoutBean;
+            hasNotSupportReturnPolicy = walmartCheckoutBean.getHasNotSupportReturnPolicy();
+            if(hasNotSupportReturnPolicy == 1){
+                ll_exchange_goods_describe.setVisibility(View.VISIBLE);
+            }
             llContainer.setVisibility(View.VISIBLE);
             emptyView.setVisibility(View.GONE);
             sessionId = walmartCheckoutBean.getSessionId();
@@ -1827,6 +1851,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         } else {
             options.put("businessType", 10);//快速购买
         }
+        options.put("checkedNotSupportReturnPolicy", 1);
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .submitorderPost(options)
@@ -1964,6 +1989,49 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 CheckStore();
                 break;
         }
+    }
+
+    // 假设这是你的Activity或Fragment中的方法
+    private void showPopupAboveView(View anchorView) {
+        // 加载自定义布局
+        LayoutInflater inflater = LayoutInflater.from(getContext());
+        View popupView = inflater.inflate(R.layout.check_the_prompt, null);
+
+        // 创建PopupWindow
+        PopupWindow popupWindow = new PopupWindow(popupView, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        popupWindow.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT)); // 设置背景透明
+        popupWindow.setFocusable(true); // 获取焦点
+        popupWindow.setOutsideTouchable(true); // 允许外部触摸以关闭弹窗
+
+        // 获取锚点视图的位置和尺寸
+        int[] location = new int[2];
+        anchorView.getLocationOnScreen(location);
+        Rect anchorRect = new Rect();
+        anchorView.getGlobalVisibleRect(anchorRect);
+
+        // 计算弹窗的宽度（这里假设你希望弹窗宽度与锚点视图相同）
+        int popupWidth = anchorRect.width(); // 或者使用WRAP_CONTENT
+
+        // 计算弹窗的高度（这里需要预先知道弹窗布局的高度，或者使用测量方法来获取）
+        // 假设你已经知道弹窗的高度，或者通过某种方式获取了它
+        int popupHeight = 80;// ...（设置为具体高度或通过测量获取）
+
+        // 如果使用WRAP_CONTENT，你需要先测量popupView的高度
+        // ViewTreeObserver.OnPreDrawListener可以帮助你在布局完成前获取高度
+        // 但这通常更复杂，所以这里我们假设你已经有了高度值
+
+        // 计算弹窗的显示位置
+        int popupX = location[0]; // 或者 location[0] + (anchorRect.width() - popupWidth) / 2 来水平居中
+        int popupY = location[1] - popupHeight - (int) (getResources().getDisplayMetrics().density * 16); // 留出一些间距
+
+        // 如果不希望水平居中，而是希望弹窗的某个边缘与锚点视图的某个边缘对齐
+        // 可以调整popupX的值，例如：popupX = location[0]; 将弹窗的左边缘与锚点视图的左边缘对齐
+
+        // 显示PopupWindow
+        popupWindow.showAtLocation(anchorView.getRootView(), 0, popupX, popupY);
+
+        // 设置PopupWindow的触摸事件监听器（可选）
+        // ...
     }
 
 }

@@ -10,6 +10,7 @@
     <include layout="@layout/include_sure_checkout_header"/>
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/ns_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/ly_title_bar"
@@ -89,15 +90,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="8dp"
-                android:layout_marginBottom="25dp"
                 android:layout_marginTop="17dp"
                 android:visibility="gone"
                 android:orientation="horizontal">
 
                 <CheckBox
                     android:id="@+id/cb_checkbox_exchange_goods"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:button="@drawable/tick_selector"
                     android:layout_centerVertical="true"
                     android:layout_alignParentRight="true"

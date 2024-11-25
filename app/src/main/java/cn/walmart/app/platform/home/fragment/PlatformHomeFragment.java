@@ -288,6 +288,8 @@ public class PlatformHomeFragment extends BaseFragment {
 
     @BindView(R.id.rv_category_filter)
     RecyclerView rv_category_filter;
+    @BindView(R.id.tvDeliveryTime)
+    TextView tvDeliveryTime;
 
     //先关掉无关的接口
     boolean closeApi = true;
@@ -1326,7 +1328,8 @@ public class PlatformHomeFragment extends BaseFragment {
                 itemIds.add(module.getId());
                 final String widgets_type = module.getTemplateCode();
                 Log.v("accv2", "widgets_type==" + widgets_type);
-                //功能导航(金刚区)img-text-nav, 橱窗组件 showcase, 商品推荐组件 goods-recommend, 商品模块组件 goods, 商品分栏组件 tabs, 热区图组件 img-map, 优惠券组件 coupon
+                //功能导航(金刚区)img-text-nav, 橱窗组件 showcase, 商品推荐组件 goods-recommend, 商品模块组件 goods,
+                // 商品分栏组件 tabs, 热区图组件 img-map, 优惠券组件 coupon
                 if ("img-text-nav".equals(widgets_type)) {// 功能导航
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_FUNC_BANNER, module));
                 } else if ("tabs".equals(widgets_type)) {//页签
@@ -2003,6 +2006,9 @@ public class PlatformHomeFragment extends BaseFragment {
                 });
     }
 
+    /**
+     * 获取获取预计送达时间
+     */
     public void getTip() {
         String positioner = ShareInfo.getInstance().getPositioner();
         RetrofitClient.getInstance()
@@ -2014,7 +2020,20 @@ public class PlatformHomeFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(GetDeliveryTimeBean -> {
                     int type = GetDeliveryTimeBean.getDeliveryday();//0：当天 1：明天 2：后天
-
+                    String deliveryTime = "";
+                    if (type == 0){
+                        deliveryTime = "最快当天送达";
+                    }else if (type == 1){
+                        deliveryTime = "最快明天送达";
+                    }else if (type == 2){
+                        deliveryTime = "最快后天送达";
+                    }
+                    if (deliveryTime.isEmpty()){
+                        tvDeliveryTime.setVisibility(View.GONE);
+                    }else {
+                        tvDeliveryTime.setVisibility(View.VISIBLE);
+                        tvDeliveryTime.setText(deliveryTime);
+                    }
                 }, throwable -> {
                 });
     }

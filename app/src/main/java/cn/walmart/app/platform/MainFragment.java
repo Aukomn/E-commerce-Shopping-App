@@ -154,77 +154,73 @@ public class MainFragment extends BaseFragment {
      */
     @SuppressLint("CheckResult")
     private void getReleasePageFooter() {
-        if (!isNetTab) {
-            mTabLayout.setTabData(getTabEntities(null));
-            mTabLayout.setOnTabSelectListener(getTabSelectListener());
-            return;
-        }
-        //默认深圳北站
-        double longitude = 114.0295;
-        double latitude = 22.609875;
-        String areaCode = "440309";
-        LatLng latLng = ShareInfo.getInstance().getLatLng();
-        if (latLng != null) {
-            longitude = latLng.longitude;
-            latitude = latLng.latitude;
-        }
-        if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
-            areaCode = SysGlobal.getAreaCode();
-        }
-        String positioner = ShareInfo.getInstance().getPositioner();
-        if (positioner == null || positioner.isEmpty()) {
-            positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
-        }
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getPageWidget("zh_CN", "22", areaCode, latitude, longitude, positioner, null, null, null)
-                //.getReleasePageFooter("2", "zh_CN", "0", "1", "3")
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    hideLoading();
-                    Log.v("dsfdsdss", "mHomeFragment==" + mHomeFragment);
-                    for (ReleasePageBean.ModuleListBean module : result.getModuleList()) {
-                        final String widgets_type = module.getTemplateCode();
-                        TemplateVariableBean templateVariable = module.getTemplateVariable();
-                        if ("plat-index".equals(widgets_type)) {// 首页顶部
-                            if (mHomeFragment != null) {
-                                mHomeFragment.setSearchStyle(templateVariable);
-                            }
-                        } else if ("nav-bottom".equals(widgets_type)) {//底部导航
-                            List<String> listOfStrings = templateVariable.getList();
-                            List<TabWalmartBean> tabWalmartList = new ArrayList<>();
-                            if (!listOfStrings.isEmpty()) {
-                                for (String obj : listOfStrings) {
-                                    TabWalmartBean bean = JSON.parseObject(obj, TabWalmartBean.class);
-                                    tabWalmartList.add(bean);
+        //先设置默认导航栏
+        mTabLayout.setTabData(getTabEntities(null));
+        mTabLayout.setOnTabSelectListener(getTabSelectListener());
+        if (isNetTab){
+            //默认深圳北站
+            double longitude = 114.0295;
+            double latitude = 22.609875;
+            String areaCode = "440309";
+            LatLng latLng = ShareInfo.getInstance().getLatLng();
+            if (latLng != null) {
+                longitude = latLng.longitude;
+                latitude = latLng.latitude;
+            }
+            if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
+                areaCode = SysGlobal.getAreaCode();
+            }
+            String positioner = ShareInfo.getInstance().getPositioner();
+            if (positioner == null || positioner.isEmpty()) {
+                positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
+            }
+            RetrofitClient.getInstance()
+                    .getNewApiService()
+                    .getPageWidget("zh_CN", "22", areaCode, latitude, longitude, positioner, null, null, null)
+                    .map(new ResultCodeTransformFunction<>())
+                    .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                    .subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(result -> {
+                        hideLoading();
+                        Log.v("dsfdsdss", "mHomeFragment==" + mHomeFragment);
+                        for (ReleasePageBean.ModuleListBean module : result.getModuleList()) {
+                            final String widgets_type = module.getTemplateCode();
+                            TemplateVariableBean templateVariable = module.getTemplateVariable();
+                            if ("plat-index".equals(widgets_type)) {// 首页顶部
+                                if (mHomeFragment != null) {
+                                    mHomeFragment.setSearchStyle(templateVariable);
                                 }
-                            }
-                            // 设置底导航数据
-                            mTabLayout.setTabData(getTabEntities(tabWalmartList));
-                            mTabLayout.setOnTabSelectListener(getTabSelectListener());
-                            //updateTabViewHolder(isShowScrollTop,TAB_INDEX_HOME);
-                            // 会员码中心凸起处理
+                            } else if ("nav-bottom".equals(widgets_type)) {//底部导航
+                                List<String> listOfStrings = templateVariable.getList();
+                                List<TabWalmartBean> tabWalmartList = new ArrayList<>();
+                                if (!listOfStrings.isEmpty()) {
+                                    for (String obj : listOfStrings) {
+                                        TabWalmartBean bean = JSON.parseObject(obj, TabWalmartBean.class);
+                                        tabWalmartList.add(bean);
+                                    }
+                                }
+                                // 设置底导航数据
+                                mTabLayout.setTabData(getTabEntities(tabWalmartList));
+                                mTabLayout.setOnTabSelectListener(getTabSelectListener());
+                                //updateTabViewHolder(isShowScrollTop,TAB_INDEX_HOME);
+                                // 会员码中心凸起处理
                             /*ImageView iconView = mTabLayout.getIconView(2);
                             ViewGroup.LayoutParams layoutParams = iconView.getLayoutParams();
                             layoutParams.width = ScreenUtil.dp2px(32);
                             layoutParams.height = ScreenUtil.dp2px(32);
                             iconView.setLayoutParams(layoutParams);*/
+                            }
                         }
-                    }
-                    // 更新购物车数量
-                    updateCartCount();
-
-                }, throwable -> {
-                    Log.v("dsfdsdss", "==" + throwable.getMessage());
-                    hideLoading();
-                    // 设置底导航数据
-                    mTabLayout.setTabData(getTabEntities(null));
-                    mTabLayout.setOnTabSelectListener(getTabSelectListener());
-                    Timber.e(throwable, throwable.getMessage());
-                });
+                        // 更新购物车数量
+                        updateCartCount();
+                    }, throwable -> {
+                        Log.v("dsfdsdss", "==" + throwable.getMessage());
+                        hideLoading();
+                        Timber.e(throwable, throwable.getMessage());
+                    });
+        }
+        updateTabViewHolder(TAB_INDEX_HOME);
     }
 
     @Override
@@ -508,36 +504,8 @@ public class MainFragment extends BaseFragment {
     }
 
     /**
-     * 更新购物车数量
+     * 更新底部导航栏购物车数量角标
      */
-    /*@SuppressLint("CheckResult")
-    private void updateCartCount() {
-        if (AccountHelper.getInstance().isLogin()) {
-            Map<String, Object> options = new HashMap<>();
-            options.put("areaCode", ShareInfo.getInstance().getAreaCode());
-            options.put("platformId", "3");
-            options.put("companyId", "2100001");
-            String sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
-            options.put("sessionId", sessionId);
-            RetrofitClient.getInstance()
-                    .getNewApiService()
-                    .getCartCount(options)
-                    .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                    .subscribeOn(Schedulers.io())
-                    .observeOn(AndroidSchedulers.mainThread())
-                    .subscribe(o -> {
-
-                        AccountHelper.getInstance().getShopcart().setCount(o.getData());
-
-                        updateTabViewBadge(o.getData());
-
-                    }, throwable -> {
-                        Timber.i(throwable, throwable.getMessage());
-                    });
-        } else {
-            updateTabViewBadge(0);
-        }
-    }*/
     public void updateCartCount() {
         if (AccountHelper.getInstance().isLogin()) {
             Log.v("dsaaaaa", "updateCartCount==");
