@@ -464,6 +464,7 @@ public class PlatformHomeFragment extends BaseFragment {
         setRlNewLocationVisible();
     }
 
+    /** 更改店铺事件触发 */
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
         switch (event.getType()) {
