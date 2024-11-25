@@ -117,10 +117,6 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
     @BindView(R.id.recyclerView)
     RecyclerView recyclerView;
 
-    @BindView(R.id.tv_recommend_title)
-    TextView tv_recommend_title;
-    @BindView(R.id.rv_recommend)
-    RecyclerView rv_recommend;
     @BindView(R.id.ly_pull_refresh)
     SmartRefreshLayout refreshLayout;
 
@@ -175,8 +171,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
     private String storeId;
     private boolean isJinXuan;
 
-    private CategoryProductAdapter mAdapter = new CategoryProductAdapter(new ArrayList<>());
-    private CategoryProductAdapter recommendedAdapter = new CategoryProductAdapter(new ArrayList<>());
+    private SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
 
     private SearchViewModel viewModel;
     private GoodsDetailsViewModel detailsViewModel;
@@ -409,72 +404,41 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
             detailsViewModel.addCart(SearchAllFragment.this, params);
         });
 
-        rv_recommend.setLayoutManager(new LinearLayoutManager(requireContext()));
-        rv_recommend.setAdapter(recommendedAdapter);
-        recommendedAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
-            long id = Objects.requireNonNull(mAdapter.getItem(i)).mpId;
-            start(GoodsDetailFragment.newInstance(String.valueOf(id)));
-        });
-        recommendedAdapter.setOnAddShoppingListener((item, position) -> {
-            AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
-            AddCartReq params = AddCartReq.getParams();
-            params.detail = req;
-            detailsViewModel.addCart(SearchAllFragment.this, params);
-        });
-
-        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-            @Override
-            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                super.onScrolled(recyclerView, dx, dy);
-                // 根据滚动的偏移量，来滚动第二个RecyclerView
-                rv_recommend.scrollBy(dx, dy);
-            }
-        });
-
-        rv_recommend.addOnScrollListener(new RecyclerView.OnScrollListener() {
-            @Override
-            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                super.onScrolled(recyclerView, dx, dy);
-                // 根据滚动的偏移量，来滚动第一个RecyclerView
-                recyclerView.scrollBy(dx, dy);
-            }
-        });
-
         refreshLayout.setOnRefreshLoadMoreListener(this);
 
         //监听滑动的距离，判断"滑动到顶部"的按钮是否显示
         //列表布局和橱窗布局的判断方法不同
-//        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-//
-//            private int firstVisibleItemPosition;
-//
-//            @Override
-//            public void onScrollStateChanged(@NonNull @NotNull RecyclerView recyclerView, int newState) {
-//                super.onScrollStateChanged(recyclerView, newState);
-//            }
-//
-//            @Override
-//            public void onScrolled(@NonNull @NotNull RecyclerView recyclerView, int dx, int dy) {
-//                super.onScrolled(recyclerView, dx, dy);
-//                try {
-//                    RecyclerView.LayoutManager layoutManager = recyclerView.getLayoutManager();
-//                    if (layoutManager instanceof LinearLayoutManager) {
-//                        firstVisibleItemPosition = ((LinearLayoutManager) layoutManager).findFirstVisibleItemPosition();
-//                    } else if (layoutManager instanceof GridLayoutManager) {
-//                        firstVisibleItemPosition = ((GridLayoutManager) layoutManager).findFirstVisibleItemPosition();
-//                    } else if (layoutManager instanceof StaggeredGridLayoutManager) {
-//                        StaggeredGridLayoutManager staggeredGridLayoutManager = (StaggeredGridLayoutManager) layoutManager;
-//                        int[] count = new int[staggeredGridLayoutManager.getSpanCount()];
-//                        count = staggeredGridLayoutManager.findFirstVisibleItemPositions(count);
-//                        firstVisibleItemPosition = findMax(count);
-//                    }
-//
-//                } catch (Exception e) {
-//                    e.printStackTrace();
-//                }
-//
-//            }
-//        });
+        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+
+            private int firstVisibleItemPosition;
+
+            @Override
+            public void onScrollStateChanged(@NonNull @NotNull RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+            }
+
+            @Override
+            public void onScrolled(@NonNull @NotNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+                try {
+                    RecyclerView.LayoutManager layoutManager = recyclerView.getLayoutManager();
+                    if (layoutManager instanceof LinearLayoutManager) {
+                        firstVisibleItemPosition = ((LinearLayoutManager) layoutManager).findFirstVisibleItemPosition();
+                    } else if (layoutManager instanceof GridLayoutManager) {
+                        firstVisibleItemPosition = ((GridLayoutManager) layoutManager).findFirstVisibleItemPosition();
+                    } else if (layoutManager instanceof StaggeredGridLayoutManager) {
+                        StaggeredGridLayoutManager staggeredGridLayoutManager = (StaggeredGridLayoutManager) layoutManager;
+                        int[] count = new int[staggeredGridLayoutManager.getSpanCount()];
+                        count = staggeredGridLayoutManager.findFirstVisibleItemPositions(count);
+                        firstVisibleItemPosition = findMax(count);
+                    }
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+
+            }
+        });
 
         search(true);
         detailsViewModel.getCartCount(this);
@@ -498,9 +462,12 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
 
         viewModel.recommendedData.observe(getViewLifecycleOwner(), data -> {
             if (!ObjectUtils.isEmpty(data)) {
-                tv_recommend_title.setVisibility(View.VISIBLE);
-                rv_recommend.setVisibility(View.VISIBLE);
-                recommendedAdapter.setNewData(data);
+                if (params.getPageNum() == 1) {
+                    CategoryProductEntity entity = new CategoryProductEntity();
+                    entity.mpName = "猜你喜欢";
+                    mAdapter.addData(entity);
+                }
+                mAdapter.addData(data);
             }
         });
 
@@ -847,8 +814,6 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
     private void setSearchMode() {
         searchMode = true;
         viewModel.recommendedData.setValue(new ArrayList<>());
-        tv_recommend_title.setVisibility(View.GONE);
-        rv_recommend.setVisibility(View.GONE);
     }
 
     private void setRecommendMode() {
