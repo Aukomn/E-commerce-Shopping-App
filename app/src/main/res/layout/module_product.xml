@@ -28,12 +28,12 @@
 
         <ImageView
             android:id="@+id/iv_goods_good_flag"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="55dp"
+            android:layout_height="18dp"
             android:layout_marginStart="12dp"
             android:layout_marginTop="6dp"
             android:contentDescription="@string/app_name"
-            android:src="@drawable/ic_goods_detail_good_flag"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="@id/tv_goods_price"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@id/tv_goods_price" />
@@ -60,6 +60,7 @@
             android:text="/件"
             android:textColor="#AFB4B6"
             android:textSize="12sp"
+            android:visibility="gone"
             app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_price"
             app:layout_constraintStart_toEndOf="@id/tv_goods_price" />
 
@@ -75,36 +76,16 @@
             app:layout_constraintStart_toEndOf="@id/tv_goods_unit" />
 
         <ImageView
+            android:id="@+id/iv_goods_limit_flag"
             android:layout_width="12dp"
             android:layout_height="12dp"
             android:layout_marginStart="2dp"
             android:layout_marginTop="1.8dp"
+            android:contentDescription="@string/app_name"
             android:src="@drawable/ic_goods_detail_info_9"
             app:layout_constraintBottom_toBottomOf="@id/tv_goods_limit"
             app:layout_constraintStart_toEndOf="@id/tv_goods_limit"
             app:layout_constraintTop_toTopOf="@id/tv_goods_limit" />
-
-        <TextView
-            android:id="@+id/tv_goods_taxes"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="税费"
-            android:textColor="#888E91"
-            android:textSize="13sp"
-            app:layout_constraintBottom_toBottomOf="@id/tv_goods_limit"
-            app:layout_constraintEnd_toStartOf="@id/iv_goods_look"
-            app:layout_constraintTop_toTopOf="@id/tv_goods_limit" />
-
-        <ImageView
-            android:id="@+id/iv_goods_taxes"
-            android:layout_width="14dp"
-            android:layout_height="14dp"
-            android:layout_marginTop="1.8dp"
-            android:layout_marginEnd="12dp"
-            android:src="@drawable/ic_goods_detail_arrow_gray"
-            app:layout_constraintBottom_toBottomOf="@id/tv_goods_taxes"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/tv_goods_taxes" />
 
         <FrameLayout
             android:id="@+id/fl_coupon_layout"
@@ -133,24 +114,39 @@
             android:layout_height="14dp"
             android:layout_marginTop="1.8dp"
             android:layout_marginEnd="12dp"
+            android:contentDescription="@string/app_name"
             android:src="@drawable/ic_goods_detail_arrow_red"
             app:layout_constraintBottom_toBottomOf="@id/tv_goods_look"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/tv_goods_look" />
 
+        <ImageView
+            android:id="@+id/tv_goods_name_flag"
+            android:layout_width="28dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="12dp"
+            android:contentDescription="@string/app_name"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/tv_goods_name"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tv_goods_name" />
+
         <TextView
             android:id="@+id/tv_goods_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="2dp"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="12dp"
             android:textColor="#111314"
             android:textSize="18sp"
             android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@id/tv_goods_desc"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/fl_coupon_layout" />
+            app:layout_constraintStart_toEndOf="@id/tv_goods_name_flag"
+            app:layout_constraintTop_toBottomOf="@id/fl_coupon_layout"
+            app:layout_goneMarginBottom="12dp"
+            app:layout_goneMarginStart="12dp" />
 
         <TextView
             android:id="@+id/tv_goods_desc"
@@ -165,6 +161,13 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_goods_name" />
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/group_goods_limit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:constraint_referenced_ids="tv_goods_limit,iv_goods_limit_flag,fl_coupon_layout,tv_goods_look,iv_goods_look" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -190,5 +193,6 @@
             app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -32,6 +32,7 @@ import cn.walmart.app.coupon.bean.MyCouponListBean;
 import cn.walmart.app.depositcard.bean.DepositCardBillItemBean;
 import cn.walmart.app.depositcard.bean.DepositCardCodeBean;
 import cn.walmart.app.depositcard.bean.DepositCardItemBean;
+import cn.walmart.app.detail.EvaluateTag;
 import cn.walmart.app.group.bean.ApplyRefundBean;
 import cn.walmart.app.group.bean.ChiefPromotionBean;
 import cn.walmart.app.group.bean.CommunityCouponsBean;
@@ -2618,11 +2619,27 @@ public interface ApiService2 {
             @QueryMap Map<String, Object> params);
 
     /**
+     * 获取促销列表
+     */
+    @GET("/hermes-web/frontapi/common/mp/tag/list")
+    Observable<BaseReq<Object>> getProductTagList(
+            @QueryMap Map<String, Object> params
+    );
+
+    /**
      * 获取评论
      */
     @GET("/social-web/frontapi/productcommentlist/product/comment/list")
     Observable<BaseReq<List<ShopCommentBean.DataBean.MpcListBean.ListObjBean>>> getCommonList(
             @QueryMap Map<String, Object> params);
+
+    /**
+     * 获取标签
+     */
+    @GET("/social-web/frontapi/productcommentlist/product/comment/evaluateTag/statistics")
+    Observable<BaseReq<List<EvaluateTag>>> getStatistics(
+            @QueryMap Map<String, Object> params
+    );
 
 
     /**
