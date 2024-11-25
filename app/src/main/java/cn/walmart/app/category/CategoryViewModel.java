@@ -19,8 +19,10 @@ import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
 
 @SuppressLint("CheckResult")
@@ -166,5 +168,24 @@ public class CategoryViewModel extends BaseViewModel {
                     }
 
                 }, throwable -> filterData.setValue(new ArrayList<>()));
+    }
+
+    public void addCart(BaseFragment context, String goodsId, int num) {
+        showLoading(context.requireContext());
+
+        AddCartReq params = AddCartReq.getParams();
+        params.detail = new AddCartReq.GoodsReq(0, num, goodsId);
+        Disposable subscribe = RetrofitClient.getInstance()
+                .getNewApiService()
+                .addCart2(params)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    ToastUtil.alertCenter(context.requireContext(), "已添加到购物车");
+                    hideLoading();
+                }, throwable -> {
+                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+                    hideLoading();
+                });
     }
 }
