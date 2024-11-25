@@ -104,11 +104,11 @@ public class ShareInfo {
         this.positioner = positioner;
     }
 
-    /** 店铺配送方式 */
     public String getPositioner() {
         return positioner;
     }
-
+    
+    /** 店铺配送方式 */
     public List<StoreIdTypeBean> getStoreIdTypeList() {
         return storeIdTypeList;
     }
