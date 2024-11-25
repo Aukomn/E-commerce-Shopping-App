@@ -31,6 +31,10 @@ public class CategoryProductReq {
         this.deliveryCode = deliveryCode;
     }
 
+    public int getDeliveryCode() {
+        return deliveryCode;
+    }
+
     public void setNavCategoryIds(long navCategoryIds) {
         this.navCategoryIds = String.valueOf(navCategoryIds);
     }
@@ -52,8 +56,16 @@ public class CategoryProductReq {
         this.field = field;
     }
 
+    public String getField() {
+        return field;
+    }
+
     public void setSortBy(@SortType int sortBy) {
         this.sortBy = sortBy;
+    }
+
+    public int getSortBy() {
+        return sortBy;
     }
 
     public void setSearchRequestType(int searchRequestType) {

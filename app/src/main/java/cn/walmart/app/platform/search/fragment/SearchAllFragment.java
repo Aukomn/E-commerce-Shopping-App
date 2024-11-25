@@ -263,28 +263,36 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                 break;
             case R.id.tv_delivery:
                 //极速达
-                updateTab(0);
-                params.setDeliveryCode(1);
+                if (params.getDeliveryCode() != 1) {
+                    params.setDeliveryCode(1);
+                } else {
+                    params.setDeliveryCode(0);
+                }
                 setSearchMode();
                 params.firstPage();
                 search(true);
+                refreshTabStatus();
                 break;
             case R.id.tv_sale_num:
                 //销量
-                updateTab(1);
-                params.setSortBy(SortType.ASC);
-                params.setField(FieldType.SALE_NUM);
+                if (params.getField().equals(FieldType.SALE_NUM)) {
+                    params.setField(FieldType.PRICE);
+                    params.setSortBy(SortType.DEFAULT);
+                } else {
+                    params.setSortBy(SortType.ASC);
+                    params.setField(FieldType.SALE_NUM);
+                }
 //                params.setSortType(15);
                 setSearchMode();
                 params.firstPage();
                 search(true);
+                refreshTabStatus();
                 break;
 //            case R.id.iv_cart:
 //                ((SupportFragment) getParentFragment()).start(CartContainerFragment.newInstance());
 //                break;
             case R.id.ll_price:
                 //价格
-                updateTab(2);
                 CategoryPopup.showPriceSort(requireContext(), sort_container, (type, low, high) -> {
                     cb_price.setSelected(false);
                     if (low != 0 || high != 0) {
@@ -296,11 +304,11 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                     params.setField(FieldType.PRICE);
                     //  params.setSortType(type);
                     search(true);
+                    refreshTabStatus();
                 });
                 break;
             case R.id.screen_container:
                 //筛选
-                updateTab(3);
                 CategoryPopup.showFilter(requireContext(), sort_container, filterList, (item, position) -> {
                     for (int i = 0; i < filterList.size(); i++) {
                         if (position > 0) {
@@ -313,6 +321,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                     params.firstPage();
                     params.setDeliveryCode(filterList.get(position).deliveryCode);
                     search(true);
+                    refreshTabStatus();
                 });
 //                new XPopup.Builder(getContext())
 //                        .popupPosition(PopupPosition.Right)//右边
@@ -325,36 +334,42 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
         }
     }
 
+    private void refreshTabStatus() {
+        switch (params.getDeliveryCode()) {
+            case 1:
+                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                break;
+            default:
+                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+        }
+        switch (params.getField()) {
+            case FieldType.SALE_NUM:
+                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                break;
+            default:
+                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                switch (params.getSortBy()) {
+                    case SortType.DEFAULT:
+                        tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                        break;
+                    case SortType.ASC:
+                        tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                        break;
+                    case SortType.DEC:
+                        tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                        break;
+                }
+        }
+
+    }
+
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
 //        updateCartCount();
 //        getShopcarInfo();
     }
-
-    private void updateTab(int index) {
-        switch (index) {
-            case 0:
-                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                break;
-            case 1:
-                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                cb_price.setSelected(true);
-                break;
-            case 2:
-                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                break;
-            case 3:
-                break;
-        }
-    }
-
 
     /**
      * 更新购物车数量
