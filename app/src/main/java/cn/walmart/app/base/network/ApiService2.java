@@ -309,17 +309,19 @@ public interface ApiService2 {
             @Query("cityCode") String cityCode,
             @Query("positioner") String positioner
     );
+
     /**
      * 各业态平台首页（沃尔玛最新）
-     * @param lang 语言 暂定 zh_CN
-     * @param type 页面类型1：平台首页，2：平台营销页，3：平台积分商城首页，8：资讯详情页，11：店铺首页，12：店铺营销页，21：平台固定启动页，22：平台固定平台首页，
-     * 23：平台固定平台分类，24：平台固定商品详情页，25：平台固定购物车，26：平台固定个人中心，27：平台固定悬浮窗，28：平台固定店铺头部，41：店铺固定首页，
-     * 42：店铺固定分类页，43：店铺固定悬浮窗
-     * @param positioner  (storeId-deliveryType-distance,..,)  NEW-定位结果，(店铺-配送方式-距离，逗号隔开，支持传多个)
-     * @param areaCode 区域编码
-     * 不必须的
-     * @param id 页面ID
-     * @param channelCode 渠道编码
+     *
+     * @param lang         语言 暂定 zh_CN
+     * @param type         页面类型1：平台首页，2：平台营销页，3：平台积分商城首页，8：资讯详情页，11：店铺首页，12：店铺营销页，21：平台固定启动页，22：平台固定平台首页，
+     *                     23：平台固定平台分类，24：平台固定商品详情页，25：平台固定购物车，26：平台固定个人中心，27：平台固定悬浮窗，28：平台固定店铺头部，41：店铺固定首页，
+     *                     42：店铺固定分类页，43：店铺固定悬浮窗
+     * @param positioner   (storeId-deliveryType-distance,..,)  NEW-定位结果，(店铺-配送方式-距离，逗号隔开，支持传多个)
+     * @param areaCode     区域编码
+     *                     不必须的
+     * @param id           页面ID
+     * @param channelCode  渠道编码
      * @param domainInfoId 域名ID
      */
     @GET("/cms-web/frontapi/common/page/get")
@@ -2017,6 +2019,7 @@ public interface ApiService2 {
     @POST("oms-dataex/transport/api/deliveryList")
     Observable<ResultCode<List<DeliverySelectListtBean>>> deliverySelectList(
             @Body Map<String, Object> options);
+
     //获取骑手位置
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
     Observable<TransportDataBean> transportGetType(@QueryMap Map<String, Object> options);
@@ -2505,6 +2508,7 @@ public interface ApiService2 {
     //判断京东订单是取消订单/申请售后接口
     @GET("oms-api/jd/order/getReturnDetailByOrderCode")
     Observable<JdReturnTypeBean> getReturnDetailByOrderCode(@Query("orderCode") String orderCode);
+
     @POST("frontier-trade-web/frontapi/cart/again/update")
     Observable<ReturnAgainCartDataBean> getReturnAgainUpdate(@Body Map<String, Object> options);
 
@@ -2602,9 +2606,9 @@ public interface ApiService2 {
     /**
      * 获取商品价格、庫存
      */
-    @GET("/social-web/frontapi/searchresult/mp/pricestock/list?activityPlatform=2")
+    @GET("/social-web/frontapi/searchresult/mp/pricestock/list?activityPlatform=1&queryHermesTag=1&priceType=7&stockType=3")
     Observable<BaseReq<List<CategoryProductsPriceEntity>>> getProductPrice(
-            @Query("ids") String ids);
+            @Query("ids") String ids, @Query("areaCode") String areaCode);
 
     /**
      * 获取商品详情
@@ -2767,12 +2771,13 @@ public interface ApiService2 {
 
     /**
      * 获取预计送达时间
+     *
      * @param positioner
      * @param storeId
      * @return
      */
     @GET("/ouser-web/frontapi/coverage/getDeliveryTime")
-    Observable<ResultCode<GetDeliveryTimeBean>> getDeliveryTime(@Query("positioner")String positioner, @Query("storeId")String storeId);
+    Observable<ResultCode<GetDeliveryTimeBean>> getDeliveryTime(@Query("positioner") String positioner, @Query("storeId") String storeId);
 
     //选择配送时间
     @POST("/frontier-trade-web/frontapi/checkout/user/delivery/update")
@@ -2800,8 +2805,7 @@ public interface ApiService2 {
 
     //购物须知
     @GET("ouser-web/frontapi/common/entryTerms/get")
-    Observable<ResultCode<ShuiFeiContent>> getEntryTermNew(@Query("entryType")String entryType);
-
+    Observable<ResultCode<ShuiFeiContent>> getEntryTermNew(@Query("entryType") String entryType);
 
 
 }
