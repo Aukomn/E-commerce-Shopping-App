@@ -253,25 +253,25 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         cb_item_choice.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean check) {
-                doChoiceAll(-1, check);
+
             }
         });
         cb_item_choice.setChecked(false);
 
         // 编辑 - 底部全选
-//        cb_item_choice.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View view) {
-//
-////                isDelChecked = !isDelChecked;
-////                if (isDelChecked) {
-////                    ivAllChoiceDel.setImageResource(R.mipmap.checked_icon);
-////                } else {
-////                    ivAllChoiceDel.setImageResource(R.mipmap.uncheck_icon);
-////                }
-//
-//            }
-//        });
+        cb_item_choice.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                doChoiceAll(-1, cb_item_choice.isChecked());
+//                isDelChecked = !isDelChecked;
+//                if (isDelChecked) {
+//                    ivAllChoiceDel.setImageResource(R.mipmap.checked_icon);
+//                } else {
+//                    ivAllChoiceDel.setImageResource(R.mipmap.uncheck_icon);
+//                }
+
+            }
+        });
         RxJavaPlugins.setErrorHandler(Functions.emptyConsumer());
 
         String text = "9.9元购30元省钱包，无门槛抵现金使用";
@@ -1091,27 +1091,27 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                         mList = result.getCartStoreList();
                         firstItemAdapter = new FirstItemAdapter(mList);
-                        int checkNum = 0;
-                        try {
-
-
-                            for (int i = 0; i < mList.size(); i++) {
-                                for (int k = 0; k < mList.get(i).getCartStoreHermesList().size(); k++) {
-                                    for (int m = 0; m < mList.get(i).getCartStoreHermesList().size(); m++) {
-                                        if (mList.get(i).getCartStoreHermesList().get(k).getItemList().get(m).getChecked() == 1) {
-                                            checkNum++;
-                                        }
-                                    }
-                                }
-                            }
-                        } catch (NullPointerException | IndexOutOfBoundsException e) {
-                            e.printStackTrace();
-                        }
-                        try {
-                            cb_item_choice.setChecked(checkNum == result.getCartSummary().getTotalNum());
-                        } catch (NullPointerException e) {
-                            e.printStackTrace();
-                        }
+//                        int checkNum = 0;
+//                        try {
+//
+//
+//                            for (int i = 0; i < mList.size(); i++) {
+//                                for (int k = 0; k < mList.get(i).getCartStoreHermesList().size(); k++) {
+//                                    for (int m = 0; m < mList.get(i).getCartStoreHermesList().size(); m++) {
+//                                        if (mList.get(i).getCartStoreHermesList().get(k).getItemList().get(m).getChecked() == 1) {
+//                                            checkNum++;
+//                                        }
+//                                    }
+//                                }
+//                            }
+//                        } catch (NullPointerException | IndexOutOfBoundsException e) {
+//                            e.printStackTrace();
+//                        }
+//                        try {
+//                            cb_item_choice.setChecked(checkNum == result.getCartSummary().getTotalNum());
+//                        } catch (NullPointerException e) {
+//                            e.printStackTrace();
+//                        }
                         if (result != null && result.getInvalidItemList() != null) {
                             if (result.getInvalidItemList().size() > 0) {
                                 rl_invalid.setVisibility(View.VISIBLE);
