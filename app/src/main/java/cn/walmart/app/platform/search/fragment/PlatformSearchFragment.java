@@ -23,6 +23,7 @@ import com.chad.library.adapter.base.BaseSectionQuickAdapter;
 import com.google.android.flexbox.FlexDirection;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -41,6 +42,7 @@ import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.search.bean.HotwordSearchBean;
+import cn.walmart.app.platform.search.bean.SearchHistoryEntity;
 import cn.walmart.app.platform.search.bean.ValuWordSearchBean;
 import cn.walmart.app.platform.search.event.SaveSearchHistoryEvent;
 import cn.walmart.app.platform.search.fragment.all.SearchAllGoodsResultFragment;
@@ -282,10 +284,9 @@ public class PlatformSearchFragment extends BaseFragment {
             getWidgetsInfo();
         }
 
-        getHotSearchKeywords();
+//        getHotSearchKeywords();
 
-        //暂无数据
-        getSearchHistoryList2();
+        getSearchHistoryListFromServer();
 
         mKeywordET.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
@@ -418,52 +419,62 @@ public class PlatformSearchFragment extends BaseFragment {
     /**
      * 获取热门搜素关键词
      */
-    @SuppressLint("CheckResult")
-    private void getHotSearchKeywords() {
-        Log.i("Alex", "getHotSearchKeywords");
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getAdSource("3", ShareInfo.getInstance().getAreaCode(), "2100001", "searchword,hotword", "0", "A0000089C5A75B", "HOME")
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(hotwordSearchBean -> {
-                    Log.i("Alex", "getHotSearchKeywords2222");
-
-                    final List<SectionEntityImpl<String>> keywordItems = new ArrayList<>();
-
-                    historyKeywordItems = getHistoryKeywordList();
-                    if (!TextUtils.equals(HomeShopDetailsFragment.TAG, fromTag)) {
-                        hotKeywordItems = getHotKeywordList2(hotwordSearchBean.getHotword());
-                        keywordItems.addAll(hotKeywordItems);
-                    }
-                    keywordItems.addAll(historyKeywordItems);
-
-                    mKeywordItemAdapter.setNewData(keywordItems);
-
-
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-
-                    showToast(throwable.getMessage());
-                });
-    }
+//    @SuppressLint("CheckResult")
+//    private void getHotSearchKeywords() {
+//        Log.i("Alex", "getHotSearchKeywords");
+//        RetrofitClient.getInstance()
+//                .getNewApiService()
+//                .getAdSource("3", ShareInfo.getInstance().getAreaCode(), "2100001", "searchword,hotword", "0", "A0000089C5A75B", "HOME")
+//                .map(new ResultCodeTransformFunction<>())
+//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(hotwordSearchBean -> {
+//                    Log.i("Alex", "getHotSearchKeywords2222");
+//
+//                    final List<SectionEntityImpl<String>> keywordItems = new ArrayList<>();
+//
+//                    historyKeywordItems = getHistoryKeywordList();
+//                    if (!TextUtils.equals(HomeShopDetailsFragment.TAG, fromTag)) {
+//                        hotKeywordItems = getHotKeywordList2(hotwordSearchBean.getHotword());
+//                        keywordItems.addAll(hotKeywordItems);
+//                    }
+//                    keywordItems.addAll(historyKeywordItems);
+//
+//                    mKeywordItemAdapter.setNewData(keywordItems);
+//
+//
+//                }, throwable -> {
+//                    Timber.e(throwable, throwable.getMessage());
+//
+//                    showToast(throwable.getMessage());
+//                });
+//    }
 
     /**
      * 获取历史记录？目前的逻辑是获取本地数据
      */
     @SuppressLint("CheckResult")
-    private void getSearchHistoryList2() {
-        Log.i("Alex", "getSearchHistoryList2");
+    private void getSearchHistoryListFromServer() {
+        Log.i("Alex", "getSearchHistoryListFromServer");
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getSearchHistoryList("2", "310115", "0", "A0000089C5A75B", "10", "38400000-8cf0-11bd-b23e-10b96e4ef00d")
+                .getSearchHistoryList(50, 0, "38400000-8cf0-11bd-b23e-10b96e4ef00d")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(hotwordSearchBean -> {
-
+                .subscribe(result -> {
+                    List<SearchHistoryEntity> historyEntityList = result.getData();
+                    if (historyEntityList != null && !historyEntityList.isEmpty()) {
+                        historyKeywordItems.clear();
+                        historyKeywordItems.add(new SectionEntityImpl<>(true, "历史搜索"));
+                        for (SearchHistoryEntity keyword : result.getData()) {
+                            historyKeywordItems.add(new SectionEntityImpl<>(keyword.keyword));
+                        }
+                    }
+                    final List<SectionEntityImpl<String>> keywordItems = new ArrayList<>();
+                    keywordItems.addAll(historyKeywordItems);
+                    mKeywordItemAdapter.setNewData(keywordItems);
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
                     showToast(throwable.getMessage());
@@ -509,7 +520,7 @@ public class PlatformSearchFragment extends BaseFragment {
     /**
      * 获取历史搜索数据 从sp中获取
      */
-    private List<SectionEntityImpl<String>> getHistoryKeywordList() {
+    private List<SectionEntityImpl<String>> getHistoryKeywordListFromLocal() {
         Log.i("Alex", "getHistoryKeywordList");
         List<SectionEntityImpl<String>> keywordList = new ArrayList<>();
 
@@ -533,7 +544,7 @@ public class PlatformSearchFragment extends BaseFragment {
         if (mKeywordItemAdapter != null) {
             List<SectionEntityImpl<String>> keywordItems = new ArrayList<>();
 
-            historyKeywordItems = getHistoryKeywordList();
+            historyKeywordItems = getHistoryKeywordListFromLocal();
             if (null != hotKeywordItems)
                 keywordItems.addAll(hotKeywordItems);
             keywordItems.addAll(historyKeywordItems);
@@ -557,7 +568,6 @@ public class PlatformSearchFragment extends BaseFragment {
         Log.i("Alex", "appendSearchHistory");
         String history = CacheUtil.loadPrefsString(getContext()
                 , Constant.prefs.KEY_SEARCH_RECORD, "");
-        Log.i("Alex", history);
         if (TextUtils.isEmpty(history)) {
             CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD, keyword);
         } else {

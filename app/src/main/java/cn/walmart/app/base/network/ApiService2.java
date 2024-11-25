@@ -184,6 +184,7 @@ import cn.walmart.app.platform.search.bean.GroupCustomShareBean;
 import cn.walmart.app.platform.search.bean.HotwordSearchBean;
 import cn.walmart.app.platform.search.bean.PromotionDetailData;
 import cn.walmart.app.platform.search.bean.SearchEntity;
+import cn.walmart.app.platform.search.bean.SearchHistoryEntity;
 import cn.walmart.app.platform.search.bean.SearchTypeBean;
 import cn.walmart.app.platform.search.bean.ShopSearchBean;
 import cn.walmart.app.platform.search.bean.ValuWordSearchBean;
@@ -594,13 +595,10 @@ public interface ApiService2 {
     );
 
     //获取历史搜索
-    @GET("search/rest/searchHistoryList.do")
-    Observable<String> getSearchHistoryList(
-            @Query("platform") String platform,
-            @Query("areaCode") String areaCode,
-            @Query("platformId") String platformId,
-            @Query("sessionId") String sessionId,
-            @Query("count") String count,
+    @GET("search/frontapi/history/list")
+    Observable<BaseReq<List<SearchHistoryEntity>>> getSearchHistoryList(
+            @Query("count") int count,
+            @Query("historyType") int historyType,//历史搜索词类型，0：普通搜索(首页,平台) 2：积分商城搜索 3:店铺内搜索 4:社区搜索历史记录 5:社区团购
             @Query("guid") String guid
     );
 
