@@ -1881,7 +1881,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 case PayEvent.TYPE_PAY_FAIL:
                     //cancelOrder();
                     showToast("支付失败");
-                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc));
+                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean));
                     break;
                 case PayEvent.TYPE_PAY_CANCEL:
                     EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));

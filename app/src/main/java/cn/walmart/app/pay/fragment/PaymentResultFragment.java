@@ -40,12 +40,15 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.myorder.bean.SoVerificationCodeBean;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
+import cn.walmart.app.order.o2ohome.dialog.PaymentMethodPopup;
 import cn.walmart.app.order.paybill.fragment.PayBillOrderDetailFragment;
 import cn.walmart.app.order.platform.bean2.CheckoutBean;
+import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.order.service.fragment.ServiceOrderDetailFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.goods.bean.ShareData;
+import cn.walmart.app.popup.PaymentPopup;
 import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.popup.TurntablePopup;
@@ -82,7 +85,9 @@ public class PaymentResultFragment extends BaseFragment {
     public static final String EXTRA_ORDER_ORDERAMOUNT_INFO = "orderAmount";
     public static final String EXTRA_PAY_SUCCESS = "paySuccess";
     public static final String EXTRA_DELIVERY_DESC = "deliveryDesc";
+    public static final String EXTRA_CHECKOUT_BEAN = "checkout_bean";
     String orderCode;
+    String orderAmount;
     //单店铺的店铺信息，支付成功页面用
     private CheckoutBean.MerchantList mMerchantList;
 
@@ -123,6 +128,21 @@ public class PaymentResultFragment extends BaseFragment {
         bundle.putString(EXTRA_ORDER_ORDERAMOUNT_INFO, orderAmount);
         bundle.putBoolean(EXTRA_PAY_SUCCESS, success);
         bundle.putString(EXTRA_DELIVERY_DESC, deliveryDesc);
+        fragment.setArguments(bundle);
+
+        return fragment;
+    }
+
+    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success, String deliveryDesc, WalmartCheckoutBean checkoutBean) {
+        final PaymentResultFragment fragment = new PaymentResultFragment();
+
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_ORDER_CODE, orderCode);
+        bundle.putParcelable(EXTRA_ORDER_MERCHANTLIST_INFO, merchantList);
+        bundle.putString(EXTRA_ORDER_ORDERAMOUNT_INFO, orderAmount);
+        bundle.putBoolean(EXTRA_PAY_SUCCESS, success);
+        bundle.putString(EXTRA_DELIVERY_DESC, deliveryDesc);
+        bundle.putParcelable(EXTRA_CHECKOUT_BEAN, checkoutBean);
         fragment.setArguments(bundle);
 
         return fragment;
@@ -177,8 +197,9 @@ public class PaymentResultFragment extends BaseFragment {
     private ShareNavPopup shareNavPopup;//分享弹窗
     List<OrderListBean.Items> goodsBeanList;
     private String shareCardUrl;//分享的卡片
+    private WalmartCheckoutBean checkoutInfo;
 
-    @OnClick({R.id.iv_goback, R.id.btn_go_home, R.id.btn_look_at_order, R.id.btn_go_to_share})
+    @OnClick({R.id.iv_goback, R.id.btn_go_home, R.id.btn_look_at_order, R.id.btn_go_to_share, R.id.btn_restart_pay})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
@@ -206,7 +227,18 @@ public class PaymentResultFragment extends BaseFragment {
             case R.id.btn_go_to_share:
                 shareOrder();
                 break;
+            case R.id.btn_restart_pay:
+                showPaymentPopup();
+                break;
         }
+    }
+
+    private void showPaymentPopup() {
+        PaymentMethodPopup mPaymentPopup = new PaymentMethodPopup(getContext(), checkoutInfo, this, orderCode, orderAmount);
+        mPaymentPopup.setOnPaymentListener(() -> {
+            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true, deliveryDesc));
+        });
+        mPaymentPopup.showPopupWindow();
     }
 
     private void shareOrder() {
@@ -244,7 +276,7 @@ public class PaymentResultFragment extends BaseFragment {
         if (getArguments() != null) {
             orderCode = getArguments().getString(EXTRA_ORDER_CODE);
             //订单金额
-            String orderAmount = getArguments().getString(EXTRA_ORDER_ORDERAMOUNT_INFO);
+            orderAmount = getArguments().getString(EXTRA_ORDER_ORDERAMOUNT_INFO);
             //可能为null
             mMerchantList = getArguments().getParcelable(EXTRA_ORDER_MERCHANTLIST_INFO);
             paySuccess = getArguments().getBoolean(EXTRA_PAY_SUCCESS);
@@ -253,6 +285,7 @@ public class PaymentResultFragment extends BaseFragment {
             mPayAmountMoneyTV.setText(Html.fromHtml(orderAmount));
             mPayAmountMoneyTV.setVisibility(View.VISIBLE);
             deliveryDesc = getArguments().getString(EXTRA_DELIVERY_DESC);
+            checkoutInfo = getArguments().getParcelable(EXTRA_CHECKOUT_BEAN);
         }
         if (!paySuccess) {
             ll_pay_success.setVisibility(View.GONE);
