@@ -309,6 +309,9 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                             filterList.get(i).isSelected = false;
                         }
                     }
+                    params.firstPage();
+                    params.setDeliveryCode(filterList.get(position).deliveryCode);
+                    search(true);
                 });
 //                new XPopup.Builder(getContext())
 //                        .popupPosition(PopupPosition.Right)//右边

@@ -338,6 +338,8 @@ public class PlatformSearchFragment extends BaseFragment {
 
         viewModel.fuzzyKeys.observe(getViewLifecycleOwner(), data -> {
             if (mKeywordET.getText().toString().isEmpty()) {
+                // 删除过快，清空结果
+                fuzzySearchAdapter.setNewData(new ArrayList<>());
                 return;
             }
             if (!ObjectUtils.isEmpty(data)) {
