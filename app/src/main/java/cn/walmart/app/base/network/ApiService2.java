@@ -2613,9 +2613,10 @@ public interface ApiService2 {
     /**
      * 获取商品价格、庫存
      */
-    @GET("/social-web/frontapi/searchresult/mp/pricestock/list?activityPlatform=1&queryHermesTag=1&priceType=7&stockType=3")
+    @GET("/social-web/frontapi/searchresult/mp/pricestock/list?activityPlatform=1&priceType=7&stockType=3")
     Observable<BaseReq<List<CategoryProductsPriceEntity>>> getProductPrice(
-            @Query("ids") String ids, @Query("areaCode") String areaCode);
+            @Query("ids") String ids, @Query("areaCode") String areaCode, @Query("positioner") String positioner
+    );
 
     /**
      * 获取商品详情
@@ -2823,7 +2824,9 @@ public interface ApiService2 {
             @Query("pageSize") int pageSize,
             @Query("space") int space,
             @Query("deliveryTypes") String deliveryTypes,
+            @Query("storeIds") String storeIds,
             @Query("companyId") String companyId
+
     );
 
     //购物须知

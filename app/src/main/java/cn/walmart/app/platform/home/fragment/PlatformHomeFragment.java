@@ -877,11 +877,21 @@ public class PlatformHomeFragment extends BaseFragment {
     //首页广告
     @SuppressLint("CheckResult")
     private void getWidgetsInfo() {
+        String storeIds = null;
+        String deliveryTypes = "1,2,3";
+        List<String> storeList = ShareInfo.getInstance().getPositionnerStoreIds();
+        List<String> deliveryTypesList =ShareInfo.getInstance().getDeliveryTypes();
+        if(storeList!=null&&storeList.size()>0){
+            storeIds = String.join(",", storeList);
+        }
 
+        if(deliveryTypesList!=null&&deliveryTypesList.size()>0){
+            deliveryTypes = String.join(",", deliveryTypesList);
+        }
 
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getHomePopupADList(1, 1, 204, "1,2,3", "3000")
+                .getHomePopupADList(1, 1, 204, deliveryTypes, storeIds,"3000")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -925,7 +935,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         }
                     });
                     String prefKey = "latest_" + adMaterial.getId();
-                    if (isNeedShowADPop(prefKey) && !homeAdPopup.isShowing()) {
+                    if (/*isNeedShowADPop(prefKey) && */!homeAdPopup.isShowing()) {
                         homeAdPopup.showPopupWindow();
                         PreferenceUtil.putLong(getContext(), prefKey, Calendar.getInstance().getTimeInMillis());
                     }

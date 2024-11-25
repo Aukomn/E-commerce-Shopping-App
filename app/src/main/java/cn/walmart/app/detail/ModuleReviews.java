@@ -48,6 +48,9 @@ public class ModuleReviews {
                 binding.llReviewsLayout.removeAllViews();
             }
         });
+        viewModel.reviewsList.observe(activity, it -> {
+            binding.tvReviewsCount.setText(String.format(Locale.getDefault(), "(%d+)", it.getTotal()));
+        });
     }
 
     private void initListener() {

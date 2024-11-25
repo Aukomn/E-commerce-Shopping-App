@@ -107,7 +107,7 @@ public class CategoryViewModel extends BaseViewModel {
     private void getProductsPrice(BaseFragment context, List<CategoryProductEntity> list) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode())
+                .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(),ShareInfo.getInstance().getPositioner())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
