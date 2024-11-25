@@ -357,6 +357,10 @@ public class MainFragment extends BaseFragment {
                 , R.mipmap.ic_tab_shop_cart_normal
                 , R.mipmap.ic_tab_mine_normal
         };
+        if (listTab == null || listTab.size() == 0){
+            bigHomeIcon = "";
+            scangoIcon = "";
+        }
         String[] tabTitles = getResources().getStringArray(R.array.tabs_home);
         ArrayList<TabEntity> tabs = new ArrayList<>();
         for (int i = 0; i < tabTitles.length; i++) {
