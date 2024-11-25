@@ -218,6 +218,9 @@ public class MainFragment extends BaseFragment {
                 }, throwable -> {
                     Log.v("dsfdsdss", "==" + throwable.getMessage());
                     hideLoading();
+                    // 设置底导航数据
+                    mTabLayout.setTabData(getTabEntities(null));
+                    mTabLayout.setOnTabSelectListener(getTabSelectListener());
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
