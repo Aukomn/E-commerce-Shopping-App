@@ -1,4 +1,4 @@
-package cn.walmart.app.detail;
+package cn.walmart.app.detail.entity;
 
 public class EvaluateTag {
 
