@@ -213,16 +213,16 @@ public class CategoryProductReq {
                 int start = part.indexOf('-');
                 int end = part.lastIndexOf('-');
                 if (start != -1 && end != -1) {
-                    stringBuilder.append(part.substring(0, start));
-                    stringBuilder.append("-" + deliveryCode + "-");
-                    stringBuilder.append(part.substring(end + 1));
                     if (i > 0) {
                         stringBuilder.append(",");
                     }
+                    stringBuilder.append(part.substring(0, start));
+                    stringBuilder.append("-").append(deliveryCode).append("-");
+                    stringBuilder.append(part.substring(end + 1));
                 }
             }
             params.put("positioner", stringBuilder.toString());
-        } else { //test
+        } else {
             params.put("positioner", ShareInfo.getInstance().getPositioner());
         }
         if (!TextUtils.isEmpty(priceRange)) {

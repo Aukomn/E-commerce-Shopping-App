@@ -7,6 +7,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -76,7 +77,7 @@ public class SearchViewModel extends BaseViewModel {
                 .subscribe(result -> {
                     if (result.isSuccess()) {
                         if (!ObjectUtils.isEmpty(result.getData().productList)) {
-                            getProductsPrice(context, result.getData().productList, isLoading);
+                            getProductsPrice(context, result.getData().productList, isLoading, isRecommended);
                             return;
                         }
                         if (params.getPageNum() == 1 && !isRecommended) {
@@ -102,7 +103,7 @@ public class SearchViewModel extends BaseViewModel {
     }
 
 
-    private void getProductsPrice(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading) {
+    private void getProductsPrice(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductPrice(getParams(list))
@@ -125,16 +126,28 @@ public class SearchViewModel extends BaseViewModel {
                                 }
                             }
                         }
-                        searchData.setValue(list);
+                        if (isRecommended) {
+                            recommendedData.setValue(list);
+                        } else {
+                            searchData.setValue(list);
+                        }
                         return;
                     }
-                    searchData.setValue(list);
+                    if (isRecommended) {
+                        recommendedData.setValue(list);
+                    } else {
+                        searchData.setValue(list);
+                    }
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     if (isLoading) {
                         hideLoading();
                     }
-                    searchData.setValue(list);
+                    if (isRecommended) {
+                        recommendedData.setValue(list);
+                    } else {
+                        searchData.setValue(list);
+                    }
                 });
     }
 

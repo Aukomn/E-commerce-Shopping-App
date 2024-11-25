@@ -181,6 +181,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
     private SearchViewModel viewModel;
     private GoodsDetailsViewModel detailsViewModel;
     private CategoryProductReq params = new CategoryProductReq();
+    private boolean searchMode = true;//搜索模式，见底后转为，推荐模式
 
     public static SearchAllFragment newInstance(String keyword) {
         return newInstance("", keyword);
@@ -231,6 +232,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
         isGlobal = getArguments().getBoolean(EXTRA_ISGLOBAL);
         isJinXuan = getArguments().getBoolean(EXTRA_ISJINXUAN);
         storeId = getArguments().getString(STOREID);
+        searchMode = true;
         params.firstPage();
         params.setKeyword(mKeyword);
     }
@@ -268,6 +270,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                 //极速达
                 updateTab(0);
                 params.setDeliveryCode(1);
+                setSearchMode();
                 params.firstPage();
                 search(true);
                 break;
@@ -277,6 +280,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                 params.setSortBy(SortType.ASC);
                 params.setField(FieldType.SALE_NUM);
 //                params.setSortType(15);
+                setSearchMode();
                 params.firstPage();
                 search(true);
                 break;
@@ -291,6 +295,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                     if (low != 0 || high != 0) {
                         params.setPriceRange(low + "," + high);
                     }
+                    setSearchMode();
                     params.firstPage();
                     params.setSortBy(type);
                     params.setField(FieldType.PRICE);
@@ -309,6 +314,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                             filterList.get(i).isSelected = false;
                         }
                     }
+                    setSearchMode();
                     params.firstPage();
                     params.setDeliveryCode(filterList.get(position).deliveryCode);
                     search(true);
@@ -415,44 +421,62 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
             params.detail = req;
             detailsViewModel.addCart(SearchAllFragment.this, params);
         });
+
+        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+                // 根据滚动的偏移量，来滚动第二个RecyclerView
+                rv_recommend.scrollBy(dx, dy);
+            }
+        });
+
+        rv_recommend.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+                // 根据滚动的偏移量，来滚动第一个RecyclerView
+                recyclerView.scrollBy(dx, dy);
+            }
+        });
+
         refreshLayout.setOnRefreshLoadMoreListener(this);
 
         //监听滑动的距离，判断"滑动到顶部"的按钮是否显示
         //列表布局和橱窗布局的判断方法不同
-        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-
-            private int firstVisibleItemPosition;
-
-            @Override
-            public void onScrollStateChanged(@NonNull @NotNull RecyclerView recyclerView, int newState) {
-                super.onScrollStateChanged(recyclerView, newState);
-            }
-
-            @Override
-            public void onScrolled(@NonNull @NotNull RecyclerView recyclerView, int dx, int dy) {
-                super.onScrolled(recyclerView, dx, dy);
-                try {
-                    RecyclerView.LayoutManager layoutManager = recyclerView.getLayoutManager();
-                    if (layoutManager instanceof LinearLayoutManager) {
-                        firstVisibleItemPosition = ((LinearLayoutManager) layoutManager).findFirstVisibleItemPosition();
-                    } else if (layoutManager instanceof GridLayoutManager) {
-                        firstVisibleItemPosition = ((GridLayoutManager) layoutManager).findFirstVisibleItemPosition();
-                    } else if (layoutManager instanceof StaggeredGridLayoutManager) {
-                        StaggeredGridLayoutManager staggeredGridLayoutManager = (StaggeredGridLayoutManager) layoutManager;
-                        int[] count = new int[staggeredGridLayoutManager.getSpanCount()];
-                        count = staggeredGridLayoutManager.findFirstVisibleItemPositions(count);
-                        firstVisibleItemPosition = findMax(count);
-                    }
-
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-
-            }
-        });
+//        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+//
+//            private int firstVisibleItemPosition;
+//
+//            @Override
+//            public void onScrollStateChanged(@NonNull @NotNull RecyclerView recyclerView, int newState) {
+//                super.onScrollStateChanged(recyclerView, newState);
+//            }
+//
+//            @Override
+//            public void onScrolled(@NonNull @NotNull RecyclerView recyclerView, int dx, int dy) {
+//                super.onScrolled(recyclerView, dx, dy);
+//                try {
+//                    RecyclerView.LayoutManager layoutManager = recyclerView.getLayoutManager();
+//                    if (layoutManager instanceof LinearLayoutManager) {
+//                        firstVisibleItemPosition = ((LinearLayoutManager) layoutManager).findFirstVisibleItemPosition();
+//                    } else if (layoutManager instanceof GridLayoutManager) {
+//                        firstVisibleItemPosition = ((GridLayoutManager) layoutManager).findFirstVisibleItemPosition();
+//                    } else if (layoutManager instanceof StaggeredGridLayoutManager) {
+//                        StaggeredGridLayoutManager staggeredGridLayoutManager = (StaggeredGridLayoutManager) layoutManager;
+//                        int[] count = new int[staggeredGridLayoutManager.getSpanCount()];
+//                        count = staggeredGridLayoutManager.findFirstVisibleItemPositions(count);
+//                        firstVisibleItemPosition = findMax(count);
+//                    }
+//
+//                } catch (Exception e) {
+//                    e.printStackTrace();
+//                }
+//
+//            }
+//        });
 
         search(true);
-        getRecommendedData();
         detailsViewModel.getCartCount(this);
         viewModel.getFilter(SearchAllFragment.this);
 
@@ -463,9 +487,12 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                 } else {
                     mAdapter.addData(data);
                 }
-//                if (data.size() < 10) {
-//                    refreshLayout.finishLoadMoreWithNoMoreData();
-//                }
+                if (data.size() < 10) {
+                    setRecommendMode();
+                    params.firstPage();
+                    // search数据到底了，开始推荐
+                    getRecommendedData();
+                }
             }
         });
 
@@ -811,9 +838,21 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
      */
     @Override
     public void onRefresh(@NonNull @NotNull RefreshLayout refreshLayout) {
+        setSearchMode();
         params.firstPage();
         search(false);
         refreshLayout.finishRefresh();
+    }
+
+    private void setSearchMode() {
+        searchMode = true;
+        viewModel.recommendedData.setValue(new ArrayList<>());
+        tv_recommend_title.setVisibility(View.GONE);
+        rv_recommend.setVisibility(View.GONE);
+    }
+
+    private void setRecommendMode() {
+        searchMode = false;
     }
 
     /**
@@ -822,7 +861,11 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
     @Override
     public void onLoadMore(@NonNull @NotNull RefreshLayout refreshLayout) {
         params.nextPage();
-        search(false);
+        if (searchMode) {
+            search(false);
+        } else {
+            getRecommendedData();
+        }
         refreshLayout.finishLoadMore();
     }
 
