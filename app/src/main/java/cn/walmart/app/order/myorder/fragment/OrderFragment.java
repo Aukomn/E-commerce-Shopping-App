@@ -153,9 +153,8 @@ public class OrderFragment extends BaseFragment {
             if (checkedId == R.id.rbtn_store_order) {
                 if (AccountHelper.getInstance().isLogin()) {
                     FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_ORDER);
-                    engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=0&mobile="
-                            + AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile() + "&token=token&gift="
-                            + AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getId());
+                    engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=" + AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getId() + "&mobile="
+                            + AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile() + "&token=token");
                     engine.getDartExecutor()
                             .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("order"));
                     Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_ORDER)

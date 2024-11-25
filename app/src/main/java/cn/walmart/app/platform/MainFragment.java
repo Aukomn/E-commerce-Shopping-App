@@ -328,7 +328,7 @@ public class MainFragment extends BaseFragment {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
         engine.getNavigationChannel().setInitialRoute(
-                "/sgo/main?uid=0&mobile=" + mobile + "&token=token&gift=" + giftCardId + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude
+                "/sgo/main?uid=" + giftCardId + "&mobile=" + mobile + "&token=token&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude
         );
         engine.getDartExecutor()
                 .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("main"));
