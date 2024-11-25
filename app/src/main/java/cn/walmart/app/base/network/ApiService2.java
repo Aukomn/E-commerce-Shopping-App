@@ -604,6 +604,14 @@ public interface ApiService2 {
             @Query("guid") String guid
     );
 
+    //删除历史搜索
+    @GET("search/frontapi/history/delete")
+    Observable<String> deleteSearchHistoryList(
+            @Query("count") int count,
+            @Query("historyType") int historyType,//历史搜索词类型，0：普通搜索(首页,平台) 2：积分商城搜索 3:店铺内搜索 4:社区搜索历史记录 5:社区团购
+            @Query("guid") String guid
+    );
+
     //获取搜索结果
     @GET("search/rest/searchList")
     Observable<ResultCode<GoodsSearchBean>> getSearchList(

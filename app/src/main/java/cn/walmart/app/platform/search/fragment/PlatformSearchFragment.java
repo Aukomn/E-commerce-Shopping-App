@@ -260,8 +260,8 @@ public class PlatformSearchFragment extends BaseFragment {
                     PromptPopup promptPopup = new PromptPopup(getContext());
                     promptPopup.setContent("是否清空历史记录？");
                     promptPopup.withConfirmClick(v -> {
+                        deleteSearchHistoryListFromServer();
                         clearSearchHistoryList();
-
                         updateSearchHistory();
                     }, true);
                     promptPopup.showPopupWindow();
@@ -474,6 +474,25 @@ public class PlatformSearchFragment extends BaseFragment {
                     final List<SectionEntityImpl<String>> keywordItems = new ArrayList<>();
                     keywordItems.addAll(historyKeywordItems);
                     mKeywordItemAdapter.setNewData(keywordItems);
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                    showToast(throwable.getMessage());
+                });
+    }
+
+    @SuppressLint("CheckResult")
+    private void deleteSearchHistoryListFromServer() {
+        Log.i("Alex", "deleteSearchHistoryListFromServer");
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .deleteSearchHistoryList(50, 0, "38400000-8cf0-11bd-b23e-10b96e4ef00d")
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    historyKeywordItems.clear();
+                    clearSearchHistoryList();
+                    mKeywordItemAdapter.setNewData(new ArrayList<>());
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
                     showToast(throwable.getMessage());
