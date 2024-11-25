@@ -183,6 +183,20 @@
             app:layout_constraintRight_toLeftOf="@id/btn_buy_again"
             app:layout_constraintTop_toTopOf="@id/btn_buy_again"
             tools:visibility="gone" />
+        <TextView
+            android:id="@+id/btn_ShenQSH"
+            android:layout_width="80dp"
+            android:layout_height="32dp"
+            android:layout_marginLeft="12dp"
+            android:background="@drawable/shape_border_c9cdcf_co_34"
+            android:gravity="center"
+            android:text="申请售后"
+            android:textColor="@color/color_111314"
+            android:textSize="@dimen/sp_14"
+            android:visibility="gone"
+            app:layout_constraintRight_toLeftOf="@id/btn_buy_again"
+            app:layout_constraintTop_toTopOf="@id/btn_buy_again"
+            tools:visibility="gone" />
 
         <TextView
             android:id="@+id/btn_evaluate"

@@ -63,6 +63,7 @@ import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.PlatformOrderDetailFragmentBinding;
 import cn.walmart.app.event.CartNumberEvent;
+import cn.walmart.app.event.OrderButtonEvent;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
@@ -126,6 +127,8 @@ import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
 
 import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
 import org.json.JSONObject;
 
 import java.math.BigDecimal;
@@ -392,7 +395,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             , R.id.btn_apply_refund, R.id.btn_apply_after_sales, R.id.btn_refund_detail, R.id.btn_immediately_rate, R.id.btn_add_rate, R.id.user_protocol,
             R.id.btn_delivery_check, R.id.btn_logistics_track, R.id.btn_confirm_order, R.id.ll_right, R.id.tv_order_code_copy, R.id.ll_right_sun, R.id.order_detail_phone_linear, R.id.order_detail_wecht_linear,
             R.id.order_detail_red_package_fragment, R.id.order_detail_red_package_close, R.id.fr_lucky, R.id.btn_sun_order, R.id.tv_more_details
-    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.ll_peisongXQ,R.id.btn_OpenFP})
+    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.ll_peisongXQ,R.id.btn_OpenFP,R.id.btn_ZaiCiOpenInvoice})
     void onClick(View view) {
         switch (view.getId()) {
 
@@ -639,7 +642,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 start(DistributionFragment.newInstance(orderId));
                 break;
             case R.id.btn_OpenFP://开发票
-                start(InvoicingNewFragment.newInstance(orderId,PaymentAmount+""));
+                start(InvoicingNewFragment.newInstance(orderId,"1"));
+                break;
+            case R.id.btn_ZaiCiOpenInvoice://再次开票
+                start(InvoicingNewFragment.newInstance(orderId,"2"));
                 break;
 
         }
@@ -730,6 +736,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 addCart();
             }
         });
+        for (int i=0;i<itemListDTOS.size();i++){
+            isxuanzheShop=+itemListDTOS.get(i).num;
+        }
         recyclerView_shop.setAdapter(new BaseRVAdapter(getActivity(),itemListDTOS) {
             @Override
             public int getLayoutId(int viewType) {
@@ -756,6 +765,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 switch (itemListDTOS.get(position2).status){//商品状态 1-正常，2-无货，3-库存紧张，4-失效
                     case 1:
                         itemListDTOS.get(position2).isCheckBox=true;
+                        checkbox_shop.setChecked(true);
                         tv_shopstatus.setVisibility(View.GONE);
                         break;
                     case 2:
@@ -771,14 +781,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         tv_shopstatus.setText("已失效");
                         break;
                 }
-                if(itemListDTOS.get(position2).isCheckBox){
-                    checkbox_shop.setChecked(true);
-                    isxuanzheShop++;
-                }else {
-                    checkbox_shop.setChecked(false);
-                    isxuanzheShop--;
-                }
-
+//                if(itemListDTOS.get(position2).isCheckBox){
+//                    checkbox_shop.setChecked(true);
+//                    isxuanzheShop++;
+//                }else {
+//                    checkbox_shop.setChecked(false);
+//                    isxuanzheShop--;
+//                }
                 if(isxuanzheShop>0){
                     checkbox_shopAll.setChecked(true);
                     tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
@@ -1098,7 +1107,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
-
+        if (!EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().register(this);
+        }
         orderCode = getArguments().getString(EXTRA_ORDER_CODE);
         codeList = getArguments().getStringArrayList(EXTRA_PACKAGE_CODE_LIST);
         isGroup = getArguments().getBoolean(EXTRA_ORDER_GROUP);
@@ -1281,7 +1292,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
-
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onOrderEvent(OrderButtonEvent event) {
+        Log.d("====","=11111=");
+        if(event.isUpData()){
+            getGoodList();
+        }
+    }
     /**
      * 订单详情接口调用
      */
@@ -1426,6 +1443,35 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         binding.actionBtns.btnImmediatelyPayment.setVisibility(View.GONE);
         binding.actionBtns.btnConfirmOrder.setVisibility(View.GONE);
         binding.actionBtns.btnBuyAgain.setVisibility(View.GONE);
+        switch (result.getOrderStatus()) {
+            case 1010:
+                binding.tvTips.setText("请及时付款");
+//                binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
+//                binding.actionBtns.btnImmediatelyPayment.setVisibility(View.VISIBLE);
+                break;
+            case 1050:
+                binding.tvTips.setText("订单已提交");
+                binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
+//                binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
+                break;
+            case 1060:
+                binding.tvTips.setText("等待揽件配送");
+                binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
+//                binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
+                break;
+            case 1999:
+                binding.tvTips.setText("感谢在沃尔玛购物，欢迎下次光临");
+                break;
+            case 9000:
+                binding.tvTips.setText("订单支付超时,已取消订单");
+//                binding.actionBtns.btnBuyAgain.setVisibility(View.VISIBLE);
+//                binding.actionBtns.btnDeleteOrder.setVisibility(View.VISIBLE);
+                break;
+            default:
+                binding.tvTips.setText("");
+                break;
+        }
+
         if(result.operations.canPay.display){//去支付
             binding.actionBtns.btnImmediatelyPayment.setVisibility(View.VISIBLE);
         }else {
@@ -1461,34 +1507,16 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }else {
             binding.actionBtns.btnZaiCiOpenInvoice.setVisibility(View.GONE);
         }
+        if(result.operations.canAfterSale.display){
+            binding.actionBtns.btnApplyAfterSales.setVisibility(View.VISIBLE);
+        }else {
+            binding.actionBtns.btnApplyAfterSales.setVisibility(View.GONE);
+        }
 
-        switch (result.getOrderStatus()) {
-            case 1010:
-                binding.tvTips.setText("请及时付款");
-                binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
-                binding.actionBtns.btnImmediatelyPayment.setVisibility(View.VISIBLE);
-                break;
-            case 1050:
-                binding.tvTips.setText("订单已提交");
-                binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
-                binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
-                break;
-            case 1060:
-                binding.tvTips.setText("等待揽件配送");
-                binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
-                binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
-                break;
-            case 1999:
-                binding.tvTips.setText("感谢在沃尔玛购物，欢迎下次光临");
-                break;
-            case 9000:
-                binding.tvTips.setText("订单支付超时,已取消订单");
-                binding.actionBtns.btnBuyAgain.setVisibility(View.VISIBLE);
-                binding.actionBtns.btnDeleteOrder.setVisibility(View.VISIBLE);
-                break;
-            default:
-                binding.tvTips.setText("");
-                break;
+        if(!TextUtils.isEmpty(result.getOrderReceiveDateStr())){
+            binding.viewOrderInfo.tvQRSHTime.setText(""+result.getOrderReceiveDateStr());
+        }else {
+            binding.viewOrderInfo.llQeshTime.setVisibility(View.GONE);
         }
         if (!TextUtils.isEmpty(result.getExpectArrivalStartTime())) {
             binding.viewDelivery.tvDeliveryTime.setText("预计送达时间：" + result.getExpectArrivalStartTime());
@@ -1522,7 +1550,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }else {
             binding.viewOrderInfo.llQeshTime.setVisibility(View.GONE);
         }
-
         OrderListBean.Orders ordersBean = ordersBeanList.get(0);
         orderId = result.getOrderCode();
 //        operateType = result.getProductOperateType().getOperateType();

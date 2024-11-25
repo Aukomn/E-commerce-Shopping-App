@@ -249,7 +249,8 @@ public class OrderListFragment extends BaseFragment {
 
             @Override
             public void goMakeInvoice(OrderListEntity item, int position) {
-                start(InvoicingNewFragment.newInstance(item.orderCode,""));
+                ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode,"1"));
+
             }
 
             @Override
@@ -287,8 +288,14 @@ public class OrderListFragment extends BaseFragment {
             }
 
             @Override
-            public void onLookInvoiceClick(OrderListEntity item) {
+            public void onLookInvoiceClick(OrderListEntity item) {//查看开票
                 ((SupportFragment) getParentFragment()).start(LookInvoiceFragment.newInstance(item.orderCode, ""));
+
+            }
+
+            @Override
+            public void onOpenInvoiceClick(OrderListEntity item) {//再次开票
+                ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode,"2"));
 
             }
 
@@ -405,6 +412,9 @@ public class OrderListFragment extends BaseFragment {
                 addCart();
             }
         });
+        for (int i=0;i<itemListDTOS.size();i++){
+            isxuanzheShop=+itemListDTOS.get(i).num;
+        }
         recyclerView_shop.setAdapter(new BaseRVAdapter(getActivity(),itemListDTOS) {
             @Override
             public int getLayoutId(int viewType) {
@@ -431,6 +441,7 @@ public class OrderListFragment extends BaseFragment {
                 switch (itemListDTOS.get(position2).status){//商品状态 1-正常，2-无货，3-库存紧张，4-失效
                     case 1:
                         itemListDTOS.get(position2).isCheckBox=true;
+                        checkbox_shop.setChecked(true);
                         tv_shopstatus.setVisibility(View.GONE);
                         break;
                     case 2:
@@ -446,14 +457,13 @@ public class OrderListFragment extends BaseFragment {
                         tv_shopstatus.setText("已失效");
                         break;
                 }
-                if(itemListDTOS.get(position2).isCheckBox){
-                    checkbox_shop.setChecked(true);
-                    isxuanzheShop++;
-                }else {
-                    checkbox_shop.setChecked(false);
-                    isxuanzheShop--;
-                }
-
+//                if(itemListDTOS.get(position2).isCheckBox){
+//                    checkbox_shop.setChecked(true);
+//                    isxuanzheShop++;
+//                }else {
+//                    checkbox_shop.setChecked(false);
+//                    isxuanzheShop--;
+//                }
                 if(isxuanzheShop>0){
                     checkbox_shopAll.setChecked(true);
                     tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
@@ -465,14 +475,15 @@ public class OrderListFragment extends BaseFragment {
                     @Override
                     public void onClick(View view) {
                         if(itemListDTOS.get(position2).isCheckBox){
-                            isxuanzheShop--;
+                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
                             checkbox_shop.setChecked(false);
                             itemListDTOS.get(position2).isCheckBox=false;
                         }else {
-                            isxuanzheShop++;
+                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
                             checkbox_shop.setChecked(true);
                             itemListDTOS.get(position2).isCheckBox=true;
                         }
+
                         if(isxuanzheShop>0){
                             checkbox_shopAll.setChecked(true);
                             tv_yixuanNum.setText("已选"+isxuanzheShop+"件");

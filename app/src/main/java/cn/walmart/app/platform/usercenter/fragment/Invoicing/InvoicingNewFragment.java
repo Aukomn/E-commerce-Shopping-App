@@ -16,6 +16,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.gyf.immersionbar.ImmersionBar;
 
+import org.greenrobot.eventbus.EventBus;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -24,6 +26,8 @@ import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.event.OrderButtonEvent;
+import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
@@ -148,7 +152,11 @@ public class InvoicingNewFragment extends BaseFragment {
                         return;
                     }
                 }
-                cimmitOpen();
+                if(mParam2.equals("1")){//申请开票
+                    cimmitOpen();
+                }else {//再次开票
+                    cimmitTwoOpen();
+                }
                 break;
         }
     }
@@ -177,6 +185,50 @@ public class InvoicingNewFragment extends BaseFragment {
                     if(result.isSuccessful()){
                         showToast("申请成功");
                         pop();
+                        updataEvent();
+                    } else {
+                        showToast(result.getMessage());
+                    }
+                }, throwable -> {
+                    DialogUtil.dismissLoadingDialog();
+
+                    Timber.e(throwable);
+
+                    ToastUtil.alert(getContext(), throwable.getMessage());
+                });
+
+    }
+    private void updataEvent(){
+        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, mParam1));
+        EventBus.getDefault().post(new OrderButtonEvent(true));
+
+    }
+    private void cimmitTwoOpen(){
+        Map<String, Object> option = new HashMap<>();
+        option.put("orderCode",mParam1);
+        option.put("invoiceType","1");
+        option.put("invoiceTitleType",invoiceTitleType);
+        if(invoiceTitleType==1){
+            option.put("invoiceTitleContent", et_SPRenName.getText().toString());
+            option.put("email", et_SPREmail.getText().toString());
+
+        }else {
+            option.put("invoiceTitleContent", et_QYName.getText().toString());
+            option.put("taxpayerIdentificationCode", et_NSRSbiehao.getText().toString());
+            option.put("email", SPREmail2.getText().toString());
+
+        }
+        showLoading();
+        RetrofitClient.getInstance().getNewApiService()
+                .requestInvoiceReopenNew(option)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    DialogUtil.dismissLoadingDialog();
+                    if(result.isSuccessful()){
+                        showToast("开票成功");
+                        pop();
+                        updataEvent();
                     } else {
                         showToast(result.getMessage());
                     }
