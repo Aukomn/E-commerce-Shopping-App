@@ -78,6 +78,7 @@ import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
 import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragment;
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.comment.fragment.AddToCommentFragment;
+import cn.walmart.app.order.comment.fragment.PlatformCommentFragment;
 import cn.walmart.app.order.map.DistributionFragment;
 import cn.walmart.app.order.myorder.NoScrollLayoutManager;
 import cn.walmart.app.order.myorder.bean.ExtFieldBean;
@@ -96,6 +97,8 @@ import cn.walmart.app.platform.cart.bean.PlusVipBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.ShareData;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
+import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingApplicationFragment;
+import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.platform.usercenter.fragment.OpenSuperVipFragment;
 import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.LogisticsTracePopup;
@@ -265,6 +268,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     LinearLayout ll_LookMoreShopList;
     @BindView(R.id.ll_peisongXQ)
     ConstraintLayout ll_peisongXQ;
+//    @BindView(R.id.recy_StoreView)
+//    RecyclerView recy_StoreView;
 
     private String shareCardUrl;//分享的卡片
 
@@ -387,7 +392,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             , R.id.btn_apply_refund, R.id.btn_apply_after_sales, R.id.btn_refund_detail, R.id.btn_immediately_rate, R.id.btn_add_rate, R.id.user_protocol,
             R.id.btn_delivery_check, R.id.btn_logistics_track, R.id.btn_confirm_order, R.id.ll_right, R.id.tv_order_code_copy, R.id.ll_right_sun, R.id.order_detail_phone_linear, R.id.order_detail_wecht_linear,
             R.id.order_detail_red_package_fragment, R.id.order_detail_red_package_close, R.id.fr_lucky, R.id.btn_sun_order, R.id.tv_more_details
-    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.ll_peisongXQ})
+    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.ll_peisongXQ,R.id.btn_OpenFP})
     void onClick(View view) {
         switch (view.getId()) {
 
@@ -630,8 +635,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 }
                 break;
-            case R.id.ll_peisongXQ:
+            case R.id.ll_peisongXQ://配送详情
                 start(DistributionFragment.newInstance(orderId));
+                break;
+            case R.id.btn_OpenFP://开发票
+                start(InvoicingNewFragment.newInstance(orderId,PaymentAmount+""));
                 break;
 
         }
@@ -1085,7 +1093,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .statusBarColor(R.color.color_f7f7f7)
                 .init();
     }
-
+    private BaseRVAdapter baseRVAdapter;
+    private List<OrderListBean.Orders>ordersList=new ArrayList<>();
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
@@ -1128,8 +1137,26 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         rv_logistics_track_item.setAdapter(mLogisticsStateAdapter);
         rv_logistics_track_tab.setAdapter(mPackageStateAdapter);
-
-
+//        NoScrollLayoutManager layoutManager2 = new NoScrollLayoutManager(getActivity());
+//        layoutManager2.setOrientation(LinearLayoutManager.VERTICAL);
+//        recy_StoreView.setLayoutManager(layoutManager2);
+//        baseRVAdapter= new BaseRVAdapter(getActivity(),ordersList) {
+//            @Override
+//            public int getLayoutId(int viewType) {
+//                return R.layout.recy_store_item_layout;
+//            }
+//
+//            @Override
+//            public void onBind(BaseViewHolder holder, int position) {
+//                RecyclerView tv_goods_list_New=holder.getView(R.id.tv_goods_list_New);
+//                tv_goods_list_New.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
+//                tv_goods_list_New.setAdapter(orderDetailItemAdapter);
+//                TextView tv_shop_New=holder.getTextView(R.id.tv_shop_New);
+//                tv_shop_New.setText(""+ordersList.get(position).getStoreName());
+//                orderDetailItemAdapter.setNewData(ordersList.get(position).getItems());
+//            }
+//        };
+//        recy_StoreView.setAdapter(baseRVAdapter);
         getGoodList();
         getShowPopup();
         lotteryThemeWrite();
@@ -1294,6 +1321,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //                        lyContactMerchant.setVisibility(View.VISIBLE);
 //                        contactMerchantLine.setVisibility(View.VISIBLE);
 //                    }
+//                    ordersList.clear();
+//                    ordersList.addAll(result.getOrders());
+//                    baseRVAdapter.notifyDataSetChanged();
                     bindData(result);
 
 //                    if (result.getOrders().get(0).getSoCommunityGroupon() != null) {
@@ -1381,7 +1411,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
      *
      * @param result 接口数据对象
      */
+    private double PaymentAmount;
     private void bindData(OrderListBean.Data result) {
+
         final BaseViewHolderExt helper = new BaseViewHolderExt(getRootView());
         final List<OrderListBean.Orders> ordersBeanList = result.getOrders();
 
@@ -1394,6 +1426,41 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         binding.actionBtns.btnImmediatelyPayment.setVisibility(View.GONE);
         binding.actionBtns.btnConfirmOrder.setVisibility(View.GONE);
         binding.actionBtns.btnBuyAgain.setVisibility(View.GONE);
+        if(result.operations.canPay.display){//去支付
+            binding.actionBtns.btnImmediatelyPayment.setVisibility(View.VISIBLE);
+        }else {
+            binding.actionBtns.btnImmediatelyPayment.setVisibility(View.GONE);
+        }
+        if(result.operations.canCancel.display){
+            binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
+        }else {
+            binding.actionBtns.btnCancelOrder.setVisibility(View.GONE);
+        }
+        if(result.operations.canDelete.display){
+            binding.actionBtns.btnDeleteOrder.setVisibility(View.VISIBLE);
+        }else {
+            binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
+        }
+        if(result.operations.canRecart.display){
+            binding.actionBtns.btnBuyAgain.setVisibility(View.VISIBLE);
+        }else {
+            binding.actionBtns.btnBuyAgain.setVisibility(View.GONE);
+        }
+        if(result.operations.canShowInvoice.display){//查看发票
+            binding.actionBtns.btnLookInvoice.setVisibility(View.VISIBLE);
+        }else {
+            binding.actionBtns.btnLookInvoice.setVisibility(View.GONE);
+        }
+        if(result.operations.canRequireInvoice.display){//开发票
+            binding.actionBtns.btnOpenFP.setVisibility(View.VISIBLE);
+        }else {
+            binding.actionBtns.btnOpenFP.setVisibility(View.GONE);
+        }
+        if(result.operations.canReorderInvoice.display){
+            binding.actionBtns.btnZaiCiOpenInvoice.setVisibility(View.VISIBLE);
+        }else {
+            binding.actionBtns.btnZaiCiOpenInvoice.setVisibility(View.GONE);
+        }
 
         switch (result.getOrderStatus()) {
             case 1010:
@@ -1522,7 +1589,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             tv_add_comment.setText(span6);
             tv_add_comment_new.setText(span6);
         }
-
+        PaymentAmount=result.getPaymentAmount();
         tv_pay_type.setText(result.getPaymentChannelStr());
         tv_invoice.setText(ordersBean.getInvoiceTitleContent() + "\n" + ordersBean.getTaxpayerIdentificationCode());
 
@@ -1850,8 +1917,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             ordersItems.setOrderSource(result.getOrderSource());
         }
         List<SoVerificationCodeBean> soVerificationCodeList = ordersBean.getSoVerificationCodeList();
-
-        int productItemNum=0;
         if (soVerificationCodeList != null && !soVerificationCodeList.isEmpty()) {
             for (OrderListBean.Items item : goodsBeanList) {
                 int getRefundedNumCount = 0;
@@ -1878,20 +1943,20 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
 
         //按钮
-        helper
-//                .setGone(R.id.btn_cancel_order, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_CANCEL))
-                .setGone(R.id.btn_sun_order, detailInfo.getOrders().get(0).getSoCommunityGroupon() != null && detailInfo.getOrders().get(0).getSoCommunityGroupon().getHermesId() != null)
-//                .setGone(R.id.btn_immediately_payment, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_PAY))
-//                .setGone(R.id.btn_delete_order, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_DELETE))
-                .setGone(R.id.btn_contract_service, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_CONTRACT_SERVICE))
-                .setGone(R.id.btn_apply_refund, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_APPLY_REFUND))
-                .setGone(R.id.btn_apply_after_sales, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_APPLY_AFTER_SALES))
-                .setGone(R.id.btn_refund_detail, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_AFTER_SALES_DETAIL))
-                .setGone(R.id.btn_immediately_rate, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_COMMENT))
-                .setGone(R.id.btn_add_rate, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_ADDITIONAL_COMMENT))
-                .setGone(R.id.btn_delivery_check, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_DELIVERY_QUERY))
-                //.setGone(R.id.btn_logistics_track, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_LOGISTICS))
-                .setGone(R.id.btn_confirm_order, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_CONFIRM));
+//        helper
+////                .setGone(R.id.btn_cancel_order, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_CANCEL))
+//                .setGone(R.id.btn_sun_order, detailInfo.getOrders().get(0).getSoCommunityGroupon() != null && detailInfo.getOrders().get(0).getSoCommunityGroupon().getHermesId() != null)
+////                .setGone(R.id.btn_immediately_payment, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_PAY))
+////                .setGone(R.id.btn_delete_order, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_DELETE))
+//                .setGone(R.id.btn_contract_service, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_CONTRACT_SERVICE))
+//                .setGone(R.id.btn_apply_refund, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_APPLY_REFUND))
+//                .setGone(R.id.btn_apply_after_sales, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_APPLY_AFTER_SALES))
+//                .setGone(R.id.btn_refund_detail, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_AFTER_SALES_DETAIL))
+//                .setGone(R.id.btn_immediately_rate, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_COMMENT))
+//                .setGone(R.id.btn_add_rate, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_ADDITIONAL_COMMENT))
+//                .setGone(R.id.btn_delivery_check, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_DELIVERY_QUERY))
+//                //.setGone(R.id.btn_logistics_track, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_LOGISTICS))
+//                .setGone(R.id.btn_confirm_order, ordersBean.isOperationEnable(OrderListBean.Orders.OPERATIONS_CONFIRM));
 
         //券商品不显示查询物流，隐藏收货人信息和配送费
         if (ordersBean.getItems() != null && !ordersBean.getItems().isEmpty()) {

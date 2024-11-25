@@ -1,0 +1,193 @@
+package cn.walmart.app.platform.usercenter.fragment.Invoicing;
+
+import android.os.Bundle;
+
+import androidx.fragment.app.Fragment;
+
+import android.text.TextUtils;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import com.gyf.immersionbar.ImmersionBar;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.ToastUtil;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.schedulers.Schedulers;
+import timber.log.Timber;
+
+/**
+ * A simple {@link Fragment} subclass.
+ * Use the {@link InvoicingNewFragment#newInstance} factory method to
+ * create an instance of this fragment.
+ */
+public class InvoicingNewFragment extends BaseFragment {
+
+    private static final String ARG_PARAM1 = "param1";
+    private static final String ARG_PARAM2 = "param2";
+
+    private String mParam1;
+    private String mParam2;
+    @BindView(R.id.tv_personal)
+    TextView tv_personal;
+    @BindView(R.id.tv_enterprise_unit)
+    TextView tv_enterprise_unit;
+    @BindView(R.id.ll_enterpriseView)
+    LinearLayout ll_enterpriseView;
+    @BindView(R.id.ll_personalView)
+    LinearLayout ll_personalView;
+    @BindView(R.id.et_SPRenName)
+    EditText et_SPRenName;
+    @BindView(R.id.et_SPREmail)
+    EditText et_SPREmail;
+    @BindView(R.id.et_QYName)
+    EditText et_QYName;
+    @BindView(R.id.et_NSRSbiehao)
+    EditText et_NSRSbiehao;
+    @BindView(R.id.SPREmail2)
+    EditText SPREmail2;
+    @BindView(R.id.commit_btn)
+    Button commit_btn;
+    private int invoiceTitleType=1;
+
+    public static InvoicingNewFragment newInstance(String param1, String param2) {
+        InvoicingNewFragment fragment = new InvoicingNewFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_PARAM1, param1);
+        args.putString(ARG_PARAM2, param2);
+        fragment.setArguments(args);
+        return fragment;
+    }
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_title_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_f5f5f5)
+                .init();
+    }
+    @Override
+    protected int getLayoutId() {
+        return R.layout.fragment_invoicing_new;
+    }
+
+
+    public void onLazyInitView(@Nullable Bundle savedInstanceState){
+        if (getArguments() != null) {
+            mParam1 = getArguments().getString(ARG_PARAM1);
+            mParam2 = getArguments().getString(ARG_PARAM2);
+        }
+        initView();
+    }
+
+    private void initView(){
+        tv_personal.setSelected(true);
+        tv_enterprise_unit.setSelected(false);
+        ll_personalView.setVisibility(View.VISIBLE);
+        ll_enterpriseView.setVisibility(View.GONE);
+    }
+    @OnClick({R.id.iv_goback,R.id.tv_personal,R.id.tv_enterprise_unit,R.id.commit_btn})
+    public void OnEvenView(View view){
+        switch (view.getId()){
+            case R.id.iv_goback:
+                pop();
+                break;
+            case R.id.tv_personal:
+                invoiceTitleType=1;
+                tv_personal.setSelected(true);
+                tv_enterprise_unit.setSelected(false);
+                ll_personalView.setVisibility(View.VISIBLE);
+                ll_enterpriseView.setVisibility(View.GONE);
+                break;
+            case R.id.tv_enterprise_unit:
+                invoiceTitleType=2;
+                tv_personal.setSelected(false);
+                tv_enterprise_unit.setSelected(true);
+                ll_personalView.setVisibility(View.GONE);
+                ll_enterpriseView.setVisibility(View.VISIBLE);
+                break;
+            case R.id.commit_btn:
+                if(invoiceTitleType==1){
+                    if(TextUtils.isEmpty( et_SPRenName.getText().toString())){
+                        showToast("请填写收票人姓名");
+                        return;
+                    }
+
+                    if (TextUtils.isEmpty(et_SPREmail.getText().toString()) || !StringUtil.isEmail(et_SPREmail.getText().toString())) {
+                        showToast("请确认邮箱是否输入正确");
+                        return;
+                    }
+
+                }else {
+                    if(TextUtils.isEmpty( et_QYName.getText().toString())){
+                        showToast("请填写您的企业名称");
+                        return;
+                    }
+                    if(TextUtils.isEmpty( et_NSRSbiehao.getText().toString())){
+                        showToast("请填写纳税人识别号");
+                        return;
+                    }
+                    if (TextUtils.isEmpty(SPREmail2.getText().toString()) || !StringUtil.isEmail(SPREmail2.getText().toString())) {
+                        showToast("请确认邮箱是否输入正确");
+                        return;
+                    }
+                }
+                cimmitOpen();
+                break;
+        }
+    }
+    private void cimmitOpen(){
+        Map<String, Object> option = new HashMap<>();
+        option.put("orderCode",mParam1);
+        option.put("invoiceType","1");
+        option.put("invoiceTitleType",invoiceTitleType);
+        if(invoiceTitleType==1){
+            option.put("invoiceTitleContent", et_SPRenName.getText().toString());
+            option.put("email", et_SPREmail.getText().toString());
+
+        }else {
+            option.put("invoiceTitleContent", et_QYName.getText().toString());
+            option.put("taxpayerIdentificationCode", et_NSRSbiehao.getText().toString());
+            option.put("email", SPREmail2.getText().toString());
+
+        }
+        showLoading();
+        RetrofitClient.getInstance().getNewApiService()
+                .requestBillingApplyNew(option)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    DialogUtil.dismissLoadingDialog();
+                    if(result.isSuccessful()){
+                        showToast("申请成功");
+                        pop();
+                    } else {
+                        showToast(result.getMessage());
+                    }
+                }, throwable -> {
+                    DialogUtil.dismissLoadingDialog();
+
+                    Timber.e(throwable);
+
+                    ToastUtil.alert(getContext(), throwable.getMessage());
+                });
+
+    }
+
+}
