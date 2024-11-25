@@ -32,6 +32,7 @@ import java.util.Objects;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
+import cn.walmart.app.address.AddressManager;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -45,6 +46,7 @@ import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.flutter.HyperFlutterActivity;
+import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.cart.fragment.CartFragment;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
@@ -166,16 +168,16 @@ public class MainFragment extends BaseFragment {
             longitude = latLng.longitude;
             latitude = latLng.latitude;
         }
-        if(!StringUtil.isEmpty(SysGlobal.getAreaCode())){
+        if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
             areaCode = SysGlobal.getAreaCode();
         }
         String positioner = ShareInfo.getInstance().getPositioner();
-        if (positioner == null ||positioner.isEmpty()){
+        if (positioner == null || positioner.isEmpty()) {
             positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPageWidget("zh_CN", "22", areaCode,latitude,longitude,positioner,null,null,null)
+                .getPageWidget("zh_CN", "22", areaCode, latitude, longitude, positioner, null, null, null)
                 //.getReleasePageFooter("2", "zh_CN", "0", "1", "3")
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
@@ -191,7 +193,7 @@ public class MainFragment extends BaseFragment {
                             if (mHomeFragment != null) {
                                 mHomeFragment.setSearchStyle(templateVariable);
                             }
-                        }else if ("nav-bottom".equals(widgets_type)){//底部导航
+                        } else if ("nav-bottom".equals(widgets_type)) {//底部导航
                             List<String> listOfStrings = templateVariable.getList();
                             List<TabWalmartBean> tabWalmartList = new ArrayList<>();
                             if (!listOfStrings.isEmpty()) {
@@ -261,6 +263,7 @@ public class MainFragment extends BaseFragment {
 
     /**
      * 设置底部导航对应fragment
+     *
      * @return
      */
     private Map<Integer, SupportFragment> getFragments() {
@@ -275,6 +278,7 @@ public class MainFragment extends BaseFragment {
 
     /**
      * 底部导航栏的监听
+     *
      * @return
      */
     private TabLayout.OnSimpleTabSelectListener getTabSelectListener() {
@@ -319,7 +323,13 @@ public class MainFragment extends BaseFragment {
      */
     private void startScanBuy(String mobile, String giftCardId) {
         FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_SGO);
-        engine.getNavigationChannel().setInitialRoute("/sgo/main?uid=0&mobile=" + mobile + "&token=token&gift=" + giftCardId + "&latitude=22.55552594&longitude=114.0333038");
+        LatLng latLng = ShareInfo.getInstance().getLatLng();
+        if (latLng == null) {
+            latLng = LocationAddressInfo.buildDefault().latLng;
+        }
+        engine.getNavigationChannel().setInitialRoute(
+                "/sgo/main?uid=" + giftCardId + "&mobile=" + mobile + "&token=token&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude
+        );
         engine.getDartExecutor()
                 .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("main"));
         Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_SGO).build(Objects.requireNonNull(getActivity()));
@@ -339,11 +349,13 @@ public class MainFragment extends BaseFragment {
 
     /**
      * 设置底部导航栏数据
+     *
      * @param listTab
      * @return
      */
     private String bigHomeIcon = "";
     private String scangoIcon = "";
+
     private ArrayList<TabEntity> getTabEntities(List<TabWalmartBean> listTab) {
         int[] selectedIcons = {R.mipmap.ic_tab_home_normal
                 , R.mipmap.ic_tab_category_active
@@ -357,7 +369,7 @@ public class MainFragment extends BaseFragment {
                 , R.mipmap.ic_tab_shop_cart_normal
                 , R.mipmap.ic_tab_mine_normal
         };
-        if (listTab == null || listTab.size() == 0){
+        if (listTab == null || listTab.size() == 0) {
             bigHomeIcon = "";
             scangoIcon = "";
         }
@@ -371,10 +383,10 @@ public class MainFragment extends BaseFragment {
 
             if (listTab != null && listTab.size() > 0 && listTab.size() >= tabTitles.length) {
                 TabWalmartBean tabVO = listTab.get(i);
-                if (i == 0){
+                if (i == 0) {
                     bigHomeIcon = tabVO.getSelectedIconPath();
                 }
-                if (tabVO.getText().equals("扫码购")){
+                if (tabVO.getText().equals("扫码购")) {
                     scangoIcon = tabVO.getSelectedIconPath();
                 }
                 tabEntity.setTitle(tabVO.getText());
@@ -388,24 +400,24 @@ public class MainFragment extends BaseFragment {
     }
 
     private void updateTabViewHolder(boolean holderVisible, int currPosition) {
-        if (holderVisible != isShowScrollTop){
+        if (holderVisible != isShowScrollTop) {
             holderVisible = isShowScrollTop;
         }
         final View homeTabLy = mTabLayout.getTabView(TAB_INDEX_HOME);
         if (homeTabLy == null) return;
         LinearLayout llTap = homeTabLy.findViewById(R.id.ll_tap);
         ImageView iv_holder = homeTabLy.findViewById(R.id.iv_holder);
-        if (currPosition == TAB_INDEX_HOME){
-            if (isShowScrollTop){
+        if (currPosition == TAB_INDEX_HOME) {
+            if (isShowScrollTop) {
                 if (!StringUtil.isEmpty(backTopIcon)) {
                     Glide.with(getContext()).load(backTopIcon).into(iv_holder);
-                }else {
+                } else {
                     Glide.with(getContext()).load(R.mipmap.ic_tab_home_scroll_top).into(iv_holder);
                 }
-            }else {
-                if (bigHomeIcon.isEmpty()){
+            } else {
+                if (bigHomeIcon.isEmpty()) {
                     Glide.with(getContext()).load(R.mipmap.ic_tab_home_active).into(iv_holder);
-                }else {
+                } else {
                     Glide.with(getContext()).load(bigHomeIcon).into(iv_holder);
                 }
             }
@@ -416,7 +428,7 @@ public class MainFragment extends BaseFragment {
                     mHomeFragment.rollBackTop();
                 }
             });
-        }else {
+        } else {
             llTap.setVisibility(View.VISIBLE);
             iv_holder.setVisibility(View.GONE);
         }
@@ -427,9 +439,9 @@ public class MainFragment extends BaseFragment {
         ImageView ivHolderCur = curTabLy.findViewById(R.id.iv_holder);
         llTapCur.setVisibility(View.GONE);
         ivHolderCur.setVisibility(View.VISIBLE);
-        if (scangoIcon.isEmpty()){
+        if (scangoIcon.isEmpty()) {
             Glide.with(getContext()).load(R.mipmap.ic_tab_membership).into(ivHolderCur);
-        }else {
+        } else {
             Glide.with(getContext()).load(scangoIcon).into(ivHolderCur);
         }
 
