@@ -16,6 +16,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -31,8 +32,12 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.MultipleItemRvAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 import com.kk.taurus.playerbase.assist.InterEvent;
+
+import org.greenrobot.eventbus.EventBus;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.event.TabSelectEvent;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllKindsTabAdapter;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.ActiveColorBean;
@@ -207,7 +212,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
         //内容rv
         final RecyclerView mGoodsRV = helper.getView(R.id.rv_recommendation_goods);
-
+        mGoodsRV.setVisibility(View.GONE);
         if(cmsTabHomeAdapter == null){
             cmsTabHomeAdapter = new CmsTabHomeAdapter(mFragment);
             mGoodsRV.setAdapter(cmsTabHomeAdapter);
@@ -352,7 +357,21 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             ThreeColumnsTitle threeColumnsTitle = allCate.get(i);
             refreshThreeColumns(threeColumnsTitle);
             mAllKindsAdapter.notifyDataSetChanged();
+            long moduleId = tabs.get(i).getModules().get(0).getId();
+            LogUtils.d(TAG,"moduleId=="+moduleId);
+            EventBus.getDefault().post(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,String.valueOf(moduleId)));
         });
+
+        ScrollView scrollView = helper.getView(R.id.scroll_view);
+        scrollView.getViewTreeObserver().addOnScrollChangedListener(() -> {
+            if (scrollView.getScrollY() > 0) {
+                // 这里表示已经向上滑动了，可根据需求做置顶相关逻辑，比如让某个重要控件始终显示在顶部可视区域
+                scrollView.scrollTo(0, 0); // 直接将滚动位置设置为顶部（简单的置顶效果实现方式）
+            }
+        });
+//        long moduleId = tabs.get(0).getModules().get(0).getId();
+//        LogUtils.d(TAG,"moduleId=="+moduleId);
+//        EventBus.getDefault().post(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,String.valueOf(moduleId)));
     }
 
     //  首页 tab标签 adapter
@@ -448,6 +467,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 if (cate.getTitle().equals(title)) {
                     cmsHomeAdapter.setDefaultTab(i);
                     cateInfo.setCheck(true);
+                    long moduleId = tabs.get(i).getModules().get(0).getId();
+                    LogUtils.d(TAG,"moduleId=="+moduleId);
+                    EventBus.getDefault().post(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,String.valueOf(moduleId)));
                     switch (tabStyle) {
                         case 0:
                             WidgetsSkipHelper widgetsSkipHelper = new WidgetsSkipHelper(mFragment);
