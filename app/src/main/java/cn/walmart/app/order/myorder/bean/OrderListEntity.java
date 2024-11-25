@@ -58,6 +58,8 @@ public class OrderListEntity implements Serializable {
         public OperationDTO canUpdateAddress;
         public OperationDTO canCancel;
         public OperationDTO canRequireInvoice;
+        public OperationDTO canReorderInvoice;
+
 
     }
 

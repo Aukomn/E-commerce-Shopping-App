@@ -44,6 +44,7 @@ import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
+import cn.walmart.app.address.AddressManager;
 import cn.walmart.app.address.bean.AddressInfo;
 import cn.walmart.app.address.bean.AutoAddressBean;
 import cn.walmart.app.address.bean.CityBean;
@@ -696,13 +697,10 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                     .subscribe(result -> {
                         //判断是否选择了默认地址
                         if (cb_item_choice.isChecked()) {
-                            setDefaultSelectAddress(mAddressInfo.receiverId + "", info);
+                            setDefaultSelectAddress(mAddressInfo.receiverId + "", info, null);
                         } else {
                             hideLoading();
-                            final Bundle bundle = new Bundle();
-                            bundle.putParcelable(EDIT_ADDRESS_INFO, info);
-                            setFragmentResult(Activity.RESULT_OK, bundle);
-                            pop();
+                            popResult(info);
                         }
                     }, throwable -> {
                         hideLoading();
@@ -743,12 +741,18 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         }
     }
 
-    private void setAddressLocation(AddressInfo info) {
+    private void setAddressLocation(AddressInfo info, AddressManager.GetPositionerListener getPositionerListener) {
         CurrentAddressInfo currentAddressInfo = new CurrentAddressInfo();
         currentAddressInfo.deliveryAddressInfo = info;
         if (isSaveLocation) {
-            ShareInfo.getInstance().setCurrentAddressInfo(currentAddressInfo);
-            LocationManager.getInstance().callAddressChange();
+            if (getPositionerListener != null) {
+                showLoading();
+            }
+            AddressManager.getInstance().callAddressChange(bindUntilEvent(FragmentEvent.DESTROY_VIEW), null, currentAddressInfo, getPositionerListener);
+        } else {
+            if (getPositionerListener != null) {
+                getPositionerListener.getPositionerSuccess();
+            }
         }
     }
 
@@ -757,18 +761,26 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         options.put("userName", info.userName);
         options.put("sex", sexInt);
         //options.put("selectCity",cities);
-        options.put("regionCode", autoAddressBean.getAdCode());
-        options.put("regionName", autoAddressBean.getAdName());
-        options.put("provinceName", autoAddressBean.getProvinceName());
-        options.put("provinceCode", autoAddressBean.getProvinceCode());
+        info.regionCode = autoAddressBean.getAdCode();
+        options.put("regionCode", info.regionCode);
+        info.regionName = autoAddressBean.getAdName();
+        options.put("regionName", info.regionName);
+        info.provinceName = autoAddressBean.getProvinceName();
+        options.put("provinceName", info.provinceName);
+        info.provinceCode = autoAddressBean.getProvinceCode();
+        options.put("provinceCode", info.provinceCode);
         options.put("mobile", RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
         options.put("latitude", info.latitude);
         options.put("longitude", info.longitude);
-        options.put("isDefault", cb_item_choice.isChecked() ? 1 : 0);
+        info.isDefault = cb_item_choice.isChecked() ? 1 : 0;
+        options.put("isDefault", info.isDefault);
         options.put("detailAddress", info.detailAddress);
-        options.put("cityName", autoAddressBean.getCityName());
-        options.put("cityCode", autoAddressBean.getCityCode());
-        options.put("addressLabel", StringUtil.isEmpty(labelLocation) ? "" : labelLocation);
+        info.cityName = autoAddressBean.getCityName();
+        options.put("cityName", info.cityName);
+        info.cityCode = autoAddressBean.getCityCode();
+        options.put("cityCode", info.cityCode);
+        info.addressLabel = StringUtil.isEmpty(labelLocation) ? "" : labelLocation;
+        options.put("addressLabel", info.addressLabel);
 
         RetrofitClient.getInstance().getNewApiService()
                 /*.addAddressForm(info.userName, info.mobile, info.detailAddress,
@@ -783,15 +795,26 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                 .subscribe(result -> {
                     //判断是否选择了默认地址
                     info.receiverId = result != null ? result.getData() : 0;
-                    setAddressLocation(info);
+                    AddressManager.GetPositionerListener getPositionerListener = new AddressManager.GetPositionerListener() {
+                        @Override
+                        public void getPositionerSuccess() {
+                            hideLoading();
+                            popResult(info);
+                        }
+
+                        @Override
+                        public void getPositionerFail(String failMsg) {
+                            hideLoading();
+                            showToast("更换地址失败，请稍后再试");
+                            popResult(info);
+                        }
+                    };
+
                     if (cb_item_choice.isChecked()) {
-                        setDefaultSelectAddress(info.receiverId + "", info);
+                        setDefaultSelectAddress(info.receiverId + "", info, getPositionerListener);
                     } else {
                         hideLoading();
-                        final Bundle bundle = new Bundle();
-                        bundle.putParcelable(EDIT_ADDRESS_INFO, info);
-                        setFragmentResult(Activity.RESULT_OK, bundle);
-                        pop();
+                        setAddressLocation(info, getPositionerListener);
                     }
                 }, throwable -> {
                     hideLoading();
@@ -802,7 +825,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
     /**
      * 设置默认选择地址
      */
-    private void setDefaultSelectAddress(String receiverId, AddressInfo info) {
+    private void setDefaultSelectAddress(String receiverId, AddressInfo info, AddressManager.GetPositionerListener getPositionerListener) {
         RetrofitClient.getInstance().getNewApiService()
                 .setDefaultdress(receiverId)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
@@ -810,14 +833,18 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result1 -> {
                     hideLoading();
-                    final Bundle bundle = new Bundle();
-                    bundle.putParcelable(EDIT_ADDRESS_INFO, info);
-                    setFragmentResult(Activity.RESULT_OK, bundle);
-                    pop();
+                    setAddressLocation(info, getPositionerListener);
                 }, throwable -> {
                     hideLoading();
                     Timber.e(throwable, throwable.getMessage());
                 });
+    }
+
+    private void popResult(AddressInfo info) {
+        final Bundle bundle = new Bundle();
+        bundle.putParcelable(EDIT_ADDRESS_INFO, info);
+        setFragmentResult(Activity.RESULT_OK, bundle);
+        pop();
     }
 
     @Override

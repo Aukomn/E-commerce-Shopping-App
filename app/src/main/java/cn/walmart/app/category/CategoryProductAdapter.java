@@ -77,7 +77,6 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 shoppingListener.onClick(item, holder.getLayoutPosition());
             }
         });
-
     }
 
     /**

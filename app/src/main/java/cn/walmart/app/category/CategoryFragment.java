@@ -26,6 +26,7 @@ import java.util.Objects;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
@@ -103,11 +104,9 @@ public class CategoryFragment extends BaseFragment {
         // 急速達
         binding.btnVeryFastAccess.setOnClickListener(v -> {
             if (binding.btnVeryFastAccess.isChecked()) {
-                //TODO
-                params.setPositioner("" + "-1");
+                params.setPositioner(ShareInfo.getInstance().getPositioner() + "-1");
             } else {
-                //TODO
-                params.setPositioner("" + "-0");
+                params.setPositioner(ShareInfo.getInstance().getPositioner() + "-0");
             }
 
             params.firstPage();
@@ -280,14 +279,16 @@ public class CategoryFragment extends BaseFragment {
     private void setProductList() {
         binding.rvProduct.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvProduct.setAdapter(productAdapter);
-        productAdapter.setOnAddShoppingListener((item, position) -> {
-            //TODO加入购物车
-        });
+
+        productAdapter.setOnAddShoppingListener((item, position)
+                -> mViewModel.addCart(CategoryFragment.this, String.valueOf(item.mpId), 1));
+
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
             // 进入商品详情
             long mpId = Objects.requireNonNull(productAdapter.getItem(i)).mpId;
             start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
         });
+
         binding.refreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {

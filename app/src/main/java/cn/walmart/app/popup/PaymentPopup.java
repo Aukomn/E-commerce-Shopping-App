@@ -312,7 +312,7 @@ public class PaymentPopup extends BasePopupWindow {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     DialogUtil.dismissYJGLoadingDialog();
-                    Log.v("=======",PaymentChannelVO.TYPE_ALI_PAY+"result=="+choiceOuterAppId);
+                    Log.v("=======",PaymentChannelVO.TYPE_ALI_PAY+"===result=="+choiceOuterAppId);
                     if(PaymentChannelVO.TYPE_ALI_PAY.equals(choiceOuterAppId) ||PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterAppId)){
                         PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result,getContext(), false);
                     } else if (PaymentChannelVO.TYPE_DD_YL_YSF.equals(choiceOuterAppId)) {
@@ -321,11 +321,12 @@ public class PaymentPopup extends BasePopupWindow {
                         JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
                         String od = paymentMessageJSON.getString("mweb_url");
                         String respReserved = paymentMessageJSON.getString("respReserved");
+                        Log.d("=====respReserved==",respReserved);
                         if (AppUtil.isUnionPayInstalled(getContext())) {
                             //webView.loadUrl(od);
                             checkoutYSFOrderPay(respReserved);
                         } else {
-                            ToastUtil.alert(getContext(),"请先安装云闪付APP");
+                            mFragment.showToast("请先安装云闪付APP");
 
                             //start(H5WebPaymentFragment.getInstance(od));
                         }
@@ -462,15 +463,12 @@ public class PaymentPopup extends BasePopupWindow {
 
     public void payZSP(String sdkInfo){
         ZSP_Param param = new ZSP_Param(sdkInfo);
-
         param.setBackgroundColor(Color.WHITE); // 暂不支持透明色
         param.isAutoClose(); // 默认自动关闭
         param.setShowTime(10000L); // web页面显示时间
         param.setPro(true); // 是否生产环境
         param.setNeedPage(false); // 是否需要web页面
         param.setSdkInfo(sdkInfo); // 后端获取的信息
-
-
         ZSPPayApi.INSTANCE.startPay(getContext(), param, new IPayListener() {
             @Override
             public void onPageOpen() {
