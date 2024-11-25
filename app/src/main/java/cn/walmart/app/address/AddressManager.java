@@ -196,6 +196,7 @@ public class AddressManager {
                         }
                         ShareInfo info = ShareInfo.getInstance();
                         info.setPositioner(positioner);
+                        info.setStoreIdTypeList(storeIdTypeList);
                         if (getPositionerListener != null) {
                             getPositionerListener.getPositionerSuccess();
                         }

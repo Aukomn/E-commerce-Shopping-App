@@ -12,6 +12,7 @@ import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.platform.cate.bena.CategoryIdBean;
+import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -95,6 +96,8 @@ public class ShareInfo {
 
     private List<CategoryIdBean> categoryIdBeanList;
 
+    private List<StoreIdTypeBean> storeIdTypeList;
+
     private String positioner;
 
     public void setPositioner(String positioner) {
@@ -103,6 +106,15 @@ public class ShareInfo {
 
     public String getPositioner() {
         return positioner;
+    }
+    
+    /** 店铺配送方式 */
+    public List<StoreIdTypeBean> getStoreIdTypeList() {
+        return storeIdTypeList;
+    }
+
+    public void setStoreIdTypeList(List<StoreIdTypeBean> storeIdTypeList) {
+        this.storeIdTypeList = storeIdTypeList;
     }
 
     /** 获取当前店铺ids */
