@@ -199,7 +199,19 @@
                     android:paddingRight="4dp"
                     tools:text="九江市"
                     android:textColor="@color/color_white"
-                    android:textSize="@dimen/sp_14" />
+                    android:textSize="@dimen/sp_16" />
+                <TextView
+                    android:id="@+id/tvDeliveryTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:paddingVertical="@dimen/dp_1"
+                    android:paddingHorizontal="@dimen/dp_4"
+                    android:background="@drawable/shape_fff_r4_a2"
+                    android:visibility="gone"
+                    tools:text="九江市"
+                    android:textColor="@color/color_white"
+                    android:textSize="@dimen/sp_10" />
 
                 <ImageView
                     android:id="@+id/iv_down_icon_style_A"

@@ -72,7 +72,6 @@
         android:id="@+id/overall_choice_screen"
         layout="@layout/choice_screen" />
 
-
     <com.scwang.smartrefresh.layout.SmartRefreshLayout
         android:id="@+id/ly_pull_refresh"
         android:layout_width="match_parent"
@@ -98,36 +97,8 @@
                 tools:itemCount="1"
                 tools:listitem="@layout/item_category_product" />
 
-            <TextView
-                android:id="@+id/tv_recommend_title"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="@color/color_e3e5e6"
-                android:gravity="center"
-                android:text="猜你喜欢"
-                android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_14"
-                android:visibility="gone"
-                tools:visibility="visible" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_recommend"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="@dimen/dp_4"
-                android:layout_marginRight="@dimen/dp_4"
-                android:overScrollMode="never"
-                android:scrollbars="none"
-                android:visibility="gone"
-                tools:itemCount="1"
-                tools:listitem="@layout/item_category_product"
-                tools:visibility="visible" />
-
-
         </LinearLayout>
 
-
     </com.scwang.smartrefresh.layout.SmartRefreshLayout>
-
 
 </LinearLayout>

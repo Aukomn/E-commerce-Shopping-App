@@ -117,10 +117,6 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
     @BindView(R.id.recyclerView)
     RecyclerView recyclerView;
 
-    @BindView(R.id.tv_recommend_title)
-    TextView tv_recommend_title;
-    @BindView(R.id.rv_recommend)
-    RecyclerView rv_recommend;
     @BindView(R.id.ly_pull_refresh)
     SmartRefreshLayout refreshLayout;
 
@@ -175,12 +171,12 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
     private String storeId;
     private boolean isJinXuan;
 
-    private CategoryProductAdapter mAdapter = new CategoryProductAdapter(new ArrayList<>());
-    private CategoryProductAdapter recommendedAdapter = new CategoryProductAdapter(new ArrayList<>());
+    private SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
 
     private SearchViewModel viewModel;
     private GoodsDetailsViewModel detailsViewModel;
     private CategoryProductReq params = new CategoryProductReq();
+    private boolean searchMode = true;//搜索模式，见底后转为，推荐模式
 
     public static SearchAllFragment newInstance(String keyword) {
         return newInstance("", keyword);
@@ -231,6 +227,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
         isGlobal = getArguments().getBoolean(EXTRA_ISGLOBAL);
         isJinXuan = getArguments().getBoolean(EXTRA_ISJINXUAN);
         storeId = getArguments().getString(STOREID);
+        searchMode = true;
         params.firstPage();
         params.setKeyword(mKeyword);
     }
@@ -266,41 +263,52 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                 break;
             case R.id.tv_delivery:
                 //极速达
-                updateTab(0);
-                params.setDeliveryCode(1);
+                if (params.getDeliveryCode() != 1) {
+                    params.setDeliveryCode(1);
+                } else {
+                    params.setDeliveryCode(0);
+                }
+                setSearchMode();
                 params.firstPage();
                 search(true);
+                refreshTabStatus();
                 break;
             case R.id.tv_sale_num:
                 //销量
-                updateTab(1);
-                params.setSortBy(SortType.ASC);
-                params.setField(FieldType.SALE_NUM);
+                if (params.getField().equals(FieldType.SALE_NUM)) {
+                    params.setField(FieldType.PRICE);
+                    params.setSortBy(SortType.DEFAULT);
+                } else {
+                    params.setSortBy(SortType.ASC);
+                    params.setField(FieldType.SALE_NUM);
+                }
 //                params.setSortType(15);
+                setSearchMode();
                 params.firstPage();
                 search(true);
+                refreshTabStatus();
                 break;
 //            case R.id.iv_cart:
 //                ((SupportFragment) getParentFragment()).start(CartContainerFragment.newInstance());
 //                break;
             case R.id.ll_price:
                 //价格
-                updateTab(2);
                 CategoryPopup.showPriceSort(requireContext(), sort_container, (type, low, high) -> {
                     cb_price.setSelected(false);
                     if (low != 0 || high != 0) {
                         params.setPriceRange(low + "," + high);
                     }
+                    setSearchMode();
                     params.firstPage();
                     params.setSortBy(type);
                     params.setField(FieldType.PRICE);
                     //  params.setSortType(type);
                     search(true);
+                    refreshTabStatus();
                 });
                 break;
             case R.id.screen_container:
                 //筛选
-                updateTab(3);
                 CategoryPopup.showFilter(requireContext(), sort_container, filterList, (item, position) -> {
                     for (int i = 0; i < filterList.size(); i++) {
                         if (position > 0) {
@@ -309,6 +317,11 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                             filterList.get(i).isSelected = false;
                         }
                     }
+                    setSearchMode();
+                    params.firstPage();
+                    params.setDeliveryCode(filterList.get(position).deliveryCode);
+                    search(true);
+                    refreshTabStatus();
                 });
 //                new XPopup.Builder(getContext())
 //                        .popupPosition(PopupPosition.Right)//右边
@@ -321,36 +334,42 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
         }
     }
 
+    private void refreshTabStatus() {
+        switch (params.getDeliveryCode()) {
+            case 1:
+                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                break;
+            default:
+                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+        }
+        switch (params.getField()) {
+            case FieldType.SALE_NUM:
+                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                break;
+            default:
+                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                switch (params.getSortBy()) {
+                    case SortType.DEFAULT:
+                        tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                        break;
+                    case SortType.ASC:
+                        tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                        break;
+                    case SortType.DEC:
+                        tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                        break;
+                }
+        }
+
+    }
+
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
 //        updateCartCount();
 //        getShopcarInfo();
     }
-
-    private void updateTab(int index) {
-        switch (index) {
-            case 0:
-                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                break;
-            case 1:
-                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                cb_price.setSelected(true);
-                break;
-            case 2:
-                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                break;
-            case 3:
-                break;
-        }
-    }
-
 
     /**
      * 更新购物车数量
@@ -400,18 +419,6 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
             detailsViewModel.addCart(SearchAllFragment.this, params);
         });
 
-        rv_recommend.setLayoutManager(new LinearLayoutManager(requireContext()));
-        rv_recommend.setAdapter(recommendedAdapter);
-        recommendedAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
-            long id = Objects.requireNonNull(mAdapter.getItem(i)).mpId;
-            start(GoodsDetailFragment.newInstance(String.valueOf(id)));
-        });
-        recommendedAdapter.setOnAddShoppingListener((item, position) -> {
-            AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
-            AddCartReq params = AddCartReq.getParams();
-            params.detail = req;
-            detailsViewModel.addCart(SearchAllFragment.this, params);
-        });
         refreshLayout.setOnRefreshLoadMoreListener(this);
 
         //监听滑动的距离，判断"滑动到顶部"的按钮是否显示
@@ -449,7 +456,6 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
         });
 
         search(true);
-        getRecommendedData();
         detailsViewModel.getCartCount(this);
         viewModel.getFilter(SearchAllFragment.this);
 
@@ -460,17 +466,23 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                 } else {
                     mAdapter.addData(data);
                 }
-//                if (data.size() < 10) {
-//                    refreshLayout.finishLoadMoreWithNoMoreData();
-//                }
+                if (data.size() < 10) {
+                    setRecommendMode();
+                    params.firstPage();
+                    // search数据到底了，开始推荐
+                    getRecommendedData();
+                }
             }
         });
 
         viewModel.recommendedData.observe(getViewLifecycleOwner(), data -> {
             if (!ObjectUtils.isEmpty(data)) {
-                tv_recommend_title.setVisibility(View.VISIBLE);
-                rv_recommend.setVisibility(View.VISIBLE);
-                recommendedAdapter.setNewData(data);
+                if (params.getPageNum() == 1) {
+                    CategoryProductEntity entity = new CategoryProductEntity();
+                    entity.mpName = "猜你喜欢";
+                    mAdapter.addData(entity);
+                }
+                mAdapter.addData(data);
             }
         });
 
@@ -808,9 +820,19 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
      */
     @Override
     public void onRefresh(@NonNull @NotNull RefreshLayout refreshLayout) {
+        setSearchMode();
         params.firstPage();
         search(false);
         refreshLayout.finishRefresh();
+    }
+
+    private void setSearchMode() {
+        searchMode = true;
+        viewModel.recommendedData.setValue(new ArrayList<>());
+    }
+
+    private void setRecommendMode() {
+        searchMode = false;
     }
 
     /**
@@ -819,7 +841,11 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
     @Override
     public void onLoadMore(@NonNull @NotNull RefreshLayout refreshLayout) {
         params.nextPage();
-        search(false);
+        if (searchMode) {
+            search(false);
+        } else {
+            getRecommendedData();
+        }
         refreshLayout.finishLoadMore();
     }
 

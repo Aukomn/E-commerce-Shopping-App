@@ -111,6 +111,8 @@ public class WalmartCheckoutBean implements Parcelable {
 
     private StoreInfo storeInfo;
 
+    private int hasNotSupportReturnPolicy;
+
     protected WalmartCheckoutBean(Parcel in) {
         userId = in.readLong();
         cashier = in.readString();
@@ -150,6 +152,7 @@ public class WalmartCheckoutBean implements Parcelable {
         commissionAmount = in.readInt();
         giftCardAmount = in.readInt();
         pickupCardAmount = in.readInt();
+        hasNotSupportReturnPolicy = in.readInt();
         businessType = in.readInt();
         activityPlatform = in.readInt();
         giftCardCode = in.readString();
@@ -626,6 +629,13 @@ public class WalmartCheckoutBean implements Parcelable {
         return pickupCardAmount;
     }
 
+    public void setHasNotSupportReturnPolicy(int hasNotSupportReturnPolicy) {
+        this.hasNotSupportReturnPolicy = hasNotSupportReturnPolicy;
+    }
+    public int getHasNotSupportReturnPolicy() {
+        return hasNotSupportReturnPolicy;
+    }
+
     public void setBusinessType(int businessType) {
         this.businessType = businessType;
     }
@@ -916,6 +926,7 @@ public class WalmartCheckoutBean implements Parcelable {
         parcel.writeInt(commissionAmount);
         parcel.writeInt(giftCardAmount);
         parcel.writeInt(pickupCardAmount);
+        parcel.writeInt(hasNotSupportReturnPolicy);
         parcel.writeInt(businessType);
         parcel.writeInt(activityPlatform);
         parcel.writeString(giftCardCode);

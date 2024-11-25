@@ -11,89 +11,178 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
+import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.HyperBaseViewModel;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
+import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
+import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
+import timber.log.Timber;
 
 public class GoodsDetailViewModel extends HyperBaseViewModel {
 
-    public final MutableLiveData<List<GoodsBannerBean>> bannerList = new MutableLiveData<>();
     public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
+    public final MutableLiveData<List<GoodsBannerBean>> bannerList = new MutableLiveData<>();
+    public final MutableLiveData<MerchantProductBean.ProductVODTO> productVO = new MutableLiveData<>();
+    public final MutableLiveData<MerchantProductBean.ProductInfoVODTO> productInfoVO = new MutableLiveData<>();
+    public final MutableLiveData<List<MerchantProductBean.SuperscriptVO>> superscriptVO = new MutableLiveData<>();
+    public final MutableLiveData<List<ShopCommentBean.DataBean.MpcListBean.ListObjBean>> reviewsList = new MutableLiveData<>();
+    public final MutableLiveData<List<EvaluateTag>> statisticsList = new MutableLiveData<>();
     public final MutableLiveData<List<String>> goodsFeature = new MutableLiveData<>();
 
-    public void getProductDetails(String productId) {
+    public void fetchProductInfo(String productId) {
+        showLoading();
+        Disposable subscribe = Observable
+                .zip(getProductDetails(productId), getProductsTagList(Long.parseLong(productId)), getCommonList(productId), getStatistics(productId), getCartCount(), (item1, item2, item3, item4, item5)
+                        -> new Quintuple<>(item1.getData(), item2.getData(), item3.getData(), item4.getData(), item5.getData()))
+                .flatMap(it -> getProductsPrice(it.getFirst().productVO.id)
+                        .flatMap(priceItem -> {
+                            if (priceItem.isSuccess() && !ObjectUtils.isEmpty(priceItem.getData())) {
+                                List<CategoryProductsPriceEntity> productsPrice = priceItem.getData();
+                                for (CategoryProductsPriceEntity priceEntity : productsPrice) {
+                                    if (Objects.equals(it.getFirst().productVO.id, priceEntity.mpId)) {
+                                        it.getFirst().productVO.price = priceEntity.salePriceWithTax;
+                                        it.getFirst().productVO.marketPrice = priceEntity.marketPrice;
+                                        it.getFirst().productVO.minPrice = priceEntity.livePrice;
+                                        it.getFirst().productVO.stockNum = priceEntity.stockNum;
+                                    }
+                                }
+                                return Observable.just(it);
+                            }
+                            return Observable.error(new RuntimeException("结果返回异常"));
+                        })
+                )
+                .subscribe(
+                        result -> {
+                            bannerList.setValue(mappingBanner(result.getFirst()));
+                            productInfoVO.setValue(result.getFirst().productInfoVO);
+                            productVO.setValue(result.getFirst().productVO);
+                            superscriptVO.setValue(result.getFirst().superscriptVO);
+                            reviewsList.setValue(result.getThird());
+                            statisticsList.setValue(result.getFourth());
+                            goodsFeature.setValue(mappingFeature(result.getFirst()));
+                            cartCount.setValue(result.getFifth());
+                            dismissLoading();
+                        }, throwable -> {
+                            Timber.e(throwable);
+                            showToast(throwable.getMessage());
+                            dismissLoading();
+                        }
+                );
+    }
+
+    private Observable<BaseReq<MerchantProductBean>> getProductDetails(String productId) {
         Map<String, Object> params = new HashMap<>();
         params.put("mpId", productId);
         params.put("type", "1,2,3,4,5,6,7,8");
-        showLoading();
-        Disposable subscribe = RetrofitClient.getInstance()
+        return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductDetails(params)
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        if (!ObjectUtils.isEmpty(result.getData().merchantProdMediaList)) {
-                            List<GoodsBannerBean> list = new ArrayList<>();
-                            for (int i = 0; i < result.getData().merchantProdMediaList.size(); i++) {
-                                GoodsBannerBean bannerBean = new GoodsBannerBean();
-                                bannerBean.id = result.getData().merchantProdMediaList.get(i).itemId;
-                                bannerBean.pictureUrl = result.getData().merchantProdMediaList.get(i).pictureUrl;
-                                bannerBean.type = result.getData().merchantProdMediaList.get(i).type;
-                                bannerBean.sortValue = result.getData().merchantProdMediaList.get(i).sortValue;
-                                bannerBean.videoUrl = result.getData().merchantProdMediaList.get(i).videoUrl;
-                                bannerBean.merchantProductId = result.getData().merchantProdMediaList.get(i).merchantProdId;
-                                bannerBean.isMainPicture = result.getData().merchantProdMediaList.get(i).isMainPicture;
-                                bannerBean.clientType = result.getData().merchantProdMediaList.get(i).clientType;
-                                bannerBean.isVideo = !TextUtils.isEmpty(result.getData().merchantProdMediaList.get(i).videoUrl);
-                                list.add(bannerBean);
-                            }
-                            bannerList.setValue(list);
-                        }
-                        if (!ObjectUtils.isEmpty(result.getData().describeList)) {
-                            List<String> list = new ArrayList<>();
-                            for (int i = 0; i < result.getData().describeList.size(); i++) {
-                                if (result.getData().describeList.get(i).content != null) {
-                                    list.add(result.getData().describeList.get(i).content);
-                                }
-                            }
-                            goodsFeature.setValue(list);
-                        }
+                .subscribeOn(Schedulers.io()).flatMap(it -> {
+                    if (it.isSuccess()) {
+                        return Observable.just(it);
                     }
-                }, throwable -> {
-                    showToast(throwable.getMessage());
-                }, this::dismissLoading);
+                    return Observable.error(new RuntimeException(it.getMessage()));
+                });
     }
 
+    private Observable<BaseReq<Object>> getProductsTagList(long id) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("ids", id);
+        params.put("applicableDeliveryType", 2);
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getProductTagList(params)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io()).flatMap(it -> {
+                    if (it.isSuccess()) {
+                        return Observable.just(it);
+                    }
+                    return Observable.error(new RuntimeException(it.getMessage()));
+                });
+    }
 
-    public void getCartCount() {
+    private Observable<BaseReq<List<CategoryProductsPriceEntity>>> getProductsPrice(long id) {
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getProductPrice(String.valueOf(id), ShareInfo.getInstance().getAreaCode())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io()).flatMap(it -> {
+                    if (it.isSuccess()) {
+                        return Observable.just(it);
+                    }
+                    return Observable.error(new RuntimeException(it.getMessage()));
+                });
+    }
+
+    private Observable<BaseReq<Integer>> getCartCount() {
         if (AccountHelper.getInstance().isLogin()) {
             Map<String, Object> params = new ArrayMap<>();
             params.put("activityPlatform", 1);
             params.put("businessType", 1);
             params.put("positioner", ShareInfo.getInstance().getPositioner());
-            Disposable subscribe = RetrofitClient.getInstance()
+            return RetrofitClient.getInstance()
                     .getNewApiService()
                     .getCartCount2(params)
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
-                    .subscribe(result -> {
-                        if (result.isSuccess()) {
-                            cartCount.setValue(result.getData() == null ? 0 : result.getData());
+                    .flatMap(it -> {
+                        if (it.isSuccess()) {
+                            return Observable.just(it);
                         }
-                    }, throwable -> {
-                        showToast(throwable.getMessage());
-                    }, this::dismissLoading);
+                        return Observable.error(new RuntimeException(it.getMessage()));
+                    });
         } else {
-            cartCount.setValue(0);
+            BaseReq<Integer> objectBaseReq = new BaseReq<>();
+            objectBaseReq.setCode("0");
+            objectBaseReq.setData(0);
+            return Observable.just(objectBaseReq);
         }
+    }
+
+    public Observable<BaseReq<List<ShopCommentBean.DataBean.MpcListBean.ListObjBean>>> getCommonList(String goodsId) {
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("mpId", goodsId);
+        params.put("page", 1);
+        params.put("limit", 10);
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getCommonList(params)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .flatMap(it -> {
+                    if (it.isSuccess()) {
+                        return Observable.just(it);
+                    }
+                    return Observable.error(new RuntimeException(it.getMessage()));
+                });
+    }
+
+    public Observable<BaseReq<List<EvaluateTag>>> getStatistics(String goodsId) {
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("merchantProductId", goodsId);
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getStatistics(params)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .flatMap(it -> {
+                    if (it.isSuccess()) {
+                        return Observable.just(it);
+                    }
+                    return Observable.error(new RuntimeException(it.getMessage()));
+                });
     }
 
     public void addCart(String goodsId, int num) {
@@ -105,12 +194,52 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .addCart2(params)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
+                .flatMap(it -> {
+                    if (it.isSuccess()) {
+                        return getCartCount().doOnNext(count -> cartCount.setValue(count.getData()));
+                    }
+                    return Observable.error(new RuntimeException(it.getMessage()));
+                })
                 .subscribe(result -> {
                     showToast("已添加到购物车");
-                    getCartCount();
+                    dismissLoading();
                 }, throwable -> {
                     showToast(throwable.getMessage());
-                }, this::dismissLoading);
+                    dismissLoading();
+                });
+    }
+
+
+    private List<GoodsBannerBean> mappingBanner(MerchantProductBean bean) {
+        List<GoodsBannerBean> list = new ArrayList<>();
+        if (!ObjectUtils.isEmpty(bean.merchantProdMediaList)) {
+            for (int i = 0; i < bean.merchantProdMediaList.size(); i++) {
+                GoodsBannerBean bannerBean = new GoodsBannerBean();
+                bannerBean.id = bean.merchantProdMediaList.get(i).itemId;
+                bannerBean.pictureUrl = bean.merchantProdMediaList.get(i).pictureUrl;
+                bannerBean.type = bean.merchantProdMediaList.get(i).type;
+                bannerBean.sortValue = bean.merchantProdMediaList.get(i).sortValue;
+                bannerBean.videoUrl = bean.merchantProdMediaList.get(i).videoUrl;
+                bannerBean.merchantProductId = bean.merchantProdMediaList.get(i).merchantProdId;
+                bannerBean.isMainPicture = bean.merchantProdMediaList.get(i).isMainPicture;
+                bannerBean.clientType = bean.merchantProdMediaList.get(i).clientType;
+                bannerBean.isVideo = !TextUtils.isEmpty(bean.merchantProdMediaList.get(i).videoUrl);
+                list.add(bannerBean);
+            }
+        }
+        return list;
+    }
+
+    private List<String> mappingFeature(MerchantProductBean bean) {
+        List<String> list = new ArrayList<>();
+        if (!ObjectUtils.isEmpty(bean.describeList)) {
+            for (int i = 0; i < bean.describeList.size(); i++) {
+                if (bean.describeList.get(i).content != null) {
+                    list.add(bean.describeList.get(i).content);
+                }
+            }
+        }
+        return list;
     }
 
 }

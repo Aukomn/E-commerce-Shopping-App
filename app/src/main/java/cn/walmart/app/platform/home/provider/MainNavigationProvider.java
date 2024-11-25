@@ -68,7 +68,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
     public void convert(@NonNull BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
         String pageBgColor = item.getModuleListBean().getPageBgColor();
         if(!StringUtil.isEmpty(pageBgColor)) {
-            helper.setBackgroundColor(R.id.ly_func_bg, Color.parseColor(pageBgColor));
+            //helper.setBackgroundColor(R.id.ly_func_bg, Color.parseColor(pageBgColor));
         }
         LinearLayout llView = helper.getView(R.id.llMainNav);
         RelativeLayout rlHeadView = helper.getView(R.id.rlHeadView);

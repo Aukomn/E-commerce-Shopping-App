@@ -37,6 +37,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.event.TabSelectEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
@@ -57,6 +58,7 @@ import cn.walmart.app.platform.search.adapter.CouponViewAdapter;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SpanUtils;
@@ -80,6 +82,10 @@ import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -87,7 +93,7 @@ import timber.log.Timber;
 
 //首页挂件--一行两列
 public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-
+    private final String TAG = this.getClass().getSimpleName();
     private BaseFragment mFragment;
     //搜索商品id
     long id;
@@ -107,9 +113,17 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
 
     //背景色
     String pageBgColor;
+    private String moduleId;
+
+    private BaseViewHolderExt mHelper;
+    //  商品列表adapter
+    private BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> mAdapter;
+    //  商品列表RecyclerView
+    private RecyclerView recommendGoodsRV;
 
     public TwoColumnsProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
+        EventBus.getDefault().register(this);
     }
 
     @Override
@@ -125,6 +139,7 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
+        LogUtils.d("TwoColumnsProvider","111111");
         pageBgColor = item.getModuleListBean().getPageBgColor();
         pageSize = item.getModuleListBean().getTemplateVariable().getDisplayNum();
         id = item.getModuleListBean().getId();
@@ -132,6 +147,20 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
         displayBuyBtn = item.getModuleListBean().getTemplateVariable().getDisplayBuyBtn();
         getGoods(helper,true);
         checkIsInStore();
+        mHelper = helper;
+    }
+
+    @SuppressLint("NewApi")
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onTabSelectEvent(TabSelectEvent event) {
+        if (event.getType() == TabSelectEvent.EVENT_TYPE_CHANGED) {
+            if(StringUtil.isEmpty(event.getModuleId())){
+                return;
+            }
+            LogUtils.d(TAG,"rececie module:"+event.getModuleId());
+            this.moduleId = event.getModuleId();
+            getGoods(mHelper,true);
+        }
     }
 
     //获取商品
@@ -148,15 +177,21 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
         String positioner = ShareInfo.getInstance().getPositioner();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductHome(id+"", positioner, 1, SysGlobal.getAreaCode(), longitude, latitude, 1, 20, 0)
+                .getProductHome(moduleId, positioner, 1, SysGlobal.getAreaCode(), longitude, latitude, 1, 20, 0)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     mFragment.hideLoading();
+                    if(result == null || result.getListObj() == null || result.getListObj().size() == 0){
+                        if(mAdapter != null){
+                            mAdapter.setNewData(null);
+                        }
+                        return;
+                    }
                     //分类
-                    if(refreshCate)setCategory(helper, result.getNavCategoryList());
+//                    if(refreshCate) setCategory(helper, result.getNavCategoryList());
                     //获取价格再一起显示
                     getPriceStockList(helper, result.getListObj());
                 }, throwable -> {
@@ -406,86 +441,105 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
         if (!StringUtil.isEmpty(pageBgColor)) {
             helper.setBackgroundColor(R.id.rv_recommendation_goods, Color.parseColor(pageBgColor));
         }
-
-        final BaseQuickAdapter mAdapter = new BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt>(
-                R.layout.fragment_new_home_goods_two_columns_item2, listObj) {
-            @Override
-            protected void convert(@NonNull BaseViewHolderExt helper, GoodModuleDataBean.ListObj item) {
-                int screenWidth = ScreenUtils.getScreenWidth();
-                int itemWidth = screenWidth / 2 - ScreenUtils.dp2px(8);
-                try {
-                    ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
-                    Glide.with(mFragment).asBitmap().load(item.getPicUrl()).into(new SimpleTarget<Bitmap>() {
-                        @Override
-                        public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                            int width = resource.getWidth();
-                            int height = resource.getHeight();
-                            CardView cardView = helper.getView(R.id.card);
-                            if (cardView != null) {
-                                ViewGroup.LayoutParams params = cardView.getLayoutParams();
-                                params.width = itemWidth;
-                                params.height = itemWidth * height / width;
-                                cardView.setLayoutParams(params);
-                                resource = zoomImg(resource, params.width, params.height);
-                                imageView.setImageBitmap(resource);
+        if(mAdapter == null){
+            mAdapter = new BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt>(
+                    R.layout.fragment_new_home_goods_two_columns_item3, listObj) {
+                @Override
+                protected void convert(@NonNull BaseViewHolderExt helper, GoodModuleDataBean.ListObj item) {
+                    int screenWidth = ScreenUtils.getScreenWidth();
+                    int itemWidth = screenWidth / 2 - ScreenUtils.dp2px(8);
+                    try {
+                        ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
+                        Glide.with(mFragment).asBitmap().load(item.getPicUrl()).into(new SimpleTarget<Bitmap>() {
+                            @Override
+                            public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+                                int width = resource.getWidth();
+                                int height = resource.getHeight();
+                                CardView cardView = helper.getView(R.id.card);
+                                if (cardView != null) {
+                                    ViewGroup.LayoutParams params = cardView.getLayoutParams();
+                                    params.width = itemWidth;
+                                    params.height = itemWidth * height / width;
+                                    cardView.setLayoutParams(params);
+                                    resource = zoomImg(resource, params.width, params.height);
+                                    imageView.setImageBitmap(resource);
+                                }
                             }
+                        });
+
+                        //促销id
+                        ImageView ivSendType = helper.getView(R.id.iv_send_type);
+                        int resId = -1 ;
+                        if(item.getDeliveryType() == 1){
+                            resId = R.mipmap.send_fast;
+                        }else if(item.getDeliveryType() == 2){
+                            resId = R.mipmap.send_half_day;
+                        }else if(item.getDeliveryType() == 3){
+                            resId = R.mipmap.send_whole_city;
+                        }else if(item.getDeliveryType() == 4){
+                            resId = R.mipmap.send_gloabl;
+                        }else if(item.getDeliveryType() == 5){
+                            resId = R.mipmap.send_wo;
                         }
-                    });
+                        if(resId != -1){
+                            ivSendType.setImageResource(resId);
+                        }
+                        TextView tv_recommend_goods_description = helper.getView(R.id.tv_recommend_goods_description);
+                        SpannableString spannableString = new SpannableString("  " + item.getMpName());
+                        Drawable drawable = mFragment.getContext().getResources().getDrawable(R.mipmap.walmart_icon_title_icon);
+                        drawable.setBounds(0, 0, drawable.getMinimumWidth(), drawable.getMinimumHeight());
+                        spannableString.setSpan(new VerticalImageSpan(drawable), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                        tv_recommend_goods_description.setText(spannableString);
 
-                    //促销id
-
-
-                    TextView tv_recommend_goods_description = helper.getView(R.id.tv_recommend_goods_description);
-                    SpannableString spannableString = new SpannableString("  " + item.getMpName());
-                    Drawable drawable = mFragment.getContext().getResources().getDrawable(R.mipmap.walmart_icon_title_icon);
-                    drawable.setBounds(0, 0, drawable.getMinimumWidth(), drawable.getMinimumHeight());
-                    spannableString.setSpan(new VerticalImageSpan(drawable), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                    tv_recommend_goods_description.setText(spannableString);
-
-                    helper.setGone(R.id.icon, false);
-                    helper.setGone(R.id.ping_fen,false);
+                        helper.setGone(R.id.icon, false);
+                        helper.setGone(R.id.ping_fen,false);
 
 
-                    if (item.getPricedData().getStockNum() > 0) {
-                        helper.setGone(R.id.tv_failure_state, false);
-                        helper.setGone(R.id.tv_failure_state_bg, false);
-                    } else {
-                        helper.setGone(R.id.tv_failure_state, true);
-                        helper.setGone(R.id.tv_failure_state_bg, true);
+                        if (item.getPricedData().getStockNum() > 0) {
+                            helper.setGone(R.id.tv_failure_state, false);
+                            helper.setGone(R.id.tv_failure_state_bg, false);
+                        } else {
+                            helper.setGone(R.id.tv_failure_state, true);
+                            helper.setGone(R.id.tv_failure_state_bg, true);
+                        }
+
+                        boolean hasPrice2 = false;
+                        double price2 = 0;
+                        helper.setGone(R.id.tv_price2, hasPrice2);
+                        helper.setTextFormatPriceStrickout2(R.id.tv_price2, PriceUtils.zHuan2(price2));
+
+                        helper/*.loadImage(R.id.iv_recommend_goods_picture, mContext, item.getPicUrl())*/
+                                .setText(R.id.tv_recommend_goods_price, getPrice("¥" + PriceUtils.zHuan2(item.getPricedData().getLivePrice())))
+                                .setGone(R.id.tv_goods_sub_title, !StringUtil.isEmpty(item.getSubtitle()))
+                                .setText(R.id.tv_goods_sub_title, item.getSubtitle())
+                                .setOnClickListener(R.id.rl_top_view, v -> {
+                                    WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                                    widgetsGoodsCommonsHelper.clickItem(item);
+                                }).setOnClickListener(R.id.add, v -> {
+                                    WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                                    widgetsGoodsCommonsHelper.addCartNew(item);
+                                });
+                    } catch (Exception e) {
+                        e.printStackTrace();
                     }
-
-                    boolean hasPrice2 = false;
-                    double price2 = 0;
-                    helper.setGone(R.id.tv_price2, hasPrice2);
-                    helper.setTextFormatPriceStrickout2(R.id.tv_price2, PriceUtils.zHuan2(price2));
-
-                    helper/*.loadImage(R.id.iv_recommend_goods_picture, mContext, item.getPicUrl())*/
-                            .setText(R.id.tv_recommend_goods_price, getPrice("¥" + PriceUtils.zHuan2(item.getPricedData().getLivePrice())))
-                            .setGone(R.id.tv_goods_sub_title, !StringUtil.isEmpty(item.getSubtitle()))
-                            .setText(R.id.tv_goods_sub_title, item.getSubtitle())
-                            .setOnClickListener(R.id.rl_top_view, v -> {
-                                WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                widgetsGoodsCommonsHelper.clickItem(item);
-                            }).setOnClickListener(R.id.add, v -> {
-                        WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                        widgetsGoodsCommonsHelper.addCartNew(item);
-                    });
-                } catch (Exception e) {
-                    e.printStackTrace();
                 }
-            }
-        };
-
-        final RecyclerView recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
-        recommendGoodsRV.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
-        if (recommendGoodsRV.getItemDecorationCount() == 0) {
-            recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(mContext)
-                    .horSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
-                    .verSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
-                    .showLastDivider(false)
-                    .build());
+            };
+        }else {
+            mAdapter.setNewData(listObj);
         }
-        recommendGoodsRV.setAdapter(mAdapter);
+
+        if(recommendGoodsRV == null){
+            recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
+            recommendGoodsRV.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
+            if (recommendGoodsRV.getItemDecorationCount() == 0) {
+                recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(mContext)
+                        .horSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
+                        .verSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
+                        .showLastDivider(false)
+                        .build());
+            }
+            recommendGoodsRV.setAdapter(mAdapter);
+        }
     }
 
     private SpannableString getPrice(String price) {

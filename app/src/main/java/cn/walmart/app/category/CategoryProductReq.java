@@ -31,6 +31,10 @@ public class CategoryProductReq {
         this.deliveryCode = deliveryCode;
     }
 
+    public int getDeliveryCode() {
+        return deliveryCode;
+    }
+
     public void setNavCategoryIds(long navCategoryIds) {
         this.navCategoryIds = String.valueOf(navCategoryIds);
     }
@@ -52,8 +56,16 @@ public class CategoryProductReq {
         this.field = field;
     }
 
+    public String getField() {
+        return field;
+    }
+
     public void setSortBy(@SortType int sortBy) {
         this.sortBy = sortBy;
+    }
+
+    public int getSortBy() {
+        return sortBy;
     }
 
     public void setSearchRequestType(int searchRequestType) {
@@ -108,7 +120,7 @@ public class CategoryProductReq {
     }
 
     public Map<String, Object> getSearchParams() {
-        Map<String, Object> params = createMap2();
+        Map<String, Object> params = createMapSearch();
         params.put("keyword", keyword);
         params.put("searchRequestType", 3);
         params.put("is_point_mp", 0);
@@ -187,7 +199,7 @@ public class CategoryProductReq {
         return params;
     }
 
-    private Map<String, Object> createMap2() {
+    private Map<String, Object> createMapSearch() {
         Map<String, Object> params = new ArrayMap<>();
         params.put("pageNum", pageNum);
         params.put("pageSize", pageSize);
@@ -204,11 +216,25 @@ public class CategoryProductReq {
         params.put("field", field);
         params.put("sortBy", sortBy);
 
-//        String positioner = ShareInfo.getInstance().getPositioner();
-//        positioner = positioner + "-" + deliveryCode;
+        String positioner = ShareInfo.getInstance().getPositioner();
         if (!TextUtils.isEmpty(positioner)) {
-            params.put("positioner", positioner);
-        } else { //test
+            String[] parts = positioner.split(",");
+            StringBuilder stringBuilder = new StringBuilder();
+            for (int i = 0; i < parts.length; i++) {
+                String part = parts[i];
+                int start = part.indexOf('-');
+                int end = part.lastIndexOf('-');
+                if (start != -1 && end != -1) {
+                    if (i > 0) {
+                        stringBuilder.append(",");
+                    }
+                    stringBuilder.append(part.substring(0, start));
+                    stringBuilder.append("-").append(deliveryCode).append("-");
+                    stringBuilder.append(part.substring(end + 1));
+                }
+            }
+            params.put("positioner", stringBuilder.toString());
+        } else {
             params.put("positioner", ShareInfo.getInstance().getPositioner());
         }
         if (!TextUtils.isEmpty(priceRange)) {
