@@ -46,7 +46,6 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         initViewModel();
         initView();
         initListener();
-        initData();
     }
 
     private void initIntent() {
@@ -64,6 +63,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         viewModel = new ViewModelProvider(this).get(GoodsDetailViewModel.class);
         initBaseViewModel(viewModel);
         viewModel.cartCount.observe(this, it -> binding.viewCartIcon.setBadgeCount(it));
+        viewModel.fetchProductInfo(getGoodsId());
     }
 
     private void initView() {
@@ -138,11 +138,6 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         binding.btnAddCart.setOnClickListener(v -> {
             viewModel.addCart(getGoodsId(), 1);
         });
-    }
-
-    private void initData() {
-        viewModel.getProductDetails(getGoodsId());
-        viewModel.getCartCount();
     }
 
     private void updateTabSelection(int scrollY) {
