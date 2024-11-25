@@ -1,4 +1,4 @@
-package cn.walmart.app.detail;
+package cn.walmart.app.detail.adapter;
 
 import android.view.ViewGroup;
 import android.widget.ImageView;

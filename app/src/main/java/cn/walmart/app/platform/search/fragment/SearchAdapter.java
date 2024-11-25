@@ -54,7 +54,7 @@ public class SearchAdapter extends BaseMultiItemQuickAdapter<CategoryProductEnti
 
         holder.setText(R.id.tv_dec, "");
 
-        ImageView ivDelivery = holder.getView(R.id.iv_label_delivery);
+        TextView ivDelivery = holder.getView(R.id.iv_label_delivery);
 //        setDeliveryLabel(ivDelivery, 0);
 
         holder.setGone(R.id.tv_coupon, TextUtils.isEmpty(""));

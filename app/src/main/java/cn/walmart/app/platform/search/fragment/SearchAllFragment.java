@@ -111,7 +111,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
     private static final String STOREID = "storeId";
 
     @BindView(R.id.et_key)
-    EditText et_key;
+    TextView et_key;
     @BindView(R.id.tv_cart_badge)
     BadgeValueTextView tv_cart_badge;
     @BindView(R.id.recyclerView)
@@ -255,10 +255,11 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
         return max;
     }
 
-    @OnClick({R.id.btn_back, R.id.tv_delivery, R.id.tv_sale_num, R.id.ll_price, R.id.screen_container})
+    @OnClick({R.id.btn_back, R.id.et_key, R.id.tv_delivery, R.id.tv_sale_num, R.id.ll_price, R.id.screen_container})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.btn_back:
+            case R.id.et_key:
                 pop();
                 break;
             case R.id.tv_delivery:

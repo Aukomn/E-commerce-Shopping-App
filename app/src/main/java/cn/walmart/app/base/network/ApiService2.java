@@ -32,7 +32,8 @@ import cn.walmart.app.coupon.bean.MyCouponListBean;
 import cn.walmart.app.depositcard.bean.DepositCardBillItemBean;
 import cn.walmart.app.depositcard.bean.DepositCardCodeBean;
 import cn.walmart.app.depositcard.bean.DepositCardItemBean;
-import cn.walmart.app.detail.EvaluateTag;
+import cn.walmart.app.detail.entity.EvaluateTag;
+import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.group.bean.ApplyRefundBean;
 import cn.walmart.app.group.bean.ChiefPromotionBean;
 import cn.walmart.app.group.bean.CommunityCouponsBean;
@@ -184,6 +185,7 @@ import cn.walmart.app.platform.search.bean.GroupCustomShareBean;
 import cn.walmart.app.platform.search.bean.HotwordSearchBean;
 import cn.walmart.app.platform.search.bean.PromotionDetailData;
 import cn.walmart.app.platform.search.bean.SearchEntity;
+import cn.walmart.app.platform.search.bean.SearchHistoryEntity;
 import cn.walmart.app.platform.search.bean.SearchTypeBean;
 import cn.walmart.app.platform.search.bean.ShopSearchBean;
 import cn.walmart.app.platform.search.bean.ValuWordSearchBean;
@@ -595,13 +597,10 @@ public interface ApiService2 {
     );
 
     //获取历史搜索
-    @GET("search/rest/searchHistoryList.do")
-    Observable<String> getSearchHistoryList(
-            @Query("platform") String platform,
-            @Query("areaCode") String areaCode,
-            @Query("platformId") String platformId,
-            @Query("sessionId") String sessionId,
-            @Query("count") String count,
+    @GET("search/frontapi/history/list")
+    Observable<BaseReq<List<SearchHistoryEntity>>> getSearchHistoryList(
+            @Query("count") int count,
+            @Query("historyType") int historyType,//历史搜索词类型，0：普通搜索(首页,平台) 2：积分商城搜索 3:店铺内搜索 4:社区搜索历史记录 5:社区团购
             @Query("guid") String guid
     );
 
@@ -2629,7 +2628,7 @@ public interface ApiService2 {
      * 获取促销列表
      */
     @GET("/hermes-web/frontapi/common/mp/tag/list")
-    Observable<BaseReq<Object>> getProductTagList(
+    Observable<BaseReq<List<RespCouponTag>>> getProductTagList(
             @QueryMap Map<String, Object> params
     );
 
