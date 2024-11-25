@@ -25,6 +25,7 @@ import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -207,7 +208,7 @@ public class PlatformSearchFragment extends BaseFragment {
     @Override
     public void onSupportVisible() {
         super.onSupportInvisible();
-        Log.i("Alex","onSupportVisible");
+        Log.i("Alex", "onSupportVisible");
         viewModel = new ViewModelProvider(this).get(SearchViewModel.class);
         ImmersionBar.with(this)
                 .titleBar(R.id.ly_title_bar)
@@ -377,7 +378,7 @@ public class PlatformSearchFragment extends BaseFragment {
 
     //获取搜索文本
     private void getWidgetsInfo() {
-        Log.i("Alex","getWidgetsInfo");
+        Log.i("Alex", "getWidgetsInfo");
         RetrofitClient.getInstance().getNewApiService()
                 .getReleasePage("2", "zh_CN", "0", "1", "3")
                 .map(new ResultCodeTransformFunction<>())
@@ -414,7 +415,7 @@ public class PlatformSearchFragment extends BaseFragment {
      */
     @SuppressLint("CheckResult")
     private void getHotSearchKeywords() {
-        Log.i("Alex","getHotSearchKeywords");
+        Log.i("Alex", "getHotSearchKeywords");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getAdSource("3", ShareInfo.getInstance().getAreaCode(), "2100001", "searchword,hotword", "0", "A0000089C5A75B", "HOME")
@@ -423,7 +424,7 @@ public class PlatformSearchFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(hotwordSearchBean -> {
-                    Log.i("Alex","getHotSearchKeywords2222");
+                    Log.i("Alex", "getHotSearchKeywords2222");
 
                     final List<SectionEntityImpl<String>> keywordItems = new ArrayList<>();
 
@@ -449,7 +450,7 @@ public class PlatformSearchFragment extends BaseFragment {
      */
     @SuppressLint("CheckResult")
     private void getSearchHistoryList2() {
-        Log.i("Alex","getSearchHistoryList2");
+        Log.i("Alex", "getSearchHistoryList2");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getSearchHistoryList("2", "310115", "0", "A0000089C5A75B", "10", "38400000-8cf0-11bd-b23e-10b96e4ef00d")
@@ -468,7 +469,7 @@ public class PlatformSearchFragment extends BaseFragment {
      * 获取热门搜索内容数据
      */
     private List<SectionEntityImpl<String>> getHotKeywordList2(List<HotwordSearchBean.Hotword> hotWordList) {
-        Log.i("Alex","getHotKeywordList2");
+        Log.i("Alex", "getHotKeywordList2");
         final List<SectionEntityImpl<String>> keywordList = new ArrayList<>();
         if (hotWordList != null) {
             if (hotWordList.size() > 0) {
@@ -504,7 +505,7 @@ public class PlatformSearchFragment extends BaseFragment {
      * 获取历史搜索数据 从sp中获取
      */
     private List<SectionEntityImpl<String>> getHistoryKeywordList() {
-        Log.i("Alex","getHistoryKeywordList");
+        Log.i("Alex", "getHistoryKeywordList");
         List<SectionEntityImpl<String>> keywordList = new ArrayList<>();
 
         final String[] searchHistoryList = getSearchHistoryList();
@@ -523,7 +524,7 @@ public class PlatformSearchFragment extends BaseFragment {
      * 更新搜索历史的数据
      */
     private void updateSearchHistory() {
-        Log.i("Alex","updateSearchHistory");
+        Log.i("Alex", "updateSearchHistory");
         if (mKeywordItemAdapter != null) {
             List<SectionEntityImpl<String>> keywordItems = new ArrayList<>();
 
@@ -540,7 +541,7 @@ public class PlatformSearchFragment extends BaseFragment {
      * 清空历史数据
      */
     private void clearSearchHistoryList() {
-        Log.i("Alex","clearSearchHistoryList");
+        Log.i("Alex", "clearSearchHistoryList");
         CacheUtil.removePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD);
     }
 
@@ -548,20 +549,15 @@ public class PlatformSearchFragment extends BaseFragment {
      * 保存历史搜索的关键词
      */
     private void appendSearchHistory(String keyword) {
-        Log.i("Alex","appendSearchHistory");
+        Log.i("Alex", "appendSearchHistory");
         String history = CacheUtil.loadPrefsString(getContext()
                 , Constant.prefs.KEY_SEARCH_RECORD, "");
+        Log.i("Alex", history);
         if (TextUtils.isEmpty(history)) {
             CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD, keyword);
         } else {
-            String[] split = history.split("\\|");
-            boolean containKey = false;
-            for (String s : split) {
-                if (keyword.equals(s)) containKey = true;
-            }
-            if (!containKey) {
-                CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD, String.format("%s|%s", keyword, history));
-            }
+            history = history.replace(keyword + "|", "").replace(keyword, "");
+            CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD, String.format("%s|%s", keyword, history));
         }
     }
 
@@ -703,7 +699,7 @@ public class PlatformSearchFragment extends BaseFragment {
     // 模糊搜索   需要添加请求头，规范中文编码格式
     @SuppressLint("CheckResult")
     private void getSearchGoodsByKeyword(String keyword) {
-        Log.i("Alex","getSearchGoodsByKeyword");
+        Log.i("Alex", "getSearchGoodsByKeyword");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getSearchValuList("2100001", "3", keyword)
