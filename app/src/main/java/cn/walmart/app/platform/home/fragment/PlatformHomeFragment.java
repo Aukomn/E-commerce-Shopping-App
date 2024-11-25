@@ -61,7 +61,9 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.LoginSuccessEvent;
+import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.location.LocationManager;
@@ -1992,6 +1994,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         ShareInfo info = ShareInfo.getInstance();
                         info.setPositioner(positioner);
                         getTip();
+                        EventBus.getDefault().post(new AddressChangeSuccessEvent(this, AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS));
                     }
                     getWidgetsInfo(true);
                 }, throwable -> {

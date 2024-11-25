@@ -58,6 +58,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AddressInfo;
 import cn.walmart.app.address.fragment.AddressEditFragment;
 import cn.walmart.app.address.fragment.AddressManagerFragment;
+import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.ErrorCode;
@@ -70,6 +71,8 @@ import cn.walmart.app.bundle.DataHolder;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.event.AddressChangeSuccessEvent;
+import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.event.OrderCouponSelectEvent;
 import cn.walmart.app.event.PayEvent;
@@ -615,6 +618,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             case R.id.rl_distribute_address_info:
             case R.id.tv_show_bubble:
                 //选择收货选择地址
+                start(ShopAddressSelectFragment.newInstance(true));
                 if (walmartCheckoutBean != null) {
                     //start(CheckoutAddressFragment.newInstance(walmartCheckoutBean.getReceiveAddress()));
                     /*String receiverId = mCurrentBean.getReceiver().getReceiverId() + "";
@@ -692,18 +696,12 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     private void CheckStore() {
         DialogUtil.showYJGLoadingDialog(getContext());
-        /*List<MpListBean> mpListBeans = new ArrayList<>();
-        MpListBean mpListBean = new MpListBean();
-        mpListBean.setStoreMpId("2410170000000195");
-        mpListBean.setNum(1);
-        mpListBeans.add(mpListBean);*/
         String positioner = ShareInfo.getInstance().getPositioner();
-        Map<String, Object> options = getOptions();
+        Map<String, Object> options = new HashMap<>();
         options.put("positioner", positioner);
-        options.put("mpList", mpListInfo);
-        options.put("businessType", 10);
-        options.put("activityPlatform", 1);
-        //options.put("userAddressId", "2411080000000170");
+        options.put("businessType", "1");
+        options.put("activityPlatform", "1");
+        String userAddressId = ShareInfo.getInstance().getAddressId();
         options.put("userAddressId", userAddressId);
         HttpObserver<WalmartCheckoutBean> httpObserver = new HttpObserver<WalmartCheckoutBean>(_mActivity) {
             @Override
@@ -719,7 +717,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 DialogUtil.dismissYJGLoadingDialog();
                 Log.v("dsaassss","message=="+message);
                 llContainer.setVisibility(View.GONE);
-                emptyView.setVisibility(View.VISIBLE);
+                //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
                 //llContainer.setVisibility(View.VISIBLE);
             }
@@ -1955,6 +1953,17 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 .specifylocationUpdate(options)
                 .compose(HttpSchedulers.applySchedulers())
                 .subscribe(httpObserver);
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onLoginSuccess(AddressChangeSuccessEvent event) {
+        switch (event.getType()) {
+            case AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS:
+                //修改地址成功
+                Log.v("结算页","修改地址成功");
+                CheckStore();
+                break;
+        }
     }
 
 }
