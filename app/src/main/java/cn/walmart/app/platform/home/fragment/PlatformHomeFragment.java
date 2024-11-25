@@ -860,7 +860,8 @@ public class PlatformHomeFragment extends BaseFragment {
     @SuppressLint("CheckResult")
     private void getWidgetsInfo() {
 
-
+        //String storeIds =ShareInfo.getInstance().getPositionnerStoreIds();
+        //String deliveryTypes =ShareInfo.getInstance().getDeliveryTypes();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getHomePopupADList(1, 1, 204, "1,2,3", "3000")

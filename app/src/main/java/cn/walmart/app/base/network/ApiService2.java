@@ -2817,7 +2817,9 @@ public interface ApiService2 {
             @Query("pageSize") int pageSize,
             @Query("space") int space,
             @Query("deliveryTypes") String deliveryTypes,
+            @Query("storeIds") String storeIds,
             @Query("companyId") String companyId
+
     );
 
     //购物须知
