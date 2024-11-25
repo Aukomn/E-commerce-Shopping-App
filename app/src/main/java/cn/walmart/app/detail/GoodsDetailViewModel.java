@@ -40,7 +40,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public final MutableLiveData<MerchantProductBean.ProductInfoVODTO> productInfoVO = new MutableLiveData<>();
     public final MutableLiveData<List<MerchantProductBean.SuperscriptVO>> superscriptVO = new MutableLiveData<>();
     public final MutableLiveData<List<RespCouponTag>> couponTag = new MutableLiveData<>();
-    public final MutableLiveData<List<ShopCommentBean.DataBean.MpcListBean.ListObjBean>> reviewsList = new MutableLiveData<>();
+    public final MutableLiveData<BaseReq<List<ShopCommentBean.DataBean.MpcListBean.ListObjBean>>> reviewsList = new MutableLiveData<>();
     public final MutableLiveData<List<EvaluateTag>> statisticsList = new MutableLiveData<>();
     public final MutableLiveData<List<String>> goodsFeature = new MutableLiveData<>();
 
@@ -48,7 +48,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
         showLoading();
         Disposable subscribe = Observable
                 .zip(getProductDetails(productId), getProductsTagList(Long.parseLong(productId)), getCommonList(productId), getStatistics(productId), getCartCount(), (item1, item2, item3, item4, item5)
-                        -> new Quintuple<>(item1.getData(), item2.getData(), item3.getData(), item4.getData(), item5.getData()))
+                        -> new Quintuple<>(item1.getData(), item2.getData(), item3, item4.getData(), item5.getData()))
                 .flatMap(it -> getProductsPrice(it.getFirst().productVO.id)
                         .flatMap(priceItem -> {
                             if (priceItem.isSuccess() && !ObjectUtils.isEmpty(priceItem.getData())) {
@@ -121,7 +121,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     private Observable<BaseReq<List<CategoryProductsPriceEntity>>> getProductsPrice(long id) {
         return RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductPrice(String.valueOf(id), ShareInfo.getInstance().getAreaCode())
+                .getProductPrice(String.valueOf(id), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io()).flatMap(it -> {
                     if (it.isSuccess()) {

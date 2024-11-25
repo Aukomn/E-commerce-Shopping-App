@@ -8,6 +8,12 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -17,12 +23,6 @@ import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.utils.ToastUtil;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -61,7 +61,7 @@ public class GoodsDetailsViewModel extends BaseViewModel {
     private void getProductsPrice(GoodsDetailFragment context, MerchantProductBean data) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductPrice(String.valueOf(data.productVO.id), ShareInfo.getInstance().getAreaCode())
+                .getProductPrice(String.valueOf(data.productVO.id), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())

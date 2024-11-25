@@ -107,7 +107,7 @@ public class SearchViewModel extends BaseViewModel {
     private void getProductsPrice(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode())
+                .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(),ShareInfo.getInstance().getPositioner())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
