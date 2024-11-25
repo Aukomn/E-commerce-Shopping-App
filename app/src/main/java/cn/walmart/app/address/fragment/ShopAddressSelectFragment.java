@@ -119,13 +119,13 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     //当前第几页
     protected int mCurPage;
-
+    /** 收货地址列表 */
     @BindView(R.id.rv_shipping_list)
     NoRecyclerView rv_shipping_list;
-
+    /** 附近点列表 */
     @BindView(R.id.rv_location_list)
     NoRecyclerView rv_location_list;
-
+    /** 附近点列表上的重新定位 */
     @BindView(R.id.tv_load_location)
     TextView tv_load_location;
 
@@ -197,10 +197,6 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                     });
                 }
                 break;
-            case R.id.tv_load_location:
-                showLoading();
-                locate(false);
-                break;
             case R.id.rl_expand:
                 mAddressExpand = !mAddressExpand;
                 tv_expand.setText(mAddressExpand ? "收起全部地址" : "展开更多地址");
@@ -213,6 +209,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             case R.id.tv_open_positioning:
                 doApplyPermissions();
                 break;
+            case R.id.tv_load_location:
             case R.id.tv_re_location:
                 if (!locationAndGpsEnable()) {
                     new PromptNewPopup(getContext())
@@ -228,7 +225,8 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                             })
                             .showPopupWindow();
                 } else {
-                    startLocation();
+                    showLoading();
+                    startLocation(1);
                 }
                 break;
             default:
@@ -255,7 +253,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             toLocationSetting = false;
             setNoPermissionVisible(1);
             if (locationAndGpsEnable()) {
-                startLocation();
+                startLocation(2);
             }
         }
     }
@@ -410,7 +408,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                         break;
                     case REQUEST_CODE_OPEN_GPS:
                         setNoPermissionVisible(2);
-                        startLocation();
+                        startLocation(3);
                         break;
                     default:
                         throw new IllegalStateException("Unexpected value: " + requestCode);
@@ -480,7 +478,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 setLocationFailVisible(2);
             }
         } else {
-            startLocation();
+            startLocation(4);
             if (isFirst && !hasAddressInfo()) {
                 showNoAddressLocationPopup(true);
             }
@@ -533,7 +531,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                         if (report.isAnyPermissionPermanentlyDenied()) {
 //                            no_permission.setVisibility(View.GONE);
                             if (LocationManager.getInstance().isGpsOPen(getContext())) {
-                                startLocation();
+                                startLocation(5);
                             } else {
                                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                                 startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
@@ -545,7 +543,8 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 .check();
     }
 
-    public void startLocation() {
+    public void startLocation(int source) {
+        if (formCheckout) return;
         LocationManager.getInstance().addLocationHandler(this);
         LocationManager.getInstance().startLocation(false, new LocationManager.LocationPermissionHandler() {
             @Override
