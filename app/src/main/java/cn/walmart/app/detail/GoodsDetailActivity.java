@@ -6,7 +6,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewTreeObserver;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.LinearLayoutCompat;
@@ -84,15 +83,11 @@ public class GoodsDetailActivity extends HyperBaseActivity {
             dividerHeight = linearLayoutCompat.getDividerDrawable() != null ? linearLayoutCompat.getDividerDrawable().getIntrinsicHeight() : 0;
         }
 
-        binding.getRoot().getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
-            @Override
-            public void onGlobalLayout() {
-                binding.getRoot().getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                appBarHeight = binding.appBarLayout.getHeight();
-                productTop = binding.moduleProduct.getRoot().getTop();
-                reviewsTop = binding.moduleReviews.getRoot().getTop() - dividerHeight;
-                featureTop = binding.moduleFeature.getRoot().getTop() - 2 * dividerHeight;
-            }
+        binding.getRoot().getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+            appBarHeight = binding.appBarLayout.getHeight();
+            productTop = binding.moduleProduct.getRoot().getTop();
+            reviewsTop = binding.moduleReviews.getRoot().getTop() - dividerHeight;
+            featureTop = binding.moduleFeature.getRoot().getTop() - 2 * dividerHeight;
         });
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
