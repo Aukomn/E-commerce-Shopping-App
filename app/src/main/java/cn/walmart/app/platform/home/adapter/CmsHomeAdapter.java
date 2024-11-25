@@ -29,6 +29,7 @@ import cn.walmart.app.platform.home.provider.Cdata9Provider;
 import cn.walmart.app.platform.home.provider.CountDownProvider;
 import cn.walmart.app.platform.home.provider.CouponProvider;
 import cn.walmart.app.platform.home.provider.DefaultProvider;
+import cn.walmart.app.platform.home.provider.DisplayWindowProvider;
 import cn.walmart.app.platform.home.provider.FuncBannerProvider;
 import cn.walmart.app.platform.home.provider.HeatMapProvider;
 import cn.walmart.app.platform.home.provider.LianShengGroupPagingProvider;
@@ -86,6 +87,7 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     public static final int ITEM_HEAT_MAP = 19;//热图区
     public static final int ITEM_TABS = 21;//页签
     public static final int ITEM_COUPON = 29;//优惠券
+    public static final int DISPLAY_WINDOW = 47;//橱窗
     public static final int ITEM_GOODS_R1C2 = 31;//一行两列
     //未分页的情况，单独处理下(固定数量)
     public static final int ITEM_GOODS_R1C2_FIX_NUM = 41;//一行两列
@@ -248,6 +250,8 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         //页签
         widgetsTabsProvider = new WidgetsTabsProvider(mFragment,this);
         mProviderDelegate.registerProvider(widgetsTabsProvider);
+        //橱窗
+        mProviderDelegate.registerProvider(new DisplayWindowProvider(mFragment));
         //一行两列
         twoColumnsPagingProvider = new TwoColumnsPagingProvider(mFragment);
         mProviderDelegate.registerProvider(twoColumnsPagingProvider);

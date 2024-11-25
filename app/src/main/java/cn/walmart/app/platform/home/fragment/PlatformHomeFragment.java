@@ -1350,10 +1350,10 @@ public class PlatformHomeFragment extends BaseFragment {
                     multiItems.add(platformPageMultiItem);
                 } else if ("img-map".equals(widgets_type)) {//热区图组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
-                } else if ("showcase-map".equals(widgets_type)) {//橱窗组件
+                } else if ("showcase".equals(widgets_type)) {//橱窗组件
                     final int type = module.getTemplateVariable().getLayout();
                     Log.v("acc22", "type==" + type);
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_CDATA_0 + type, module));
+                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
                 } else if ("goods-recommend".equals(widgets_type)) {//商品推荐组件
 
                 } else if ("coupon".equals(widgets_type)) {//优惠券组件

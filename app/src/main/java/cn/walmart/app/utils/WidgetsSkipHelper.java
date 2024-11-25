@@ -1,11 +1,6 @@
 package cn.walmart.app.utils;
 
-import android.content.Intent;
 import android.os.Build;
-import android.util.Log;
-import android.view.Gravity;
-
-import com.sobot.chat.activity.WebViewActivity;
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
@@ -24,49 +19,32 @@ import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.group.fragment.GroupHomeNewFragment;
 import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopAllCateFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailChildShopFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.NewHomeShopAllCateFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.YunShopDetailsSearchFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFragment;
-import cn.walmart.app.platform.cate.fragment.PlatformClassificationFragment;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.home.bean.CmsCouponBean;
 import cn.walmart.app.platform.home.bean.Link;
-import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.platform.search.fragment.NewPlatformSearchResultFragment;
-import cn.walmart.app.platform.search.fragment.PlatformSearchResultFragment;
-import cn.walmart.app.platform.search.fragment.SearchClassificationFragment;
 import cn.walmart.app.platform.search.fragment.all.SearchAllGoodsResultFragment;
 import cn.walmart.app.platform.search.fragment.all.SearchAllHomeResultFragment;
 import cn.walmart.app.platform.search.fragment.classify.GlobalSearchFragment;
-import cn.walmart.app.platform.search.fragment.classify.ServiceSearchFragment;
-import cn.walmart.app.platform.usercenter.fragment.OpenSuperVipFragment;
-import cn.walmart.app.platform.usercenter.fragment.VipInterestsFragment;
 import cn.walmart.app.popup.RandomCouponPopup;
-import cn.walmart.app.popup.VipInterestsCodePopup;
 import cn.walmart.app.seckill.fragment.SeckillFragment;
-
 import org.greenrobot.eventbus.EventBus;
 import org.json.JSONArray;
-import org.json.JSONObject;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
-import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
-
 import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_CHOICE;
 import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_GLOBAL;
 import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_MALL;
