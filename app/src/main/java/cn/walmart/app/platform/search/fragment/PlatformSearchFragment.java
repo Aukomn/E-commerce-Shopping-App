@@ -450,10 +450,6 @@ public class PlatformSearchFragment extends BaseFragment {
 //                    showToast(throwable.getMessage());
 //                });
 //    }
-
-    /**
-     * 获取历史记录？目前的逻辑是获取本地数据
-     */
     @SuppressLint("CheckResult")
     private void getSearchHistoryListFromServer() {
         Log.i("Alex", "getSearchHistoryListFromServer");
@@ -468,8 +464,11 @@ public class PlatformSearchFragment extends BaseFragment {
                     if (historyEntityList != null && !historyEntityList.isEmpty()) {
                         historyKeywordItems.clear();
                         historyKeywordItems.add(new SectionEntityImpl<>(true, "历史搜索"));
+                        // server数据覆盖本地数据
+                        clearSearchHistoryList();
                         for (SearchHistoryEntity keyword : result.getData()) {
                             historyKeywordItems.add(new SectionEntityImpl<>(keyword.keyword));
+                            appendSearchHistory(keyword.keyword);
                         }
                     }
                     final List<SectionEntityImpl<String>> keywordItems = new ArrayList<>();
