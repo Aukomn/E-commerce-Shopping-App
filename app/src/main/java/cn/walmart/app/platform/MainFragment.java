@@ -263,7 +263,6 @@ public class MainFragment extends BaseFragment {
 
     /**
      * 设置底部导航对应fragment
-     *
      * @return
      */
     private Map<Integer, SupportFragment> getFragments() {
@@ -278,7 +277,6 @@ public class MainFragment extends BaseFragment {
 
     /**
      * 底部导航栏的监听
-     *
      * @return
      */
     private TabLayout.OnSimpleTabSelectListener getTabSelectListener() {
@@ -295,19 +293,19 @@ public class MainFragment extends BaseFragment {
                     return true;
                 } else if (position == TAB_INDEX_DISCOVER) {
                     showHideFragment(mFragments.get(position));
-                    updateTabViewHolder(false, position);
+                    updateTabViewHolder(position);
                 } else if (position == TAB_INDEX_CART) {
                     // 已经登录不拦截 tab 切换
                     //final boolean isLogin = AccountHelper.getInstance().doLoginIfNeed(MainFragment.this, (currentFragment) -> {
                     mTabLayout.setCurrentTab(TAB_INDEX_CART);
                     showHideFragment(mFragments.get(position));
-                    updateTabViewHolder(false, position);
+                    updateTabViewHolder(position);
                     //});
                     return false;
                 }
 
                 showHideFragment(mFragments.get(position));
-                updateTabViewHolder(false, position);
+                updateTabViewHolder(position);
                 return super.onTabSelect(position);
             }
 
@@ -349,7 +347,6 @@ public class MainFragment extends BaseFragment {
 
     /**
      * 设置底部导航栏数据
-     *
      * @param listTab
      * @return
      */
@@ -399,10 +396,7 @@ public class MainFragment extends BaseFragment {
         return tabs;
     }
 
-    private void updateTabViewHolder(boolean holderVisible, int currPosition) {
-        if (holderVisible != isShowScrollTop) {
-            holderVisible = isShowScrollTop;
-        }
+    private void updateTabViewHolder(int currPosition) {
         final View homeTabLy = mTabLayout.getTabView(TAB_INDEX_HOME);
         if (homeTabLy == null) return;
         LinearLayout llTap = homeTabLy.findViewById(R.id.ll_tap);
@@ -595,7 +589,7 @@ public class MainFragment extends BaseFragment {
             if (event.getPosition() < mFragments.size()) {
                 mTabLayout.setCurrentTab(event.getPosition());
                 showHideFragment(mFragments.get(event.getPosition()));
-                updateTabViewHolder(false, event.getPosition());
+                updateTabViewHolder(event.getPosition());
             }
         }
     }
@@ -607,9 +601,9 @@ public class MainFragment extends BaseFragment {
                 if (TabBarEvent.PAGE_HOME == event.getPageType()) {
                     isShowScrollTop = event.isHolderStatus();
                     if (mTabLayout.getCurrentTab() == TAB_INDEX_HOME) {
-                        updateTabViewHolder(isShowScrollTop, mTabLayout.getCurrentTab());
+                        updateTabViewHolder(mTabLayout.getCurrentTab());
                     } else {
-                        updateTabViewHolder(false, mTabLayout.getCurrentTab());
+                        updateTabViewHolder(mTabLayout.getCurrentTab());
                     }
                 }
                 break;
