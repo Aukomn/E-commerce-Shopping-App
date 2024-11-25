@@ -222,6 +222,7 @@ import cn.walmart.app.platform.usercenter.bean.InvoicingListBean;
 import cn.walmart.app.platform.usercenter.bean.JiuLongDetailsListBean;
 import cn.walmart.app.platform.usercenter.bean.JiuLongInterestsBean;
 import cn.walmart.app.platform.usercenter.bean.JiuLongSalonBean;
+import cn.walmart.app.platform.usercenter.bean.LookInvoiceData;
 import cn.walmart.app.platform.usercenter.bean.OrderStatusNumBean;
 import cn.walmart.app.platform.usercenter.bean.PartnerDataBean;
 import cn.walmart.app.platform.usercenter.bean.PartnerHeadListBean;
@@ -2417,6 +2418,12 @@ public interface ApiService2 {
     //开票申请
     @POST("ouser-web/nuoNuo/requestBillingNew")
     Observable<LoginResult> requestBillingNew(@Body Map<String, Object> options);
+    //开票申请
+    @POST("oms-api/order/invoice/apply")
+    Observable<LoginResult> requestBillingApplyNew(@Body Map<String, Object> options);
+    //查看发票
+    @POST("oms-api/order/invoice/query")
+    Observable<LookInvoiceData> requestLookInvoiceNew(@Body Map<String, Object> options);
 
     //开票重发
     @POST("ouser-web/nuoNuo/deliveryInvoice")

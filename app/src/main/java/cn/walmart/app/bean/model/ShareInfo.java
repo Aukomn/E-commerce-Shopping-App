@@ -105,6 +105,43 @@ public class ShareInfo {
         return positioner;
     }
 
+    /** 获取当前店铺ids */
+    public List<String> getPositionnerStoreIds() {
+        List<String> storeIds = new ArrayList<>();
+        if (!TextUtils.isEmpty(positioner)) {
+            if (positioner.contains(",")) {
+                String[] split = positioner.split(",");
+                for (String pos : split) {
+                    storeIds.add(pos.split("-")[0]);
+                }
+            } else if (positioner.contains("-")) {
+                storeIds.add(positioner.split("-")[0]);
+            }
+        }
+        return storeIds;
+    }
+
+    /** 获取当前店铺s的配送方式s */
+    public List<String> getDeliveryTypes() {
+        List<String> deliveryTypes = new ArrayList<>();
+        if (!TextUtils.isEmpty(positioner)) {
+            if (positioner.contains(",")) {
+                String[] split = positioner.split(",");
+                if (split.length > 1) {
+                    for (String pos : split) {
+                        deliveryTypes.add(pos.split("-")[1]);
+                    }
+                }
+            } else if (positioner.contains("-")) {
+                String[] split = positioner.split("-");
+                if (split.length > 1) {
+                    deliveryTypes.add(split[1]);
+                }
+            }
+        }
+        return deliveryTypes;
+    }
+
     //当前位置（涉及到传经纬度，优先用收货地址的经纬度，如果没有，选择当前定位经纬度）
     public LatLng getLatLng() {
         if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {

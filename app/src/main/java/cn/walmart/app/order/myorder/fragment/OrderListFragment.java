@@ -94,6 +94,8 @@ import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
+import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
+import cn.walmart.app.platform.usercenter.fragment.Invoicing.LookInvoiceFragment;
 import cn.walmart.app.platform.usercenter.fragment.NormalOrderDetailFragment;
 import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.LogisticsTracePopup;
@@ -247,7 +249,7 @@ public class OrderListFragment extends BaseFragment {
 
             @Override
             public void goMakeInvoice(OrderListEntity item, int position) {
-
+                start(InvoicingNewFragment.newInstance(item.orderCode,""));
             }
 
             @Override
@@ -281,6 +283,12 @@ public class OrderListFragment extends BaseFragment {
             public void onImageClick(int itempos) {
                 String orderId = mAdapter.getItem(itempos).orderCode;
                 ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
+
+            }
+
+            @Override
+            public void onLookInvoiceClick(OrderListEntity item) {
+                ((SupportFragment) getParentFragment()).start(LookInvoiceFragment.newInstance(item.orderCode, ""));
 
             }
 

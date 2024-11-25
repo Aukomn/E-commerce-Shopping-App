@@ -2178,7 +2178,9 @@ public class OrderListBean {
         private String orderCancelReasonStr;
         private String orderCsCancelReason;
         private String orderCancelDateStr;
-        private Operations operations;
+//        private Operations operations;
+        public OrderListEntity.OperationsDTO operations;
+
         private Switches switches;
         private String presell;
         private int orderReferralAmount;
@@ -2851,13 +2853,13 @@ public class OrderListBean {
             this.orderCancelDateStr = orderCancelDateStr;
         }
 
-        public Operations getOperations() {
-            return operations;
-        }
-
-        public void setOperations(Operations operations) {
-            this.operations = operations;
-        }
+//        public Operations getOperations() {
+//            return operations;
+//        }
+//
+//        public void setOperations(Operations operations) {
+//            this.operations = operations;
+//        }
 
         public Switches getSwitches() {
             return switches;

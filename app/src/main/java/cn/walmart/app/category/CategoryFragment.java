@@ -10,6 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.blankj.utilcode.util.CollectionUtils;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.google.android.flexbox.AlignItems;
 import com.google.android.flexbox.FlexDirection;
@@ -26,9 +27,11 @@ import java.util.Objects;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
 public class CategoryFragment extends BaseFragment {
@@ -102,14 +105,17 @@ public class CategoryFragment extends BaseFragment {
 
         // 急速達
         binding.btnVeryFastAccess.setOnClickListener(v -> {
-            if (binding.btnVeryFastAccess.isChecked()) {
-                //TODO
-                params.setPositioner("" + "-1");
-            } else {
-                //TODO
-                params.setPositioner("" + "-0");
+            List<String> positionnerStoreIds = ShareInfo.getInstance().getPositionnerStoreIds();
+            if (CollectionUtils.isEmpty(positionnerStoreIds)) {
+                //TODO 异常处理
+                ToastUtil.alertCenter(requireContext(), "当前位置不在配送范围");
+                return;
             }
 
+            final String positioner = getPositioner(positionnerStoreIds);
+            Log.d("category list", "positioner:" + positioner);
+
+            params.setPositioner(positioner);
             params.firstPage();
             getProducts();
         });
@@ -136,6 +142,8 @@ public class CategoryFragment extends BaseFragment {
                 if (type != SortType.DEFAULT || low != 0 || high != 0) {
                     binding.tvPrice.setChecked(true);
                     binding.btnSalesVolume.setChecked(false);
+                    params.setSortBy(type);
+                    params.setField(FieldType.PRICE);
                 } else {
                     binding.tvPrice.setChecked(false);
                 }
@@ -143,9 +151,8 @@ public class CategoryFragment extends BaseFragment {
                 if (low != 0 || high != 0) {
                     params.setPriceRange(low + "," + high);
                 }
+
                 params.firstPage();
-                params.setSortBy(type);
-                params.setField(FieldType.PRICE);
                 getProducts();
             });
         });
@@ -169,7 +176,6 @@ public class CategoryFragment extends BaseFragment {
                     params.setDeliveryCode(0);
                 }
                 getProducts();
-
             });
         });
 
@@ -181,6 +187,22 @@ public class CategoryFragment extends BaseFragment {
                 }));
 
         binding.btnReload.setOnClickListener(v -> refresh(binding.refreshLayout));
+    }
+
+    private @NonNull String getPositioner(List<String> storeIds) {
+        final StringBuilder positioner = new StringBuilder();
+        if (binding.btnVeryFastAccess.isChecked()) {
+            for (String id : storeIds) {
+                positioner.append(id).append("-").append("1").append(",");
+            }
+
+        } else {
+            for (String id : storeIds) {
+                positioner.append(id).append("-").append("0").append(",");
+            }
+        }
+
+        return positioner.toString().substring(0, positioner.lastIndexOf(","));
     }
 
     private void setPrimary() {
@@ -280,14 +302,16 @@ public class CategoryFragment extends BaseFragment {
     private void setProductList() {
         binding.rvProduct.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvProduct.setAdapter(productAdapter);
-        productAdapter.setOnAddShoppingListener((item, position) -> {
-            //TODO加入购物车
-        });
+
+        productAdapter.setOnAddShoppingListener((item, position)
+                -> mViewModel.addCart(CategoryFragment.this, String.valueOf(item.mpId), 1));
+
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
             // 进入商品详情
             long mpId = Objects.requireNonNull(productAdapter.getItem(i)).mpId;
             start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
         });
+
         binding.refreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
