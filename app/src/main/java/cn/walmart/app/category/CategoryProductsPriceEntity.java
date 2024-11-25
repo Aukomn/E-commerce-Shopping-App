@@ -11,17 +11,18 @@ public class CategoryProductsPriceEntity implements Serializable {
     public Long mpId;
     public Long skuId;
     public Double salePriceWithTax;
-    public Object salePriceWithoutTax;
+    public Double salePriceWithoutTax;
     public Double marketPrice;
-    public Object hermesPrice;
-    public Object memberPrice;
-    public Object hermesId;
-    public Object hermesType;
-    public Object hermesSubType;
+    public Double hermesPrice;
+    public Double memberPrice;
+    public Long hermesId;
+    public Integer hermesType;
+    public Integer hermesSubType;
+    //TODO
     public Object hermesPriceTag;
     public Double stockNum;
-    public Object hermesStockNum;
-    public Object hermesTotalStockNum;
+    public Double hermesStockNum;
+    public Double hermesTotalStockNum;
     public Object limitRule;
     public Object memberLimitAvailableQuantity;
     public Object singleTagList;

@@ -12,7 +12,7 @@
         <!--默认的光标、选中的RadioButton颜色-->
         <item name="colorAccent">@color/color_ff101b</item>
         <!--8.0以上手机报错-->
-<!--        <item name="android:windowIsTranslucent">true</item>-->
+        <!--        <item name="android:windowIsTranslucent">true</item>-->
     </style>
 
     <style name="AppTheme1" parent="Theme.AppCompat.Light.NoActionBar">
@@ -31,6 +31,7 @@
         <item name="android:windowEnterAnimation">@anim/popup_centerbar_in</item>
         <item name="android:windowExitAnimation">@anim/popup_centerbar_out</item>
     </style>
+
     <style name="splashTheme_start" parent="Theme.AppCompat.Light.NoActionBar">
         <!--        <item name="android:windowBackground">@mipmap/launcher</item>-->
         <item name="android:windowTranslucentNavigation">true</item>
@@ -44,6 +45,7 @@
         <item name="android:windowEnterAnimation">@anim/jin</item>
         <item name="android:windowExitAnimation">@anim/tui</item>
     </style>
+
     <style name="splashTheme_content" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowTranslucentNavigation">true</item>
         <item name="android:windowTranslucentStatus">true</item>
@@ -300,10 +302,13 @@
         <item name="android:windowFrame">@null</item>
         <item name="android:windowIsFloating">true</item>
     </style>
+
     <declare-styleable name="MaxHeightRecyclerView">
         <attr name="maxHeight" format="dimension" />
     </declare-styleable>
+
     <style name="DialogTheme.Base" parent="@android:style/Theme.Dialog" />
+
     <style name="DialogTheme.Fade" parent="DialogTheme.Base">
         <item name="android:backgroundDimEnabled">true</item>
         <item name="android:windowAnimationStyle">@style/DialogFadeAnimation</item>
@@ -313,6 +318,7 @@
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:windowAnimationStyle">@style/DialogSheetAnimation</item>
     </style>
+
     <style name="DialogFadeAnimation">
         <item name="android:windowEnterAnimation">@android:anim/fade_in</item>
         <item name="android:windowExitAnimation">@android:anim/fade_out</item>
@@ -334,4 +340,38 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="ProductItemSalesTagFastDelivery">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/color_0787f3</item>
+        <item name="android:text">@string/fast_delivery</item>
+        <item name="android:background">@drawable/bg_line_7f0071dc_r3</item>
+    </style>
+
+    <style name="ProductItemSalesTagHalfDayDelivery">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/color_54b92a</item>
+        <item name="android:text">@string/half_day_delivery</item>
+        <item name="android:background">@drawable/bg_line_7f54b92a_r3</item>
+    </style>
+
+    <style name="ProductItemSalesTagCityWideDelivery">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/color_8e360d</item>
+        <item name="android:text">@string/city_wide_delivery</item>
+        <item name="android:background">@drawable/bg_line_7f8e360d_r3</item>
+    </style>
+
+    <style name="ProductItemSalesTagWalCertificated">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/color_f16e0d</item>
+        <item name="android:text">@string/wal_certificated</item>
+        <item name="android:background">@drawable/bg_line_7ff16e0d_r3</item>
+    </style>
+
+    <style name="ProductItemSalesTagGlobalPurchasing">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/color_6a00b4</item>
+        <item name="android:text">@string/global_purchasing</item>
+        <item name="android:background">@drawable/bg_line_7f6a00b4_r3</item>
+    </style>
 </resources>

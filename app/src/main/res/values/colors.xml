@@ -201,11 +201,19 @@
     <color name="color_afb4b6">#AFB4B6</color>
     <color name="color_e3e5e6">#E3E5E6</color>
     <color name="color_5c6163">#5C6163</color>
-
+    <color name="color_7f0071dc">#7F0071DC</color>
+    <color name="color_54b92a">#54B92A</color>
+    <color name="color_7f54b92a">#7F54B92A</color>
+    <color name="color_8e360d">#8E360D</color>
+    <color name="color_7f8e360d">#7F8E360D</color>
+    <color name="color_f16e0d">#F16E0D</color>
+    <color name="color_7ff16e0d">#7FF16E0D</color>
+    <color name="color_6a00b4">#6A00B4</color>
+    <color name="color_7f6a00b4">#7F6A00B4</color>
 
 
     <!-- 主题色 默认绿色 -->
-<!--    <color name="sobot_color">@color/card_red_color</color>-->
+    <!--    <color name="sobot_color">@color/card_red_color</color>-->
 
     <!-- 头部开始 -->
     <!-- 头部背景 -->

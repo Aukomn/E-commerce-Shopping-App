@@ -61,7 +61,7 @@ public class GoodsDetailsViewModel extends BaseViewModel {
     private void getProductsPrice(GoodsDetailFragment context, MerchantProductBean data) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductPrice(String.valueOf(data.productVO.id))
+                .getProductPrice(String.valueOf(data.productVO.id), ShareInfo.getInstance().getAreaCode())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
