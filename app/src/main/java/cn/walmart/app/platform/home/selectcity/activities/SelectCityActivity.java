@@ -504,8 +504,8 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
             @Override
             public void onLocationManagerFinish() {
-                ShareInfo info = ShareInfo.getInstance();
-                if (info.getLocationError() == LocationManager.ERROR_NOT) {
+                if (LocationManager.getInstance().getError() == LocationManager.ERROR_NOT) {
+                    ShareInfo info = ShareInfo.getInstance();
                     curCityNameTv.setText(info.getCity());
                     locationCity = info.getCity();
                 } else {

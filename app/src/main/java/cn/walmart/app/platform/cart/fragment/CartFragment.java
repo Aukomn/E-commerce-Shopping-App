@@ -257,6 +257,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             }
         });
         cb_item_choice.setChecked(false);
+
         // 编辑 - 底部全选
 //        cb_item_choice.setOnClickListener(new View.OnClickListener() {
 //            @Override
@@ -1090,6 +1091,27 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                         mList = result.getCartStoreList();
                         firstItemAdapter = new FirstItemAdapter(mList);
+                        int checkNum = 0;
+                        try {
+
+
+                            for (int i = 0; i < mList.size(); i++) {
+                                for (int k = 0; k < mList.get(i).getCartStoreHermesList().size(); k++) {
+                                    for (int m = 0; m < mList.get(i).getCartStoreHermesList().size(); m++) {
+                                        if (mList.get(i).getCartStoreHermesList().get(k).getItemList().get(m).getChecked() == 1) {
+                                            checkNum++;
+                                        }
+                                    }
+                                }
+                            }
+                        } catch (NullPointerException | IndexOutOfBoundsException e) {
+                            e.printStackTrace();
+                        }
+                        try {
+                            cb_item_choice.setChecked(checkNum == result.getCartSummary().getTotalNum());
+                        } catch (NullPointerException e) {
+                            e.printStackTrace();
+                        }
                         if (result != null && result.getInvalidItemList() != null) {
                             if (result.getInvalidItemList().size() > 0) {
                                 rl_invalid.setVisibility(View.VISIBLE);
@@ -1607,7 +1629,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 }
             }
             if (null != getData()) {
-                Log.i("店铺全选","列表"+itemListBeanList.size());
+                Log.i("店铺全选", "列表" + itemListBeanList.size());
                 checkBox.setChecked(checkNum == itemListBeanList.size());
             }
             int position = baseViewHolder.getBindingAdapterPosition();
@@ -2092,7 +2114,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             options.put("businessType", 1);
 //            options.put("positioner", ShareInfo.getInstance().getPositioner());
             options.put("positioner", ShareInfo.getInstance().getPositioner());
-            options.put("itemIdList", isChecked ? JSONArray.toJSON(itemList) : JSONArray.toJSON(unitemList) );
+            options.put("itemIdList", isChecked ? JSONArray.toJSON(itemList) : JSONArray.toJSON(unitemList));
 
 //            options.put("checkedItemIds", checkedList);
 //            options.put("unCheckedItemIds", unCheckedList);
