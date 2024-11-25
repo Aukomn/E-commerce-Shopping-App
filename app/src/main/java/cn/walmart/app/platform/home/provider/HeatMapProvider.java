@@ -200,16 +200,18 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
 
         //坐标信息放在点击事件里获取，以免界面没加载好，获取的最大x和y坐标不准(getBottom获得的是0)
         List<HeatMapCoordinate> heatMapCoordinatesList = getCoordinateList(iv,heatMapDataList);
-
+        LinkBean link = null;
         for(HeatMapCoordinate heatMapCoordinate : heatMapCoordinatesList){
             if((heatMapCoordinate.getX2() >= dstX && dstX >= heatMapCoordinate.getX1())&&(heatMapCoordinate.getY2() >= dstY && dstY >= heatMapCoordinate.getY1())) {
                 WidgetsSkipHelper widgetsSkipHelper = new WidgetsSkipHelper(mFragment);
-                LinkBean link = heatMapCoordinate.getLink();
+                link = heatMapCoordinate.getLink();
                 /*link.setShowChoice(showChoice);
                 link.setShowYun(showYun);
                 widgetsSkipHelper.skipFragment(link);*/
-                LinkDataUtil.setLinkClick(mFragment,link);
             }
+        }
+        if (link != null){
+            LinkDataUtil.setLinkClick(mFragment,link);
         }
 
     }

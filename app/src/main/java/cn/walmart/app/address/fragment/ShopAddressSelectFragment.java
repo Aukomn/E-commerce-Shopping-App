@@ -64,6 +64,7 @@ import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
 import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
 import cn.walmart.app.popup.CommonPopup;
@@ -91,6 +92,17 @@ import timber.log.Timber;
  */
 public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch.OnPoiSearchListener,
         LocationManager.LocationHandler {
+
+    //是否从确认订单页跳入
+    boolean formCheckout = false;
+    public static final String EXTRA_CHECKOUT_TYPE = "formCheckout";
+    public static ShopAddressSelectFragment newInstance(boolean formCheckout) {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(EXTRA_CHECKOUT_TYPE, formCheckout);
+        ShopAddressSelectFragment fragment = new ShopAddressSelectFragment();
+        fragment.setArguments(bundle);
+        return fragment;
+    }
 
     public static final int REQUEST_CODE_SELECT_CITY = 1;
     private static final int EDIT_ADDRESS = 2;
@@ -313,10 +325,18 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
 
+        if (getArguments() != null) {
+            formCheckout = getArguments().getBoolean(EXTRA_CHECKOUT_TYPE);
+        }
+
         mListView = findViewById(R.id.list_view);
 
         mListView.setBackgroundColor(getColor(R.color.color_f7f7f7));
         mSearchBar = findViewById(R.id.search_bar);
+        if(formCheckout){
+            mSearchBar.setVisibility(View.GONE);
+            ll_nearby_addresses.setVisibility(View.GONE);
+        }
         city_name = findViewById(R.id.city_name);
         mSearchBar.setTranslucentView(findViewById(R.id.translucent_view));
         mSearchBar.setFragment(this);
@@ -847,7 +867,9 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             }
             mAdapter.loadMoreComplete(count >= poiResult.getQuery().getPageSize());
             if (mPoiInfos != null && mPoiInfos.size() > 0) {
-                ll_nearby_addresses.setVisibility(View.VISIBLE);
+                if(!formCheckout){
+                    ll_nearby_addresses.setVisibility(View.VISIBLE);
+                }
                 locationListItemAdapter.setNewData(mPoiInfos);
                 if (!StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
                     ll_current_address.setVisibility(View.VISIBLE);
