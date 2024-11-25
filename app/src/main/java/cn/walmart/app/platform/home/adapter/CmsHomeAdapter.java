@@ -348,7 +348,6 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         mProviderDelegate.registerProvider(new RectangleShopProvider(mFragment));
         //店铺列表未分页
         mProviderDelegate.registerProvider(new ShopListProvider(mFragment));
-
     }
 
     public void toPosition(long tabId,long itemId){
