@@ -379,7 +379,7 @@ public class MainFragment extends BaseFragment {
                 if (i == 0) {
                     bigHomeIcon = tabVO.getSelectedIconPath();
                 }
-                if (tabVO.getText().equals("扫码购")) {
+                if (i==2/*tabVO.getText().equals("扫码购")*/) {
                     scangoIcon = tabVO.getSelectedIconPath();
                 }
                 tabEntity.setTitle(tabVO.getText());

@@ -14,9 +14,11 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.RefBean;
+import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.platform.search.fragment.SearchAllFragment;
 import cn.walmart.app.utils.H5WebFragment;
 import cn.walmart.app.utils.ToastUtil;
@@ -59,8 +61,11 @@ public class LinkDataUtil {
             case "7"://任务组（不清楚是什么）
                 break;
             case "8"://加车动作
-                /*WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                widgetsGoodsCommonsHelper.addCartNew(item);*/
+                long mpId1 = bean.getRef().get(0).getMpId();
+                WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                GoodModuleDataBean.ListObj item = new GoodModuleDataBean.ListObj();
+                item.setMpId(String.valueOf(mpId1));
+                widgetsGoodsCommonsHelper.addCartNew(item);
                 break;
             default:
                 ToastUtil.alert(mFragment.getContext(),"this is link"+bean.getType());

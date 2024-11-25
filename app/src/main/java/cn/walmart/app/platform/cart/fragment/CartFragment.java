@@ -1748,6 +1748,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             ImageView pic = baseViewHolder.getView(R.id.goods_img);
             TextView change_trans = baseViewHolder.getView(R.id.change_trans);
             TextView price = baseViewHolder.getView(R.id.price);
+            TextView price_tip = baseViewHolder.getView(R.id.price_tip);
             SwipeMenuLayout swipeMenuLayout = (SwipeMenuLayout) baseViewHolder.getView(R.id.root);
             swipeMenuLayout.setSwipeEnable(true);
             if (itemListBean.getOptionalDeliveryTypeList() != null && itemListBean.getOptionalDeliveryTypeList()
@@ -1816,8 +1817,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             if (!TextUtils.isEmpty(itemListBean.getEstimatePrice())) {
                 baseViewHolder.setText(R.id.price, itemListBean.getEstimatePrice() + "");
                 price.setVisibility(View.VISIBLE);
+                price_tip.setVisibility(View.VISIBLE);
             } else {
                 price.setVisibility(View.GONE);
+                price_tip.setVisibility(View.GONE);
             }
             baseViewHolder.setText(R.id.price1, itemListBean.getPrice() + "");
             BuyWidgetCart buyWidget = baseViewHolder.getView(R.id.ly_buy_widget);
@@ -1866,41 +1869,59 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 ItemNumList itemNumList = new ItemNumList(itemListBean.getItemId(), value);
                 updateGoodNum(itemNumList, value);
             });
-            baseViewHolder.setOnCheckedChangeListener(R.id.cb_item_choice, null)
-//                    .setChecked(R.id.cb_item_choice, itemListBean.getChecked() == 1 ? true : false)
-                    .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
-                        Log.i(TAG, "isChecked=" + isChecked);
-                        if (isChecked) {
-                            if (!checkedList.contains(itemListBean.getItemId())) {
-                                checkedList.add(itemListBean.getItemId());
+            cb_all_cart_type_choice.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    boolean isChecked=cb_all_cart_type_choice.isChecked();
+                    if (isChecked) {
+                        if (!checkedList.contains(itemListBean.getItemId())) {
+                            checkedList.add(itemListBean.getItemId());
 
-                            }
-                            if (unCheckedList.contains(itemListBean.getItemId())) {
-                                checkedList.remove(itemListBean.getItemId());
-                            }
-                        } else {
-                            if (checkedList.contains(itemListBean.getItemId())) {
-                                checkedList.remove(itemListBean.getItemId());
-                            }
-                            if (!unCheckedList.contains(itemListBean.getItemId())) {
-                                unCheckedList.add(itemListBean.getItemId());
-
-                            }
                         }
+                        if (unCheckedList.contains(itemListBean.getItemId())) {
+                            unCheckedList.remove(itemListBean.getItemId());
+                        }
+                    } else {
+                        if (checkedList.contains(itemListBean.getItemId())) {
+                            checkedList.remove(itemListBean.getItemId());
+                        }
+                        if (!unCheckedList.contains(itemListBean.getItemId())) {
+                            unCheckedList.add(itemListBean.getItemId());
 
-                        // 单个商家类型全选
-//                        long channelType = itemListBean;
-//                        List<CartListBean.MerchantList> allList = itemListBean;
-//                        List<NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean> checkTypeList = new ArrayList<>();
-//                        for (NewCartBean.CartStoreListBean.CartStoreHermesListBean mBean : mList) {
-//                            if (mBean.getItemList()!=null&&mBean.getItemList().size()>0){if (mBean.getItemList().get())== channelType) {
-//                                checkTypeList.add(itemListBean);
-//                            }
-//                        }}
-//                            }
+                        }
+                    }
 
-                        updateCartAllGoods(isChecked);
-                    });
+
+
+                    updateCartAllGoods(isChecked);
+                }
+            });
+//            baseViewHolder.setOnCheckedChangeListener(R.id.cb_item_choice, null)
+////                    .setChecked(R.id.cb_item_choice, itemListBean.getChecked() == 1 ? true : false)
+//                    .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
+//                        Log.i(TAG, "isChecked=" + isChecked);
+//                        if (isChecked) {
+//                            if (!checkedList.contains(itemListBean.getItemId())) {
+//                                checkedList.add(itemListBean.getItemId());
+//
+//                            }
+//                            if (unCheckedList.contains(itemListBean.getItemId())) {
+//                                checkedList.remove(itemListBean.getItemId());
+//                            }
+//                        } else {
+//                            if (checkedList.contains(itemListBean.getItemId())) {
+//                                checkedList.remove(itemListBean.getItemId());
+//                            }
+//                            if (!unCheckedList.contains(itemListBean.getItemId())) {
+//                                unCheckedList.add(itemListBean.getItemId());
+//
+//                            }
+//                        }
+//
+//
+//
+//                        updateCartAllGoods(isChecked);
+//                    });
         }
 
         SwitchYtaiDialog dialog;

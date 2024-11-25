@@ -86,7 +86,7 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
         }
         LinearLayout llView = helper.getView(R.id.ly_nav);
         if(!StringUtil.isEmpty(pageBgColor)) {
-            llView.setBackgroundColor(Color.parseColor(pageBgColor));
+            //llView.setBackgroundColor(Color.parseColor(pageBgColor));
         }
         ImageView imageView = helper.getView(R.id.iv_bg);
 
