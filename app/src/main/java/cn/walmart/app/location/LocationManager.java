@@ -2,6 +2,7 @@ package cn.walmart.app.location;
 
 import android.Manifest;
 import android.content.Context;
+import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -349,6 +350,23 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
         }
     }
 
+    /** 权限和定位都开启 */
+    public boolean locationAndGpsEnable() {
+        return locationEnable() && isGpsOPen(mContext);
+    }
+
+    /**
+     * 判断GPS是否开启，GPS或者AGPS开启一个就认为是开启的
+     *
+     * @param context
+     * @return true 表示开启
+     */
+    public boolean isGpsOPen(Context context) {
+        android.location.LocationManager locationManager
+                = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+        return locationManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER);
+    }
+
     //判断是否可以定位
     public boolean locationEnable() {
         return EasyPermissions.hasPermissions(mContext, necessaryPermissions());
@@ -382,7 +400,7 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
     }
 
     //生成定位信息
-    public void generateLocationAddressInfo() {
+    public LocationAddressInfo generateLocationAddressInfo() {
         ShareInfo info = ShareInfo.getInstance();
         LocationAddressInfo addressInfo = new LocationAddressInfo(true);
         addressInfo.address = getAddress();
@@ -391,20 +409,21 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
         addressInfo.areaCode = getAreaCode();
         addressInfo.areaName = getAreaName();
         addressInfo.mCity = getCity();
-        info.setLocationAddressInfo(addressInfo);
-
-        //首次进入首页时，需要当前城市信息
-        if (StringUtil.isEmpty(info.getCity())) {
-            CityChoiceInfo cityChoiceInfo = new CityChoiceInfo();
-            cityChoiceInfo.mCity = getCity();
-            cityChoiceInfo.areaCode = getAreaCode();
-            info.setLocationAddressInfo(cityChoiceInfo);
+//        info.setLocationAddressInfo(addressInfo);
+//
+//        //首次进入首页时，需要当前城市信息
+        if (getError() == ERROR_NOT && !StringUtil.isEmpty(getCity())) {
+            if (TextUtils.isEmpty(info.getCity())) {
+                CityChoiceInfo cityChoiceInfo = new CityChoiceInfo();
+                cityChoiceInfo.mCity = getCity();
+                cityChoiceInfo.areaCode = getAreaCode();
+                info.setLocationAddressInfo(cityChoiceInfo);
+                if (StringUtil.isEmpty(info.getSelectCity())) {
+                    info.setSelectCity(getCity());
+                }
+            }
         }
-
-        //首次进入首页时，需要当前城市名称（搜索地址默认城市）
-        if (StringUtil.isEmpty(info.getSelectCity())) {
-            info.setSelectCity(getCity());
-        }
+        return addressInfo;
     }
 
     @AfterPermissionGranted(LOCATION_PERMISSION)
