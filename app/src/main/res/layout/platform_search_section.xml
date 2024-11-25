@@ -23,7 +23,7 @@
         android:layout_height="wrap_content"
         android:padding="@dimen/dp_12"
         android:src="@mipmap/delete_dark"
-        android:visibility="gone"
+        android:visibility="visible"
         tools:visibility="visible" />
 
 </LinearLayout>
