@@ -1,4 +1,4 @@
-package cn.walmart.app.detail;
+package cn.walmart.app.detail.entity;
 
 public class Quintuple<A, B, C, D, E> {
     private final A first;

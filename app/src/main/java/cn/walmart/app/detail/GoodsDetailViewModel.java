@@ -18,6 +18,9 @@ import cn.walmart.app.base.HyperBaseViewModel;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryProductsPriceEntity;
+import cn.walmart.app.detail.entity.EvaluateTag;
+import cn.walmart.app.detail.entity.Quintuple;
+import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
@@ -36,6 +39,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public final MutableLiveData<MerchantProductBean.ProductVODTO> productVO = new MutableLiveData<>();
     public final MutableLiveData<MerchantProductBean.ProductInfoVODTO> productInfoVO = new MutableLiveData<>();
     public final MutableLiveData<List<MerchantProductBean.SuperscriptVO>> superscriptVO = new MutableLiveData<>();
+    public final MutableLiveData<List<RespCouponTag>> couponTag = new MutableLiveData<>();
     public final MutableLiveData<List<ShopCommentBean.DataBean.MpcListBean.ListObjBean>> reviewsList = new MutableLiveData<>();
     public final MutableLiveData<List<EvaluateTag>> statisticsList = new MutableLiveData<>();
     public final MutableLiveData<List<String>> goodsFeature = new MutableLiveData<>();
@@ -67,6 +71,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             bannerList.setValue(mappingBanner(result.getFirst()));
                             productInfoVO.setValue(result.getFirst().productInfoVO);
                             productVO.setValue(result.getFirst().productVO);
+                            couponTag.setValue(result.getSecond());
                             superscriptVO.setValue(result.getFirst().superscriptVO);
                             reviewsList.setValue(result.getThird());
                             statisticsList.setValue(result.getFourth());
@@ -97,7 +102,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 });
     }
 
-    private Observable<BaseReq<Object>> getProductsTagList(long id) {
+    private Observable<BaseReq<List<RespCouponTag>>> getProductsTagList(long id) {
         Map<String, Object> params = new HashMap<>();
         params.put("ids", id);
         params.put("applicableDeliveryType", 2);

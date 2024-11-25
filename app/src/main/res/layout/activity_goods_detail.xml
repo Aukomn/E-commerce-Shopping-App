@@ -94,7 +94,7 @@
         android:layout_gravity="bottom"
         android:background="@color/white">
 
-        <cn.walmart.app.detail.CartIconView
+        <cn.walmart.app.detail.widget.CartIconView
             android:id="@+id/view_cart_icon"
             android:layout_width="56dp"
             android:layout_height="56dp"

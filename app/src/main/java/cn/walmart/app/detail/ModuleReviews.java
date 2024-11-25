@@ -1,6 +1,8 @@
 package cn.walmart.app.detail;
 
+import android.content.Context;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -28,20 +30,32 @@ public class ModuleReviews {
         viewModel.statisticsList.observe(activity, it -> {
             if (it != null && !it.isEmpty()) {
                 binding.llReviewsLayout.setVisibility(View.VISIBLE);
-                for (EvaluateTag evaluateTag : it) {
-                    if (evaluateTag.getKey() != null && evaluateTag.getKey() == 4) {
+                for (int i = 0; i < it.size(); i++) {
+                    if (it.get(i).getKey() != null && it.get(i).getKey() == 4) {
+                        if (binding.llReviewsLayout.getChildCount() > 2) break;
                         TextView tag = (TextView) activity.getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.llReviewsLayout, false);
-                        tag.setText(String.format(Locale.getDefault(), "%s(%d)", evaluateTag.getEvaluateTagName(), evaluateTag.getCount()));
+                        tag.setText(String.format(Locale.getDefault(), "%s(%d+)", it.get(i).getEvaluateTagName().trim(), it.get(i).getCount()));
+                        if (binding.llReviewsLayout.getChildCount() > 0) {
+                            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
+                            params.setMarginStart(dpToPx(activity, 12));
+                            tag.setLayoutParams(params);
+                        }
+                        binding.llReviewsLayout.addView(tag);
                     }
                 }
             } else {
                 binding.llReviewsLayout.setVisibility(View.GONE);
+                binding.llReviewsLayout.removeAllViews();
             }
         });
     }
 
     private void initListener() {
 
+    }
+
+    private int dpToPx(Context context, int dp) {
+        return (int) (dp * context.getResources().getDisplayMetrics().density + 0.5f);
     }
 
 }

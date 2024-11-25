@@ -1,4 +1,4 @@
-package cn.walmart.app.detail;
+package cn.walmart.app.detail.utils;
 
 import android.text.SpannableString;
 import android.text.Spanned;
