@@ -21,11 +21,11 @@ import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.detail.entity.EvaluateTag;
 import cn.walmart.app.detail.entity.Quintuple;
 import cn.walmart.app.detail.entity.RespCouponTag;
+import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
-import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -34,13 +34,14 @@ import timber.log.Timber;
 
 public class GoodsDetailViewModel extends HyperBaseViewModel {
 
+    public final MutableLiveData<Boolean> init = new MutableLiveData<>();
     public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
     public final MutableLiveData<List<GoodsBannerBean>> bannerList = new MutableLiveData<>();
     public final MutableLiveData<MerchantProductBean.ProductVODTO> productVO = new MutableLiveData<>();
     public final MutableLiveData<MerchantProductBean.ProductInfoVODTO> productInfoVO = new MutableLiveData<>();
     public final MutableLiveData<List<MerchantProductBean.SuperscriptVO>> superscriptVO = new MutableLiveData<>();
     public final MutableLiveData<List<RespCouponTag>> couponTag = new MutableLiveData<>();
-    public final MutableLiveData<BaseReq<List<ShopCommentBean.DataBean.MpcListBean.ListObjBean>>> reviewsList = new MutableLiveData<>();
+    public final MutableLiveData<BaseReq<List<ReviewsData>>> reviewsList = new MutableLiveData<>();
     public final MutableLiveData<List<EvaluateTag>> statisticsList = new MutableLiveData<>();
     public final MutableLiveData<List<String>> goodsFeature = new MutableLiveData<>();
 
@@ -77,10 +78,12 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             statisticsList.setValue(result.getFourth());
                             goodsFeature.setValue(mappingFeature(result.getFirst()));
                             cartCount.setValue(result.getFifth());
+                            init.setValue(true);
                             dismissLoading();
                         }, throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
+                            init.setValue(false);
                             dismissLoading();
                         }
                 );
@@ -156,7 +159,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
         }
     }
 
-    public Observable<BaseReq<List<ShopCommentBean.DataBean.MpcListBean.ListObjBean>>> getCommonList(String goodsId) {
+    public Observable<BaseReq<List<ReviewsData>>> getCommonList(String goodsId) {
         Map<String, Object> params = new ArrayMap<>();
         params.put("mpId", goodsId);
         params.put("page", 1);

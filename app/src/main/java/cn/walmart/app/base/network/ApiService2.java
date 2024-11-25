@@ -34,6 +34,7 @@ import cn.walmart.app.depositcard.bean.DepositCardCodeBean;
 import cn.walmart.app.depositcard.bean.DepositCardItemBean;
 import cn.walmart.app.detail.entity.EvaluateTag;
 import cn.walmart.app.detail.entity.RespCouponTag;
+import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.group.bean.ApplyRefundBean;
 import cn.walmart.app.group.bean.ChiefPromotionBean;
 import cn.walmart.app.group.bean.CommunityCouponsBean;
@@ -2651,7 +2652,7 @@ public interface ApiService2 {
      * 获取评论
      */
     @GET("/social-web/frontapi/productcommentlist/product/comment/list")
-    Observable<BaseReq<List<ShopCommentBean.DataBean.MpcListBean.ListObjBean>>> getCommonList(
+    Observable<BaseReq<List<ReviewsData>>> getCommonList(
             @QueryMap Map<String, Object> params);
 
     /**

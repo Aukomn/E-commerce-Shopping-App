@@ -11,10 +11,11 @@ import java.util.Locale;
 
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.ModuleReviewsBinding;
+import cn.walmart.app.detail.utils.ReviewsUtil;
 
 public class ModuleReviews {
 
-    private ModuleReviewsBinding binding;
+    private final ModuleReviewsBinding binding;
     private final AppCompatActivity activity;
     private final GoodsDetailViewModel viewModel;
 
@@ -23,7 +24,6 @@ public class ModuleReviews {
         this.activity = activity;
         this.viewModel = viewModel;
         initViewModel();
-        initListener();
     }
 
     private void initViewModel() {
@@ -49,12 +49,11 @@ public class ModuleReviews {
             }
         });
         viewModel.reviewsList.observe(activity, it -> {
-            binding.tvReviewsCount.setText(String.format(Locale.getDefault(), "(%d+)", it.getTotal()));
+            if (it.getData() != null && !it.getData().isEmpty()) {
+                binding.tvReviewsCount.setText(String.format(Locale.getDefault(), "(%d+)", it.getTotal()));
+                ReviewsUtil.reviewMapping(binding.layoutReviewsItem, it.getData().get(0));
+            }
         });
-    }
-
-    private void initListener() {
-
     }
 
     private int dpToPx(Context context, int dp) {

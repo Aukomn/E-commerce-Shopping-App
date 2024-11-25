@@ -173,6 +173,10 @@ public class LoginActivity extends HyperBaseActivity {
             showToast("请输入正确手机号");
             return;
         }
+        if (!(binding.boxPrivacy.isChecked() && binding.boxSdk.isChecked())) {
+            showTipsDialog(2);
+            return;
+        }
         showLoading();
         Disposable subscribe = getSmsCode(binding.groupRegister.getVisibility() == View.VISIBLE ? 9 : 6)
                 .subscribe(
@@ -412,8 +416,10 @@ public class LoginActivity extends HyperBaseActivity {
             binding.boxPrivacy.setChecked(true);
             if (source == 0) {
                 login(null);
-            } else {
+            } else if (source == 1) {
                 wechatClick(null);
+            } else {
+                fetchSmsCode(null);
             }
             dialog.dismiss();
         });

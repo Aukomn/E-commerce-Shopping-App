@@ -63,6 +63,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         viewModel = new ViewModelProvider(this).get(GoodsDetailViewModel.class);
         initBaseViewModel(viewModel);
         viewModel.cartCount.observe(this, it -> binding.viewCartIcon.setBadgeCount(it));
+        viewModel.init.observe(this, it -> binding.nestedScrollView.setVisibility(it ? View.VISIBLE : View.INVISIBLE));
         viewModel.fetchProductInfo(getGoodsId());
     }
 
