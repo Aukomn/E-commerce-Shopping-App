@@ -107,7 +107,7 @@ public class ShareInfo {
     public String getPositioner() {
         return positioner;
     }
-    
+
     /** 店铺配送方式 */
     public List<StoreIdTypeBean> getStoreIdTypeList() {
         return storeIdTypeList;

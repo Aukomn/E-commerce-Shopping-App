@@ -381,7 +381,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         options.put("positioner", positioner);
         options.put("businessType", "1");
         options.put("activityPlatform", "1");
-
+        String userAddressId = ShareInfo.getInstance().getAddressId();
+        options.put("userAddressId", userAddressId);
         Log.i("结算单", "start");
 //        HttpObserver<CheckoutBean> httpObserver =
         //设置网络请求错误不提示toast

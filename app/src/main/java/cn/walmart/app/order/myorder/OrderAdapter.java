@@ -160,6 +160,13 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 
             }
         });
+        //再次开票
+        holder.getView(R.id.btn_zaicOpenInvoice).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onOpenInvoiceClick(item);
+            }
+        });
 
 //        switch (item.orderStatus) {
 //            case 1010: // 待支付
@@ -243,6 +250,15 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }else {
             holder.getView(R.id.btn_zaicOpenInvoice).setVisibility(View.GONE);
         }
+        if(item.operations.canAfterSale.display){//申请售后
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.VISIBLE);
+//            holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
+//            holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+        }else {
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+
+//            holder.getView(R.id.btn_more).setVisibility(View.GONE);
+        }
     }
 
     private void setDeliveryLabel(ImageView imageView, String type) {
@@ -323,6 +339,8 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         void onSHOrder(OrderListEntity item, int position);
         void onImageClick(int itempos);
         void onLookInvoiceClick(OrderListEntity item);
+        void onOpenInvoiceClick(OrderListEntity item);
+
 
         void onMore();
     }

@@ -2430,6 +2430,12 @@ public interface ApiService2 {
     //开票申请
     @POST("oms-api/order/invoice/apply")
     Observable<LoginResult> requestBillingApplyNew(@Body Map<String, Object> options);
+    //再次开票
+    @POST("oms-api/order/invoice/reopen")
+    Observable<LoginResult> requestInvoiceReopenNew(@Body Map<String, Object> options);
+
+
+
     //查看发票
     @POST("oms-api/order/invoice/query")
     Observable<LookInvoiceData> requestLookInvoiceNew(@Body Map<String, Object> options);
