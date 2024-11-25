@@ -30,7 +30,7 @@ public class HomeAdPopup extends BasePopupWindow {
     public HomeAdPopup(Context context,int buttonPosition) {
         super(context);
 
-        setOutSideDismiss(false);
+        setOutSideDismiss(true);
         this.buttonPosition = buttonPosition;
 
         initView();
