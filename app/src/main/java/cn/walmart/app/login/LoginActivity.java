@@ -159,10 +159,12 @@ public class LoginActivity extends HyperBaseActivity {
                             showToast(result.getMessage());
                         }
                     }
+                    hideLoading();
                 }, throwable -> {
                     Timber.e(throwable);
                     showToast(throwable.getMessage());
-                }, this::hideLoading
+                    hideLoading();
+                }
         );
     }
 
@@ -193,11 +195,12 @@ public class LoginActivity extends HyperBaseActivity {
                                         }
                                 );
                             }
+                            hideLoading();
                         }, throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
-                        },
-                        this::hideLoading
+                            hideLoading();
+                        }
                 );
     }
 
@@ -227,10 +230,12 @@ public class LoginActivity extends HyperBaseActivity {
                                 } else {
                                     showToast("登录失败,数据对象为空");
                                 }
+                                hideLoading();
                             }, throwable -> {
                                 Timber.e(throwable);
                                 showToast(throwable.getMessage());
-                            }, this::hideLoading
+                                hideLoading();
+                            }
                     );
         }
     }
