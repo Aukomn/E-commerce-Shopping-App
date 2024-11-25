@@ -337,6 +337,9 @@ public class PlatformSearchFragment extends BaseFragment {
         });
 
         viewModel.fuzzyKeys.observe(getViewLifecycleOwner(), data -> {
+            if (mKeywordET.getText().toString().isEmpty()) {
+                return;
+            }
             if (!ObjectUtils.isEmpty(data)) {
                 mKeywordRecordRV.setVisibility(View.GONE);
                 mKeywordVagueRV.setVisibility(View.VISIBLE);
