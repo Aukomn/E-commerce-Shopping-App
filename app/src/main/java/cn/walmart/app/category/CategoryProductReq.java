@@ -218,22 +218,11 @@ public class CategoryProductReq {
 
         String positioner = ShareInfo.getInstance().getPositioner();
         if (!TextUtils.isEmpty(positioner)) {
-            String[] parts = positioner.split(",");
-            StringBuilder stringBuilder = new StringBuilder();
-            for (int i = 0; i < parts.length; i++) {
-                String part = parts[i];
-                int start = part.indexOf('-');
-                int end = part.lastIndexOf('-');
-                if (start != -1 && end != -1) {
-                    if (i > 0) {
-                        stringBuilder.append(",");
-                    }
-                    stringBuilder.append(part.substring(0, start));
-                    stringBuilder.append("-").append(deliveryCode).append("-");
-                    stringBuilder.append(part.substring(end + 1));
-                }
-            }
-            params.put("positioner", stringBuilder.toString());
+            //替换deliverCode方式
+//            positioner = replaceDeliverCode(positioner, deliveryCode);
+            //筛选deliverCode方式
+            positioner = searchDeliverCode(positioner, deliveryCode);
+            params.put("positioner", positioner);
         } else {
             params.put("positioner", ShareInfo.getInstance().getPositioner());
         }
@@ -244,6 +233,41 @@ public class CategoryProductReq {
             params.put("sequenceId", sequenceId);
         }
         return params;
+    }
+
+    private String searchDeliverCode(String positioner, int deliveryCode) {
+        String[] parts = positioner.split(",");
+        if (deliveryCode == 0) {
+            return positioner;
+        } else {
+            StringBuilder stringBuilder = new StringBuilder();
+            for (String part : parts) {
+                if (part.contains("-" + deliveryCode + "-")) {
+                    stringBuilder.append(part);
+                    stringBuilder.append(",");
+                }
+            }
+            return stringBuilder.toString();
+        }
+    }
+
+    private String replaceDeliverCode(String positioner, int deliveryCode) {
+        String[] parts = positioner.split(",");
+        StringBuilder stringBuilder = new StringBuilder();
+        for (int i = 0; i < parts.length; i++) {
+            String part = parts[i];
+            int start = part.indexOf('-');
+            int end = part.lastIndexOf('-');
+            if (start != -1 && end != -1) {
+                if (i > 0) {
+                    stringBuilder.append(",");
+                }
+                stringBuilder.append(part.substring(0, start));
+                stringBuilder.append("-").append(deliveryCode).append("-");
+                stringBuilder.append(part.substring(end + 1));
+            }
+        }
+        return stringBuilder.toString();
     }
 
 
