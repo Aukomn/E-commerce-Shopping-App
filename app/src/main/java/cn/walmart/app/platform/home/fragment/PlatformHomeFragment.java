@@ -73,6 +73,7 @@ import cn.walmart.app.platform.home.bean.HoverWindowBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.RightIcon;
+import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
 import cn.walmart.app.platform.home.bean.TabsBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
@@ -874,13 +875,49 @@ public class PlatformHomeFragment extends BaseFragment {
         EventBus.getDefault().unregister(this);
     }
 
+    /** 过滤出当前展示的广告素材 */
+    private HomePopupADListBean.AdInfo.AdMaterial filterAdMaterialBySort(HomePopupADListBean.AdInfo adInfo){
+        HomePopupADListBean.AdInfo.AdMaterial adMaterial = null;
+        if (adInfo!=null&&adInfo.getAdMaterialList() != null && adInfo.getAdMaterialList().size() > 0) {
+            int curSort = -1;
+            for(int i = 0;i<adInfo.getAdMaterialList().size();i++){
+                HomePopupADListBean.AdInfo.AdMaterial curMaterial = adInfo.getAdMaterialList().get(i);
+                //素材类型：1-图片，2-视频，3-优惠券
+                if(curMaterial!=null&&1==curMaterial.getType()){//广告弹窗只支持图片类型素材
+                    if(curMaterial.getSort()>curSort&&curMaterial.getMaterialContent()!=null&&
+                            curMaterial.getMaterialContent().getPicture() != null&&
+                            !TextUtils.isEmpty(curMaterial.getMaterialContent().getPicture().getImg())){
+                        adMaterial = curMaterial;
+                        curSort=curMaterial.getSort();
+                    }
+                }
+            }
+        }
+        return adMaterial;
+    }
+
     //首页广告
     @SuppressLint("CheckResult")
     private void getWidgetsInfo() {
         String storeIds = null;
         String deliveryTypes = "1,2,3";
-        List<String> storeList = ShareInfo.getInstance().getPositionnerStoreIds();
-        List<String> deliveryTypesList =ShareInfo.getInstance().getDeliveryTypes();
+        List<String> storeList = new ArrayList<>();
+        List<String> deliveryTypesList = new ArrayList<>();
+        List<StoreIdTypeBean> storeIdTypeList = ShareInfo.getInstance().getStoreIdTypeList();
+        if(storeIdTypeList!=null&&storeIdTypeList.size()>0){
+            for(int i = 0;i<storeIdTypeList.size();i++){
+                StoreIdTypeBean storeIdTypeBean = storeIdTypeList.get(i);
+                String tempDeliveryType =storeIdTypeBean.getDeliveryType()+"";
+                String tmpStoreId = storeIdTypeBean.getStoreId()+"";
+                if(!storeList.contains(tmpStoreId)){
+                    storeList.add(tmpStoreId);
+                }
+                if(!storeList.contains(tempDeliveryType)){
+                    storeList.add(tempDeliveryType);
+                }
+            }
+
+        }
         if(storeList!=null&&storeList.size()>0){
             storeIds = String.join(",", storeList);
         }
@@ -904,13 +941,12 @@ public class PlatformHomeFragment extends BaseFragment {
                     if (widgetsList != null && widgetsList.getData() != null
                             && widgetsList.getData().getAdInfos() != null &&
                             widgetsList.getData().getAdInfos().size() > 0) {
+
                         adInfo = widgetsList.getData().getAdInfos().get(0);
-                        if (adInfo.getAdMaterialList() != null && adInfo.getAdMaterialList().size() > 0) {
-                            adMaterial = adInfo.getAdMaterialList().get(0);
-                            if ((materialContent = adMaterial.getMaterialContent()) != null &&
-                                    adMaterial.getMaterialContent().getPicture() != null) {
-                                picture = adMaterial.getMaterialContent().getPicture();
-                            }
+                        adMaterial = filterAdMaterialBySort(adInfo);
+                        if ((materialContent = adMaterial.getMaterialContent()) != null &&
+                                adMaterial.getMaterialContent().getPicture() != null) {
+                            picture = adMaterial.getMaterialContent().getPicture();
                         }
                     }
                     if (null == picture || TextUtils.isEmpty(picture.getImg())) {
@@ -935,7 +971,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         }
                     });
                     String prefKey = "latest_" + adMaterial.getId();
-                    if (/*isNeedShowADPop(prefKey) && */!homeAdPopup.isShowing()) {
+                    if (isNeedShowADPop(prefKey) && !homeAdPopup.isShowing()) {
                         homeAdPopup.showPopupWindow();
                         PreferenceUtil.putLong(getContext(), prefKey, Calendar.getInstance().getTimeInMillis());
                     }
