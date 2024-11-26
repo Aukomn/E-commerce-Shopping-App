@@ -551,11 +551,6 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
         mRechargeChannelItemAdapter = new RechargeChannelItemAdapter(null);
         mRechargeChannelRV = findViewById(R.id.rv_channel_list);
-        mRechargeChannelRV.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
-                .colorResId(R.color.color_transparent)
-                .sizeResId(R.dimen.dp_16)
-                .showLastDivider()
-                .build());
         mRechargeChannelRV.setAdapter(mRechargeChannelItemAdapter);
 
         tv_buyer_reading.getPaint().setFlags(Paint.UNDERLINE_TEXT_FLAG); //下划线
@@ -1759,25 +1754,6 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 .showPopupWindow();
     }
 
-    public void getPayGatewayNew() {
-        /*Map<String, Object> options = new HashMap<>();
-        options.put("isOverseas", 0);
-        options.put("orderCode", "241111385506719013");
-        options.put("activityPlatform", 1);*/
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getPayGatewayWalmart("0", "241113575246278013", "1")
-                .map(new ResultCodeTransformFunction<>())
-                .compose(bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    setPaymentChannelVOList(PayGatewayInfo.getInstance().getPayGatewayList(result, false, false));
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
     public void setPaymentChannelVOList(List<PaymentChannelVO> paymentChannelVOList) {
         Log.v("daasaaa","=="+paymentChannelVOList);
         Log.v("daasaaa","=="+paymentChannelVOList.size());
@@ -1798,11 +1774,34 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, PaymentChannelVO item) {
             Log.v("daasaaa","2=="+item.getApp_display_name());
+            CheckBox cb_item_choice = helper.getView(R.id.cb_item_choice);
+            if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id())){
+                if(item.getWftGiftCardStatus() == 0){
+                    helper.setText(R.id.tv_gift_card_tips, "无购物卡，可前往沃尔玛卡包小程序绑定");
+                    cb_item_choice.setEnabled(false);
+                    cb_item_choice.setClickable(false);
+                } else if(item.getWftGiftCardStatus() == 1){
+                    double wftGiftCardBalanceTotal = item.getWftGiftCardBalanceTotal();
+                    if(wftGiftCardBalanceTotal >= orderAmount){
+                        cb_item_choice.setEnabled(true);
+                        cb_item_choice.setClickable(true);
+                    } else {
+                        cb_item_choice.setEnabled(false);
+                        cb_item_choice.setClickable(false);
+                    }
+                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+wftGiftCardBalanceTotal+"）");
+                }
+            } else {
+                cb_item_choice.setEnabled(true);
+                cb_item_choice.setClickable(true);
+            }
             helper.setSelected(R.id.ly_item, item.isChoice())
                     .loadImage(R.id.iv_logo, getContext(), item.getImg())
+                    .setText(R.id.tv_promotion_msg, item.getApp_des())
                     .setGone(R.id.tv_promotion_msg, !TextUtils.isEmpty(item.getApp_des()))
+                    .setGone(R.id.tv_gift_card_tips, PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id()))
                     .setText(R.id.tv_channel_name, item.getApp_display_name())
-                    .setOnClickListener(R.id.ly_item, (view) -> {
+                    .setOnClickListener(R.id.cb_item_choice, (view) -> {
 
                         if (item.equals(choiceOuterChannel)) {
                             item.setChoice(true);

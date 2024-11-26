@@ -4,30 +4,50 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/ly_item"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="71dp"
     android:paddingLeft="@dimen/dp_12"
     android:paddingRight="@dimen/dp_16">
 
     <ImageView
         android:id="@+id/iv_logo"
-        android:layout_width="@dimen/dp_20"
-        android:layout_height="@dimen/dp_20"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_centerVertical="true"
         android:scaleType="fitCenter"
         tools:src="@mipmap/app_icon" />
 
-    <TextView
-        android:id="@+id/tv_channel_name"
+    <LinearLayout
+        android:id="@+id/ll_channel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_toRightOf="@id/iv_logo"
-        android:layout_gravity="center_vertical"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:padding="@dimen/dp_8"
-        android:textColor="@color/color_333333"
-        android:textSize="@dimen/sp_12"
-        tools:text="微信支付" />
+        android:layout_marginLeft="6dp"
+        android:layout_centerVertical="true"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_channel_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="#111314"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            tools:text="微信支付" />
+
+        <TextView
+            android:id="@+id/tv_gift_card_tips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:visibility="gone"
+            tools:text="无购物卡，可前往沃尔玛卡包小程序绑定"
+            android:textColor="#ff5c6163"
+            android:textSize="12sp"
+            tools:visibility="visible"
+            />
+
+    </LinearLayout>
 
     <CheckBox
         android:id="@+id/cb_item_choice"
@@ -44,8 +64,9 @@
         android:id="@+id/tv_promotion_msg"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_toLeftOf="@id/cb_item_choice"
-        android:layout_marginRight="8dp"
+        android:layout_toRightOf="@id/ll_channel"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="8dp"
         android:background="@drawable/bg_ff2942_r4_group_bg"
         android:ellipsize="end"
         android:maxLines="1"
@@ -57,5 +78,11 @@
         android:textColor="#FF2942"
         android:textSize="10sp"
         tools:text="满减" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:layout_alignParentBottom="true"
+        android:background="#E3E5E6"/>
 
 </RelativeLayout>
