@@ -1,15 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    >
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:background="@color/grayf9"
         android:orientation="vertical">
         <!--==============top=================-->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="32dp"
+        android:layout_marginRight="32dp"
+        android:background="@drawable/bg_ffffff_r12"
+        android:orientation="vertical">
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="45dp">
@@ -29,24 +36,30 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
-                android:textSize="@dimen/sp_18"
-                android:textColor="@color/black"
-                android:text="请输入支付密码"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/dp_line_top"
-                android:layout_alignParentBottom="true"
-                android:background="@color/gray_gb"/>
+                android:textSize="16sp"
+                android:textColor="#111314"
+                android:textStyle="bold"
+                android:text="输入支付密码"/>
 
         </RelativeLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:text="为保证虚拟资产安全，请输入支付密码完成身份验证，通过后使用礼品卡支付"
+            android:textColor="#ff111314"
+            android:gravity="center"
+            android:textSize="14sp"
+            />
         <!--==============pass=================-->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="30dp"
-            android:layout_marginLeft="15dp"
-            android:layout_marginRight="15dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp"
             android:layout_gravity="center"
             android:gravity="center"
             android:orientation="horizontal"
@@ -55,12 +68,12 @@
             <!--======1======-->
             <TextView
                 android:id="@+id/tv_pass1"
-                android:layout_width="@dimen/dp_50"
-                android:layout_height="@dimen/dp_50"
+                android:layout_width="40dp"
+                android:layout_height="54dp"
                 android:layout_margin="@dimen/dp_5"
                 android:inputType="numberPassword"
                 android:gravity="center"
-                android:background="@color/color_f1f1f1"
+                android:background="@drawable/bg_afb4b6_round"
                 android:layout_gravity="center"
                 android:textColor="@color/black"
                 android:textSize="@dimen/sp_42" />
@@ -72,12 +85,12 @@
             <!--=====2=====-->
             <TextView
                 android:id="@+id/tv_pass2"
-                android:layout_width="@dimen/dp_50"
-                android:layout_height="@dimen/dp_50"
+                android:layout_width="40dp"
+                android:layout_height="54dp"
                 android:layout_margin="@dimen/dp_5"
                 android:inputType="numberPassword"
                 android:gravity="center"
-                android:background="@color/color_f1f1f1"
+                android:background="@drawable/bg_afb4b6_round"
                 android:layout_marginBottom="5dp"
                 android:layout_gravity="center"
                 android:textColor="@color/black"
@@ -91,9 +104,9 @@
             <!--=====3=====-->
             <TextView
                 android:id="@+id/tv_pass3"
-                android:background="@color/color_f1f1f1"
-                android:layout_width="@dimen/dp_50"
-                android:layout_height="@dimen/dp_50"
+                android:background="@drawable/bg_afb4b6_round"
+                android:layout_width="40dp"
+                android:layout_height="54dp"
                 android:layout_margin="@dimen/dp_5"
                 android:inputType="numberPassword"
                 android:layout_marginBottom="5dp"
@@ -109,9 +122,9 @@
             <!--=====4=======-->
             <TextView
                 android:id="@+id/tv_pass4"
-                android:background="@color/color_f1f1f1"
-                android:layout_width="@dimen/dp_50"
-                android:layout_height="@dimen/dp_50"
+                android:background="@drawable/bg_afb4b6_round"
+                android:layout_width="40dp"
+                android:layout_height="54dp"
                 android:layout_margin="@dimen/dp_5"
                 android:inputType="numberPassword"
                 android:layout_marginBottom="5dp"
@@ -127,9 +140,9 @@
             <!--=======5==========-->
             <TextView
                 android:id="@+id/tv_pass5"
-                android:background="@color/color_f1f1f1"
-                android:layout_width="@dimen/dp_50"
-                android:layout_height="@dimen/dp_50"
+                android:background="@drawable/bg_afb4b6_round"
+                android:layout_width="40dp"
+                android:layout_height="54dp"
                 android:layout_margin="@dimen/dp_5"
                 android:inputType="numberPassword"
                 android:layout_marginBottom="5dp"
@@ -145,9 +158,9 @@
             <!--=========6=======-->
             <TextView
                 android:id="@+id/tv_pass6"
-                android:background="@color/color_f1f1f1"
-                android:layout_width="@dimen/dp_50"
-                android:layout_height="@dimen/dp_50"
+                android:background="@drawable/bg_afb4b6_round"
+                android:layout_width="40dp"
+                android:layout_height="54dp"
                 android:layout_margin="@dimen/dp_5"
                 android:inputType="numberPassword"
                 android:layout_marginBottom="5dp"
@@ -156,10 +169,12 @@
                 android:textSize="@dimen/sp_42"
                 android:gravity="center"/>
         </LinearLayout>
+    </LinearLayout>
         <!--==============forget=================-->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:visibility="gone"
             android:layout_marginTop="10dp"
             android:layout_marginRight="15dp">
 
@@ -179,7 +194,7 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="15dp"
+            android:layout_marginTop="82dp"
             android:background="@color/graye3">
             <GridView
                 android:id="@+id/gv_pass"

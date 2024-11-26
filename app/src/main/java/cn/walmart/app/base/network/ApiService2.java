@@ -34,6 +34,7 @@ import cn.walmart.app.depositcard.bean.DepositCardCodeBean;
 import cn.walmart.app.depositcard.bean.DepositCardItemBean;
 import cn.walmart.app.detail.entity.EvaluateTag;
 import cn.walmart.app.detail.entity.RespCouponTag;
+import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.group.bean.ApplyRefundBean;
 import cn.walmart.app.group.bean.ChiefPromotionBean;
 import cn.walmart.app.group.bean.CommunityCouponsBean;
@@ -2651,7 +2652,7 @@ public interface ApiService2 {
      * 获取评论
      */
     @GET("/social-web/frontapi/productcommentlist/product/comment/list")
-    Observable<BaseReq<List<ShopCommentBean.DataBean.MpcListBean.ListObjBean>>> getCommonList(
+    Observable<BaseReq<List<ReviewsData>>> getCommonList(
             @QueryMap Map<String, Object> params);
 
     /**
@@ -2680,6 +2681,17 @@ public interface ApiService2 {
      */
     @GET("/frontier-trade-web/frontapi/cart/count/get")
     Observable<BaseReq<Integer>> getCartCount2(@QueryMap Map<String, Object> body);
+
+    /**
+     * 获取购物车商品
+     */
+    @GET("/frontier-trade-web/frontapi/cart/product/count/get")
+    Observable<BaseReq<Map<String,Integer>>> getCartDetail(
+            @Query("businessType") int businessType,
+            @Query("activityPlatform") int activityPlatform,
+            @Query("positioner") String positioner,
+            @Query("ids") String ids
+    );
 
     /**
      * 筛选列表
@@ -2794,7 +2806,7 @@ public interface ApiService2 {
 
     @Headers({"Content-Type:application/json;charset=UTF-8", "Accept:application/json"})
     @POST("crm-web/frontapi/member/info/update")
-    Observable<ResultCode<String>> updatePersonInfo(@Body String options);
+    Observable<ResultCode<String>> updatePersonInfo(@Body Map<String, Object> options);
 //    @Headers({"Content-Type:application/x-www-form-urlencoded"})
 //    @POST("/api/fileUpload/putStringWithForm.do")
 //    Observable<ResultCode<PersonInfoBean>> updatePersonInfo(@Body Map<String, Object> options);
@@ -2846,6 +2858,10 @@ public interface ApiService2 {
     //购物须知
     @GET("ouser-web/frontapi/common/entryTerms/get")
     Observable<ResultCode<ShuiFeiContent>> getEntryTermNew(@Query("entryType") String entryType);
+
+    //缺货提醒
+    @POST("frontier-trade-web/frontapi/checkout/user/leakGood/update")
+    Observable<HttpResponse<WalmartCheckoutBean>> leakGoodUpdate(@Body Map<String, Object> options);
 
 
 }

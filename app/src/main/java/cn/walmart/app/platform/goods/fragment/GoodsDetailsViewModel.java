@@ -98,8 +98,8 @@ public class GoodsDetailsViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     if (result.isSuccess()) {
-                        totalCount.setValue(result.getTotal());
-                        commonList.setValue(result.getData());
+//                        totalCount.setValue(result.getTotal());
+//                        commonList.setValue(result.getData());
                     }
                 }, throwable -> {
                     hideLoading();

@@ -2,13 +2,13 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:paddingBottom="6dp">
 
     <TextView
         android:id="@+id/tv_reviews_user"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="189****688"
         android:textColor="#323638"
         android:textSize="14sp"
         android:textStyle="bold"
@@ -16,9 +16,9 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
+        android:id="@+id/tv_reviews_date_location"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="3小时前 发布于 深圳"
         android:textColor="#888E91"
         android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="@id/tv_reviews_user"
@@ -30,11 +30,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:drawableStart="@drawable/ic_goods_reviews_good"
         android:drawablePadding="4dp"
         android:text="赞了该商品"
         android:textColor="#FFB025"
         android:textSize="12sp"
+        app:drawableStartCompat="@drawable/ic_goods_reviews_good"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_reviews_user" />
 
@@ -43,10 +43,18 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="脆嫩爽口，拉丝细密，口感清甜 藕节肥大适合清炒、煲汤都非常不错，推荐商品"
         android:textColor="#323638"
         android:textSize="13sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_reviews_good" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_reviews_body" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

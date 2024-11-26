@@ -42,11 +42,11 @@ public class PriceNewBean {
         private long storeId;
         private long mpId;
         private long skuId;
-        private double salePriceWithTax;
+        private double salePriceWithTax;  // 零售价含税
         private String salePriceWithoutTax;
         private int marketPrice;
-        private String hermesPrice;
-        private String memberPrice;
+        private String hermesPrice;   //  促销价
+        private String memberPrice;   //  会员价
         private String hermesId;
         private String hermesType;
         private String hermesSubType;

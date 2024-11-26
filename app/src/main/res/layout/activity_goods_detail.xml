@@ -57,7 +57,8 @@
         android:id="@+id/nestedScrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="56dp">
+        android:layout_marginBottom="56dp"
+        android:visibility="invisible">
 
         <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="match_parent"

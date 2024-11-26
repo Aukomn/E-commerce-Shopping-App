@@ -36,6 +36,10 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     public CategoryProductAdapter(List<CategoryProductEntity> data) {
         super(data);
+        initItemType();
+    }
+
+    protected void initItemType() {
         addItemType(0, R.layout.item_category_product2);
         addItemType(1, R.layout.item_category_product);
     }
@@ -71,6 +75,15 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         TextView tvCrossedPrice = holder.getView(R.id.tv_crossed_price);
 //        setCrossedPrice(tvCrossedPrice, "");
+
+        TextView quantityInCart = holder.getView(R.id.tv_count);
+        if (item.quantityInCart != null && item.quantityInCart > 0) {
+            quantityInCart.setText(item.quantityInCart.toString());
+            quantityInCart.setVisibility(View.VISIBLE);
+        } else {
+            quantityInCart.setText("");
+            quantityInCart.setVisibility(View.GONE);
+        }
 
         holder.getView(R.id.btn_add).setOnClickListener(view -> {
             if (shoppingListener != null) {

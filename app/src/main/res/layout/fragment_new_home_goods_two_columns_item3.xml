@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/ly_item"
-    android:layout_width="match_parent"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_ffffff_r12"
     android:divider="@drawable/shape_separator_horizontal"
@@ -49,6 +49,24 @@
                     android:scaleType="fitXY"
                     tools:src="@mipmap/app_icon" />
 
+                <ImageView
+                    android:id="@+id/left_top_icon"
+                    android:scaleType="fitXY"
+                    android:visibility="gone"
+                    android:layout_gravity="top|start"
+                    android:layout_width="59dp"
+                    android:layout_height="59dp"/>
+
+
+                <ImageView
+                    android:id="@+id/right_top_icon"
+                    android:scaleType="fitXY"
+                    android:layout_gravity="top|end"
+                    android:visibility="gone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+
                 <include
                     layout="@layout/share_amount_view_big_left"
                     android:layout_width="wrap_content"
@@ -93,6 +111,17 @@
                     android:background="@mipmap/seconds_kill_border_botton"
                     android:gravity="bottom"
                     android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tv_tag_multi_choose"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="bottom|start"
+                    android:visibility="gone"
+                    android:tooltipText="多款可选"
+                    android:layout_marginLeft="@dimen/dp_2"
+                    android:layout_marginBottom="@dimen/dp_2"
+                    />
 
 
                 <LinearLayout
@@ -213,6 +242,7 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_coupons"
+                android:visibility="gone"
                 android:layout_width="match_parent"
                 android:layout_height="17dp"
                 android:layout_marginTop="@dimen/dp_8"
@@ -220,12 +250,33 @@
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 tools:listitem="@layout/fragment_goods_coupons_red_div_item" />
 
-            <ImageView
-                android:id="@+id/iv_send_type"
-                android:layout_width="41dp"
-                android:layout_height="16dp"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dp_8"
-                />
+                android:orientation="horizontal">
+                <ImageView
+                    android:id="@+id/iv_send_type"
+                    android:visibility="gone"
+                    android:layout_width="41dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dp_8" />
+
+                <TextView
+                    android:id="@+id/tv_discout_info"
+                    android:layout_marginLeft="@dimen/dp_8"
+                    android:tooltipText="满29元减5元"
+                    android:textColor="#ffed220b"
+                    android:visibility="gone"
+                    android:paddingLeft="@dimen/dp_4"
+                    android:paddingRight="@dimen/dp_4"
+                    android:background="@drawable/bg_goods_discout_info"
+                    android:textSize="11sp"
+                    android:gravity="center"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/dp_16"/>
+
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -240,15 +291,34 @@
                     android:layout_weight="1"
                     android:orientation="horizontal">
 
+                    <ImageView
+                        android:id="@+id/iv_icon_price"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginRight="4dp"
+                        android:visibility="gone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="16dp"
+                        />
+
                     <TextView
                         android:id="@+id/tv_recommend_goods_price"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:lines="1"
                         android:textColor="@color/color_ff1621"
-                        android:textSize="@dimen/sp_14"
+                        android:textSize="@dimen/sp_16"
                         android:textStyle="bold"
                         tools:text="￥ 5880.00" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/dp_4"
+                        android:lines="1"
+                        android:text="/份"
+                        android:textColor="#ffc9cdcf"
+                        android:textSize="@dimen/sp_14"
+                         />
 
                     <TextView
                         android:id="@+id/tv_price2"
@@ -258,7 +328,7 @@
                         android:paddingLeft="@dimen/dp_8"
                         android:paddingRight="@dimen/dp_8"
                         android:textColor="@color/color_999999"
-                        android:textSize="@dimen/sp_11"
+                        android:textSize="@dimen/sp_12"
                         tools:text="￥5880.00" />
 
                 </LinearLayout>

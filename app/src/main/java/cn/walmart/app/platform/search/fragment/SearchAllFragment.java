@@ -255,7 +255,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
         return max;
     }
 
-    @OnClick({R.id.btn_back, R.id.et_key, R.id.tv_delivery, R.id.tv_sale_num, R.id.ll_price, R.id.screen_container})
+    @OnClick({R.id.btn_back, R.id.goto_cart_layout, R.id.et_key, R.id.tv_delivery, R.id.tv_sale_num, R.id.ll_price, R.id.screen_container})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.btn_back:
@@ -289,9 +289,9 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                 search(true);
                 refreshTabStatus();
                 break;
-//            case R.id.iv_cart:
-//                ((SupportFragment) getParentFragment()).start(CartContainerFragment.newInstance());
-//                break;
+            case R.id.goto_cart_layout:
+                start(CartContainerFragment.newInstance());
+                break;
             case R.id.ll_price:
                 //价格
                 CategoryPopup.showPriceSort(requireContext(), sort_container, (type, low, high) -> {
@@ -489,6 +489,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
 
         viewModel.filterData.observe(getViewLifecycleOwner(), data -> {
             this.filterList = data;
+            refreshTabStatus();
         });
 
         detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {

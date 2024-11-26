@@ -4,6 +4,7 @@ import android.text.TextUtils;
 import android.util.ArrayMap;
 
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -143,6 +144,7 @@ public class CategoryProductReq {
         params.put("areaCode", ShareInfo.getInstance().getAreaCode());
         params.put("historyType", 0);
         params.put("preview", 1);
+        params.put("keyword", keyword);
 //        params.put("field", field);
 //        params.put("sortBy", sortBy);
 
@@ -216,12 +218,15 @@ public class CategoryProductReq {
         params.put("field", field);
         params.put("sortBy", sortBy);
 
-        String positioner = ShareInfo.getInstance().getPositioner();
-        if (!TextUtils.isEmpty(positioner)) {
+//        String positioner = ShareInfo.getInstance().getPositioner();
+        List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();
+        if (stores != null && !stores.isEmpty()) {
             //替换deliverCode方式
 //            positioner = replaceDeliverCode(positioner, deliveryCode);
             //筛选deliverCode方式
-            positioner = searchDeliverCode(positioner, deliveryCode);
+//            positioner = searchDeliverCode(positioner, deliveryCode);
+            //筛选deliverCode方式
+            positioner = searchDeliverCode(stores, deliveryCode);
             params.put("positioner", positioner);
         } else {
             params.put("positioner", ShareInfo.getInstance().getPositioner());
@@ -233,6 +238,37 @@ public class CategoryProductReq {
             params.put("sequenceId", sequenceId);
         }
         return params;
+    }
+
+    private String searchDeliverCode(List<StoreIdTypeBean> stores, int deliveryCode) {
+        StringBuilder stringBuilder = new StringBuilder();
+        boolean isFirst = true;
+        for (StoreIdTypeBean store : stores) {
+            if (deliveryCode == 0) {
+                if (!isFirst) {
+                    stringBuilder.append(",");
+                }
+                stringBuilder.append(store.getStoreId());
+                stringBuilder.append("-");
+                stringBuilder.append(store.getDeliveryType());
+                stringBuilder.append("-");
+                stringBuilder.append(store.getStoreDistance());
+                isFirst = false;
+            } else {
+                if (store.getDeliveryType() == deliveryCode) {
+                    if (!isFirst) {
+                        stringBuilder.append(",");
+                    }
+                    stringBuilder.append(store.getStoreId());
+                    stringBuilder.append("-");
+                    stringBuilder.append(store.getDeliveryType());
+                    stringBuilder.append("-");
+                    stringBuilder.append(store.getStoreDistance());
+                    isFirst = false;
+                }
+            }
+        }
+        return stringBuilder.toString();
     }
 
     private String searchDeliverCode(String positioner, int deliveryCode) {

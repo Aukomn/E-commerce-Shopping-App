@@ -13,19 +13,16 @@ import androidx.annotation.Nullable;
 import com.chinapay.mobilepayment.global.ResultInfo;
 import com.chinapay.mobilepayment.utils.Utils;
 import com.tencent.bugly.crashreport.CrashReport;
-import com.trello.rxlifecycle3.android.ActivityEvent;
 
 import org.greenrobot.eventbus.EventBus;
 
 import cn.jpush.android.api.JPushInterface;
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.launcher.LauncherFragment;
-import cn.walmart.app.launcher.PrivacyEmptyFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -52,11 +49,11 @@ public class MainActivity extends BaseActivity {
 
     @Override
     protected void init(View view) {
-        if (CacheUtil.loadPrefsBoolean(this, Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
+//        if (CacheUtil.loadPrefsBoolean(this, Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
             loadRootFragment(R.id.ly_container, new LauncherFragment());
-        } else {
-            loadRootFragment(R.id.ly_container, new PrivacyEmptyFragment());
-        }
+//        } else {
+//            loadRootFragment(R.id.ly_container, new PrivacyEmptyFragment());
+//        }
 //        loadRootFragment(R.id.ly_container, new LauncherFragment());
         /*String registrationID = JPushInterface.getRegistrationID(this);
         Log.d("极光推送registrationID", registrationID);*/
