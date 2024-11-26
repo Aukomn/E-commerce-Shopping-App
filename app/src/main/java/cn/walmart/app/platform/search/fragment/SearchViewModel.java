@@ -8,6 +8,7 @@ import androidx.lifecycle.MutableLiveData;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -16,6 +17,7 @@ import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.category.FilterEntity;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.search.bean.FuzzySearchEntity;
 import cn.walmart.app.utils.ToastUtil;
 
@@ -25,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -78,7 +81,7 @@ public class SearchViewModel extends BaseViewModel {
                 .subscribe(result -> {
                     if (result.isSuccess()) {
                         if (!ObjectUtils.isEmpty(result.getData().productList)) {
-                            getProductsPrice(context, result.getData().productList, isLoading, isRecommended);
+                            refreshProductsPrice(context, result.getData().productList, isLoading, isRecommended);
                             return;
                         }
                         if (params.getPageNum() == 1 && !isRecommended) {
@@ -103,18 +106,14 @@ public class SearchViewModel extends BaseViewModel {
                 });
     }
 
-
-    private void getProductsPrice(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
+    private void refreshProductsPrice(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(),ShareInfo.getInstance().getPositioner())
+                .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    if (isLoading) {
-                        hideLoading();
-                    }
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
                         List<CategoryProductsPriceEntity> productsPrice = result.getData();
                         for (CategoryProductEntity item : list) {
@@ -127,28 +126,66 @@ public class SearchViewModel extends BaseViewModel {
                                 }
                             }
                         }
-                        if (isRecommended) {
-                            recommendedData.setValue(list);
-                        } else {
-                            searchData.setValue(list);
-                        }
+                        refreshCartItemsTagCount(context, list, isLoading, isRecommended);
                         return;
                     }
-                    if (isRecommended) {
-                        recommendedData.setValue(list);
-                    } else {
-                        searchData.setValue(list);
+                    refreshCartItemsTagCount(context, list, isLoading, isRecommended);
+                }, throwable -> {
+                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+                    refreshCartItemsTagCount(context, list, isLoading, isRecommended);
+                });
+    }
+
+    private void refreshCartItemsTagCount(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
+        if (true) {
+            if (isRecommended) {
+                recommendedData.setValue(list);
+            } else {
+                searchData.setValue(list);
+            }
+            if (isLoading) {
+                hideLoading();
+            }
+            return;
+        }
+        if (isRecommended || !AccountHelper.getInstance().isLogin()) {
+            if (isRecommended) {
+                recommendedData.setValue(list);
+            } else {
+                searchData.setValue(list);
+            }
+            if (isLoading) {
+                hideLoading();
+            }
+            return;
+        }
+        StringBuilder ids = new StringBuilder();
+        for (CategoryProductEntity entity : list) {
+            ids.append(entity.mpId);
+            ids.append(",");
+        }
+        String positioner = ShareInfo.getInstance().getPositioner();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getCartDetail(1, 1, positioner, ids.toString())
+                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    if (isLoading) {
+                        hideLoading();
                     }
+                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
+                        searchData.setValue(list);
+                        return;
+                    }
+                    searchData.setValue(list);
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     if (isLoading) {
                         hideLoading();
                     }
-                    if (isRecommended) {
-                        recommendedData.setValue(list);
-                    } else {
-                        searchData.setValue(list);
-                    }
+                    searchData.setValue(list);
                 });
     }
 

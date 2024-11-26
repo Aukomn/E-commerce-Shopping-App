@@ -144,7 +144,7 @@ public class CategoryProductReq {
         params.put("areaCode", ShareInfo.getInstance().getAreaCode());
         params.put("historyType", 0);
         params.put("preview", 1);
-        params.put("keyword", keyword);
+//        params.put("keyword", keyword);
 //        params.put("field", field);
 //        params.put("sortBy", sortBy);
 
