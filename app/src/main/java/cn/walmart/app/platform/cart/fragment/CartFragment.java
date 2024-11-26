@@ -403,9 +403,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    Log.i("购物车", "result code="+result.getErrorcode());
-                    Log.i("购物车", "result code="+result.getMsg());
-                    Log.i("购物车", "result code="+result.getData());
+//                    Log.i("购物车", "result code="+result.getErrorcode());
+//                    Log.i("购物车", "result code="+result.getMsg());
+//                    Log.i("购物车", "result code="+result.getData());
                     DialogUtil.dismissYJGLoadingDialog();
                     if (result.getErrorcode() == 0) {
                         WalmartCheckoutBean bean = JSONObject.parseObject(result.getData(), WalmartCheckoutBean.class);
