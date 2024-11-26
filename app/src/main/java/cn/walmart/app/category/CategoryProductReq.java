@@ -242,22 +242,29 @@ public class CategoryProductReq {
 
     private String searchDeliverCode(List<StoreIdTypeBean> stores, int deliveryCode) {
         StringBuilder stringBuilder = new StringBuilder();
+        boolean isFirst = true;
         for (StoreIdTypeBean store : stores) {
             if (deliveryCode == 0) {
+                if (!isFirst) {
+                    stringBuilder.append(",");
+                }
                 stringBuilder.append(store.getStoreId());
                 stringBuilder.append("-");
                 stringBuilder.append(store.getDeliveryType());
                 stringBuilder.append("-");
                 stringBuilder.append(store.getStoreDistance());
-                stringBuilder.append(",");
+                isFirst = false;
             } else {
                 if (store.getDeliveryType() == deliveryCode) {
+                    if (!isFirst) {
+                        stringBuilder.append(",");
+                    }
                     stringBuilder.append(store.getStoreId());
                     stringBuilder.append("-");
                     stringBuilder.append(store.getDeliveryType());
                     stringBuilder.append("-");
                     stringBuilder.append(store.getStoreDistance());
-                    stringBuilder.append(",");
+                    isFirst = false;
                 }
             }
         }
