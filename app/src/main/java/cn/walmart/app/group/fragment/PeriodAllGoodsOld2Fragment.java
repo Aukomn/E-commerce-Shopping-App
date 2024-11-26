@@ -31,6 +31,16 @@ import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+import com.youth.banner.Banner;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.BindViews;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
@@ -44,6 +54,7 @@ import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.CouponItemBean;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.group.adapter.GoodSearchNewAdapter;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ShareRequestItem;
@@ -59,7 +70,6 @@ import cn.walmart.app.platform.goods.bean.LimitNumBean;
 import cn.walmart.app.platform.goods.bean.ProductStatusBean;
 import cn.walmart.app.platform.goods.bean.SelectionInfo;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.PeriodCatePopup;
@@ -79,16 +89,6 @@ import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.tabBar.ScrollerTabLayout;
 import cn.walmart.app.widget.timber.TimerWidget;
-import com.youth.banner.Banner;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.BindViews;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -450,7 +450,8 @@ public class PeriodAllGoodsOld2Fragment extends BaseFragment {
             @Override
             public void onItemClick(GoodsSearchBean.ProductList bean) {
                 if (bean != null) {
-                    PeriodAllGoodsOld2Fragment.this.start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
+//                    PeriodAllGoodsOld2Fragment.this.start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
+                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(bean.getMpId()));
                 }
             }
 

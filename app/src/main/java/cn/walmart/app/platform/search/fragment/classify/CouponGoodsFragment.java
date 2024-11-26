@@ -28,6 +28,16 @@ import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -36,9 +46,9 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.CouponItemBean;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
@@ -46,7 +56,6 @@ import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.cart.model.CartListBean;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.search.adapter.PromotionGoodsAdapter;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.helper.IPromotionGoodsCallback;
@@ -58,16 +67,6 @@ import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.YJGEmptyView;
-
-import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import razerdp.basepopup.BasePopupWindow;
@@ -875,7 +874,8 @@ public class CouponGoodsFragment extends BaseFragment implements OnRefreshListen
     @Override
     public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
         // TODO: 2021/6/27
-        start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//        start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
     }
 
     /**
@@ -893,7 +893,8 @@ public class CouponGoodsFragment extends BaseFragment implements OnRefreshListen
                     addCart(this, String.valueOf(data.getMpId()));
                 } else {
                     // 多规格则进入商品详情页
-                    start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//                    start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+                    GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
                 }
             }
         });

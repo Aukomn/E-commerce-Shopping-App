@@ -7,30 +7,20 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.bumptech.glide.Glide;
-import com.scwang.smartrefresh.layout.api.RefreshLayout;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.globalshop.fragment.GlobalShopHomeSubGoodsFragment;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
+import com.bumptech.glide.Glide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
+import com.scwang.smartrefresh.layout.api.RefreshLayout;
+import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
+import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.YJGEmptyView;
+
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -39,19 +29,23 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
+import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.platform.search.helper.IGoodsCallback;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.BadgeValueTextView;
+import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
-
-import cn.walmart.app.platform.search.helper.IGoodsCallback;
-
 import timber.log.Timber;
-
-import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
-import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
-
-import org.jetbrains.annotations.NotNull;
 
 /**
  * @author : LuoSheng
@@ -142,7 +136,8 @@ public class HomeShopProjectActivitiesFragment extends BaseFragment implements O
             @Override
             public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
                 // 进入 商品详情页
-                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+                GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getMpId()));
             }
 
             @Override
@@ -155,7 +150,8 @@ public class HomeShopProjectActivitiesFragment extends BaseFragment implements O
                             addCart(String.valueOf(data.getMpId()));
                         } else {
                             // 多规格则进入商品详情页
-                            ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//                            ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+                            GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getMpId()));
                         }
                     }
                 });

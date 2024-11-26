@@ -1,6 +1,12 @@
 package cn.walmart.app.platform.home.provider;
 
 
+import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_FIVE_ONE;
+import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_FIVE_TWO;
+import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_ONE;
+import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_THREE;
+import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_TWO;
+
 import android.graphics.Color;
 import android.os.Build;
 import android.text.SpannableString;
@@ -14,7 +20,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.amap.api.maps2d.model.LatLng;
@@ -24,6 +29,16 @@ import com.google.android.flexbox.FlexDirection;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.json.JSONObject;
+
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
 import cn.walmart.app.R;
 import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -32,6 +47,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.CouponItemBean;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.login.onekey.utils.DensityUtils;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
@@ -53,36 +69,12 @@ import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;
-import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-
-import org.json.JSONObject;
-
-import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
-
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_FIVE_ONE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_FIVE_TWO;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_ONE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_THREE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_ONE_TWO;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_THREE_ONE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_THREE_THREE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_THREE_TWO;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_TWO_FOUR;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_TWO_ONE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_TWO_THREE;
-import static cn.walmart.app.platform.search.widget.CouponView.TYPE_ENOUGH_TWO_TWO;
 
 //首页挂件--店铺列表(分页模式)
 public class ShopListPagingProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
@@ -714,7 +706,8 @@ public class ShopListPagingProvider extends BaseItemProvider<PlatformPageMultiIt
                             if (item.getProductOperateType().getOperateType() == 0) {
                                 mFragment.start(HomeShopDetailsFragment.getInstance(String.valueOf(item.getStoreId())));
                             }else {
-                                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//                                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+                                GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
                             }
                         });
             } catch (Exception e) {

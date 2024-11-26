@@ -28,15 +28,22 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.util.ArrayList;
+import java.util.Hashtable;
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.ScanFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.group.bean.ZiTiScanResult;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.usercenter.fragment.ZiTiMoreOrderDetailFragment;
 import cn.walmart.app.platform.usercenter.fragment.ZiTiOrderDetailFragment;
 import cn.walmart.app.popup.PermissionExplainPopup;
@@ -49,13 +56,6 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.H5WebFragment;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.listener.OnSingleClickListener;
-
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.util.ArrayList;
-import java.util.Hashtable;
-import java.util.List;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -446,7 +446,8 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
         if (result.contains(",")) {
             String[] split = result.split(",");
             if (split.length >= 2) {
-                start(GoodsDetailFragment.newInstance(String.valueOf(split[1])));
+//                start(GoodsDetailFragment.newInstance(String.valueOf(split[1])));
+                GoodsDetailActivity.startActivity(getContext(), String.valueOf(split[1]));
             }
         } else {
             Toast.makeText(getActivity(), "商品二维码有误", Toast.LENGTH_SHORT).show();

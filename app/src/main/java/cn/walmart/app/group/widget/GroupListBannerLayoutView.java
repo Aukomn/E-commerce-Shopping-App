@@ -13,15 +13,6 @@ import androidx.annotation.Nullable;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
-import cn.walmart.app.R;
-import cn.walmart.app.group.bean.GroupBannerBean;
-import cn.walmart.app.group.bean.GroupGoodsListBean;
-import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
-import cn.walmart.app.group.fragment.PeriodAllGoodsOldFragment;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.RatioImageView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import com.youth.banner.Banner;
 import com.youth.banner.adapter.BannerAdapter;
 import com.youth.banner.indicator.CircleIndicator;
@@ -29,7 +20,13 @@ import com.youth.banner.listener.OnBannerListener;
 
 import java.util.List;
 
-import me.yokeyword.fragmentation.SupportFragment;
+import cn.walmart.app.R;
+import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.group.bean.GroupGoodsListBean;
+import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.RatioImageView;
+import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 /**
  * 活动页 --  联盛团banner
@@ -72,7 +69,8 @@ public class GroupListBannerLayoutView extends LinearLayout {
         mBannerAdapter.setOnBannerListener(new OnBannerListener<GroupGoodsListBean.ProductSubInfoVOSBean>() {
             @Override
             public void OnBannerClick(GroupGoodsListBean.ProductSubInfoVOSBean data, int position) {
-                mFragment.start(GoodsDetailFragment.newInstance(data.getProductId()));
+//                mFragment.start(GoodsDetailFragment.newInstance(data.getProductId()));
+                GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getProductId()));
             }
         });
 

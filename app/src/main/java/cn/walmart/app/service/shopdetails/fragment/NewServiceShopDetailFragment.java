@@ -40,6 +40,15 @@ import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.willy.ratingbar.ScaleRatingBar;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
@@ -52,14 +61,13 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.globalshop.adapter.GlobalCouponsItemAdapter;
 import cn.walmart.app.group.fragment.GroupHomeFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.NewServiceShopGoodBean;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.platform.goods.bean.ConnectBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.goods.fragment.GoodsEvaluateFragment;
 import cn.walmart.app.platform.goods.fragment.LookBigImgFragment;
 import cn.walmart.app.platform.goods.view.ConnectPop;
@@ -89,15 +97,6 @@ import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.listener.OnSimpleTabSelectListener;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-
-import butterknife.BindView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import okhttp3.MediaType;
@@ -1228,7 +1227,8 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
                 break;
             case R.id.fl_root:
                 GoodsSearchBean.ProductList bean = (GoodsSearchBean.ProductList) v.getTag();
-                start(GoodsDetailFragment.newInstance(bean.getMpId() + ""));
+//                start(GoodsDetailFragment.newInstance(bean.getMpId() + ""));
+                GoodsDetailActivity.startActivity(getContext(), String.valueOf(bean.getMpId()));
                 break;
             case R.id.ll_coupon:
                 showCouponList(couponsBeans);

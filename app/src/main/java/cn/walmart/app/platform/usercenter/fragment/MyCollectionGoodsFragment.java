@@ -9,20 +9,31 @@ import android.text.style.AbsoluteSizeSpan;
 import android.view.View;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.platform.goods.bean.SaleStatus;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.usercenter.bean.CollectionGoodBean;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.PriceUtils;
@@ -32,20 +43,8 @@ import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.RecyclerView;
-
-import butterknife.BindView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 /**
@@ -90,7 +89,8 @@ public class MyCollectionGoodsFragment extends BaseFragment {
         goodsItemAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             //进入商品详情页
             if (goodsItemAdapter.getItem(i) != null) {
-                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(goodsItemAdapter.getItem(i).getMpId())));
+//                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(goodsItemAdapter.getItem(i).getMpId())));
+                GoodsDetailActivity.startActivity(getContext(), String.valueOf(goodsItemAdapter.getItem(i).getMpId()));
             }
         });
         goodsItemAdapter.setOnLoadMoreListener(new BaseQuickAdapter.RequestLoadMoreListener() {

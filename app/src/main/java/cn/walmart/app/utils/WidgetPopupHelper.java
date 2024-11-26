@@ -2,12 +2,21 @@ package cn.walmart.app.utils;
 
 import android.os.Build;
 import android.text.TextUtils;
-import android.util.Log;
 
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
+
+import org.greenrobot.eventbus.EventBus;
+import org.json.JSONObject;
+
+import java.net.URLDecoder;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.activities.FloorNavigationFragment;
 import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
@@ -16,6 +25,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.coupon.fragment.GetCouponFragment;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.group.fragment.GroupHomeNewFragment;
@@ -26,24 +36,10 @@ import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFragment;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.platform.search.fragment.NewPlatformSearchResultFragment;
 import cn.walmart.app.seckill.fragment.SeckillFragment;
-
-import org.greenrobot.eventbus.EventBus;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.io.UnsupportedEncodingException;
-import java.net.URLDecoder;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import timber.log.Timber;
 
 //弹窗跳转
 public class WidgetPopupHelper {
@@ -81,7 +77,8 @@ public class WidgetPopupHelper {
                         return;
                     }
                     String goodsId = data.substring(data.indexOf("itemId=") + 7, data.length());
-                    mFragment.start(GoodsDetailFragment.newInstance(goodsId));
+//                    mFragment.start(GoodsDetailFragment.newInstance(goodsId));
+                    GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(goodsId));
                 }
             } else if (type.contains("搜索页")) {
                 String keyword = type2;

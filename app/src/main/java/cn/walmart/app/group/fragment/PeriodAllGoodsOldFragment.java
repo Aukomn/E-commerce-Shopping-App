@@ -30,6 +30,16 @@ import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+import com.youth.banner.Banner;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.BindViews;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
@@ -41,6 +51,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.group.adapter.GoodSearchAdapter;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ShareRequestItem;
@@ -52,7 +63,6 @@ import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.platform.cart.fragment.CartFragment;
 import cn.walmart.app.platform.cart.model.CartListBean;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.helper.LabelHelper;
 import cn.walmart.app.popup.PromptNewPopup;
@@ -69,16 +79,6 @@ import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.refresh.DefaultRefreshFooter;
 import cn.walmart.app.widget.tabBar.ScrollerTabLayout;
 import cn.walmart.app.widget.timber.TimerWidget;
-import com.youth.banner.Banner;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.BindViews;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -341,7 +341,8 @@ public class PeriodAllGoodsOldFragment extends BaseFragment {
             @Override
             public void onItemClick(GoodsSearchBean.ProductList bean) {
                 if (bean != null) {
-                    PeriodAllGoodsOldFragment.this.start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
+//                    PeriodAllGoodsOldFragment.this.start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
+                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(bean.getMpId()));
                 }
             }
 

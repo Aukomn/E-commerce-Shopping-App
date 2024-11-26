@@ -1,10 +1,26 @@
 package cn.walmart.app.utils;
 
+import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_CHOICE;
+import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_GLOBAL;
+import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_MALL;
+
 import android.os.Build;
+
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
+
+import org.greenrobot.eventbus.EventBus;
+import org.json.JSONArray;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.activities.FloorNavigationFragment;
 import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
@@ -13,6 +29,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.coupon.fragment.GetCouponFragment;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
@@ -33,21 +50,10 @@ import cn.walmart.app.platform.search.fragment.all.SearchAllHomeResultFragment;
 import cn.walmart.app.platform.search.fragment.classify.GlobalSearchFragment;
 import cn.walmart.app.popup.RandomCouponPopup;
 import cn.walmart.app.seckill.fragment.SeckillFragment;
-import org.greenrobot.eventbus.EventBus;
-import org.json.JSONArray;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
 import timber.log.Timber;
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_CHOICE;
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_GLOBAL;
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_MALL;
 
 //首页挂件跳转工具
 public class WidgetsSkipHelper {
@@ -306,7 +312,8 @@ public class WidgetsSkipHelper {
                 return;
             }
             String goodsId = appData.substring(appData.indexOf("itemId=") + 7, appData.length());
-            mFragment.start(GoodsDetailFragment.newInstance(goodsId));
+//            mFragment.start(GoodsDetailFragment.newInstance(goodsId));
+            GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(goodsId));
 
         }
 

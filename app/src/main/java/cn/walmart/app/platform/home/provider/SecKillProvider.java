@@ -21,10 +21,14 @@ import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.KillInfoBean;
@@ -41,9 +45,6 @@ import cn.walmart.app.utils.WidgetsSkipHelper;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
-
-import java.util.List;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -211,7 +212,8 @@ public class SecKillProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
                             .setText(R.id.tv_recommend_goods_description, item.getName())
                             .setOnClickListener(R.id.ly_item, v -> {
                                 // 到家商品不参与秒杀，直接跳到详情
-                                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//                                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+                                GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
                             });
                 } catch (Exception e) {
                     e.printStackTrace();

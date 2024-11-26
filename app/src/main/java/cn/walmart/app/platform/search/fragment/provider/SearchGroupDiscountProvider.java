@@ -9,13 +9,10 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.AbsoluteSizeSpan;
 import android.text.style.ForegroundColorSpan;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -37,13 +34,19 @@ import com.google.android.flexbox.FlexboxLayoutManager;
 import com.lxj.xpopup.XPopup;
 import com.lxj.xpopup.enums.PopupPosition;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.group.bean.GroupHomeSearchBean;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
@@ -58,28 +61,18 @@ import cn.walmart.app.platform.search.bean.SearchResultTypeBean;
 import cn.walmart.app.platform.search.fragment.adapter.SearchResultCateAdapter;
 import cn.walmart.app.platform.search.fragment.adapter.SearchResultListAdapter;
 import cn.walmart.app.platform.search.fragment.all.SearchAllGoodsResultFragment;
-import cn.walmart.app.platform.search.fragment.all.SearchAllHomeResultFragment;
 import cn.walmart.app.platform.search.widget.CustomDrawerPopupView;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.ImageLoaderUtil;
-import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.SpanUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 //搜索-团购优惠
@@ -422,7 +415,8 @@ public class SearchGroupDiscountProvider extends BaseItemProvider<SearchMultiIte
                         .setText(R.id.tv_share_new, "分享赚" + PriceUtils.zHuan2(item.getPlist().getCommissionAmount())+"元")
                         .setText(R.id.tv_left, "分享赚" + PriceUtils.zHuan2(item.getAmount())+"元")*/
                         .setOnClickListener(R.id.rl_top_view, v -> {
-                            mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//                            mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+                            GoodsDetailActivity.startActivity(mContext, String.valueOf(item.getMpId()));
                         }).setOnClickListener(R.id.ly_store, v -> {
                     mFragment.start(NewServiceShopDetailFragment.getInstance(String.valueOf(item.getStoreId())));
                 }).setOnClickListener(R.id.add, v -> {
