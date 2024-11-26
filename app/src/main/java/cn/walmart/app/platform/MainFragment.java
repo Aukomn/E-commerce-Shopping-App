@@ -510,7 +510,11 @@ public class MainFragment extends BaseFragment {
             Map<String, Object> params = new ArrayMap<>();
             params.put("activityPlatform", 1);
             params.put("businessType", 1);
-            params.put("positioner", ShareInfo.getInstance().getPositioner());
+            String positioner = ShareInfo.getInstance().getPositioner();
+            if (positioner == null || positioner.isEmpty()) {
+                positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
+            }
+            params.put("positioner", positioner);
             //params.put("positioner", "2410170000000004-1-0");
             RetrofitClient.getInstance()
                     .getNewApiService()
