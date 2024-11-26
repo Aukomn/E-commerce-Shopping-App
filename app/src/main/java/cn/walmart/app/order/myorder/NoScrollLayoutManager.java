@@ -18,4 +18,5 @@ public class NoScrollLayoutManager extends LinearLayoutManager {
     public boolean canScrollVertically() {
         return false;
     }
+
 }

@@ -102,12 +102,9 @@
         android:id="@+id/cardview_more"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        android:layout_marginBottom="@dimen/dp_20"
         android:orientation="vertical"
         android:visibility="gone"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/iv_delivery_type">
+        app:layout_constraintBottom_toTopOf="@+id/btn_more">
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -138,7 +135,21 @@
                 android:text="申请售后"
                 android:textColor="#111314"
                 android:textSize="@dimen/dp_12" />
+            <View
+                android:layout_width="48dp"
+                android:layout_height="1dp"
+                android:layout_gravity="center_horizontal"
+                android:background="#999999" />
 
+            <TextView
+                android:id="@+id/tv_ZaiCiOpen"
+                android:layout_width="80dp"
+                android:layout_height="37dp"
+                android:gravity="center"
+                android:text="再次开票"
+                android:visibility="gone"
+                android:textColor="#111314"
+                android:textSize="@dimen/dp_12" />
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

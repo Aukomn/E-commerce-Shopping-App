@@ -325,6 +325,7 @@ public class OrderListFragment extends BaseFragment {
 
 
     }
+
     private List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS=new ArrayList<>();
     //再次购买
     private void getCartAgainPay(String orderCode){
@@ -363,7 +364,7 @@ public class OrderListFragment extends BaseFragment {
                 });
     }
     private PopupWindow popupWindowCard;
-    private int isxuanzheShop=0;
+    private int isxuanzheShop;
     //再次购买
     private void ShowCarPayDialog(List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS){
         if(popupWindowCard!=null){
@@ -413,7 +414,9 @@ public class OrderListFragment extends BaseFragment {
             }
         });
         for (int i=0;i<itemListDTOS.size();i++){
-            isxuanzheShop=+itemListDTOS.get(i).num;
+            if(itemListDTOS.get(i).status==1){
+                isxuanzheShop=isxuanzheShop+itemListDTOS.get(i).num;
+            }
         }
         recyclerView_shop.setAdapter(new BaseRVAdapter(getActivity(),itemListDTOS) {
             @Override
