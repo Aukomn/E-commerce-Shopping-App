@@ -208,10 +208,21 @@ public class GoodModuleDataBean {
         //4:全球购
         private int deliveryType;
 
+        private int quantityInCart; //  已加车个数
+
+
         private List<ScriptBean> scripts;  // 角标
 
         public List<ScriptBean> getScripts() {
             return scripts;
+        }
+
+        public int getQuantityInCart() {
+            return quantityInCart;
+        }
+
+        public void setQuantityInCart(int quantityInCart) {
+            this.quantityInCart = quantityInCart;
         }
 
         public void setScripts(List<ScriptBean> scripts) {

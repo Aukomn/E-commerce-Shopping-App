@@ -338,11 +338,34 @@
 
                 </LinearLayout>
 
-                <ImageView
-                    android:id="@+id/add"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:src="@mipmap/add_cart" />
+                <RelativeLayout
+                    android:layout_width="34dp"
+                    android:layout_height="34dp">
+
+                    <ImageView
+                        android:id="@+id/add"
+                        android:layout_centerInParent="true"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@mipmap/add_cart" />
+
+                    <TextView
+                        android:id="@+id/tv_goods_count"
+                        android:gravity="center"
+                        android:textSize="10sp"
+                        android:visibility="visible"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:background="@drawable/bg_text_good_count"
+                        android:textColor="#ffffffff"
+                        android:minHeight="@dimen/dp_14"
+                        android:minWidth="@dimen/dp_14"
+                        android:layout_width="@dimen/dp_14"
+                        android:layout_height="@dimen/dp_14"/>
+
+
+                </RelativeLayout>
+
             </LinearLayout>
 
             <include layout="@layout/share_amount_view" />
