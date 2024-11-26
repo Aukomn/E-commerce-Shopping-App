@@ -489,6 +489,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
 
         viewModel.filterData.observe(getViewLifecycleOwner(), data -> {
             this.filterList = data;
+            refreshTabStatus();
         });
 
         detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
