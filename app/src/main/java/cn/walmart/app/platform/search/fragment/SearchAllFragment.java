@@ -66,6 +66,7 @@ import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
+import cn.walmart.app.platform.search.PriceFilterDialog;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.event.RefreshSearchResultEvent;
 import cn.walmart.app.platform.search.helper.IGoodsCallback;
@@ -276,7 +277,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                 break;
             case R.id.ll_price:
                 //价格
-                CategoryPopup.showPriceSort(requireContext(), sort_container, (type, low, high) -> {
+                new PriceFilterDialog(requireContext(), (type, low, high) -> {
                     cb_price.setSelected(false);
                     if (low != 0 || high != 0) {
                         params.setPriceRange(low + "," + high);
@@ -288,7 +289,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                     //  params.setSortType(type);
                     search(true);
                     refreshTabStatus();
-                });
+                }).show();
                 break;
             case R.id.screen_container:
                 //筛选
