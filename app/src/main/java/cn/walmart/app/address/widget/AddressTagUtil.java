@@ -20,7 +20,7 @@ public class AddressTagUtil {
         Bitmap bitmap = convertViewToBitmap(view);
         Drawable d = new BitmapDrawable(bitmap);
         d.setBounds(0, 0, tv_tag.getWidth(), tv_tag.getHeight());//缺少这句的话，不会报错，但是图片不回显示
-        ImageSpan span = new ImageSpan(d, ImageSpan.ALIGN_BASELINE);//图片将对齐底部边线
+        ImageSpan span = new ImageSpan(d, ImageSpan.ALIGN_CENTER);//图片将对齐底部边线
         return span;
     }
 
@@ -30,7 +30,6 @@ public class AddressTagUtil {
         view.buildDrawingCache();
         Bitmap bitmap = view.getDrawingCache();
         return bitmap;
-
     }
 
 }

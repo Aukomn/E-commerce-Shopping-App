@@ -638,7 +638,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             if (item.getExactAddress() == null) {
                 String[] arrs = item.getDetailAddress().split(" ");
                 if (arrs != null && arrs.length >= 3) {
-                    detail = arrs[1] + arrs[1] + arrs[1] + arrs[1] + arrs[1] + arrs[1] + arrs[1];
+                    detail = arrs[1];
                 }
             } else {
                 detail = String.format(Locale.getDefault(), "%s  %s ", item.getExactAddress(), item.getDetailAddress());
