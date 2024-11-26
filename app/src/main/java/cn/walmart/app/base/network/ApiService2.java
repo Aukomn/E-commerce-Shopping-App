@@ -2795,7 +2795,7 @@ public interface ApiService2 {
 
     @Headers({"Content-Type:application/json;charset=UTF-8", "Accept:application/json"})
     @POST("crm-web/frontapi/member/info/update")
-    Observable<ResultCode<String>> updatePersonInfo(@Body String options);
+    Observable<ResultCode<String>> updatePersonInfo(@Body Map<String, Object> options);
 //    @Headers({"Content-Type:application/x-www-form-urlencoded"})
 //    @POST("/api/fileUpload/putStringWithForm.do")
 //    Observable<ResultCode<PersonInfoBean>> updatePersonInfo(@Body Map<String, Object> options);
