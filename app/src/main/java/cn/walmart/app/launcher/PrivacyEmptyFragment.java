@@ -55,6 +55,8 @@ public class PrivacyEmptyFragment extends BaseFragment {
         viewModel.termsLiveData.observe(this, entryTerms -> {
             if (!LauncherFragment.isNeedShow(getContext(),entryTerms)) {
                 //TODO
+                initThirdPartySDK();
+                startWithPop(new SplashFragment());
                 return;
             }
 
