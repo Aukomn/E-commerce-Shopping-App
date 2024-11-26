@@ -1,14 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:divider="@drawable/shape_space_horizontal_12dp"
+    xmlns:tools="http://schemas.android.com/tools"
     android:gravity="center_vertical|right"
     android:orientation="horizontal"
     android:showDividers="middle">
 
+
+    <cn.walmart.app.widget.StateButton
+        android:id="@+id/btn_MoreOrBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="@dimen/dp_12"
+        android:lines="1"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingLeft="@dimen/dp_12"
+        android:paddingTop="@dimen/dp_4"
+        android:paddingRight="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_4"
+        android:stateListAnimator="@null"
+        android:text="更多"
+        android:textSize="16dp"
+        android:visibility="gone"
+        app:normalStrokeWidth="@dimen/dp_1_half"
+        app:normalTextColor="@color/color_333333"
+        app:radius="@dimen/dp_16"
+        tools:visibility="visible" />
+    <View
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_sun_order"
         android:layout_width="wrap_content"
@@ -17,6 +41,7 @@
         android:minWidth="0dp"
         android:minHeight="0dp"
         android:paddingLeft="@dimen/dp_12"
+        android:layout_marginRight="@dimen/dp_12"
         android:paddingTop="@dimen/dp_4"
         android:paddingRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_4"
@@ -29,12 +54,12 @@
         app:normalStrokeWidth="@dimen/dp_1_half"
         app:normalTextColor="@color/color_333333"
         app:radius="@dimen/dp_16"
-        tools:visibility="visible" />
-
+        tools:visibility="gone" />
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_cancel_order"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginRight="@dimen/dp_12"
         android:lines="1"
         android:minWidth="0dp"
         android:minHeight="0dp"
@@ -60,6 +85,7 @@
         android:minWidth="0dp"
         android:minHeight="0dp"
         android:paddingLeft="@dimen/dp_12"
+        android:layout_marginRight="@dimen/dp_12"
         android:paddingTop="@dimen/dp_4"
         android:paddingRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_4"
@@ -72,7 +98,7 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_111314"
         app:radius="34dp"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_ZaiCiOpenInvoice"
         android:layout_width="wrap_content"
@@ -80,6 +106,7 @@
         android:lines="1"
         android:minWidth="0dp"
         android:minHeight="0dp"
+        android:layout_marginRight="@dimen/dp_12"
         android:paddingLeft="@dimen/dp_12"
         android:paddingTop="@dimen/dp_4"
         android:paddingRight="@dimen/dp_12"
@@ -93,6 +120,28 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_111314"
         app:radius="34dp"
+        tools:visibility="gone" />
+    <cn.walmart.app.widget.StateButton
+        android:id="@+id/btn_GouPingJBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="@dimen/dp_12"
+        android:lines="1"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingLeft="@dimen/dp_12"
+        android:paddingTop="@dimen/dp_4"
+        android:paddingRight="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_4"
+        android:stateListAnimator="@null"
+        android:text="去评价"
+        android:textSize="16dp"
+        android:visibility="gone"
+        app:normalBackgroundColor="@color/color_white"
+        app:normalStrokeColor="@color/color_999999"
+        app:normalStrokeWidth="@dimen/dp_1_half"
+        app:normalTextColor="@color/color_333333"
+        app:radius="@dimen/dp_16"
         tools:visibility="visible" />
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_LookInvoice"
@@ -102,6 +151,7 @@
         android:minWidth="0dp"
         android:minHeight="0dp"
         android:paddingLeft="@dimen/dp_12"
+        android:layout_marginRight="@dimen/dp_12"
         android:paddingTop="@dimen/dp_4"
         android:paddingRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_4"
@@ -114,7 +164,7 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_111314"
         app:radius="34dp"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_apply_refund"
         android:layout_width="wrap_content"
@@ -123,6 +173,7 @@
         android:minWidth="0dp"
         android:minHeight="0dp"
         android:paddingLeft="@dimen/dp_12"
+        android:layout_marginRight="@dimen/dp_12"
         android:paddingTop="@dimen/dp_4"
         android:paddingRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_4"
@@ -135,7 +186,7 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_111314"
         app:radius="34dp"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_delete_order"
@@ -143,6 +194,7 @@
         android:layout_height="wrap_content"
         android:lines="1"
         android:minWidth="0dp"
+        android:layout_marginRight="@dimen/dp_12"
         android:minHeight="0dp"
         android:paddingLeft="@dimen/dp_12"
         android:paddingTop="@dimen/dp_4"
@@ -157,13 +209,14 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_111314"
         app:radius="34dp"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_refund_detail"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:lines="1"
+        android:layout_marginRight="@dimen/dp_12"
         android:minWidth="0dp"
         android:minHeight="0dp"
         android:paddingLeft="@dimen/dp_12"
@@ -179,7 +232,7 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_111314"
         app:radius="34dp"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_contract_service"
@@ -191,6 +244,7 @@
         android:paddingLeft="@dimen/dp_12"
         android:paddingTop="@dimen/dp_4"
         android:paddingRight="@dimen/dp_12"
+        android:layout_marginRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_4"
         android:stateListAnimator="@null"
         android:text="联系客服"
@@ -201,7 +255,7 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_111314"
         app:radius="34dp"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_delivery"
@@ -212,6 +266,7 @@
         android:minHeight="0dp"
         android:paddingLeft="@dimen/dp_12"
         android:paddingTop="@dimen/dp_4"
+        android:layout_marginRight="@dimen/dp_12"
         android:paddingRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_4"
         android:stateListAnimator="@null"
@@ -223,7 +278,7 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_111314"
         app:radius="34dp"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_apply_after_sales"
@@ -234,6 +289,7 @@
         android:minHeight="0dp"
         android:paddingLeft="@dimen/dp_12"
         android:paddingTop="@dimen/dp_4"
+        android:layout_marginRight="@dimen/dp_12"
         android:paddingRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_4"
         android:stateListAnimator="@null"
@@ -245,7 +301,7 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_111314"
         app:radius="34dp"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_delivery_check"
@@ -260,6 +316,7 @@
         android:paddingBottom="@dimen/dp_4"
         android:stateListAnimator="@null"
         android:text="配送查询"
+        android:layout_marginRight="@dimen/dp_12"
         android:textSize="16dp"
         android:visibility="gone"
         app:normalBackgroundColor="@color/color_white"
@@ -267,7 +324,7 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_111314"
         app:radius="34dp"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_apply_cancel"
@@ -279,6 +336,7 @@
         android:paddingLeft="@dimen/dp_12"
         android:paddingTop="@dimen/dp_4"
         android:paddingRight="@dimen/dp_12"
+        android:layout_marginRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_4"
         android:stateListAnimator="@null"
         android:text="取消申请"
@@ -289,7 +347,7 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_111314"
         app:radius="34dp"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_immediately_payment"
@@ -302,6 +360,7 @@
         android:paddingTop="@dimen/dp_4"
         android:paddingRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_4"
+        android:layout_marginRight="@dimen/dp_12"
         android:stateListAnimator="@null"
         android:text="去支付"
         android:textSize="16dp"
@@ -311,7 +370,7 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/white"
         app:radius="34dp"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_logistics_track"
@@ -326,6 +385,7 @@
         android:paddingBottom="@dimen/dp_4"
         android:stateListAnimator="@null"
         android:text="查询物流"
+        android:layout_marginRight="@dimen/dp_12"
         android:textSize="@dimen/sp_16"
         android:visibility="gone"
         app:normalBackgroundColor="@color/color_white"
@@ -333,7 +393,7 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_111314"
         app:radius="34dp"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_confirm_order"
@@ -348,6 +408,7 @@
         android:paddingBottom="@dimen/dp_4"
         android:stateListAnimator="@null"
         android:text="确认收货"
+        android:layout_marginRight="@dimen/dp_12"
         android:textSize="@dimen/sp_12"
         android:visibility="gone"
         app:normalBackgroundColor="@color/white"
@@ -355,7 +416,7 @@
         app:normalStrokeWidth="@dimen/dp_1_half"
         app:normalTextColor="@color/color_ff4050"
         app:radius="@dimen/dp_16"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_immediately_rate"
@@ -371,13 +432,14 @@
         android:stateListAnimator="@null"
         android:text="立即评价"
         android:textSize="@dimen/sp_12"
+        android:layout_marginRight="@dimen/dp_12"
         android:visibility="gone"
         app:normalBackgroundColor="@color/white"
         app:normalStrokeColor="@color/color_ff4050"
         app:normalStrokeWidth="@dimen/dp_1_half"
         app:normalTextColor="@color/color_ff4050"
         app:radius="@dimen/dp_16"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_add_rate"
@@ -389,6 +451,7 @@
         android:paddingLeft="@dimen/dp_12"
         android:paddingTop="@dimen/dp_4"
         android:paddingRight="@dimen/dp_12"
+        android:layout_marginRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_4"
         android:stateListAnimator="@null"
         android:text="追加评价"
@@ -399,7 +462,7 @@
         app:normalStrokeWidth="@dimen/dp_1_half"
         app:normalTextColor="@color/color_ff101b"
         app:radius="@dimen/dp_16"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_to_complain"
@@ -412,6 +475,7 @@
         android:paddingTop="@dimen/dp_4"
         android:paddingRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_4"
+        android:layout_marginRight="@dimen/dp_12"
         android:stateListAnimator="@null"
         android:text="我要投诉"
         android:textSize="@dimen/sp_12"
@@ -421,7 +485,7 @@
         app:normalStrokeWidth="@dimen/dp_1_half"
         app:normalTextColor="@color/color_ff4050"
         app:radius="@dimen/dp_16"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_choose_door_method"
@@ -431,6 +495,7 @@
         android:minWidth="0dp"
         android:minHeight="0dp"
         android:paddingLeft="@dimen/dp_12"
+        android:layout_marginRight="@dimen/dp_12"
         android:paddingTop="@dimen/dp_4"
         android:paddingRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_4"
@@ -443,7 +508,7 @@
         app:normalStrokeWidth="@dimen/dp_1_half"
         app:normalTextColor="@color/color_333333"
         app:radius="@dimen/dp_16"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_waiting_for_doorstep"
@@ -457,6 +522,7 @@
         android:paddingRight="@dimen/dp_12"
         android:paddingBottom="@dimen/dp_4"
         android:stateListAnimator="@null"
+        android:layout_marginRight="@dimen/dp_12"
         android:text="等待上门取件"
         android:textSize="@dimen/sp_12"
         android:visibility="gone"
@@ -465,7 +531,8 @@
         app:normalStrokeWidth="@dimen/dp_1_half"
         app:normalTextColor="@color/color_333333"
         app:radius="@dimen/dp_16"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
+
 
     <cn.walmart.app.widget.StateButton
         android:id="@+id/btn_buy_again"
@@ -482,11 +549,12 @@
         android:text="再次购买"
         android:textSize="@dimen/sp_16"
         android:visibility="gone"
+        android:layout_marginRight="@dimen/dp_12"
         app:normalBackgroundColor="@color/color_white"
         app:normalStrokeColor="@color/color_0787f3"
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_0787f3"
         app:radius="@dimen/dp_16"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 
 </LinearLayout>

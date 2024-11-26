@@ -36,7 +36,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
     @Override
     protected void convert(@NonNull BaseViewHolder holder, OrderListEntity item) {
         ImageView deliveryLabel = holder.getView(R.id.iv_delivery_type);
-        setDeliveryLabel(deliveryLabel, item.extField1);
+        setDeliveryLabel(deliveryLabel, item.extField1+"");
         setOrderState(holder.getView(R.id.tv_order_state), item.orderStatus);
         RecyclerView recyclerView = holder.getView(R.id.rv_picture);
 //        OrderImageAdapter imageAdapter = new OrderImageAdapter();
@@ -136,11 +136,9 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         holder.getView(R.id.btn_more).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(isshowMore){
-                    isshowMore=false;
+                if(holder.getView(R.id.cardview_more).getVisibility()==View.VISIBLE){
                     holder.getView(R.id.cardview_more).setVisibility(View.GONE);
                 }else {
-                    isshowMore=true;
                     holder.getView(R.id.cardview_more).setVisibility(View.VISIBLE);
                 }
             }
@@ -162,6 +160,12 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         });
         //再次开票
         holder.getView(R.id.btn_zaicOpenInvoice).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onOpenInvoiceClick(item);
+            }
+        });
+        holder.getView(R.id.tv_ZaiCiOpen).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 onActionListener.onOpenInvoiceClick(item);
@@ -245,23 +249,37 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }else {
             holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
         }
-        if(item.operations.canReorderInvoice.display){
-            holder.getView(R.id.btn_zaicOpenInvoice).setVisibility(View.VISIBLE);
-        }else {
-            holder.getView(R.id.btn_zaicOpenInvoice).setVisibility(View.GONE);
-        }
+
         if(item.operations.canAfterSale.display){//申请售后
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.VISIBLE);
-//            holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
-//            holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
         }else {
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
-
-//            holder.getView(R.id.btn_more).setVisibility(View.GONE);
+        }
+        if(item.operations.canImmediatelyEvaluate.display){
+            holder.getView(R.id.btn_evaluate).setVisibility(View.VISIBLE);
+        }else {
+            holder.getView(R.id.btn_evaluate).setVisibility(View.GONE);
+        }
+//        if(item.operations.canReorderInvoice.display){
+//            holder.getView(R.id.btn_zaicOpenInvoice).setVisibility(View.VISIBLE);
+//        }else {
+//            holder.getView(R.id.btn_zaicOpenInvoice).setVisibility(View.GONE);
+//        }
+        if(item.orderStatus==1999){
+            holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
+            holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+            if(item.operations.canReorderInvoice.display){
+                holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.VISIBLE);
+            }else {
+                holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.GONE);
+            }
+        }else {
+            holder.getView(R.id.btn_more).setVisibility(View.GONE);
         }
     }
 
     private void setDeliveryLabel(ImageView imageView, String type) {
+
         switch (type) {//1-极速达 2-半日达 3-全城配
             case "1":
             case "2":
@@ -271,7 +289,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 imageView.setImageResource(R.drawable.ic_citywide_delivery);
                 break;
             default:
-                imageView.setImageResource(R.drawable.ic_order_global_shopping);
+                imageView.setImageResource(R.drawable.ic_order_fast_access);
                 break;
         }
     }

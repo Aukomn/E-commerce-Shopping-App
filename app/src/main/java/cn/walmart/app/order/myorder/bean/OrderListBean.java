@@ -147,6 +147,7 @@ public class OrderListBean {
         private int multiple;//是否倍量：0-否，1-是
         private int minPurchaseQty;//起订量
         private int orderSource;
+
         public int getOrderSource() {
             return orderSource;
         }
@@ -1005,6 +1006,7 @@ public class OrderListBean {
         private String orderCsCancelReason;
         private String orderCancelDateStr;
         private List<Items> items;
+
         private List<SoVerificationCodeBean> soVerificationCodeList;
         //private String packageList;
         private long storeId;
@@ -1031,6 +1033,15 @@ public class OrderListBean {
         private double needPaymentAmount;//待支付金额
         private int orderSource;
         private double orderAmount;
+        private boolean isLookMore2;
+
+        public boolean isLookMore2() {
+            return isLookMore2;
+        }
+
+        public void setLookMore2(boolean lookMore2) {
+            isLookMore2 = lookMore2;
+        }
 
         public double getOrderAmount() {
             return orderAmount;
