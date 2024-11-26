@@ -21,6 +21,8 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.amap.api.maps2d.model.LatLng;
@@ -44,10 +46,10 @@ import java.util.Locale;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.address.AddressManager;
 import cn.walmart.app.address.bean.AddressInfo;
 import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.address.model.PoiInfo;
+import cn.walmart.app.address.viewmodel.AddressViewModel;
 import cn.walmart.app.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
@@ -176,6 +178,10 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     /** 跳转到设置,返回不走回调,需要手动处理 */
     private boolean toLocationSetting = false;
 
+    private AddressViewModel mAddressViewModel;
+    private boolean mIsPop;
+    private boolean mIsFirst = true;
+
     @Override
     protected int getLayoutId() {
         return R.layout.shop_address_select_fragment;
@@ -277,6 +283,41 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             formCheckout = getArguments().getBoolean(EXTRA_CHECKOUT_TYPE);
         }
 
+        mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
+        mAddressViewModel.addressInfosLiveData.observe(this, new Observer<List<AddressListItem>>() {
+            @Override
+            public void onChanged(List<AddressListItem> infos) {
+                hideLoading();
+                addressVOList = infos;
+                refreshUI();
+                if (mIsFirst) {
+                    locate(mIsFirst);
+                }
+            }
+        });
+        mAddressViewModel.addressInfosFailLiveData.observe(this, new Observer<String>() {
+            @Override
+            public void onChanged(String s) {
+                hideLoading();
+                if (mIsFirst) {
+                    locate(false);
+                }
+            }
+        });
+        mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean success) {
+                hideLoading();
+                if (success != null && success) {
+                    if (mIsPop) {
+                        pop();
+                    }
+                } else {
+                    showToast("更换地址失败，请稍后再试");
+                }
+            }
+        });
+
         mSearchBar = findViewById(R.id.search_bar);
         if (formCheckout) {
             mSearchBar.setVisibility(View.GONE);
@@ -325,7 +366,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         refreshUI();
 //        setDeliveryAddress(1);
 //        locate();
-        loadAddressList(true);
+        loadAddressList();
     }
 
     private void setDeliveryAddress(int source) {
@@ -403,7 +444,8 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                             locate(false);
                         }
                         refreshUI();
-                        loadAddressList(false);
+                        mIsFirst = false;
+                        loadAddressList();
 
                         break;
                     case REQUEST_CODE_OPEN_GPS:
@@ -689,30 +731,12 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
     //加载地址列表
-    private void loadAddressList(boolean isFirst) {
+    private void loadAddressList() {
         if (!AccountHelper.getInstance().isLogin()) {
             locate(false);
             return;
         }
-        AddressManager.getInstance().getAddressList(mLatLng, this.bindUntilEvent(FragmentEvent.DESTROY_VIEW), new AddressManager.AddressListener() {
-            @Override
-            public void getAddressListComplete(List<AddressListItem> infos) {
-                hideLoading();
-                addressVOList = infos;
-                refreshUI();
-                if (isFirst) {
-                    locate(isFirst);
-                }
-            }
-
-            @Override
-            public void getAddressListFail(String failMsg) {
-                hideLoading();
-                if (isFirst) {
-                    locate(false);
-                }
-            }
-        });
+        mAddressViewModel.getAddressList(this, mLatLng);
     }
 
     //搜索周边
@@ -815,21 +839,8 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     private void notifyPositioner(LocationAddressInfo locationAddressInfo, CurrentAddressInfo currentAddressInfo, boolean isPop) {
         showLoading();
-        AddressManager.getInstance().callAddressChange(bindUntilEvent(FragmentEvent.DESTROY_VIEW), locationAddressInfo, currentAddressInfo, new AddressManager.GetPositionerListener() {
-            @Override
-            public void getPositionerSuccess() {
-                hideLoading();
-                if (isPop) {
-                    pop();
-                }
-            }
-
-            @Override
-            public void getPositionerFail(String failMsg) {
-                hideLoading();
-                showToast("更换地址失败，请稍后再试");
-            }
-        });
+        mIsPop = true;
+        mAddressViewModel.callAddressChange(this, locationAddressInfo, currentAddressInfo);
     }
 
 }

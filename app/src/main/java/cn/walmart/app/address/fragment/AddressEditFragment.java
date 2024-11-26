@@ -23,6 +23,8 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.amap.api.maps2d.model.LatLng;
@@ -43,25 +45,6 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
-import cn.walmart.app.R;
-import cn.walmart.app.address.AddressManager;
-import cn.walmart.app.address.bean.AddressInfo;
-import cn.walmart.app.address.bean.AutoAddressBean;
-import cn.walmart.app.address.bean.CityBean;
-import cn.walmart.app.address.model.PoiInfo;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.location.CurrentAddressInfo;
-import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.order.o2ohome.model.LocationNameBean;
-import cn.walmart.app.popup.PermissionExplainPopup;
-import cn.walmart.app.popup.PromptNewPopup;
-import cn.walmart.app.utils.RSAEncryption;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.StateButton;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -72,6 +55,22 @@ import java.util.regex.Pattern;
 import butterknife.BindView;
 import butterknife.OnClick;
 import butterknife.OnTextChanged;
+import cn.walmart.app.R;
+import cn.walmart.app.address.bean.AddressInfo;
+import cn.walmart.app.address.bean.AutoAddressBean;
+import cn.walmart.app.address.model.PoiInfo;
+import cn.walmart.app.address.viewmodel.AddressViewModel;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.location.CurrentAddressInfo;
+import cn.walmart.app.order.o2ohome.model.LocationNameBean;
+import cn.walmart.app.popup.PermissionExplainPopup;
+import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.utils.RSAEncryption;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.StateButton;
+import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import pub.devrel.easypermissions.EasyPermissions;
@@ -145,6 +144,8 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 
     List<LocationNameBean> location = new ArrayList<>();
     private RecyclerView locationRecyclerView;
+    private AddressViewModel mAddressViewModel;
+    private AddressInfo resultInfo;
 
     public static AddressEditFragment newInstance(@Nullable AddressInfo addressInfo) {
         final Bundle bundle = new Bundle();
@@ -278,7 +279,17 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
             isSaveLocation = getArguments().getBoolean(IS_SAVE_LOCATION, true);
             shopId = getArguments().getString(SHOP_ID);
         }
-
+        mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
+        mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean success) {
+                hideLoading();
+                popResult(resultInfo);
+                if (success != null && !success) {
+                    showToast("更换地址失败，请稍后再试");
+                }
+            }
+        });
         mTitleTV.setText(mAddressInfo != null ? "编辑收货地址" : "新增收货地址");
         delete_btn.setVisibility(mAddressInfo != null ? View.VISIBLE : View.GONE);
         mFemaleTextView.setSelected(true);
@@ -703,7 +714,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                     .subscribe(result -> {
                         //判断是否选择了默认地址
                         if (cb_item_choice.isChecked()) {
-                            setDefaultSelectAddress(mAddressInfo.receiverId + "", mAddressInfo, null);
+                            setDefaultSelectAddress(mAddressInfo.receiverId + "", mAddressInfo, true);
                         } else {
                             hideLoading();
                             popResult(mAddressInfo);
@@ -747,18 +758,15 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         }
     }
 
-    private void setAddressLocation(AddressInfo info, AddressManager.GetPositionerListener getPositionerListener) {
+    private void setAddressLocation(AddressInfo info) {
         CurrentAddressInfo currentAddressInfo = new CurrentAddressInfo();
         currentAddressInfo.deliveryAddressInfo = info;
         if (isSaveLocation) {
-            if (getPositionerListener != null) {
-                showLoading();
-            }
-            AddressManager.getInstance().callAddressChange(bindUntilEvent(FragmentEvent.DESTROY_VIEW), null, currentAddressInfo, getPositionerListener);
+            resultInfo = info;
+            showLoading();
+            mAddressViewModel.callAddressChange(this, null, currentAddressInfo);
         } else {
-            if (getPositionerListener != null) {
-                getPositionerListener.getPositionerSuccess();
-            }
+            popResult(info);
         }
     }
 
@@ -801,26 +809,12 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                 .subscribe(result -> {
                     //判断是否选择了默认地址
                     info.receiverId = result != null ? result.getData() : 0;
-                    AddressManager.GetPositionerListener getPositionerListener = new AddressManager.GetPositionerListener() {
-                        @Override
-                        public void getPositionerSuccess() {
-                            hideLoading();
-                            popResult(info);
-                        }
-
-                        @Override
-                        public void getPositionerFail(String failMsg) {
-                            hideLoading();
-                            showToast("更换地址失败，请稍后再试");
-                            popResult(info);
-                        }
-                    };
 
                     if (cb_item_choice.isChecked()) {
-                        setDefaultSelectAddress(info.receiverId + "", info, getPositionerListener);
+                        setDefaultSelectAddress(info.receiverId + "", info, false);
                     } else {
                         hideLoading();
-                        setAddressLocation(info, getPositionerListener);
+                        setAddressLocation(info);
                     }
                 }, throwable -> {
                     hideLoading();
@@ -831,7 +825,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
     /**
      * 设置默认选择地址
      */
-    private void setDefaultSelectAddress(String receiverId, AddressInfo info, AddressManager.GetPositionerListener getPositionerListener) {
+    private void setDefaultSelectAddress(String receiverId, AddressInfo info, boolean isUpdate) {
         RetrofitClient.getInstance().getNewApiService()
                 .setDefaultdress(receiverId)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
@@ -839,11 +833,10 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result1 -> {
                     hideLoading();
-                    if (getPositionerListener == null) {
-                        hideLoading();
+                    if (isUpdate) {
                         popResult(info);
                     } else {
-                        setAddressLocation(info, getPositionerListener);
+                        setAddressLocation(info);
                     }
                 }, throwable -> {
                     hideLoading();

@@ -2,7 +2,6 @@ package cn.walmart.app.platform.home.fragment;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -23,6 +22,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -48,8 +49,8 @@ import com.scwang.smartrefresh.layout.listener.SimpleMultiPurposeListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
-import cn.walmart.app.address.AddressManager;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
+import cn.walmart.app.address.viewmodel.AddressViewModel;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -76,12 +77,10 @@ import cn.walmart.app.platform.home.bean.RightIcon;
 import cn.walmart.app.platform.home.bean.TabsBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
-import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.HomeAdPopup;
 import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
-import cn.walmart.app.popup.SelectAddressPopup;
 import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
@@ -273,6 +272,8 @@ public class PlatformHomeFragment extends BaseFragment {
     boolean goToLocation;
 
     boolean manualCloseLocationTip = false;
+
+    private AddressViewModel mAddressViewModel;
 
     @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
             R.id.ly_message, R.id.ly_message_style_A, R.id.tv_location_open,
@@ -508,7 +509,17 @@ public class PlatformHomeFragment extends BaseFragment {
         super.onLazyInitView(savedInstanceState);
 
         //doApplyPermissions();
-
+        mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
+        mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
+            @Override
+            public void onChanged(Boolean success) {
+                hideLoading();
+                mLocationEnable = false;
+                if (success != null && !success) {
+                    showToast("更换地址失败，请稍后再试");
+                }
+            }
+        });
         imagePopup = new ImagePopup(getContext());
         linearLayoutManager = new LinearLayoutManager(getContext());
         mContainerRV.setLayoutManager(linearLayoutManager);
@@ -726,21 +737,7 @@ public class PlatformHomeFragment extends BaseFragment {
 //        LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener());
 //        if (reqAddress) {
         mLocationEnable = true;
-        AddressManager.getInstance().initAddress(locationEnable() && isGpsOPen(getContext()), this, bindUntilEvent(FragmentEvent.DESTROY_VIEW),
-                bindUntilEvent(FragmentEvent.DESTROY_VIEW), new AddressManager.GetPositionerListener() {
-                    @Override
-                    public void getPositionerSuccess() {
-                        hideLoading();
-                        mLocationEnable = false;
-                    }
-
-                    @Override
-                    public void getPositionerFail(String failMsg) {
-                        hideLoading();
-                        mLocationEnable = false;
-                        showToast("更换地址失败，请稍后再试");
-                    }
-                });
+        mAddressViewModel.initAddress(this, LocationManager.getInstance().locationAndGpsEnable());
 //        } else {
 //            LocationManager.getInstance().fetchAddress(() -> {
 //                return PlatformHomeFragment.this;
