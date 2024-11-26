@@ -669,7 +669,8 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         if (mAddressInfo != null) {
             Map<String, Object> options = new HashMap<>();
             options.put("id", mAddressInfo.receiverId);
-            options.put("userName", info.userName);
+            mAddressInfo.userName = info.userName;
+            options.put("userName", mAddressInfo.userName);
             options.put("sex", sexInt);
             //options.put("selectCity",cities);
             options.put("regionCode", mAddressInfo.regionCode);
@@ -677,13 +678,18 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
             options.put("provinceName", mAddressInfo.provinceName);
             options.put("provinceCode", mAddressInfo.provinceCode);
             options.put("mobile", RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
-            options.put("latitude", info.latitude);
-            options.put("longitude", info.longitude);
-            options.put("isDefault", cb_item_choice.isChecked() ? 1 : 0);
-            options.put("detailAddress", info.detailAddress);
+            mAddressInfo.latitude = info.latitude;
+            options.put("latitude", mAddressInfo.latitude);
+            mAddressInfo.longitude = info.longitude;
+            options.put("longitude", mAddressInfo.longitude);
+            mAddressInfo.isDefault = cb_item_choice.isChecked() ? 1 : 0;
+            options.put("isDefault", mAddressInfo.isDefault);
+            mAddressInfo.detailAddress = info.detailAddress;
+            options.put("detailAddress", mAddressInfo.detailAddress);
             options.put("cityName", mAddressInfo.cityName);
             options.put("cityCode", mAddressInfo.cityCode);
-            options.put("addressLabel", StringUtil.isEmpty(labelLocation) ? "" : labelLocation);
+            mAddressInfo.addressLabel = StringUtil.isEmpty(labelLocation) ? "" : labelLocation;
+            options.put("addressLabel", mAddressInfo.addressLabel);
             RetrofitClient.getInstance().getNewApiService()
                     /*.updateAddressForm(mAddressInfo.id, info.userName, info.mobile,
                             mAddressInfo.provinceName, mAddressInfo.cityName, mAddressInfo.regionName,
@@ -697,10 +703,10 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                     .subscribe(result -> {
                         //判断是否选择了默认地址
                         if (cb_item_choice.isChecked()) {
-                            setDefaultSelectAddress(mAddressInfo.receiverId + "", info, null);
+                            setDefaultSelectAddress(mAddressInfo.receiverId + "", mAddressInfo, null);
                         } else {
                             hideLoading();
-                            popResult(info);
+                            popResult(mAddressInfo);
                         }
                     }, throwable -> {
                         hideLoading();
@@ -833,7 +839,12 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result1 -> {
                     hideLoading();
-                    setAddressLocation(info, getPositionerListener);
+                    if (getPositionerListener == null) {
+                        hideLoading();
+                        popResult(info);
+                    } else {
+                        setAddressLocation(info, getPositionerListener);
+                    }
                 }, throwable -> {
                     hideLoading();
                     Timber.e(throwable, throwable.getMessage());

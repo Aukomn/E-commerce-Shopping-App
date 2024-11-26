@@ -277,6 +277,7 @@ public class PlatformHomeFragment extends BaseFragment {
     @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
             R.id.ly_message, R.id.ly_message_style_A, R.id.tv_location_open,
             R.id.city_name, R.id.city_name_style_A, R.id.location_view_close,
+            R.id.iv_location_icon_style_A, R.id.tvDeliveryTime,
             R.id.tv_select_location, R.id.tv_open_positioning, R.id.rl_new_user_login})
     public void onClick(View view) {
         switch (view.getId()) {
@@ -318,7 +319,10 @@ public class PlatformHomeFragment extends BaseFragment {
                 break;
             case R.id.city_name:
             case R.id.city_name_style_A:
-            case R.id.tv_open_positioning:
+            case R.id.iv_location_icon_style_A:
+            case R.id.iv_down_icon_style_A:
+            case R.id.tvDeliveryTime:
+//            case R.id.tv_open_positioning:
 //                goToLocation = true;
                 ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
                 break;
@@ -880,18 +884,18 @@ public class PlatformHomeFragment extends BaseFragment {
         String storeIds = null;
         String deliveryTypes = "1,2,3";
         List<String> storeList = ShareInfo.getInstance().getPositionnerStoreIds();
-        List<String> deliveryTypesList =ShareInfo.getInstance().getDeliveryTypes();
-        if(storeList!=null&&storeList.size()>0){
+        List<String> deliveryTypesList = ShareInfo.getInstance().getDeliveryTypes();
+        if (storeList != null && storeList.size() > 0) {
             storeIds = String.join(",", storeList);
         }
 
-        if(deliveryTypesList!=null&&deliveryTypesList.size()>0){
+        if (deliveryTypesList != null && deliveryTypesList.size() > 0) {
             deliveryTypes = String.join(",", deliveryTypesList);
         }
 
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getHomePopupADList(1, 1, 204, deliveryTypes, storeIds,"3000")
+                .getHomePopupADList(1, 1, 204, deliveryTypes, storeIds, "3000")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
