@@ -129,7 +129,7 @@ public class CategoryFragment extends BaseFragment {
 
                 params.setField(FieldType.SALE_NUM);
             } else {
-                params.setField(null);
+                params.setField(FieldType.PRICE);
             }
             params.setSortBy(SortType.DEC);
             params.firstPage();
