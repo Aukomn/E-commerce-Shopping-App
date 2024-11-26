@@ -21,6 +21,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -104,6 +105,7 @@ import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.popup.SelectAddressPopup;
 import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
 import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.utils.BaseTopSmoothScroller;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
@@ -519,6 +521,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 }
             });
         }*/
+
 
         //mCmsHomeAdapter = new CmsHomeAdapter((BaseFragment) getParentFragment());
         mCmsHomeAdapter = new CmsHomeAdapter((BaseFragment) getParentFragment(), this);
@@ -1715,6 +1718,22 @@ public class PlatformHomeFragment extends BaseFragment {
         };
     }
 
+    private void smoothMoveToPosition(RecyclerView recyclerView,int postion){
+        int firstItem = recyclerView.getChildAdapterPosition(recyclerView.getChildAt(0));
+        int lastItem = recyclerView.getChildAdapterPosition(recyclerView.getChildAt(recyclerView.getChildCount() - 1));
+        if(postion < firstItem){
+            recyclerView.smoothScrollToPosition(postion);
+        }else if(postion <= lastItem){
+            int movePostion = postion - firstItem;
+            if(movePostion >= 0 && movePostion < recyclerView.getChildCount()){
+                int top = recyclerView.getChildAt(movePostion).getTop();
+                recyclerView.smoothScrollToPosition(top);
+            }
+        }else{
+            recyclerView.smoothScrollToPosition(postion);
+        }
+    }
+
     private RecyclerView.OnScrollListener getOnScrollChangeListener() {
         return new RecyclerView.OnScrollListener() {
 
@@ -1725,6 +1744,10 @@ public class PlatformHomeFragment extends BaseFragment {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
+                //第二种方法实现置顶
+                if(RecyclerView.SCROLL_STATE_IDLE == newState){
+                    smoothMoveToPosition(recyclerView,newState);
+                }
             }
 
             @RequiresApi(api = Build.VERSION_CODES.O)
