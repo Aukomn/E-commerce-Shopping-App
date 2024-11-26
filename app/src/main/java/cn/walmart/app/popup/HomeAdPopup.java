@@ -62,7 +62,13 @@ public class HomeAdPopup extends BasePopupWindow {
             ivClose_bottom.setVisibility(View.GONE);
             ivClose_topRight.setVisibility(View.VISIBLE);
         }
-        setDismiss(false);
+        setDismiss(true);
+//        findViewById(R.id.ad_root_view).setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                dismiss();
+//            }
+//        });
     }
 
     protected void setDismiss(boolean outSideDismiss) {

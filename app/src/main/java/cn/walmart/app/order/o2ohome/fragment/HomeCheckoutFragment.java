@@ -1795,8 +1795,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 cb_item_choice.setEnabled(true);
                 cb_item_choice.setClickable(true);
             }
-            helper.setSelected(R.id.ly_item, item.isChoice())
-                    .loadImage(R.id.iv_logo, getContext(), item.getImg())
+            cb_item_choice.setChecked(item.isChoice());
+            helper.loadImage(R.id.iv_logo, getContext(), item.getImg())
                     .setText(R.id.tv_promotion_msg, item.getApp_des())
                     .setGone(R.id.tv_promotion_msg, !TextUtils.isEmpty(item.getApp_des()))
                     .setGone(R.id.tv_gift_card_tips, PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id()))
