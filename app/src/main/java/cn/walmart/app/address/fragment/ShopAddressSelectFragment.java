@@ -845,7 +845,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     private void notifyPositioner(LocationAddressInfo locationAddressInfo, CurrentAddressInfo currentAddressInfo, boolean isPop) {
         showLoading();
-        mIsPop = true;
+        mIsPop = isPop;
         mAddressViewModel.callAddressChange(this, locationAddressInfo, currentAddressInfo);
     }
 
