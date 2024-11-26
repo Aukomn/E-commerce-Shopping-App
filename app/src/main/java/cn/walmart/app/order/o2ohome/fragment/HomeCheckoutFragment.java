@@ -1775,7 +1775,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         protected void convert(@NonNull BaseViewHolderExt helper, PaymentChannelVO item) {
             Log.v("daasaaa","2=="+item.getApp_display_name());
             CheckBox cb_item_choice = helper.getView(R.id.cb_item_choice);
-            if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id())){
+            /*if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id())){
                 if(item.getWftGiftCardStatus() == 0){
                     helper.setText(R.id.tv_gift_card_tips, "无购物卡，可前往沃尔玛卡包小程序绑定");
                     cb_item_choice.setEnabled(false);
@@ -1794,14 +1794,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             } else {
                 cb_item_choice.setEnabled(true);
                 cb_item_choice.setClickable(true);
-            }
+            }*/
             helper.setSelected(R.id.ly_item, item.isChoice())
                     .loadImage(R.id.iv_logo, getContext(), item.getImg())
                     .setText(R.id.tv_promotion_msg, item.getApp_des())
                     .setGone(R.id.tv_promotion_msg, !TextUtils.isEmpty(item.getApp_des()))
                     .setGone(R.id.tv_gift_card_tips, PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id()))
                     .setText(R.id.tv_channel_name, item.getApp_display_name())
-                    .setOnClickListener(R.id.cb_item_choice, (view) -> {
+                    .setOnClickListener(R.id.ly_item, (view) -> {
 
                         if (item.equals(choiceOuterChannel)) {
                             item.setChoice(true);
