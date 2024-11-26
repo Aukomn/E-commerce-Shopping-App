@@ -1388,7 +1388,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 } else if ("showcase".equals(widgets_type)) {//橱窗组件
                     final int type = module.getTemplateVariable().getLayout();
                     Log.v("acc22", "type==" + type);
-                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
+                    //multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
                 } else if ("goods-recommend".equals(widgets_type)) {//商品推荐组件
 
                 } else if ("coupon".equals(widgets_type)) {//优惠券组件
