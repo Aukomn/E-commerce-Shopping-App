@@ -772,6 +772,12 @@ public class PlatformHomeFragment extends BaseFragment {
                                 startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
                                 goToLocation = true;
                             }
+                        } else {
+                            if (!isGpsOPen(getContext())) {
+                                Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                                startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                                goToLocation = true;
+                            }
                         }
                     }
                 })

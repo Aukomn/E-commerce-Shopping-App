@@ -579,6 +579,12 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                                 startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
                                 toLocationSetting = true;
                             }
+                        } else {
+                            if (!LocationManager.getInstance().isGpsOPen(getContext())) {
+                                Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                                startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                                toLocationSetting = true;
+                            }
                         }
                     }
                 })
