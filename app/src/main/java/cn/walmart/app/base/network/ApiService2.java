@@ -2848,5 +2848,9 @@ public interface ApiService2 {
     @GET("ouser-web/frontapi/common/entryTerms/get")
     Observable<ResultCode<ShuiFeiContent>> getEntryTermNew(@Query("entryType") String entryType);
 
+    //缺货提醒
+    @POST("frontier-trade-web/frontapi/checkout/user/leakGood/update")
+    Observable<HttpResponse<WalmartCheckoutBean>> leakGoodUpdate(@Body Map<String, Object> options);
+
 
 }

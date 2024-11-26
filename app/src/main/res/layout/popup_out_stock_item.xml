@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rl_out_stock_item"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:layout_marginLeft="16dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/tv_out_stock_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:text="有缺货时请致电沟通"
+        android:textColor="#111314"
+        android:textSize="16sp" />
+
+    <ImageView
+        android:id="@+id/iv_checked"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_alignParentRight="true"
+        android:layout_marginRight="@dimen/dp_18"
+        android:layout_centerVertical="true"
+        android:src="@mipmap/time_green_yes"
+        android:visibility="gone"
+        tools:visibility="visible"/>
+
+</RelativeLayout>
