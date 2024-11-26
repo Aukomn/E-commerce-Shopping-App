@@ -394,7 +394,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             , R.id.btn_apply_refund, R.id.btn_apply_after_sales, R.id.btn_refund_detail, R.id.btn_immediately_rate, R.id.btn_add_rate, R.id.user_protocol,
             R.id.btn_delivery_check, R.id.btn_logistics_track, R.id.btn_confirm_order, R.id.ll_right, R.id.tv_order_code_copy, R.id.ll_right_sun, R.id.order_detail_phone_linear, R.id.order_detail_wecht_linear,
             R.id.order_detail_red_package_fragment, R.id.order_detail_red_package_close, R.id.fr_lucky, R.id.btn_sun_order, R.id.tv_more_details
-    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.ll_peisongXQ,R.id.btn_OpenFP,R.id.btn_ZaiCiOpenInvoice,R.id.btn_LookInvoice,R.id.iv_kefuBtn,R.id.btn_MoreOrBtn
+    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.ll_peisongXQ,R.id.btn_OpenFP,R.id.btn_LookInvoice,R.id.iv_kefuBtn,R.id.btn_MoreOrBtn
     ,R.id.tv_shanchudingdan,R.id.tv_shenqingshou,R.id.tv_ZaiCiOpen})
     void onClick(View view) {
         switch (view.getId()) {
@@ -648,7 +648,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 start(LookInvoiceFragment.newInstance(orderId, ""));
                 break;
             case R.id.tv_ZaiCiOpen:
-            case R.id.btn_ZaiCiOpenInvoice://再次开票
                 start(InvoicingNewFragment.newInstance(orderId,"2"));
                 break;
             case R.id.btn_MoreOrBtn://更多

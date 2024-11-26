@@ -88,6 +88,7 @@ import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.BaseTopSmoothScroller;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.LinkJumpHelper;
 import cn.walmart.app.utils.PreferenceUtil;
@@ -450,13 +451,6 @@ public class PlatformHomeFragment extends BaseFragment {
         if (!AccountHelper.getInstance().isLogin() && mActiveSmallIV != null && mActiveSmallIV.getVisibility() == View.VISIBLE) {
             mActiveSmallIV.setVisibility(View.GONE);
         }
-
-        /*if (!StringUtil.isEmpty(ShareInfo.getInstance().getCity())) {
-            if (city_name != null && city_name_style_A != null) {
-                city_name.setText(ShareInfo.getInstance().getCity());
-                city_name_style_A.setText(ShareInfo.getInstance().getCity());
-            }
-        }*/
 
         getQrCodeConfig();
 
@@ -2053,6 +2047,7 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     public void getTip() {
         String positioner = ShareInfo.getInstance().getPositioner();
+        List<StoreIdTypeBean> storeType = ShareInfo.getInstance().getStoreIdTypeList();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getDeliveryTime(positioner, "")
@@ -2062,20 +2057,23 @@ public class PlatformHomeFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(GetDeliveryTimeBean -> {
                     int type = GetDeliveryTimeBean.getDeliveryday();//0：当天 1：明天 2：后天
-                    String deliveryTime = "";
+                    StringBuffer sb = new StringBuffer();
+                    sb.append("最快");
                     if (type == 0) {
-                        deliveryTime = "最快当天送达";
+                        sb.append("今天");
                     } else if (type == 1) {
-                        deliveryTime = "最快明天送达";
-                    } else if (type == 2) {
-                        deliveryTime = "最快后天送达";
-                    }
-                    if (deliveryTime.isEmpty()) {
-                        tvDeliveryTime.setVisibility(View.GONE);
+                        sb.append("明天");
                     } else {
-                        tvDeliveryTime.setVisibility(View.VISIBLE);
-                        tvDeliveryTime.setText(deliveryTime);
+                        String date = DateUtil.getAfterTime(type,"MM月dd日");
+                        sb.append(date);
                     }
+                    String time = GetDeliveryTimeBean.getDeliveryStartTime();
+                    if (time!= null || !time.isEmpty()){
+                        sb.append(time);
+                    }
+                    sb.append("送达");
+                    tvDeliveryTime.setVisibility(View.VISIBLE);
+                    tvDeliveryTime.setText(sb.toString());
                 }, throwable -> {
                 });
     }

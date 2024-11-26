@@ -197,7 +197,10 @@
                     android:gravity="center"
                     android:paddingLeft="3dp"
                     android:paddingRight="4dp"
-                    tools:text="九江市"
+                    tools:text="九江市jkshkahsdksjadlksadkl"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:maxWidth="106dp"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/sp_16" />
                 <TextView
@@ -305,7 +308,7 @@
                 android:layout_width="64dp"
                 android:layout_height="32dp"
                 android:layout_marginRight="2dp"
-                android:background="@drawable/bg_ed220b_r15"
+                android:background="@drawable/bg_0787f3_r15"
                 android:gravity="center"
                 android:padding="4dp"
                 android:text="搜索"
