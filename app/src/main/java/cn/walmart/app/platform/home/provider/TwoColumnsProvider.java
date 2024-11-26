@@ -495,13 +495,12 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
                                     }
                                 }else if(beans.getDisplayType() == 2){  //  右上
                                     ImageView ivRightTop = helper.getView(R.id.right_top_icon);
-//                                    if(!StringUtil.isEmpty(beans.getScriptIconUrl())){
-//                                        ivRightTop.setVisibility(View.VISIBLE);
-//                                        Glide.with(mContext).load(beans.getScriptIconUrl()).into(ivRightTop);
-//                                    }else {
-//                                        ivRightTop.setVisibility(View.GONE);
-//                                    }
-                                    ivRightTop.setVisibility(View.GONE);
+                                    if(!StringUtil.isEmpty(beans.getScriptIconUrl())){
+                                        ivRightTop.setVisibility(View.VISIBLE);
+                                        Glide.with(mContext).load(beans.getScriptIconUrl()).into(ivRightTop);
+                                    }else {
+                                        ivRightTop.setVisibility(View.GONE);
+                                    }
                                 }else if(beans.getDisplayType() == 3){   //  商品名称前
                                     if(!StringUtil.isEmpty(beans.getScriptIconUrl())){
                                         hasGoodsNameTag = true;
@@ -550,16 +549,16 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
                             helper.setGone(R.id.tv_failure_state_bg, true);
                         }
 
-
                         double realPrice = getRealPirce(item.getPricedData().getSalePriceWithTax(),item.getPricedData().getMemberPrice(),
                                 item.getPricedData().getHermesPrice());
+                        TextView tvPrice2 = helper.getView(R.id.tv_price2);
                         if(realPrice < item.getPricedData().getMarketPrice()){
-                            boolean hasPrice2 = true;
                             int price2 = item.getPricedData().getMarketPrice();
-                            TextView tvPrice2 = helper.getView(R.id.tv_price2);
-                            helper.setGone(R.id.tv_price2, hasPrice2);
+                            tvPrice2.setVisibility(View.VISIBLE);
                             helper.setTextFormatPriceStrickout2(R.id.tv_price2, PriceUtils.zHuan2(price2));
                             tvPrice2.setPaintFlags(tvPrice2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+                        }else {
+                            tvPrice2.setVisibility(View.GONE);
                         }
                         helper/*.loadImage(R.id.iv_recommend_goods_picture, mContext, item.getPicUrl())*/
                                 .setText(R.id.tv_recommend_goods_price, getPrice("¥" + PriceUtils.zHuan2(realPrice)))

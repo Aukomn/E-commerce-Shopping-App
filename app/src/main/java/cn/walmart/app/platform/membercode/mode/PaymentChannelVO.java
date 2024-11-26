@@ -13,6 +13,7 @@ public class PaymentChannelVO {
     //支付方式
     public static final String TYPE_ALI_PAY = "alipay"; //支付宝
     public static final String TYPE_WE_CHAT = "wxpay"; //微信支付
+    public static final String TYPE_WFT_GIFT_CARD = "WFT_GIFT_CARD"; //沃尔玛购物卡
     public static final String TYPE_UNION_PAY = "wapupacp"; //银联
     public static final String TYPE_CMB_PAY = "143"; //招行一卡通
     public static final String TYPE_ICBC_PAY = "144"; //工行
