@@ -279,14 +279,15 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true">
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardview_more"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="@dimen/dp_12"
                 android:visibility="gone"
-               android:layout_above="@+id/all_state_button"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_above="@+id/all_state_button"
                 android:orientation="vertical">
 
                 <LinearLayout
@@ -340,9 +341,9 @@
                 android:id="@+id/all_state_button"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
-                android:layout_alignParentBottom="true"
                 android:background="@color/white"
                 android:gravity="center_vertical"
+                android:layout_alignParentBottom="true"
                 android:orientation="horizontal"
                 android:visibility="visible">
                 <include
@@ -350,6 +351,7 @@
                     layout="@layout/fragment_order_all_state" />
 
             </LinearLayout>
+
         </RelativeLayout>
     </LinearLayout>
 
