@@ -84,6 +84,7 @@ import cn.walmart.app.event.OrderCouponSelectEvent;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.event.RemarkEvent;
 import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.order.fragment.CheckoutBaseFragment;
 import cn.walmart.app.order.groupbuy.bean.MerchantSelfBean;
 import cn.walmart.app.order.groupbuy.dialog.SelectShipperPointDialog;
@@ -112,6 +113,8 @@ import cn.walmart.app.order.platform.dialog.CouponListDialog;
 import cn.walmart.app.order.platform.dialog.MakeInvoiceNewDialog;
 import cn.walmart.app.order.platform.model.Trade;
 import cn.walmart.app.pay.PaymentHelper;
+import cn.walmart.app.pay.dialog.PayPassDialog;
+import cn.walmart.app.pay.dialog.PayPassView;
 import cn.walmart.app.pay.fragment.PaymentFragment;
 import cn.walmart.app.pay.fragment.PaymentResultFragment;
 import cn.walmart.app.pay.model.PayGatewayInfo;
@@ -130,6 +133,8 @@ import cn.walmart.app.platform.search.widget.ShopLocationPop;
 import cn.walmart.app.platform.usercenter.UserCenterFragment;
 import cn.walmart.app.platform.usercenter.bean.BuyCouponBean;
 import cn.walmart.app.platform.usercenter.fragment.CardRechargeFragment;
+import cn.walmart.app.platform.usercenter.fragment.paymentsetting.SettingPayPasswordCodeFragment;
+import cn.walmart.app.platform.usercenter.fragment.paymentsetting.SettingPayPasswordFragment;
 import cn.walmart.app.popup.DeliveryTimePopup;
 import cn.walmart.app.popup.OutStockPopup;
 import cn.walmart.app.popup.PromptNewPopup;
@@ -138,6 +143,7 @@ import cn.walmart.app.popup.StoreInfoPopup;
 import cn.walmart.app.popup.TemporaryStoragePopup;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.PriceUtils;
@@ -695,6 +701,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                             showPopupAboveView(cb_checkbox_exchange_goods);
                         }
                     }, 300); // 延时300毫秒
+                    return;
+                }
+                if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(mRechargeChannelItemAdapter.getChoiceOuterChannel().getApp_id())){
+                    payDialog();
                     return;
                 }
                 submitorderPost();
@@ -1831,7 +1841,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         options.put("orderCode", orderCode);
         options.put("orderAmount", orderAmount);
         options.put("userAgent", "APP");
-        //options.put("wftGitfCardPwd", "111111");
+        if(!StringUtil.isEmpty(wftGitfCardPwd)){
+            options.put("wftGitfCardPwd", wftGitfCardPwd);
+        }
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .payAdd(options)
@@ -2095,6 +2107,36 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
         // 设置PopupWindow的触摸事件监听器（可选）
         // ...
+    }
+
+    private PayPassDialog dialog;
+    private PayPassView payViewPass;
+    private String wftGitfCardPwd;
+    private void payDialog() {
+        dialog = new PayPassDialog(getContext());
+        payViewPass = dialog.getPayViewPass();
+        if (payViewPass != null) {
+            payViewPass.setPayClickListener(new PayPassView.OnPayClickListener() {
+                @Override
+                public void onPassFinish(String password) {
+                    //6位输入完成回调
+                    wftGitfCardPwd = password;
+                    dialog.dismiss();
+                    submitorderPost();
+                }
+
+                @Override
+                public void onPayClose() {
+                    dialog.dismiss();
+                    //关闭回调
+                }
+
+                @Override
+                public void onPayForget() {
+                    dialog.dismiss();
+                }
+            });
+        }
     }
 
 }
