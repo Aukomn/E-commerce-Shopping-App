@@ -176,6 +176,32 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                     if (clo>5){//横向滑动
                         rvBig.setLayoutManager(new GridLayoutManager(mContext,row,RecyclerView.HORIZONTAL,false));
                         bigAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav3);
+
+                        int c = (bigList.size()-1) / row +1;
+                        int start = -1;
+                        // 进行转换并输出
+                        ArrayList<List<MainNavAdapterBean>> bigListMap = new ArrayList();
+                        for (int r = 1; r <= row; r++) {
+                            ArrayList<MainNavAdapterBean> list = new ArrayList();
+                            for (int index = 0; index < bigList.size(); index++) {
+                                if (index > start && index < r * c){
+                                    start = index;
+                                    list.add(bigList.get(index));
+                                }
+                            }
+                            bigListMap.add(list);
+                        }
+                        bigList.clear();
+                        for (int cl = 0;cl < c;cl++){
+                            for (int m = 0;m<bigListMap.size();m++){
+                                List<MainNavAdapterBean> rowList = bigListMap.get(m);
+                                int index = cl;
+                                if (cl > rowList.size()){
+                                    index = rowList.size();
+                                }
+                                bigList.add(rowList.get(index));
+                            }
+                        }
                     }else{//均分
                         rvBig.setLayoutManager(new GridLayoutManager(mContext,clo));
                         bigAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav);
