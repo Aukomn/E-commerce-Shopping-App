@@ -273,6 +273,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     StateButton btn_MoreOrBtn;
     @BindView(R.id.btn_GouPingJBtn)
     StateButton btn_GouPingJBtn;
+    @BindView(R.id.tv_shanchudingdan)
+    TextView tv_shanchudingdan;
     private String shareCardUrl;//分享的卡片
 
     OrderDetailItemAdapter orderDetailItemAdapter;
@@ -394,7 +396,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             , R.id.btn_apply_refund, R.id.btn_apply_after_sales, R.id.btn_refund_detail, R.id.btn_immediately_rate, R.id.btn_add_rate, R.id.user_protocol,
             R.id.btn_delivery_check, R.id.btn_logistics_track, R.id.btn_confirm_order, R.id.ll_right, R.id.tv_order_code_copy, R.id.ll_right_sun, R.id.order_detail_phone_linear, R.id.order_detail_wecht_linear,
             R.id.order_detail_red_package_fragment, R.id.order_detail_red_package_close, R.id.fr_lucky, R.id.btn_sun_order, R.id.tv_more_details
-    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.ll_peisongXQ,R.id.btn_OpenFP,R.id.btn_ZaiCiOpenInvoice,R.id.btn_LookInvoice,R.id.iv_kefuBtn,R.id.btn_MoreOrBtn
+    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.ll_peisongXQ,R.id.btn_OpenFP,R.id.btn_LookInvoice,R.id.iv_kefuBtn,R.id.btn_MoreOrBtn
     ,R.id.tv_shanchudingdan,R.id.tv_shenqingshou,R.id.tv_ZaiCiOpen})
     void onClick(View view) {
         switch (view.getId()) {
@@ -647,8 +649,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             case R.id.btn_LookInvoice://查看发票
                 start(LookInvoiceFragment.newInstance(orderId, ""));
                 break;
-            case R.id.tv_ZaiCiOpen:
-            case R.id.btn_ZaiCiOpenInvoice://再次开票
+            case R.id.tv_ZaiCiOpen://再次开票
                 start(InvoicingNewFragment.newInstance(orderId,"2"));
                 break;
             case R.id.btn_MoreOrBtn://更多
@@ -1592,15 +1593,34 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }else {
                 tv_ZaiCiOpen.setVisibility(View.GONE);
             }
-//            binding.btnZaiCiOpenInvoice.se
+            binding.actionBtns.btnApplyAfterSales.setVisibility(View.GONE);
             binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
 
-        }else {
-            if(result.operations.canDelete.display){
-                binding.actionBtns.btnDeleteOrder.setVisibility(View.VISIBLE);
+        }else if(result.getOrderStatus()==1050){
+            binding.actionBtns.btnOpenFP.setVisibility(View.GONE);
+//            btn_MoreOrBtn.setVisibility(View.VISIBLE);
+//            if(result.operations.canReorderInvoice.display){
+//                tv_ZaiCiOpen.setVisibility(View.VISIBLE);
+//            }else {
+//                tv_ZaiCiOpen.setVisibility(View.GONE);
+//            }
+//            tv_shanchudingdan.setVisibility(View.GONE);
+        }else if(result.getOrderStatus()==1060){
+            btn_MoreOrBtn.setVisibility(View.VISIBLE);
+            if(result.operations.canReorderInvoice.display){
+                tv_ZaiCiOpen.setVisibility(View.VISIBLE);
             }else {
-                binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
+                tv_ZaiCiOpen.setVisibility(View.GONE);
             }
+            binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
+            binding.actionBtns.btnApplyAfterSales.setVisibility(View.GONE);
+            if(result.operations.canDelete.display){
+                tv_shanchudingdan.setVisibility(View.VISIBLE);
+            }else {
+                tv_shanchudingdan.setVisibility(View.GONE);
+            }
+        }else {
+
             btn_MoreOrBtn.setVisibility(View.GONE);
         }
         if(!TextUtils.isEmpty(result.getOrderReceiveDateStr())){

@@ -88,94 +88,179 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/rl_plus_vip_view">
 
-
-        <androidx.core.widget.NestedScrollView
-            android:id="@+id/ns_info"
+        <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginBottom="@dimen/dp_45"
-            android:layout_weight="1"
-            android:fillViewport="true"
-            android:overScrollMode="never"
-            android:scrollbars="none">
-
-            <LinearLayout
-                android:id="@+id/ll_all"
+            android:orientation="vertical">
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/ns_info"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:divider="@drawable/shape_space_vertical_6dp"
-                android:orientation="vertical"
-                android:showDividers="middle">
-
-                <include
-                    layout="@layout/order_new_title"
-                    android:visibility="gone" />
-
+                android:layout_height="match_parent"
+                android:layout_marginBottom="56dp"
+                android:layout_weight="1"
+                android:fillViewport="true"
+                android:overScrollMode="never"
+                android:scrollbars="none">
 
                 <LinearLayout
+                    android:id="@+id/ll_all"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:divider="@drawable/shape_space_vertical_12dp"
+                    android:divider="@drawable/shape_space_vertical_6dp"
                     android:orientation="vertical"
-                    android:showDividers="middle|end">
+                    android:showDividers="middle">
 
-                    <TextView
-                        android:id="@+id/tv_tips"
+                    <include
+                        layout="@layout/order_new_title"
+                        android:visibility="gone" />
+
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_below="@id/ly_title_bar"
-                        android:layout_marginLeft="44dp"
-                        android:layout_marginTop="@dimen/dp_9"
-                        android:text="支付超时已取消，欢迎再次光临"
-                        android:textColor="@color/color_111314"
-                        android:textSize="@dimen/sp_14" />
+                        android:divider="@drawable/shape_space_vertical_12dp"
+                        android:orientation="vertical"
+                        android:showDividers="middle|end">
 
-                    <include
-                        android:id="@+id/view_delivery"
-                        layout="@layout/view_delivery_order_details" />
+                        <TextView
+                            android:id="@+id/tv_tips"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/ly_title_bar"
+                            android:layout_marginLeft="44dp"
+                            android:layout_marginTop="@dimen/dp_9"
+                            android:text="支付超时已取消，欢迎再次光临"
+                            android:textColor="@color/color_111314"
+                            android:textSize="@dimen/sp_14" />
 
-                    <include
-                        android:id="@+id/view_address"
-                        layout="@layout/view_order_details_address" />
+                        <include
+                            android:id="@+id/view_delivery"
+                            layout="@layout/view_delivery_order_details" />
+
+                        <include
+                            android:id="@+id/view_address"
+                            layout="@layout/view_order_details_address" />
 
 
-                    <include
-                        layout="@layout/detail_order_picked_up"
-                        android:visibility="gone" />
+                        <include
+                            layout="@layout/detail_order_picked_up"
+                            android:visibility="gone" />
 
-                    <include
-                        layout="@layout/detail_order_express_delivery_tab"
-                        android:visibility="gone" />
+                        <include
+                            layout="@layout/detail_order_express_delivery_tab"
+                            android:visibility="gone" />
 
-                    <include
-                        layout="@layout/detail_order_express_delivery"
-                        android:visibility="gone" />
+                        <include
+                            layout="@layout/detail_order_express_delivery"
+                            android:visibility="gone" />
 
-                    <include
-                        layout="@layout/detail_order_express"
-                        android:visibility="gone" />
+                        <include
+                            layout="@layout/detail_order_express"
+                            android:visibility="gone" />
 
-                    <include
-                        layout="@layout/platform_order_detail_goods_list_new"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
+                        <include
+                            layout="@layout/platform_order_detail_goods_list_new"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
 
-                    <!--<不断扩展里面要的数据，可以通用，参考platform_order_detail.xml>-->
+                        <!--<不断扩展里面要的数据，可以通用，参考platform_order_detail.xml>-->
 
-                    <include
-                        layout="@layout/include_order_jjbao"
-                        android:visibility="gone" />
+                        <include
+                            layout="@layout/include_order_jjbao"
+                            android:visibility="gone" />
 
-                    <include
-                        android:id="@+id/view_order_info"
-                        layout="@layout/detail_order_basic_info" />
+                        <include
+                            android:id="@+id/view_order_info"
+                            layout="@layout/detail_order_basic_info" />
 
+
+
+                    </LinearLayout>
 
                 </LinearLayout>
 
-            </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true">
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardview_more"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_above="@+id/all_state_button"
+                    android:layout_marginLeft="@dimen/dp_12"
+                    android:orientation="vertical"
+                    android:visibility="gone">
 
-        </androidx.core.widget.NestedScrollView>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/more_layout_view"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_shanchudingdan"
+                            android:layout_width="80dp"
+                            android:layout_height="37dp"
+                            android:gravity="center"
+                            android:text="删除订单"
+                            android:textColor="#111314"
+                            android:textSize="12dp" />
+
+                        <View
+                            android:layout_width="48dp"
+                            android:layout_height="1dp"
+                            android:layout_gravity="center_horizontal"
+                            android:background="#999999" />
+
+                        <TextView
+                            android:id="@+id/tv_shenqingshou"
+                            android:layout_width="80dp"
+                            android:layout_height="37dp"
+                            android:gravity="center"
+                            android:text="申请售后"
+                            android:textColor="#111314"
+                            android:textSize="@dimen/dp_12" />
+
+                        <View
+                            android:layout_width="48dp"
+                            android:layout_height="1dp"
+                            android:layout_gravity="center_horizontal"
+                            android:background="#999999" />
+
+                        <TextView
+                            android:id="@+id/tv_ZaiCiOpen"
+                            android:layout_width="80dp"
+                            android:layout_height="37dp"
+                            android:gravity="center"
+                            android:text="再次开票"
+                            android:textColor="#111314"
+                            android:textSize="@dimen/dp_12" />
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <LinearLayout
+                    android:id="@+id/all_state_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_alignParentBottom="true"
+                    android:background="@color/white"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="visible">
+
+                    <include
+                        android:id="@+id/action_btns"
+                        layout="@layout/fragment_order_all_state" />
+
+                </LinearLayout>
+
+            </RelativeLayout>
+
+        </RelativeLayout>
+
 
 
         <FrameLayout
@@ -230,6 +315,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
+        android:visibility="gone"
         android:gravity="center_vertical"
         android:orientation="vertical">
 
@@ -277,82 +363,6 @@
         </LinearLayout>
 
 
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true">
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardview_more"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:visibility="gone"
-                android:layout_marginLeft="@dimen/dp_12"
-                android:layout_above="@+id/all_state_button"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/more_layout_view"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tv_shanchudingdan"
-                        android:layout_width="80dp"
-                        android:layout_height="37dp"
-                        android:gravity="center"
-                        android:text="删除订单"
-                        android:textColor="#111314"
-                        android:textSize="12dp" />
-
-                    <View
-                        android:layout_width="48dp"
-                        android:layout_height="1dp"
-                        android:layout_gravity="center_horizontal"
-                        android:background="#999999" />
-
-                    <TextView
-                        android:id="@+id/tv_shenqingshou"
-                        android:layout_width="80dp"
-                        android:layout_height="37dp"
-                        android:gravity="center"
-                        android:text="申请售后"
-                        android:textColor="#111314"
-                        android:textSize="@dimen/dp_12" />
-                    <View
-                        android:layout_width="48dp"
-                        android:layout_height="1dp"
-                        android:layout_gravity="center_horizontal"
-                        android:background="#999999" />
-
-                    <TextView
-                        android:id="@+id/tv_ZaiCiOpen"
-                        android:layout_width="80dp"
-                        android:layout_height="37dp"
-                        android:gravity="center"
-                        android:text="再次开票"
-                        android:textColor="#111314"
-                        android:textSize="@dimen/dp_12" />
-                </LinearLayout>
-
-            </androidx.cardview.widget.CardView>
-
-            <LinearLayout
-                android:id="@+id/all_state_button"
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:background="@color/white"
-                android:gravity="center_vertical"
-                android:layout_alignParentBottom="true"
-                android:orientation="horizontal"
-                android:visibility="visible">
-                <include
-                    android:id="@+id/action_btns"
-                    layout="@layout/fragment_order_all_state" />
-
-            </LinearLayout>
-
-        </RelativeLayout>
     </LinearLayout>
 
 </RelativeLayout>
