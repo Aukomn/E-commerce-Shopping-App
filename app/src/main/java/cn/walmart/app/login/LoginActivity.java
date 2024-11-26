@@ -2,6 +2,7 @@ package cn.walmart.app.login;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -31,6 +32,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
@@ -40,11 +42,14 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ResultCode;
 import cn.walmart.app.databinding.ActivityLoginBinding;
 import cn.walmart.app.event.AuthEvent;
 import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.UserEvent;
+import cn.walmart.app.launcher.ProtocolDetailActivity;
+import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.login.bean.EncryptionBean;
 import cn.walmart.app.login.bean.LoginResult;
 import cn.walmart.app.login.bean.LoginUTBean;
@@ -115,6 +120,16 @@ public class LoginActivity extends HyperBaseActivity {
     private void initView() {
         initPrivacyText();
         initSDKText();
+    }
+
+    private Observable<List<EntryTerm>> fetchProtocol(int protocolId) {
+        return RetrofitClient.getInstance().getNewApiService()
+                .getEntryTermsList(1, 1, new int[]{protocolId})
+                .map(new ResultCodeTransformFunction<>())
+                .timeout(5, TimeUnit.SECONDS)
+                .compose(this.bindUntilEvent(ActivityEvent.DESTROY))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
     }
 
     private void switchBindPhoneModel() {
@@ -258,10 +273,10 @@ public class LoginActivity extends HyperBaseActivity {
                 new String[]{"《隐私政策》", "《用户服务协议》"},
                 new View.OnClickListener[]{
                         view -> {
-                            showToast("隐私政策");
+                            bumpProtocolPage(1001);
                         },
                         view -> {
-                            showToast("用户服务协议");
+                            bumpProtocolPage(1002);
                         }
                 }
         );
@@ -274,10 +289,10 @@ public class LoginActivity extends HyperBaseActivity {
                 new String[]{"《SDK获取个人信息条款》", "《与第三方共享信息条款》"},
                 new View.OnClickListener[]{
                         view -> {
-                            showToast("SDK获取个人信息条款");
+                            bumpProtocolPage(1003);
                         },
                         view -> {
-                            showToast("与第三方共享信息条款");
+                            bumpProtocolPage(1004);
                         }
                 }
         );
@@ -400,14 +415,10 @@ public class LoginActivity extends HyperBaseActivity {
                 "请阅读并同意沃尔玛到家《隐私政策》、《用户服务协议》、《SDK获取个人信息条款》、《与第三方共享信息条款》并授权沃尔玛到家使用该账号信息",
                 new String[]{"《隐私政策》", "《用户服务协议》", "《SDK获取个人信息条款》", "《与第三方共享信息条款》"},
                 new View.OnClickListener[]{
-                        view -> {
-                        },
-                        view -> {
-                        },
-                        view -> {
-                        },
-                        view -> {
-                        }
+                        view -> bumpProtocolPage(1001),
+                        view -> bumpProtocolPage(1002),
+                        view -> bumpProtocolPage(1003),
+                        view -> bumpProtocolPage(1004)
                 }
         );
         cancelButton.setOnClickListener(v -> dialog.dismiss());
@@ -424,6 +435,27 @@ public class LoginActivity extends HyperBaseActivity {
             dialog.dismiss();
         });
         dialog.show();
+    }
+
+    private void bumpProtocolPage(int protocolId) {
+        showLoading();
+        Disposable subscribe = fetchProtocol(protocolId)
+                .subscribe(
+                        result -> {
+                            hideLoading();
+                            if (result == null || result.isEmpty()) {
+                                showToast("获取协议内容失败");
+                                return;
+                            }
+                            Intent intent = new Intent(this, ProtocolDetailActivity.class);
+                            intent.putExtra("detail", result.get(0));
+                            startActivity(intent);
+                        }, throwable -> {
+                            Timber.e(throwable);
+                            showToast(throwable.getMessage());
+                            hideLoading();
+                        }
+                );
     }
 
     private void textSpannable(TextView textView, String content, String[] links, View.OnClickListener[] listener) {
