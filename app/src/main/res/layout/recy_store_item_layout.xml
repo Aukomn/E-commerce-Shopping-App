@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_ffffff_r12"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="@dimen/dp_12"
+            android:paddingRight="@dimen/dp_12">
+
+            <cn.walmart.app.widget.StateButton
+                android:id="@+id/shop_type_points"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_centerVertical="true"
+                android:layout_marginRight="@dimen/dp_6"
+                android:drawablePadding="@dimen/dp_4"
+                android:includeFontPadding="false"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingLeft="@dimen/dp_4"
+                android:paddingTop="@dimen/dp_2"
+                android:paddingRight="@dimen/dp_4"
+                android:paddingBottom="@dimen/dp_2"
+                android:stateListAnimator="@null"
+                android:textSize="@dimen/sp_9"
+                app:normalBackgroundColor="@color/color_fff3f4"
+                app:normalStrokeWidth="@dimen/dp_1_half"
+                app:normalTextColor="@color/color_ff4050"
+                app:radius="@dimen/dp_4" />
+
+            <TextView
+                android:id="@+id/tv_label_pickup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginRight="@dimen/dp_6"
+                android:paddingLeft="@dimen/dp_4"
+                android:paddingRight="@dimen/dp_4"
+                android:text="自提"
+                android:textColor="#FF222222"
+                android:background="@drawable/bg_ffffdd66_r4"
+                android:textSize="@dimen/sp_10"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/tv_shop_New"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/dp_4"
+                android:textColor="@color/color_111314"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="雅戈尔官方旗舰店" />
+            <!--            tools:drawableLeft="@mipmap/ic_label_self_run"-->
+            <ImageView
+                android:id="@+id/iv_next_icon"
+                android:layout_width="4dp"
+                android:layout_height="8dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginLeft="4dp"
+                android:layout_marginTop="@dimen/dp_1"
+                android:visibility="gone"
+                android:src="@mipmap/ic_arrow_right_big" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tv_expanded"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:drawableRight="@mipmap/ic_arrow_down"
+                android:drawablePadding="@dimen/dp_8"
+                android:gravity="right"
+                android:textColor="@color/color_666666"
+                android:textSize="@dimen/sp_12"
+                android:visibility="gone"
+                tools:text="查看所有商品" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_RecyViewMore_New"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/tv_goods_list_New"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:overScrollMode="never"
+                android:paddingLeft="@dimen/dp_16"
+                android:layout_weight="1"
+                android:paddingRight="@dimen/dp_16"
+                android:scrollbars="none"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="1"
+                tools:listitem="@layout/platform_order_detail_goods_list_item" />
+            <LinearLayout
+                android:id="@+id/ll_LookMoreShopList_New"
+                android:layout_width="match_parent"
+                android:gravity="center"
+                android:visibility="gone"
+                android:orientation="horizontal"
+                android:layout_height="40dp">
+                <TextView
+                    android:id="@+id/tv_AllShopNum_New"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="共0件"/>
+                <ImageView
+                    android:id="@+id/iv_lookMoreIcon_New"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:src="@mipmap/jiantou_xiangxia_icon"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -376,9 +376,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 scrollView.scrollTo(0, 0); // 直接将滚动位置设置为顶部（简单的置顶效果实现方式）
             }
         });
-//        long moduleId = tabs.get(0).getModules().get(0).getId();
-//        LogUtils.d(TAG,"moduleId=="+moduleId);
-//        EventBus.getDefault().post(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,String.valueOf(moduleId)));
+        long moduleId = tabs.get(0).getModules().get(0).getId();
+        LogUtils.d(TAG,"moduleId=="+moduleId);
+        EventBus.getDefault().postSticky(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,String.valueOf(moduleId)));
     }
 
     //  首页 tab标签 adapter

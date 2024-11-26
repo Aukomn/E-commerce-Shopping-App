@@ -94,6 +94,8 @@ import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
+import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
+import cn.walmart.app.platform.usercenter.fragment.Invoicing.LookInvoiceFragment;
 import cn.walmart.app.platform.usercenter.fragment.NormalOrderDetailFragment;
 import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.LogisticsTracePopup;
@@ -247,6 +249,7 @@ public class OrderListFragment extends BaseFragment {
 
             @Override
             public void goMakeInvoice(OrderListEntity item, int position) {
+                ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode,"1"));
 
             }
 
@@ -285,6 +288,18 @@ public class OrderListFragment extends BaseFragment {
             }
 
             @Override
+            public void onLookInvoiceClick(OrderListEntity item) {//查看开票
+                ((SupportFragment) getParentFragment()).start(LookInvoiceFragment.newInstance(item.orderCode, ""));
+
+            }
+
+            @Override
+            public void onOpenInvoiceClick(OrderListEntity item) {//再次开票
+                ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode,"2"));
+
+            }
+
+            @Override
             public void onMore() {
 
             }
@@ -310,6 +325,7 @@ public class OrderListFragment extends BaseFragment {
 
 
     }
+
     private List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS=new ArrayList<>();
     //再次购买
     private void getCartAgainPay(String orderCode){
@@ -348,7 +364,7 @@ public class OrderListFragment extends BaseFragment {
                 });
     }
     private PopupWindow popupWindowCard;
-    private int isxuanzheShop=0;
+    private int isxuanzheShop;
     //再次购买
     private void ShowCarPayDialog(List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS){
         if(popupWindowCard!=null){
@@ -397,6 +413,11 @@ public class OrderListFragment extends BaseFragment {
                 addCart();
             }
         });
+        for (int i=0;i<itemListDTOS.size();i++){
+            if(itemListDTOS.get(i).status==1){
+                isxuanzheShop=isxuanzheShop+itemListDTOS.get(i).num;
+            }
+        }
         recyclerView_shop.setAdapter(new BaseRVAdapter(getActivity(),itemListDTOS) {
             @Override
             public int getLayoutId(int viewType) {
@@ -423,6 +444,7 @@ public class OrderListFragment extends BaseFragment {
                 switch (itemListDTOS.get(position2).status){//商品状态 1-正常，2-无货，3-库存紧张，4-失效
                     case 1:
                         itemListDTOS.get(position2).isCheckBox=true;
+                        checkbox_shop.setChecked(true);
                         tv_shopstatus.setVisibility(View.GONE);
                         break;
                     case 2:
@@ -438,14 +460,13 @@ public class OrderListFragment extends BaseFragment {
                         tv_shopstatus.setText("已失效");
                         break;
                 }
-                if(itemListDTOS.get(position2).isCheckBox){
-                    checkbox_shop.setChecked(true);
-                    isxuanzheShop++;
-                }else {
-                    checkbox_shop.setChecked(false);
-                    isxuanzheShop--;
-                }
-
+//                if(itemListDTOS.get(position2).isCheckBox){
+//                    checkbox_shop.setChecked(true);
+//                    isxuanzheShop++;
+//                }else {
+//                    checkbox_shop.setChecked(false);
+//                    isxuanzheShop--;
+//                }
                 if(isxuanzheShop>0){
                     checkbox_shopAll.setChecked(true);
                     tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
@@ -457,14 +478,15 @@ public class OrderListFragment extends BaseFragment {
                     @Override
                     public void onClick(View view) {
                         if(itemListDTOS.get(position2).isCheckBox){
-                            isxuanzheShop--;
+                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
                             checkbox_shop.setChecked(false);
                             itemListDTOS.get(position2).isCheckBox=false;
                         }else {
-                            isxuanzheShop++;
+                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
                             checkbox_shop.setChecked(true);
                             itemListDTOS.get(position2).isCheckBox=true;
                         }
+
                         if(isxuanzheShop>0){
                             checkbox_shopAll.setChecked(true);
                             tv_yixuanNum.setText("已选"+isxuanzheShop+"件");

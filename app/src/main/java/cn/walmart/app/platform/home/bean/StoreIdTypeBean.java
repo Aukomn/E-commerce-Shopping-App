@@ -1,9 +1,11 @@
 package cn.walmart.app.platform.home.bean;
 
 public class StoreIdTypeBean {
-
+    /** 配送方式 */
     private int deliveryType;
+    /** 门店 */
     private long storeId;
+    /** 距离 */
     private double storeDistance;
 
     public void setStoreDistance(double storeDistance) {

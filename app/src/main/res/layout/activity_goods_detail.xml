@@ -57,7 +57,8 @@
         android:id="@+id/nestedScrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="56dp">
+        android:layout_marginBottom="56dp"
+        android:visibility="invisible">
 
         <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="match_parent"
@@ -94,7 +95,7 @@
         android:layout_gravity="bottom"
         android:background="@color/white">
 
-        <cn.walmart.app.detail.CartIconView
+        <cn.walmart.app.detail.widget.CartIconView
             android:id="@+id/view_cart_icon"
             android:layout_width="56dp"
             android:layout_height="56dp"

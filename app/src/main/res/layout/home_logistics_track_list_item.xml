@@ -81,7 +81,7 @@
                     android:layout_height="wrap_content"
                     android:textColor="#111314"
                     android:textSize="@dimen/sp_13"
-                    android:text="配送员：张江 " />
+                    android:text=" " />
 
                 <TextView
                     android:id="@+id/tv_phone_desc"

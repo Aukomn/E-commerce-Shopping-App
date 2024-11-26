@@ -461,10 +461,15 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                     @Override
                     public void onPermissionsChecked(MultiplePermissionsReport report) {
                         super.onPermissionsChecked(report);
-                        if (report.isAnyPermissionPermanentlyDenied()) {
+                        if (report.areAllPermissionsGranted()) {
                             if (isGpsOPen(SelectCityActivity.this)) {
                                 homePageLocation();
                             } else {
+                                Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                                startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                            }
+                        } else {
+                            if (!isGpsOPen(SelectCityActivity.this)) {
                                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                                 startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
                             }
@@ -504,8 +509,8 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
             @Override
             public void onLocationManagerFinish() {
-                ShareInfo info = ShareInfo.getInstance();
-                if (info.getLocationError() == LocationManager.ERROR_NOT) {
+                if (LocationManager.getInstance().getError() == LocationManager.ERROR_NOT) {
+                    ShareInfo info = ShareInfo.getInstance();
                     curCityNameTv.setText(info.getCity());
                     locationCity = info.getCity();
                 } else {

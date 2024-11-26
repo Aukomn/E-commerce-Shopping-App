@@ -251,7 +251,7 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         widgetsTabsProvider = new WidgetsTabsProvider(mFragment,this);
         mProviderDelegate.registerProvider(widgetsTabsProvider);
         //橱窗
-        mProviderDelegate.registerProvider(new DisplayWindowProvider(mFragment));
+        //mProviderDelegate.registerProvider(new DisplayWindowProvider(mFragment));
         //一行两列
         twoColumnsPagingProvider = new TwoColumnsPagingProvider(mFragment);
         mProviderDelegate.registerProvider(twoColumnsPagingProvider);

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/fl_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="@dimen/dp_12"
+    android:background="@mipmap/bg_coupon_item"
+    android:paddingRight="@dimen/dp_12">
+
+    <FrameLayout
+        android:layout_width="109dp"
+        android:layout_height="102dp"
+        >
+
+        <ImageView
+            android:id="@+id/iv_coupons_over"
+            android:layout_width="101dp"
+            android:layout_height="match_parent"
+            android:layout_margin="@dimen/dp_4"
+            android:src="@mipmap/bg_coupon_def"
+            />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_gravity="center"
+            >
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                >
+                <TextView
+                    android:id="@+id/tv_coupons_face_pre"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/sp_18"
+                    tools:text="￥"/>
+                <TextView
+                    android:id="@+id/tv_coupons_face"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/sp_32"
+                    tools:text="32"
+                    />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/tv_coupons_rule"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/sp_12"
+                tools:text="满200可用"/>
+        </LinearLayout>
+        <TextView
+            android:id="@+id/tv_coupons_type"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="全场券"
+            android:paddingLeft="@dimen/dp_6"
+            android:paddingRight="@dimen/dp_6"
+            android:textSize="@dimen/sp_11"
+            android:background="@drawable/bg_coupon_type_one"
+            />
+    </FrameLayout>
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="102dp"
+        android:layout_weight="1"
+        android:paddingLeft="@dimen/dp_6"
+
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="198dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_10"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="@dimen/dp_2"
+                        android:src="@mipmap/coupon_saving" />
+
+                    <TextView
+                        android:id="@+id/tv_coupons_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:textColor="@color/color_111314"
+                        android:textFontWeight="@integer/material_motion_duration_medium_1"
+                        android:textSize="@dimen/sp_14"
+                        tools:text="全场28元" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_coupons_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/color_888E91"
+                    android:textFontWeight="@integer/material_motion_duration_medium_1"
+                    android:textSize="@dimen/sp_12"
+                    tools:text="2024.0809 - 2026.09.09" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:background="@drawable/shape_border_red_co_34"
+                android:text="去使用"
+                android:layout_marginLeft="@dimen/dp_12"
+                android:layout_marginRight="@dimen/dp_12"
+                android:layout_marginTop="@dimen/public_space_value_23"
+                android:textColor="@color/color_ed220b"
+                />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_24"
+            android:orientation="horizontal"
+            >
+            <TextView
+                android:id="@+id/tv_coupons_use"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="@dimen/dp_16"
+                tools:text="APP可用 | 门店可用"
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_12"
+                android:layout_marginRight="12dp"
+                />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/sp_12"
+                android:textColor="@color/color_5c6163"
+                android:layout_marginRight="@dimen/dp_12"
+                android:text="规则 >"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

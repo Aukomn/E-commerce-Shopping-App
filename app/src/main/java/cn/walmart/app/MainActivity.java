@@ -13,7 +13,6 @@ import androidx.annotation.Nullable;
 import com.chinapay.mobilepayment.global.ResultInfo;
 import com.chinapay.mobilepayment.utils.Utils;
 import com.tencent.bugly.crashreport.CrashReport;
-import com.trello.rxlifecycle3.android.ActivityEvent;
 
 import org.greenrobot.eventbus.EventBus;
 

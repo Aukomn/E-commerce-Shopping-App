@@ -22,7 +22,6 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -32,7 +31,6 @@ import java.util.Objects;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
-import cn.walmart.app.address.AddressManager;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -379,7 +377,7 @@ public class MainFragment extends BaseFragment {
                 if (i == 0) {
                     bigHomeIcon = tabVO.getSelectedIconPath();
                 }
-                if (tabVO.getText().equals("扫码购")) {
+                if (i==2/*tabVO.getText().equals("扫码购")*/) {
                     scangoIcon = tabVO.getSelectedIconPath();
                 }
                 tabEntity.setTitle(tabVO.getText());

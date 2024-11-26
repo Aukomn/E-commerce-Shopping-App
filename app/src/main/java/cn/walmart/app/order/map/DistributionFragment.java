@@ -48,11 +48,15 @@ import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.greenrobot.eventbus.EventBus;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
+import cn.walmart.app.event.OrderButtonEvent;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DateUtil;
@@ -228,9 +232,12 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                     if(resultData!=null&&resultData.data!=null&&!TextUtils.isEmpty(resultData.data.courierName)){
                         if(!TextUtils.isEmpty(resultData.data.courierName)){
                             user_info.setVisibility(View.VISIBLE);
+                            tv_name_phone_desc.setText(""+resultData.data.courierName);
                         }else {
                             user_info.setVisibility(View.GONE);
                         }
+                    }else {
+                        user_info.setVisibility(View.GONE);
                     }
                 }else {
                     user_info.setVisibility(View.GONE);
@@ -250,7 +257,7 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                 TextView tv_stateText=holder.getTextView(R.id.tv_stateText);
                 TextView tv_state_desc=holder.getTextView(R.id.tv_state_desc);
                 TextView tv_date_time=holder.getTextView(R.id.tv_date_time);
-                tv_stateText.setText(""+logisticsStatusLogsDTOS.get(position).opeRemark);
+                tv_stateText.setText(""+logisticsStatusLogsDTOS.get(position).statusName);
                 tv_date_time.setText(""+logisticsStatusLogsDTOS.get(position).opeTime);
 
             }
@@ -295,20 +302,21 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribe(result -> {
                     hideLoading();
-                    Log.d("====物流信息==",""+result.data);
-                    if (result != null && result.code.equals("0")) {
-//                        _tv_kuaidiGS.setText("快递公司："+result.getData().data.orderInfoDelivery.deliverySheetCompanyName);
-//                        tv_order_code.setText(""+result.getData().data.orderInfoDelivery.);
-                        logisticsStatusLogsDTOS.clear();
-                        logisticsStatusLogsDTOS.addAll(result.data.logisticsStatusLogs);
-//                        logisticsStatusLogsDTOS.addAll(deliveryPSListtBean.data.logisticsStatusLogs);
-                        baseRVAdapter.notifyDataSetChanged();
-                    } else {
-                        ToastUtil.alert(getContext(), result.message);
-                    }
+                    Log.d("====物流信息==",""+result);
+//                    if (result != null && result.code.equals("0")) {
+////                        _tv_kuaidiGS.setText("快递公司："+result.getData().data.orderInfoDelivery.deliverySheetCompanyName);
+////                        tv_order_code.setText(""+result.getData().data.orderInfoDelivery.);
+//                        logisticsStatusLogsDTOS.clear();
+//                        logisticsStatusLogsDTOS.addAll(result.data.logisticsStatusLogs);
+////                        logisticsStatusLogsDTOS.addAll(deliveryPSListtBean.data.logisticsStatusLogs);
+//                        baseRVAdapter.notifyDataSetChanged();
+//                    } else {
+//                        ToastUtil.alert(getContext(), result.message);
+//                    }
 
                 }, throwable -> {
                     hideLoading();
+                    Log.d("====物流信息=getMessage=",""+throwable.getMessage());
 
                     showToast(throwable.getMessage());
                 });

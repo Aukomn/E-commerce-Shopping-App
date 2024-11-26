@@ -10,7 +10,7 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
 
     @Override
     public int getItemType() {
-        if (mpName.equals("猜你喜欢")) {
+        if (categoryName.equals("猜你喜欢")) {
             return 0;
         }
         return StringUtils.isEmpty(mpName) && StringUtils.isEmpty(picUrl) ? 0 : 1;
@@ -19,6 +19,7 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public Long mpId;
     public String code;
     public String mpName;
+    public String subtitle;
     public Integer type;
     public Long brandId;
     public String brandName;
@@ -26,6 +27,7 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public String categoryName;
 
     public Integer typeOfProduct;
+    public Integer quantityInCart;
 
     public Long merchantId;
     public String merchantName;
@@ -42,6 +44,9 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public Double marketPrice;
     public Double stockNum;
     public String picUrl;
+
+    public CategoryProductsPriceEntity.Tags optionTagList;
+    public String hermesPriceTag;
 
     public String url60x60;
     public String url100x100;
