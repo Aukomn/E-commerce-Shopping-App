@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.bumptech.glide.Glide;
 
 import cn.walmart.app.R;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.ModuleProductBinding;
 import cn.walmart.app.detail.adapter.BannerImageAdapter;
 import cn.walmart.app.detail.adapter.BannerImageHolder;
@@ -91,6 +92,7 @@ public class ModuleProduct {
                 binding.tvGoodsNameFlag.setVisibility(View.GONE);
             }
         });
+        binding.tvGoodsAddress.setText(ShareInfo.getInstance().getAddress());
     }
 
 
