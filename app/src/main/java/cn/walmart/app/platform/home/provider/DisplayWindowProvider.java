@@ -25,7 +25,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
 
     @Override
     public int layout() {
-        return R.layout.provider_home_display_window;
+        return R.layout.provider_home_display_window2;
     }
 
     public DisplayWindowProvider(BaseFragment mFragment) {
