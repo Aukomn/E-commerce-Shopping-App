@@ -59,6 +59,7 @@ import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver;
+import cn.walmart.app.base.network.HttpObserver2;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
@@ -113,6 +114,7 @@ import cn.walmart.app.widget.recyclerView.NoRecyclerView;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
 import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.functions.Consumer;
 import io.reactivex.internal.functions.Functions;
 import io.reactivex.plugins.RxJavaPlugins;
 import io.reactivex.schedulers.Schedulers;
@@ -372,10 +374,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     @SuppressLint("CheckResult")
     private void checkStore() {
         DialogUtil.showYJGLoadingDialog(getContext());
-
         String positioner = ShareInfo.getInstance().getPositioner();
         Map<String, String> options = new HashMap<>();
-
         options.put("positioner", positioner);
         options.put("businessType", "1");
         options.put("activityPlatform", "1");
@@ -390,38 +390,32 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         String userAddressId = ShareInfo.getInstance().getAddressId();
         options.put("userAddressId", userAddressId);
         Log.i("结算单", "start");
-//        HttpObserver<CheckoutBean> httpObserver =
-        //设置网络请求错误不提示toast
-        RetrofitClient.getInstance().getNewApiService()
-                .initordernew(options)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-//                    Log.i("购物车", "result code="+result.getErrorcode());
-//                    Log.i("购物车", "result code="+result.getMsg());
-//                    Log.i("购物车", "result code="+result.getData());
-                    DialogUtil.dismissYJGLoadingDialog();
-                    if (result.getErrorcode() == 0) {
-                        WalmartCheckoutBean bean = JSONObject.parseObject(result.getData(), WalmartCheckoutBean.class);
-//                        if (bean.getOrderWeight() == 1) {
-//                            //超重
-//                            confirmOwenWeightDialog((bean.getChannelCode().
-//                                    equals("1003")) ? 1 : 0, "超重提示", "订单商品总重：30.99kg，已超过20.99kg\n" +
-//                                    "请调整购物车");
-//                            return;
-//                        }
-                        ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(bean));
-                    } else if (result.getErrorcode() == 130190) {
-                        //没有收货地址，提示用户新增收货地址]
-                        Toast.makeText(_mActivity, "没有收货地址，提示用户新增收货地址", Toast.LENGTH_SHORT).show();
+        HttpObserver2<String> HttpObserver2 = new HttpObserver2<String>(_mActivity) {
+            @Override
+            public void onSuccess(String result) {
+                DialogUtil.dismissYJGLoadingDialog();
+                Log.v("购物车", "onSuccess==");
+                DialogUtil.dismissYJGLoadingDialog();
+                WalmartCheckoutBean bean = JSONObject.parseObject(result, WalmartCheckoutBean.class);
+                ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(bean));
+            }
+
+
+            @Override
+            public void onFailure(String code, String message, String data) {
+                super.onFailure(code, message, data);
+                DialogUtil.dismissYJGLoadingDialog();
+                Log.v("购物车", "message==" + message);
+                switch (code) {
+                    case "130190":
                         notLocationDialog();
-                    } else if (result.getErrorcode() == 130213) {
-
+                        break;
+                    case "130213":
                         //您购买的商品价格发生了变化，请重新确认
-                        confirmCancelCatDialog(result.getMsg());
-
-                    } else if (result.getErrorcode() == 130308) {
-                        List<CartErrorBean> bean = JSONArray.parseArray(result.getData(), CartErrorBean.class);
+                        confirmCancelCatDialog(message);
+                        break;
+                    case "130308":
+                        List<CartErrorBean> bean = JSONArray.parseArray(data, CartErrorBean.class);
                         if (bean != null && bean.size() > 0) {
 
                             if (bean.get(0).getCanSubmit() != 1) {
@@ -463,20 +457,115 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
 
                             }
+
+                        } else {
+                            confirmCancelCatDialog(message);
+
                         }
-                    } else {
+                        break;
+                    default:
+                        confirmCancelCatDialog(message);
+                        break;
+                }
+
+
+            }
+        };
+        //设置网络请求错误不提示toast
+        HttpObserver2.setToastErro(false);
+        RetrofitClient.getInstance().getNewApiService()
+                .initordernew(options)
+                .compose(HttpSchedulers.applySchedulers())
+                .subscribe(HttpObserver2);
+//        HttpObserver<CheckoutBean> httpObserver =
+        //设置网络请求错误不提示toast
+//        RetrofitClient.getInstance().getNewApiService()
+//                .initordernew(options)
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//
+//                .subscribe(result -> {
+//                    Log.i("购物车", "result code="+result.getErrorcode());
+//                    Log.i("购物车", "result code="+result.getMsg());
+//                    Log.i("购物车", "result code="+result.getData());
+//                    DialogUtil.dismissYJGLoadingDialog();
+//                    if (result.getErrorcode() == 0) {
+//                        WalmartCheckoutBean bean = JSONObject.parseObject(result.getData(), WalmartCheckoutBean.class);
+////                        if (bean.getOrderWeight() == 1) {
+////                            //超重
+////                            confirmOwenWeightDialog((bean.getChannelCode().
+////                                    equals("1003")) ? 1 : 0, "超重提示", "订单商品总重：30.99kg，已超过20.99kg\n" +
+////                                    "请调整购物车");
+////                            return;
+////                        }
+//
+//                        ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(bean));
+//                    } else if (result.getErrorcode() == 130190) {
+//                        //没有收货地址，提示用户新增收货地址]
+//                        Toast.makeText(_mActivity, "没有收货地址，提示用户新增收货地址", Toast.LENGTH_SHORT).show();
+//                        notLocationDialog();
+//                    } else if (result.getErrorcode() == 130213) {
+//
+//                        //您购买的商品价格发生了变化，请重新确认
 //                        confirmCancelCatDialog(result.getMsg());
-
-                    }
-                    Log.v(TAG, "checkoutBean==" + JSONObject.toJSONString(result.getData()));
-
-//                    Log.e(TAG, result.toString());
-                }, throwable -> {
-                    DialogUtil.dismissYJGLoadingDialog();
+//
+//                    } else if (result.getErrorcode() == 130308) {
+//                        List<CartErrorBean> bean = JSONArray.parseArray(result.getData(), CartErrorBean.class);
+//                        if (bean != null && bean.size() > 0) {
+//
+//                            if (bean.get(0).getCanSubmit() != 1) {
+//                                //超重
+//                                if (bean.size() == 1 && bean.get(0).getGroupList() != null) {
+//                                    //单业态订单商品总重：30.99kg，已超过20.99kg
+//                                    //请调整购物车
+//                                    if (bean.get(0).getOverWeight() == 1) {
+//                                        List<CartErrorBean.GroupListBean> groupListBean = bean.get(0).getGroupList();
+//
+//                                        if (bean.get(0).getGroupList().size() == 1) {
+////                                            availableGrossWeight": 0, // 重量限制， 非全球购时有值，全球购为 null
+//                                            //   "subGrossWeight": 0, // 汇总的商品重量
+//                                            //"overGrossWeight": 0, // 超过的重量
+//                                            confirmOwenWeightDialog("超重提示", "订单商品总重：" +
+//                                                    groupListBean.get(0).getSubGrossWeight() + "kg，已超过" + groupListBean.get(0).getOverGrossWeight() + "kg\n" +
+//                                                    "请调整购物车"
+//                                            );
+//                                        } else {
+//                                            try {
+//                                                StringBuffer stringBuffer = new StringBuffer();
+//                                                for (int i = 0; i < groupListBean.size(); i++) {
+//                                                    if (groupListBean.get(i).getGroup().equals("极速达")) {
+//                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
+//                                                    } else if (groupListBean.get(i).getGroup().equals("半日达")) {
+//                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
+//                                                    } else {
+//                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送冷藏/冷冻重量：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
+//                                                    }
+//                                                }
+//                                                confirmOwenWeightDialog("超重提示", stringBuffer.toString() + "请调整购物车");
+//                                            } catch (NullPointerException |
+//                                                     IndexOutOfBoundsException e) {
+//                                                e.printStackTrace();
+//                                            }
+//                                        }
+//                                    }
+//                                }
+//
+//
+//                            }
+//                        }
+//                    } else {
+////                        confirmCancelCatDialog(result.getMsg());
+//
+//                    }
 //                    Log.v(TAG, "checkoutBean==" + JSONObject.toJSONString(result.getData()));
-//                    ToastUtil.alert(_mActivity, throwable.getMessage());
-                    Timber.e(throwable, throwable.getMessage());
-                });
+//
+////                    Log.e(TAG, result.toString());
+//                }, throwable -> {
+//                    DialogUtil.dismissYJGLoadingDialog();
+////                    Log.v(TAG, "checkoutBean==" + JSONObject.toJSONString(result.getData()));
+////                    ToastUtil.alert(_mActivity, throwable.getMessage());
+//                    Timber.e(throwable, throwable.getMessage());
+//                });
         Log.i("结算单", "end");
     }
 
@@ -1155,31 +1244,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     mList.clear();
                     checkedList.clear();
                     unCheckedList.clear();
+                    Log.e("购物车", "firstItemAdapter==null");
                     try {
 
                         mList = result.getCartStoreList();
                         firstItemAdapter = new FirstItemAdapter(mList);
-//                        int checkNum = 0;
-//                        try {
-//
-//
-//                            for (int i = 0; i < mList.size(); i++) {
-//                                for (int k = 0; k < mList.get(i).getCartStoreHermesList().size(); k++) {
-//                                    for (int m = 0; m < mList.get(i).getCartStoreHermesList().size(); m++) {
-//                                        if (mList.get(i).getCartStoreHermesList().get(k).getItemList().get(m).getChecked() == 1) {
-//                                            checkNum++;
-//                                        }
-//                                    }
-//                                }
-//                            }
-//                        } catch (NullPointerException | IndexOutOfBoundsException e) {
-//                            e.printStackTrace();
-//                        }
-//                        try {
-//                            cb_item_choice.setChecked(checkNum == result.getCartSummary().getTotalNum());
-//                        } catch (NullPointerException e) {
-//                            e.printStackTrace();
-//                        }
+
                         if (result != null && result.getInvalidItemList() != null) {
                             if (result.getInvalidItemList().size() > 0) {
                                 rl_invalid.setVisibility(View.VISIBLE);
@@ -1214,18 +1284,19 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         totalPrice.setText(PriceTextUtil.changTVsize("0"));
                         goPay.setText("去结算(0)");
                         discount_money.setText("已减¥" + "0");
-
+                        Log.e("购物车", "firstItemAdapter==null");
                         firstItemAdapter.notifyDataSetChanged();
 //                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
                         totalPrice.setText(PriceTextUtil.changTVsize(result.getCartSummary().getTotalAmount() + ""));
                         discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
-
+                        Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
 //                        ticket_rl.setVisibility(View.VISIBLE);
                         firstItemAdapter.notifyDataSetChanged();
                     }
+//                    cb_item_choice.setChecked(getAllCheckState());
                 }, throwable -> {
                     DialogUtil.dismissYJGLoadingDialog();
                     cartBean = new NewCartBean();
@@ -1233,53 +1304,31 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                    bindEmptyView();
                     mList.clear();
                     firstItemAdapter.notifyDataSetChanged();
-
+//                    cb_item_choice.setChecked(getAllCheckState());
                     Timber.e(throwable, throwable.getMessage());
                 });
 
 
-//        Map<String, Object> options = new HashMap<>();
-//        options.put("areaCode", ShareInfo.getInstance().getAreaCode());
-//        options.put("v", "1.2");
-//        options.put("platformId", "3");
-//        options.put("companyId", "2100001");
-//
-//        LatLng latLng1 = ShareInfo.getInstance().getLatLng();
-//        if (latLng != null) {
-//            options.put("longitude", latLng1.longitude);
-//            options.put("latitude", latLng1.latitude);
-//        }
-//
-//        String sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
-//        if (!TextUtils.isEmpty(sessionId)) {
-//            options.put("sessionId", sessionId);
-//        }
-//
-//        RetrofitClient.getInstance()
-//                .getNewApiService()
-//                .cartListV2(options)
-//                .map(new ResultCodeTransformFunction<>())
-//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-//                .subscribeOn(Schedulers.io())
-//                .observeOn(AndroidSchedulers.mainThread())
-//                .subscribe(result -> {
-//                    mRefreshLy.finishRefresh();
-//                    DialogUtil.dismissYJGLoadingDialog();
-////                    if (result.getMerchantList() != null && result.getMerchantList().size() > 0) {
-////                        // 查询店铺状态
-////                        checkStoreTime(result);
-////                    } else {
-//                    // 设置购物车列表数据
+    }
 
-////                    }
-//                    // 更新购物车数量
-//                    EventBus.getDefault().post(new CartNumberEvent());
-//                }, throwable -> {
-//                    DialogUtil.dismissYJGLoadingDialog();
-//                    mRefreshLy.finishRefresh();
-//                    bindEmptyView();
-//                    Timber.e(throwable, throwable.getMessage());
-//                });
+    private boolean getAllCheckState() {
+        try {
+
+//            if (checkedList != null && checkedList.size() > 0) {
+//                if (cartBean != null) {
+//                    for (int i = 0; i < cartBean; i++) {
+//
+//                    }
+//                    if (cartBean != null && cartBean.getCartSummary() != null
+//                            && cartBean.getCartSummary().getTotalNum() == checkedList.size()) {
+//                        return true;
+//                    }
+//                }
+//            }
+        } catch (NullPointerException e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 
 //    /**
@@ -1680,6 +1729,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                         break;
                     case "全程配":
+                        tv_deliveryName.setTextColor(Color.parseColor("#8E360D"));
+
+                        break;
+                    case "全城配":
                         tv_deliveryName.setTextColor(Color.parseColor("#8E360D"));
 
                         break;

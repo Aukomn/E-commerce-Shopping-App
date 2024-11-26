@@ -58,6 +58,7 @@ public abstract class HttpObserver<T> implements Observer<HttpResponse<T>> {
                 onSuccess(response);
             } else {
                 onFailure(response.code, response.message);
+
             }
         } finally {
             onComplete();
@@ -83,6 +84,21 @@ public abstract class HttpObserver<T> implements Observer<HttpResponse<T>> {
     public abstract void onSuccess(T t);
 
     public void onSuccess(HttpResponse<T> response) {
+    }
+
+    @CallSuper
+    public void onFailure(String code, String message, T t) {
+        try {
+            if (mContext == null) {
+                return;
+            }
+            if (!TextUtils.isEmpty(message) && isShowToastErro) {
+                ToastUtil.alertCenter(mContext, message);
+            }
+            Timber.e(code, message);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @CallSuper
