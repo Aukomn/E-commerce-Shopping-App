@@ -2,37 +2,27 @@ package cn.walmart.app.coupon.fragment;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.View;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.coupon.adapters.CouponChildAdapter;
-import cn.walmart.app.coupon.adapters.MyCouponAdapter;
-import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.coupon.bean.MyCouponListBean;
-import cn.walmart.app.platform.search.fragment.classify.CouponGoodsFragment;
+import cn.walmart.app.coupon.adapters.CouponListAdapter;
+import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 
 import butterknife.BindView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 
 /**
  * @author : LiChao
@@ -60,11 +50,9 @@ public class MyCouponListFragment extends BaseFragment {
     @BindView(R.id.rv_coupons_list)
     RecyclerView rv_coupons_list;
 
-    MyCouponAdapter couponsItemAdapter;
-    @BindView(R.id.rv_category_filter)
-    RecyclerView rv_category_filter;
+    CouponListAdapter couponsItemAdapter;
     private int mCurPageNum = 1;
-
+    private int mPageSize = 12;
     private String mCurSelectCate = "";
 
     @Override
@@ -85,7 +73,6 @@ public class MyCouponListFragment extends BaseFragment {
         couponType = getArguments().getString(EXTRA_COUPON_TYPE);
         rv_coupons_list.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
         rv_coupons_list.setHasFixedSize(true);
-        bindCate();
         mRefreshLy.setEnableRefresh(true);
         mRefreshLy.setOnRefreshListener(refreshLayout -> {
             if (null != couponsItemAdapter) couponsItemAdapter.setEnableLoadMore(false);
@@ -108,20 +95,10 @@ public class MyCouponListFragment extends BaseFragment {
         if (loading) {
             showLoading();
         }
-        Map<String, Object> options = new HashMap<>();
-        options.put("pageNo", mCurPageNum);
-        options.put("pageSize", 99);
-        options.put("platformId", 3);
-        options.put("myCouponType", couponType);
-        options.put("couponStatus", 1);
-        options.put("companyId", "2100001");
-        if (!TextUtils.isEmpty(mCurSelectCate)) {
-            options.put("myCouponQueryType", mCurSelectCate);
-        }
 
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .couponNew(options)
+                .getMycouponList(mCurPageNum,mPageSize,mCurSelectCate)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
@@ -134,24 +111,11 @@ public class MyCouponListFragment extends BaseFragment {
                 });
     }
 
-    private void setPageData(MyCouponListBean resultBean, boolean isLoadMore) {
+    private void setPageData(List<MyCouponItemBean> resultBean, boolean isLoadMore) {
         mRefreshLy.finishRefresh();
         if (null == couponsItemAdapter) {
-            switch (couponType) {
-                case "1":
-                    couponsItemAdapter = new MyCouponAdapter(couponType, resultBean.getCanUseCouponList());
-                    checkNoMoreData(resultBean.getCanUserCount());
-                    break;
-                case "2":
-                    couponsItemAdapter = new MyCouponAdapter(couponType, resultBean.getUniversalCouponList());
-                    checkNoMoreData(resultBean.getUniversalCount());
-                    break;
-                case "3":
-                    couponsItemAdapter = new MyCouponAdapter(couponType, resultBean.getOffLineCouponList());
-                    checkNoMoreData(resultBean.getOffLineCount());
-                    break;
-            }
-            couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ADDRESS_LIST));
+            couponsItemAdapter = new CouponListAdapter(resultBean);
+            couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_MY_COUPONS,"#FFF3F5F6"));
             couponsItemAdapter.setLoadMoreView(new YJGLoadMoreView());
             couponsItemAdapter.setEnableLoadMore(false);
             couponsItemAdapter.setOnLoadMoreListener(() -> {
@@ -159,63 +123,20 @@ public class MyCouponListFragment extends BaseFragment {
             }, rv_coupons_list);
 
             rv_coupons_list.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
-                    .sizeResId(R.dimen.dp_6)
+                    .sizeResId(R.dimen.dp_9)
                     .colorResId(R.color.color_transparent)
-                    .showFirstDivider()
+                    .showFirstDivider(R.dimen.dp_12)
                     .showLastDivider()
                     .build());
             rv_coupons_list.setAdapter(couponsItemAdapter);
-
-            couponsItemAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
-                @Override
-                public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                    CouponItemBean canUseCouponList = couponsItemAdapter.getData().get(i);
-                    switch (view.getId()) {
-                        case R.id.tv_more_info:
-                            ((SupportFragment) getParentFragment()).start(MyCouponDetailFragment.getInstance(canUseCouponList, couponType));
-                            break;
-
-
-                        case R.id.fl_root:
-                            ((SupportFragment) getParentFragment()).start(MyCouponDetailFragment.getInstance(canUseCouponList, couponType));
-                            break;
-
-
-                        case R.id.get_coupon:
-                        case R.id.get_coupon_yufei:
-                            ((SupportFragment) getParentFragment()).start(CouponGoodsFragment.newInstance(canUseCouponList.getThemeId() + "", String.valueOf(canUseCouponList.getCouponId())));
-                            break;
-                    }
-                }
-            });
         } else {
-            switch (couponType) {
-                case "1":
-                    if (isLoadMore) {
-                        couponsItemAdapter.addData(resultBean.getCanUseCouponList());
-                    } else {
-                        couponsItemAdapter.setNewData(resultBean.getCanUseCouponList());
-                    }
-                    checkNoMoreData(resultBean.getCanUserCount());
-                    break;
-                case "2":
-                    if (isLoadMore) {
-                        couponsItemAdapter.addData(resultBean.getUniversalCouponList());
-                    } else {
-                        couponsItemAdapter.setNewData(resultBean.getUniversalCouponList());
-                    }
-                    checkNoMoreData(resultBean.getUniversalCount());
-                    break;
-                case "3":
-                    if (isLoadMore) {
-                        couponsItemAdapter.addData(resultBean.getOffLineCouponList());
-                    } else {
-                        couponsItemAdapter.setNewData(resultBean.getOffLineCouponList());
-                    }
-                    checkNoMoreData(resultBean.getOffLineCount());
-                    break;
+            if (isLoadMore) {
+                couponsItemAdapter.addData(resultBean);
+            } else {
+                couponsItemAdapter.setNewData(resultBean);
             }
         }
+        checkNoMoreData(resultBean.size());
         mCurPageNum++;
     }
 
@@ -226,45 +147,10 @@ public class MyCouponListFragment extends BaseFragment {
      */
     private void checkNoMoreData(int total) {
         couponsItemAdapter.loadMoreComplete();
-        if (mCurPageNum * 99 >= total) {
+        if ( mPageSize > total) {
             couponsItemAdapter.setEnableLoadMore(false);
         } else {
             couponsItemAdapter.setEnableLoadMore(true);
         }
     }
-
-    /**
-     * 绑定种类
-     */
-    private void bindCate() {
-        CouponChildAdapter adapter = new CouponChildAdapter(CouponChildAdapter.TYPE_MY_COUPONS, couponType);
-        adapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
-            @Override
-            public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                switch (view.getId()) {
-                    case R.id.tv_category_name:
-                        String name = adapter.getItem(i).getName();
-                        if (name.equals(mCurSelectCate)) {
-                            return;
-                        }
-                        adapter.refreshThreeColumns(adapter.getItem(i));
-                        mCurSelectCate = name;
-                        mCurPageNum = 1;
-                        getCouponListByType(true, false);
-                        break;
-                }
-            }
-        });
-        if (rv_category_filter.getItemDecorationCount() == 0) {
-            rv_category_filter.addItemDecoration(new VerticalDividerItemDecoration.Builder(getContext())
-                    .showFirstDivider()
-                    .colorResId(R.color.color_transparent)
-                    .sizeResId(R.dimen.dp_8)
-                    .showLastDivider()
-                    .build());
-        }
-
-        rv_category_filter.setAdapter(adapter);
-    }
-
 }
