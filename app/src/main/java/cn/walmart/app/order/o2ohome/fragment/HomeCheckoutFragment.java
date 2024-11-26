@@ -1867,6 +1867,19 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                             showToast("请先安装云闪付APP");
                             //start(H5WebPaymentFragment.getInstance(od));
                         }
+                    } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
+                        JSONObject jsonObject = JSONObject.parseObject(result);
+                        JSONObject dataJSON = jsonObject.getJSONObject("data");
+                        JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
+                        String payStatus = paymentMessageJSON.getString("payStatus");
+                        String payResult = paymentMessageJSON.getString("payResult");
+                        if("PAY_SUCCESS".equals(payStatus)){
+                            showToast(payResult);
+                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true, deliveryDesc));
+                        } else {
+                            showToast(payResult);
+                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean));
+                        }
                     }
                 }, throwable -> {
                     hideLoading();
