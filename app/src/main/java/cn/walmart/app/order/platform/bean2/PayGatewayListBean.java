@@ -48,6 +48,52 @@ public class PayGatewayListBean {
 
         private String payChannel;
 
+        private String msg;
+        private String msgDesc;
+        private String msgUrl;
+        private int wftGiftCardStatus;
+        private double wftGiftCardBalanceTotal;
+
+        public String getMsg() {
+            return msg;
+        }
+
+        public void setMsg(String msg) {
+            this.msg = msg;
+        }
+
+        public String getMsgDesc() {
+            return msgDesc;
+        }
+
+        public void setMsgDesc(String msgDesc) {
+            this.msgDesc = msgDesc;
+        }
+
+        public String getMsgUrl() {
+            return msgUrl;
+        }
+
+        public void setMsgUrl(String msgUrl) {
+            this.msgUrl = msgUrl;
+        }
+
+        public int getWftGiftCardStatus() {
+            return wftGiftCardStatus;
+        }
+
+        public void setWftGiftCardStatus(int wftGiftCardStatus) {
+            this.wftGiftCardStatus = wftGiftCardStatus;
+        }
+
+        public double getWftGiftCardBalanceTotal() {
+            return wftGiftCardBalanceTotal;
+        }
+
+        public void setWftGiftCardBalanceTotal(double wftGiftCardBalanceTotal) {
+            this.wftGiftCardBalanceTotal = wftGiftCardBalanceTotal;
+        }
+
         public void setPayChannel(String payChannel) {
             this.payChannel = payChannel;
         }
