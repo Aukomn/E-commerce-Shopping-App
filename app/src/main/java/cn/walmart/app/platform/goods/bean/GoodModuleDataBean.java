@@ -845,13 +845,15 @@ public class GoodModuleDataBean {
             this.deliveryType = deliveryType;
         }
 
-        public class ScriptBean{
+        public static class ScriptBean{
             private String scriptName;  // 角标名称
 
             // 1、主图左上 2、主图右上 3、商品名称前 4、价格区
             private int displayType;
             // 角标图片
             private String scriptIconUrl;
+
+            public ScriptBean() {}
 
             public String getScriptName() {
                 return scriptName;
