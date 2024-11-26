@@ -68,6 +68,7 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
+import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
@@ -238,6 +239,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         super.onLazyInitView(savedInstanceState);
         LocationManager.getInstance().addLocationHandler(this);
         mRefreshLy.setEnableRefresh(true);
+        EventBus.getDefault().register(this);
         mRefreshLy.setOnRefreshListener(refreshLayout -> {
             getShopcarInfo();
         });
@@ -1265,12 +1267,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             rl_invalid.setVisibility(View.GONE);
                         }
                         cartBean = result;
-                        totalPrice.setText(PriceTextUtil.changTVsize(result.getCartSummary().getTotalAmount() + ""));
-                        discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
-                        goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
+//                        totalPrice.setText(PriceTextUtil.changTVsize(result.getCartSummary().getTotalAmount() + ""));
+//                        discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
+//                        goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
                         rvListOne.setAdapter(firstItemAdapter);
                         if (result.getHermesList() != null && result.getHermesList().size() > 0) {
-
                             ticket_type.setText(result.getHermesList().get(0).getTagName());
                             tv_cart_coupon_title.setText(result.getHermesList().get(0).getTagDesc());
                         }
@@ -1283,6 +1284,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         mRefreshLy.finishRefresh();
                         totalPrice.setText(PriceTextUtil.changTVsize("0"));
                         goPay.setText("去结算(0)");
+                        CartNumberEvent cartNumberEvent = new CartNumberEvent();
+                        cartNumberEvent.setNum(0);
+                        EventBus.getDefault().post(cartNumberEvent);
+
+
                         discount_money.setText("已减¥" + "0");
                         Log.e("购物车", "firstItemAdapter==null");
                         firstItemAdapter.notifyDataSetChanged();
@@ -1293,6 +1299,11 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
+                        CartNumberEvent cartNumberEvent = new CartNumberEvent();
+                        cartNumberEvent.setNum(result.getCartSummary().getTotalNum());
+                        EventBus.getDefault().post(cartNumberEvent);
+
+
 //                        ticket_rl.setVisibility(View.VISIBLE);
                         firstItemAdapter.notifyDataSetChanged();
                     }
@@ -1304,6 +1315,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                    bindEmptyView();
                     mList.clear();
                     firstItemAdapter.notifyDataSetChanged();
+                    EventBus.getDefault().post(new CartNumberEvent());
 //                    cb_item_choice.setChecked(getAllCheckState());
                     Timber.e(throwable, throwable.getMessage());
                 });
@@ -1682,6 +1694,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         super.onDestroyView();
         //移除handler
         LocationManager.getInstance().removeHandler(this);
+        EventBus.getDefault().unregister(this);
     }
 
     @Override
