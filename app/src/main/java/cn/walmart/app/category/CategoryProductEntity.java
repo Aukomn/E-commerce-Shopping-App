@@ -19,6 +19,7 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public Long mpId;
     public String code;
     public String mpName;
+    public String subtitle;
     public Integer type;
     public Long brandId;
     public String brandName;
@@ -43,6 +44,9 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public Double marketPrice;
     public Double stockNum;
     public String picUrl;
+
+    public CategoryProductsPriceEntity.Tags optionTagList;
+    public String hermesPriceTag;
 
     public String url60x60;
     public String url100x100;
