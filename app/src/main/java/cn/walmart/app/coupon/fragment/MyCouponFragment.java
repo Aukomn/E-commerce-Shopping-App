@@ -70,17 +70,11 @@ public class MyCouponFragment extends BaseFragment {
                 .init();
     }
 
-    @OnClick({R.id.iv_goback, R.id.rl_history, R.id.rl_get_coupon})
+    @OnClick({R.id.iv_goback})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
                 pop();
-                break;
-            case R.id.rl_history:
-                start(MyCouponHistoryFragment.getInstance());
-                break;
-            case R.id.rl_get_coupon:
-                start(new GetCouponFragment());
                 break;
         }
     }
@@ -90,51 +84,8 @@ public class MyCouponFragment extends BaseFragment {
         super.onLazyInitView(savedInstanceState);
 
         bindTab();
-
-        syncCid();
-
-        getCouponNum();
     }
 
-    private void syncCid() {
-        Map<String, Object> options = new HashMap<>();
-        String mMobile = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
-        options.put("idKeyWord", mMobile);
-
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .syncCid(options)
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                }, throwable -> {
-                });
-    }
-
-    /**
-     * 获取优惠券数量
-     */
-    @SuppressLint("CheckResult")
-    private void getCouponNum() {
-        Map<String, Object> options = new HashMap<>();
-        options.put("couponStatus", "1");
-
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .myCouponCount(options)
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    DialogUtil.dismissLoadingDialog();
-                    setTitleNum(result);
-                }, throwable -> {
-                    DialogUtil.dismissLoadingDialog();
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
 
     private void bindTab() {
         String[] titles = getTitles();
@@ -151,13 +102,16 @@ public class MyCouponFragment extends BaseFragment {
             String orderType = "";
             switch (i) {
                 case 0:
-                    orderType = "1";
+                    orderType = "0";
                     break;
                 case 1:
                     orderType = "2";
                     break;
                 case 2:
-                    orderType = "3";
+                    orderType = "21";
+                    break;
+                case 3:
+                    orderType = "-1";
                     break;
             }
             fragments.add(MyCouponListFragment.getInstance(orderType));
@@ -166,12 +120,7 @@ public class MyCouponFragment extends BaseFragment {
     }
 
     private String[] getTitles() {
-        return new String[]{"线上券(0)", "通用券(0)", "线下券(0)"};
+        return new String[]{"全部", "全场券", "商品券", "历史优惠券"};
     }
 
-    public void setTitleNum(GetCouponNumBean getCouponNum) {
-        mTabLy.getTitleView(0).setText(String.format("线上券(%s)", getCouponNum.getOnLineNum() + ""));
-        mTabLy.getTitleView(1).setText(String.format("通用券(%s)", getCouponNum.getUniversalCount() + ""));
-        mTabLy.getTitleView(2).setText(String.format("线下券(%s)", getCouponNum.getOffLineCount() + ""));
-    }
 }

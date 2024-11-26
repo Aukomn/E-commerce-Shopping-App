@@ -5,29 +5,9 @@
     android:id="@+id/ly_pull_refresh"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_f7f7f7"
+    android:background="@color/color_F3F5F6"
     android:orientation="vertical"
     app:srlReboundDuration="600">
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="45dp"
-            android:layout_marginTop="@dimen/dp_2"
-            android:background="@color/white">
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_category_filter"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_marginLeft="7.5dp"
-                android:orientation="horizontal"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:itemCount="4" />
-        </RelativeLayout>
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_coupons_list"
             android:layout_width="match_parent"
@@ -35,7 +15,5 @@
             android:overScrollMode="never"
             android:scrollbars="none"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/popup_coupons_list_item" />
-    </LinearLayout>
-
+            tools:listitem="@layout/coupons_list_item" />
 </com.scwang.smartrefresh.layout.SmartRefreshLayout>

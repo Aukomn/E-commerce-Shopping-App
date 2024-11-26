@@ -120,9 +120,44 @@ public class PaymentChannelVO {
     private long paymentConfigId;
     private int paymentGateway;
     private String payChannel;
-
-
     private int platformId;
+
+    private String msgDesc;
+    private String msgUrl;
+    private int wftGiftCardStatus;
+    private double wftGiftCardBalanceTotal;
+
+    public String getMsgDesc() {
+        return msgDesc;
+    }
+
+    public void setMsgDesc(String msgDesc) {
+        this.msgDesc = msgDesc;
+    }
+
+    public String getMsgUrl() {
+        return msgUrl;
+    }
+
+    public void setMsgUrl(String msgUrl) {
+        this.msgUrl = msgUrl;
+    }
+
+    public int getWftGiftCardStatus() {
+        return wftGiftCardStatus;
+    }
+
+    public void setWftGiftCardStatus(int wftGiftCardStatus) {
+        this.wftGiftCardStatus = wftGiftCardStatus;
+    }
+
+    public double getWftGiftCardBalanceTotal() {
+        return wftGiftCardBalanceTotal;
+    }
+
+    public void setWftGiftCardBalanceTotal(double wftGiftCardBalanceTotal) {
+        this.wftGiftCardBalanceTotal = wftGiftCardBalanceTotal;
+    }
 
     public String getPayChannel() {
         return payChannel;
