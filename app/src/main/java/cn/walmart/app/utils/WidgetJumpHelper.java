@@ -1,10 +1,17 @@
 package cn.walmart.app.utils;
 
 import android.text.TextUtils;
+
+import org.greenrobot.eventbus.EventBus;
+
+import java.io.UnsupportedEncodingException;
+import java.net.URLDecoder;
+
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.coupon.fragment.GetCouponFragment;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.login.AccountHelper;
@@ -15,10 +22,6 @@ import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFrag
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.search.fragment.NewPlatformSearchResultFragment;
 import cn.walmart.app.seckill.fragment.SeckillFragment;
-import org.greenrobot.eventbus.EventBus;
-import java.io.UnsupportedEncodingException;
-import java.net.URLDecoder;
-
 import timber.log.Timber;
 
 public class WidgetJumpHelper {
@@ -69,7 +72,8 @@ public class WidgetJumpHelper {
                 //商品详情
                 if(linkUrl.contains("itemId=")) {
                     String goodsId = linkUrl.substring(linkUrl.indexOf("itemId=") + 7, linkUrl.length());
-                    mFragment.start(GoodsDetailFragment.newInstance(goodsId));
+//                    mFragment.start(GoodsDetailFragment.newInstance(goodsId));
+                    GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(goodsId));
                 }
             } else {
                 //站内页

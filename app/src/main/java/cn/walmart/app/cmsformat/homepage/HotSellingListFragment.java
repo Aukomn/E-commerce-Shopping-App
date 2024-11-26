@@ -12,25 +12,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.cmsformat.adapter.HotSellingAdapter;
-import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.group.adapter.GoodSearchNewAdapter;
-import cn.walmart.app.group.fragment.PeriodAllGoodsOld2Fragment;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.goods.bean.LimitNumBean;
-import cn.walmart.app.platform.goods.bean.SelectionInfo;
-import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.widget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -39,9 +20,25 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.cmsformat.adapter.HotSellingAdapter;
+import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
+import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.platform.goods.bean.LimitNumBean;
+import cn.walmart.app.platform.goods.bean.SelectionInfo;
+import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
+import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.widget.YJGLoadMoreView;
+import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 public class HotSellingListFragment extends BaseFragment {
@@ -116,7 +113,8 @@ public class HotSellingListFragment extends BaseFragment {
             @Override
             public void onItemClick(GoodsSearchBean.ProductList bean) {
                 if (bean != null) {
-                    ((SupportFragment)getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
+//                    ((SupportFragment)getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
+                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(bean.getMpId()));
                 }
             }
 

@@ -28,6 +28,14 @@ import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.App;
@@ -36,6 +44,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryPopup;
 import cn.walmart.app.category.CategoryViewModel;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllHotWorkRecommendAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
@@ -44,7 +53,6 @@ import cn.walmart.app.o2ohome.shopdetails.adapter.ShopAllCateDataAdapter;
 import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
 import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
@@ -55,14 +63,6 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.CenterLinearLayoutManager;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -1073,9 +1073,11 @@ public class NewHomeShopAllCateFragment extends HomeShopBaseFragment implements 
                 public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                     if (shopDataAdapter.getItem(i).getItemType() == 0) {
                         if (isNewUi && !hasTop) {
-                            ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + ""));
+//                            ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + ""));
+                            GoodsDetailActivity.startActivity(getContext(), ((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + "");
                         } else {
-                            start(GoodsDetailFragment.newInstance(((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + ""));
+//                            start(GoodsDetailFragment.newInstance(((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + ""));
+                            GoodsDetailActivity.startActivity(getContext(),((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + "");
                         }
                     }
                 }

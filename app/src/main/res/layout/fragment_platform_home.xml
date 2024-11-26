@@ -312,6 +312,15 @@
                 android:textColor="#ffffff"
                 android:textSize="@dimen/sp_12" />
         </LinearLayout>
+        <TextView
+            android:id="@+id/tv_platform_home_test"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="测试滑动效果"
+            android:textSize="@dimen/sp_20"
+            android:textColor="@color/_xpopup_content_color"
+            android:gravity="center_horizontal"
+            android:visibility="gone"/>
     </LinearLayout>
 
     <include layout="@layout/positioning_instructions"

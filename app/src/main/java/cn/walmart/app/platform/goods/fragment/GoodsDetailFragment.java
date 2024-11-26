@@ -1,7 +1,6 @@
 package cn.walmart.app.platform.goods.fragment;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Build;
@@ -24,17 +23,25 @@ import androidx.lifecycle.ViewModelProvider;
 import com.amap.api.maps2d.model.LatLng;
 import com.flyco.tablayout.CommonTabLayout;
 import com.flyco.tablayout.listener.CustomTabEntity;
-import com.google.android.material.tabs.TabLayout;
 import com.gyf.immersionbar.ImmersionBar;
-import com.sobot.chat.widget.kpswitch.IFSPanelConflictLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.address.bean.AddressInfo;
-import cn.walmart.app.address.bean.AddressListBean;
 import cn.walmart.app.address.bean.AddressListItem;
-import cn.walmart.app.address.fragment.AddressEditFragment;
 import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.CouponBean;
 import cn.walmart.app.base.network.CouponData;
@@ -47,18 +54,12 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
-import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.group.bean.GoodsPosterBean;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
-import cn.walmart.app.group.bean.ShareRequestItem;
-import cn.walmart.app.group.fragment.GroupHomeFragment;
-import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.onekey.utils.DensityUtils;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
-import cn.walmart.app.o2ohome.goods.bean.CommunityGroup;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.o2ohome.goods.bean.PromotionBean;
@@ -71,14 +72,10 @@ import cn.walmart.app.order.platform.fragment.PlatformCheckoutFragment;
 import cn.walmart.app.order.platform.model.CartMode;
 import cn.walmart.app.order.platform.model.Trade;
 import cn.walmart.app.order.service.fragment.ServiceCheckoutFragment;
-import cn.walmart.app.pay.bean.DeductInfo;
 import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.cart.bean.ItemList;
 import cn.walmart.app.platform.cart.bean.ItemNumList;
-import cn.walmart.app.platform.cart.bean.Shopcart;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.goods.adapter.CouponPop;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.AttrBean;
 import cn.walmart.app.platform.goods.bean.AttrData;
@@ -94,7 +91,6 @@ import cn.walmart.app.platform.goods.bean.ProductStatusBean;
 import cn.walmart.app.platform.goods.bean.SaleStatus;
 import cn.walmart.app.platform.goods.bean.SelectionInfo;
 import cn.walmart.app.platform.goods.bean.ShareData;
-import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
 import cn.walmart.app.platform.goods.event.RemoveCartEvent;
 import cn.walmart.app.platform.goods.helper.GoodsDetailCallback;
@@ -113,9 +109,7 @@ import cn.walmart.app.platform.goods.view.ConnectPop;
 import cn.walmart.app.platform.goods.view.ICartView;
 import cn.walmart.app.platform.goods.view.IGoodItemView;
 import cn.walmart.app.platform.goods.view.OnPayViewClickListener;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.bean.ShopBean;
-import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.popup.AddressListPopup;
 import cn.walmart.app.popup.CouponNewPop;
 import cn.walmart.app.popup.GoodItemsListPopup;
@@ -124,35 +118,16 @@ import cn.walmart.app.popup.ParameterPop;
 import cn.walmart.app.popup.QuickNavPopup;
 import cn.walmart.app.popup.SelfStationListPopup;
 import cn.walmart.app.popup.ShareNavDetailPopup;
-import cn.walmart.app.popup.ShareNavNewPopup;
 import cn.walmart.app.popup.ShareNavPopup;
-import cn.walmart.app.popup.WithdrawPopup;
-import cn.walmart.app.qrcode.fragment.BitmapUtil;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.listener.OnSimpleTabSelectListener;
-
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
-import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.internal.functions.Functions;
 import io.reactivex.plugins.RxJavaPlugins;
@@ -368,13 +343,13 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
 
     private GoodsDetailsViewModel viewModel;
 
-    public static GoodsDetailFragment newInstance(String goodsId) {
-        Bundle args = new Bundle();
-        args.putString(GOODS_ID, goodsId);
-        GoodsDetailFragment fragment = new GoodsDetailFragment();
-        fragment.setArguments(args);
-        return fragment;
-    }
+//    public static GoodsDetailFragment newInstance(String goodsId) {
+//        Bundle args = new Bundle();
+//        args.putString(GOODS_ID, goodsId);
+//        GoodsDetailFragment fragment = new GoodsDetailFragment();
+//        fragment.setArguments(args);
+//        return fragment;
+//    }
 
     @Override
     public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {

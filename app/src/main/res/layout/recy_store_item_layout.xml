@@ -64,6 +64,11 @@
                 android:textSize="16sp"
                 android:textStyle="bold"
                 tools:text="雅戈尔官方旗舰店" />
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="5dp"
+                android:src="@mipmap/bangzhu_ssicon"/>
             <!--            tools:drawableLeft="@mipmap/ic_label_self_run"-->
             <ImageView
                 android:id="@+id/iv_next_icon"

@@ -78,14 +78,16 @@ public class WidgetsGoodsCommonsHelper {
             if (item.getTypeOfProduct() == 0 && !"30".equals(item.getExtField5())) {
                 if(item.getAddCartFlag() == 0){//不可加购
                     // 进入商品详情页
-                    mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//                    mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+                    GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
                 } else {
                     // 单规格商品直接加入购物车
                     addCart(String.valueOf(item.getMpId()), minPurchaseQtyBean);
                 }
             } else {
                 // 多规格则进入商品详情页
-                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+                GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
             }
         } else if (item.getPlist().getTypeOfOperation().getOperateType() == 3) {
             //跳转到服务类订单确认页
@@ -198,14 +200,16 @@ public class WidgetsGoodsCommonsHelper {
             if (item.getTypeOfProduct() == 0 && !"30".equals(item.getExtField5())) {
                 if(item.getAddCartFlag() == 0){//不可加购
                     // 进入商品详情页
-                    mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//                    mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+                    GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
                 } else {
                     // 单规格商品直接加入购物车
                     addCart(String.valueOf(item.getMpId()), minPurchaseQtyBean);
                 }
             } else {
                 // 多规格则进入商品详情页
-                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+                GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
             }
         } else if (item.getProductOperateType().getOperateType() == 3) {
             //跳转到服务类订单确认页
