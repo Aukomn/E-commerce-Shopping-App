@@ -5,6 +5,7 @@ import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.text.SpannableString;
@@ -52,6 +53,7 @@ import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
 import cn.walmart.app.platform.home.bean.StoreModuleDataBean;
+import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.platform.search.adapter.CouponViewAdapter;
@@ -493,12 +495,13 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
                                     }
                                 }else if(beans.getDisplayType() == 2){  //  右上
                                     ImageView ivRightTop = helper.getView(R.id.right_top_icon);
-                                    if(!StringUtil.isEmpty(beans.getScriptIconUrl())){
-                                        ivRightTop.setVisibility(View.VISIBLE);
-                                        Glide.with(mContext).load(beans.getScriptIconUrl()).into(ivRightTop);
-                                    }else {
-                                        ivRightTop.setVisibility(View.GONE);
-                                    }
+//                                    if(!StringUtil.isEmpty(beans.getScriptIconUrl())){
+//                                        ivRightTop.setVisibility(View.VISIBLE);
+//                                        Glide.with(mContext).load(beans.getScriptIconUrl()).into(ivRightTop);
+//                                    }else {
+//                                        ivRightTop.setVisibility(View.GONE);
+//                                    }
+                                    ivRightTop.setVisibility(View.GONE);
                                 }else if(beans.getDisplayType() == 3){   //  商品名称前
                                     if(!StringUtil.isEmpty(beans.getScriptIconUrl())){
                                         hasGoodsNameTag = true;
@@ -547,13 +550,19 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
                             helper.setGone(R.id.tv_failure_state_bg, true);
                         }
 
-                        boolean hasPrice2 = false;
-                        double price2 = 0;
-                        helper.setGone(R.id.tv_price2, hasPrice2);
-                        helper.setTextFormatPriceStrickout2(R.id.tv_price2, PriceUtils.zHuan2(price2));
 
+                        double realPrice = getRealPirce(item.getPricedData().getSalePriceWithTax(),item.getPricedData().getMemberPrice(),
+                                item.getPricedData().getHermesPrice());
+                        if(realPrice < item.getPricedData().getMarketPrice()){
+                            boolean hasPrice2 = true;
+                            int price2 = item.getPricedData().getMarketPrice();
+                            TextView tvPrice2 = helper.getView(R.id.tv_price2);
+                            helper.setGone(R.id.tv_price2, hasPrice2);
+                            helper.setTextFormatPriceStrickout2(R.id.tv_price2, PriceUtils.zHuan2(price2));
+                            tvPrice2.setPaintFlags(tvPrice2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+                        }
                         helper/*.loadImage(R.id.iv_recommend_goods_picture, mContext, item.getPicUrl())*/
-                                .setText(R.id.tv_recommend_goods_price, getPrice("¥" + PriceUtils.zHuan2(item.getPricedData().getLivePrice())))
+                                .setText(R.id.tv_recommend_goods_price, getPrice("¥" + PriceUtils.zHuan2(realPrice)))
                                 .setGone(R.id.tv_goods_sub_title, !StringUtil.isEmpty(item.getSubtitle()))
                                 .setText(R.id.tv_goods_sub_title, item.getSubtitle())
                                 .setOnClickListener(R.id.rl_top_view, v -> {
@@ -611,6 +620,38 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
             spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.length(), 0);
         }
         return spanColor;
+    }
+
+    /**
+     *
+     * salePriceWithTax 零售价含税
+     * memberPrice 促销价
+     * hermesPrice 会员价
+     * 展示价格取值公式:min(salePriceWithTax,memberPrice,hermesPrice).
+     * @return 最终价格
+     */
+    private double getRealPirce(double salePriceWithTax,String memberPrice,String hermesPrice){
+        LogUtils.d(TAG,"salePriceWithTax memberPrice hermesPrice:"+salePriceWithTax+","+memberPrice+","+hermesPrice);
+        double memberPriceValue = -1;
+        double hermesPriceValue = -1;
+        double realPrice;
+        if (!StringUtil.isEmpty(memberPrice)){
+             memberPriceValue = Double.parseDouble(memberPrice);
+        }
+        if (!StringUtil.isEmpty(hermesPrice)){
+            hermesPriceValue = Double.parseDouble(hermesPrice);
+        }
+        if(memberPriceValue == -1 && hermesPriceValue == -1){
+            realPrice = salePriceWithTax;
+        }else if(memberPriceValue == -1){
+            realPrice = Math.min(salePriceWithTax,hermesPriceValue);
+        }else if(hermesPriceValue == -1){
+            realPrice = Math.min(salePriceWithTax,memberPriceValue);
+        }else {
+            realPrice = Math.min(salePriceWithTax, Math.min(hermesPriceValue, memberPriceValue));
+        }
+        LogUtils.d(TAG,"realPrice=="+realPrice);
+        return realPrice;
     }
 
     private String distanceFormat(long distance) {

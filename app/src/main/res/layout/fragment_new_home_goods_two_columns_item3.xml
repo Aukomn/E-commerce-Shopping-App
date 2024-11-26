@@ -306,9 +306,19 @@
                         android:layout_height="wrap_content"
                         android:lines="1"
                         android:textColor="@color/color_ff1621"
-                        android:textSize="@dimen/sp_14"
+                        android:textSize="@dimen/sp_16"
                         android:textStyle="bold"
                         tools:text="￥ 5880.00" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/dp_4"
+                        android:lines="1"
+                        android:text="/份"
+                        android:textColor="#ffc9cdcf"
+                        android:textSize="@dimen/sp_14"
+                         />
 
                     <TextView
                         android:id="@+id/tv_price2"
