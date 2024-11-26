@@ -9,8 +9,10 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.AbsoluteSizeSpan;
+import android.text.style.ImageSpan;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,6 +24,7 @@ import android.widget.TextView;
 
 import com.amap.api.maps2d.model.LatLng;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -75,6 +78,7 @@ import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
@@ -483,6 +487,28 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
 
                         // scipt 角标图片
                         List<GoodModuleDataBean.ListObj.ScriptBean> scriptBeans = item.getScripts();
+//                        for (int i = 0;i<4;i++) {
+//                            GoodModuleDataBean.ListObj.ScriptBean scriptBean = new GoodModuleDataBean.ListObj.ScriptBean();
+//                            if(i == 0){
+//                                scriptBean.setDisplayType(1);
+//                                scriptBean.setScriptIconUrl("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
+//                            }
+//                            if(i == 1){
+//                                scriptBean.setDisplayType(2);
+//                                scriptBean.setScriptIconUrl("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
+//                            }
+//                            if(i == 2){
+//                                scriptBean.setDisplayType(3);
+//                                scriptBean.setScriptIconUrl("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
+//                            }
+//                            if(i == 3){
+//                                scriptBean.setDisplayType(4);
+//                                scriptBean.setScriptIconUrl("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
+//                            }
+//                            scriptBeans.add(scriptBean);
+//                        }
+
+
                         if(scriptBeans != null && !scriptBeans.isEmpty()){
                             for (GoodModuleDataBean.ListObj.ScriptBean beans:scriptBeans) {
                                 ImageView ivLeftTop = helper.getView(R.id.left_top_icon);
@@ -504,14 +530,33 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
                                 }else if(beans.getDisplayType() == 3){   //  商品名称前
                                     if(!StringUtil.isEmpty(beans.getScriptIconUrl())){
                                         hasGoodsNameTag = true;
-                                        ImageView ivTagGoodsName = new ImageView(mContext);
-                                        Glide.with(mContext).load(beans.getScriptIconUrl()).into(ivTagGoodsName);
+
+                                        SpannableStringBuilder spannableString1 = new SpannableStringBuilder("");
                                         TextView tv_recommend_goods_description = helper.getView(R.id.tv_recommend_goods_description);
-                                        SpannableString spannableString = new SpannableString("  " + item.getMpName());
-                                        Drawable drawable = ivTagGoodsName.getDrawable();
-                                        drawable.setBounds(0, 0, drawable.getMinimumWidth(), drawable.getMinimumHeight());
-                                        spannableString.setSpan(new VerticalImageSpan(drawable), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                                        tv_recommend_goods_description.setText(spannableString);
+                                        // 使用Glide加载网络图片，并在加载成功后创建ImageSpan
+                                        Glide.with(mContext)
+                                                .asBitmap()
+                                                .load(beans.getScriptIconUrl())
+                                                .into(new CustomTarget<Bitmap>() {
+                                                    @Override
+                                                    public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
+                                                        ImageSpan imageSpan = new ImageSpan(mContext, resource);
+                                                        spannableString1.append(" ");  // 添加一个空格占位，便于图片显示位置调整
+                                                        spannableString1.setSpan(imageSpan, spannableString1.length() - 1, spannableString1.length(), 0);
+                                                        spannableString1.append(item.getMpName());
+                                                        tv_recommend_goods_description.setText(spannableString1);
+                                                    }
+
+                                                    @Override
+                                                    public void onLoadCleared(@Nullable Drawable placeholder) {}
+                                                });
+
+//                                        Glide.with(mContext).load(beans.getScriptIconUrl()).into(ivTagGoodsName);
+//                                        SpannableString spannableString = new SpannableString("  " + item.getMpName());
+//                                        Drawable drawable = ivTagGoodsName.getDrawable();
+//                                        drawable.setBounds(0, 0, 70, 28);
+//                                        spannableString.setSpan(new VerticalImageSpan(drawable), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+//                                        tv_recommend_goods_description.setText(spannableString);
                                     }
                                 }else if(beans.getDisplayType() == 4){   //  价格区
                                     ImageView priceTag = helper.getView(R.id.iv_icon_price);
@@ -548,7 +593,7 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
                             helper.setGone(R.id.tv_failure_state, true);
                             helper.setGone(R.id.tv_failure_state_bg, true);
                         }
-
+                        //  计算出展示价格
                         double realPrice = getRealPirce(item.getPricedData().getSalePriceWithTax(),item.getPricedData().getMemberPrice(),
                                 item.getPricedData().getHermesPrice());
                         TextView tvPrice2 = helper.getView(R.id.tv_price2);
@@ -563,7 +608,10 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
                         helper/*.loadImage(R.id.iv_recommend_goods_picture, mContext, item.getPicUrl())*/
                                 .setText(R.id.tv_recommend_goods_price, getPrice("¥" + PriceUtils.zHuan2(realPrice)))
                                 .setGone(R.id.tv_goods_sub_title, !StringUtil.isEmpty(item.getSubtitle()))
-                                .setText(R.id.tv_goods_sub_title, item.getSubtitle())
+                                .setText(R.id.tv_goods_sub_title, item.getSubtitle())  //  卖点信息
+                                .setGone(R.id.tv_goods_unit, !StringUtil.isEmpty(item.getPricedData().getUnit()))
+                                .setText(R.id.tv_goods_unit, "/"+item.getPricedData().getUnit()) //  销售单位
+
                                 .setOnClickListener(R.id.rl_top_view, v -> {
                                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                                     widgetsGoodsCommonsHelper.clickItem(item);
@@ -571,6 +619,7 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
                                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                                     widgetsGoodsCommonsHelper.addCartNew(item);
                                 });
+
                     } catch (Exception e) {
                         e.printStackTrace();
                     }

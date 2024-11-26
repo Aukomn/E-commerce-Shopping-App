@@ -122,6 +122,8 @@ public class CategoryViewModel extends BaseViewModel {
                                     item.marketPrice = priceEntity.marketPrice;
                                     item.minPrice = priceEntity.livePrice;
                                     item.stockNum = priceEntity.stockNum;
+                                    item.hermesPriceTag = priceEntity.hermesPriceTag;
+                                    item.optionTagList = priceEntity.optionTagList;
                                 }
                             }
                         }

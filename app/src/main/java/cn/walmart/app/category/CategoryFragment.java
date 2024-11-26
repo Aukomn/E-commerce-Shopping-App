@@ -118,6 +118,8 @@ public class CategoryFragment extends BaseFragment {
             Log.d(CategoryFragment.class.getName(), "get products with positioner:" + result);
 
             params.setPositioner(result);
+            params.setField(FieldType.PRICE);
+            params.setSortBy(SortType.ASC);
             params.firstPage();
             getProducts();
         });
@@ -128,10 +130,8 @@ public class CategoryFragment extends BaseFragment {
                 binding.tvPrice.setChecked(false);
 
                 params.setField(FieldType.SALE_NUM);
-            } else {
-                params.setField(FieldType.PRICE);
             }
-            params.setSortBy(SortType.DEC);
+
             params.firstPage();
             getProducts();
         });
@@ -483,10 +483,6 @@ public class CategoryFragment extends BaseFragment {
         }
         threeIndex = -1;
         refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
-    }
-
-    private void refreshPrimary() {
-
     }
 
     @Override

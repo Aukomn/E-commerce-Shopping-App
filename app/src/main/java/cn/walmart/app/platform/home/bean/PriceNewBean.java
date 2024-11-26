@@ -70,6 +70,8 @@ public class PriceNewBean {
         private String totalExchangedNum;
         private String presell;
         private double livePrice;
+
+        private String unit;  //  销售计量单位
         public void setMerchantId(long merchantId) {
             this.merchantId = merchantId;
         }
@@ -294,6 +296,13 @@ public class PriceNewBean {
             return livePrice;
         }
 
+        public String getUnit() {
+            return unit;
+        }
+
+        public void setUnit(String unit) {
+            this.unit = unit;
+        }
     }
 
 }
