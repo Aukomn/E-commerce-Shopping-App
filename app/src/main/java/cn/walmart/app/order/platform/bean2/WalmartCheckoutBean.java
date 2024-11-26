@@ -246,6 +246,15 @@ public class WalmartCheckoutBean implements Parcelable {
 
     private DeliveryInfo deliveryInfo;
 
+    private String leakGoodsMap;
+
+    public void setLeakGoodsMap(String leakGoodsMap) {
+        this.leakGoodsMap = leakGoodsMap;
+    }
+    public String getLeakGoodsMap() {
+        return leakGoodsMap;
+    }
+
     public void setDeliveryInfo(DeliveryInfo deliveryInfo) {
         this.deliveryInfo = deliveryInfo;
     }

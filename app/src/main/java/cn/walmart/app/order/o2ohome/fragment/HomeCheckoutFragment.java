@@ -102,6 +102,7 @@ import cn.walmart.app.order.o2ohome.model.DistributeType;
 import cn.walmart.app.order.o2ohome.model.Ext;
 import cn.walmart.app.order.o2ohome.model.JiJiBaoBean;
 import cn.walmart.app.order.o2ohome.model.MpListBean;
+import cn.walmart.app.order.o2ohome.model.OutStockBean;
 import cn.walmart.app.order.o2ohome.model.PrescriptionInfoBean;
 import cn.walmart.app.order.platform.bean2.CheckoutBean;
 import cn.walmart.app.order.platform.bean2.OrderCodeBean;
@@ -130,8 +131,11 @@ import cn.walmart.app.platform.usercenter.UserCenterFragment;
 import cn.walmart.app.platform.usercenter.bean.BuyCouponBean;
 import cn.walmart.app.platform.usercenter.fragment.CardRechargeFragment;
 import cn.walmart.app.popup.DeliveryTimePopup;
+import cn.walmart.app.popup.OutStockPopup;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
+import cn.walmart.app.popup.StoreInfoPopup;
+import cn.walmart.app.popup.TemporaryStoragePopup;
 import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DateUtil;
@@ -305,6 +309,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     TextView tv_buyer_reading;
     @BindView(R.id.ns_view)
     NestedScrollView ns_view;
+    @BindView(R.id.tv_out_stock_tips)
+    TextView tv_out_stock_tips;
     private List<String> cartIds;
     private DeliveryTimeListDialog timeListDialog;
     /**
@@ -400,6 +406,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     //是否存在 不支持7天无理由的商品 1存在，0 不存在
     int hasNotSupportReturnPolicy;
+    //缺货描述
+    List<OutStockBean> outStockList = new ArrayList<>();
 
     public static HomeCheckoutFragment newInstance(ArrayList<MpListBean> mpListInfo, String userAddressId) {
         Bundle bundle = new Bundle();
@@ -572,7 +580,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     @OnClick({R.id.iv_goback, R.id.rl_go_home, R.id.rl_let_me, R.id.tv_add, R.id.rl_distribute_address_info,
             R.id.rl_ziti_address_info, R.id.iv_ziti_address_arrow, R.id.tv_contact_mobile, R.id.tv_ziti_reach_time, R.id.ll_prescription,
             R.id.ll_choice_coupons, R.id.tv_commit, R.id.iv_dismiss_bubble, R.id.ly_show_bubble, R.id.tv_show_bubble,
-            R.id.user_protocol, R.id.iv_rule, R.id.iv_explain, R.id.tv_buyer_reading})
+            R.id.user_protocol, R.id.iv_rule, R.id.iv_explain, R.id.tv_buyer_reading, R.id.tv_out_stock_tips})
     public void onViewClick(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
@@ -711,8 +719,23 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             case R.id.tv_buyer_reading:
                 start(AgreementInfoFragment.newInstance("1011"));
                 break;
+            case R.id.tv_out_stock_tips:
+                if(outStockPopup == null){
+                    outStockPopup = new OutStockPopup(getContext(), this, outStockList);
+                    outStockPopup.mCallBack = new OutStockPopup.CallBack() {
+                        @Override
+                        public void callBack(String selectLeakGoodsCode) {
+                            tv_out_stock_tips.setText(selectLeakGoodsCode);
+                            leakGoodUpdate(selectLeakGoodsCode);
+                        }
+                    };
+                }
+                outStockPopup.showPopupWindow();
+                break;
         }
     }
+
+    OutStockPopup outStockPopup;
 
     private void CheckStore() {
         DialogUtil.showYJGLoadingDialog(getContext());
@@ -1005,6 +1028,17 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             emptyView.setVisibility(View.GONE);
             sessionId = walmartCheckoutBean.getSessionId();
             payGatewayList = walmartCheckoutBean.getPayGatewayList();
+            String leakGoodsMapString = walmartCheckoutBean.getLeakGoodsMap();
+            if(!StringUtil.isEmpty(leakGoodsMapString)){
+                Map<String, String> leakGoodsMap = JSON.parseObject(leakGoodsMapString, Map.class);
+                // 遍历Map并将条目转换成KeyValue对象添加到List中
+                for (Map.Entry<String, String> entry : leakGoodsMap.entrySet()) {
+                    outStockList.add(new OutStockBean(entry.getKey(), entry.getValue()));
+                }
+                if(outStockList != null && outStockList.size() > 0){
+                    tv_out_stock_tips.setText(outStockList.get(0).getLeakGoodInfo());
+                }
+            }
             setPaymentChannelVOList(PayGatewayInfo.getInstance().getPayGatewayListNew(payGatewayList, false, false));
             List<WalmartCheckoutBean> checkoutBeanList = new ArrayList<>();
             List<WalmartCheckoutBean> children = walmartCheckoutBean.getChildren();
@@ -1905,11 +1939,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         options.put("estimateEndTime", estimateEndTime);
         options.put("sessionId", sessionId);
         options.put("activityPlatform", 1);
-        if(checkoutInfo != null){
-            options.put("businessType", 1);//普通购物车结算
-        } else {
-            options.put("businessType", 10);//快速购买
-        }
+        options.put("businessType", 1);//普通购物车结算
         HttpObserver<WalmartCheckoutBean> httpObserver = new HttpObserver<WalmartCheckoutBean>(_mActivity) {
             @Override
             public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
@@ -1948,11 +1978,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         options.put("scopeCode", checkScopeItem.getCode());
         options.put("enable", true);
         options.put("activityPlatform", 1);
-        if(checkoutInfo != null){
-            options.put("businessType", 1);//普通购物车结算
-        } else {
-            options.put("businessType", 10);//快速购买
-        }
+        options.put("businessType", 1);//普通购物车结算
         HttpObserver<WalmartCheckoutBean> httpObserver = new HttpObserver<WalmartCheckoutBean>(_mActivity) {
             @Override
             public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
@@ -1976,6 +2002,43 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         httpObserver.setToastErro(false);
         RetrofitClient.getInstance().getNewApiService()
                 .specifylocationUpdate(options)
+                .compose(HttpSchedulers.applySchedulers())
+                .subscribe(httpObserver);
+    }
+
+    private void leakGoodUpdate(String leakGoodCode) {
+        DialogUtil.showYJGLoadingDialog(getContext());
+        String positioner = ShareInfo.getInstance().getPositioner();
+        Map<String, Object> options = getOptions();
+        options.put("positioner", positioner);
+        options.put("leakGoodCode", leakGoodCode);
+        options.put("sessionId", sessionId);
+        options.put("activityPlatform", 1);
+        options.put("businessType", 1);//普通购物车结算
+
+        HttpObserver<WalmartCheckoutBean> httpObserver = new HttpObserver<WalmartCheckoutBean>(_mActivity) {
+            @Override
+            public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
+                DialogUtil.dismissYJGLoadingDialog();
+                Log.v("dsaassss","onSuccess==");
+                bindGoodsInfo(walmartCheckoutBean);
+            }
+
+            @Override
+            public void onFailure(String code, String message) {
+                super.onFailure(code, message);
+                DialogUtil.dismissYJGLoadingDialog();
+                Log.v("dsaassss","message=="+message);
+                llContainer.setVisibility(View.GONE);
+                emptyView.setVisibility(View.VISIBLE);
+                confirmCancelCatDialog(code, message);
+                //llContainer.setVisibility(View.VISIBLE);
+            }
+        };
+        //设置网络请求错误不提示toast
+        httpObserver.setToastErro(false);
+        RetrofitClient.getInstance().getNewApiService()
+                .leakGoodUpdate(options)
                 .compose(HttpSchedulers.applySchedulers())
                 .subscribe(httpObserver);
     }

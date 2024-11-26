@@ -8,7 +8,7 @@ import cn.walmart.app.databinding.ModuleFeatureBinding;
 
 public class ModuleFeature {
 
-    private ModuleFeatureBinding binding;
+    private final ModuleFeatureBinding binding;
     private final AppCompatActivity activity;
     private final GoodsDetailViewModel viewModel;
 
@@ -17,7 +17,6 @@ public class ModuleFeature {
         this.activity = activity;
         this.viewModel = viewModel;
         initViewModel();
-        initListener();
     }
 
     private void initViewModel() {
@@ -34,10 +33,6 @@ public class ModuleFeature {
             }
             binding.webFeature.loadDataWithBaseURL(null, builder.toString(), "text/html", "UTF-8", null);
         });
-    }
-
-    private void initListener() {
-
     }
 
 }

@@ -30,7 +30,6 @@ public class ModuleProduct {
         this.activity = activity;
         this.viewModel = viewModel;
         initViewModel();
-        initListener();
     }
 
     public void initViewModel() {
@@ -94,9 +93,6 @@ public class ModuleProduct {
         });
     }
 
-    private void initListener() {
-
-    }
 
     private int dpToPx(Context context, int dp) {
         return (int) (dp * context.getResources().getDisplayMetrics().density + 0.5f);

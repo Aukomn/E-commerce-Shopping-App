@@ -208,6 +208,16 @@ public class GoodModuleDataBean {
         //4:全球购
         private int deliveryType;
 
+        private List<ScriptBean> scripts;  // 角标
+
+        public List<ScriptBean> getScripts() {
+            return scripts;
+        }
+
+        public void setScripts(List<ScriptBean> scripts) {
+            this.scripts = scripts;
+        }
+
         public void setAddCartFlag(int addCartFlag) {
             this.addCartFlag = addCartFlag;
         }
@@ -833,6 +843,39 @@ public class GoodModuleDataBean {
 
         public void setDeliveryType(int deliveryType) {
             this.deliveryType = deliveryType;
+        }
+
+        public class ScriptBean{
+            private String scriptName;  // 角标名称
+
+            // 1、主图左上 2、主图右上 3、商品名称前 4、价格区
+            private int displayType;
+            // 角标图片
+            private String scriptIconUrl;
+
+            public String getScriptName() {
+                return scriptName;
+            }
+
+            public void setScriptName(String scriptName) {
+                this.scriptName = scriptName;
+            }
+
+            public int getDisplayType() {
+                return displayType;
+            }
+
+            public void setDisplayType(int displayType) {
+                this.displayType = displayType;
+            }
+
+            public String getScriptIconUrl() {
+                return scriptIconUrl;
+            }
+
+            public void setScriptIconUrl(String scriptIconUrl) {
+                this.scriptIconUrl = scriptIconUrl;
+            }
         }
     }
 

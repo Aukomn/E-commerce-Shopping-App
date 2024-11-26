@@ -10,7 +10,6 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.blankj.utilcode.util.CollectionUtils;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.google.android.flexbox.AlignItems;
 import com.google.android.flexbox.FlexDirection;
@@ -31,6 +30,8 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.utils.JsonHelper;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
@@ -105,17 +106,18 @@ public class CategoryFragment extends BaseFragment {
 
         // 急速達
         binding.btnVeryFastAccess.setOnClickListener(v -> {
-            List<String> positionnerStoreIds = ShareInfo.getInstance().getPositionnerStoreIds();
-            if (CollectionUtils.isEmpty(positionnerStoreIds)) {
+            String positioner = ShareInfo.getInstance().getPositioner();
+            Log.d(CategoryFragment.class.getName(), "full positioner:" + positioner);
+            if (StringUtil.isEmpty(positioner)) {
                 //TODO 异常处理
                 ToastUtil.alertCenter(requireContext(), "当前位置不在配送范围");
                 return;
             }
 
-            final String positioner = getPositioner(positionnerStoreIds);
-            Log.d("category list", "positioner:" + positioner);
+            final String result = getPositioner(positioner, binding.btnVeryFastAccess.isChecked() ? 1 : 0);
+            Log.d(CategoryFragment.class.getName(), "get products with positioner:" + result);
 
-            params.setPositioner(positioner);
+            params.setPositioner(result);
             params.firstPage();
             getProducts();
         });
@@ -127,7 +129,7 @@ public class CategoryFragment extends BaseFragment {
 
                 params.setField(FieldType.SALE_NUM);
             } else {
-                params.setField(null);
+                params.setField(FieldType.PRICE);
             }
             params.setSortBy(SortType.DEC);
             params.firstPage();
@@ -189,20 +191,20 @@ public class CategoryFragment extends BaseFragment {
         binding.btnReload.setOnClickListener(v -> refresh(binding.refreshLayout));
     }
 
-    private @NonNull String getPositioner(List<String> storeIds) {
-        final StringBuilder positioner = new StringBuilder();
-        if (binding.btnVeryFastAccess.isChecked()) {
-            for (String id : storeIds) {
-                positioner.append(id).append("-").append("1").append(",");
+    private String getPositioner(String positioner, int type) {
+        String[] strings = positioner.split(",");
+
+        if (type == 1) {
+            for (String string : strings) {
+                if (string.contains("-1-")) {
+                    return string;
+                }
             }
+            return null;
 
         } else {
-            for (String id : storeIds) {
-                positioner.append(id).append("-").append("0").append(",");
-            }
+            return positioner;
         }
-
-        return positioner.toString().substring(0, positioner.lastIndexOf(","));
     }
 
     private void setPrimary() {
@@ -490,7 +492,6 @@ public class CategoryFragment extends BaseFragment {
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
-        Log.e("luo", "onSupportInvisible--------");
         ImmersionBar.with(this)
                 .fitsSystemWindows(true)
                 .titleBar(R.id.ll_top)
@@ -500,6 +501,7 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private void getProducts() {
+        Log.d(CategoryFragment.class.getName(), "get product with param:" + JsonHelper.parseObj2Json(params));
         mViewModel.getProducts(CategoryFragment.this, params);
     }
 

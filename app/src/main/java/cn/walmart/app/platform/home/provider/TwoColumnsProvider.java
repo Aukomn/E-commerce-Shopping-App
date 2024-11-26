@@ -58,6 +58,7 @@ import cn.walmart.app.platform.search.adapter.CouponViewAdapter;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.GetBitmapUtil;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
@@ -446,6 +447,7 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
                     R.layout.fragment_new_home_goods_two_columns_item3, listObj) {
                 @Override
                 protected void convert(@NonNull BaseViewHolderExt helper, GoodModuleDataBean.ListObj item) {
+                    boolean hasGoodsNameTag = false;
                     int screenWidth = ScreenUtils.getScreenWidth();
                     int itemWidth = screenWidth / 2 - ScreenUtils.dp2px(8);
                     try {
@@ -469,31 +471,73 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
 
                         //促销id
                         ImageView ivSendType = helper.getView(R.id.iv_send_type);
-                        int resId = -1 ;
-                        if(item.getDeliveryType() == 1){
-                            resId = R.mipmap.send_fast;
-                        }else if(item.getDeliveryType() == 2){
-                            resId = R.mipmap.send_half_day;
-                        }else if(item.getDeliveryType() == 3){
-                            resId = R.mipmap.send_whole_city;
-                        }else if(item.getDeliveryType() == 4){
-                            resId = R.mipmap.send_gloabl;
-                        }else if(item.getDeliveryType() == 5){
-                            resId = R.mipmap.send_wo;
-                        }
+                        int resId = getResID(item.getDeliveryType()) ;
                         if(resId != -1){
                             ivSendType.setImageResource(resId);
+                            ivSendType.setVisibility(View.VISIBLE);
+                        }else {
+                            ivSendType.setVisibility(View.GONE);
                         }
-                        TextView tv_recommend_goods_description = helper.getView(R.id.tv_recommend_goods_description);
-                        SpannableString spannableString = new SpannableString("  " + item.getMpName());
-                        Drawable drawable = mFragment.getContext().getResources().getDrawable(R.mipmap.walmart_icon_title_icon);
-                        drawable.setBounds(0, 0, drawable.getMinimumWidth(), drawable.getMinimumHeight());
-                        spannableString.setSpan(new VerticalImageSpan(drawable), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                        tv_recommend_goods_description.setText(spannableString);
+
+                        // scipt 角标图片
+                        List<GoodModuleDataBean.ListObj.ScriptBean> scriptBeans = item.getScripts();
+                        if(scriptBeans != null && !scriptBeans.isEmpty()){
+                            for (GoodModuleDataBean.ListObj.ScriptBean beans:scriptBeans) {
+                                ImageView ivLeftTop = helper.getView(R.id.left_top_icon);
+                                if(beans.getDisplayType() == 1){  //  左上
+                                    if(!StringUtil.isEmpty(beans.getScriptIconUrl())){
+                                        ivLeftTop.setVisibility(View.VISIBLE);
+                                        Glide.with(mContext).load(beans.getScriptIconUrl()).into(ivLeftTop);
+                                    }else {
+                                        ivLeftTop.setVisibility(View.GONE);
+                                    }
+                                }else if(beans.getDisplayType() == 2){  //  右上
+                                    ImageView ivRightTop = helper.getView(R.id.right_top_icon);
+                                    if(!StringUtil.isEmpty(beans.getScriptIconUrl())){
+                                        ivRightTop.setVisibility(View.VISIBLE);
+                                        Glide.with(mContext).load(beans.getScriptIconUrl()).into(ivRightTop);
+                                    }else {
+                                        ivRightTop.setVisibility(View.GONE);
+                                    }
+                                }else if(beans.getDisplayType() == 3){   //  商品名称前
+                                    if(!StringUtil.isEmpty(beans.getScriptIconUrl())){
+                                        hasGoodsNameTag = true;
+                                        ImageView ivTagGoodsName = new ImageView(mContext);
+                                        Glide.with(mContext).load(beans.getScriptIconUrl()).into(ivTagGoodsName);
+                                        TextView tv_recommend_goods_description = helper.getView(R.id.tv_recommend_goods_description);
+                                        SpannableString spannableString = new SpannableString("  " + item.getMpName());
+                                        Drawable drawable = ivTagGoodsName.getDrawable();
+                                        drawable.setBounds(0, 0, drawable.getMinimumWidth(), drawable.getMinimumHeight());
+                                        spannableString.setSpan(new VerticalImageSpan(drawable), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                                        tv_recommend_goods_description.setText(spannableString);
+                                    }
+                                }else if(beans.getDisplayType() == 4){   //  价格区
+                                    ImageView priceTag = helper.getView(R.id.iv_icon_price);
+                                    if(!StringUtil.isEmpty(beans.getScriptIconUrl())){
+                                        priceTag.setVisibility(View.VISIBLE);
+                                        Glide.with(mContext).load(beans.getScriptIconUrl()).into(priceTag);
+                                    }else {
+                                        priceTag.setVisibility(View.GONE);
+                                    }
+                                }
+                            }
+                        }
+
+                        //  如果商品名字前不带 tag标签
+                        if(!hasGoodsNameTag){
+                            TextView tv_recommend_goods_description = helper.getView(R.id.tv_recommend_goods_description);
+                            tv_recommend_goods_description.setText(item.getMpName());
+                        }
+
+//                        TextView tv_recommend_goods_description = helper.getView(R.id.tv_recommend_goods_description);
+//                        SpannableString spannableString = new SpannableString("  " + item.getMpName());
+//                        Drawable drawable = mFragment.getContext().getResources().getDrawable(R.mipmap.walmart_icon_title_icon);
+//                        drawable.setBounds(0, 0, drawable.getMinimumWidth(), drawable.getMinimumHeight());
+//                        spannableString.setSpan(new VerticalImageSpan(drawable), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+//                        tv_recommend_goods_description.setText(spannableString);
 
                         helper.setGone(R.id.icon, false);
                         helper.setGone(R.id.ping_fen,false);
-
 
                         if (item.getPricedData().getStockNum() > 0) {
                             helper.setGone(R.id.tv_failure_state, false);
@@ -541,6 +585,23 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
             recommendGoodsRV.setAdapter(mAdapter);
         }
     }
+
+    private int getResID(int type){
+        int resId = -1 ;
+        if(type == 1){
+            resId = R.mipmap.send_fast;
+        }else if(type == 2){
+            resId = R.mipmap.send_half_day;
+        }else if(type == 3){
+            resId = R.mipmap.send_whole_city;
+        }else if(type == 4){
+            resId = R.mipmap.send_gloabl;
+        }else if(type == 5){
+            resId = R.mipmap.send_wo;
+        }
+        return resId;
+    }
+
 
     private SpannableString getPrice(String price) {
         SpannableString spanColor = new SpannableString(price);
