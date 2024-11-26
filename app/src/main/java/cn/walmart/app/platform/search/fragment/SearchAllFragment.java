@@ -259,7 +259,10 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                 break;
             case R.id.tv_sale_num:
                 //销量
-                if (params.getField().equals(FieldType.SALE_NUM)) {
+                if (params.getField() == null) {
+                    params.setSortBy(SortType.ASC);
+                    params.setField(FieldType.SALE_NUM);
+                } else if (params.getField().equals(FieldType.SALE_NUM)) {
                     params.setField(FieldType.PRICE);
                     params.setSortBy(SortType.DEFAULT);
                 } else {
@@ -326,24 +329,33 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
             default:
                 tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
         }
-        switch (params.getField()) {
-            case FieldType.SALE_NUM:
-                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                break;
-            default:
-                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                switch (params.getSortBy()) {
-                    case SortType.DEFAULT:
+        if (params.getField() == null) {
+            tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+            tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+        } else {
+            switch (params.getField()) {
+                case FieldType.SALE_NUM:
+                    tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                    tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                    break;
+                default:
+                    tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                    if (params.getSortBy() == null) {
                         tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                        break;
-                    case SortType.ASC:
-                        tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                        break;
-                    case SortType.DEC:
-                        tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                        break;
-                }
+                    } else {
+                        switch (params.getSortBy()) {
+                            case SortType.DEFAULT:
+                                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                                break;
+                            case SortType.ASC:
+                                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                                break;
+                            case SortType.DEC:
+                                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                                break;
+                        }
+                    }
+            }
         }
 
     }

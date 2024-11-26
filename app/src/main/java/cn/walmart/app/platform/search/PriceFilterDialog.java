@@ -25,7 +25,7 @@ import cn.walmart.app.category.SortType;
 public class PriceFilterDialog extends Dialog {
 
     public PriceFilterDialog(@NonNull Context context, CategoryPopup.PriceSortCallback callback) {
-        super(context, android.R.style.Theme_Black_NoTitleBar);
+        super(context, R.style.AppTheme);
         init(context);
         setContentView(R.layout.margin_top_dialog_layout);
         findViewById(R.id.dialog_topView).setOnClickListener(new View.OnClickListener() {
