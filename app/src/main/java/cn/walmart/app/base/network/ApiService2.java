@@ -2686,7 +2686,7 @@ public interface ApiService2 {
      * 获取购物车商品
      */
     @GET("/frontier-trade-web/frontapi/cart/product/count/get")
-    Observable<BaseReq<String>> getCartDetail(
+    Observable<BaseReq<Map<String,Integer>>> getCartDetail(
             @Query("businessType") int businessType,
             @Query("activityPlatform") int activityPlatform,
             @Query("positioner") String positioner,

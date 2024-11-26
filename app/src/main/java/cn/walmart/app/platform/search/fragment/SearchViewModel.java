@@ -2,10 +2,12 @@ package cn.walmart.app.platform.search.fragment;
 
 import android.annotation.SuppressLint;
 import android.util.ArrayMap;
+import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
+import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.base.BaseReq;
@@ -137,17 +139,6 @@ public class SearchViewModel extends BaseViewModel {
     }
 
     private void refreshCartItemsTagCount(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
-        if (true) {
-            if (isRecommended) {
-                recommendedData.setValue(list);
-            } else {
-                searchData.setValue(list);
-            }
-            if (isLoading) {
-                hideLoading();
-            }
-            return;
-        }
         if (isRecommended || !AccountHelper.getInstance().isLogin()) {
             if (isRecommended) {
                 recommendedData.setValue(list);
@@ -160,14 +151,17 @@ public class SearchViewModel extends BaseViewModel {
             return;
         }
         StringBuilder ids = new StringBuilder();
-        for (CategoryProductEntity entity : list) {
+        for (int i = 0, len = list.size(); i < len; i++) {
+            CategoryProductEntity entity = list.get(i);
+            if (i != 0) {
+                ids.append(",");
+            }
             ids.append(entity.mpId);
-            ids.append(",");
         }
-        String positioner = ShareInfo.getInstance().getPositioner();
+        String storePositions = ShareInfo.getInstance().getPositioner();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getCartDetail(1, 1, positioner, ids.toString())
+                .getCartDetail(1, 1, storePositions, ids.toString())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
@@ -175,7 +169,14 @@ public class SearchViewModel extends BaseViewModel {
                     if (isLoading) {
                         hideLoading();
                     }
-                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
+                    Map<String, Integer> cartCountMap = result.getData();
+                    if (result.isSuccess() && !cartCountMap.isEmpty()) {
+                        for (CategoryProductEntity entity : list) {
+                            String key = entity.mpId.toString();
+                            if (cartCountMap.containsKey(key)) {
+                                entity.quantityInCart = cartCountMap.get(key);
+                            }
+                        }
                         searchData.setValue(list);
                         return;
                     }
