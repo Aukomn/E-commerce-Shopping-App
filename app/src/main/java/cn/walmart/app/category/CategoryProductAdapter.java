@@ -36,6 +36,10 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     public CategoryProductAdapter(List<CategoryProductEntity> data) {
         super(data);
+        initItemType();
+    }
+
+    protected void initItemType() {
         addItemType(0, R.layout.item_category_product2);
         addItemType(1, R.layout.item_category_product);
     }
