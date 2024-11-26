@@ -65,6 +65,7 @@
                 android:textStyle="bold"
                 tools:text="雅戈尔官方旗舰店" />
             <ImageView
+                android:id="@+id/iv_MenDianMessage"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="5dp"

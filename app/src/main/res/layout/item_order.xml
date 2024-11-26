@@ -231,7 +231,7 @@
             android:layout_marginLeft="12dp"
             android:background="@drawable/shape_border_c9cdcf_co_34"
             android:gravity="center"
-            android:text="开发票"
+            android:text="申请开票"
             android:textColor="@color/color_111314"
             android:textSize="@dimen/sp_14"
             android:visibility="gone"
@@ -251,7 +251,7 @@
             android:visibility="gone"
             app:layout_constraintRight_toLeftOf="@id/btn_buy_again"
             app:layout_constraintTop_toTopOf="@id/btn_buy_again"
-            tools:visibility="visible" />
+            tools:visibility="gone" />
         <TextView
             android:id="@+id/btn_lookInvoice"
             android:layout_width="80dp"

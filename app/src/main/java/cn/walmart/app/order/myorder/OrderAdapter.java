@@ -143,6 +143,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 }
             }
         });
+
         //删除订单
         holder.getView(R.id.tv_shanchudingdan).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -244,17 +245,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }else {
             holder.getView(R.id.btn_lookInvoice).setVisibility(View.GONE);
         }
-        if(item.operations.canRequireInvoice.display){
-            holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
-        }else {
-            holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
-        }
 
-        if(item.operations.canAfterSale.display){//申请售后
-            holder.getView(R.id.btn_ShenQSH).setVisibility(View.VISIBLE);
-        }else {
-            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
-        }
         if(item.operations.canImmediatelyEvaluate.display){
             holder.getView(R.id.btn_evaluate).setVisibility(View.VISIBLE);
         }else {
@@ -265,6 +256,11 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 //        }else {
 //            holder.getView(R.id.btn_zaicOpenInvoice).setVisibility(View.GONE);
 //        }
+        if(item.operations.canAfterSale.display){//申请售后
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.VISIBLE);
+        }else {
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+        }
         if(item.orderStatus==1999){
             holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
             holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
@@ -273,7 +269,32 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             }else {
                 holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.GONE);
             }
+        }else if(item.orderStatus==1050){
+            holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+//            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+//            holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
+//            holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+//            if(item.operations.canReorderInvoice.display){
+//                holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.VISIBLE);
+//            }else {
+//                holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.GONE);
+//            }
+//            if(item.operations.canDelete.display){
+//                holder.getView(R.id.tv_shanchudingdan).setVisibility(View.VISIBLE);
+//            }else {
+//                holder.getView(R.id.tv_shanchudingdan).setVisibility(View.GONE);
+//            }
+
+        }else if(item.orderStatus==1060){
+            holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+            if(item.operations.canReorderInvoice.display){
+                holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.VISIBLE);
+            }else {
+                holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.GONE);
+            }
         }else {
+
             holder.getView(R.id.btn_more).setVisibility(View.GONE);
         }
     }
