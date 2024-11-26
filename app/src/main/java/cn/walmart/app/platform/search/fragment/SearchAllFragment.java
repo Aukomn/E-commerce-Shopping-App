@@ -480,7 +480,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
             if (!ObjectUtils.isEmpty(data)) {
                 if (params.getPageNum() == 1) {
                     CategoryProductEntity entity = new CategoryProductEntity();
-                    entity.mpName = "猜你喜欢";
+                    entity.categoryName = "猜你喜欢";
                     mAdapter.addData(entity);
                 }
                 mAdapter.addData(data);
