@@ -21,7 +21,6 @@ import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.azhon.appupdate.utils.LogUtil;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
@@ -29,6 +28,18 @@ import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.jetbrains.annotations.NotNull;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
@@ -38,13 +49,10 @@ import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.group.bean.ShareRequestItem;
-import cn.walmart.app.group.fragment.GroupHomeFragment;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.order.myorder.bean.OrderListBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.search.helper.LabelHelper;
 import cn.walmart.app.platform.search.widget.CouponView;
 import cn.walmart.app.popup.QuickNavPopup;
@@ -54,28 +62,12 @@ import cn.walmart.app.seckill.bean.SecondKillTimeList;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.GetBitmapUtil;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.widget.TagTextView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.refresh.DefaultRefreshFooter;
 import cn.walmart.app.widget.timber.TimerWidget;
-
-import org.jetbrains.annotations.NotNull;
-
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -270,7 +262,8 @@ public class SeckillFragment extends BaseFragment implements OnRefreshListener, 
                 SecondKillGoodsList.MerchantProductsBean bean = (SecondKillGoodsList.MerchantProductsBean) adapter.getData().get(i);
                 //进入详情页
                 if (bean != null) {
-                    SeckillFragment.this.start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
+//                    SeckillFragment.this.start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
+                    GoodsDetailActivity.startActivity(getContext(), String.valueOf(bean.getMpId()));
                 }
             }
         });

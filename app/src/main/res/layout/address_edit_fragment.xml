@@ -203,6 +203,7 @@
                     android:hint="小区/写字楼/学校"
                     android:maxLength="50"
                     android:maxLines="2"
+                    android:drawableEnd="@drawable/sobot_icon_right_arrow"
                     android:textColor="#CC222222"
                     android:textColorHint="#AFB4B6"
                     android:textSize="14sp" />
@@ -424,6 +425,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="12dp"
                         android:gravity="center"
+                        android:textStyle="bold"
                         android:text="设置为默认地址"
                         android:textColor="#111314"
                         android:textSize="14sp" />
@@ -433,10 +435,10 @@
 
                 <CheckBox
                     android:id="@+id/cb_item_choice"
-                    android:layout_width="56.5dp"
-                    android:layout_height="34.5dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:layout_gravity="center_vertical"
-                    android:layout_marginRight="@dimen/dp_14"
+                    android:layout_marginRight="@dimen/dp_12"
                     android:button="@drawable/sel_default_address_choice" />
 
             </LinearLayout>
@@ -462,7 +464,7 @@
         app:normalTextColor="@color/color_white"
         app:pressedBackgroundColor="@color/color_b1b1b1"
         app:pressedTextColor="@color/color_white"
-        app:radius="34dp"
+        app:radius="36dp"
         app:unableBackgroundColor="#B5DBFB"
         app:unableTextColor="@color/color_white" />
 
@@ -479,10 +481,10 @@
         android:textSize="18sp"
         android:visibility="gone"
         app:normalBackgroundColor="#F3F5F6"
-        app:normalStrokeColor="@color/color_999999"
+        app:normalStrokeColor="#AFB4B6"
         app:normalStrokeWidth="1dp"
-        app:normalTextColor="@color/color_333333"
-        app:radius="34dp"
+        app:normalTextColor="#111314"
+        app:radius="36dp"
         tools:visibility="visible" />
 
 </RelativeLayout>

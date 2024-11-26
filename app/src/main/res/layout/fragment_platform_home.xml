@@ -197,7 +197,10 @@
                     android:gravity="center"
                     android:paddingLeft="3dp"
                     android:paddingRight="4dp"
-                    tools:text="九江市"
+                    tools:text="九江市jkshkahsdksjadlksadkl"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:maxWidth="106dp"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/sp_16" />
                 <TextView
@@ -305,13 +308,22 @@
                 android:layout_width="64dp"
                 android:layout_height="32dp"
                 android:layout_marginRight="2dp"
-                android:background="@drawable/bg_ed220b_r15"
+                android:background="@drawable/bg_0787f3_r15"
                 android:gravity="center"
                 android:padding="4dp"
                 android:text="搜索"
                 android:textColor="#ffffff"
                 android:textSize="@dimen/sp_12" />
         </LinearLayout>
+        <TextView
+            android:id="@+id/tv_platform_home_test"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="测试滑动效果"
+            android:textSize="@dimen/sp_20"
+            android:textColor="@color/_xpopup_content_color"
+            android:gravity="center_horizontal"
+            android:visibility="gone"/>
     </LinearLayout>
 
     <include layout="@layout/positioning_instructions"

@@ -28,61 +28,8 @@ import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
-import com.scwang.smartrefresh.layout.api.RefreshLayout;
-import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
-import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.CouponBean;
-import cn.walmart.app.base.network.HttpObserver;
-import cn.walmart.app.base.network.HttpSchedulers;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.event.RefreshCollectionGoodsInfo;
-import cn.walmart.app.event.RefreshCollectionInfo;
-import cn.walmart.app.globalshop.adapter.GlobalCouponsItemAdapter;
-import cn.walmart.app.globalshop.dialog.NewGlobalShopDetailDialog;
-import cn.walmart.app.group.bean.GroupGoodsListBean;
-import cn.walmart.app.group.bean.ShareRequestItem;
-import cn.walmart.app.group.fragment.GroupHomeFragment;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.o2ohome.shopdetails.adapter.PlatformCouponsAdapter;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.goods.fragment.GoodsEvaluateFragment;
-import cn.walmart.app.platform.home.bean.MinPurchaseQtyBean;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
-import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
-import cn.walmart.app.platform.search.adapter.LinearGoodsAdapter;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.helper.IGoodsCallback;
-import cn.walmart.app.platform.search.widget.SortPop;
-import cn.walmart.app.popup.PeriodCouponPop;
-import cn.walmart.app.popup.ShareNavPopup;
-import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.GetBitmapUtil;
-import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.ShareWXHelper;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -96,6 +43,48 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.BindViews;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.Constant;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.CouponBean;
+import cn.walmart.app.base.network.HttpObserver;
+import cn.walmart.app.base.network.HttpSchedulers;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.bean.ShareInfoBean;
+import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.coupon.bean.CouponItemBean;
+import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.event.RefreshCollectionGoodsInfo;
+import cn.walmart.app.event.RefreshCollectionInfo;
+import cn.walmart.app.globalshop.dialog.NewGlobalShopDetailDialog;
+import cn.walmart.app.group.fragment.GroupHomeFragment;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
+import cn.walmart.app.o2ohome.shopdetails.adapter.PlatformCouponsAdapter;
+import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
+import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
+import cn.walmart.app.platform.search.adapter.LinearGoodsAdapter;
+import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.platform.search.helper.IGoodsCallback;
+import cn.walmart.app.platform.search.widget.SortPop;
+import cn.walmart.app.popup.PeriodCouponPop;
+import cn.walmart.app.popup.ShareNavPopup;
+import cn.walmart.app.service.shopdetails.bean.ShopDetailBean;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.GetBitmapUtil;
+import cn.walmart.app.utils.ShareWXHelper;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.widget.YJGLoadMoreView;
+import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -302,7 +291,8 @@ public class GlobalShopHomeSubGoodsFragment extends BaseFragment {
             public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
                 //进入详情页
                 if (data != null && mParentFragment != null) {
-                    mParentFragment.start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//                    mParentFragment.start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getMpId()));
                 }
             }
 
@@ -322,7 +312,8 @@ public class GlobalShopHomeSubGoodsFragment extends BaseFragment {
                             addCart(String.valueOf(data.getMpId()), num);
                         } else {
                             // 多规格则进入商品详情页
-                            mParentFragment.start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//                            mParentFragment.start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+                            GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getMpId()));
                         }
                     }
                 });
@@ -352,7 +343,8 @@ public class GlobalShopHomeSubGoodsFragment extends BaseFragment {
             public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
                 //进入详情页
                 if (data != null && mParentFragment != null) {
-                    mParentFragment.start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//                    mParentFragment.start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getMpId()));
                 }
             }
 
@@ -372,7 +364,8 @@ public class GlobalShopHomeSubGoodsFragment extends BaseFragment {
                             addCart(String.valueOf(data.getMpId()), num);
                         } else {
                             // 多规格则进入商品详情页
-                            mParentFragment.start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//                            mParentFragment.start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+                            GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getMpId()));
                         }
                     }
                 });

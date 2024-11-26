@@ -12,9 +12,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.telephony.TelephonyManager;
-import android.text.TextUtils;
 import android.util.Base64;
-import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.JavascriptInterface;
@@ -35,19 +33,6 @@ import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.gyf.immersionbar.ImmersionBar;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
-import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.bean.JsRO;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.coupon.fragment.MyCouponFragment;
-import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
-import cn.walmart.app.pay.PaymentHelper;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
-import cn.walmart.app.popup.OpenVipPaymentPopup;
-import cn.walmart.app.widget.MyWebView;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -61,6 +46,18 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.bean.JsRO;
+import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.coupon.fragment.MyCouponFragment;
+import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
+import cn.walmart.app.pay.PaymentHelper;
+import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
+import cn.walmart.app.popup.OpenVipPaymentPopup;
+import cn.walmart.app.widget.MyWebView;
 import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
@@ -215,7 +212,8 @@ public class H5WebFragment extends BaseFragment  {
                         break;
                     case JsRO.TYPE_GO_DETAILS:
                         String mpId = result.getData().getString("mpId");
-                        start(GoodsDetailFragment.newInstance(mpId));
+//                        start(GoodsDetailFragment.newInstance(mpId));
+                        GoodsDetailActivity.startActivity(getContext(), String.valueOf(mpId));
                         break;
                     case JsRO.TYPE_PHONE_INFO:
                         phoneInfoResult(result.getData().getString("callback"));

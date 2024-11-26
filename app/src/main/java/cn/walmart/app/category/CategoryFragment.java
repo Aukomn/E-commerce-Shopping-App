@@ -28,7 +28,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.StringUtil;
@@ -311,7 +311,8 @@ public class CategoryFragment extends BaseFragment {
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
             // 进入商品详情
             long mpId = Objects.requireNonNull(productAdapter.getItem(i)).mpId;
-            start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
+//            start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
+            GoodsDetailActivity.startActivity(getContext(),String.valueOf(mpId));
         });
 
         binding.refreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {

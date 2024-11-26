@@ -98,7 +98,7 @@
             android:layout_below="@+id/total_price"
             android:layout_alignRight="@id/total_price"
             android:layout_marginRight="@dimen/dp_8"
-            android:text="明细"
+            android:text="明细 >"
             android:textColor="@color/red"
 
             android:textSize="11sp"

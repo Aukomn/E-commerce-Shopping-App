@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -23,29 +22,6 @@ import com.google.android.flexbox.FlexboxLayoutManager;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.o2ohome.shopdetails.adapter.HotWorkRecommendAdapter;
-import cn.walmart.app.o2ohome.shopdetails.adapter.ShopDataAdapter;
-import cn.walmart.app.o2ohome.shopdetails.adapter.ShopSearchClassificationAdapter;
-import cn.walmart.app.o2ohome.shopdetails.adapter.YunShopSearchClassificationAdapter;
-import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
-import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.goods.event.RefreshCartInfo;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.popup.HomeSearchScreenPopup;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -56,6 +32,28 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.o2ohome.shopdetails.adapter.HotWorkRecommendAdapter;
+import cn.walmart.app.o2ohome.shopdetails.adapter.ShopDataAdapter;
+import cn.walmart.app.o2ohome.shopdetails.adapter.YunShopSearchClassificationAdapter;
+import cn.walmart.app.o2ohome.shopdetails.bean.ChildCategoryBean;
+import cn.walmart.app.o2ohome.shopdetails.bean.HomeShopCouponsTagsBean;
+import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.platform.goods.event.RefreshCartInfo;
+import cn.walmart.app.platform.home.bean.ReleasePageBean;
+import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.popup.HomeSearchScreenPopup;
+import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.widget.YJGLoadMoreView;
+import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -221,14 +219,16 @@ public class YunShopDetailsSearchFragment extends HomeShopBaseFragment {
             public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                 AccountHelper.getInstance().doLoginIfNeed(YunShopDetailsSearchFragment.this, (currentFragment) -> {
                     GoodsSearchBean.ProductList productList1 = linearGoodsAdapter.getData().get(i);
-                    start(GoodsDetailFragment.newInstance(String.valueOf(productList1.getMpId())));
+//                    start(GoodsDetailFragment.newInstance(String.valueOf(productList1.getMpId())));
+                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(productList1.getMpId()));
                 });
             }
         });
         linearGoodsAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                start(GoodsDetailFragment.newInstance(linearGoodsAdapter.getItem(i).getMpId() + ""));
+//                start(GoodsDetailFragment.newInstance(linearGoodsAdapter.getItem(i).getMpId() + ""));
+                GoodsDetailActivity.startActivity(getContext(), linearGoodsAdapter.getItem(i).getMpId() + "");
             }
         });
 

@@ -30,14 +30,23 @@ import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
 import cn.walmart.app.platform.search.adapter.LinearGoodsAdapter;
@@ -49,19 +58,8 @@ import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.widget.YJGEmptyView;
-
-import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.BasePopupWindow;
 import timber.log.Timber;
 
@@ -93,7 +91,7 @@ public class SearchClassificationFragment extends BaseFragment implements OnRefr
     ImageView iv_sort_all;
     @BindView(R.id.tv_sale_num)
     TextView tv_sale_num;
-//    @BindView(R.id.iv_preview_type)
+    //    @BindView(R.id.iv_preview_type)
     ImageView iv_preview_type;
     @BindView(R.id.screen_container)
     FrameLayout screen_container;
@@ -444,7 +442,8 @@ public class SearchClassificationFragment extends BaseFragment implements OnRefr
     @Override
     public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
         if (data != null) {
-            start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//            start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+            GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
         }
     }
 
@@ -460,7 +459,8 @@ public class SearchClassificationFragment extends BaseFragment implements OnRefr
                     addCart(String.valueOf(data.getMpId()));
                 } else {
                     // 多规格则进入商品详情页
-                    start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//                    start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+                    GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
                 }
             }
         });
@@ -516,7 +516,8 @@ public class SearchClassificationFragment extends BaseFragment implements OnRefr
                     if (result.getCode() == 0) {
                         ToastUtil.alertCenter(getContext(), "添加成功");
                         // 加入购物车后跳转商品详情
-                        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(mapId)));
+//                        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(mapId)));
+                        GoodsDetailActivity.startActivity(getContext(), String.valueOf(mapId));
                     } else {
                         ToastUtil.alertCenter(getContext(), result.getMessage());
                     }

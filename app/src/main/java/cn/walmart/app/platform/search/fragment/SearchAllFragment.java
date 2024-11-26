@@ -1,76 +1,30 @@
 package cn.walmart.app.platform.search.fragment;
 
-import android.animation.ObjectAnimator;
 import android.annotation.SuppressLint;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
-import android.widget.EditText;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.SearchView;
 import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.amap.api.maps2d.model.LatLng;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.lxj.xpopup.XPopup;
-import com.lxj.xpopup.enums.PopupPosition;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
-import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
-import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-
-import cn.walmart.app.R;
-import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.category.CategoryPopup;
-import cn.walmart.app.category.CategoryProductAdapter;
-import cn.walmart.app.category.CategoryProductEntity;
-import cn.walmart.app.category.CategoryProductReq;
-import cn.walmart.app.category.FieldType;
-import cn.walmart.app.category.FilterEntity;
-import cn.walmart.app.category.SortType;
-import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.globalshop.GlobalShopFragment;
-import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
-import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.goods.bean.AddCartReq;
-import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
-import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
-import cn.walmart.app.platform.home.bean.ShopStateBean;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
-import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
-import cn.walmart.app.platform.search.adapter.LinearGoodsAdapter;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.event.RefreshSearchResultEvent;
-import cn.walmart.app.platform.search.helper.IGoodsCallback;
-import cn.walmart.app.platform.search.widget.CustomDrawerPopupView;
-import cn.walmart.app.platform.search.widget.SortPop;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.YJGEmptyView;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -82,21 +36,49 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.StaggeredGridLayoutManager;
-
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.category.CategoryPopup;
+import cn.walmart.app.category.CategoryProductEntity;
+import cn.walmart.app.category.CategoryProductReq;
+import cn.walmart.app.category.FieldType;
+import cn.walmart.app.category.FilterEntity;
+import cn.walmart.app.category.SortType;
+import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.globalshop.GlobalShopFragment;
+import cn.walmart.app.group.GroupFragment;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
+import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
+import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.platform.goods.bean.AddCartReq;
+import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
+import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
+import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
+import cn.walmart.app.platform.home.bean.ShopStateBean;
+import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.platform.search.event.RefreshSearchResultEvent;
+import cn.walmart.app.platform.search.helper.IGoodsCallback;
+import cn.walmart.app.platform.search.widget.CustomDrawerPopupView;
+import cn.walmart.app.platform.search.widget.SortPop;
+import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.BadgeValueTextView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
-import razerdp.basepopup.BasePopupWindow;
 import timber.log.Timber;
 
 /**
@@ -411,7 +393,8 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
 
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             long id = Objects.requireNonNull(mAdapter.getItem(i)).mpId;
-            start(GoodsDetailFragment.newInstance(String.valueOf(id)));
+//            start(GoodsDetailFragment.newInstance(String.valueOf(id)));
+            GoodsDetailActivity.startActivity(getContext(), String.valueOf(id));
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
             AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
@@ -857,7 +840,8 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
     @Override
     public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
         // TODO: 2021/6/27
-        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
     }
 
     /**
@@ -887,11 +871,13 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                                 }
                                 break;
                             default:
-                                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//                                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+                                GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
                                 break;
                         }
                     } else {
-                        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//                        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+                        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
                     }
                 }
             }

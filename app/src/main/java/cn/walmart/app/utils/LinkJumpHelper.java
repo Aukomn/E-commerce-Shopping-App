@@ -8,6 +8,7 @@ import org.json.JSONObject;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.category.CategoryFragment;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.bean.ActivityLinkBean;
 import cn.walmart.app.platform.search.fragment.SearchAllFragment;
@@ -49,7 +50,8 @@ public class LinkJumpHelper {
                     if (jCommondity != null && jCommondity.has("mpId")) {
                         String goodsId = jCommondity.getString("mpId");
                         if (!TextUtils.isEmpty(goodsId)) {
-                            mFragment.start(GoodsDetailFragment.newInstance(goodsId));
+//                            mFragment.start(GoodsDetailFragment.newInstance(goodsId));
+                            GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(goodsId));
                         }
                     }
                 }

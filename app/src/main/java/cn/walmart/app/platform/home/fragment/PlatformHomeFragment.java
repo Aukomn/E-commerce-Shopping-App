@@ -18,6 +18,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -85,8 +86,10 @@ import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
 import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.utils.BaseTopSmoothScroller;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.LinkJumpHelper;
 import cn.walmart.app.utils.PreferenceUtil;
@@ -450,13 +453,6 @@ public class PlatformHomeFragment extends BaseFragment {
             mActiveSmallIV.setVisibility(View.GONE);
         }
 
-        /*if (!StringUtil.isEmpty(ShareInfo.getInstance().getCity())) {
-            if (city_name != null && city_name_style_A != null) {
-                city_name.setText(ShareInfo.getInstance().getCity());
-                city_name_style_A.setText(ShareInfo.getInstance().getCity());
-            }
-        }*/
-
         getQrCodeConfig();
 
         if (city_name_style_A != null && !StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
@@ -541,6 +537,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 }
             });
         }*/
+
 
         //mCmsHomeAdapter = new CmsHomeAdapter((BaseFragment) getParentFragment());
         mCmsHomeAdapter = new CmsHomeAdapter((BaseFragment) getParentFragment(), this);
@@ -1800,6 +1797,22 @@ public class PlatformHomeFragment extends BaseFragment {
         };
     }
 
+    private void smoothMoveToPosition(RecyclerView recyclerView,int postion){
+        int firstItem = recyclerView.getChildAdapterPosition(recyclerView.getChildAt(0));
+        int lastItem = recyclerView.getChildAdapterPosition(recyclerView.getChildAt(recyclerView.getChildCount() - 1));
+        if(postion < firstItem){
+            recyclerView.smoothScrollToPosition(postion);
+        }else if(postion <= lastItem){
+            int movePostion = postion - firstItem;
+            if(movePostion >= 0 && movePostion < recyclerView.getChildCount()){
+                int top = recyclerView.getChildAt(movePostion).getTop();
+                recyclerView.smoothScrollToPosition(top);
+            }
+        }else{
+            recyclerView.smoothScrollToPosition(postion);
+        }
+    }
+
     private RecyclerView.OnScrollListener getOnScrollChangeListener() {
         return new RecyclerView.OnScrollListener() {
 
@@ -1810,6 +1823,10 @@ public class PlatformHomeFragment extends BaseFragment {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
+                //第二种方法实现置顶
+                if(RecyclerView.SCROLL_STATE_IDLE == newState){
+                    smoothMoveToPosition(recyclerView,newState);
+                }
             }
 
             @RequiresApi(api = Build.VERSION_CODES.O)
@@ -2043,6 +2060,7 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     public void getTip() {
         String positioner = ShareInfo.getInstance().getPositioner();
+        List<StoreIdTypeBean> storeType = ShareInfo.getInstance().getStoreIdTypeList();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getDeliveryTime(positioner, "")
@@ -2052,20 +2070,23 @@ public class PlatformHomeFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(GetDeliveryTimeBean -> {
                     int type = GetDeliveryTimeBean.getDeliveryday();//0：当天 1：明天 2：后天
-                    String deliveryTime = "";
+                    StringBuffer sb = new StringBuffer();
+                    sb.append("最快");
                     if (type == 0) {
-                        deliveryTime = "最快当天送达";
+                        sb.append("今天");
                     } else if (type == 1) {
-                        deliveryTime = "最快明天送达";
-                    } else if (type == 2) {
-                        deliveryTime = "最快后天送达";
-                    }
-                    if (deliveryTime.isEmpty()) {
-                        tvDeliveryTime.setVisibility(View.GONE);
+                        sb.append("明天");
                     } else {
-                        tvDeliveryTime.setVisibility(View.VISIBLE);
-                        tvDeliveryTime.setText(deliveryTime);
+                        String date = DateUtil.getAfterTime(type,"MM月dd日");
+                        sb.append(date);
                     }
+                    String time = GetDeliveryTimeBean.getDeliveryStartTime();
+                    if (time!= null || !time.isEmpty()){
+                        sb.append(time);
+                    }
+                    sb.append("送达");
+                    tvDeliveryTime.setVisibility(View.VISIBLE);
+                    tvDeliveryTime.setText(sb.toString());
                 }, throwable -> {
                 });
     }

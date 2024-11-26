@@ -3,108 +3,39 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="70dp"
+    android:layout_height="wrap_content"
     android:paddingLeft="12dp">
 
     <!--店铺地址列表-->
-    <ImageView
-        android:id="@+id/edit"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentRight="true"
-        android:src="@mipmap/address_edit_icon"
-        android:paddingLeft="5dp"
-        android:paddingRight="15dp"
-        android:layout_centerVertical="true"/>
 
-    <ImageView
-        android:id="@+id/tick"
+    <TextView
+        android:id="@+id/address"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
-        android:visibility="gone"
-        android:layout_marginLeft="12dp"
-        android:layout_marginRight="10dp"
-        android:src="@mipmap/tick" />
-
-    <LinearLayout
-        android:id="@+id/ll_address"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignWithParentIfMissing="true"
         android:layout_marginTop="12dp"
-        android:layout_toLeftOf="@id/edit"
-        android:layout_toRightOf="@id/tick"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/address_default"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
-            android:background="@drawable/bg_address_item_default"
-            android:paddingLeft="4dp"
-            android:paddingTop="1dp"
-            android:paddingRight="4dp"
-            android:paddingBottom="1dp"
-            android:text="默认"
-            android:textColor="#F16E0D"
-            android:textSize="13sp" />
-
-        <TextView
-            android:id="@+id/address_tag"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
-            android:background="@drawable/bg_address_item_tag"
-            android:paddingLeft="4dp"
-            android:paddingTop="1dp"
-            android:paddingRight="4dp"
-            android:paddingBottom="1dp"
-            android:text="公司"
-            android:textColor="@color/color_0787f3"
-            android:textSize="13sp" />
-
-        <TextView
-            android:id="@+id/address"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:gravity="start|center_vertical"
-            android:lines="1"
-            android:text="地址"
-            android:textColor="@color/main_tv_color"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+        android:layout_marginEnd="4dp"
+        android:layout_marginBottom="4dp"
+        android:ellipsize="end"
+        android:gravity="start|center_vertical"
+        android:lineSpacingMultiplier="1.17"
+        android:maxLines="2"
+        android:text="地址"
+        android:textColor="@color/main_tv_color"
+        android:textSize="16sp"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignLeft="@id/ll_address"
-        android:layout_alignParentBottom="true"
+        android:layout_below="@id/address"
+        android:layout_alignLeft="@id/address"
         android:layout_marginBottom="12dp"
         android:ellipsize="end"
-        android:lines="1"
+        android:maxLines="1"
         android:text="张三"
         android:textColor="@color/color_5c6163"
         android:textSize="14sp" />
-
-    <TextView
-        android:id="@+id/sex"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignBottom="@id/name"
-        android:layout_marginLeft="10dp"
-        android:layout_toRightOf="@+id/name"
-        android:visibility="gone"
-        android:ellipsize="end"
-        android:lines="1"
-        android:text="先生"
-        android:textColor="#999999"
-        android:textSize="11sp" />
 
     <TextView
         android:id="@+id/mobile"
@@ -114,20 +45,24 @@
         android:layout_marginLeft="8dp"
         android:layout_toRightOf="@id/name"
         android:ellipsize="end"
-        android:lines="1"
+        android:maxLines="1"
         android:text="13293898323"
         android:textColor="@color/color_5c6163"
         android:textSize="14sp" />
 
     <ImageView
-        android:id="@+id/outside"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_toLeftOf="@id/edit"
-        android:background="@color/sold_out_background_color"
-        android:scaleType="center"
-        android:src="@mipmap/address_not_support"
-        android:visibility="gone" />
+        android:id="@+id/edit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignBottom="@id/name"
+        android:layout_alignParentRight="true"
+        android:layout_marginBottom="-8dp"
+        android:paddingLeft="12dp"
+        android:paddingTop="8dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="8dp"
+        android:src="@mipmap/address_edit_icon" />
+
 
     <View
         android:id="@+id/divider"

@@ -2,6 +2,7 @@ package cn.walmart.app.order.platform.fragment;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.content.ClipData;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -34,12 +35,13 @@ import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.blankj.utilcode.util.JsonUtils;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
@@ -48,6 +50,20 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.activities.bean.LotteryListBean;
 import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
@@ -63,7 +79,7 @@ import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.PlatformOrderDetailFragmentBinding;
-import cn.walmart.app.event.CartNumberEvent;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.event.OrderButtonEvent;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
@@ -80,7 +96,6 @@ import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
 import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragment;
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.comment.fragment.AddToCommentFragment;
-import cn.walmart.app.order.comment.fragment.PlatformCommentFragment;
 import cn.walmart.app.order.map.DistributionFragment;
 import cn.walmart.app.order.myorder.NoScrollLayoutManager;
 import cn.walmart.app.order.myorder.bean.ExtFieldBean;
@@ -98,8 +113,6 @@ import cn.walmart.app.platform.cart.bean.CartAdSourceBean;
 import cn.walmart.app.platform.cart.bean.PlusVipBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.ShareData;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingApplicationFragment;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.LookInvoiceFragment;
 import cn.walmart.app.platform.usercenter.fragment.OpenSuperVipFragment;
@@ -117,7 +130,6 @@ import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.GetBitmapUtil;
 import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.utils.JsonUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.ShareWXHelper;
@@ -127,34 +139,13 @@ import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
-
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
-import org.json.JSONObject;
-
-import java.math.BigDecimal;
-import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import razerdp.util.SimpleAnimationUtils;
 import razerdp.widget.QuickPopup;
 import timber.log.Timber;
-
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
-
-import android.content.ClipData;
 
 /**
  * 普通全球购订单详情
@@ -403,7 +394,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             , R.id.btn_apply_refund, R.id.btn_apply_after_sales, R.id.btn_refund_detail, R.id.btn_immediately_rate, R.id.btn_add_rate, R.id.user_protocol,
             R.id.btn_delivery_check, R.id.btn_logistics_track, R.id.btn_confirm_order, R.id.ll_right, R.id.tv_order_code_copy, R.id.ll_right_sun, R.id.order_detail_phone_linear, R.id.order_detail_wecht_linear,
             R.id.order_detail_red_package_fragment, R.id.order_detail_red_package_close, R.id.fr_lucky, R.id.btn_sun_order, R.id.tv_more_details
-    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.ll_peisongXQ,R.id.btn_OpenFP,R.id.btn_ZaiCiOpenInvoice,R.id.btn_LookInvoice,R.id.iv_kefuBtn,R.id.btn_MoreOrBtn
+    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.ll_peisongXQ,R.id.btn_OpenFP,R.id.btn_LookInvoice,R.id.iv_kefuBtn,R.id.btn_MoreOrBtn
     ,R.id.tv_shanchudingdan,R.id.tv_shenqingshou,R.id.tv_ZaiCiOpen})
     void onClick(View view) {
         switch (view.getId()) {
@@ -657,7 +648,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 start(LookInvoiceFragment.newInstance(orderId, ""));
                 break;
             case R.id.tv_ZaiCiOpen:
-            case R.id.btn_ZaiCiOpenInvoice://再次开票
                 start(InvoicingNewFragment.newInstance(orderId,"2"));
                 break;
             case R.id.btn_MoreOrBtn://更多
@@ -1160,7 +1150,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 return;
             }
             long mpid = orderDetailItemAdapter.getData().get(i).getSeriesParentId();
-            start(GoodsDetailFragment.newInstance(String.valueOf(mpid)));
+//            start(GoodsDetailFragment.newInstance(String.valueOf(mpid)));
+            GoodsDetailActivity.startActivity(getContext(),String.valueOf(mpid));
         });
 
         mLogisticsStateAdapter = new LogisticsStateAdapter(null);
@@ -1204,7 +1195,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         return;
                     }
                     long mpid = orderDetailItemAdapter2.getData().get(i).getSeriesParentId();
-                    start(GoodsDetailFragment.newInstance(String.valueOf(mpid)));
+//                    start(GoodsDetailFragment.newInstance(String.valueOf(mpid)));
+                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(mpid));
                 });
                 tv_goods_list_New.setAdapter(orderDetailItemAdapter2);
                 TextView tv_shop_New=holder.getTextView(R.id.tv_shop_New);

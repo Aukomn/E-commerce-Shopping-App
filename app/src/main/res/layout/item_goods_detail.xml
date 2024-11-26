@@ -98,7 +98,7 @@
                     android:layout_marginLeft="@dimen/dp_8"
                     android:layout_marginTop="@dimen/dp_11"
                     android:layout_marginRight="@dimen/dp_12"
-                    android:layout_toLeftOf="@+id/single_price"
+                    android:textStyle="bold"
                     android:layout_toRightOf="@+id/goods_img"
                     android:ellipsize="end"
                     android:maxLines="2"

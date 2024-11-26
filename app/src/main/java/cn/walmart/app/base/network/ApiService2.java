@@ -125,6 +125,7 @@ import cn.walmart.app.order.platform.bean.OnSiteSubmissionBean;
 import cn.walmart.app.order.platform.bean.PickUpTimeBean;
 import cn.walmart.app.order.platform.bean.ReceiveAddressBean;
 import cn.walmart.app.order.platform.bean.ReturnAgainCartDataBean;
+import cn.walmart.app.order.platform.bean.ShopMessageDataBean;
 import cn.walmart.app.order.platform.bean2.CheckoutBean;
 import cn.walmart.app.order.platform.bean2.OrderCodeBean;
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
@@ -2535,7 +2536,11 @@ public interface ApiService2 {
     @POST("frontier-trade-web/frontapi/cart/again/update")
     Observable<ReturnAgainCartDataBean> getReturnAgainUpdate(@Body Map<String, Object> options);
 
-    //京东取消订单/申请售后原因列表
+    //门店信息
+    @GET("ouser-web/frontapi/store/home/info/get")
+    Observable<ShopMessageDataBean> getShopMessageData(@Query("storeId") String storeId);
+
+    //京东取消ouser-web/frontapi/store/home/info/get订单/申请售后原因列表
     @POST("oms-api/jd/order/getApplyReason")
     Observable<AfterSalesReasonsBean> getApplyReason(@Body Map<String, Object> options);
 
@@ -2744,7 +2749,7 @@ public interface ApiService2 {
     );
 
     @POST("frontier-trade-web/frontapi/checkout/initorder/post")
-    Observable<ResultCode<String>> initordernew(
+    Observable<HttpResponse<String>> initordernew(
             @Body Map<String, String> options
     );
 

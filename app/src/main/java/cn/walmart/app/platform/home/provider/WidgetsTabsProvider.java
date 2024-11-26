@@ -18,6 +18,7 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -348,7 +349,13 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         ImageView ivTabClose = helper.getView(R.id.iv_close);
         rvAllKindsTab = helper.getView(R.id.rv_all_tabs);
         rvAllKindsTab.setLayoutManager(new GridLayoutManager(mContext, 3));
-        ivTabRow.setOnClickListener(v -> rlAllKindsTab.setVisibility(View.VISIBLE));
+        ivTabRow.setOnClickListener(v ->
+                {
+                    rlAllKindsTab.setVisibility(View.VISIBLE);
+                    /*Toast.makeText(ivTabRow.getContext(), "箭头上下测试",Toast.LENGTH_SHORT).show();*/
+                }
+
+        );
         ivTabClose.setOnClickListener(v -> rlAllKindsTab.setVisibility(View.GONE));
         mAllKindsAdapter = new AllKindsTabAdapter(allCate);
         rvAllKindsTab.setAdapter(mAllKindsAdapter);

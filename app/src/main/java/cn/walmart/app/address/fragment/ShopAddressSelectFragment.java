@@ -1,13 +1,14 @@
 package cn.walmart.app.address.fragment;
 
-import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.provider.Settings;
 import android.text.Html;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.TextUtils;
+import android.text.style.ImageSpan;
 import android.util.Log;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -32,10 +33,6 @@ import com.amap.api.services.poisearch.PoiResult;
 import com.amap.api.services.poisearch.PoiSearch;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
-import com.karumi.dexter.Dexter;
-import com.karumi.dexter.MultiplePermissionsReport;
-import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
-import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -53,6 +50,7 @@ import cn.walmart.app.address.permission.ApplyPermission;
 import cn.walmart.app.address.permission.ProxyApplyPermissions;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
 import cn.walmart.app.address.widget.ShopAddressSearchBar;
+import cn.walmart.app.address.widget.AddressTagUtil;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.CurrentAddressInfo;
@@ -278,7 +276,6 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
-
         if (getArguments() != null) {
             formCheckout = getArguments().getBoolean(EXTRA_CHECKOUT_TYPE);
         }
@@ -635,30 +632,38 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, AddressListItem item) {
-
+            helper.setVisible(R.id.divider, helper.getLayoutPosition() != (getItemCount() - 1));
             TextView mAddressTextView = helper.getView(R.id.address);
+            String detail = "";
             if (item.getExactAddress() == null) {
                 String[] arrs = item.getDetailAddress().split(" ");
-                String detail = "";
                 if (arrs != null && arrs.length >= 3) {
                     detail = arrs[1];
                 }
-                mAddressTextView.setText(detail);
             } else {
-                mAddressTextView.setText(String.format(Locale.getDefault(), "%s  %s ", item.getExactAddress(), item.getDetailAddress()));
+                detail = String.format(Locale.getDefault(), "%s  %s ", item.getExactAddress(), item.getDetailAddress());
             }
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            if (item.getIsDefault() == 1) {
+                String defaultText = "默认";
+                spannableStringBuilder.append(defaultText);
+                ImageSpan tagSpan = AddressTagUtil.getTagSpan(getContext(), R.layout.tag_default, defaultText);
+                spannableStringBuilder.setSpan(tagSpan, 0, defaultText.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            if (!TextUtils.isEmpty(item.getAddressLabel())) {
+                int start = spannableStringBuilder.length();
+                spannableStringBuilder.append(item.getAddressLabel());
+                int end = start + item.getAddressLabel().length();
+                ImageSpan tagSpan = AddressTagUtil.getTagSpan(getContext(), R.layout.tag_address_label, item.getAddressLabel());
+                spannableStringBuilder.setSpan(tagSpan, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            spannableStringBuilder.append(detail);
+            mAddressTextView.setText(spannableStringBuilder);
 
             String phoneNumber = item.getMobile().replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
             helper.setText(R.id.name, item.getUserName())
                     .setText(R.id.mobile, phoneNumber)
-                    .setGone(R.id.address_default, item.getIsDefault() == 1)
-                    .setGone(R.id.address_tag, !TextUtils.isEmpty(item.getAddressLabel()))
                     .addOnClickListener(R.id.edit);
-
-            String addressLabel = item.getAddressLabel();
-            if (!TextUtils.isEmpty(addressLabel)) {
-                helper.setText(R.id.address_tag, addressLabel);
-            }
         }
     }
 

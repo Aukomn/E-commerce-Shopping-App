@@ -72,6 +72,7 @@ public class MainActivity extends BaseActivity {
 //        super.onSaveInstanceState(outState);
         // https://blog.csdn.net/sex_34/article/details/50821765
         // 防止 Activity 回收，导致fragment getContext() == null 问题
+        super.onSaveInstanceState(outState);
     }
 
     @Override

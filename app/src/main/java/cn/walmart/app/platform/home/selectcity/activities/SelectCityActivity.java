@@ -82,8 +82,8 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
     private LetterListView lettersLv;
     @Bind(R.id.search_city_lv)
     private ListView searchCityLv;
-    @Bind(R.id.no_search_result_tv)
-    private TextView noSearchDataTv;
+    @Bind(R.id.no_search_result)
+    private View noSearchDataView;
     @Bind(R.id.back)
     private ImageView back;
     @Bind(R.id.edit_text)
@@ -196,7 +196,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
             totalCityLv.setVisibility(View.VISIBLE);
             lettersLv.setVisibility(View.VISIBLE);
             searchCityLv.setVisibility(View.GONE);
-            noSearchDataTv.setVisibility(View.GONE);
+            noSearchDataView.setVisibility(View.GONE);
         } else {
             totalCityLv.setVisibility(View.GONE);
             lettersLv.setVisibility(View.GONE);
@@ -209,13 +209,12 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
             }
 
             if (searchCityList.size() != 0) {
-                noSearchDataTv.setVisibility(View.GONE);
+                noSearchDataView.setVisibility(View.GONE);
                 searchCityLv.setVisibility(View.VISIBLE);
             } else {
-                noSearchDataTv.setVisibility(View.VISIBLE);
+                noSearchDataView.setVisibility(View.VISIBLE);
                 searchCityLv.setVisibility(View.GONE);
             }
-
             searchCityListAdapter.notifyDataSetChanged();
         }
     }

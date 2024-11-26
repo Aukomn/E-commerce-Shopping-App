@@ -19,6 +19,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.amap.api.maps2d.model.LatLng;
 import com.bumptech.glide.Glide;
@@ -190,6 +191,7 @@ public class CmsHomePageFragment extends HomeShopBaseFragment implements Locatio
 
     //搜索提示文字
     String searchTxt;
+
 
     public static SupportFragment newInstance(String pageId) {
         CmsHomePageFragment fragment = new CmsHomePageFragment();
