@@ -30,6 +30,7 @@
             android:layout_centerVertical="true"
             android:textSize="16sp"
             android:textColor="#FF0787F3"
+            android:textStyle="bold"
             android:text="极速达"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
@@ -48,6 +49,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
+            android:layout_marginLeft="6dp"
             android:layout_marginRight="@dimen/dp_8"
             android:text="已包邮"
             android:textColor="#FF5C6163"

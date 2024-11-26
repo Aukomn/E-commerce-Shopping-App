@@ -101,6 +101,7 @@ import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.PriceTextUtil;
 import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
@@ -1194,7 +1195,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             rl_invalid.setVisibility(View.GONE);
                         }
                         cartBean = result;
-                        totalPrice.setText(result.getCartSummary().getTotalAmount() + "");
+                        totalPrice.setText(PriceTextUtil.changTVsize(result.getCartSummary().getTotalAmount() + ""));
                         discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
                         rvListOne.setAdapter(firstItemAdapter);
@@ -1210,7 +1211,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     if (mList == null && mList.size() == 0) {
                         DialogUtil.dismissYJGLoadingDialog();
                         mRefreshLy.finishRefresh();
-                        totalPrice.setText("0");
+                        totalPrice.setText(PriceTextUtil.changTVsize("0"));
                         goPay.setText("去结算(0)");
                         discount_money.setText("已减¥" + "0");
 
@@ -1218,7 +1219,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
-                        totalPrice.setText(result.getCartSummary().getTotalAmount() + "");
+                        totalPrice.setText(PriceTextUtil.changTVsize(result.getCartSummary().getTotalAmount() + ""));
                         discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
 
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
@@ -1673,6 +1674,18 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             TextView tv_deliveryDesc = baseViewHolder.getView(R.id.tv_deliveryDesc);
             TextView tv_deliveryName = baseViewHolder.getView(R.id.tv_deliveryName);
             if (!TextUtils.isEmpty(cartStoreListBean.getDeliveryName())) {
+                switch (cartStoreListBean.getDeliveryName()) {
+                    case "极速达":
+                        tv_deliveryName.setTextColor(Color.parseColor("#0787F3"));
+
+                        break;
+                    case "全程配":
+                        tv_deliveryName.setTextColor(Color.parseColor("#8E360D"));
+
+                        break;
+                    case "半日达":
+                        tv_deliveryName.setTextColor(Color.parseColor("#54B92A"));
+                }
                 tv_deliveryName.setText(cartStoreListBean.getDeliveryName());
             }
             if (!TextUtils.isEmpty(cartStoreListBean.getDeliveryDesc())) {
@@ -1885,14 +1898,14 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             Glide.with(getContext()).load(itemListBean.getPicUrl()).into(pic);
             baseViewHolder.setText(R.id.goods_des, itemListBean.getChineseName());
             if (!TextUtils.isEmpty(itemListBean.getEstimatePrice())) {
-                baseViewHolder.setText(R.id.price, itemListBean.getEstimatePrice() + "");
+                baseViewHolder.setText(R.id.price, PriceTextUtil.changTVsize(itemListBean.getEstimatePrice() + ""));
                 price.setVisibility(View.VISIBLE);
                 price_tip.setVisibility(View.VISIBLE);
             } else {
                 price.setVisibility(View.GONE);
                 price_tip.setVisibility(View.GONE);
             }
-            baseViewHolder.setText(R.id.price1, itemListBean.getPrice() + "");
+            baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(itemListBean.getPrice() + ""));
             BuyWidgetCart buyWidget = baseViewHolder.getView(R.id.ly_buy_widget);
             buyWidget.setCurrentNumber(itemListBean.getNum());
             CheckBox cb_all_cart_type_choice = baseViewHolder.getView(R.id.cb_item_choice);
