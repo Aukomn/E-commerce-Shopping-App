@@ -478,7 +478,7 @@ public class LauncherFragment extends BaseFragment {
 
     public static boolean isNeedShow(Context context, List<EntryTerm> serverTerms) {
         if(null==serverTerms||serverTerms.size()<=0){
-            return false;
+            return true;
         }
         for (EntryTerm entryTerm : serverTerms) {
             if (entryTerm!=null) {
