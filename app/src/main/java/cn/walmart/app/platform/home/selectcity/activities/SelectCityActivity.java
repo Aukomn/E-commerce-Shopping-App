@@ -461,7 +461,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                     @Override
                     public void onPermissionsChecked(MultiplePermissionsReport report) {
                         super.onPermissionsChecked(report);
-                        if (report.isAnyPermissionPermanentlyDenied()) {
+                        if (report.areAllPermissionsGranted()) {
                             if (isGpsOPen(SelectCityActivity.this)) {
                                 homePageLocation();
                             } else {

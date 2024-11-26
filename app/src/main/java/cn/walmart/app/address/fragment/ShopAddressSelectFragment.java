@@ -570,7 +570,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                     @Override
                     public void onPermissionsChecked(MultiplePermissionsReport report) {
                         super.onPermissionsChecked(report);
-                        if (report.isAnyPermissionPermanentlyDenied()) {
+                        if (report.areAllPermissionsGranted()) {
 //                            no_permission.setVisibility(View.GONE);
                             if (LocationManager.getInstance().isGpsOPen(getContext())) {
                                 startLocation(5);

@@ -762,7 +762,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         if (permissionExplainPopup != null && permissionExplainPopup.isShowing()) {
                             permissionExplainPopup.dismiss();
                         }
-                        if (report.isAnyPermissionPermanentlyDenied()) {
+                        if (report.areAllPermissionsGranted()) {
                             if (isGpsOPen(getContext())) {
                                 homePageLocation();
                                 positioning_failed.setVisibility(View.GONE);
