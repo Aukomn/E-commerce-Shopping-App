@@ -18,15 +18,13 @@ import com.bumptech.glide.request.transition.Transition;
  */
 public class NetworkImageSpanLoader {
     private final Context context;
-    private final int imageSize;
 
     public interface OnSpannableLoadedListener {
         void onSpannableLoaded(SpannableString spannableString);
     }
 
-    public NetworkImageSpanLoader(Context context, int imageSize) {
+    public NetworkImageSpanLoader(Context context) {
         this.context = context;
-        this.imageSize = imageSize;
     }
 
     public void loadImageSpan(String url, final TextView textView, final String text,
@@ -40,7 +38,10 @@ public class NetworkImageSpanLoader {
                     @Override
                     public void onResourceReady(@NonNull Drawable resource,
                                                 @Nullable Transition<? super Drawable> transition) {
-                        CustomImageSpan imageSpan = new CustomImageSpan(resource, imageSize);
+                        int textViewHeight = textView.getHeight();
+                        int imageWidth = resource.getIntrinsicWidth() * textViewHeight / resource.getIntrinsicHeight();
+
+                        CustomImageSpan imageSpan = new CustomImageSpan(resource, imageWidth);
                         spannableString.setSpan(imageSpan, 0, 1,
                                 Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                         textView.setText(spannableString);

@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Map;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.App;
 import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.widget.view.textview.NetworkImageSpanLoader;
 
@@ -57,8 +56,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         setProductImage(holder, item);
 
-        TextView tvName = holder.getView(R.id.tv_title);
-        setProductName(tvName, item.mpName, item.scripts);
+        setProductName(holder.getView(R.id.tv_title), item.mpName, item.scripts);
 
         if (!TextUtils.isEmpty(item.subtitle)) {
             holder.setVisible(R.id.tv_dec, true);
@@ -123,12 +121,11 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         if (tag == null || TextUtils.isEmpty(tag.scriptIconUrl)) {
             textView.setText(name);
-            return;
-        }
 
-        NetworkImageSpanLoader loader = new NetworkImageSpanLoader(App.getInstance(),
-                mContext.getResources().getDimensionPixelSize(R.dimen.sp_14));
-        loader.loadImageSpan(tag.scriptIconUrl, textView, name, null);
+        } else {
+            //        new ImageTextHelper(textView).insertNetworkImage(tag.scriptIconUrl, name);
+            new NetworkImageSpanLoader(mContext).loadImageSpan(tag.scriptIconUrl, textView, name, null);
+        }
     }
 
     @Nullable
