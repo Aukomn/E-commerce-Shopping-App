@@ -238,6 +238,8 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
         return max;
     }
 
+    private FilterPopupWindow filterPopupWindow;
+
     @OnClick({R.id.btn_back, R.id.goto_cart_layout, R.id.et_key, R.id.tv_delivery, R.id.tv_sale_num, R.id.ll_price, R.id.screen_container})
     void onClick(View view) {
         switch (view.getId()) {
@@ -296,20 +298,27 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                 break;
             case R.id.screen_container:
                 //筛选
-                CategoryPopup.showFilter(requireContext(), sort_container, filterList, (item, position) -> {
-                    for (int i = 0; i < filterList.size(); i++) {
-                        if (position > 0) {
-                            filterList.get(i).isSelected = i == position;
-                        } else {
-                            filterList.get(i).isSelected = false;
+                if (filterPopupWindow == null) {
+                    filterPopupWindow = new FilterPopupWindow(requireContext(), sort_container, filterList, (item, position) -> {
+                        for (int i = 0; i < filterList.size(); i++) {
+                            if (position > 0) {
+                                filterList.get(i).isSelected = i == position;
+                            } else {
+                                filterList.get(i).isSelected = false;
+                            }
                         }
-                    }
-                    setSearchMode();
-                    params.firstPage();
-                    params.setDeliveryCode(filterList.get(position).deliveryCode);
-                    search(true);
-                    refreshTabStatus();
-                });
+                        setSearchMode();
+                        params.firstPage();
+                        params.setDeliveryCode(filterList.get(position).deliveryCode);
+                        search(true);
+                        refreshTabStatus();
+                    });
+                }
+                if (filterPopupWindow.isShowing()) {
+                    filterPopupWindow.dismiss();
+                } else {
+                    filterPopupWindow.show();
+                }
 //                new XPopup.Builder(getContext())
 //                        .popupPosition(PopupPosition.Right)//右边
 //                        .hasStatusBarShadow(false) //启用状态栏阴影
