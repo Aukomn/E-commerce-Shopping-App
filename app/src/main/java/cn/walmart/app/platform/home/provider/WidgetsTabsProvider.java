@@ -219,7 +219,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
         //内容rv
         final RecyclerView mGoodsRV = helper.getView(R.id.rv_recommendation_goods);
-        mGoodsRV.setVisibility(View.GONE);
+//        mGoodsRV.setVisibility(View.GONE);
         if(cmsTabHomeAdapter == null){
             cmsTabHomeAdapter = new CmsTabHomeAdapter(mFragment);
             mGoodsRV.setAdapter(cmsTabHomeAdapter);

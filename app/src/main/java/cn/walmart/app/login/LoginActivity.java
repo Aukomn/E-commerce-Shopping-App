@@ -10,6 +10,7 @@ import android.text.Editable;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
+import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
 import android.view.LayoutInflater;
@@ -235,6 +236,10 @@ public class LoginActivity extends HyperBaseActivity {
     public void onAuthEvent(AuthEvent event) {
         if (authing) {
             authing = false;
+            if (TextUtils.isEmpty(event.getCode())) {
+                showToast("已取消");
+                return;
+            }
             showLoading();
             Disposable subscribe = wxLogin(event.getCode())
                     .subscribe(

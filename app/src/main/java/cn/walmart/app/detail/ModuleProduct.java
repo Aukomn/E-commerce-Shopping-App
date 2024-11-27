@@ -1,13 +1,17 @@
 package cn.walmart.app.detail;
 
 import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.core.widget.TextViewCompat;
 
 import com.bumptech.glide.Glide;
+import com.youth.banner.Banner;
 
 import cn.walmart.app.R;
 import cn.walmart.app.bean.model.ShareInfo;
@@ -35,12 +39,15 @@ public class ModuleProduct {
 
     public void initViewModel() {
         viewModel.bannerList.observe(activity, list -> {
-            binding.banner.setAdapter(new BannerImageAdapter<GoodsBannerBean>(list) {
+            Banner<GoodsBannerBean, BannerImageAdapter<GoodsBannerBean>> banner = binding.banner;
+            banner.setAdapter(new BannerImageAdapter<GoodsBannerBean>(list) {
                 @Override
                 public void onBindView(BannerImageHolder holder, GoodsBannerBean data, int position, int size) {
                     Glide.with(holder.itemView).load(data.pictureUrl).centerCrop().into(holder.imageView);
                 }
-            }).addBannerLifecycleObserver(activity).setIndicator(new NumIndicator(activity));
+            });
+            banner.addBannerLifecycleObserver(activity);
+            banner.setIndicator(new NumIndicator(activity));
         });
         viewModel.productInfoVO.observe(activity, it -> {
             binding.tvGoodsName.setText(it.chineseName);
@@ -51,6 +58,31 @@ public class ModuleProduct {
         });
         viewModel.productVO.observe(activity, it -> {
             AmountUtil.formatAmount(binding.tvGoodsPrice, it.price);
+            binding.tvGoodsDeliveryType.setVisibility(TextUtils.isEmpty(it.deliveryTypes) ? View.GONE : View.VISIBLE);
+            if (!TextUtils.isEmpty(it.deliveryTypes)) {
+                switch (it.deliveryTypes.split(",")[0]) {
+                    case "1":
+                        binding.tvGoodsDeliveryType.setText("极速达");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagFastDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity,R.drawable.bg_line_7f0071dc_r3));
+                        break;
+                    case "2":
+                        binding.tvGoodsDeliveryType.setText("半日达");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity,R.drawable.bg_line_7f54b92a_r3));
+                        break;
+                    case "3":
+                        binding.tvGoodsDeliveryType.setText("次日达");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity,R.drawable.bg_line_7f54b92a_r3));
+                        break;
+                    case "4":
+                        binding.tvGoodsDeliveryType.setText("全球购");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagGlobalPurchasing);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity,R.drawable.bg_line_7f6a00b4_r3));
+                        break;
+                }
+            }
         });
         viewModel.couponTag.observe(activity, it -> {
             binding.llCouponLayout.removeAllViews();
@@ -64,7 +96,7 @@ public class ModuleProduct {
                             text.setText(respCouponTag.getCouponTagList().get(i).getTagDesc());
                             if (binding.llCouponLayout.getChildCount() > 0) {
                                 LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
-                                params.setMarginStart(dpToPx(activity, 12));
+                                params.setMarginStart(dpToPx(activity));
                                 view.setLayoutParams(params);
                             }
                             binding.llCouponLayout.addView(view);
@@ -96,8 +128,8 @@ public class ModuleProduct {
     }
 
 
-    private int dpToPx(Context context, int dp) {
-        return (int) (dp * context.getResources().getDisplayMetrics().density + 0.5f);
+    private int dpToPx(Context context) {
+        return (int) (12 * context.getResources().getDisplayMetrics().density + 0.5f);
     }
 
 }

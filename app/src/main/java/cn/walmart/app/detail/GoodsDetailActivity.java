@@ -15,6 +15,8 @@ import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.tabs.TabLayout;
 import com.gyf.immersionbar.ImmersionBar;
 
+import java.util.Objects;
+
 import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.databinding.ActivityGoodsDetailBinding;
 
@@ -25,6 +27,8 @@ public class GoodsDetailActivity extends HyperBaseActivity {
 
     private int productTop, reviewsTop, featureTop;
     private int appBarHeight, dividerHeight;
+    private int scrollPosition = 0;
+    private int smoothScrollPosition = -1;
 
     public static void startActivity(Context context, String goodsId) {
         Intent intent = new Intent(context, GoodsDetailActivity.class);
@@ -62,6 +66,11 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         viewModel = new ViewModelProvider(this).get(GoodsDetailViewModel.class);
         initBaseViewModel(viewModel);
         viewModel.cartCount.observe(this, it -> binding.viewCartIcon.setBadgeCount(it));
+        viewModel.reviewsList.observe(this, it -> {
+            binding.moduleReviews.getRoot().setVisibility(!it.getData().isEmpty() ? View.VISIBLE : View.GONE);
+            Objects.requireNonNull(binding.tabLayout.getTabAt(1))
+                    .view.setVisibility(!it.getData().isEmpty() ? View.VISIBLE : View.INVISIBLE);
+        });
         viewModel.init.observe(this, it -> binding.nestedScrollView.setVisibility(it ? View.VISIBLE : View.INVISIBLE));
         viewModel.fetchProductInfo(getGoodsId());
     }
@@ -107,19 +116,43 @@ public class GoodsDetailActivity extends HyperBaseActivity {
 
     private void initListener() {
         binding.ivBack.setOnClickListener(v -> finish());
+        Objects.requireNonNull(binding.tabLayout.getTabAt(0))
+                .view.setOnClickListener(v -> {
+                    if (smoothScrollPosition == 0 || (scrollPosition == 2 && smoothScrollPosition == 1)) {
+                        binding.nestedScrollView.smoothScrollTo(0, productTop);
+                    }
+                });
+        Objects.requireNonNull(binding.tabLayout.getTabAt(1))
+                .view.setOnClickListener(v -> {
+                    if (smoothScrollPosition == 1) {
+                        binding.nestedScrollView.smoothScrollTo(0, reviewsTop);
+                    }
+                });
+        Objects.requireNonNull(binding.tabLayout.getTabAt(2))
+                .view.setOnClickListener(v -> {
+                    if (smoothScrollPosition == 2 || (scrollPosition == 0 && smoothScrollPosition == 1)) {
+                        binding.nestedScrollView.smoothScrollTo(0, featureTop);
+                    }
+                });
         binding.tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
+                if (smoothScrollPosition == tab.getPosition()) return;
                 int scrollToY = productTop;
+                scrollPosition = -1;
                 switch (tab.getPosition()) {
                     case 1:
+                        scrollPosition = 1;
                         scrollToY = reviewsTop;
                         break;
                     case 2:
+                        scrollPosition = 2;
                         scrollToY = featureTop;
                         break;
                 }
+                if (scrollPosition == -1) scrollPosition = 0;
                 binding.nestedScrollView.smoothScrollTo(0, scrollToY);
+                smoothScrollPosition = -1;
             }
 
             @Override
@@ -139,13 +172,25 @@ public class GoodsDetailActivity extends HyperBaseActivity {
     private void updateTabSelection(int scrollY) {
         int targetScrollY = scrollY + appBarHeight;
         if (targetScrollY < reviewsTop) {
-            binding.tabLayout.setScrollPosition(0, 0, true);
+            if (scrollPosition != 0) {
+                smoothScrollPosition = scrollPosition;
+            }
+            scrollPosition = 0;
+            binding.tabLayout.setScrollPosition(0, 0, true, true);
             binding.fab.setVisibility(View.GONE);
-        } else if (targetScrollY < featureTop) {
-            binding.tabLayout.setScrollPosition(1, 0, true);
+        } else if (targetScrollY < featureTop && binding.moduleReviews.getRoot().getVisibility() == View.VISIBLE) {
+            if (scrollPosition != 1) {
+                smoothScrollPosition = scrollPosition;
+            }
+            scrollPosition = 1;
+            binding.tabLayout.setScrollPosition(1, 0, true, true);
             binding.fab.setVisibility(View.VISIBLE);
         } else {
-            binding.tabLayout.setScrollPosition(2, 0, true);
+            if (scrollPosition != 2) {
+                smoothScrollPosition = scrollPosition;
+            }
+            scrollPosition = 2;
+            binding.tabLayout.setScrollPosition(2, 0, true, true);
             binding.fab.setVisibility(View.VISIBLE);
         }
     }

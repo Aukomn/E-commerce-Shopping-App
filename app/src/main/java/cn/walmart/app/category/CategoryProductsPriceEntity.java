@@ -11,9 +11,14 @@ public class CategoryProductsPriceEntity implements Serializable {
     public Long skuId;
     public Double salePriceWithTax;
     public Double salePriceWithoutTax;
+
+    // 市场价
     public Double marketPrice;
+    // 促销价
     public Double hermesPrice;
+    // 会员价
     public Double memberPrice;
+
     public Long hermesId;
     public Integer hermesType;
     public Integer hermesSubType;
@@ -37,7 +42,8 @@ public class CategoryProductsPriceEntity implements Serializable {
     public Object pointPriceVO;
     public Object totalExchangedNum;
     public Object presell;
-    public Double livePrice;
+
+    public String unit;
 
     public static class Tags {
         public List<TagItem> items;

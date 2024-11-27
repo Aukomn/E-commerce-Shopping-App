@@ -1,5 +1,7 @@
 package cn.walmart.app.platform.home.fragment;
 
+import static cn.walmart.app.qrcode.fragment.QRCodeScanFragment.TYPE_UNKNOWN;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -280,7 +282,10 @@ public class PlatformHomeFragment extends BaseFragment {
     boolean manualCloseLocationTip = false;
 
     private AddressViewModel mAddressViewModel;
+    private boolean mShouldScroll;
+    private int mToPostion;
 
+    @SuppressLint("WrongConstant")
     @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
             R.id.ly_message, R.id.ly_message_style_A, R.id.tv_location_open,
             R.id.city_name, R.id.city_name_style_A, R.id.location_view_close,
@@ -290,7 +295,7 @@ public class PlatformHomeFragment extends BaseFragment {
         switch (view.getId()) {
             case R.id.iv_scan:
             case R.id.iv_scan_style_A:
-                ((SupportFragment) getParentFragment()).start(QRCodeScanFragment.newInstance(QRCodeScanFragment.TYPE_UNKNOWN).setBaseFragment(this));
+                ((SupportFragment) getParentFragment()).start(QRCodeScanFragment.newInstance(TYPE_UNKNOWN).setBaseFragment(this));
                 break;
             case R.id.ly_search:
             case R.id.ly_search_style_A:
@@ -1441,8 +1446,6 @@ public class PlatformHomeFragment extends BaseFragment {
                 } else if ("img-map".equals(widgets_type)) {//热区图组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
                 } else if ("showcase".equals(widgets_type)) {//橱窗组件
-                    final int type = module.getTemplateVariable().getLayout();
-                    Log.v("acc22", "type==" + type);
                     //multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
                 } else if ("goods-recommend".equals(widgets_type)) {//商品推荐组件
 
@@ -1804,18 +1807,20 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     private void smoothMoveToPosition(RecyclerView recyclerView, int postion) {
-        int firstItem = recyclerView.getChildAdapterPosition(recyclerView.getChildAt(0));
-        int lastItem = recyclerView.getChildAdapterPosition(recyclerView.getChildAt(recyclerView.getChildCount() - 1));
+        int firstItem = recyclerView.getChildLayoutPosition(recyclerView.getChildAt(0));
+        int lastItem = recyclerView.getChildLayoutPosition(recyclerView.getChildAt(recyclerView.getChildCount() - 1));
         if (postion < firstItem) {
             recyclerView.smoothScrollToPosition(postion);
         } else if (postion <= lastItem) {
             int movePostion = postion - firstItem;
             if (movePostion >= 0 && movePostion < recyclerView.getChildCount()) {
                 int top = recyclerView.getChildAt(movePostion).getTop();
-                recyclerView.smoothScrollToPosition(top);
+                recyclerView.smoothScrollBy(0,top);
             }
         } else {
             recyclerView.smoothScrollToPosition(postion);
+            mShouldScroll = true;
+            mToPostion = postion;
         }
     }
 
@@ -1829,9 +1834,9 @@ public class PlatformHomeFragment extends BaseFragment {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
-                //第二种方法实现置顶
-                if (RecyclerView.SCROLL_STATE_IDLE == newState) {
-                    smoothMoveToPosition(recyclerView, newState);
+                if(mShouldScroll && RecyclerView.SCROLL_STATE_IDLE == newState){
+                    mShouldScroll = false;
+                    smoothMoveToPosition(recyclerView,mToPostion);
                 }
             }
 

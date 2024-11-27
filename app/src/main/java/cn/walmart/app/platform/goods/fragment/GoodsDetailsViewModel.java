@@ -72,7 +72,7 @@ public class GoodsDetailsViewModel extends BaseViewModel {
                             if (Objects.equals(data.productVO.id, priceEntity.mpId)) {
                                 data.productVO.price = priceEntity.salePriceWithTax;
                                 data.productVO.marketPrice = priceEntity.marketPrice;
-                                data.productVO.minPrice = priceEntity.livePrice;
+//                                data.productVO.minPrice = priceEntity.livePrice;
                                 data.productVO.stockNum = priceEntity.stockNum;
                             }
                         }

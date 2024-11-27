@@ -7,20 +7,24 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/transparent">
     <androidx.cardview.widget.CardView
+        android:id="@+id/cardView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:cardCornerRadius="@dimen/dp_12">
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="@dimen/dp_8">
+            android:padding="@dimen/dp_8"
+            >
             <TextView
                 android:id="@+id/tvName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="橱窗组件"
                 android:textColor="@color/color_eeeeee"
-                android:layout_margin="@dimen/dp_8"
+                android:textSize="@dimen/sp_16"
+                android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
             <TextView

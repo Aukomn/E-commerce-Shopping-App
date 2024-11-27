@@ -109,6 +109,7 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetJumpHelper;
 import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.business.BuyWidgetCart;
 import cn.walmart.app.widget.drawable.CornerBorderDrawable;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
@@ -192,6 +193,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     TextView totalPrice;
     @BindView(R.id.go_pay)
     TextView goPay;
+    //清空
+    @BindView(R.id.btn_invalid_delete)
+    TextView btn_invalid_delete;
 
     private CartShopItemAdapter mShopItemAdapter;   // 购物车最外层适配器
     private boolean showBack;
@@ -315,7 +319,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         }
     }
 
-    @OnClick({R.id.iv_goback, R.id.tv_bot_all_del, R.id.ll_cart_locate, R.id.buy_coupon_cart, R.id.go_pay, R.id.cb_edit, R.id.pay_detail})
+    @OnClick({R.id.iv_goback, R.id.tv_bot_all_del, R.id.ll_cart_locate, R.id.buy_coupon_cart, R.id.go_pay, R.id.btn_invalid_delete, R.id.cb_edit, R.id.pay_detail})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
@@ -342,6 +346,51 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 break;
             case R.id.ll_cart_locate:
                 ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+                break;
+            case R.id.btn_invalid_delete:
+                //清空失效商品
+
+                List<ItemList> itemList = new ArrayList<>();
+                new PromptNewPopup(getContext())
+                        .setContent("确定清空所有失效商品")
+                        .setLeftText("取消")
+                        .setRightText("清空")
+                        .withRightClick(new View.OnClickListener() {
+                            @SuppressLint("CheckResult")
+                            @Override
+                            public void onClick(View v) {
+                                if (invalidProductItemAdapter != null && invalidProductItemAdapter.getData() != null) {
+                                    for (int i = 0; i < invalidProductItemAdapter.getData().size(); i++) {
+                                        ItemList item = new ItemList(invalidProductItemAdapter.getData().get(i).getItemId() + "");
+                                        itemList.add(item);
+                                    }
+
+                                    Map<String, Object> options = new HashMap<>();
+                                    options.put("activityPlatform", 1);
+                                    options.put("businessType", 1);
+                                    options.put("positioner", ShareInfo.getInstance().getPositioner());
+                                    options.put("itemIdList", itemList);
+                                    RetrofitClient.getInstance()
+                                            .getNewApiService()
+                                            .deleteItemUpdate(options)
+                                            .compose(CartFragment.this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                                            .observeOn(AndroidSchedulers.mainThread())
+                                            .subscribeOn(Schedulers.io())
+                                            .subscribe(o -> {
+                                                DialogUtil.dismissYJGLoadingDialog();
+                                                // 刷新购物车列表
+                                                getShopcarInfo();
+                                            }, throwable -> {
+                                                DialogUtil.dismissYJGLoadingDialog();
+                                                ToastUtil.alertCenter(getContext(), throwable.getMessage());
+                                                // 修改失败重置数据
+                                            });
+                                }
+                            }
+                        })
+                        .showPopupWindow();
+
+
                 break;
             case R.id.go_pay:
                 try {
@@ -1213,6 +1262,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     FirstItemAdapter firstItemAdapter;
     private List<NewCartBean.CartStoreListBean> mList = new ArrayList<>();
     private NewCartBean cartBean = new NewCartBean();
+    InvalidProductItemAdapter invalidProductItemAdapter;
 
     /**
      * 接口请求 - 购物车列表
@@ -1256,8 +1306,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             if (result.getInvalidItemList().size() > 0) {
                                 rl_invalid.setVisibility(View.VISIBLE);
                                 tv_invalid.setText("失效商品(" + result.getInvalidItemList().size() + ")");
-                                InvalidProductItemAdapter invalidProductItemAdapter = new InvalidProductItemAdapter(result.getInvalidItemList());
+                                invalidProductItemAdapter = new InvalidProductItemAdapter(result.getInvalidItemList());
                                 rvListInvalidProduct.setAdapter(invalidProductItemAdapter);
+//                                invalidProductItemAdapter.setLoadMoreView(new YJGLoadMoreView());
                             } else {
                                 rl_invalid.setVisibility(View.GONE);
                                 tv_invalid.setText("失效商品(0)");
@@ -1779,7 +1830,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 Log.i("店铺全选", "列表" + itemListBeanList.size());
                 checkBox.setChecked(checkNum == itemListBeanList.size());
             }
-            int position = baseViewHolder.getBindingAdapterPosition();
+//            int position = baseViewHolder.getBindingAdapterPosition();
+            int position = baseViewHolder.getAdapterPosition();
+
             checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
                 @Override
                 public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {

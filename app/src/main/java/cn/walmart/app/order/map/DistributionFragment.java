@@ -110,12 +110,16 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
     TextView tv_order_code;
     @BindView(R.id.tv_order_code_copy)
     TextView tv_order_code_copy;
+    @BindView(R.id.ll_kuaidiGS)
+    LinearLayout ll_kuaidiGS;
     private List<DeliveryPSListtBean.DataDTO.LogisticsStatusLogsDTO> logisticsStatusLogsDTOS=new ArrayList<>();
     private  TransportDataBean resultData;
+    private String extField1;
 
-    public static DistributionFragment newInstance(String orderId) {
+    public static DistributionFragment newInstance(String orderId,String extField1) {
         DistributionFragment fragment = new DistributionFragment();
         fragment.orderId = orderId;
+        fragment.extField1=extField1;
         return fragment;
     }
 
@@ -205,6 +209,7 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
         return R.layout.fragment_order_map;
     }
     private  BaseRVAdapter baseRVAdapter;
+    private List<LogisticInfoDataBean.DataDTO.DetailVOListDTO> detailVOListDTOS=new ArrayList<>();
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
@@ -217,57 +222,135 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
 //        rv_logistics_track.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
 //        rv_logistics_track.setAdapter(mAdapter);
 
-        baseRVAdapter=new BaseRVAdapter(getActivity(),logisticsStatusLogsDTOS) {
-            @Override
-            public int getLayoutId(int viewType) {
-                return R.layout.home_logistics_track_list_item;
-            }
 
-            @Override
-            public void onBind(BaseViewHolder holder, int position) {
-                LinearLayout user_info=holder.getView(R.id.user_info);
-                TextView tv_name_phone_desc=holder.getTextView(R.id.tv_name_phone_desc);
-                if(position==0){
-                    holder.getView(R.id.view_lineLeft).setVisibility(View.INVISIBLE);
-                    if(resultData!=null&&resultData.data!=null&&!TextUtils.isEmpty(resultData.data.courierName)){
-                        if(!TextUtils.isEmpty(resultData.data.courierName)){
-                            user_info.setVisibility(View.VISIBLE);
-                            tv_name_phone_desc.setText(""+resultData.data.courierName);
+//
+        if(!TextUtils.isEmpty(extField1)&&extField1.equals("3")){//全程配
+            ll_kuaidiGS.setVisibility(View.VISIBLE);
+            baseRVAdapter=new BaseRVAdapter(getActivity(),logisticsStatusLogsDTOS) {
+                @Override
+                public int getLayoutId(int viewType) {
+                    return R.layout.home_logistics_track_list_item;
+                }
+
+                @Override
+                public void onBind(BaseViewHolder holder, int position) {
+                    LinearLayout user_info=holder.getView(R.id.user_info);
+                    TextView tv_name_phone_desc=holder.getTextView(R.id.tv_name_phone_desc);
+                    if(position==0){
+                        holder.getView(R.id.view_lineLeft).setVisibility(View.INVISIBLE);
+                        if(resultData!=null&&resultData.data!=null&&!TextUtils.isEmpty(resultData.data.courierName)){
+                            if(!TextUtils.isEmpty(resultData.data.courierName)){
+                                user_info.setVisibility(View.VISIBLE);
+                                tv_name_phone_desc.setText(""+resultData.data.courierName);
+                            }else {
+                                user_info.setVisibility(View.GONE);
+                            }
                         }else {
                             user_info.setVisibility(View.GONE);
                         }
                     }else {
                         user_info.setVisibility(View.GONE);
+                        holder.getView(R.id.view_lineLeft).setVisibility(View.VISIBLE);
                     }
-                }else {
-                    user_info.setVisibility(View.GONE);
-                    holder.getView(R.id.view_lineLeft).setVisibility(View.VISIBLE);
-                }
-                if(position==logisticsStatusLogsDTOS.size()-1){
-                    holder.getView(R.id.ly_bottom_line).setVisibility(View.INVISIBLE);
-                }else {
-                    holder.getView(R.id.ly_bottom_line).setVisibility(View.VISIBLE);
-                }
-                user_info.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
+                    if(position==logisticsStatusLogsDTOS.size()-1){
+                        holder.getView(R.id.ly_bottom_line).setVisibility(View.INVISIBLE);
+                    }else {
+                        holder.getView(R.id.ly_bottom_line).setVisibility(View.VISIBLE);
+                    }
+                    user_info.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
 //                        doContractService(qsPhone);
+                        }
+                    });
+                    TextView tv_stateText=holder.getTextView(R.id.tv_stateText);
+                    TextView tv_state_desc=holder.getTextView(R.id.tv_state_desc);
+                    TextView tv_date_time=holder.getTextView(R.id.tv_date_time);
+                    tv_stateText.setText(""+logisticsStatusLogsDTOS.get(position).statusName);
+                    tv_date_time.setText(""+logisticsStatusLogsDTOS.get(position).opeTime);
+
+                }
+
+            };
+            // getetLogisticInfoType();
+            getNewDataList(orderId);
+        }else {
+            ll_kuaidiGS.setVisibility(View.GONE);
+            baseRVAdapter=new BaseRVAdapter(getActivity(),detailVOListDTOS) {
+                @Override
+                public int getLayoutId(int viewType) {
+                    return R.layout.home_logistics_track_list_item;
+                }
+
+                @Override
+                public void onBind(BaseViewHolder holder, int position) {
+                    LinearLayout user_info=holder.getView(R.id.user_info);
+                    TextView tv_name_phone_desc=holder.getTextView(R.id.tv_name_phone_desc);
+                    if(position==0){
+                        holder.getView(R.id.view_lineLeft).setVisibility(View.INVISIBLE);
+                        if(detailVOListDTOS!=null&&!TextUtils.isEmpty(resultData.data.courierName)){
+//                            if(!TextUtils.isEmpty(resultData.data.courierName)){
+//                                user_info.setVisibility(View.VISIBLE);
+//                                tv_name_phone_desc.setText(""+resultData.data.courierName);
+//                            }else {
+                                user_info.setVisibility(View.GONE);
+//                            }
+                        }else {
+                            user_info.setVisibility(View.GONE);
+                        }
+                    }else {
+                        user_info.setVisibility(View.GONE);
+                        holder.getView(R.id.view_lineLeft).setVisibility(View.VISIBLE);
                     }
-                });
-                TextView tv_stateText=holder.getTextView(R.id.tv_stateText);
-                TextView tv_state_desc=holder.getTextView(R.id.tv_state_desc);
-                TextView tv_date_time=holder.getTextView(R.id.tv_date_time);
-                tv_stateText.setText(""+logisticsStatusLogsDTOS.get(position).statusName);
-                tv_date_time.setText(""+logisticsStatusLogsDTOS.get(position).opeTime);
+                    if(position==detailVOListDTOS.size()-1){
+                        holder.getView(R.id.ly_bottom_line).setVisibility(View.INVISIBLE);
+                    }else {
+                        holder.getView(R.id.ly_bottom_line).setVisibility(View.VISIBLE);
+                    }
+                    user_info.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+//                        doContractService(qsPhone);
+                        }
+                    });
+                    TextView tv_stateText=holder.getTextView(R.id.tv_stateText);
+                    TextView tv_state_desc=holder.getTextView(R.id.tv_state_desc);
+                    TextView tv_date_time=holder.getTextView(R.id.tv_date_time);
+                    tv_stateText.setText(""+detailVOListDTOS.get(position).remark);
+                    tv_date_time.setText(""+detailVOListDTOS.get(position).logisticsTime);
 
-            }
+                }
 
-        };
+            };
+            ordergetLogisticInfo();
+        }
         rv_logistics_track.setAdapter(baseRVAdapter);
-//        getetLogisticInfoType();
-        getNewDataList(orderId);
+
     }
 
+    private void ordergetLogisticInfo() {
+        HashMap<String, Object> map = new HashMap<>();
+        map.put("orderCode",orderId);
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .ordergetLogisticInfo(map)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribe(result -> {
+                    hideLoading();
+                    Log.d("==极速达===",""+result.data);
+                    if (result != null && result.code.equals("0")) {
+                        detailVOListDTOS.clear();
+                        detailVOListDTOS.addAll(result.data.detailVOList);
+                        baseRVAdapter.notifyDataSetChanged();
+
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    showToast(throwable.getMessage());
+                });
+    }
+
+    ///oms-api/frontapi/myorderlogistics/order/logistics/get
     private void getetLogisticInfoType() {
         HashMap<String, Object> map = new HashMap<>();
         map.put("orderCode", orderId);

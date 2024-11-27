@@ -117,6 +117,7 @@ import cn.walmart.app.platform.goods.bean.ShareData;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.LookInvoiceFragment;
 import cn.walmart.app.platform.usercenter.fragment.OpenSuperVipFragment;
+import cn.walmart.app.platform.usercenter.fragment.ToEvaluateShopFragment;
 import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.LogisticsTracePopup;
 import cn.walmart.app.popup.PaymentPopup;
@@ -276,6 +277,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     StateButton btn_GouPingJBtn;
     @BindView(R.id.tv_shanchudingdan)
     TextView tv_shanchudingdan;
+    @BindView(R.id.tw_activeNew_timer)
+    TimerWidget tw_activeNew_timer;
     private String shareCardUrl;//分享的卡片
 
     OrderDetailItemAdapter orderDetailItemAdapter;
@@ -285,6 +288,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     private String orderId;//订单id
     private String captainMobile;//团长电话
     private int operateType = 0;//订单类型
+    private String extField1;//配送方式 1-极速达 2-半日达 3-全城配
     private long storeId;//店铺id
 
     private int getType;
@@ -536,7 +540,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 break;
             case R.id.btn_delivery_check:
                 //查询到家订单，配送详情
-                start(DistributionFragment.newInstance(orderId));
+                start(DistributionFragment.newInstance(orderId,extField1));
                 break;
             case R.id.btn_logistics_track:
             case R.id.tv_more_details:
@@ -642,7 +646,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }
                 break;
             case R.id.ll_peisongXQ://配送详情
-                start(DistributionFragment.newInstance(orderId));
+                start(DistributionFragment.newInstance(orderId,extField1));
                 break;
             case R.id.btn_OpenFP://开发票
                 start(InvoicingNewFragment.newInstance(orderId,"1"));
@@ -661,6 +665,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }
                 break;
             case R.id.btn_GouPingJBtn://去评价
+                start(ToEvaluateShopFragment.newInstance(orderId,"2"));
+
                 break;
             case R.id.tv_shenqingshou://申请售后
                 break;
@@ -1308,6 +1314,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 NoScrollLayoutManager layoutManager2 = new NoScrollLayoutManager(getActivity());
                 layoutManager2.setOrientation(LinearLayoutManager.VERTICAL);
                 tv_goods_list_New.setLayoutManager(layoutManager2);
+                ImageView iv_delivery_type=holder.getImageView(R.id.iv_delivery_type);
+                if(!TextUtils.isEmpty(ordersList.get(position).getExtField1())&&ordersList.get(position).getExtField1().equals("3")){
+                    iv_delivery_type.setImageResource(R.drawable.ic_citywide_delivery);
+                }else {
+                    iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
+                }
+
                 OrderDetailItemAdapter   orderDetailItemAdapter2 = new OrderDetailItemAdapter(null);
 
                 orderDetailItemAdapter2.setOnItemClickListener((baseQuickAdapter, view, i) -> {
@@ -1711,6 +1724,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }else {
             btn_GouPingJBtn.setVisibility(View.GONE);
         }
+        if(result.operations.canDelete.display){
+            binding.actionBtns.btnDeleteOrder.setVisibility(View.VISIBLE);
+        }else {
+            binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
+        }
         if(result.getOrderStatus()==1999){
            btn_MoreOrBtn.setVisibility(View.VISIBLE);
             if(result.operations.canReorderInvoice.display){
@@ -1789,6 +1807,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         OrderListBean.Orders ordersBean = ordersBeanList.get(0);
         orderId = result.getOrderCode();
+        extField1=result.getExtField1();
 //        operateType = result.getProductOperateType().getOperateType();
         storeId = result.getStoreId();
         orderArrivalTime();
@@ -2145,7 +2164,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         if (result.getOrderStatus() == 1010) {
             helper.setTextColor(R.id.title_status, Color.parseColor("#FF2942"));
             TimerWidget mPaymentTimeoutLy = helper.getView(R.id.tw_active_timer);
-
             String endTime = result.getCountDownEndTimeStr();
             if (!TextUtils.isEmpty(endTime)) {
                 long longEndTime = DateUtil.timestampFromTime(endTime, DateUtil.DateFormatYMdHms);
@@ -2153,7 +2171,15 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 mPaymentTimeoutLy.setOnCountdownEndListener(cv -> new Handler().postDelayed(() -> {
                     cancelOrder(detailInfo.getOrderCode(), false);
                 }, 2000));
+                tw_activeNew_timer.setVisibility(View.VISIBLE);
+                tw_activeNew_timer.start(longEndTime - System.currentTimeMillis());
+                tw_activeNew_timer.setOnCountdownEndListener(cv -> new Handler().postDelayed(() -> {
+                    cancelOrder(detailInfo.getOrderCode(), false);
+                }, 2000));
             } else {
+                tw_activeNew_timer.setVisibility(View.GONE);
+                tw_activeNew_timer.stop();
+                tw_activeNew_timer.allShowZero();
                 mPaymentTimeoutLy.stop();
                 mPaymentTimeoutLy.allShowZero();
             }

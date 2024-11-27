@@ -121,17 +121,53 @@
                         android:divider="@drawable/shape_space_vertical_12dp"
                         android:orientation="vertical"
                         android:showDividers="middle|end">
-
-                        <TextView
-                            android:id="@+id/tv_tips"
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_below="@id/ly_title_bar"
-                            android:layout_marginLeft="44dp"
                             android:layout_marginTop="@dimen/dp_9"
-                            android:text="支付超时已取消，欢迎再次光临"
-                            android:textColor="@color/color_111314"
-                            android:textSize="@dimen/sp_14" />
+                            android:gravity="center_vertical"
+                            android:paddingLeft="44dp"
+                            android:orientation="horizontal">
+                            <cn.walmart.app.widget.timber.TimerWidget
+                                android:id="@+id/tw_activeNew_timer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingTop="@dimen/dp_2"
+                                android:paddingBottom="@dimen/dp_2"
+                                app:dayBgColor="@color/color_transparent"
+                                app:dayUnit="天"
+                                app:isHideTimeBackground="true"
+                                android:visibility="gone"
+                                app:isShowDay="false"
+                                app:isShowMillisecond="false"
+                                app:isShowMinute="true"
+                                app:isShowSecond="true"
+                                app:isShowTimeBgDivisionLine="false"
+                                app:isShowUnit="true"
+                                app:suffixGravity="center"
+                                app:suffixMinute="分"
+                                app:suffixSecond="秒"
+                                app:suffixTextColor="#ED220B"
+                                app:suffixTextSize="16sp"
+                                app:timeBgBorderRadius="4dp"
+                                app:timeBgColor="#ffffff"
+                                app:timeBgDivisionLineColor="#ED220B"
+                                app:timeBgDivisionLineSize="1dp"
+                                app:timeBgRadius="4dp"
+                                app:timeBgSize="20dp"
+                                android:layout_marginRight="5dp"
+                                app:timeTextColor="#ED220B"
+                                app:timeTextSize="14dp" />
+                            <TextView
+                                android:id="@+id/tv_tips"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@id/ly_title_bar"
+                                android:text="支付超时已取消，欢迎再次光临"
+                                android:textColor="@color/color_111314"
+                                android:textSize="@dimen/sp_14" />
+
+                        </LinearLayout>
 
                         <include
                             android:id="@+id/view_delivery"

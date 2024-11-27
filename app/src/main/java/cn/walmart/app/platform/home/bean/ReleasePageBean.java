@@ -181,6 +181,15 @@ public class ReleasePageBean {
         private String pageBgColor;
         private boolean showChoice;
         private boolean showYun;
+        private String groupKeys;
+
+        public String getGroupKeys() {
+            return groupKeys;
+        }
+
+        public void setGroupKeys(String groupKeys) {
+            this.groupKeys = groupKeys;
+        }
 
         public boolean getShowYun() {
             return showYun;
