@@ -20,11 +20,15 @@ import com.shuyu.gsyvideoplayer.listener.GSYSampleCallBack;
 import com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer;
 import com.youth.banner.listener.OnPageChangeListener;
 
+import org.greenrobot.eventbus.EventBus;
+
 import java.util.Objects;
 
 import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.databinding.ActivityGoodsDetailBinding;
 import cn.walmart.app.detail.adapter.BannerVideoHolder;
+import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.platform.MainFragment;
 
 public class GoodsDetailActivity extends HyperBaseActivity {
 
@@ -80,6 +84,17 @@ public class GoodsDetailActivity extends HyperBaseActivity {
                     .view.setVisibility(!it.getData().isEmpty() ? View.VISIBLE : View.INVISIBLE);
         });
         viewModel.init.observe(this, it -> binding.nestedScrollView.setVisibility(it ? View.VISIBLE : View.INVISIBLE));
+        viewModel.productVO.observe(this, it -> {
+            if (it.canSale != null && it.canSale == 0) {
+                binding.btnAddCart.setEnabled(false);
+                binding.btnAddCart.setText("商品已下架");
+            } else if (it.stockNum != null && it.stockNum == 0) {
+                binding.btnAddCart.setEnabled(false);
+                binding.btnAddCart.setText("商品补货中");
+            } else {
+                binding.btnAddCart.setEnabled(true);
+            }
+        });
         viewModel.fetchProductInfo(getGoodsId());
     }
 
@@ -190,6 +205,13 @@ public class GoodsDetailActivity extends HyperBaseActivity {
             @Override
             public void onPageScrollStateChanged(int state) {
             }
+        });
+        binding.viewCartIcon.setOnClickListener(v -> {
+            EventBus.getDefault().post(new TabBarEvent()
+                    .setPageType(TabBarEvent.PAGE_HOME)
+                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                    .setIndex(MainFragment.TAB_INDEX_CART));
+            finish();
         });
     }
 

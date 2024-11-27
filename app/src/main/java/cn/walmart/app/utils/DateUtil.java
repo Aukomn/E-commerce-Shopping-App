@@ -1,9 +1,6 @@
 package cn.walmart.app.utils;
 
-import cn.walmart.app.login.bean.UserInfoBean;
-
 import android.annotation.SuppressLint;
-import android.text.TextUtils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -27,6 +24,7 @@ public class DateUtil {
 
     //yyyy-MM-dd HH:mm
     public static final String DateFormatYMdHmHan = "MM月dd日 HH:mm";
+    public static final String DateFormatHm = "HH:mm";
 
     //yyyy-MM-dd HH:mm
     public static final String DateFormatYMdHmHanReture = "dd天 HH时mm秒";

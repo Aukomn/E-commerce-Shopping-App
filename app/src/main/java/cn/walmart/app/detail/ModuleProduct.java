@@ -1,6 +1,7 @@
 package cn.walmart.app.detail;
 
 import android.content.Context;
+import android.graphics.Paint;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -13,6 +14,9 @@ import androidx.core.widget.TextViewCompat;
 import com.bumptech.glide.Glide;
 import com.youth.banner.Banner;
 
+import java.util.Date;
+import java.util.Locale;
+
 import cn.walmart.app.R;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.ModuleProductBinding;
@@ -23,6 +27,7 @@ import cn.walmart.app.detail.widget.ImageNumIndicator;
 import cn.walmart.app.detail.widget.VideoNumIndicator;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
+import cn.walmart.app.utils.DateUtil;
 
 public class ModuleProduct {
 
@@ -55,9 +60,24 @@ public class ModuleProduct {
             binding.tvGoodsDesc.setVisibility(it.subtitle == null ? View.GONE : View.VISIBLE);
             binding.tvGoodsUnit.setText(it.unit == null ? "" : "/" + it.unit);
             binding.tvGoodsUnit.setVisibility(it.unit == null ? View.GONE : View.VISIBLE);
+            binding.groupSafe.setVisibility(it.returnPolicy != null && it.returnPolicy == 1 ? View.VISIBLE : View.GONE);
         });
         viewModel.productVO.observe(activity, it -> {
-            AmountUtil.formatAmount(binding.tvGoodsPrice, it.price);
+            binding.tvGoodsLinePrice.setVisibility(View.VISIBLE);
+            if (it.hermesPrice != null) {
+                AmountUtil.formatAmount(binding.tvGoodsPrice, Math.max(it.price, it.marketPrice));
+                binding.tvGoodsLinePrice.setText(String.format(Locale.getDefault(), "¥%2f", it.hermesPrice));
+                binding.tvGoodsLinePrice.setPaintFlags(binding.tvGoodsLinePrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+            } else {
+                if (it.marketPrice > it.price) {
+                    binding.tvGoodsLinePrice.setText(String.format(Locale.getDefault(), "¥%2f", it.marketPrice));
+                    binding.tvGoodsLinePrice.setPaintFlags(binding.tvGoodsLinePrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+                } else {
+                    binding.tvGoodsLinePrice.setVisibility(View.GONE);
+                }
+                AmountUtil.formatAmount(binding.tvGoodsPrice, it.price);
+            }
+
             binding.tvGoodsDeliveryType.setVisibility(TextUtils.isEmpty(it.deliveryTypes) ? View.GONE : View.VISIBLE);
             if (!TextUtils.isEmpty(it.deliveryTypes)) {
                 switch (it.deliveryTypes.split(",")[0]) {
@@ -82,6 +102,12 @@ public class ModuleProduct {
                         binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f6a00b4_r3));
                         break;
                 }
+            }
+        });
+        viewModel.mpRestrictVO.observe(activity, it -> {
+            binding.groupGoodsLimit.setVisibility(it == null || it.restrictType == null ? View.GONE : View.VISIBLE);
+            if (it != null && it.restrictType != null && it.restrictType != 0) {
+                binding.tvGoodsLimit.setText(String.format(Locale.getDefault(), "限购%d件", it.restrictNum));
             }
         });
         viewModel.couponTag.observe(activity, it -> {
@@ -110,11 +136,11 @@ public class ModuleProduct {
         viewModel.superscriptVO.observe(activity, it -> {
             if (it != null && !it.isEmpty()) {
                 for (MerchantProductBean.SuperscriptVO superscriptVO : it) {
-                    if ("1".equals(superscriptVO.intervalType) && "4".equals(superscriptVO.displayType)) {
+                    if ("4".equals(superscriptVO.displayType)) {
                         binding.ivGoodsGoodFlag.setVisibility(View.VISIBLE);
                         Glide.with(binding.ivGoodsGoodFlag).load(superscriptVO.iconUrl).into(binding.ivGoodsGoodFlag);
                     }
-                    if ("1".equals(superscriptVO.intervalType) && "3".equals(superscriptVO.displayType)) {
+                    if ("3".equals(superscriptVO.displayType)) {
                         binding.tvGoodsNameFlag.setVisibility(View.VISIBLE);
                         Glide.with(binding.tvGoodsNameFlag).load(superscriptVO.iconUrl).into(binding.tvGoodsNameFlag);
                     }
@@ -125,6 +151,32 @@ public class ModuleProduct {
             }
         });
         binding.tvGoodsAddress.setText(ShareInfo.getInstance().getAddress());
+        viewModel.goodsDelivery.observe(activity, it -> {
+            if (it != null && it.getDeliveryday() != null) {
+                if (it.getDeliveryday() == 0) {
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 今天 %s - %s 送达，具体以您在结算页选择的配送时间而定",
+                            DateUtil.formatDate(new Date(System.currentTimeMillis() + 1000 * 60 * 30), DateUtil.DateFormatHm),
+                            DateUtil.formatDate(new Date(System.currentTimeMillis() + 1000 * 60 * 60), DateUtil.DateFormatHm)
+                    ));
+                } else if (it.getDeliveryday() == 1) {
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 明天 %s 送达，具体以您在结算页选择的配送时间而定", "9:00"));
+                } else if (it.getDeliveryday() == 2) {
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 后天 %s 送达，具体以您在结算页选择的配送时间而定", "9:00"));
+                } else {
+                    binding.tvGoodsTimeTips.setText(
+                            String.format(Locale.getDefault(),
+                                    "预计最快 %s %s 送达，具体以您在结算页选择的配送时间而定",
+                                    DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
+                                            DateUtil.DateFormatMd),
+                                    "9:00"
+                            )
+                    );
+                }
+            } else {
+                binding.tvGoodsTimeTips.setText("");
+                binding.tvGoodsTimeTips.setVisibility(View.GONE);
+            }
+        });
     }
 
 

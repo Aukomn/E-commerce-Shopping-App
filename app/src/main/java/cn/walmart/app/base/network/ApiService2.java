@@ -34,6 +34,7 @@ import cn.walmart.app.depositcard.bean.DepositCardBillItemBean;
 import cn.walmart.app.depositcard.bean.DepositCardCodeBean;
 import cn.walmart.app.depositcard.bean.DepositCardItemBean;
 import cn.walmart.app.detail.entity.EvaluateTag;
+import cn.walmart.app.detail.entity.GoodsDelivery;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.group.bean.ApplyRefundBean;
@@ -2851,6 +2852,9 @@ public interface ApiService2 {
      */
     @GET("/ouser-web/frontapi/coverage/getDeliveryTime")
     Observable<ResultCode<GetDeliveryTimeBean>> getDeliveryTime(@Query("positioner") String positioner, @Query("storeId") String storeId);
+
+    @GET("/ouser-web/frontapi/coverage/getDeliveryTime")
+    Observable<BaseReq<GoodsDelivery>> getDeliveryTimeNew(@Query("positioner") String positioner, @Query("storeId") String storeId);
 
     //选择配送时间
     @POST("/frontier-trade-web/frontapi/checkout/user/delivery/update")
