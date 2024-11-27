@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/ly_search_bar_style_A"
-        android:background="@color/color_f7f7f7"
+        android:layout_marginTop="6dp"
         app:srlReboundDuration="600">
 
         <!--<androidx.core.widget.NestedScrollView
@@ -19,16 +19,15 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">-->
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_container"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@color/color_f7f7f7"
-                android:descendantFocusability="blocksDescendants"
-                android:overScrollMode="never"
-                android:scrollbars="none"
-                tools:listitem="@layout/fragment_platform_home_header" />
-       <!-- </androidx.core.widget.NestedScrollView>-->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:descendantFocusability="blocksDescendants"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            tools:listitem="@layout/fragment_platform_home_header" />
+        <!-- </androidx.core.widget.NestedScrollView>-->
     </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 
     <include layout="@layout/home_page_positioning_failed_view"
@@ -197,8 +196,23 @@
                     android:paddingLeft="3dp"
                     android:paddingRight="4dp"
                     tools:text="九江市"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:maxWidth="106dp"
                     android:textColor="@color/color_white"
-                    android:textSize="@dimen/sp_14" />
+                    android:textSize="@dimen/sp_16" />
+                <TextView
+                    android:id="@+id/tvDeliveryTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:paddingVertical="@dimen/dp_1"
+                    android:paddingHorizontal="@dimen/dp_4"
+                    android:background="@drawable/shape_1affffff_r4_a2"
+                    android:visibility="gone"
+                    tools:text="九江市"
+                    android:textColor="@color/color_white"
+                    android:textSize="@dimen/sp_10" />
 
                 <ImageView
                     android:id="@+id/iv_down_icon_style_A"
@@ -292,13 +306,22 @@
                 android:layout_width="64dp"
                 android:layout_height="32dp"
                 android:layout_marginRight="2dp"
-                android:background="@drawable/bg_ed220b_r15"
+                android:background="@drawable/bg_0787f3_r15"
                 android:gravity="center"
                 android:padding="4dp"
                 android:text="搜索"
                 android:textColor="#ffffff"
                 android:textSize="@dimen/sp_12" />
         </LinearLayout>
+        <TextView
+            android:id="@+id/tv_platform_home_test"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="测试滑动效果"
+            android:textSize="@dimen/sp_20"
+            android:textColor="@color/_xpopup_content_color"
+            android:gravity="center_horizontal"
+            android:visibility="gone"/>
     </LinearLayout>
 
     <include layout="@layout/positioning_instructions"

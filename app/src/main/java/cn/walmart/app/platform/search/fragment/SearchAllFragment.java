@@ -1,74 +1,30 @@
 package cn.walmart.app.platform.search.fragment;
 
-import android.animation.ObjectAnimator;
 import android.annotation.SuppressLint;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
-import android.widget.EditText;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.SearchView;
 import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.amap.api.maps2d.model.LatLng;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.lxj.xpopup.XPopup;
-import com.lxj.xpopup.enums.PopupPosition;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
-import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
-import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
+import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.category.CategoryPopup;
-import cn.walmart.app.category.CategoryProductAdapter;
-import cn.walmart.app.category.CategoryProductEntity;
-import cn.walmart.app.category.CategoryProductReq;
-import cn.walmart.app.category.FieldType;
-import cn.walmart.app.category.FilterEntity;
-import cn.walmart.app.category.SortType;
-import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.globalshop.GlobalShopFragment;
-import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
-import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.goods.bean.AddCartReq;
-import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
-import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
-import cn.walmart.app.platform.home.bean.ShopStateBean;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
-import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
-import cn.walmart.app.platform.search.adapter.LinearGoodsAdapter;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.event.RefreshSearchResultEvent;
-import cn.walmart.app.platform.search.helper.IGoodsCallback;
-import cn.walmart.app.platform.search.widget.CustomDrawerPopupView;
-import cn.walmart.app.platform.search.widget.SortPop;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.Constants;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.YJGEmptyView;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -80,27 +36,56 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.StaggeredGridLayoutManager;
-
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.category.CategoryPopup;
+import cn.walmart.app.category.CategoryProductEntity;
+import cn.walmart.app.category.CategoryProductReq;
+import cn.walmart.app.category.FieldType;
+import cn.walmart.app.category.FilterEntity;
+import cn.walmart.app.category.SortType;
+import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.globalshop.GlobalShopFragment;
+import cn.walmart.app.group.GroupFragment;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
+import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
+import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.platform.goods.bean.AddCartReq;
+import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
+import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
+import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
+import cn.walmart.app.platform.home.bean.ShopStateBean;
+import cn.walmart.app.platform.search.PriceFilterDialog;
+import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.platform.search.event.RefreshSearchResultEvent;
+import cn.walmart.app.platform.search.helper.IGoodsCallback;
+import cn.walmart.app.platform.search.widget.CustomDrawerPopupView;
+import cn.walmart.app.platform.search.widget.SortPop;
+import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.Constants;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.BadgeValueTextView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
-import razerdp.basepopup.BasePopupWindow;
 import timber.log.Timber;
 
 /**
  * 搜索结果全部展示fragment  全球购商铺搜索结果页复用该页面
  */
-public class SearchAllFragment extends BaseFragment implements OnRefreshListener, OnLoadMoreListener, IGoodsCallback {
+public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMoreListener, IGoodsCallback {
 
     private static final String EXTRA_NAVCATEGORYIDS = "navCategoryIds";
     private static final String EXTRA_KEY_WORD = "keyword";
@@ -109,16 +94,12 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
     private static final String STOREID = "storeId";
 
     @BindView(R.id.et_key)
-    EditText et_key;
+    TextView et_key;
     @BindView(R.id.tv_cart_badge)
     BadgeValueTextView tv_cart_badge;
     @BindView(R.id.recyclerView)
     RecyclerView recyclerView;
 
-    @BindView(R.id.tv_recommend_title)
-    TextView tv_recommend_title;
-    @BindView(R.id.rv_recommend)
-    RecyclerView rv_recommend;
     @BindView(R.id.ly_pull_refresh)
     SmartRefreshLayout refreshLayout;
 
@@ -173,12 +154,12 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
     private String storeId;
     private boolean isJinXuan;
 
-    private CategoryProductAdapter mAdapter = new CategoryProductAdapter(new ArrayList<>());
-    private CategoryProductAdapter recommendedAdapter = new CategoryProductAdapter(new ArrayList<>());
+    private SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
 
     private SearchViewModel viewModel;
     private GoodsDetailsViewModel detailsViewModel;
     private CategoryProductReq params = new CategoryProductReq();
+    private boolean searchMode = true;//搜索模式，见底后转为，推荐模式
 
     public static SearchAllFragment newInstance(String keyword) {
         return newInstance("", keyword);
@@ -229,9 +210,9 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
         isGlobal = getArguments().getBoolean(EXTRA_ISGLOBAL);
         isJinXuan = getArguments().getBoolean(EXTRA_ISJINXUAN);
         storeId = getArguments().getString(STOREID);
+        searchMode = true;
         params.firstPage();
         params.setKeyword(mKeyword);
-
     }
 
     @Override
@@ -257,46 +238,64 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
         return max;
     }
 
-    @OnClick({R.id.btn_back, R.id.tv_delivery, R.id.tv_sale_num, R.id.ll_price, R.id.screen_container})
+    @OnClick({R.id.btn_back, R.id.goto_cart_layout, R.id.et_key, R.id.tv_delivery, R.id.tv_sale_num, R.id.ll_price, R.id.screen_container})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.btn_back:
+            case R.id.et_key:
                 pop();
                 break;
             case R.id.tv_delivery:
                 //极速达
-                updateTab(0);
+                if (params.getDeliveryCode() != 1) {
+                    params.setDeliveryCode(1);
+                } else {
+                    params.setDeliveryCode(0);
+                }
+                setSearchMode();
+                params.firstPage();
+                search(true);
+                refreshTabStatus();
                 break;
             case R.id.tv_sale_num:
                 //销量
-                updateTab(1);
-                params.setSortBy(SortType.ASC);
-                params.setField(FieldType.SALE_NUM);
+                if (params.getField() == null) {
+                    params.setSortBy(SortType.ASC);
+                    params.setField(FieldType.SALE_NUM);
+                } else if (params.getField().equals(FieldType.SALE_NUM)) {
+                    params.setField(FieldType.PRICE);
+                    params.setSortBy(SortType.DEFAULT);
+                } else {
+                    params.setSortBy(SortType.ASC);
+                    params.setField(FieldType.SALE_NUM);
+                }
 //                params.setSortType(15);
+                setSearchMode();
                 params.firstPage();
                 search(true);
+                refreshTabStatus();
                 break;
-//            case R.id.iv_cart:
-//                ((SupportFragment) getParentFragment()).start(CartContainerFragment.newInstance());
-//                break;
+            case R.id.goto_cart_layout:
+                start(CartContainerFragment.newInstance());
+                break;
             case R.id.ll_price:
                 //价格
-                updateTab(2);
-                CategoryPopup.showPriceSort(requireContext(), sort_container, (type, low, high) -> {
+                new PriceFilterDialog(requireContext(), (type, low, high) -> {
                     cb_price.setSelected(false);
                     if (low != 0 || high != 0) {
                         params.setPriceRange(low + "," + high);
                     }
+                    setSearchMode();
                     params.firstPage();
                     params.setSortBy(type);
                     params.setField(FieldType.PRICE);
                     //  params.setSortType(type);
                     search(true);
-                });
+                    refreshTabStatus();
+                }).show();
                 break;
             case R.id.screen_container:
                 //筛选
-                updateTab(3);
                 CategoryPopup.showFilter(requireContext(), sort_container, filterList, (item, position) -> {
                     for (int i = 0; i < filterList.size(); i++) {
                         if (position > 0) {
@@ -305,6 +304,11 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
                             filterList.get(i).isSelected = false;
                         }
                     }
+                    setSearchMode();
+                    params.firstPage();
+                    params.setDeliveryCode(filterList.get(position).deliveryCode);
+                    search(true);
+                    refreshTabStatus();
                 });
 //                new XPopup.Builder(getContext())
 //                        .popupPosition(PopupPosition.Right)//右边
@@ -317,36 +321,51 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
         }
     }
 
+    private void refreshTabStatus() {
+        switch (params.getDeliveryCode()) {
+            case 1:
+                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                break;
+            default:
+                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+        }
+        if (params.getField() == null) {
+            tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+            tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+        } else {
+            switch (params.getField()) {
+                case FieldType.SALE_NUM:
+                    tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                    tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                    break;
+                default:
+                    tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                    if (params.getSortBy() == null) {
+                        tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                    } else {
+                        switch (params.getSortBy()) {
+                            case SortType.DEFAULT:
+                                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                                break;
+                            case SortType.ASC:
+                                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                                break;
+                            case SortType.DEC:
+                                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                                break;
+                        }
+                    }
+            }
+        }
+
+    }
+
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
 //        updateCartCount();
 //        getShopcarInfo();
     }
-
-    private void updateTab(int index) {
-        switch (index) {
-            case 0:
-                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                break;
-            case 1:
-                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                cb_price.setSelected(true);
-                break;
-            case 2:
-                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                break;
-            case 3:
-                break;
-        }
-    }
-
 
     /**
      * 更新购物车数量
@@ -387,7 +406,8 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
 
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             long id = Objects.requireNonNull(mAdapter.getItem(i)).mpId;
-            start(GoodsDetailFragment.newInstance(String.valueOf(id)));
+//            start(GoodsDetailFragment.newInstance(String.valueOf(id)));
+            GoodsDetailActivity.startActivity(getContext(), String.valueOf(id));
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
             AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
@@ -396,18 +416,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
             detailsViewModel.addCart(SearchAllFragment.this, params);
         });
 
-        rv_recommend.setLayoutManager(new LinearLayoutManager(requireContext()));
-        rv_recommend.setAdapter(recommendedAdapter);
-        recommendedAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
-            long id = Objects.requireNonNull(mAdapter.getItem(i)).mpId;
-            start(GoodsDetailFragment.newInstance(String.valueOf(id)));
-        });
-        recommendedAdapter.setOnAddShoppingListener((item, position) -> {
-            AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
-            AddCartReq params = AddCartReq.getParams();
-            params.detail = req;
-            detailsViewModel.addCart(SearchAllFragment.this, params);
-        });
+        refreshLayout.setOnRefreshLoadMoreListener(this);
 
         //监听滑动的距离，判断"滑动到顶部"的按钮是否显示
         //列表布局和橱窗布局的判断方法不同
@@ -444,7 +453,6 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
         });
 
         search(true);
-        getRecommendedData();
         detailsViewModel.getCartCount(this);
         viewModel.getFilter(SearchAllFragment.this);
 
@@ -455,19 +463,29 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
                 } else {
                     mAdapter.addData(data);
                 }
+                if (data.size() < 10) {
+                    setRecommendMode();
+                    params.firstPage();
+                    // search数据到底了，开始推荐
+                    getRecommendedData();
+                }
             }
         });
 
         viewModel.recommendedData.observe(getViewLifecycleOwner(), data -> {
             if (!ObjectUtils.isEmpty(data)) {
-                tv_recommend_title.setVisibility(View.VISIBLE);
-                rv_recommend.setVisibility(View.VISIBLE);
-                recommendedAdapter.setNewData(data);
+                if (params.getPageNum() == 1) {
+                    CategoryProductEntity entity = new CategoryProductEntity();
+                    entity.categoryName = "猜你喜欢";
+                    mAdapter.addData(entity);
+                }
+                mAdapter.addData(data);
             }
         });
 
         viewModel.filterData.observe(getViewLifecycleOwner(), data -> {
             this.filterList = data;
+            refreshTabStatus();
         });
 
         detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
@@ -800,8 +818,19 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
      */
     @Override
     public void onRefresh(@NonNull @NotNull RefreshLayout refreshLayout) {
+        setSearchMode();
         params.firstPage();
         search(false);
+        refreshLayout.finishRefresh();
+    }
+
+    private void setSearchMode() {
+        searchMode = true;
+        viewModel.recommendedData.setValue(new ArrayList<>());
+    }
+
+    private void setRecommendMode() {
+        searchMode = false;
     }
 
     /**
@@ -810,7 +839,12 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
     @Override
     public void onLoadMore(@NonNull @NotNull RefreshLayout refreshLayout) {
         params.nextPage();
-        search(false);
+        if (searchMode) {
+            search(false);
+        } else {
+            getRecommendedData();
+        }
+        refreshLayout.finishLoadMore();
     }
 
     /**
@@ -819,7 +853,8 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
     @Override
     public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
         // TODO: 2021/6/27
-        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
     }
 
     /**
@@ -849,11 +884,13 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshListener
                                 }
                                 break;
                             default:
-                                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//                                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+                                GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
                                 break;
                         }
                     } else {
-                        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+//                        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
+                        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
                     }
                 }
             }

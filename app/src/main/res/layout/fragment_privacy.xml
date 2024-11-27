@@ -27,6 +27,7 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
             android:text="隐私政策"
+            android:textStyle="bold"
             android:textColor="@color/main_tv_color"
             android:textSize="18sp" />
     </RelativeLayout>

@@ -1,6 +1,8 @@
 package cn.walmart.app.pay.model;
 
 
+import android.util.Log;
+
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.utils.ShareWXHelper;
@@ -56,11 +58,16 @@ public class PayGatewayInfo {
 
             PaymentChannelVO paymentChannelVO = new PaymentChannelVO();
             paymentChannelVO.setApp_id(payGatewayItem.getPaymentGateway());
+            paymentChannelVO.setPayChannel(payGatewayItem.getPayChannel());
             paymentChannelVO.setPaymentConfigId(payGatewayItem.getPaymentConfigId());
             paymentChannelVO.setApp_display_name(payGatewayItem.getPaymentThirdparty());
             paymentChannelVO.setImg(payGatewayItem.getPaymentLogoUrl());
             paymentChannelVO.setApp_des(payGatewayItem.getPromotionMsg());
             paymentChannelVO.setPlatformId(payGatewayItem.getPlatformId());
+            paymentChannelVO.setMsgDesc(payGatewayItem.getMsgDesc());
+            paymentChannelVO.setMsgUrl(payGatewayItem.getMsgUrl());
+            paymentChannelVO.setWftGiftCardStatus(payGatewayItem.getWftGiftCardStatus());
+            paymentChannelVO.setWftGiftCardBalanceTotal(payGatewayItem.getWftGiftCardBalanceTotal());
             paymentChannelOuterItems.add(paymentChannelVO);
 
         }
@@ -82,8 +89,12 @@ public class PayGatewayInfo {
             paymentChannelVO.setPaymentConfigId(payGatewayItem.getPaymentConfigId());
             paymentChannelVO.setApp_display_name(payGatewayItem.getPaymentThirdparty());
             paymentChannelVO.setImg(payGatewayItem.getPaymentLogoUrl());
-            paymentChannelVO.setApp_des(payGatewayItem.getPromotionMsg());
+            paymentChannelVO.setApp_des(payGatewayItem.getMsg());
             paymentChannelVO.setPlatformId(payGatewayItem.getPlatformId());
+            paymentChannelVO.setMsgDesc(payGatewayItem.getMsgDesc());
+            paymentChannelVO.setMsgUrl(payGatewayItem.getMsgUrl());
+            paymentChannelVO.setWftGiftCardStatus(payGatewayItem.getWftGiftCardStatus());
+            paymentChannelVO.setWftGiftCardBalanceTotal(payGatewayItem.getWftGiftCardBalanceTotal());
             paymentChannelOuterItems.add(paymentChannelVO);
 
         }

@@ -1,6 +1,5 @@
 package cn.walmart.app.event;
 
-import cn.walmart.app.location.AddressInfo;
 import cn.walmart.app.order.platform.bean.AddressVO;
 import cn.walmart.app.utils.StringUtil;
 

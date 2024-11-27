@@ -3,6 +3,8 @@ package cn.walmart.app.order.platform.bean2;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import androidx.annotation.NonNull;
+
 import java.util.List;
 
 public class WalmartCheckoutBean implements Parcelable {
@@ -16,6 +18,8 @@ public class WalmartCheckoutBean implements Parcelable {
     private long merchantId;
     private String channelCode;
     private List<MpList> mpList;
+
+    private List<List<MpList>> mpListSplitOrder;
     private int freight;
     private int freightDiscount;
     private double freightAmount;
@@ -25,7 +29,7 @@ public class WalmartCheckoutBean implements Parcelable {
     private String withoutFreeShippingSkuList;
     private String usedHermesList;
     private int additionalAmount;
-    private int packageAmount;
+    private double packageAmount;
     private double productOriginalAmount;
     private double totalAmount;
     private double orderAmount;
@@ -91,6 +95,7 @@ public class WalmartCheckoutBean implements Parcelable {
     private String needTotalPrice;
     private String pointPriceType;
     private boolean consolidatedSettlement;
+    private boolean ignoreChildrenOnSummary;
     private String selfLiftingId;
     private String groupBuyCode;
 
@@ -103,6 +108,10 @@ public class WalmartCheckoutBean implements Parcelable {
     public WalmartCheckoutBean(){}
 
     private SpecifyLocation specifyLocation;
+
+    private StoreInfo storeInfo;
+
+    private int hasNotSupportReturnPolicy;
 
     protected WalmartCheckoutBean(Parcel in) {
         userId = in.readLong();
@@ -121,7 +130,7 @@ public class WalmartCheckoutBean implements Parcelable {
         withoutFreeShippingSkuList = in.readString();
         usedHermesList = in.readString();
         additionalAmount = in.readInt();
-        packageAmount = in.readInt();
+        packageAmount = in.readDouble();
         productOriginalAmount = in.readDouble();
         totalAmount = in.readDouble();
         orderAmount = in.readDouble();
@@ -143,6 +152,7 @@ public class WalmartCheckoutBean implements Parcelable {
         commissionAmount = in.readInt();
         giftCardAmount = in.readInt();
         pickupCardAmount = in.readInt();
+        hasNotSupportReturnPolicy = in.readInt();
         businessType = in.readInt();
         activityPlatform = in.readInt();
         giftCardCode = in.readString();
@@ -174,11 +184,13 @@ public class WalmartCheckoutBean implements Parcelable {
         needTotalPrice = in.readString();
         pointPriceType = in.readString();
         consolidatedSettlement = in.readByte() != 0;
+        ignoreChildrenOnSummary = in.readByte() != 0;
         selfLiftingId = in.readString();
         groupBuyCode = in.readString();
         deliveryType = in.readInt();
         totalNum = in.readInt();
         totalSavedAmount = in.readDouble();
+        //this.receiveAddress = in.readParcelable(ReceiveAddress.class.getClassLoader());
     }
 
     public static final Creator<WalmartCheckoutBean> CREATOR = new Creator<WalmartCheckoutBean>() {
@@ -192,6 +204,13 @@ public class WalmartCheckoutBean implements Parcelable {
             return new WalmartCheckoutBean[size];
         }
     };
+
+    public void setStoreInfo(StoreInfo storeInfo) {
+        this.storeInfo = storeInfo;
+    }
+    public StoreInfo getStoreInfo() {
+        return storeInfo;
+    }
 
     public void setSpecifyLocation(SpecifyLocation specifyLocation) {
         this.specifyLocation = specifyLocation;
@@ -226,6 +245,15 @@ public class WalmartCheckoutBean implements Parcelable {
     private List<PayGatewayListBean.PayGatewayList> payGatewayList;
 
     private DeliveryInfo deliveryInfo;
+
+    private String leakGoodsMap;
+
+    public void setLeakGoodsMap(String leakGoodsMap) {
+        this.leakGoodsMap = leakGoodsMap;
+    }
+    public String getLeakGoodsMap() {
+        return leakGoodsMap;
+    }
 
     public void setDeliveryInfo(DeliveryInfo deliveryInfo) {
         this.deliveryInfo = deliveryInfo;
@@ -302,6 +330,13 @@ public class WalmartCheckoutBean implements Parcelable {
         return mpList;
     }
 
+    public void setMpListSplitOrder(List<List<MpList>> mpListSplitOrder) {
+        this.mpListSplitOrder = mpListSplitOrder;
+    }
+    public List<List<MpList>> getMpListSplitOrder() {
+        return mpListSplitOrder;
+    }
+
     public void setFreight(int freight) {
         this.freight = freight;
     }
@@ -365,10 +400,10 @@ public class WalmartCheckoutBean implements Parcelable {
         return additionalAmount;
     }
 
-    public void setPackageAmount(int packageAmount) {
+    public void setPackageAmount(double packageAmount) {
         this.packageAmount = packageAmount;
     }
-    public int getPackageAmount() {
+    public double getPackageAmount() {
         return packageAmount;
     }
 
@@ -603,6 +638,13 @@ public class WalmartCheckoutBean implements Parcelable {
         return pickupCardAmount;
     }
 
+    public void setHasNotSupportReturnPolicy(int hasNotSupportReturnPolicy) {
+        this.hasNotSupportReturnPolicy = hasNotSupportReturnPolicy;
+    }
+    public int getHasNotSupportReturnPolicy() {
+        return hasNotSupportReturnPolicy;
+    }
+
     public void setBusinessType(int businessType) {
         this.businessType = businessType;
     }
@@ -827,6 +869,13 @@ public class WalmartCheckoutBean implements Parcelable {
         return consolidatedSettlement;
     }
 
+    public void setIgnoreChildrenOnSummary(boolean ignoreChildrenOnSummary) {
+        this.ignoreChildrenOnSummary = ignoreChildrenOnSummary;
+    }
+    public boolean getIgnoreChildrenOnSummary() {
+        return ignoreChildrenOnSummary;
+    }
+
     public void setSelfLiftingId(String selfLiftingId) {
         this.selfLiftingId = selfLiftingId;
     }
@@ -864,7 +913,7 @@ public class WalmartCheckoutBean implements Parcelable {
         parcel.writeString(withoutFreeShippingSkuList);
         parcel.writeString(usedHermesList);
         parcel.writeInt(additionalAmount);
-        parcel.writeInt(packageAmount);
+        parcel.writeDouble(packageAmount);
         parcel.writeDouble(productOriginalAmount);
         parcel.writeDouble(totalAmount);
         parcel.writeDouble(orderAmount);
@@ -886,6 +935,7 @@ public class WalmartCheckoutBean implements Parcelable {
         parcel.writeInt(commissionAmount);
         parcel.writeInt(giftCardAmount);
         parcel.writeInt(pickupCardAmount);
+        parcel.writeInt(hasNotSupportReturnPolicy);
         parcel.writeInt(businessType);
         parcel.writeInt(activityPlatform);
         parcel.writeString(giftCardCode);
@@ -917,11 +967,13 @@ public class WalmartCheckoutBean implements Parcelable {
         parcel.writeString(needTotalPrice);
         parcel.writeString(pointPriceType);
         parcel.writeByte((byte) (consolidatedSettlement ? 1 : 0));
+        parcel.writeByte((byte) (ignoreChildrenOnSummary ? 1 : 0));
         parcel.writeString(selfLiftingId);
         parcel.writeString(groupBuyCode);
         parcel.writeInt(deliveryType);
         parcel.writeInt(totalNum);
         parcel.writeDouble(totalSavedAmount);
+        //parcel.writeParcelable(this.receiveAddress, i);
     }
 
     public static class VirtualPays {
@@ -975,7 +1027,7 @@ public class WalmartCheckoutBean implements Parcelable {
         private int num;
         private String packagingFee;
         private String packageNum;
-        private int packageAmount;
+        private double packageAmount;
         private int productGrossWeight;
         private String productVolume;
         private String freightTemplateId;
@@ -1169,10 +1221,10 @@ public class WalmartCheckoutBean implements Parcelable {
             return packageNum;
         }
 
-        public void setPackageAmount(int packageAmount) {
+        public void setPackageAmount(double packageAmount) {
             this.packageAmount = packageAmount;
         }
-        public int getPackageAmount() {
+        public double getPackageAmount() {
             return packageAmount;
         }
 
@@ -2268,7 +2320,7 @@ public class WalmartCheckoutBean implements Parcelable {
 
     }
 
-    public static class ReceiveAddress {
+    public static class ReceiveAddress/* implements Parcelable */{
 
         private long id;
         private double longitude;
@@ -2286,6 +2338,38 @@ public class WalmartCheckoutBean implements Parcelable {
         private String addressLabel;
         private int sex;
         private int isDefault;
+
+        /*protected ReceiveAddress(Parcel in) {
+            id = in.readLong();
+            longitude = in.readDouble();
+            latitude = in.readDouble();
+            userId = in.readLong();
+            userName = in.readString();
+            provinceName = in.readString();
+            provinceCode = in.readLong();
+            cityName = in.readString();
+            cityCode = in.readLong();
+            regionName = in.readString();
+            regionCode = in.readLong();
+            detailAddress = in.readString();
+            mobile = in.readString();
+            addressLabel = in.readString();
+            sex = in.readInt();
+            isDefault = in.readInt();
+        }
+
+        public static final Creator<ReceiveAddress> CREATOR = new Creator<ReceiveAddress>() {
+            @Override
+            public ReceiveAddress createFromParcel(Parcel in) {
+                return new ReceiveAddress(in);
+            }
+
+            @Override
+            public ReceiveAddress[] newArray(int size) {
+                return new ReceiveAddress[size];
+            }
+        };*/
+
         public void setId(long id) {
             this.id = id;
         }
@@ -2398,6 +2482,30 @@ public class WalmartCheckoutBean implements Parcelable {
             return isDefault;
         }
 
+        /*@Override
+        public int describeContents() {
+            return 0;
+        }
+
+        @Override
+        public void writeToParcel(@NonNull Parcel parcel, int i) {
+            parcel.writeLong(id);
+            parcel.writeDouble(longitude);
+            parcel.writeDouble(latitude);
+            parcel.writeLong(userId);
+            parcel.writeString(userName);
+            parcel.writeString(provinceName);
+            parcel.writeLong(provinceCode);
+            parcel.writeString(cityName);
+            parcel.writeLong(cityCode);
+            parcel.writeString(regionName);
+            parcel.writeLong(regionCode);
+            parcel.writeString(detailAddress);
+            parcel.writeString(mobile);
+            parcel.writeString(addressLabel);
+            parcel.writeInt(sex);
+            parcel.writeInt(isDefault);
+        }*/
     }
 
     public static class OrderConfig {

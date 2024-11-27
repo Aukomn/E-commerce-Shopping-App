@@ -6,36 +6,22 @@ import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.text.TextUtils;
 import android.util.Log;
-import android.widget.Toast;
 
-import com.alibaba.fastjson.JSONObject;
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.resource.bitmap.CircleCrop;
-import com.bumptech.glide.request.RequestOptions;
-import com.geetest.onelogin.OneLoginHelper;
-import com.trello.rxlifecycle3.android.FragmentEvent;
+import cn.jpush.android.api.JPushInterface;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.login.bean.MemberInfoBean;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.login.fragment.LoginAllFragment;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
-import cn.walmart.app.login.fragment.LoginFragment;
 import cn.walmart.app.login.onekey.utils.OneLoginResult;
 import cn.walmart.app.login.onekey.utils.OneLoginUtils;
 import cn.walmart.app.mall.MallVO;
 import cn.walmart.app.platform.cart.bean.Shopcart;
-import cn.walmart.app.platform.usercenter.personinfo.PersonInfoBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.ToastUtil;
-
-import java.util.HashMap;
-import java.util.Map;
-
-import cn.jpush.android.api.JPushInterface;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -358,22 +344,19 @@ public class AccountHelper {
             }
         } else {
             this.loginHandler = handler;
-
             // 暂时使用 Activity 跳转（Fragment）
             final Activity activity = App.getInstance().getTopActivity();
-
             //防止连点两次登录
             if (activity instanceof LoginBaseActivity) {
                 return false;
             }
-
             //老的登录
             //Intent intent = LoginBaseActivity.getIntentWithFragment(activity, OneKeyLoginFragment.class);
             //activity.startActivity(intent);
             //一键登录
             if (activity != null) {
-                Intent intent = LoginBaseActivity.getIntentWithFragment(activity, LoginFragment.class);
-                activity.startActivity(intent);
+//                Intent intent = LoginBaseActivity.getIntentWithFragment(activity, LoginFragment.class);
+                activity.startActivity(new Intent(activity, LoginActivity.class));
             }
         }
         return isLogin;

@@ -10,6 +10,7 @@
     <include layout="@layout/include_sure_checkout_header"/>
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/ns_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/ly_title_bar"
@@ -83,6 +84,49 @@
                     tools:listitem="@layout/popup_recharge_channel_item" />
 
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_exchange_goods_describe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:layout_marginTop="17dp"
+                android:visibility="gone"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/cb_checkbox_exchange_goods"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:button="@drawable/tick_selector"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentRight="true"
+                    android:paddingRight="@dimen/dp_8"
+                    tools:text=" " />
+
+
+                <TextView
+                    android:id="@+id/privacy_statement"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="@dimen/dp_5"
+                    android:text="我已知悉本单包含不支持7天无理由退换货商品"
+                    android:textColor="#5C6163"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_buyer_reading"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:text="购物须知"
+                android:textColor="#5C6163"
+                android:textSize="13sp" />
 
             <View
                 android:layout_width="match_parent"

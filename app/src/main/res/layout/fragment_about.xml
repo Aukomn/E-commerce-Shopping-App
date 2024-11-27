@@ -32,7 +32,8 @@
                 android:layout_marginTop="10dp"
                 android:text="关于"
                 android:textColor="@color/main_tv_color"
-                android:textSize="18sp" />
+                android:textSize="18sp"
+                android:textStyle="bold"/>
         </RelativeLayout>
 
         <LinearLayout

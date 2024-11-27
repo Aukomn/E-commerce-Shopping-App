@@ -124,7 +124,7 @@ public class SelectAddressPopup extends BasePopupWindow {
                     .setOnClickListener(R.id.rl_item, view -> {
                         helper.setChecked(R.id.cb_item_choice, true);
                         ShareInfo info = ShareInfo.getInstance();
-                        LocationAddressInfo addressInfo = new LocationAddressInfo();
+                        LocationAddressInfo addressInfo = new LocationAddressInfo(false);
                         addressInfo.address = item.getDetailAddress();
                         addressInfo.latLng = new LatLng(item.getLatitude(), item.getLongitude());
                         addressInfo.error = LocationManager.ERROR_NOT;
@@ -134,7 +134,7 @@ public class SelectAddressPopup extends BasePopupWindow {
                     }).setOnClickListener(R.id.cb_item_choice, view -> {
                         helper.setChecked(R.id.cb_item_choice, true);
                         ShareInfo info = ShareInfo.getInstance();
-                        LocationAddressInfo addressInfo = new LocationAddressInfo();
+                        LocationAddressInfo addressInfo = new LocationAddressInfo(false);
                         addressInfo.address = item.getDetailAddress();
                         addressInfo.latLng = new LatLng(item.getLatitude(), item.getLongitude());
                         addressInfo.error = LocationManager.ERROR_NOT;

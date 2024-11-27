@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tv_order_num"
+        android:layout_width="wrap_content"
+        android:layout_height="20dp"
+        android:layout_marginLeft="@dimen/dp_12"
+        android:layout_marginTop="4dp"
+        android:text="配送单1"
+        android:textColor="#ff111314"
+        android:textSize="14sp"
+        />
+
+    <include layout="@layout/home_checkout_multi_goods_item" />
+
+    <include layout="@layout/home_checkout_goods_list_item" />
+
+</LinearLayout>

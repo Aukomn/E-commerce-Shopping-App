@@ -18,7 +18,8 @@
             android:id="@+id/tv_location_poi"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="当前配送至:"
+            android:text="位置标题"
+            android:textStyle="bold"
             android:textColor="#111314"
             android:textSize="16sp" />
 
@@ -27,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="众和壹家公寓"
+            android:text="位置地址"
             android:textColor="#5C6163"
             android:textSize="14sp" />
 

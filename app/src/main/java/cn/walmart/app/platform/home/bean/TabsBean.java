@@ -15,6 +15,8 @@ public class TabsBean {
     private String id;
     private String title;
     private Link link;
+
+    private String pic;
     private List<ReleasePageBean.ModuleListBean> modules;
     public void setSubtitle(String subtitle) {
         this.subtitle = subtitle;
@@ -51,4 +53,11 @@ public class TabsBean {
         return modules;
     }
 
+    public String getPic() {
+        return pic;
+    }
+
+    public void setPic(String pic) {
+        this.pic = pic;
+    }
 }

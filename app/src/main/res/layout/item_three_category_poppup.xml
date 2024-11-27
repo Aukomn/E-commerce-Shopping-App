@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="@dimen/dp_38">
+
+    <CheckedTextView
+        android:id="@+id/tv_content"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/dp_30"
+        android:layout_centerInParent="true"
+        android:layout_marginLeft="@dimen/dp_4"
+        android:background="@drawable/select_category_bg"
+        android:checked="true"
+        android:gravity="center"
+        android:paddingLeft="@dimen/dp_8"
+        android:paddingRight="@dimen/dp_8"
+        android:textAlignment="center"
+        android:textColor="@drawable/select_text_color_0787f3_111314"
+        android:textSize="@dimen/sp_13"
+        tools:text="有机瓜果" />
+
+</RelativeLayout>

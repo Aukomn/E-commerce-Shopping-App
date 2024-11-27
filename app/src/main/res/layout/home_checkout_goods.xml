@@ -134,12 +134,15 @@
                 android:textSize="14sp" />
 
             <TextView
+                android:id="@+id/tv_out_stock_tips"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentRight="true"
                 android:textColor="#ff111314"
+                android:drawableRight="@mipmap/arrow_dark_big"
+                android:drawablePadding="4dp"
                 android:textSize="14sp"
-                android:text="其他商品继续配送 (缺货商品退款)" />
+                tools:text="其他商品继续配送 (缺货商品退款)" />
 
         </RelativeLayout>
 

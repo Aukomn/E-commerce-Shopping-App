@@ -148,6 +148,7 @@ dependencies {
 
     // 依赖注入
     implementation 'com.jakewharton:butterknife:10.2.1'
+    implementation 'com.google.android.material:material:1.4.+'
     annotationProcessor 'com.jakewharton:butterknife-compiler:10.2.1'
 
     // 状态栏
@@ -289,4 +290,3 @@ dependencies {
 //    profileImplementation 'cn.walmart.app:flutter_profile:1.0'
     releaseImplementation 'cn.walmart.app:flutter_release:1.0'
 }
-

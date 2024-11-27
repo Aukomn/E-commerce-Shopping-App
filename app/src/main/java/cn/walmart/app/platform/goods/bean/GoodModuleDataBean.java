@@ -202,6 +202,33 @@ public class GoodModuleDataBean {
 
         private int addCartFlag;//0是不可加购，1是可加购
 
+        // 1:极速达
+        //2:半日达
+        //3:全城配
+        //4:全球购
+        private int deliveryType;
+
+        private int quantityInCart; //  已加车个数
+
+
+        private List<ScriptBean> scripts;  // 角标
+
+        public List<ScriptBean> getScripts() {
+            return scripts;
+        }
+
+        public int getQuantityInCart() {
+            return quantityInCart;
+        }
+
+        public void setQuantityInCart(int quantityInCart) {
+            this.quantityInCart = quantityInCart;
+        }
+
+        public void setScripts(List<ScriptBean> scripts) {
+            this.scripts = scripts;
+        }
+
         public void setAddCartFlag(int addCartFlag) {
             this.addCartFlag = addCartFlag;
         }
@@ -821,6 +848,48 @@ public class GoodModuleDataBean {
             return volume4sale;
         }
 
+        public int getDeliveryType() {
+            return deliveryType;
+        }
+
+        public void setDeliveryType(int deliveryType) {
+            this.deliveryType = deliveryType;
+        }
+
+        public static class ScriptBean{
+            private String scriptName;  // 角标名称
+
+            // 1、主图左上 2、主图右上 3、商品名称前 4、价格区
+            private int displayType;
+            // 角标图片
+            private String scriptIconUrl;
+
+            public ScriptBean() {}
+
+            public String getScriptName() {
+                return scriptName;
+            }
+
+            public void setScriptName(String scriptName) {
+                this.scriptName = scriptName;
+            }
+
+            public int getDisplayType() {
+                return displayType;
+            }
+
+            public void setDisplayType(int displayType) {
+                this.displayType = displayType;
+            }
+
+            public String getScriptIconUrl() {
+                return scriptIconUrl;
+            }
+
+            public void setScriptIconUrl(String scriptIconUrl) {
+                this.scriptIconUrl = scriptIconUrl;
+            }
+        }
     }
 
     public static class NavCategoryList {

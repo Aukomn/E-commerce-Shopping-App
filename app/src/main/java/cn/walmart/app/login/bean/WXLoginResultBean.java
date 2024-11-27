@@ -2,58 +2,41 @@ package cn.walmart.app.login.bean;
 
 public class WXLoginResultBean {
 
-    private boolean needBind;
-    private String code;
+    private Boolean needBind;
     private String unionLoginId;
-    private String sId;
+    private String isNew;
     private String ut;
-    private String data;
 
-    public void setNeedBind(boolean needBind) {
-        this.needBind = needBind;
-    }
-
-    public boolean getNeedBind() {
+    public Boolean getNeedBind() {
         return needBind;
     }
 
-    public void setCode(String code) {
-        this.code = code;
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public void setUnionLoginId(String unionLoginId) {
-        this.unionLoginId = unionLoginId;
+    public void setNeedBind(Boolean needBind) {
+        this.needBind = needBind;
     }
 
     public String getUnionLoginId() {
         return unionLoginId;
     }
 
-    public void setSId(String sId) {
-        this.sId = sId;
+    public void setUnionLoginId(String unionLoginId) {
+        this.unionLoginId = unionLoginId;
     }
 
-    public String getSId() {
-        return sId;
+    public String getIsNew() {
+        return isNew;
     }
 
-    public void setUt(String ut) {
-        this.ut = ut;
+    public void setIsNew(String isNew) {
+        this.isNew = isNew;
     }
 
     public String getUt() {
         return ut;
     }
 
-    public void setData(String data) {
-        this.data = data;
+    public void setUt(String ut) {
+        this.ut = ut;
     }
 
-    public String getData() {
-        return data;
-    }
 }

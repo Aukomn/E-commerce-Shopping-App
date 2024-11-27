@@ -2,9 +2,6 @@ package cn.walmart.app.o2ohome.goods.bean;
 
 import android.text.TextUtils;
 
-import cn.walmart.app.platform.goods.bean.GoodsDetailEntity;
-import cn.walmart.app.platform.goods.model.ShopType;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -110,7 +107,7 @@ public class MerchantProductBean {
         public Object englishName;
         public Object merchantCategoryId;
         public Object grossWeight;
-        public Object subtitle;
+        public String subtitle;
         public Object artNo; //货号
         public Object replacementDays;
         public Object netWeight;
@@ -137,6 +134,7 @@ public class MerchantProductBean {
         public Object mpModel;
         public String categoryFullIdPath;
         public String categoryFullNamePath;
+        public String unit;
         public Object mainUnitId;
         public Object mainUnitName;
         public Object mainUnitCode;
@@ -281,7 +279,7 @@ public class MerchantProductBean {
     }
 
     public static class SuperscriptVO {
-        public int intervalType; //0未开始 1生效中 2已过期
+        public String intervalType; //0未开始 1生效中 2已过期
         public String intervalTime;//查询统计的当前时间
         public String id;
         public String name;// 角标名称

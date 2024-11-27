@@ -1,11 +1,13 @@
 package cn.walmart.app.launcher;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
@@ -18,8 +20,10 @@ import com.sobot.chat.api.apiUtils.SobotBaseUrl;
 import com.sobot.chat.api.enumtype.SobotChatAvatarDisplayMode;
 import com.sobot.chat.api.enumtype.SobotChatTitleDisplayMode;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+import com.unionpay.mobile.android.utils.PreferenceUtils;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -34,6 +38,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
+import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.fragment.PrivacyAgreementText;
 import cn.walmart.app.login.onekey.utils.OneLoginUtils;
@@ -42,6 +47,7 @@ import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ImageLoaderUtil;
+import cn.walmart.app.utils.PreferenceUtil;
 import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
 import cn.walmart.app.widget.keyboad.KeyboardVisibilityObserver;
 import io.reactivex.Observable;
@@ -67,12 +73,14 @@ public class LauncherFragment extends BaseFragment {
         //未申请权限前，不要去定位
 //        LocationHelper.getInstance().startLocation();
 //        getHomeAndGetWel();
-        if (CacheUtil.loadPrefsBoolean(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
+//        if (CacheUtil.loadPrefsBoolean(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
+//
+//        } else {
+//            //getMessageInfo();
+//            privacyAgreementDialog2();
+//        }
+        getPrivacyPolicy();
 
-        } else {
-            //getMessageInfo();
-            privacyAgreementDialog2();
-        }
 //        privacyAgreementPermissions();
     }
 
@@ -438,8 +446,64 @@ public class LauncherFragment extends BaseFragment {
         }
     }
 
+    private void getPrivacyPolicy() {
+        PrivacyViewModel viewModel = new ViewModelProvider(this).get(PrivacyViewModel.class);
+        viewModel.termsLiveData.observe(this, entryTerms -> {
+            if (entryTerms == null) {
+                startMainPageIfNotNeedGuide();
+                return;
+            }
+
+            final boolean needUpdate = isNeedShow(getContext(),entryTerms);
+            if (needUpdate) {
+                PrivacyDialog dialog = PrivacyDialog.instance(getString(R.string.privacy_policy_update), entryTerms);
+                dialog.setOnConfirmListener(agree -> {
+                    if (agree) {
+                        CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
+                        savePrivacyVersion(getContext(),entryTerms);
+                        startMainPageIfNotNeedGuide();
+                    } else {
+                        System.exit(0);
+                    }
+                });
+                dialog.show(getChildFragmentManager(), PrivacyDialog.class.getName());
+
+            } else {
+                startMainPageIfNotNeedGuide();
+            }
+        });
+
+        viewModel.getPrivacy(this);
+    }
+
+    public static boolean isNeedShow(Context context, List<EntryTerm> serverTerms) {
+        if(null==serverTerms||serverTerms.size()<=0){
+            return true;
+        }
+        for (EntryTerm entryTerm : serverTerms) {
+            if (entryTerm!=null) {
+                String versionKey = "privacy_"+entryTerm.getEntryTermsId();
+                int cacheVersion = PreferenceUtil.getInt(context,versionKey,-1);
+                if(entryTerm.getVersionNo()!=cacheVersion){
+                    PreferenceUtil.clearStartWithSpecificKey(context,"privacy_");
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static void savePrivacyVersion(Context context ,List<EntryTerm> serverTerms) {
+        for (EntryTerm entryTerm : serverTerms) {
+            if (entryTerm!=null) {
+                String versionKey = "privacy_"+entryTerm.getEntryTermsId();
+                PreferenceUtil.putInt(context ,versionKey,entryTerm.getVersionNo());
+            }
+        }
+    }
+
+
     public interface LaunchOnClickListener {
         public void launchOnClick();
     }
-
 }

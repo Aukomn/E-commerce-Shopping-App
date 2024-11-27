@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.youth.banner.Banner
+        android:id="@+id/banner"
+        android:layout_width="match_parent"
+        android:layout_height="375dp"
+        app:delay_time="5000"
+        app:is_auto_loop="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_product_info"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_ffffff_r12"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/banner">
+
+        <ImageView
+            android:id="@+id/iv_goods_good_flag"
+            android:layout_width="55dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="6dp"
+            android:contentDescription="@string/app_name"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/tv_goods_price"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tv_goods_price" />
+
+        <TextView
+            android:id="@+id/tv_goods_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="4dp"
+            android:letterSpacing="-0.08"
+            android:textColor="#ED220B"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/iv_goods_good_flag"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_goneMarginStart="12dp" />
+
+        <TextView
+            android:id="@+id/tv_goods_unit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:textColor="#AFB4B6"
+            android:textSize="12sp"
+            android:visibility="gone"
+            app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_price"
+            app:layout_constraintStart_toEndOf="@id/tv_goods_price" />
+
+        <TextView
+            android:id="@+id/tv_goods_limit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="限购5件"
+            android:textColor="#888E91"
+            android:textSize="12sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_unit"
+            app:layout_constraintStart_toEndOf="@id/tv_goods_unit" />
+
+        <ImageView
+            android:id="@+id/iv_goods_limit_flag"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="2dp"
+            android:layout_marginTop="1.8dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_goods_detail_info_9"
+            app:layout_constraintBottom_toBottomOf="@id/tv_goods_limit"
+            app:layout_constraintStart_toEndOf="@id/tv_goods_limit"
+            app:layout_constraintTop_toTopOf="@id/tv_goods_limit" />
+
+        <LinearLayout
+            android:id="@+id/ll_coupon_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_goods_price" />
+
+        <TextView
+            android:id="@+id/tv_goods_look"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="去看看"
+            android:textColor="#ED220B"
+            android:textSize="13sp"
+            app:layout_constraintBottom_toBottomOf="@id/ll_coupon_layout"
+            app:layout_constraintEnd_toStartOf="@id/iv_goods_look"
+            app:layout_constraintTop_toTopOf="@id/ll_coupon_layout" />
+
+        <ImageView
+            android:id="@+id/iv_goods_look"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginTop="1.8dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_goods_detail_arrow_red"
+            app:layout_constraintBottom_toBottomOf="@id/tv_goods_look"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tv_goods_look" />
+
+        <ImageView
+            android:id="@+id/tv_goods_name_flag"
+            android:layout_width="28dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="12dp"
+            android:contentDescription="@string/app_name"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/tv_goods_name"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tv_goods_name" />
+
+        <TextView
+            android:id="@+id/tv_goods_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="12dp"
+            android:textColor="#111314"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@id/tv_goods_desc"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tv_goods_name_flag"
+            app:layout_constraintTop_toBottomOf="@id/ll_coupon_layout"
+            app:layout_goneMarginBottom="12dp"
+            app:layout_goneMarginStart="12dp" />
+
+        <TextView
+            android:id="@+id/tv_goods_desc"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="12dp"
+            android:textColor="#888E91"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_goods_name" />
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/group_goods_limit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:constraint_referenced_ids="tv_goods_limit,iv_goods_limit_flag" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_performance_info"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_ffffff_r12"
+        android:paddingBottom="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cl_product_info">
+
+        <TextView
+            android:id="@+id/tv_goods_address_tips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="12dp"
+            android:text="配送"
+            android:textColor="#888E91"
+            android:textSize="13sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_goods_address"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="印力中心3号楼"
+            android:textColor="#111314"
+            android:textSize="13sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_address_tips"
+            app:layout_constraintStart_toEndOf="@id/tv_goods_address_tips" />
+
+        <TextView
+            android:id="@+id/tv_goods_time_tips"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="12dp"
+            android:text="预计最快今天15:15-16:15 送达，具体以您在结算页选择的配送时间而定"
+            android:textColor="#111314"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tv_goods_address_tips"
+            app:layout_constraintTop_toBottomOf="@id/tv_goods_address_tips" />
+
+
+        <TextView
+            android:id="@+id/tv_goods_safe_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="12dp"
+            android:text="保障"
+            android:textColor="#888E91"
+            android:textSize="13sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_goods_time_tips" />
+
+        <TextView
+            android:id="@+id/tv_goods_safe_tips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="不支持7天无理由退货"
+            android:textColor="#111314"
+            android:textSize="13sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_safe_title"
+            app:layout_constraintStart_toEndOf="@id/tv_goods_safe_title" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

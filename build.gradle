@@ -26,6 +26,11 @@ allprojects {
     String storageUrl = System.env.FLUTTER_STORAGE_BASE_URL ?: "https://storage.googleapis.com"
 
     repositories {
+        maven {
+            url '../../hyper-app-repo1.2'
+            //本地有扫码购代码使用下面的url, 注意扫码购根目录要和本工程根目录平级
+//            url '../../hyper-app-scango/build/host/outputs/repo'
+        }
         maven { url 'https://dl.google.com/dl/android/maven2/' }
         google()
         maven { url 'https://maven.aliyun.com/repository/public/' }
@@ -38,11 +43,6 @@ allprojects {
         maven {
             allowInsecureProtocol = true
             url 'http://developer.huawei.com/repo/'
-        }
-        maven {
-//            url '../../hyper-app-repo'
-            //本地有扫码购代码使用下面的url, 注意扫码购根目录要和本工程根目录平级
-            url '../../hyper-app-scango/build/host/outputs/repo'
         }
         maven {
             url "$storageUrl/download.flutter.io"

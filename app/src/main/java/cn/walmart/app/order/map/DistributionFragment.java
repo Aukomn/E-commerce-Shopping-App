@@ -1,6 +1,8 @@
 package cn.walmart.app.order.map;
 
 import android.Manifest;
+import android.content.ClipData;
+import android.content.Context;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -10,14 +12,16 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.amap.api.maps2d.AMap;
@@ -37,15 +41,22 @@ import com.amap.api.services.route.RouteSearch;
 import com.amap.api.services.route.WalkRouteResult;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.google.gson.Gson;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.greenrobot.eventbus.EventBus;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.baseadapter.BaseRVAdapter;
+import cn.walmart.app.baseadapter.BaseViewHolder;
+import cn.walmart.app.event.OrderButtonEvent;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DateUtil;
@@ -54,7 +65,6 @@ import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -74,8 +84,8 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
     MapView mapView;
     @BindView(R.id.rv_logistics_track)
     RecyclerView rv_logistics_track;
-    @BindView(R.id.transporter_info)
-    CardView transporter_info;
+    @BindView(R.id.rl_shop_info)
+    RelativeLayout rl_shop_info;
     @BindView(R.id.tv_name)
     TextView tv_name;
     @BindView(R.id.tv_phone)
@@ -94,7 +104,14 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
 
     //是否是平台专送
     boolean platformDelivery;
-
+    @BindView(R.id._tv_kuaidiGS)
+    TextView _tv_kuaidiGS;
+    @BindView(R.id.tv_order_code)
+    TextView tv_order_code;
+    @BindView(R.id.tv_order_code_copy)
+    TextView tv_order_code_copy;
+    private List<DeliveryPSListtBean.DataDTO.LogisticsStatusLogsDTO> logisticsStatusLogsDTOS=new ArrayList<>();
+    private  TransportDataBean resultData;
 
     public static DistributionFragment newInstance(String orderId) {
         DistributionFragment fragment = new DistributionFragment();
@@ -127,7 +144,7 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
         return new LatLngBounds(southwestLatLng, northeastLatLng);
     }
 
-    @OnClick({R.id.ll_call_qs, R.id.iv_goback,R.id.ll_call_sj})
+    @OnClick({R.id.ll_call_qs, R.id.iv_goback,R.id.ll_call_sj,R.id.tv_order_code_copy})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.ll_call_qs:
@@ -139,10 +156,20 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
             case R.id.iv_goback:
                 pop();
                 break;
+            case R.id.tv_order_code_copy:
+                try {
+                    android.content.ClipboardManager cmb = (android.content.ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
+                    ClipData mClipData = ClipData.newPlainText("Label", tv_order_code.getText().toString());
+                    cmb.setPrimaryClip(mClipData);
+                    showToast("已复制到剪切板");
+                } catch (Exception e) {
+
+                }
+
+                break;
 
         }
     }
-
     private void doContractService(String tel) {
         if (TextUtils.isEmpty(tel)) {
             showToast("未发现骑手联系方式");
@@ -177,7 +204,7 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
     protected int getLayoutId() {
         return R.layout.fragment_order_map;
     }
-
+    private  BaseRVAdapter baseRVAdapter;
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
@@ -186,17 +213,118 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
         aMap.setMapType(AMap.MAP_TYPE_NORMAL);
 
         mAdapter = new LogisticsStateAdapter(list);
-        getTransportType();
-        rv_logistics_track.setAdapter(mAdapter);
+//        getTransportType();
+//        rv_logistics_track.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
+//        rv_logistics_track.setAdapter(mAdapter);
 
-        //设置覆盖物
+        baseRVAdapter=new BaseRVAdapter(getActivity(),logisticsStatusLogsDTOS) {
+            @Override
+            public int getLayoutId(int viewType) {
+                return R.layout.home_logistics_track_list_item;
+            }
 
+            @Override
+            public void onBind(BaseViewHolder holder, int position) {
+                LinearLayout user_info=holder.getView(R.id.user_info);
+                TextView tv_name_phone_desc=holder.getTextView(R.id.tv_name_phone_desc);
+                if(position==0){
+                    holder.getView(R.id.view_lineLeft).setVisibility(View.INVISIBLE);
+                    if(resultData!=null&&resultData.data!=null&&!TextUtils.isEmpty(resultData.data.courierName)){
+                        if(!TextUtils.isEmpty(resultData.data.courierName)){
+                            user_info.setVisibility(View.VISIBLE);
+                            tv_name_phone_desc.setText(""+resultData.data.courierName);
+                        }else {
+                            user_info.setVisibility(View.GONE);
+                        }
+                    }else {
+                        user_info.setVisibility(View.GONE);
+                    }
+                }else {
+                    user_info.setVisibility(View.GONE);
+                    holder.getView(R.id.view_lineLeft).setVisibility(View.VISIBLE);
+                }
+                if(position==logisticsStatusLogsDTOS.size()-1){
+                    holder.getView(R.id.ly_bottom_line).setVisibility(View.INVISIBLE);
+                }else {
+                    holder.getView(R.id.ly_bottom_line).setVisibility(View.VISIBLE);
+                }
+                user_info.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+//                        doContractService(qsPhone);
+                    }
+                });
+                TextView tv_stateText=holder.getTextView(R.id.tv_stateText);
+                TextView tv_state_desc=holder.getTextView(R.id.tv_state_desc);
+                TextView tv_date_time=holder.getTextView(R.id.tv_date_time);
+                tv_stateText.setText(""+logisticsStatusLogsDTOS.get(position).statusName);
+                tv_date_time.setText(""+logisticsStatusLogsDTOS.get(position).opeTime);
+
+            }
+
+        };
+        rv_logistics_track.setAdapter(baseRVAdapter);
+//        getetLogisticInfoType();
+        getNewDataList(orderId);
+    }
+
+    private void getetLogisticInfoType() {
+        HashMap<String, Object> map = new HashMap<>();
+        map.put("orderCode", orderId);
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .transportGetType(map)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribe(result -> {
+                    hideLoading();
+                    Log.d("====骑手信息==",""+result.data);
+                    if (result != null && result.code.equals("0")) {
+                        resultData=result;
+                        getNewDataList(orderId);
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    showToast(throwable.getMessage());
+                });
+    }
+    private void getNewDataList(String orderId) {
+        String data="{\"code\":\"0\",\"message\":\"成功\",\"data\":{\"deliveryProviderInfo\":null,\"orderInfoDelivery\":{\"storeId\":\"9635\",\"orderId\":\"8543223484433240064\",\"externalOrderSequence\":\"241108719621788004\",\"channelId\":\"111\",\"finalizeTime\":\"2024-11-08 22:28:45\",\"goodReceiverName\":\"12121\",\"province\":\"北京市\",\"city\":\"北京市\",\"district\":\"东城区\",\"streetName\":null,\"address\":\"12121\",\"zipcode\":null,\"goodReceiverMobile\":\"15527272122\",\"logisticsType\":10,\"deliveryPackageWeight\":0.39,\"deliveryPackageVolume\":60001.0,\"logisticsSendPrice\":0.0,\"goodsType\":null,\"isQuote\":0,\"questAccount\":0.0,\"deliveryJdPackageWeight\":null,\"deliverySupplierId\":\"8543234844009422848\",\"deliveryBusinessId\":\"16\",\"deliverySheetCompanyName\":\"顺丰速运\",\"getOrderTime\":null,\"deliveryFinishTime\":null,\"recName\":null,\"recMobile\":null,\"expressReceivedRate\":null,\"logisticsCost\":null,\"logisticsStatus\":\"430\",\"logisticsEndStatusRemark\":null,\"logisticeRemark\":null,\"sendTime\":null,\"logisticsUpdateTime\":null,\"logisticeSummaryTime\":null,\"createTime\":\"2024-11-08 22:28:45\",\"updateTime\":\"2024-11-08 22:30:28\",\"boxNumber\":1,\"reservedField1\":null,\"reservedField2\":null,\"senderName\":null,\"senderMobile\":null,\"isAfterSale\":0,\"isPacking\":null,\"isBilling\":0,\"externalSeq\":\"2\",\"userId\":\"2410160000000004\",\"externalReturnId\":null,\"currentCourierName\":null,\"currentCourierTle\":null,\"warehouseCode\":null,\"orderPrice\":null,\"orderQuantity\":null,\"deliveryStartTime\":\"2024-10-30 00:00:00\",\"deliveryEndTime\":\"2024-11-09 00:00:00\",\"changeLogisticsStatus\":null,\"deliveryId\":\"SF3128737995005\",\"adapterDeliveryId\":null,\"secondaryLogisticsStatus\":null,\"secondaryDeliveryBusinessId\":null,\"operationType\":\"hyper\",\"pickUpLocal\":null,\"cancelPushChannel\":0,\"exchangeType\":null,\"requestType\":null,\"pickStoreId\":\"9635\",\"commonType\":null,\"parentDeliverySupplierId\":null,\"logisticsRemark\":null,\"distributionArea\":null,\"thirdDeliveryPackageVolume\":null,\"thirdDeliveryPackageWeight\":null,\"thirdDeliveryFee\":null,\"thirdDeliveryDistance\":null,\"receiverLng\":119.123,\"receiverLat\":23.121,\"planPickupTime\":null,\"distributionBlock\":null,\"secondDistributionBlock\":null,\"secondDistributionBlockDescribe\":null,\"isFragile\":null,\"deliveryDistance\":0.0,\"walkingDeliveryDistance\":null,\"subDeliveryId\":null,\"delayPublishTime\":null,\"sorting\":null,\"planDeliveryTime\":null,\"addTimeliness\":null,\"timelinessTaskNo\":null,\"subDeliveryCompanyName\":null,\"carNumber\":null,\"productCode\":null,\"externalOrderStatus\":null,\"isNeedInstall\":null,\"txDeliveredDetail\":null,\"receiveFinishType\":null,\"receiveFinishLocation\":null,\"receiveFinishImgs\":null,\"receiveFinishImgList\":null,\"hasFrozen\":null,\"usePackage\":null,\"deliveryOperateSource\":null,\"currentCourierTleType\":null,\"forceFinishUpload\":null,\"hubId\":null,\"desensitizedFlag\":false,\"orderChannelTag\":null,\"fulfillOrderNo\":null,\"fulfillRorderNo\":null,\"viaOfc\":null,\"operateTime\":null,\"waybillRouteId\":null},\"logisticsStatusLogs\":[{\"storeId\":\"9635\",\"deliverySupplierId\":\"8543234844009422848\",\"statusBefore\":0,\"status\":210,\"statusName\":\"待抛单\",\"opeTitle\":\"待抛单\",\"opeTime\":\"2024-11-08 22:28:45\",\"courier\":null,\"opeRemark\":null,\"opeName\":null,\"courierTel\":null,\"waybillCode\":null,\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-08 22:28:45\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-08 22:28:45\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"2102024-11-08T22:28:45\"},{\"storeId\":\"9635\",\"deliverySupplierId\":\"8543234844009422848\",\"statusBefore\":210,\"status\":430,\"statusName\":\"妥投\",\"opeTitle\":\"出库\",\"opeTime\":\"2024-11-04 19:05:59\",\"courier\":null,\"opeRemark\":\"出库出库出库出库出库出库出库\",\"opeName\":null,\"courierTel\":null,\"waybillCode\":\"SF3128737995005\",\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-08 22:30:28\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-08 22:30:28\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"4302024-11-08T22:30:28\"},{\"storeId\":\"9635\",\"deliverySupplierId\":\"8543234844009422848\",\"statusBefore\":210,\"status\":230,\"statusName\":\"配送中\",\"opeTitle\":\"出库\",\"opeTime\":\"2024-11-04 19:05:59\",\"courier\":null,\"opeRemark\":\"出库出库出库出库出库出库出库\",\"opeName\":null,\"courierTel\":null,\"waybillCode\":\"SF3128737995005\",\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-08 22:29:04\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-08 22:29:04\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"2302024-11-08T22:29:04\"},{\"storeId\":\"9635\",\"deliverySupplierId\":\"8543234844009422848\",\"statusBefore\":210,\"status\":245,\"statusName\":\"处理中\",\"opeTitle\":\"打包\",\"opeTime\":\"2024-11-04 19:05:59\",\"courier\":null,\"opeRemark\":\"打包\",\"opeName\":null,\"courierTel\":null,\"waybillCode\":\"SF3128737995005\",\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-08 22:28:45\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-08 22:28:45\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"2452024-11-08T22:28:45\"}]},\"success\":true}";
+        DeliveryPSListtBean deliveryPSListtBean=new Gson().fromJson(data,DeliveryPSListtBean.class);
+        logisticsStatusLogsDTOS.clear();
+        logisticsStatusLogsDTOS.addAll(deliveryPSListtBean.data.logisticsStatusLogs);
+        baseRVAdapter.notifyDataSetChanged();
+        HashMap<String, Object> map = new HashMap<>();
+        map.put("orderCode", orderId);
+        map.put("type", "2");
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .deliveryNewSelectList(map)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribe(result -> {
+                    hideLoading();
+                    Log.d("====物流信息==",""+result);
+//                    if (result != null && result.code.equals("0")) {
+////                        _tv_kuaidiGS.setText("快递公司："+result.getData().data.orderInfoDelivery.deliverySheetCompanyName);
+////                        tv_order_code.setText(""+result.getData().data.orderInfoDelivery.);
+//                        logisticsStatusLogsDTOS.clear();
+//                        logisticsStatusLogsDTOS.addAll(result.data.logisticsStatusLogs);
+////                        logisticsStatusLogsDTOS.addAll(deliveryPSListtBean.data.logisticsStatusLogs);
+//                        baseRVAdapter.notifyDataSetChanged();
+//                    } else {
+//                        ToastUtil.alert(getContext(), result.message);
+//                    }
+
+                }, throwable -> {
+                    hideLoading();
+                    Log.d("====物流信息=getMessage=",""+throwable.getMessage());
+
+                    showToast(throwable.getMessage());
+                });
     }
 
     private void getTransportType() {
         HashMap<String, Object> map = new HashMap<>();
         map.put("orderId", orderId);
-
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .transportType(map)
@@ -276,11 +404,11 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                 .subscribe(result -> {
                     hideLoading();
                     if (result.isSuccessful()) {
-                        list.clear();
-                        list.addAll(result.getData());
-//                        Collections.reverse(list);
-                        mAdapter.setNewData(list);
-                        mAdapter.notifyDataSetChanged();
+//                        list.clear();
+//                        list.addAll(result.getData());
+////                        Collections.reverse(list);
+//                        mAdapter.setNewData(list);
+//                        mAdapter.notifyDataSetChanged();
                     } else {
                         ToastUtil.alert(getContext(), result.getMsg());
                     }
@@ -294,17 +422,17 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
 
     private void bindData(DeliverySelectBean bean,String deliveryCompanyId) throws AMapException {
 
-        getDataList(orderId,deliveryCompanyId);
-
+//        getDataList(orderId,deliveryCompanyId);
+        mAdapter.setNewData(list);
+        mAdapter.notifyDataSetChanged();
         if(bean == null){
             return;
         }
-
-        qsPhone = bean.getTransporterPhone();
+        qsPhone  = bean.getTransporterPhone();
         qsName = bean.getTransporterName();
         sjPhone = bean.getContactMobileNo();
         if(!StringUtil.isEmpty(qsPhone)){
-            transporter_info.setVisibility(View.VISIBLE);
+            rl_shop_info.setVisibility(View.VISIBLE);
             tv_name.setText(bean.getTransporterName());
             tv_phone.setText(bean.getTransporterPhone());
         }
@@ -515,7 +643,7 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                 tv_state_desc.setMovementMethod(LinkMovementMethod.getInstance());
             }
 
-            helper.setText(R.id.tv_time, item.getCreateTime())
+            helper.setText(R.id.tv_date_time, item.getCreateTime())
                     .setText(R.id.tv_state, item.getDeliveryType())
                     .setTextColor(R.id.tv_state, textColor)
                     .setVisible(R.id.ly_bottom_line, !isLastItem);

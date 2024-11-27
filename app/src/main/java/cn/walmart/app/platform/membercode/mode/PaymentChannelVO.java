@@ -13,6 +13,7 @@ public class PaymentChannelVO {
     //支付方式
     public static final String TYPE_ALI_PAY = "alipay"; //支付宝
     public static final String TYPE_WE_CHAT = "wxpay"; //微信支付
+    public static final String TYPE_WFT_GIFT_CARD = "WFT_GIFT_CARD"; //沃尔玛购物卡
     public static final String TYPE_UNION_PAY = "wapupacp"; //银联
     public static final String TYPE_CMB_PAY = "143"; //招行一卡通
     public static final String TYPE_ICBC_PAY = "144"; //工行
@@ -22,7 +23,7 @@ public class PaymentChannelVO {
     public static final String TYPE_CZ_YL_YSF = "208"; //充值-银联-云闪付
     public static final String TYPE_DD_YL_ALI_PAY = "203"; //订单-银联-支付宝
     public static final String TYPE_DD_YL_WE_CHAT = "202"; //订单-银联-微信
-    public static final String TYPE_DD_YL_YSF = "WFT_GIFT_CARD"; //订单-银联-云闪付
+    public static final String TYPE_DD_YL_YSF = "UNION_CHINA_PAY_UP"; //订单-银联-云闪付
     public static final String TYPE_KJ_YL_ALI_PAY = "303"; //跨境-银联-支付宝
     public static final String TYPE_KJ_YL_WE_CHAT = "302"; //跨境-银联-微信
     public static final String TYPE_KJ_YL_YSF = "304"; //跨境-银联-云闪付
@@ -118,8 +119,53 @@ public class PaymentChannelVO {
     private String img;
     private long paymentConfigId;
     private int paymentGateway;
-
+    private String payChannel;
     private int platformId;
+
+    private String msgDesc;
+    private String msgUrl;
+    private int wftGiftCardStatus;
+    private double wftGiftCardBalanceTotal;
+
+    public String getMsgDesc() {
+        return msgDesc;
+    }
+
+    public void setMsgDesc(String msgDesc) {
+        this.msgDesc = msgDesc;
+    }
+
+    public String getMsgUrl() {
+        return msgUrl;
+    }
+
+    public void setMsgUrl(String msgUrl) {
+        this.msgUrl = msgUrl;
+    }
+
+    public int getWftGiftCardStatus() {
+        return wftGiftCardStatus;
+    }
+
+    public void setWftGiftCardStatus(int wftGiftCardStatus) {
+        this.wftGiftCardStatus = wftGiftCardStatus;
+    }
+
+    public double getWftGiftCardBalanceTotal() {
+        return wftGiftCardBalanceTotal;
+    }
+
+    public void setWftGiftCardBalanceTotal(double wftGiftCardBalanceTotal) {
+        this.wftGiftCardBalanceTotal = wftGiftCardBalanceTotal;
+    }
+
+    public String getPayChannel() {
+        return payChannel;
+    }
+
+    public void setPayChannel(String payChannel) {
+        this.payChannel = payChannel;
+    }
 
     public void setPlatformId(int platformId) {
         this.platformId = platformId;

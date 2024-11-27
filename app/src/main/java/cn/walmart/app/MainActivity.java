@@ -10,7 +10,13 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.chinapay.mobilepayment.global.ResultInfo;
+import com.chinapay.mobilepayment.utils.Utils;
 import com.tencent.bugly.crashreport.CrashReport;
+
+import org.greenrobot.eventbus.EventBus;
+
+import cn.jpush.android.api.JPushInterface;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
@@ -18,13 +24,9 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.launcher.LauncherFragment;
-import cn.walmart.app.launcher.PrivacyPolicyFragment;
+import cn.walmart.app.launcher.PrivacyEmptyFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
-
-import org.greenrobot.eventbus.EventBus;
-
-import cn.jpush.android.api.JPushInterface;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**
@@ -34,7 +36,6 @@ import me.yokeyword.fragmentation.ISupportFragment;
  * @description : 项目单Activity架构容器
  */
 public class MainActivity extends BaseActivity {
-
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         setTheme(R.style.splashTheme_content);
@@ -53,7 +54,7 @@ public class MainActivity extends BaseActivity {
         if (CacheUtil.loadPrefsBoolean(this, Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
             loadRootFragment(R.id.ly_container, new LauncherFragment());
         } else {
-            loadRootFragment(R.id.ly_container, new PrivacyPolicyFragment());
+            loadRootFragment(R.id.ly_container, new PrivacyEmptyFragment());
         }
 //        loadRootFragment(R.id.ly_container, new LauncherFragment());
         /*String registrationID = JPushInterface.getRegistrationID(this);
@@ -61,7 +62,7 @@ public class MainActivity extends BaseActivity {
         JPushInterface.setBadgeNumber(this, 0);
         // 只有在测试环境才打开bugly
         if (BuildConfig.DEBUG) {
-            CrashReport.initCrashReport(this, "57e74a863a", true);
+            CrashReport.initCrashReport(this, "2fcd91acd3", true);
         }
     }
 
@@ -71,6 +72,7 @@ public class MainActivity extends BaseActivity {
 //        super.onSaveInstanceState(outState);
         // https://blog.csdn.net/sex_34/article/details/50821765
         // 防止 Activity 回收，导致fragment getContext() == null 问题
+        super.onSaveInstanceState(outState);
     }
 
     @Override
@@ -137,4 +139,20 @@ public class MainActivity extends BaseActivity {
             EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_CANCEL));
         }
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        //云闪付结果
+        ResultInfo resultInfo = Utils.getResultInfo();
+        if(resultInfo != null){
+            String respCode = resultInfo.getRespCode();//0000成功，其他失败
+            if ("0000".equals(respCode)) {
+                EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_SUCCESS));
+            } else {
+                EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_FAIL));
+            }
+        }
+    }
+
 }

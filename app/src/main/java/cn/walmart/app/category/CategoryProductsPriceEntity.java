@@ -3,7 +3,6 @@ package cn.walmart.app.category;
 import java.io.Serializable;
 import java.util.List;
 
-
 public class CategoryProductsPriceEntity implements Serializable {
 
     public Long merchantId;
@@ -11,21 +10,22 @@ public class CategoryProductsPriceEntity implements Serializable {
     public Long mpId;
     public Long skuId;
     public Double salePriceWithTax;
-    public Object salePriceWithoutTax;
+    public Double salePriceWithoutTax;
     public Double marketPrice;
-    public Object hermesPrice;
-    public Object memberPrice;
-    public Object hermesId;
-    public Object hermesType;
-    public Object hermesSubType;
-    public Object hermesPriceTag;
+    public Double hermesPrice;
+    public Double memberPrice;
+    public Long hermesId;
+    public Integer hermesType;
+    public Integer hermesSubType;
+
+    public String hermesPriceTag;
     public Double stockNum;
-    public Object hermesStockNum;
-    public Object hermesTotalStockNum;
+    public Double hermesStockNum;
+    public Double hermesTotalStockNum;
     public Object limitRule;
     public Object memberLimitAvailableQuantity;
-    public Object singleTagList;
-    public Object optionTagList;
+    public Tags singleTagList;
+    public Tags optionTagList;
     public Object serialProductVO;
     public Integer type;
     public Boolean canAddCart;
@@ -38,4 +38,16 @@ public class CategoryProductsPriceEntity implements Serializable {
     public Object totalExchangedNum;
     public Object presell;
     public Double livePrice;
+
+    public static class Tags {
+        public List<TagItem> items;
+    }
+
+    public static class TagItem {
+        public int id;
+        public String tagName;
+        public String tagDesc;
+        public int subTypeSort;
+        public int subType;
+    }
 }

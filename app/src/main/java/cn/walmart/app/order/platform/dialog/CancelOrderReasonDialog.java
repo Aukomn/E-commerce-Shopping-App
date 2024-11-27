@@ -2,6 +2,7 @@ package cn.walmart.app.order.platform.dialog;
 
 import android.app.Dialog;
 import android.content.Context;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -39,9 +40,12 @@ public class CancelOrderReasonDialog extends Dialog {
         }
         binding.btnClose.setOnClickListener(view -> dismiss());
         CancelOrderReasonAdapter mAdapter = new CancelOrderReasonAdapter();
-        binding.recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-        binding.recyclerView.setAdapter(mAdapter);
+//        binding.recyclerView.setLayoutManager(new LinearLayoutManager(context));
+        binding.recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
         mAdapter.setNewData(list);
+
+        binding.recyclerView.setAdapter(mAdapter);
+        mAdapter.notifyDataSetChanged();
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, position) -> {
             for (int i = 0; i < mAdapter.getData().size(); i++) {
                 mAdapter.getData().get(i).isCheck = i == position;

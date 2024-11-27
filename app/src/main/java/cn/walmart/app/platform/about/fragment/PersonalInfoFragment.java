@@ -106,7 +106,8 @@ public class PersonalInfoFragment extends BaseFragment {
     private void initInfo() {
         try {
             final String headPicUrl = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.headPicUrl", "");
-            Glide.with(_mActivity).load(headPicUrl).apply(GlideUtils.circleCrop(4)).into(avatar);
+//            Glide.with(_mActivity).load(headPicUrl).apply(GlideUtils.circleCrop(4)).into(avatar);//由于远端图片太丑了，暂时注释使用本地图片
+            Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).into(avatar);
         } catch (NullPointerException e) {
             e.printStackTrace();
         }

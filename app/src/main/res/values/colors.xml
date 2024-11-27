@@ -142,6 +142,7 @@
     <color name="color_00b14f">#00B14F</color>
     <color name="color_bfbfbf">#BFBFBF</color>
     <color name="color_fac7b5">#FAC7B5</color>
+    <color name="color_014680">#014680</color>
 
     <color name="mainGray">#F2F6F7</color>
     <color name="main_40">#40ACD6</color>
@@ -157,7 +158,7 @@
     <color name="gray_f8">#F8F8F8</color>
     <color name="mainColor">#6BC8EC</color>
     <color name="light_main">#94D9F4</color>
-    <color name="line">#E5E5E5</color>
+    <color name="line">#F3F5F6</color>
 
     <color name="dividing_line">#88b0b0b0</color>
     <color name="color_FE5A75">#FE5A75</color>
@@ -201,11 +202,19 @@
     <color name="color_afb4b6">#AFB4B6</color>
     <color name="color_e3e5e6">#E3E5E6</color>
     <color name="color_5c6163">#5C6163</color>
-
+    <color name="color_7f0071dc">#7F0071DC</color>
+    <color name="color_54b92a">#54B92A</color>
+    <color name="color_7f54b92a">#7F54B92A</color>
+    <color name="color_8e360d">#8E360D</color>
+    <color name="color_7f8e360d">#7F8E360D</color>
+    <color name="color_f16e0d">#F16E0D</color>
+    <color name="color_7ff16e0d">#7FF16E0D</color>
+    <color name="color_6a00b4">#6A00B4</color>
+    <color name="color_7f6a00b4">#7F6A00B4</color>
 
 
     <!-- 主题色 默认绿色 -->
-<!--    <color name="sobot_color">@color/card_red_color</color>-->
+    <!--    <color name="sobot_color">@color/card_red_color</color>-->
 
     <!-- 头部开始 -->
     <!-- 头部背景 -->

@@ -10,8 +10,9 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center"
+        android:visibility="gone"
         android:orientation="horizontal"
-        tools:visibility="visible">
+        tools:visibility="gone">
 
         <!--<ProgressBar
             android:id="@+id/loading_progress"

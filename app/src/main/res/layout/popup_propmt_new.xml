@@ -46,7 +46,7 @@
         <TextView
             android:layout_marginHorizontal="@dimen/dp_16"
             android:layout_marginTop="@dimen/dp_12"
-            android:textStyle="bold"
+            android:textStyle="normal"
             android:id="@+id/tv_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -95,6 +95,7 @@
                 android:textColor="@color/white"
                 android:textSize="@dimen/sp_16"
                 android:visibility="gone"
+                android:textStyle="bold"
                 tools:text="确定"
                 tools:visibility="visible" />
         </LinearLayout>

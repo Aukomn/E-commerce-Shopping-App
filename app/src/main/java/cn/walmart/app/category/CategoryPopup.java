@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.PopupWindow;
 
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 
 import com.blankj.utilcode.util.KeyboardUtils;
@@ -15,13 +16,14 @@ import com.google.android.flexbox.FlexDirection;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import com.google.android.flexbox.JustifyContent;
+
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.PopupAllPrimaryCategoryBinding;
 import cn.walmart.app.databinding.PopupFilterBinding;
 import cn.walmart.app.databinding.PopupPriceSortBinding;
-
-import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
 
 
 public class CategoryPopup {
@@ -37,6 +39,7 @@ public class CategoryPopup {
         binding.btnPackUp.setOnClickListener(v -> popupWindow.dismiss());
         PrimaryCategoryAdapter adapter = new PrimaryCategoryAdapter();
         binding.recyclerView.setLayoutManager(new GridLayoutManager(context, 5));
+        binding.recyclerView.setItemAnimator(null);
         binding.recyclerView.setAdapter(adapter);
         adapter.setNewData(data);
         adapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
@@ -48,9 +51,7 @@ public class CategoryPopup {
             popupWindow.dismiss();
 
         });
-
     }
-
 
     public static void showAllThreeCategory(Context context, View view, List<SecondaryCategoryEntity> data, ThreeCategoryCallback callback) {
         PopupAllPrimaryCategoryBinding binding = PopupAllPrimaryCategoryBinding.inflate(LayoutInflater.from(context));
@@ -61,14 +62,16 @@ public class CategoryPopup {
         popupWindow.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT);
         popupWindow.showAsDropDown(view);
 
+        binding.contentCl.setBackground(ContextCompat.getDrawable(context, R.drawable.bg_ffffff_bottom_r12));
         binding.btnPackUp.setOnClickListener(view1 -> popupWindow.dismiss());
-        ThreeCategoryAdapter adapter = new ThreeCategoryAdapter();
+        ThreeCategoryPopupAdapter adapter = new ThreeCategoryPopupAdapter();
         FlexboxLayoutManager flexboxLayoutManager = new FlexboxLayoutManager(context);
         flexboxLayoutManager.setFlexWrap(FlexWrap.WRAP);
         flexboxLayoutManager.setFlexDirection(FlexDirection.ROW);
         flexboxLayoutManager.setAlignItems(AlignItems.STRETCH);
         flexboxLayoutManager.setJustifyContent(JustifyContent.FLEX_START);
         binding.recyclerView.setLayoutManager(flexboxLayoutManager);
+        binding.recyclerView.setItemAnimator(null);
         binding.recyclerView.setAdapter(adapter);
         adapter.setNewData(data);
         adapter.setOnItemClickListener((baseQuickAdapter, view1, i) -> {
@@ -86,11 +89,11 @@ public class CategoryPopup {
         popupWindow.setWidth(view.getWidth());
         popupWindow.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT);
         popupWindow.showAsDropDown(view);
-        AtomicInteger type = new AtomicInteger(SortType.ASC);
+        AtomicInteger type = new AtomicInteger(SortType.DEFAULT);
         binding.radioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
             if (checkedId == R.id.btn_high_to_low) {
                 type.set(SortType.DEC);
-            } else {
+            } else if (checkedId == R.id.btn_low_to_high) {
                 type.set(SortType.ASC);
             }
         });
@@ -125,6 +128,7 @@ public class CategoryPopup {
         popupWindow.setHeight(ViewGroup.LayoutParams.WRAP_CONTENT);
         popupWindow.showAsDropDown(view);
         binding.recyclerView.setLayoutManager(new GridLayoutManager(context, 3));
+        binding.recyclerView.setItemAnimator(null);
         FilterAdapter adapter = new FilterAdapter();
         binding.recyclerView.setAdapter(adapter);
         adapter.addData(data);
@@ -149,6 +153,10 @@ public class CategoryPopup {
 
         binding.btnDone.setOnClickListener(v -> {
             callback.callback(adapter.getItem(mPosition.get()), mPosition.get());
+            popupWindow.dismiss();
+        });
+
+        binding.grayCover.setOnClickListener(v -> {
             popupWindow.dismiss();
         });
 

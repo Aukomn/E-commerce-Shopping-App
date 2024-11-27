@@ -59,7 +59,8 @@ public class TemplateVariableBean {
     private String title;
     //private CouponTitleColorBean titleColor;
     private ImmediatelyColorBean immediatelyColor;
-    private CouponColorBean couponColor;
+    //private CouponColorBean couponColor;
+    private String couponColor;
     private String linkTitle;
     private Link link;
     private String icon;
@@ -111,6 +112,87 @@ public class TemplateVariableBean {
     private String rightIcon;
     private List<LeftIcon> leftIcon;
     private String backgroundColor;
+    private int row;
+    private int column;
+    private boolean showAtom;
+    private boolean showPageHeader;
+    private String bgImg;
+    private String pageMargin;
+    private String marginBottom;
+    private String marginTop;
+    private int bgStyle;// 背景样式 1是背景色 2是背景图
+
+    public int getBgStyle() {
+        return bgStyle;
+    }
+
+    public void setBgStyle(int bgStyle) {
+        this.bgStyle = bgStyle;
+    }
+
+    public boolean isShowPageHeader() {
+        return showPageHeader;
+    }
+
+    public void setShowPageHeader(boolean showPageHeader) {
+        this.showPageHeader = showPageHeader;
+    }
+
+    public String getBgImg() {
+        return bgImg;
+    }
+
+    public void setBgImg(String bgImg) {
+        this.bgImg = bgImg;
+    }
+
+    public String getPageMargin() {
+        return pageMargin;
+    }
+
+    public void setPageMargin(String pageMargin) {
+        this.pageMargin = pageMargin;
+    }
+
+    public String getMarginBottom() {
+        return marginBottom;
+    }
+
+    public void setMarginBottom(String marginBottom) {
+        this.marginBottom = marginBottom;
+    }
+
+    public String getMarginTop() {
+        return marginTop;
+    }
+
+    public void setMarginTop(String marginTop) {
+        this.marginTop = marginTop;
+    }
+
+    public int getRow() {
+        return row;
+    }
+
+    public void setRow(int row) {
+        this.row = row;
+    }
+
+    public int getColumn() {
+        return column;
+    }
+
+    public void setColumn(int column) {
+        this.column = column;
+    }
+
+    public boolean isShowAtom() {
+        return showAtom;
+    }
+
+    public void setShowAtom(boolean showAtom) {
+        this.showAtom = showAtom;
+    }
 
     public void setRightIcon(String  rightIcon) {
         this.rightIcon = rightIcon;
@@ -476,11 +558,12 @@ public class TemplateVariableBean {
         return immediatelyColor;
     }
 
-    public void setCouponColor(CouponColorBean couponColor) {
-        this.couponColor = couponColor;
-    }
-    public CouponColorBean getCouponColor() {
+    public String getCouponColor() {
         return couponColor;
+    }
+
+    public void setCouponColor(String couponColor) {
+        this.couponColor = couponColor;
     }
 
     public void setLinkTitle(String linkTitle) {

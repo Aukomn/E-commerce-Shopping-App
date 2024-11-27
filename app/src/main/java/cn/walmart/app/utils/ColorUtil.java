@@ -1,10 +1,15 @@
 package cn.walmart.app.utils;
 
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * 颜色工具类
@@ -131,6 +136,52 @@ public class ColorUtil {
         }
 
         return defaultColor;
+    }
+
+    /**
+     * 解析CSS样式的线性渐变数据
+     * @param cssGradient
+     * @return
+     */
+    public static Drawable parseLinearGradient(String cssGradient) {
+        Pattern pattern = Pattern.compile("linear-gradient\\((\\d+)deg, (#[A-Fa-f0-9]{6}) (\\d+%)?, (#[A-Fa-f0-9]{6}) (\\d+%)?\\)");
+        Matcher matcher = pattern.matcher(cssGradient);
+
+        if (matcher.find()) {
+            String angle = matcher.group(1);
+            String startColor = matcher.group(2);
+            String startPercent = matcher.group(3);
+            String endColor = matcher.group(4);
+            String endPercent = matcher.group(5);
+
+            GradientDrawable gradientDrawable = new GradientDrawable();
+
+            int[] colors = {Color.parseColor(startColor), Color.parseColor(endColor)};
+            gradientDrawable.setColors(colors);
+
+            int angleInt = Integer.parseInt(angle);
+            switch (angleInt) {
+                case 0:
+                    gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
+                    break;
+                case 90:
+                    gradientDrawable.setOrientation(GradientDrawable.Orientation.BOTTOM_TOP);
+                    break;
+                case 180:
+                    gradientDrawable.setOrientation(GradientDrawable.Orientation.RIGHT_LEFT);
+                    break;
+                case 270:
+                    gradientDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
+                    break;
+                default:
+                    gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
+                    break;
+            }
+
+            return gradientDrawable;
+        }
+
+        return null;
     }
 
 }

@@ -3,11 +3,12 @@ package cn.walmart.app.category;
 import android.text.TextUtils;
 import android.util.ArrayMap;
 
-import cn.walmart.app.bean.model.ShareInfo;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
 
 public class CategoryProductReq {
     private String keyword;
@@ -15,12 +16,12 @@ public class CategoryProductReq {
     private String priceRange;// 价格区间 50,100 代表价格区间50元到100元
     private int searchRequestType = 4; //搜索底部推荐 0;首页瀑布流 2;搜索3;分类页为您推荐4;分类页排序 5;商详页推荐 6;购物车瀑布流7;适用商品页推荐8;有效商品过滤9
     // private int sortType = 13; // 排序方式 “10”,”综合”,”12”, “最新发布”, “13”,”价格从低到高”,”14”, “价格从高到低”,”15”, “销量从高到低”,”16”, “评分从高到低”,”17”,”评论数量从高到低”,”23”,”积分价格从低到高”,”24”, “积分价格从高到低”
-    private int sortBy = SortType.ASC; // 排序 0升序1降序
+    private Integer sortBy; // 排序 0升序1降序
     private List<String> firstFrontCateIds = new ArrayList<>(); //一级类目id 23,321
     private List<String> secondFrontCateIds = new ArrayList<>(); //二级类目id  321
     private List<String> thirdFrontCateIds = new ArrayList<>();//三级前台类目集合  eg:12113,32111
     private String positioner;//店铺配送方式集合 2410170000000004-1,2410170000000004-2  店铺id+ 配送方式
-    private String field = FieldType.PRICE;
+    private String field = null;
     private String sequenceId;
     private int pageNum = 1;
     private int pageSize = 10;
@@ -29,6 +30,10 @@ public class CategoryProductReq {
 
     public void setDeliveryCode(int deliveryCode) {
         this.deliveryCode = deliveryCode;
+    }
+
+    public int getDeliveryCode() {
+        return deliveryCode;
     }
 
     public void setNavCategoryIds(long navCategoryIds) {
@@ -52,8 +57,16 @@ public class CategoryProductReq {
         this.field = field;
     }
 
-    public void setSortBy(@SortType int sortBy) {
+    public String getField() {
+        return field;
+    }
+
+    public void setSortBy(@SortType Integer sortBy) {
         this.sortBy = sortBy;
+    }
+
+    public Integer getSortBy() {
+        return sortBy;
     }
 
     public void setSearchRequestType(int searchRequestType) {
@@ -108,7 +121,7 @@ public class CategoryProductReq {
     }
 
     public Map<String, Object> getSearchParams() {
-        Map<String, Object> params = createMap2();
+        Map<String, Object> params = createMapSearch();
         params.put("keyword", keyword);
         params.put("searchRequestType", 3);
         params.put("is_point_mp", 0);
@@ -131,6 +144,7 @@ public class CategoryProductReq {
         params.put("areaCode", ShareInfo.getInstance().getAreaCode());
         params.put("historyType", 0);
         params.put("preview", 1);
+        params.put("keyword", keyword);
 //        params.put("field", field);
 //        params.put("sortBy", sortBy);
 
@@ -187,7 +201,7 @@ public class CategoryProductReq {
         return params;
     }
 
-    private Map<String, Object> createMap2() {
+    private Map<String, Object> createMapSearch() {
         Map<String, Object> params = new ArrayMap<>();
         params.put("pageNum", pageNum);
         params.put("pageSize", pageSize);
@@ -201,14 +215,24 @@ public class CategoryProductReq {
         params.put("areaCode", ShareInfo.getInstance().getAreaCode());
         params.put("historyType", 0);
         params.put("preview", 1);
-        params.put("field", field);
-        params.put("sortBy", sortBy);
+        if (field != null) {
+            params.put("field", field);
+        }
+        if (sortBy != null) {
+            params.put("sortBy", sortBy);
+        }
 
 //        String positioner = ShareInfo.getInstance().getPositioner();
-//        positioner = positioner + "-" + deliveryCode;
-        if (!TextUtils.isEmpty(positioner)) {
+        List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();
+        if (stores != null && !stores.isEmpty()) {
+            //替换deliverCode方式
+//            positioner = replaceDeliverCode(positioner, deliveryCode);
+            //筛选deliverCode方式
+//            positioner = searchDeliverCode(positioner, deliveryCode);
+            //筛选deliverCode方式
+            positioner = searchDeliverCode(stores, deliveryCode);
             params.put("positioner", positioner);
-        } else { //test
+        } else {
             params.put("positioner", ShareInfo.getInstance().getPositioner());
         }
         if (!TextUtils.isEmpty(priceRange)) {
@@ -218,6 +242,72 @@ public class CategoryProductReq {
             params.put("sequenceId", sequenceId);
         }
         return params;
+    }
+
+    private String searchDeliverCode(List<StoreIdTypeBean> stores, int deliveryCode) {
+        StringBuilder stringBuilder = new StringBuilder();
+        boolean isFirst = true;
+        for (StoreIdTypeBean store : stores) {
+            if (deliveryCode == 0) {
+                if (!isFirst) {
+                    stringBuilder.append(",");
+                }
+                stringBuilder.append(store.getStoreId());
+                stringBuilder.append("-");
+                stringBuilder.append(store.getDeliveryType());
+                stringBuilder.append("-");
+                stringBuilder.append(store.getStoreDistance());
+                isFirst = false;
+            } else {
+                if (store.getDeliveryType() == deliveryCode) {
+                    if (!isFirst) {
+                        stringBuilder.append(",");
+                    }
+                    stringBuilder.append(store.getStoreId());
+                    stringBuilder.append("-");
+                    stringBuilder.append(store.getDeliveryType());
+                    stringBuilder.append("-");
+                    stringBuilder.append(store.getStoreDistance());
+                    isFirst = false;
+                }
+            }
+        }
+        return stringBuilder.toString();
+    }
+
+    private String searchDeliverCode(String positioner, int deliveryCode) {
+        String[] parts = positioner.split(",");
+        if (deliveryCode == 0) {
+            return positioner;
+        } else {
+            StringBuilder stringBuilder = new StringBuilder();
+            for (String part : parts) {
+                if (part.contains("-" + deliveryCode + "-")) {
+                    stringBuilder.append(part);
+                    stringBuilder.append(",");
+                }
+            }
+            return stringBuilder.toString();
+        }
+    }
+
+    private String replaceDeliverCode(String positioner, int deliveryCode) {
+        String[] parts = positioner.split(",");
+        StringBuilder stringBuilder = new StringBuilder();
+        for (int i = 0; i < parts.length; i++) {
+            String part = parts[i];
+            int start = part.indexOf('-');
+            int end = part.lastIndexOf('-');
+            if (start != -1 && end != -1) {
+                if (i > 0) {
+                    stringBuilder.append(",");
+                }
+                stringBuilder.append(part.substring(0, start));
+                stringBuilder.append("-").append(deliveryCode).append("-");
+                stringBuilder.append(part.substring(end + 1));
+            }
+        }
+        return stringBuilder.toString();
     }
 
 

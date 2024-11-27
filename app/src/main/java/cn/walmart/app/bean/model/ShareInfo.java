@@ -3,14 +3,16 @@ package cn.walmart.app.bean.model;
 import android.text.TextUtils;
 
 import com.amap.api.maps2d.model.LatLng;
+
 import cn.walmart.app.address.bean.AutoAddressBean;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
-import cn.walmart.app.location.AddressInfo;
+import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.platform.cate.bena.CategoryIdBean;
+import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,7 +49,7 @@ public class ShareInfo {
     private String selectCityName;
 
     //当前收货地址信息 优先使用（涉及到传经纬度，优先用收货地址的经纬度，如果没有，选择当前定位经纬度）
-    private AddressInfo mAddressInfo;
+    private CurrentAddressInfo mAddressInfo;
 
     //是否点击了商圈气泡
     public boolean isClickPopup;
@@ -78,6 +80,11 @@ public class ShareInfo {
         return mAddressInfo != null || mLocationAddressInfo != null;
     }
 
+    //默认地址
+    public boolean isDefaultLocation() {
+        return mLocationAddressInfo != null && mLocationAddressInfo.isDefault;
+    }
+
     //欢迎页广告
     public ADInfoPhp welcomeAdInfo;
 
@@ -89,6 +96,8 @@ public class ShareInfo {
 
     private List<CategoryIdBean> categoryIdBeanList;
 
+    private List<StoreIdTypeBean> storeIdTypeList;
+
     private String positioner;
 
     public void setPositioner(String positioner) {
@@ -99,10 +108,19 @@ public class ShareInfo {
         return positioner;
     }
 
+    /** 店铺配送方式 */
+    public List<StoreIdTypeBean> getStoreIdTypeList() {
+        return storeIdTypeList;
+    }
+
+    public void setStoreIdTypeList(List<StoreIdTypeBean> storeIdTypeList) {
+        this.storeIdTypeList = storeIdTypeList;
+    }
+
     //当前位置（涉及到传经纬度，优先用收货地址的经纬度，如果没有，选择当前定位经纬度）
     public LatLng getLatLng() {
-        if (mAddressInfo != null) {
-            return mAddressInfo.latLng;
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.getLatLng();
         } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.latLng;
         }
@@ -112,8 +130,15 @@ public class ShareInfo {
 
     //当前地址
     public String getAddress() {
-        if (mAddressInfo != null) {
-            return mAddressInfo.address;
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            String detail = mAddressInfo.deliveryAddressInfo.detailAddress;
+            if (detail != null) {
+                String[] arrs = detail.split(" ");
+                if (arrs != null && arrs.length >= 3) {
+                    detail = arrs[1];
+                }
+            }
+            return TextUtils.isEmpty(detail) ? "未获取到地址" : detail;
         } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.address;
         }
@@ -121,8 +146,50 @@ public class ShareInfo {
         return null;
     }
 
+    //当前省名称
+    public String getProvinceName() {
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.provinceName;
+        } else if (mLocationAddressInfo != null) {
+            return mLocationAddressInfo.provinceName;
+        }
+        return null;
+    }
+
+    //当前市名称
+    public String getCityName() {
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.cityName;
+        } else if (mLocationAddressInfo != null) {
+            return mLocationAddressInfo.cityName;
+        }
+        return null;
+    }
+
+    //当前省code
+    public String getProvinceCode() {
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.provinceCode;
+        } else if (mLocationAddressInfo != null) {
+            return mLocationAddressInfo.provinceCode;
+        }
+        return null;
+    }
+
+    //当前市code
+    public String getCityCode() {
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.cityCode;
+        } else if (mLocationAddressInfo != null) {
+            return mLocationAddressInfo.cityCode;
+        }
+        return null;
+    }
+
     public String getAreaName() {
-        if (mLocationAddressInfo != null) {
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.regionName;
+        } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.areaName;
         }
         return null;
@@ -144,9 +211,15 @@ public class ShareInfo {
         //设置默认编码为九江，防止为空
         return "360400";*/
         //区号改为到家区号
-        if (mLocationAddressInfo != null && !TextUtils.isEmpty(mLocationAddressInfo.areaCode)) {
+//        if (mLocationAddressInfo != null && !TextUtils.isEmpty(mLocationAddressInfo.areaCode)) {
+//            return mLocationAddressInfo.areaCode;
+//        }
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
+            return mAddressInfo.deliveryAddressInfo.regionCode;
+        } else if (mLocationAddressInfo != null) {
             return mLocationAddressInfo.areaCode;
         }
+
         //设置默认编码为九江浔阳区，防止为空
         return "360403";
     }
@@ -184,18 +257,28 @@ public class ShareInfo {
         return mAddressInfo != null;
     }
 
-    public AddressInfo getAddressInfo() {
+    public String getAddressId() {
+        if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null
+                && mAddressInfo.deliveryAddressInfo.receiverId != 0) {
+            return mAddressInfo.deliveryAddressInfo.receiverId + "";
+        }
+        return "";
+    }
+
+    /** 获取当前选中的收货地址,null则没有选收货地址 */
+    public CurrentAddressInfo getAddressInfo() {
         return mAddressInfo;
     }
 
-    public void setAddressInfo(AddressInfo addressInfo) {
+    public void setCurrentAddressInfo(CurrentAddressInfo addressInfo) {
         mAddressInfo = addressInfo;
-        mLocationAddressInfo = null;
     }
 
     public void setLocationAddressInfo(LocationAddressInfo locationAddressInfo) {
         mLocationAddressInfo = locationAddressInfo;
-        mAddressInfo = null;
+        if (!mLocationAddressInfo.autoLocation) {
+            mAddressInfo = null;
+        }
     }
 
     public void setAutoAddressBean(AutoAddressBean autoAddressBean) {
@@ -215,6 +298,7 @@ public class ShareInfo {
     public void setSelectCity(String selectCity) {
         selectCityName = selectCity;
     }
+
     //设置查询的城市
     public String getSelectCity() {
         return selectCityName;

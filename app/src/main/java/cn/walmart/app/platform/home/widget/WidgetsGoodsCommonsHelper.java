@@ -2,17 +2,24 @@ package cn.walmart.app.platform.home.widget;
 
 import android.annotation.SuppressLint;
 import android.text.TextUtils;
-import android.util.Log;
 
 import com.amap.api.maps2d.model.LatLng;
-import com.azhon.appupdate.utils.LogUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.greenrobot.eventbus.EventBus;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.login.AccountHelper;
@@ -24,19 +31,10 @@ import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.home.bean.Link;
 import cn.walmart.app.platform.home.bean.MinPurchaseQtyBean;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.ToastUtil;
-
-import org.greenrobot.eventbus.EventBus;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -80,14 +78,16 @@ public class WidgetsGoodsCommonsHelper {
             if (item.getTypeOfProduct() == 0 && !"30".equals(item.getExtField5())) {
                 if(item.getAddCartFlag() == 0){//不可加购
                     // 进入商品详情页
-                    mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//                    mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+                    GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
                 } else {
                     // 单规格商品直接加入购物车
                     addCart(String.valueOf(item.getMpId()), minPurchaseQtyBean);
                 }
             } else {
                 // 多规格则进入商品详情页
-                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+                GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
             }
         } else if (item.getPlist().getTypeOfOperation().getOperateType() == 3) {
             //跳转到服务类订单确认页
@@ -200,14 +200,16 @@ public class WidgetsGoodsCommonsHelper {
             if (item.getTypeOfProduct() == 0 && !"30".equals(item.getExtField5())) {
                 if(item.getAddCartFlag() == 0){//不可加购
                     // 进入商品详情页
-                    mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//                    mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+                    GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
                 } else {
                     // 单规格商品直接加入购物车
                     addCart(String.valueOf(item.getMpId()), minPurchaseQtyBean);
                 }
             } else {
                 // 多规格则进入商品详情页
-                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+                GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
             }
         } else if (item.getProductOperateType().getOperateType() == 3) {
             //跳转到服务类订单确认页
@@ -504,7 +506,8 @@ public class WidgetsGoodsCommonsHelper {
     //点击商品图片
     public void clickItem(GoodModuleDataBean.ListObj item) {
         // 类型 0到家商家 1实物类商家 2跨境购商家 3服务类商家
-        mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//        mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+        GoodsDetailActivity.startActivity(mFragment.getContext(),String.valueOf(item.getMpId()));
     }
 
     public void addCartNew(GoodModuleDataBean.ListObj item) {
@@ -525,6 +528,7 @@ public class WidgetsGoodsCommonsHelper {
                     mFragment.hideLoading();
                     if(result.isSuccess()){
                         mFragment.showToast("加入购物车成功");
+                        EventBus.getDefault().post(new CartNumberEvent());
                     } else {
                         mFragment.showToast("加入购物车失败");
                     }

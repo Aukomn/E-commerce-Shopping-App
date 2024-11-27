@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tv_name"
+    android:layout_width="89dp"
+    android:layout_height="28dp"
+    android:layout_marginTop="12dp"
+    android:layout_marginRight="@dimen/dp_12"
+    android:background="@drawable/bg_fff0f1_fill_r100"
+    android:ellipsize="end"
+    android:gravity="center"
+    android:lines="1"
+    android:text="历史"
+    android:textColor="@color/color_333333"
+    android:textSize="12sp" />

@@ -2,18 +2,24 @@ package cn.walmart.app.platform.search.fragment;
 
 import android.annotation.SuppressLint;
 import android.util.ArrayMap;
+import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
+import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.category.FilterEntity;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.search.bean.FuzzySearchEntity;
 import cn.walmart.app.utils.ToastUtil;
 
@@ -23,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -76,7 +83,7 @@ public class SearchViewModel extends BaseViewModel {
                 .subscribe(result -> {
                     if (result.isSuccess()) {
                         if (!ObjectUtils.isEmpty(result.getData().productList)) {
-                            getProductsPrice(context, result.getData().productList, isLoading);
+                            refreshProductsPrice(context, result.getData().productList, isLoading, isRecommended);
                             return;
                         }
                         if (params.getPageNum() == 1 && !isRecommended) {
@@ -101,18 +108,14 @@ public class SearchViewModel extends BaseViewModel {
                 });
     }
 
-
-    private void getProductsPrice(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading) {
+    private void refreshProductsPrice(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductPrice(getParams(list))
+                .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    if (isLoading) {
-                        hideLoading();
-                    }
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
                         List<CategoryProductsPriceEntity> productsPrice = result.getData();
                         for (CategoryProductEntity item : list) {
@@ -123,6 +126,55 @@ public class SearchViewModel extends BaseViewModel {
                                     item.minPrice = priceEntity.livePrice;
                                     item.stockNum = priceEntity.stockNum;
                                 }
+                            }
+                        }
+                        refreshCartItemsTagCount(context, list, isLoading, isRecommended);
+                        return;
+                    }
+                    refreshCartItemsTagCount(context, list, isLoading, isRecommended);
+                }, throwable -> {
+                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+                    refreshCartItemsTagCount(context, list, isLoading, isRecommended);
+                });
+    }
+
+    private void refreshCartItemsTagCount(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
+        if (isRecommended || !AccountHelper.getInstance().isLogin()) {
+            if (isRecommended) {
+                recommendedData.setValue(list);
+            } else {
+                searchData.setValue(list);
+            }
+            if (isLoading) {
+                hideLoading();
+            }
+            return;
+        }
+        StringBuilder ids = new StringBuilder();
+        for (int i = 0, len = list.size(); i < len; i++) {
+            CategoryProductEntity entity = list.get(i);
+            if (i != 0) {
+                ids.append(",");
+            }
+            ids.append(entity.mpId);
+        }
+        String storePositions = ShareInfo.getInstance().getPositioner();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getCartDetail(1, 1, storePositions, ids.toString())
+                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    if (isLoading) {
+                        hideLoading();
+                    }
+                    Map<String, Integer> cartCountMap = result.getData();
+                    if (result.isSuccess() && !cartCountMap.isEmpty()) {
+                        for (CategoryProductEntity entity : list) {
+                            String key = entity.mpId.toString();
+                            if (cartCountMap.containsKey(key)) {
+                                entity.quantityInCart = cartCountMap.get(key);
                             }
                         }
                         searchData.setValue(list);

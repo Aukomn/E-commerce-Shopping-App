@@ -6,7 +6,7 @@
             android:height="75dp" />
         <gradient
             android:angle="180"
-            android:startColor="#805c6163"
+            android:startColor="#105c6163"
             android:endColor="#00ffffff"
             android:type="linear"
             android:useLevel="true" />

@@ -147,6 +147,7 @@ public class OrderListBean {
         private int multiple;//是否倍量：0-否，1-是
         private int minPurchaseQty;//起订量
         private int orderSource;
+
         public int getOrderSource() {
             return orderSource;
         }
@@ -1005,6 +1006,7 @@ public class OrderListBean {
         private String orderCsCancelReason;
         private String orderCancelDateStr;
         private List<Items> items;
+
         private List<SoVerificationCodeBean> soVerificationCodeList;
         //private String packageList;
         private long storeId;
@@ -1031,6 +1033,15 @@ public class OrderListBean {
         private double needPaymentAmount;//待支付金额
         private int orderSource;
         private double orderAmount;
+        private boolean isLookMore2;
+
+        public boolean isLookMore2() {
+            return isLookMore2;
+        }
+
+        public void setLookMore2(boolean lookMore2) {
+            isLookMore2 = lookMore2;
+        }
 
         public double getOrderAmount() {
             return orderAmount;
@@ -2116,6 +2127,7 @@ public class OrderListBean {
 
     public static class Data {
 
+
         private int countDownType;
         private String countDownTypeStr;
         private String countDownEndTimeStr;
@@ -2177,7 +2189,9 @@ public class OrderListBean {
         private String orderCancelReasonStr;
         private String orderCsCancelReason;
         private String orderCancelDateStr;
-        private Operations operations;
+//        private Operations operations;
+        public OrderListEntity.OperationsDTO operations;
+
         private Switches switches;
         private String presell;
         private int orderReferralAmount;
@@ -2239,6 +2253,24 @@ public class OrderListBean {
         private int isKowloonPay;
         //是否支付内部资产抵扣运费
         private int isDeductPackingFee;
+        private String orderReceiveDateStr;
+        private String payNo;
+
+        public String getPayNo() {
+            return payNo;
+        }
+
+        public void setPayNo(String payNo) {
+            this.payNo = payNo;
+        }
+
+        public String getOrderReceiveDateStr() {
+            return orderReceiveDateStr;
+        }
+
+        public void setOrderReceiveDateStr(String orderReceiveDateStr) {
+            this.orderReceiveDateStr = orderReceiveDateStr;
+        }
 
         private double availableReturnProductAmount;
 
@@ -2832,13 +2864,13 @@ public class OrderListBean {
             this.orderCancelDateStr = orderCancelDateStr;
         }
 
-        public Operations getOperations() {
-            return operations;
-        }
-
-        public void setOperations(Operations operations) {
-            this.operations = operations;
-        }
+//        public Operations getOperations() {
+//            return operations;
+//        }
+//
+//        public void setOperations(Operations operations) {
+//            this.operations = operations;
+//        }
 
         public Switches getSwitches() {
             return switches;

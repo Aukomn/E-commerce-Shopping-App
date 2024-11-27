@@ -14,45 +14,16 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.google.android.material.appbar.AppBarLayout;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.group.adapter.GoodSearchAdapter;
-import cn.walmart.app.group.adapter.GoodSearchNewAdapter;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
-import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.cart.fragment.CartFragment;
-import cn.walmart.app.platform.cart.model.CartListBean;
-import cn.walmart.app.platform.goods.bean.LimitNumBean;
-import cn.walmart.app.platform.goods.bean.ProductStatusBean;
-import cn.walmart.app.platform.goods.bean.SelectionInfo;
-import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.popup.PeriodCatePopup;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.refresh.DefaultRefreshFooter;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -64,6 +35,32 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.BindViews;
 import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.group.adapter.GoodSearchNewAdapter;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
+import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
+import cn.walmart.app.platform.cart.fragment.CartFragment;
+import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.platform.goods.bean.LimitNumBean;
+import cn.walmart.app.platform.goods.bean.ProductStatusBean;
+import cn.walmart.app.platform.goods.bean.SelectionInfo;
+import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
+import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.popup.PeriodCatePopup;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.widget.YJGLoadMoreView;
+import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.widget.refresh.DefaultRefreshFooter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -212,7 +209,8 @@ public class PeriodAllSearchResultFragment extends BaseFragment implements OnRef
             public void onItemClick(GoodsSearchBean.ProductList bean) {
                 //进入详情页
                 if (bean != null) {
-                    PeriodAllSearchResultFragment.this.start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
+//                    PeriodAllSearchResultFragment.this.start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
+                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(bean.getMpId()));
                 }
             }
 

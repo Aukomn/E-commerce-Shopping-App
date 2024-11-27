@@ -1,40 +1,30 @@
 package cn.walmart.app.category;
 
 import android.annotation.SuppressLint;
-import android.net.Uri;
 import android.util.ArrayMap;
-import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
 
 import com.blankj.utilcode.util.GsonUtils;
 import com.blankj.utilcode.util.ObjectUtils;
-import com.google.gson.reflect.TypeToken;
-import com.helipay.sdk.minipay.fastjson.JSON;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.base.BaseReq;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.TimeUnit;
+
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.utils.ToastUtil;
-
-import java.net.URL;
-import java.net.URLEncoder;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Objects;
-
-import io.reactivex.Observable;
-import io.reactivex.ObservableSource;
 import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.functions.Function;
+import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
-import retrofit2.http.Url;
 
 @SuppressLint("CheckResult")
 public class CategoryViewModel extends BaseViewModel {
@@ -54,12 +44,10 @@ public class CategoryViewModel extends BaseViewModel {
                 .getNewApiService()
                 .getCategoryList(params)
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    categoryData.setValue(result.getData());
-
-                }, throwable -> {
+                .subscribe(result -> categoryData.setValue(result.getData()), throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     hideLoading();
                 });
@@ -73,16 +61,19 @@ public class CategoryViewModel extends BaseViewModel {
                 .getNewApiService()
                 .getNextLevelCategoryList(params)
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    if (result.isSuccess() && result.getData() != null || result.getData().containsKey(String.valueOf(cateId))) {
+                    if (result.isSuccess() && result.getData() != null
+                            || result.getData().containsKey(String.valueOf(cateId))) {
+
                         String str = result.getData().get(String.valueOf(cateId));
                         SecondaryCategoryEntity entity = GsonUtils.fromJson(str, SecondaryCategoryEntity.class);
                         secondaryCategory.postValue(entity);
-                        return;
+                    } else {
+                        secondaryCategory.postValue(null);
                     }
-                    secondaryCategory.postValue(null);
 
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
@@ -91,35 +82,42 @@ public class CategoryViewModel extends BaseViewModel {
                 });
     }
 
-    public void getItemCateData(BaseFragment context, CategoryProductReq body) {
+    public void getProducts(BaseFragment context, CategoryProductReq body) {
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProducts(body.getParams())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    if (!ObjectUtils.isEmpty(result) && result.getData().containsKey(body.getNavCategoryIds())) {
-                        String str = result.getData().get(body.getNavCategoryIds());
-                        CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
-//                        TODO待替换
-//                        List<CategoryProductEntity> list = GsonUtils.fromJson(str, new TypeToken<List<CategoryProductEntity>>() {
-//                        }.getType());
-                        getProductsPrice(context, resp.dataList);
+                    if (result.isSuccess()) {
+                        if (!ObjectUtils.isEmpty(result) && result.getData().containsKey(body.getNavCategoryIds())) {
+                            String str = result.getData().get(body.getNavCategoryIds());
+                            CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
+
+                            getProductsPrice(context, resp.dataList);
+                        } else {
+                            categoryProduct.postValue(Collections.emptyList());
+                        }
+                    } else {
+                        categoryProduct.postValue(null);
                     }
-                    categoryProduct.postValue(new ArrayList<>());
+
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     hideLoading();
-                    categoryProduct.postValue(new ArrayList<>());
+                    categoryProduct.postValue(null);
                 });
     }
 
     private void getProductsPrice(BaseFragment context, List<CategoryProductEntity> list) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductPrice(getParams(list))
+                .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(),
+                        ShareInfo.getInstance().getPositioner())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
@@ -132,6 +130,8 @@ public class CategoryViewModel extends BaseViewModel {
                                     item.marketPrice = priceEntity.marketPrice;
                                     item.minPrice = priceEntity.livePrice;
                                     item.stockNum = priceEntity.stockNum;
+                                    item.hermesPriceTag = priceEntity.hermesPriceTag;
+                                    item.optionTagList = priceEntity.optionTagList;
                                 }
                             }
                         }
@@ -169,15 +169,33 @@ public class CategoryViewModel extends BaseViewModel {
                 .getNewApiService()
                 .getFilterList()
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        this.filterData.setValue(result.getData().deliveryFilterCriteria);
+                        filterData.setValue(result.getData().deliveryFilterCriteria);
                     }
 
+                }, throwable -> filterData.setValue(new ArrayList<>()));
+    }
+
+    public void addCart(BaseFragment context, String goodsId, int num) {
+        showLoading(context.requireContext());
+
+        AddCartReq params = AddCartReq.getParams();
+        params.detail = new AddCartReq.GoodsReq(0, num, goodsId);
+        Disposable subscribe = RetrofitClient.getInstance()
+                .getNewApiService()
+                .addCart2(params)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    ToastUtil.alertCenter(context.requireContext(), "已添加到购物车");
+                    hideLoading();
                 }, throwable -> {
-                    this.filterData.setValue(new ArrayList<>());
+                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+                    hideLoading();
                 });
     }
 }

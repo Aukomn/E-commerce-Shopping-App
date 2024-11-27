@@ -4,12 +4,12 @@
     android:layout_height="wrap_content"
     android:layout_gravity="center">
 
-    <!--yjg gif-->
     <ImageView
         android:id="@+id/iv_loading"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
+        android:layout_width="74dp"
+        android:layout_height="74dp"
         android:layout_gravity="center"
+        android:contentDescription="@string/app_name"
         android:src="@mipmap/gif_loading" />
 
 </FrameLayout>

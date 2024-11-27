@@ -8,6 +8,7 @@ import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.viewpager.widget.ViewPager;
 
 import com.gyf.immersionbar.ImmersionBar;
 
@@ -37,6 +38,7 @@ import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
+import io.flutter.Log;
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.embedding.engine.dart.DartExecutor;
@@ -151,9 +153,8 @@ public class OrderFragment extends BaseFragment {
             if (checkedId == R.id.rbtn_store_order) {
                 if (AccountHelper.getInstance().isLogin()) {
                     FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_ORDER);
-                    engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=0&mobile="
-                            + AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile() + "&token=token&gift="
-                            + AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getId());
+                    engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=" + AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getId() + "&mobile="
+                            + AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile() + "&token=token");
                     engine.getDartExecutor()
                             .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("order"));
                     Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_ORDER)

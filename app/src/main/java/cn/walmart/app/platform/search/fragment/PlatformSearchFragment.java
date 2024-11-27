@@ -7,9 +7,9 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
-import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
@@ -24,32 +24,23 @@ import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.group.fragment.GroupHomeSearchResultFragment;
-import cn.walmart.app.group.fragment.PeriodAllSearchResultFragment;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.YunShopDetailsSearchFragment;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.search.bean.HotwordSearchBean;
+import cn.walmart.app.platform.search.bean.SearchHistoryEntity;
 import cn.walmart.app.platform.search.bean.ValuWordSearchBean;
 import cn.walmart.app.platform.search.event.SaveSearchHistoryEvent;
-import cn.walmart.app.platform.search.fragment.all.SearchAllGoodsResultFragment;
-import cn.walmart.app.platform.search.fragment.all.SearchAllHomeResultFragment;
-import cn.walmart.app.platform.search.fragment.classify.DaoJiaSearchFragment;
-import cn.walmart.app.platform.search.fragment.classify.GlobalSearchFragment;
-import cn.walmart.app.platform.search.fragment.classify.ServiceSearchFragment;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
@@ -103,9 +94,6 @@ public class PlatformSearchFragment extends BaseFragment {
     TextView mTvSearch;
 
     KeywordItemAdapter mKeywordItemAdapter;
-
-    List<SectionEntityImpl<String>> hotKeywordItems;
-    List<SectionEntityImpl<String>> historyKeywordItems;
 
     //fragment容器
     private FrameLayout mFragmentContainer;
@@ -206,14 +194,14 @@ public class PlatformSearchFragment extends BaseFragment {
     @Override
     public void onSupportVisible() {
         super.onSupportInvisible();
+        Log.i("Alex", "onSupportVisible");
         viewModel = new ViewModelProvider(this).get(SearchViewModel.class);
         ImmersionBar.with(this)
                 .titleBar(R.id.ly_title_bar)
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.color_F3F5F6)
                 .init();
-
-        updateSearchHistory();
+        _getSearchHistoryListFromLocalAndRefreshUI();
     }
 
     @Override
@@ -246,15 +234,16 @@ public class PlatformSearchFragment extends BaseFragment {
         }
 
         mKeywordItemAdapter = new KeywordItemAdapter(null);
+        mKeywordRecordRV.setVisibility(View.VISIBLE);
+        mKeywordVagueRV.setVisibility(View.INVISIBLE);
         mKeywordItemAdapter.setOnItemChildClickListener((adapter, view, position) -> {
             switch (view.getId()) {
                 case R.id.tv_clear_search_record:
                     PromptPopup promptPopup = new PromptPopup(getContext());
                     promptPopup.setContent("是否清空历史记录？");
                     promptPopup.withConfirmClick(v -> {
-                        clearSearchHistoryList();
-
-                        updateSearchHistory();
+                        clearSearchHistory();
+                        _getSearchHistoryListFromLocalAndRefreshUI();
                     }, true);
                     promptPopup.showPopupWindow();
                     break;
@@ -275,11 +264,6 @@ public class PlatformSearchFragment extends BaseFragment {
         } else {
             getWidgetsInfo();
         }
-
-        getHotSearchKeywords();
-
-        //暂无数据
-        getSearchHistoryList2();
 
         mKeywordET.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
@@ -325,12 +309,16 @@ public class PlatformSearchFragment extends BaseFragment {
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                 String key = fuzzySearchAdapter.getItem(i).keyword;
                 doSearch(key);
-                appendSearchHistory(key);
                 hideSoftInput();
             }
         });
 
         viewModel.fuzzyKeys.observe(getViewLifecycleOwner(), data -> {
+            if (mKeywordET.getText().toString().isEmpty()) {
+                // 删除过快，清空结果
+                fuzzySearchAdapter.setNewData(new ArrayList<>());
+                return;
+            }
             if (!ObjectUtils.isEmpty(data)) {
                 mKeywordRecordRV.setVisibility(View.GONE);
                 mKeywordVagueRV.setVisibility(View.VISIBLE);
@@ -355,6 +343,7 @@ public class PlatformSearchFragment extends BaseFragment {
 //            }
 //        });
 
+        getSearchHistory();
         showSoftInputFromWindow(_mActivity, mKeywordET);
     }
 
@@ -372,7 +361,7 @@ public class PlatformSearchFragment extends BaseFragment {
 
     //获取搜索文本
     private void getWidgetsInfo() {
-
+        Log.i("Alex", "getWidgetsInfo");
         RetrofitClient.getInstance().getNewApiService()
                 .getReleasePage("2", "zh_CN", "0", "1", "3")
                 .map(new ResultCodeTransformFunction<>())
@@ -407,59 +396,43 @@ public class PlatformSearchFragment extends BaseFragment {
     /**
      * 获取热门搜素关键词
      */
-    @SuppressLint("CheckResult")
-    private void getHotSearchKeywords() {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getAdSource("3", ShareInfo.getInstance().getAreaCode(), "2100001", "searchword,hotword", "0", "A0000089C5A75B", "HOME")
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(hotwordSearchBean -> {
-
-                    final List<SectionEntityImpl<String>> keywordItems = new ArrayList<>();
-
-                    historyKeywordItems = getHistoryKeywordList();
-                    if (!TextUtils.equals(HomeShopDetailsFragment.TAG, fromTag)) {
-                        hotKeywordItems = getHotKeywordList2(hotwordSearchBean.getHotword());
-                        keywordItems.addAll(hotKeywordItems);
-                    }
-                    keywordItems.addAll(historyKeywordItems);
-
-                    mKeywordItemAdapter.setNewData(keywordItems);
-
-
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-
-                    showToast(throwable.getMessage());
-                });
-    }
-
-    /**
-     * 获取历史记录？目前的逻辑是获取本地数据
-     */
-    @SuppressLint("CheckResult")
-    private void getSearchHistoryList2() {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getSearchHistoryList("2", "310115", "0", "A0000089C5A75B", "10", "38400000-8cf0-11bd-b23e-10b96e4ef00d")
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(hotwordSearchBean -> {
-
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                    showToast(throwable.getMessage());
-                });
-    }
+//    @SuppressLint("CheckResult")
+//    private void getHotSearchKeywords() {
+//        Log.i("Alex", "getHotSearchKeywords");
+//        RetrofitClient.getInstance()
+//                .getNewApiService()
+//                .getAdSource("3", ShareInfo.getInstance().getAreaCode(), "2100001", "searchword,hotword", "0", "A0000089C5A75B", "HOME")
+//                .map(new ResultCodeTransformFunction<>())
+//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(hotwordSearchBean -> {
+//                    Log.i("Alex", "getHotSearchKeywords2222");
+//
+//                    final List<SectionEntityImpl<String>> keywordItems = new ArrayList<>();
+//
+//                    historyKeywordItems = getHistoryKeywordList();
+//                    if (!TextUtils.equals(HomeShopDetailsFragment.TAG, fromTag)) {
+//                        hotKeywordItems = getHotKeywordList2(hotwordSearchBean.getHotword());
+//                        keywordItems.addAll(hotKeywordItems);
+//                    }
+//                    keywordItems.addAll(historyKeywordItems);
+//
+//                    mKeywordItemAdapter.setNewData(keywordItems);
+//
+//
+//                }, throwable -> {
+//                    Timber.e(throwable, throwable.getMessage());
+//
+//                    showToast(throwable.getMessage());
+//                });
+//    }
 
     /**
      * 获取热门搜索内容数据
      */
     private List<SectionEntityImpl<String>> getHotKeywordList2(List<HotwordSearchBean.Hotword> hotWordList) {
+        Log.i("Alex", "getHotKeywordList2");
         final List<SectionEntityImpl<String>> keywordList = new ArrayList<>();
         if (hotWordList != null) {
             if (hotWordList.size() > 0) {
@@ -492,79 +465,6 @@ public class PlatformSearchFragment extends BaseFragment {
 //    }
 
     /**
-     * 获取历史搜索数据 从sp中获取
-     */
-    private List<SectionEntityImpl<String>> getHistoryKeywordList() {
-        List<SectionEntityImpl<String>> keywordList = new ArrayList<>();
-
-        final String[] searchHistoryList = getSearchHistoryList();
-        if (searchHistoryList != null && searchHistoryList.length != 0) {
-            //无数据不需要添加标题
-            keywordList.add(new SectionEntityImpl<>(true, "历史搜索"));
-            for (String keyword : searchHistoryList) {
-                keywordList.add(new SectionEntityImpl<>(keyword));
-            }
-        }
-
-        return keywordList;
-    }
-
-    /**
-     * 更新搜索历史的数据
-     */
-    private void updateSearchHistory() {
-        if (mKeywordItemAdapter != null) {
-            List<SectionEntityImpl<String>> keywordItems = new ArrayList<>();
-
-            historyKeywordItems = getHistoryKeywordList();
-            if (null != hotKeywordItems)
-                keywordItems.addAll(hotKeywordItems);
-            keywordItems.addAll(historyKeywordItems);
-
-            mKeywordItemAdapter.setNewData(keywordItems);
-        }
-    }
-
-    /**
-     * 清空历史数据
-     */
-    private void clearSearchHistoryList() {
-        CacheUtil.removePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD);
-    }
-
-    /**
-     * 保存历史搜索的关键词
-     */
-    private void appendSearchHistory(String keyword) {
-        String history = CacheUtil.loadPrefsString(getContext()
-                , Constant.prefs.KEY_SEARCH_RECORD, "");
-        if (TextUtils.isEmpty(history)) {
-            CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD, keyword);
-        } else {
-            String[] split = history.split("\\|");
-            boolean containKey = false;
-            for (String s : split) {
-                if (keyword.equals(s)) containKey = true;
-            }
-            if (!containKey) {
-                CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD, String.format("%s|%s", keyword, history));
-            }
-        }
-    }
-
-    /**
-     * 获取sp中的数据
-     */
-    private String[] getSearchHistoryList() {
-        final String history = CacheUtil.loadPrefsString(getContext()
-                , Constant.prefs.KEY_SEARCH_RECORD, "");
-        if (TextUtils.isEmpty(history)) {
-            return null;
-        }
-        return history.split("\\|");
-    }
-
-    /**
      * 执行搜索
      *
      * @param keyword 搜索关键词
@@ -578,7 +478,7 @@ public class PlatformSearchFragment extends BaseFragment {
 
         hideSoftInput();
 
-        appendSearchHistory(keyword);
+        appendSearchHistoryToLocal(keyword);
 
         ISupportFragment preFragment = getPreFragment();
         start(SearchAllFragment.newInstance(keyword));
@@ -655,7 +555,7 @@ public class PlatformSearchFragment extends BaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void saveSearchHistoryEvent(SaveSearchHistoryEvent event) {
-        appendSearchHistory(event.keyword);
+//        appendSearchHistoryToLocal(event.keyword);
     }
 
     @Override
@@ -676,7 +576,7 @@ public class PlatformSearchFragment extends BaseFragment {
         protected void convertHead(BaseViewHolderExt helper, SectionEntityImpl<String> item) {
             final String section = item.header;
             helper.setText(R.id.tv_name, section)
-                    .setVisible(R.id.tv_clear_search_record, "最近搜索".equals(section))
+                    .setVisible(R.id.tv_clear_search_record, true)
                     .addOnClickListener(R.id.tv_clear_search_record);
         }
 
@@ -690,6 +590,7 @@ public class PlatformSearchFragment extends BaseFragment {
     // 模糊搜索   需要添加请求头，规范中文编码格式
     @SuppressLint("CheckResult")
     private void getSearchGoodsByKeyword(String keyword) {
+        Log.i("Alex", "getSearchGoodsByKeyword");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getSearchValuList("2100001", "3", keyword)
@@ -757,5 +658,115 @@ public class PlatformSearchFragment extends BaseFragment {
         this.state = state;
     }
 
+    //============搜索历史相关代码
+
+    private void getSearchHistory() {
+        if (AccountHelper.getInstance().isLogin()) {
+            _getSearchHistoryListFromServerAndRefreshUI();
+        } else {
+            _getSearchHistoryListFromLocalAndRefreshUI();
+        }
+    }
+
+    private void clearSearchHistory() {
+        if (AccountHelper.getInstance().isLogin()) {
+            _clearSearchHistoryListFromServerAndRefreshUI();
+        } else {
+            _clearSearchHistoryListFromLocalAndRefreshUI();
+        }
+    }
+
+    @SuppressLint("CheckResult")
+    private void _getSearchHistoryListFromServerAndRefreshUI() {
+        Log.i("Alex", "getSearchHistoryListFromServer");
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getSearchHistoryList(50, 0, "38400000-8cf0-11bd-b23e-10b96e4ef00d")
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    // 替换本地历史，然后显示本地数据
+                    _setSearchHistoryToLocal(result.getData());
+                    _getSearchHistoryListFromLocalAndRefreshUI();
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                    showToast(throwable.getMessage());
+                });
+    }
+
+    private void _getSearchHistoryListFromLocalAndRefreshUI() {
+        Log.i("Alex", "getHistoryKeywordListFromLocal");
+        final String history = CacheUtil.loadPrefsString(getContext()
+                , Constant.prefs.KEY_SEARCH_RECORD, "");
+        if (TextUtils.isEmpty(history)) {
+            return;
+        }
+        final String[] searchHistoryList = history.split("\\|");
+        if (searchHistoryList.length == 0) {
+            return;
+        }
+        List<SectionEntityImpl<String>> keywordList = new ArrayList<>();
+        keywordList.add(new SectionEntityImpl<>(true, "历史搜索"));
+        for (String keyword : searchHistoryList) {
+            keywordList.add(new SectionEntityImpl<>(keyword));
+        }
+        if (mKeywordItemAdapter != null) {
+            mKeywordItemAdapter.setNewData(keywordList);
+        }
+    }
+
+    @SuppressLint("CheckResult")
+    private void _clearSearchHistoryListFromServerAndRefreshUI() {
+        Log.i("Alex", "clearSearchHistoryListFromServer");
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .deleteSearchHistoryList(50, 0, "38400000-8cf0-11bd-b23e-10b96e4ef00d")
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    _clearSearchHistoryListFromLocalAndRefreshUI();
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                    showToast(throwable.getMessage());
+                });
+    }
+
+    /**
+     * 清空历史数据
+     */
+    private void _clearSearchHistoryListFromLocalAndRefreshUI() {
+        Log.i("Alex", "_clearSearchHistoryListFromLocal");
+        CacheUtil.removePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD);
+        if (mKeywordItemAdapter != null) {
+            mKeywordItemAdapter.setNewData(new ArrayList<>());
+        }
+    }
+
+    /**
+     * 保存历史搜索的关键词
+     */
+    private void appendSearchHistoryToLocal(String keyword) {
+        Log.i("Alex", "appendSearchHistoryToLocal");
+        String history = CacheUtil.loadPrefsString(getContext()
+                , Constant.prefs.KEY_SEARCH_RECORD, "");
+        if (TextUtils.isEmpty(history)) {
+            CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD, keyword);
+        } else {
+            history = history.replace(keyword + "|", "").replace(keyword, "");
+            CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD, String.format("%s|%s", keyword, history));
+        }
+    }
+
+    private void _setSearchHistoryToLocal(List<SearchHistoryEntity> data) {
+        Log.i("Alex", "_setSearchHistoryToLocal");
+        StringBuilder sb = new StringBuilder();
+        for (SearchHistoryEntity entity : data) {
+            sb.append(entity.keyword);
+            sb.append("|");
+        }
+        CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_SEARCH_RECORD, sb.toString());
+    }
 
 }

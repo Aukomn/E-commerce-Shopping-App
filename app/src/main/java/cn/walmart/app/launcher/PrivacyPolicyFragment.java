@@ -100,41 +100,41 @@ public class PrivacyPolicyFragment extends BaseFragment {
     @SuppressLint("CheckResult")
     private void initPrivacy() {
         //                    startMainPageIfNotNeedGuide();
-        RetrofitClient.getInstance().getNewApiService()
-                .getEntryTermsList(1, 1, new int[]{1001})
-                .map(new ResultCodeTransformFunction<String>())
-                .timeout(5, TimeUnit.SECONDS)
-                .flatMap(jsonStr -> {
-
-                    try {
-                        JSONArray jsonArray = JSON.parseArray(jsonStr);
-                        for (int i = 0; i < jsonArray.size(); i++) {
-                            JSONObject jsonObject = jsonArray.getJSONObject(i);
-                            int entryType = jsonObject.getIntValue("entryType");
-                            String contentStr = jsonObject.getString("content");
-                            if (entryType == 1001) {
-                                Log.e("隐私政策", contentStr);
-                                privacyString = contentStr;
-                            }
-                        }
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-
-
-                    return Observable.timer(DELAYS, TimeUnit.SECONDS);
-                })
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(o -> {
-//                    startMainPageIfNotNeedGuide();
-                    content.loadData(privacyString, "text/html; charset=utf-8", "UTF-8"); // 加载本地HTML文件
-
-//                    text_counter.setText(privacyString.toString());
-                }, Timber::e, () -> {
-                    Timber.e("初始化结束");
-                });
+//        RetrofitClient.getInstance().getNewApiService()
+//                .getEntryTermsList(1, 1, new int[]{1001})
+//                .map(new ResultCodeTransformFunction<·>())
+//                .timeout(5, TimeUnit.SECONDS)
+//                .flatMap(jsonStr -> {
+//
+//                    try {
+//                        JSONArray jsonArray = JSON.parseArray(jsonStr);
+//                        for (int i = 0; i < jsonArray.size(); i++) {
+//                            JSONObject jsonObject = jsonArray.getJSONObject(i);
+//                            int entryType = jsonObject.getIntValue("entryType");
+//                            String contentStr = jsonObject.getString("content");
+//                            if (entryType == 1001) {
+//                                Log.e("隐私政策", contentStr);
+//                                privacyString = contentStr;
+//                            }
+//                        }
+//                    } catch (Exception e) {
+//                        e.printStackTrace();
+//                    }
+//
+//
+//                    return Observable.timer(DELAYS, TimeUnit.SECONDS);
+//                })
+//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(o -> {
+////                    startMainPageIfNotNeedGuide();
+//                    content.loadData(privacyString, "text/html; charset=utf-8", "UTF-8"); // 加载本地HTML文件
+//
+////                    text_counter.setText(privacyString.toString());
+//                }, Timber::e, () -> {
+//                    Timber.e("初始化结束");
+//                });
 
     }
 

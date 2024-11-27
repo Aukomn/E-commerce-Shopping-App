@@ -25,6 +25,8 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chinapay.mobilepayment.activity.MainActivity;
+import com.chinapay.mobilepayment.utils.Utils;
 import com.chinaums.pppay.unify.UnifyPayPlugin;
 import com.chinaums.pppay.unify.UnifyPayRequest;
 import com.gnete.upbc.cashier.GnetePayChannel;
@@ -123,7 +125,8 @@ public class PaymentPopup extends BasePopupWindow {
                     return;
                 }
                 mLastTouchTime = time;
-                doPayment();
+//                doPayment();
+                getItemCateData();
                 break;
         }
     };
@@ -193,7 +196,8 @@ public class PaymentPopup extends BasePopupWindow {
         amount = paymentAmount;
         orderCode = orderNo;
         mPaymentAmountTV.setText(String.format("剩余支付金额：%s", PriceUtils.formatPrice(paymentAmount)));
-        getPayGatewayPromotion();
+        getPayGatewayNew("0",orderNo,"1");
+//        getPayGatewayPromotion();
     }
 
     public void setOnPaymentListener(OnPaymentListener onPaymentListener) {
@@ -291,6 +295,47 @@ public class PaymentPopup extends BasePopupWindow {
             }
         });
     }
+    public void getItemCateData() {
+        DialogUtil.showYJGLoadingDialog(getContext());
+        Map<String, Object> options = new HashMap<>();
+        long paymentConfigId = choiceChannel.getPaymentConfigId();
+        options.put("paymentConfigId", paymentConfigId);
+        String choiceOuterAppId = choiceChannel.getPayChannel();
+        options.put("activityPlatform", "1");
+        options.put("orderCode", orderCode);
+        options.put("orderAmount", amount);
+        options.put("userAgent", "APP");
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .payAdd(options)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    DialogUtil.dismissYJGLoadingDialog();
+                    Log.v("=======",PaymentChannelVO.TYPE_ALI_PAY+"===result=="+choiceOuterAppId);
+                    if(PaymentChannelVO.TYPE_ALI_PAY.equals(choiceOuterAppId) ||PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterAppId)){
+                        PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result,getContext(), false);
+                    } else if (PaymentChannelVO.TYPE_DD_YL_YSF.equals(choiceOuterAppId)) {
+                        JSONObject jsonObject = JSONObject.parseObject(result);
+                        JSONObject dataJSON = jsonObject.getJSONObject("data");
+                        JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
+                        String od = paymentMessageJSON.getString("mweb_url");
+                        String respReserved = paymentMessageJSON.getString("respReserved");
+                        Log.d("=====respReserved==",respReserved);
+                        if (AppUtil.isUnionPayInstalled(getContext())) {
+                            //webView.loadUrl(od);
+                            checkoutYSFOrderPay(respReserved);
+                        } else {
+                            mFragment.showToast("请先安装云闪付APP");
+
+                            //start(H5WebPaymentFragment.getInstance(od));
+                        }
+                    }
+                }, throwable -> {
+                    DialogUtil.dismissYJGLoadingDialog();
+
+                });
+    }
 
     @SuppressLint("CheckResult")
     private void doPayment() {
@@ -322,6 +367,7 @@ public class PaymentPopup extends BasePopupWindow {
                     .subscribe(result -> {
                         //ToastUtil.alert(getContext(),resultBean);
                         DialogUtil.dismissLoadingDialog();
+                        Log.d("====支付===","=="+result);
                         if (result != null && result.contains("errorMessage")) {
                             final PayFailResult payFailResult = JsonHelper.parseJson2Obj(result, PayFailResult.class);
                             if (payFailResult != null && payFailResult.getErrorMessage() != null) {
@@ -336,6 +382,7 @@ public class PaymentPopup extends BasePopupWindow {
                                 || PaymentChannelVO.TYPE_BFZ_YL_ALI_PAY.equals(appId) ||PaymentChannelVO.TYPE_BFZ_YL_YSF.equals(appId)
                                 ||PaymentChannelVO.TYPE_BFZ_HLB_ZFB.equals(appId) ||PaymentChannelVO.TYPE_BFZ_HLB_WX.equals(appId)){
                             JSONObject jsonObject = JSONObject.parseObject(result);
+
                             JSONObject dataJSON = jsonObject.getJSONObject("data");
                             JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
                             String od = paymentMessageJSON.getString("mweb_url");
@@ -390,6 +437,15 @@ public class PaymentPopup extends BasePopupWindow {
         }
 
     }
+    private void checkoutYSFOrderPay(String appPayRequest){
+        Utils.setPackageName(getContext().getPackageName());
+        Intent intent = new Intent(getContext(), MainActivity.class);
+        intent.putExtra("orderInfo", appPayRequest);
+        //mode 01 测试 00 生产
+        intent.putExtra("mode", "00");
+        // orderInfo 为 Json 字符串。
+        getContext().startActivity(intent);
+    }
 
     public void payWeiXIN(String sdkInfo){
         MNRequestParams params = new MNRequestParams();
@@ -407,15 +463,12 @@ public class PaymentPopup extends BasePopupWindow {
 
     public void payZSP(String sdkInfo){
         ZSP_Param param = new ZSP_Param(sdkInfo);
-
         param.setBackgroundColor(Color.WHITE); // 暂不支持透明色
         param.isAutoClose(); // 默认自动关闭
         param.setShowTime(10000L); // web页面显示时间
         param.setPro(true); // 是否生产环境
         param.setNeedPage(false); // 是否需要web页面
         param.setSdkInfo(sdkInfo); // 后端获取的信息
-
-
         ZSPPayApi.INSTANCE.startPay(getContext(), param, new IPayListener() {
             @Override
             public void onPageOpen() {
@@ -443,17 +496,17 @@ public class PaymentPopup extends BasePopupWindow {
         UnifyPayPlugin.getInstance(getContext()).sendPayRequest(msg);
     }
 
-    private void checkoutYSFOrderPay(String appPayRequest){
-        String tn = "空";
-        try {
-            JSONObject jsonObject = JSONObject.parseObject(appPayRequest);
-            tn = jsonObject.getString("tn");
-        } catch (Exception e1) {
-            e1.printStackTrace();
-        }
-        //UPPayAssistEx.startPay (getContext(), null, null, tn, "00");
-        Log.d("test","云闪付支付 tn = " + tn);
-    }
+//    private void checkoutYSFOrderPay(String appPayRequest){
+//        String tn = "空";
+//        try {
+//            JSONObject jsonObject = JSONObject.parseObject(appPayRequest);
+//            tn = jsonObject.getString("tn");
+//        } catch (Exception e1) {
+//            e1.printStackTrace();
+//        }
+//        //UPPayAssistEx.startPay (getContext(), null, null, tn, "00");
+//        Log.d("test","云闪付支付 tn = " + tn);
+//    }
 
     private void checkoutCmbWXPay(Map<String, Object> options){
         String resData = JSON.toJSONString(options, SerializerFeature.WriteMapNullValue);
@@ -502,7 +555,19 @@ public class PaymentPopup extends BasePopupWindow {
         payRequest.payChannel = GnetePayChannel.ALIPAY;    // 支付宝支付渠道
         GnetePayPlugin.sendPayRequest(getContext(), payRequest);
     }
-
+    public void getPayGatewayNew(String isOverseas,String orderCode,String activityPlatform) {
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getPayGatewayWalmart("0", orderCode, "1")
+                .map(new ResultCodeTransformFunction<>())
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    mChannelAdapter.setNewData(PayGatewayInfo.getInstance().getPayGatewayList(result, mIsRecharge, true));
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
     private void getPayGatewayPromotion() {
 
         RetrofitClient.getInstance()

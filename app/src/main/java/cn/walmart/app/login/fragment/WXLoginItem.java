@@ -1,44 +1,17 @@
 package cn.walmart.app.login.fragment;
 
-import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
-import android.telephony.TelephonyManager;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 
-import androidx.core.app.ActivityCompat;
-
-import com.geetest.onelogin.OneLoginHelper;
-import com.karumi.dexter.Dexter;
-import com.karumi.dexter.listener.PermissionDeniedResponse;
-import com.karumi.dexter.listener.PermissionGrantedResponse;
-import com.karumi.dexter.listener.single.BasePermissionListener;
-import com.karumi.dexter.listener.single.CompositePermissionListener;
-import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.tencent.mm.opensdk.modelmsg.SendAuth;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import cn.walmart.app.R;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.Constant;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultTransformFunction;
-import cn.walmart.app.event.AuthEvent;
-import cn.walmart.app.event.LoginSuccessEvent;
-import cn.walmart.app.login.bean.WXAccessTokenBean;
-import cn.walmart.app.popup.PermissionExplainPopup;
-import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.utils.UUIDGenerator;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -47,10 +20,13 @@ import org.greenrobot.eventbus.ThreadMode;
 import java.util.HashMap;
 import java.util.Map;
 
-import cn.wh.auth.OnCallBack;
-import cn.wh.auth.WAuthService;
-import cn.wh.auth.bean.Result;
-import cn.wh.auth.bean.WParams;
+import cn.walmart.app.R;
+import cn.walmart.app.base.Constant;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.event.AuthEvent;
+import cn.walmart.app.event.LoginSuccessEvent;
+import cn.walmart.app.login.bean.WXAccessTokenBean;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -93,7 +69,7 @@ public class WXLoginItem extends LinearLayout implements View.OnClickListener {
         super.onFinishInflate();
         findViewById(R.id.wx_login).setOnClickListener(this);
 
-        EventBus.getDefault().register(this);
+//        EventBus.getDefault().register(this);
     }
 
     @Override
@@ -101,14 +77,14 @@ public class WXLoginItem extends LinearLayout implements View.OnClickListener {
         int id = view.getId();
         switch (id) {
             case R.id.wx_login:
-                if(mFragment instanceof LoginFragment){
-                    if(!((LoginFragment) mFragment).getCbChoice()){
+                if (mFragment instanceof LoginFragment) {
+                    if (!((LoginFragment) mFragment).getCbChoice()) {
                         mFragment.showToast("请阅读并勾选用户协议");
                         return;
                     }
                 }
-                if(isOneLogin){
-                    if(!isChecked){
+                if (isOneLogin) {
+                    if (!isChecked) {
                         mFragment.showToast("请阅读并勾选用户协议");
                         return;
                     }
@@ -154,9 +130,7 @@ public class WXLoginItem extends LinearLayout implements View.OnClickListener {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(wXAccessTokenBean -> {
-
                     LoginWX(wXAccessTokenBean);
-
                 }, throwable -> {
                     mFragment.hideLoading();
                     Timber.e(throwable, throwable.getMessage());
@@ -166,26 +140,24 @@ public class WXLoginItem extends LinearLayout implements View.OnClickListener {
 
     @SuppressLint("CheckResult")
     private void LoginWX(WXAccessTokenBean wxAccessTokenBean) {
+        Map<String, Object> options = new HashMap<>();
+        options.put("openId",wxAccessTokenBean.getOpenid());
+        options.put("token",wxAccessTokenBean.getAccess_token());
+        options.put("deviceInfo","{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}" );
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .appLoginWX(
-                        wxAccessTokenBean.getUnionid(),
-                        wxAccessTokenBean.getOpenid(),
-                        Constant.sdk.tencent.WE_CHAT_APP_ID,
-                        wxAccessTokenBean.getAccess_token(),
-                        "0"
-                )
+                .appLoginWXNew(options)
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(resultBean -> {
+                .subscribe(result -> {
 
-                    if (resultBean != null && resultBean.getNeedBind()) {
+                    if (result != null && result.getData().getNeedBind()) {
                         Intent intent = LoginBaseActivity.getIntentWithFragment(mFragment.getActivity(), BindPhoneFragment.class);
-                        intent.putExtra(BindPhoneFragment.USER_UNION_LOGIN_ID, resultBean.getUnionLoginId());
+                        intent.putExtra(BindPhoneFragment.USER_UNION_LOGIN_ID, result.getData().getUnionLoginId());
                         mFragment.getActivity().startActivity(intent);
                     } else {
-                        String token = resultBean.getUt();
+                        String token = result.getData().getUt();
                         EventBus.getDefault().post(new LoginSuccessEvent(token, mFragment));
                     }
 

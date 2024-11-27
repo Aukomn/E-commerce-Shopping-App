@@ -11,6 +11,8 @@ public class OrderListEntity implements Serializable {
     public String orderSourceCode;
     public Integer orderStatus;
     public String orderStatusStr;
+    public String orderCreateTimeStr;
+    public String extField1;
     public Double itemsTotalCount;
     public List<OrdersDTO> orders;
     public String storeName;
@@ -56,6 +58,8 @@ public class OrderListEntity implements Serializable {
         public OperationDTO canUpdateAddress;
         public OperationDTO canCancel;
         public OperationDTO canRequireInvoice;
+        public OperationDTO canReorderInvoice;
+
 
     }
 

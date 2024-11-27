@@ -1,6 +1,7 @@
 package cn.walmart.app.utils;
 
 import android.content.Context;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
@@ -36,8 +37,11 @@ public class ToastUtil {
 
     public static void alert(Context context, CharSequence text) {
         close();
-        currentToast = Toast.makeText(context, text, Toast.LENGTH_SHORT);
-        currentToast.show();
+        if(TextUtils.isEmpty(text)){
+            currentToast = Toast.makeText(context, text, Toast.LENGTH_SHORT);
+            currentToast.show();
+        }
+
     }
 
     public static void alertCenter(Context context, CharSequence text) {

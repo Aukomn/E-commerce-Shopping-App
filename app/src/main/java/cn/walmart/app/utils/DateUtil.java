@@ -7,6 +7,7 @@ import android.text.TextUtils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
@@ -344,6 +345,16 @@ public class DateUtil {
             strTime = "";
         }
         return strTime;
+    }
+
+    /**
+     * 获取后几天的日期
+     */
+    public static String getAfterTime(int day,String type){
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DAY_OF_MONTH, day); // 当前日期后面的7天
+        Date date = calendar.getTime();
+        return formatDate(date,type);
     }
 
 }

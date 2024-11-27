@@ -5,7 +5,6 @@ import android.graphics.Color;
 import android.os.Build;
 import android.text.SpannableString;
 import android.text.style.AbsoluteSizeSpan;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -23,6 +22,18 @@ import com.google.android.flexbox.FlexDirection;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+import com.youth.banner.Banner;
+import com.youth.banner.adapter.BannerAdapter;
+import com.youth.banner.indicator.CircleIndicator;
+
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
 import cn.walmart.app.R;
 import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -30,6 +41,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
@@ -48,18 +60,6 @@ import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-import com.youth.banner.Banner;
-import com.youth.banner.adapter.BannerAdapter;
-import com.youth.banner.indicator.CircleIndicator;
-
-import org.json.JSONObject;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -433,7 +433,8 @@ public class ShopBannerProvider extends BaseItemProvider<PlatformPageMultiItem, 
                         .setText(R.id.tv_recommend_goods_price, getPrice("¥" + StringUtil.getPrice(item.getPlist().getAvailablePrice())))
                         .setText(R.id.tv_recommend_goods_description, item.getMpName())
                         .setOnClickListener(R.id.ly_item, v -> {
-                            mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//                            mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+                            GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
                         });
             } catch (Exception e) {
                 e.printStackTrace();

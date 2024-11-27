@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_current_address"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:id="@+id/ll_current_address"
-    android:visibility="gone"
+    android:layout_marginLeft="@dimen/dp_12"
+    android:layout_marginTop="8dp"
+    android:layout_marginRight="@dimen/dp_12"
+    android:background="@drawable/bg_ffffff_r12"
     android:gravity="center_vertical"
     android:orientation="vertical"
-    android:layout_marginLeft="@dimen/dp_12"
-    android:layout_marginRight="@dimen/dp_12"
+    android:paddingLeft="12dp"
     android:paddingTop="@dimen/dp_12"
     android:paddingBottom="@dimen/dp_12"
-    android:layout_marginTop="8dp"
-    android:paddingLeft="12dp"
-    android:background="@drawable/bg_ffffff_r12"
+    android:visibility="gone"
     tools:visibility="visible">
 
     <!-- 第一个水平LinearLayout -->
@@ -26,7 +26,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="当前配送至:"
-            android:textColor="#ff323638"
+            android:textColor="@color/color_323638"
             android:textSize="16sp" />
 
         <TextView
@@ -34,31 +34,35 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="4dp"
-            android:text="众和壹家公寓"
-            android:textColor="#ff111314"
-            android:textSize="16sp" />
+            android:text=""
+            android:textColor="@color/main_tv_color"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/ll_delivery_info"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="gone"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:visibility="gone">
 
         <TextView
+            android:id="@+id/tv_address_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="小柒"
-            android:textColor="#ff5c6163"
+            android:textColor="@color/color_5c6163"
             android:textSize="14sp" />
 
         <TextView
+            android:id="@+id/tv_address_mobile"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"
             android:text="186****5865"
-            android:textColor="#ff5c6163"
+            android:textColor="@color/color_5c6163"
             android:textSize="14sp" />
 
     </LinearLayout>

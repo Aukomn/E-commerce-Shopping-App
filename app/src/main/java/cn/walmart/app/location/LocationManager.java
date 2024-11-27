@@ -2,6 +2,7 @@ package cn.walmart.app.location;
 
 import android.Manifest;
 import android.content.Context;
+import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -20,6 +21,7 @@ import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.concurrent.Executors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.bean.model.ShareInfo;
@@ -97,6 +99,12 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
     //当前区域名称
     private String areaName;
 
+    //当前省名称
+    public String provinceName;
+    //当前省code
+    public String provinceCode;
+    //当前市code
+    public String cityCode;
     //当前定位信息
     private AMapLocation mLocation;
 
@@ -129,6 +137,18 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
 
     public String getCity() {
         return mCity;
+    }
+
+    public String getProvinceName() {
+        return provinceName;
+    }
+
+    public String getProvinceCode() {
+        return provinceCode;
+    }
+
+    public String getCityCode() {
+        return cityCode;
     }
 
     public String getAreaCode() {
@@ -193,12 +213,18 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
                     LineDistance(lastLatLng, mLatLng);
                     mIsBackTop = false;
                 }
-                Log.v("abcc", "55mLatLng==" + mLatLng);
+                Log.v("LocationManager", "55mLatLng==" + mLatLng);
                 mHistoryLatLng = mLatLng;
 
                 //一开始进入主页设置当前的城市位置和编码
+                if (!StringUtil.isEmpty(aMapLocation.getProvince())) {
+                    provinceName = aMapLocation.getProvince();
+                }
                 if (!StringUtil.isEmpty(aMapLocation.getCity())) {
                     mCity = aMapLocation.getCity();
+                }
+                if (!StringUtil.isEmpty(aMapLocation.getCityCode()) && aMapLocation.getCityCode().length() > 4) {
+                    cityCode = aMapLocation.getCityCode();
                 }
                 if (!StringUtil.isEmpty(aMapLocation.getAdCode()) && aMapLocation.getAdCode().length() > 4) {
                     //区域编码转化为城市编码（暂用区域编码）
@@ -260,19 +286,24 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
         mShouldCallAddressChange = shouldCallAddressChange;
         mLocationPermissionHandler = handler;
         if (locationEnable()) {
-            mLocating = true;
-            mLocationClient = new AMapLocationClient(mContext);
-            mLocationClient.setLocationListener(this);
-            mLocationClient.setLocationOption(mLocationClientOption);
+            Executors.newSingleThreadExecutor().submit(new Runnable() {
+                @Override
+                public void run() {
+                    mLocating = true;
+                    mLocationClient = new AMapLocationClient(mContext);
+                    mLocationClient.setLocationListener(LocationManager.this);
+                    mLocationClient.setLocationOption(mLocationClientOption);
 
-            if (!mLocationHandlers.isEmpty()) {
-                HashSet<LocationHandler> handlers = new HashSet<>(mLocationHandlers.size());
-                handlers.addAll(mLocationHandlers);
-                for (LocationHandler locationHandler : handlers) {
-                    locationHandler.onLocationManagerStart();
+                    if (!mLocationHandlers.isEmpty()) {
+                        HashSet<LocationHandler> handlers = new HashSet<>(mLocationHandlers.size());
+                        handlers.addAll(mLocationHandlers);
+                        for (LocationHandler locationHandler : handlers) {
+                            locationHandler.onLocationManagerStart();
+                        }
+                    }
+                    mLocationClient.startLocation();
                 }
-            }
-            mLocationClient.startLocation();
+            });
         } else {
             //ToastUtilWhite.alertCenterLong(mContext,"位置权限使用说明：\n用于获取附近店铺");
             permissionExplainPopup = new PermissionExplainPopup(mContext);
@@ -293,7 +324,7 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
     //获取地址 如果地址为空会先去定位 然后调用代理
     public void fetchAddress(LocationPermissionHandler handler) {
         ShareInfo info = ShareInfo.getInstance();
-        if (info.hasAddress()) {
+        if (info.hasAddress() && !info.isDefaultLocation()) {
             callAddressChange();
         } else {
             startLocation(true, handler);
@@ -317,6 +348,23 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
                 }
             }
         }
+    }
+
+    /** 权限和定位都开启 */
+    public boolean locationAndGpsEnable() {
+        return locationEnable() && isGpsOPen(mContext);
+    }
+
+    /**
+     * 判断GPS是否开启，GPS或者AGPS开启一个就认为是开启的
+     *
+     * @param context
+     * @return true 表示开启
+     */
+    public boolean isGpsOPen(Context context) {
+        android.location.LocationManager locationManager
+                = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+        return locationManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER);
     }
 
     //判断是否可以定位
@@ -352,29 +400,30 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
     }
 
     //生成定位信息
-    public void generateLocationAddressInfo() {
+    public LocationAddressInfo generateLocationAddressInfo() {
         ShareInfo info = ShareInfo.getInstance();
-        LocationAddressInfo addressInfo = new LocationAddressInfo();
+        LocationAddressInfo addressInfo = new LocationAddressInfo(true);
         addressInfo.address = getAddress();
         addressInfo.latLng = getLatLng();
         addressInfo.error = getError();
         addressInfo.areaCode = getAreaCode();
         addressInfo.areaName = getAreaName();
         addressInfo.mCity = getCity();
-        info.setLocationAddressInfo(addressInfo);
-
-        //首次进入首页时，需要当前城市信息
-        if (StringUtil.isEmpty(info.getCity())) {
-            CityChoiceInfo cityChoiceInfo = new CityChoiceInfo();
-            cityChoiceInfo.mCity = getCity();
-            cityChoiceInfo.areaCode = getAreaCode();
-            info.setLocationAddressInfo(cityChoiceInfo);
+//        info.setLocationAddressInfo(addressInfo);
+//
+//        //首次进入首页时，需要当前城市信息
+        if (getError() == ERROR_NOT && !StringUtil.isEmpty(getCity())) {
+            if (TextUtils.isEmpty(info.getCity())) {
+                CityChoiceInfo cityChoiceInfo = new CityChoiceInfo();
+                cityChoiceInfo.mCity = getCity();
+                cityChoiceInfo.areaCode = getAreaCode();
+                info.setLocationAddressInfo(cityChoiceInfo);
+                if (StringUtil.isEmpty(info.getSelectCity())) {
+                    info.setSelectCity(getCity());
+                }
+            }
         }
-
-        //首次进入首页时，需要当前城市名称（搜索地址默认城市）
-        if (StringUtil.isEmpty(info.getSelectCity())) {
-            info.setSelectCity(getCity());
-        }
+        return addressInfo;
     }
 
     @AfterPermissionGranted(LOCATION_PERMISSION)

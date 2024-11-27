@@ -136,8 +136,8 @@ public class AddressSearchFragment extends BaseFragment implements PoiSearch.OnP
         if (mAdapter == null) {
             mAdapter = new AddressSearchAdapter(mContext);
         }
-        LatLng latLng = LocationManager.getInstance().getHistoryLatLng();
-        if (latLng != null) {
+//        LatLng latLng = LocationManager.getInstance().getHistoryLatLng();
+//        if (latLng != null) {
             if (StringUtil.isEmpty(mSearchKey)) {
                 mAdapter.setLoadMoreEnable(false);
                 mAdapter.setShouldDisplayEmptyView(false);
@@ -154,11 +154,11 @@ public class AddressSearchFragment extends BaseFragment implements PoiSearch.OnP
                 mPoiSearch.setOnPoiSearchListener(this);
                 mPoiSearch.searchPOIAsyn();
             }
-        } else {
-            mAdapter.setLoadMoreEnable(false);
-            mAdapter.setShouldDisplayEmptyView(true);
-            mAdapter.notifyDataSetChanged();
-        }
+//        } else {
+//            mAdapter.setLoadMoreEnable(false);
+//            mAdapter.setShouldDisplayEmptyView(true);
+//            mAdapter.notifyDataSetChanged();
+//        }
     }
 
     @Override
@@ -226,21 +226,21 @@ public class AddressSearchFragment extends BaseFragment implements PoiSearch.OnP
             super(context);
 
             View emptyView = LayoutInflater.from(context).inflate(R.layout.address_search_empty_view, null);
-            TextView textView = emptyView.findViewById(R.id.again);
-            CornerBorderDrawable.setDrawable(textView, SizeUtil.pxFormDip(3, context),
-                    0, SizeUtil.pxFormDip(1,
-                            context), ContextCompat.getColor(context, R.color.color_ff101b));
-            textView.setOnClickListener(new OnSingleClickListener() {
-                @Override
-                public void onSingleClick(View v) {
-                    //重新查找
-                    if (mSearchBar != null) {
-                        mSearchBar.getEditText().setText("");
-                        //getContext()可能为空
-                        AppUtil.showSoftInputMethod(_mActivity, mSearchBar.getEditText());
-                    }
-                }
-            });
+//            TextView textView = emptyView.findViewById(R.id.again);
+//            CornerBorderDrawable.setDrawable(textView, SizeUtil.pxFormDip(3, context),
+//                    0, SizeUtil.pxFormDip(1,
+//                            context), ContextCompat.getColor(context, R.color.color_ff101b));
+//            textView.setOnClickListener(new OnSingleClickListener() {
+//                @Override
+//                public void onSingleClick(View v) {
+//                    //重新查找
+//                    if (mSearchBar != null) {
+//                        mSearchBar.getEditText().setText("");
+//                        //getContext()可能为空
+//                        AppUtil.showSoftInputMethod(_mActivity, mSearchBar.getEditText());
+//                    }
+//                }
+//            });
             setEmptyView(emptyView);
         }
 

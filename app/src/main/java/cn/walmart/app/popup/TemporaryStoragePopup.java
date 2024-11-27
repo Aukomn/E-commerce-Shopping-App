@@ -64,7 +64,6 @@ public class TemporaryStoragePopup extends BasePopupWindow {
         this.mFragment = mFragment;
         this.specifyLocation = specifyLocation;
         setOutSideDismiss(true);
-        setBackgroundColor(0);
         setPopupGravity(Gravity.BOTTOM);
         initViews();
     }

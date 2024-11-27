@@ -9,9 +9,10 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@drawable/shape_bg_f3f5f6_co_4"
-        android:paddingLeft="@dimen/dp_8"
+        android:paddingStart="@dimen/dp_8"
         android:textColor="@color/color_888E91"
         android:textSize="@dimen/sp_12"
+        tools:ignore="RtlSymmetry"
         tools:text="番茄" />
 
 </RelativeLayout>

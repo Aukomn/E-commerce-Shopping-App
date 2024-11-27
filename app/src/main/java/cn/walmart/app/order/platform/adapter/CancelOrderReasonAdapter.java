@@ -1,5 +1,7 @@
 package cn.walmart.app.order.platform.adapter;
 
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;

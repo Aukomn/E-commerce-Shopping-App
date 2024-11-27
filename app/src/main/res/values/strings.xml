@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <item name="tag_scale_type" type="id" />
 
     <!-- 通用 -->
@@ -258,5 +258,7 @@
     <string name="price_from_low_to_high">价格从低到高</string>
     <string name="default_sort">默认排序</string>
     <string name="done">完成</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>

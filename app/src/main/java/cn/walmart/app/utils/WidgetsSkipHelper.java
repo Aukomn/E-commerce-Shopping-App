@@ -1,58 +1,18 @@
 package cn.walmart.app.utils;
 
-import android.content.Intent;
-import android.os.Build;
-import android.util.Log;
-import android.view.Gravity;
+import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_CHOICE;
+import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_GLOBAL;
+import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_MALL;
 
-import com.sobot.chat.activity.WebViewActivity;
+import android.os.Build;
+
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
-import cn.walmart.app.BuildConfig;
-import cn.walmart.app.activities.FloorNavigationFragment;
-import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
-import cn.walmart.app.base.App;
-import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.coupon.fragment.GetCouponFragment;
-import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.globalshop.GlobalShopFragment;
-import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.group.fragment.GroupHomeNewFragment;
-import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopAllCateFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailChildShopFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.NewHomeShopAllCateFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.YunShopDetailsSearchFragment;
-import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFragment;
-import cn.walmart.app.platform.cate.fragment.PlatformClassificationFragment;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
-import cn.walmart.app.platform.home.bean.CmsCouponBean;
-import cn.walmart.app.platform.home.bean.Link;
-import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
-import cn.walmart.app.platform.search.fragment.NewPlatformSearchResultFragment;
-import cn.walmart.app.platform.search.fragment.PlatformSearchResultFragment;
-import cn.walmart.app.platform.search.fragment.SearchClassificationFragment;
-import cn.walmart.app.platform.search.fragment.all.SearchAllGoodsResultFragment;
-import cn.walmart.app.platform.search.fragment.all.SearchAllHomeResultFragment;
-import cn.walmart.app.platform.search.fragment.classify.GlobalSearchFragment;
-import cn.walmart.app.platform.search.fragment.classify.ServiceSearchFragment;
-import cn.walmart.app.platform.usercenter.fragment.OpenSuperVipFragment;
-import cn.walmart.app.platform.usercenter.fragment.VipInterestsFragment;
-import cn.walmart.app.popup.RandomCouponPopup;
-import cn.walmart.app.popup.VipInterestsCodePopup;
-import cn.walmart.app.seckill.fragment.SeckillFragment;
 
 import org.greenrobot.eventbus.EventBus;
 import org.json.JSONArray;
-import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -61,15 +21,39 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import cn.walmart.app.BuildConfig;
+import cn.walmart.app.activities.FloorNavigationFragment;
+import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
+import cn.walmart.app.base.App;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.cmsformat.CmsFormatFragment;
+import cn.walmart.app.coupon.fragment.GetCouponFragment;
+import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.globalshop.GlobalShopFragment;
+import cn.walmart.app.group.GroupFragment;
+import cn.walmart.app.group.fragment.GroupHomeNewFragment;
+import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsSearchFragment;
+import cn.walmart.app.o2ohome.shopdetails.fragment.NewHomeShopAllCateFragment;
+import cn.walmart.app.o2ohome.shopdetails.fragment.YunShopDetailsSearchFragment;
+import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFragment;
+import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
+import cn.walmart.app.platform.home.bean.Link;
+import cn.walmart.app.platform.search.fragment.NewPlatformSearchResultFragment;
+import cn.walmart.app.platform.search.fragment.all.SearchAllGoodsResultFragment;
+import cn.walmart.app.platform.search.fragment.all.SearchAllHomeResultFragment;
+import cn.walmart.app.platform.search.fragment.classify.GlobalSearchFragment;
+import cn.walmart.app.popup.RandomCouponPopup;
+import cn.walmart.app.seckill.fragment.SeckillFragment;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
-import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
-
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_CHOICE;
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_GLOBAL;
-import static cn.walmart.app.platform.home.bean.ReleasePageBean.TYPE_MALL;
 
 //首页挂件跳转工具
 public class WidgetsSkipHelper {
@@ -318,9 +302,7 @@ public class WidgetsSkipHelper {
                 return;
             }
             String pageId = appData.substring(appData.indexOf("id=") + 3, appData.length());
-
             mFragment.start(CmsFormatFragment.newInstance(pageId, link.getShowYun()));
-
         }
 
         //商品
@@ -330,7 +312,8 @@ public class WidgetsSkipHelper {
                 return;
             }
             String goodsId = appData.substring(appData.indexOf("itemId=") + 7, appData.length());
-            mFragment.start(GoodsDetailFragment.newInstance(goodsId));
+//            mFragment.start(GoodsDetailFragment.newInstance(goodsId));
+            GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(goodsId));
 
         }
 
