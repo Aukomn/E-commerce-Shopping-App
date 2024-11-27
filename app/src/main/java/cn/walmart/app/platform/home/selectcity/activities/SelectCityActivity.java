@@ -471,6 +471,10 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                             if (!isGpsOPen(SelectCityActivity.this)) {
                                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                                 startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                            } else {
+                                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                                intent.setData(Uri.parse("package:" + getPackageName()));
+                                startActivity(intent);
                             }
                         }
                     }
