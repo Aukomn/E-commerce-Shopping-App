@@ -102,6 +102,7 @@ import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
 import cn.walmart.app.order.map.DeliveryPSListtBean;
 import cn.walmart.app.order.map.DeliverySelectBean;
 import cn.walmart.app.order.map.DeliverySelectListtBean;
+import cn.walmart.app.order.map.LogisticInfoDataBean;
 import cn.walmart.app.order.map.TransportDataBean;
 import cn.walmart.app.order.map.TransportTypeBean;
 import cn.walmart.app.order.myorder.bean.JdReturnTypeBean;
@@ -2036,6 +2037,10 @@ public interface ApiService2 {
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
     Observable<TransportDataBean> transportGetType(@QueryMap Map<String, Object> options);
 
+    //极速达、半日达物流轨迹详情
+    @GET("/oms-api/frontapi/myorderlogistics/order/logistics/get")
+    Observable<LogisticInfoDataBean> ordergetLogisticInfo(@QueryMap Map<String, Object> options);
+
     //物流查询
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
     Observable<DeliveryPSListtBean> deliveryNewSelectList(@QueryMap Map<String, Object> options);
@@ -2731,6 +2736,18 @@ public interface ApiService2 {
             @Query("areaCode") String areaCode,
             @Query("longitude") double longitude,
             @Query("latitude") double latitude,
+            @Query("currentPage") int currentPage,
+            @Query("itemsPerPage") int itemsPerPage
+    );
+
+    /**
+     * 获取首页橱窗商品数据
+     */
+    @GET("cms-web/frontapi/common/module/product/get")
+    Observable<ResultCode<GoodModuleDataBean>> getProductDisplayWindow(
+            @Query("moduleId") long moduleId,
+            @Query("positioner") String positioner,
+            @Query("groupKeys") String groupKeys,
             @Query("currentPage") int currentPage,
             @Query("itemsPerPage") int itemsPerPage
     );

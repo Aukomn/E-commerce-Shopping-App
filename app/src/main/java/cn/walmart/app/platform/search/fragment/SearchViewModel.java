@@ -126,9 +126,9 @@ public class SearchViewModel extends BaseViewModel {
                         for (CategoryProductEntity item : list) {
                             for (CategoryProductsPriceEntity priceEntity : productsPrice) {
                                 if (Objects.equals(item.mpId, priceEntity.mpId)) {
-                                    item.price = priceEntity.salePriceWithTax;
+                                    item.salePriceWithTax = priceEntity.salePriceWithTax;
                                     item.marketPrice = priceEntity.marketPrice;
-                                    item.minPrice = priceEntity.livePrice;
+//                                    item.minPrice = priceEntity.livePrice;
                                     item.stockNum = priceEntity.stockNum;
                                 }
                             }

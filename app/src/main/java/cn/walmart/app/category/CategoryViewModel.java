@@ -10,6 +10,7 @@ import com.blankj.utilcode.util.ObjectUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -39,7 +40,7 @@ public class CategoryViewModel extends BaseViewModel {
         Map<String, Object> params = new ArrayMap<>();
         params.put("type", 1);
         params.put("pageType", 1);
-        params.put("deliveryType", 1); //1: 极速达 2: 半日达 3: 全城配 4: 全球购
+//        params.put("deliveryType", Arrays.asList(1,2,3,4)); //1: 极速达 2: 半日达 3: 全城配 4: 全球购
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getCategoryList(params)
@@ -56,7 +57,7 @@ public class CategoryViewModel extends BaseViewModel {
     public void getNextLevelCateList(BaseFragment context, Long cateId) {
         Map<String, Object> params = new ArrayMap<>();
         params.put("navCategoryIds", cateId);
-        params.put("preview", 0);
+        params.put("preview", 1);
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getNextLevelCategoryList(params)
@@ -126,9 +127,13 @@ public class CategoryViewModel extends BaseViewModel {
                         for (CategoryProductEntity item : list) {
                             for (CategoryProductsPriceEntity priceEntity : productsPrice) {
                                 if (Objects.equals(item.mpId, priceEntity.mpId)) {
-                                    item.price = priceEntity.salePriceWithTax;
+                                    item.salePriceWithoutTax = priceEntity.salePriceWithoutTax;
+                                    item.salePriceWithTax = priceEntity.salePriceWithTax;
                                     item.marketPrice = priceEntity.marketPrice;
-                                    item.minPrice = priceEntity.livePrice;
+                                    item.hermesPrice = priceEntity.hermesPrice;
+                                    item.memberPrice = priceEntity.memberPrice;
+                                    item.unit = priceEntity.unit;
+
                                     item.stockNum = priceEntity.stockNum;
                                     item.hermesPriceTag = priceEntity.hermesPriceTag;
                                     item.optionTagList = priceEntity.optionTagList;
