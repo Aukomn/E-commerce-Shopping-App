@@ -58,7 +58,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                     if (Objects.equals(it.getFirst().productVO.id, priceEntity.mpId)) {
                                         it.getFirst().productVO.price = priceEntity.salePriceWithTax;
                                         it.getFirst().productVO.marketPrice = priceEntity.marketPrice;
-//                                        it.getFirst().productVO.minPrice = priceEntity.livePrice;
+                                        it.getFirst().productVO.hermesPrice = priceEntity.hermesPrice;
                                         it.getFirst().productVO.stockNum = priceEntity.stockNum;
                                     }
                                 }

@@ -64,12 +64,7 @@ public class FilterView extends LinearLayout {
             }
             clear();
         });
-        findViewById(R.id.gray_cover).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                clear();
-            }
-        });
+        findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
 
     public void showFilterView(List<FilterEntity.DeliveryDTO> data, CategoryPopup.FilterCallback callback) {
@@ -109,9 +104,7 @@ public class FilterView extends LinearLayout {
             clear();
         });
 
-        findViewById(R.id.gray_cover).setOnClickListener(v -> {
-            clear();
-        });
+        findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
 
     }
 

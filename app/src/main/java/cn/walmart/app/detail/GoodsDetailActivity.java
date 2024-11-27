@@ -11,19 +11,27 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.tabs.TabLayout;
 import com.gyf.immersionbar.ImmersionBar;
+import com.shuyu.gsyvideoplayer.GSYVideoManager;
+import com.shuyu.gsyvideoplayer.listener.GSYSampleCallBack;
+import com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer;
+import com.youth.banner.listener.OnPageChangeListener;
 
 import java.util.Objects;
 
 import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.databinding.ActivityGoodsDetailBinding;
+import cn.walmart.app.detail.adapter.BannerVideoHolder;
 
 public class GoodsDetailActivity extends HyperBaseActivity {
 
     private ActivityGoodsDetailBinding binding;
     private GoodsDetailViewModel viewModel;
+
+    private StandardGSYVideoPlayer player;
 
     private int productTop, reviewsTop, featureTop;
     private int appBarHeight, dividerHeight;
@@ -167,6 +175,22 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         binding.btnAddCart.setOnClickListener(v -> {
             viewModel.addCart(getGoodsId(), 1);
         });
+        binding.moduleProduct.banner.addOnPageChangeListener(new OnPageChangeListener() {
+            @Override
+            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+                stopVideo(position);
+            }
+
+            @Override
+            public void onPageSelected(int position) {
+                binding.moduleProduct.banner.isAutoLoop(true);
+                binding.moduleProduct.banner.start();
+            }
+
+            @Override
+            public void onPageScrollStateChanged(int state) {
+            }
+        });
     }
 
     private void updateTabSelection(int scrollY) {
@@ -195,4 +219,53 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         }
     }
 
+    private void stopVideo(int position) {
+        if (player == null) {
+            RecyclerView.ViewHolder viewHolder = binding.moduleProduct.banner.getAdapter().getViewHolder();
+            if (viewHolder instanceof BannerVideoHolder) {
+                BannerVideoHolder holder = (BannerVideoHolder) viewHolder;
+                player = holder.player;
+                if (position != 0) {
+                    player.onVideoPause();
+                }
+                initPlayListener();
+            }
+        } else {
+            if (position != 0) {
+                player.onVideoPause();
+            }
+        }
+    }
+
+    private void initPlayListener() {
+        player.setVideoAllCallBack(new GSYSampleCallBack() {
+            @Override
+            public void onClickStartIcon(String url, Object... objects) {
+                super.onClickStartIcon(url, objects);
+                binding.moduleProduct.banner.isAutoLoop(false);
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (player != null) {
+            player.onVideoResume();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (player != null) {
+            player.onVideoPause();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        GSYVideoManager.releaseAllVideos();
+    }
 }

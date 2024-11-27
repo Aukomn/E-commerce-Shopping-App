@@ -101,6 +101,7 @@ android {
     configurations.all {
         resolutionStrategy {
             force 'androidx.core:core:1.6.0'
+            force 'androidx.appcompat:appcompat:1.2.0'
             force 'androidx.fragment:fragment:1.1.0'
         }
     }
@@ -285,6 +286,10 @@ dependencies {
     api 'com.squareup.picasso:picasso:2.5.2'
 
     implementation 'com.baidu.mobstat:mtj-sdk-circle:latest.integration'
+
+    implementation 'com.github.CarGuo.GSYVideoPlayer:gsyvideoplayer-java:v10.0.0'
+    implementation 'com.github.CarGuo.GSYVideoPlayer:gsyvideoplayer-arm64:v10.0.0'
+    implementation 'com.github.CarGuo.GSYVideoPlayer:gsyvideoplayer-armv7a:v10.0.0'
 
     debugImplementation 'cn.walmart.app:flutter_debug:1.0'
 //    profileImplementation 'cn.walmart.app:flutter_profile:1.0'

@@ -1,7 +1,7 @@
 package cn.walmart.app.platform.home.bean;
 
 public class StoreIdTypeBean {
-    /** 配送方式 */
+    /** 配送方式:1极速达、2半日达、3全城配、4全球购 */
     private int deliveryType;
     /** 门店 */
     private long storeId;
@@ -11,12 +11,15 @@ public class StoreIdTypeBean {
     public void setStoreDistance(double storeDistance) {
         this.storeDistance = storeDistance;
     }
+
     public double getStoreDistance() {
         return storeDistance;
     }
+
     public void setDeliveryType(int deliveryType) {
         this.deliveryType = deliveryType;
     }
+
     public int getDeliveryType() {
         return deliveryType;
     }
@@ -24,6 +27,7 @@ public class StoreIdTypeBean {
     public void setStoreId(long storeId) {
         this.storeId = storeId;
     }
+
     public long getStoreId() {
         return storeId;
     }

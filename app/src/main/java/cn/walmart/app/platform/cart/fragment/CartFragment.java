@@ -12,6 +12,7 @@ import android.text.TextUtils;
 import android.text.style.ForegroundColorSpan;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.ImageView;
@@ -23,6 +24,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -97,6 +99,7 @@ import cn.walmart.app.platform.dialog.SwitchYtaiDialog;
 import cn.walmart.app.platform.search.fragment.classify.PromotionGoodsFragment;
 import cn.walmart.app.platform.search.widget.CouponView;
 import cn.walmart.app.platform.usercenter.fragment.BuyCouponListFragment;
+import cn.walmart.app.popup.PromptCartWeightPopup;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.BigDecimalUtils;
@@ -115,6 +118,7 @@ import cn.walmart.app.widget.drawable.CornerBorderDrawable;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
+import cn.walmart.app.widget.view.CartEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Consumer;
 import io.reactivex.internal.functions.Functions;
@@ -193,6 +197,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     TextView totalPrice;
     @BindView(R.id.go_pay)
     TextView goPay;
+    @BindView(R.id.scroll)
+    NestedScrollView scroll;
+    @BindView(R.id.ll_cart_locate)
+    RelativeLayout ll_cart_locate;
     //清空
     @BindView(R.id.btn_invalid_delete)
     TextView btn_invalid_delete;
@@ -279,22 +287,41 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             }
         });
         RxJavaPlugins.setErrorHandler(Functions.emptyConsumer());
-
-        String text = "9.9元购30元省钱包，无门槛抵现金使用";
-        SpannableString spannableString = new SpannableString(text);
-        int start99 = text.indexOf("9.9元");
-        int end99 = start99 + "9.9元".length();
-        spannableString.setSpan(new ForegroundColorSpan(Color.RED), start99, end99, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        int start30 = text.indexOf("30元");
-        int end30 = start30 + "30元".length();
-        spannableString.setSpan(new ForegroundColorSpan(Color.RED), start30, end30, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+//
+//        String text = "9.9元购30元省钱包，无门槛抵现金使用";
+//        SpannableString spannableString = new SpannableString(text);
+//        int start99 = text.indexOf("9.9元");
+//        int end99 = start99 + "9.9元".length();
+//        spannableString.setSpan(new ForegroundColorSpan(Color.RED), start99, end99, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+//        int start30 = text.indexOf("30元");
+//        int end30 = start30 + "30元".length();
+//        spannableString.setSpan(new ForegroundColorSpan(Color.RED), start30, end30, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
 //        tv_cart_coupon_title.setText(spannableString);
 
 //        getDistributionAddress();
 //        getAdSource();
     }
 
-    private void getcardList() {
+    private void isNoCart() {
+        if (cartBean != null) {
+            if (cartBean.getCartSummary() != null && cartBean.getCartSummary().getTotalNum() != 0) {
+//                ll_cart_locate 定位
+//                rv_list_one商品列表
+//                bottom_view底部全选 价格
+//                ll_cart_locate.setVisibility(View.VISIBLE);
+//                bindEmptyView();
+                bottom_view.setVisibility(View.VISIBLE);
+                return;
+            } else {
+//                ll_cart_locate.setVisibility(View.GONE);
+                bottom_view.setVisibility(View.GONE);
+            }
+        } else {
+//                ll_cart_locate.setVisibility(View.GONE);
+
+            bottom_view.setVisibility(View.GONE);
+        }
+
     }
 
     @Override
@@ -400,10 +427,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     } else {
                         checkStore();
                     }
-                } catch (NullPointerException | IndexOutOfBoundsException e) {
+                } catch (NullPointerException |
+                         IndexOutOfBoundsException e) {
                     e.printStackTrace();
                     Toast.makeText(_mActivity, "结算失败，数据缺少", Toast.LENGTH_SHORT).show();
                 }
+
                 break;
             case R.id.buy_coupon_cart:
 
@@ -487,17 +516,25 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                             );
                                         } else {
                                             try {
-                                                StringBuffer stringBuffer = new StringBuffer();
+//                                                StringBuffer stringBuffer = new StringBuffer();
+                                                String name1 = "", content1 = "", name2 = "", content2 = "", name3 = "", content3 = "";
                                                 for (int i = 0; i < groupListBean.size(); i++) {
                                                     if (groupListBean.get(i).getGroup().equals("极速达")) {
-                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
+                                                        name1 = groupListBean.get(i).getGroup();
+                                                        content1 = "单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg";
+//                                                        stringBuffer.append(groupListBean.get(i).getGroup()
+//                                                                + "单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
                                                     } else if (groupListBean.get(i).getGroup().equals("半日达")) {
-                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
+                                                        name2 = groupListBean.get(i).getGroup();
+                                                        content2 = "单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg";
+//                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
                                                     } else {
-                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送冷藏/冷冻重量：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
+                                                        name3 = groupListBean.get(i).getGroup();
+                                                        content3 = "单笔订单可配送冷藏/冷冻重量：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg";
+//                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送冷藏/冷冻重量：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
                                                     }
                                                 }
-                                                confirmOwenWeightDialog("超重提示", stringBuffer.toString() + "请调整购物车");
+                                                confirmOwenWeightDialogOder(name1, content1, name2, content2, name3, content3);
                                             } catch (NullPointerException |
                                                      IndexOutOfBoundsException e) {
                                                 e.printStackTrace();
@@ -1149,9 +1186,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         promptNewPopup.showPopupWindow();
     }
 
-    /**
-     * 超重 type=1 极速达
-     */
+    PromptCartWeightPopup cartWeightPopup;
+
     protected void confirmOwenWeightDialog(String title, String message) {
         promptNewPopup = new PromptNewPopup(getContext())
                 .setImg()
@@ -1169,6 +1205,30 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 })
                 .setNewDismiss(false);
         promptNewPopup.showPopupWindow();
+    }
+
+    /**
+     * 超重 type=1 极速达
+     */
+    protected void confirmOwenWeightDialogOder(String name1, String content1, String name2, String content2, String name3, String content3) {
+        cartWeightPopup = new PromptCartWeightPopup(getContext())
+                .setImg()
+                .setContent1(name1, content1)
+                .setContent2(name2, content2)
+                .setContent3(name3, content3)
+                .setRightText("调整商品")
+                .setTitle("超重提示")
+                .withRightClick(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        if (cartWeightPopup != null) {
+                            cartWeightPopup.dismiss();
+                        }
+//                        getShopcarInfo();
+                    }
+                })
+                .setNewDismiss(false);
+        cartWeightPopup.showPopupWindow();
     }
 
     PromptNewPopup notLocationDialog;
@@ -1293,7 +1353,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //
 //                    }
 //                    bindCartInfo(result);
-                    mList.clear();
+//                        mList.clear();
                     checkedList.clear();
                     unCheckedList.clear();
                     Log.e("购物车", "firstItemAdapter==null");
@@ -1301,7 +1361,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                         mList = result.getCartStoreList();
                         firstItemAdapter = new FirstItemAdapter(mList);
-
+                        bindEmptyView();
                         if (result != null && result.getInvalidItemList() != null) {
                             if (result.getInvalidItemList().size() > 0) {
                                 rl_invalid.setVisibility(View.VISIBLE);
@@ -1344,8 +1404,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         Log.e("购物车", "firstItemAdapter==null");
                         firstItemAdapter.notifyDataSetChanged();
 //                        bindEmptyView();
+                        isNoCart();
                     } else {
-                        bottom_view.setVisibility(View.VISIBLE);
                         totalPrice.setText(PriceTextUtil.changTVsize(result.getCartSummary().getTotalAmount() + ""));
                         discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
@@ -1357,6 +1417,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
 //                        ticket_rl.setVisibility(View.VISIBLE);
                         firstItemAdapter.notifyDataSetChanged();
+                        isNoCart();
                     }
 //                    cb_item_choice.setChecked(getAllCheckState());
                 }, throwable -> {
@@ -1366,6 +1427,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                    bindEmptyView();
                     mList.clear();
                     firstItemAdapter.notifyDataSetChanged();
+                    isNoCart();
                     EventBus.getDefault().post(new CartNumberEvent());
 //                    cb_item_choice.setChecked(getAllCheckState());
                     Timber.e(throwable, throwable.getMessage());
@@ -1586,9 +1648,18 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      */
     private void bindEmptyView() {
         if (firstItemAdapter != null && firstItemAdapter.getEmptyView() == null) {
-            bottom_view.setVisibility(View.GONE);
-            ticket_rl.setVisibility(View.GONE);
-            YJGEmptyView emptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_SHOP_CART);
+//               int[] locat=new int[2];
+//                scroll .getLocationOnScreen(locat);
+            if (rl_invalid.getVisibility() == View.GONE) {
+                rvListOne.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, scroll.getHeight()));
+            } else {
+                if (mList != null && mList.size() > 0) {
+                    rvListOne.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                } else {
+                    rvListOne.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 700));
+                }
+            }
+            CartEmptyView emptyView = new CartEmptyView(getContext(), CartEmptyView.TYPE_SHOP_CART);
             emptyView.setEmptyDescription("心仪的都加进来");
             emptyView.setEmptyImage(R.mipmap.cert_null);
             emptyView.setEmptyActionEnable(true);
