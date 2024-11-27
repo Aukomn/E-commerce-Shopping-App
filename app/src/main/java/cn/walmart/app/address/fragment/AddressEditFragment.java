@@ -65,6 +65,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.order.o2ohome.model.LocationNameBean;
+import cn.walmart.app.popup.DiyAddressTagPopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.RSAEncryption;
@@ -93,6 +94,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
     public static final String IS_DELETE_CURRENT_LOCATION = "com.yijiago.IS_DELETE_CURRENT_LOCATION";
     //店铺id
     public static final String SHOP_ID = "shopId";
+    private static final String DIY_NAME = "自定义";
     String shopId;
 
     @BindView(R.id.tv_title)
@@ -142,7 +144,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
     /** 是否保存当前的地址定位到全局定位 */
     private boolean isSaveLocation;
 
-    List<LocationNameBean> location = new ArrayList<>();
+    List<LocationNameBean> locationTags = new ArrayList<>();
     private RecyclerView locationRecyclerView;
     private AddressViewModel mAddressViewModel;
     private AddressInfo resultInfo;
@@ -363,18 +365,27 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 
         locationRecyclerView = findViewById(R.id.rv_location_list);
         locationRecyclerView.setLayoutManager(new FlexboxLayoutManager(getContext(), FlexDirection.ROW, FlexWrap.WRAP));
-
-        location.add(buildLocationNameBean("住宅"));
-        location.add(buildLocationNameBean("公司"));
-        location.add(buildLocationNameBean("学校"));
-        LocationItemAdapter adapter = new LocationItemAdapter(location);
+        String[] tags = {"住宅", "公司", "学校"};
+        boolean isContain = false;
+        for (String tag : tags) {
+            if (tag.equals(labelLocation)) {
+                isContain = true;
+            }
+            locationTags.add(buildLocationNameBean(tag, false));
+        }
+        if (!isContain && !TextUtils.isEmpty(labelLocation)) {
+            locationTags.add(buildLocationNameBean(labelLocation, true));
+        }
+        locationTags.add(buildLocationNameBean(DIY_NAME, false));
+        LocationItemAdapter adapter = new LocationItemAdapter(locationTags);
         locationRecyclerView.setAdapter(adapter);
     }
 
-    private LocationNameBean buildLocationNameBean(String name) {
+    private LocationNameBean buildLocationNameBean(String name, boolean isDiy) {
         LocationNameBean locationNameBean = new LocationNameBean();
         locationNameBean.setName(name);
         locationNameBean.isSelect = locationNameBean.getName().equals(labelLocation);
+        locationNameBean.setDiyTag(isDiy);
         return locationNameBean;
     }
 
@@ -937,18 +948,68 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 
     class LocationItemAdapter extends BaseQuickAdapter<LocationNameBean, BaseViewHolderExt> {
         public LocationItemAdapter(@Nullable List<LocationNameBean> data) {
-            super(R.layout.delivery_location_name, data);
+            super(R.layout.delivery_location_tag, data);
         }
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, LocationNameBean item) {
             helper.setText(R.id.tv_name, item.getName());
-            helper.setBackgroundRes(R.id.tv_name, item.isSelect ? R.drawable.bg_cfe9ff_r34 : R.drawable.bg_f3f5f6_r34);
+            helper.setBackgroundRes(R.id.ll_location_tag, item.isSelect ? R.drawable.bg_cfe9ff_r34 : R.drawable.bg_f3f5f6_r34);
             helper.setTextColor(R.id.tv_name, item.isSelect ? Color.parseColor("#0787F3") : Color.parseColor("#111314"));
-            helper.setOnClickListener(R.id.tv_name, new View.OnClickListener() {
+            helper.setGone(R.id.iv_close, item.isDiyTag());
+            boolean isAddDiyTag = DIY_NAME.equals(item.getName());
+            helper.setGone(R.id.iv_add, isAddDiyTag);
+            helper.setOnClickListener(R.id.iv_close, new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    item.isSelect = false;
+                    labelLocation = null;
+                    locationTags.remove(item);
+                    if (locationTags.size() == 5) {
+                        boolean isContainDiy = false;
+                        for (LocationNameBean locationTag : locationTags) {
+                            if (DIY_NAME.equals(locationTag.getName())) {
+                                isContainDiy = true;
+                                break;
+                            }
+                        }
+                        if (!isContainDiy) {
+                            locationTags.add(buildLocationNameBean(DIY_NAME, false));
+                        }
+                    }
+                    notifyDataSetChanged();
+                }
+            });
+            helper.setOnClickListener(R.id.ll_location_tag, new View.OnClickListener() {
+
+                private DiyAddressTagPopup diyAddressTagPopup;
+
                 @Override
                 public void onClick(View view) {
-                    select(item);
+                    if (isAddDiyTag) {
+                        if (diyAddressTagPopup == null) {
+                            diyAddressTagPopup = new DiyAddressTagPopup(getContext());
+                            diyAddressTagPopup.setOnSuccessListener(new DiyAddressTagPopup.OnSuccessListener() {
+                                @Override
+                                public void onSuccess(String tag) {
+                                    LocationNameBean locationNameBean = buildLocationNameBean(tag, true);
+                                    if (locationTags.size() < 6) {
+                                        locationTags.add(locationTags.size() - 1, locationNameBean);
+                                    } else {
+                                        locationTags.set(locationTags.size() - 1, locationNameBean);
+                                    }
+                                    selected(locationNameBean);
+                                    notifyDataSetChanged();
+                                }
+                            });
+                        }
+                        if (!diyAddressTagPopup.isShowing()) {
+                            //显示窗口 设置layout在PopupWindow中显示的位置
+                            diyAddressTagPopup.showPopupWindow();
+                        }
+                    } else {
+                        select(item);
+                    }
                 }
             });
         }
@@ -956,14 +1017,19 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         private void select(LocationNameBean bean) {
             if (bean.isSelect) {//如果已经选择 再次点击直接取消
                 bean.isSelect = false;
+                labelLocation = null;
             } else {
-                for (LocationNameBean locationNameBean : location) {
-                    locationNameBean.isSelect = false;
-                }
-                bean.isSelect = true;
-                labelLocation = bean.getName();
+                selected(bean);
             }
             notifyDataSetChanged();
+        }
+
+        private void selected(LocationNameBean bean) {
+            for (LocationNameBean locationNameBean : locationTags) {
+                locationNameBean.isSelect = false;
+            }
+            bean.isSelect = true;
+            labelLocation = bean.getName();
         }
     }
 }
