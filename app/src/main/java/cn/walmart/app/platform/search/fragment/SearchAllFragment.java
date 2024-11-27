@@ -23,6 +23,7 @@ import com.blankj.utilcode.util.ObjectUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
+import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -84,7 +85,7 @@ import timber.log.Timber;
 /**
  * 搜索结果全部展示fragment  全球购商铺搜索结果页复用该页面
  */
-public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMoreListener, IGoodsCallback {
+public class SearchAllFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {
 
     private static final String EXTRA_NAVCATEGORYIDS = "navCategoryIds";
     private static final String EXTRA_KEY_WORD = "keyword";
@@ -309,9 +310,9 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                     }
                     setSearchMode();
                     params.firstPage();
-                    if(position==-1){// reset按钮
+                    if (position == -1) {// reset按钮
                         params.setDeliveryCode(0);
-                    }else{
+                    } else {
                         params.setDeliveryCode(filterList.get(position).deliveryCode);
                     }
                     search(true);
@@ -371,7 +372,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
     public void onSupportVisible() {
         super.onSupportVisible();
 //        updateCartCount();
-//        getShopcarInfo();
+//        getCartInfo();
     }
 
     /**
@@ -423,7 +424,8 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
             detailsViewModel.addCart(SearchAllFragment.this, params);
         });
 
-        refreshLayout.setOnRefreshLoadMoreListener(this);
+        refreshLayout.setEnableRefresh(false);
+        refreshLayout.setOnLoadMoreListener(this);
 
         //监听滑动的距离，判断"滑动到顶部"的按钮是否显示
         //列表布局和橱窗布局的判断方法不同
@@ -476,6 +478,11 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                     // search数据到底了，开始推荐
                     getRecommendedData();
                 }
+            } else {
+                setRecommendMode();
+                params.firstPage();
+                // search数据到底了，开始推荐
+                getRecommendedData();
             }
         });
 
@@ -487,6 +494,11 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                     mAdapter.addData(entity);
                 }
                 mAdapter.addData(data);
+                if (data.size() < 10) {
+                    refreshLayout.setEnableLoadMore(false);
+                }
+            } else {
+                refreshLayout.setEnableLoadMore(false);
             }
         });
 
@@ -823,14 +835,13 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
     /**
      * 下拉刷新
      */
-    @Override
-    public void onRefresh(@NonNull @NotNull RefreshLayout refreshLayout) {
-        setSearchMode();
-        params.firstPage();
-        search(false);
-        refreshLayout.finishRefresh();
-    }
-
+//    @Override
+//    public void onRefresh(@NonNull @NotNull RefreshLayout refreshLayout) {
+//        setSearchMode();
+//        params.firstPage();
+//        search(false);
+//        refreshLayout.finishRefresh();
+//    }
     private void setSearchMode() {
         searchMode = true;
         viewModel.recommendedData.setValue(new ArrayList<>());
@@ -875,7 +886,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                     // 单规格商品直接加入购物车
                     int num = 1;
                     if (data.getMinPurchaseQty() > 1 && data.getMinPurchaserTurn() == 1) {
-                        getShopcarInfo(String.valueOf(data.getMpId()), data.getMinPurchaseQty(), data.getMinPurchaserTurn(), data.getMultiple(), data);
+                        getCartInfo(String.valueOf(data.getMpId()), data.getMinPurchaseQty(), data.getMinPurchaserTurn(), data.getMultiple(), data);
                         return;
                     }
                     addCart(this, String.valueOf(data.getMpId()), data, num);
@@ -906,7 +917,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
 
     private List<CartListBean.ProductList> cartList = new ArrayList<>();
 
-    protected void getShopcarInfo(String mpId, int minPurchaseQty, int minPurchaserTurn, int multiple, GoodsSearchBean.ProductList productData) {
+    protected void getCartInfo(String mpId, int minPurchaseQty, int minPurchaserTurn, int multiple, GoodsSearchBean.ProductList productData) {
         Map<String, Object> options = new HashMap<>();
         options.put("areaCode", "130302");
         options.put("v", "1.2");
@@ -1024,7 +1035,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                     }
                 }
                 updateCartCount();
-//                        getShopcarInfo();
+//                        getCartInfo();
 //                        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(mapId)));
             } else {
                 ToastUtil.alert(getContext(), result.getMessage());

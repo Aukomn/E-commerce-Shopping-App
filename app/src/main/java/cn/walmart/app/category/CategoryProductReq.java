@@ -104,6 +104,13 @@ public class CategoryProductReq {
         this.pageNum += 1;
     }
 
+    public void lastPage() {
+        this.pageNum -= 1;
+        if (pageNum <= 1) {
+            pageNum = 1;
+        }
+    }
+
     public int getPageNum() {
         return pageNum;
     }

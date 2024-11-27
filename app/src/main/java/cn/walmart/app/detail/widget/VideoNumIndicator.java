@@ -12,27 +12,35 @@ import androidx.annotation.NonNull;
 import com.youth.banner.indicator.BaseIndicator;
 import com.youth.banner.util.BannerUtils;
 
-public class NumIndicator extends BaseIndicator {
+public class VideoNumIndicator extends BaseIndicator {
 
     private final int width;
     private final int height;
     private final int radius;
+    private final RectF rectF;
 
-    public NumIndicator(Context context) {
+    private final Paint mPaint;
+
+    public VideoNumIndicator(Context context) {
         this(context, null);
     }
 
-    public NumIndicator(Context context, AttributeSet attrs) {
+    public VideoNumIndicator(Context context, AttributeSet attrs) {
         this(context, attrs, 0);
     }
 
-    public NumIndicator(Context context, AttributeSet attrs, int defStyleAttr) {
+    public VideoNumIndicator(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        mPaint.setTextSize(BannerUtils.dp2px(10));
+        mPaint = new Paint();
+        mPaint.setTextSize(BannerUtils.dp2px(12));
         mPaint.setTextAlign(Paint.Align.CENTER);
-        width = (int) BannerUtils.dp2px(72);
-        height = (int) BannerUtils.dp2px(25);
-        radius = (int) BannerUtils.dp2px(20);
+
+        // Initialize dimensions
+        width = (int) BannerUtils.dp2px(100);  // Indicator width
+        height = (int) BannerUtils.dp2px(25);  // Indicator height
+        radius = (int) BannerUtils.dp2px(12);  // Rounded corners radius
+
+        rectF = new RectF(0, 0, width, height);  // Background rectangle bounds
     }
 
     @Override
@@ -40,28 +48,32 @@ public class NumIndicator extends BaseIndicator {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
         int count = config.getIndicatorSize();
         if (count <= 1) {
-            return;
+            return;  // If there's only one page, don't render the indicator
         }
+
+        // Calculate the margin between the indicator and the bottom of the screen
         int marginBottom = (int) BannerUtils.dp2px(12);
         int measuredHeight = height + marginBottom;
-        setMeasuredDimension(width, measuredHeight);
+        setMeasuredDimension(width, measuredHeight);  // Set the dimensions of the indicator
     }
 
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
         super.onDraw(canvas);
+
         int count = config.getIndicatorSize();
         if (count <= 1) {
             return;
         }
-        RectF rectF = new RectF(0, 0, width, height);
+
         mPaint.setColor(Color.parseColor("#66111314"));
         canvas.drawRoundRect(rectF, radius, radius, mPaint);
+
         String text = "图片" + (config.getCurrentPosition() + 1) + "/" + count;
+
         mPaint.setColor(Color.WHITE);
         mPaint.setTextSize(12 * getResources().getDisplayMetrics().scaledDensity);
+
         canvas.drawText(text, (float) width / 2, (float) (height * 0.7), mPaint);
-
     }
-
 }

@@ -59,9 +59,18 @@
             android:layout_marginStart="2dp"
             android:textColor="#AFB4B6"
             android:textSize="12sp"
-            android:visibility="gone"
             app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_price"
             app:layout_constraintStart_toEndOf="@id/tv_goods_price" />
+
+        <TextView
+            android:id="@+id/tv_goods_line_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:textColor="#AFB4B6"
+            android:textSize="12sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_unit"
+            app:layout_constraintStart_toEndOf="@id/tv_goods_unit" />
 
         <TextView
             android:id="@+id/tv_goods_limit"
@@ -72,7 +81,7 @@
             android:textColor="#888E91"
             android:textSize="12sp"
             app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_unit"
-            app:layout_constraintStart_toEndOf="@id/tv_goods_unit" />
+            app:layout_constraintStart_toEndOf="@id/tv_goods_line_price" />
 
         <ImageView
             android:id="@+id/iv_goods_limit_flag"
@@ -204,8 +213,8 @@
             android:paddingTop="0.5dp"
             android:paddingEnd="4dp"
             android:paddingBottom="0.5dp"
-            android:textSize="11sp"
             android:text="极速达"
+            android:textSize="11sp"
             app:layout_constraintBottom_toBottomOf="@id/tv_goods_address_tips"
             app:layout_constraintStart_toEndOf="@id/tv_goods_address_tips"
             app:layout_constraintTop_toTopOf="@id/tv_goods_address_tips" />

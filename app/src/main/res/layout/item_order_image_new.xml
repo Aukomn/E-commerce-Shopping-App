@@ -3,6 +3,7 @@
     android:id="@+id/imageView"
     android:layout_width="@dimen/dp_64"
     android:layout_height="@dimen/dp_64"
+    android:layout_marginRight="@dimen/dp_12"
     android:background="@drawable/bg_white_fill_r8"
     android:src="@mipmap/ic_defualt_picture">
 

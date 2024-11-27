@@ -83,13 +83,15 @@ public class SearchViewModel extends BaseViewModel {
                 .subscribe(result -> {
                     if (result.isSuccess()) {
                         if (!ObjectUtils.isEmpty(result.getData().productList)) {
-                            refreshProductsPrice(context, result.getData().productList, isLoading, isRecommended);
+                            refreshProductsPrice(context, params, result.getData().productList, isLoading, isRecommended);
                             return;
                         }
                         if (params.getPageNum() == 1 && !isRecommended) {
                             ToastUtil.alertCenter(context.requireContext(), "没搜到相关数据");
                         }
-                        if (!isRecommended) {
+                        if (isRecommended) {
+                            recommendedData.setValue(new ArrayList<>());
+                        } else {
                             searchData.setValue(new ArrayList<>());
                         }
                         if (isLoading) {
@@ -102,13 +104,16 @@ public class SearchViewModel extends BaseViewModel {
                     if (isLoading) {
                         hideLoading();
                     }
-                    if (!isRecommended) {
-                        searchData.setValue(new ArrayList<>());
-                    }
+                    params.lastPage();
+//                    if (isRecommended) {
+//                        recommendedData.setValue(new ArrayList<>());
+//                    } else {
+//                        searchData.setValue(new ArrayList<>());
+//                    }
                 });
     }
 
-    private void refreshProductsPrice(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
+    private void refreshProductsPrice(BaseFragment context, CategoryProductReq params, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner())
@@ -134,7 +139,11 @@ public class SearchViewModel extends BaseViewModel {
                     refreshCartItemsTagCount(context, list, isLoading, isRecommended);
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
-                    refreshCartItemsTagCount(context, list, isLoading, isRecommended);
+                    if (isLoading) {
+                        hideLoading();
+                    }
+                    params.lastPage();
+//                    refreshCartItemsTagCount(context, list, isLoading, isRecommended);
                 });
     }
 

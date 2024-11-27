@@ -16,11 +16,11 @@ import com.youth.banner.Banner;
 import cn.walmart.app.R;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.ModuleProductBinding;
-import cn.walmart.app.detail.adapter.BannerImageAdapter;
-import cn.walmart.app.detail.adapter.BannerImageHolder;
+import cn.walmart.app.detail.adapter.BannerMultipleTypesAdapter;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.utils.AmountUtil;
-import cn.walmart.app.detail.widget.NumIndicator;
+import cn.walmart.app.detail.widget.ImageNumIndicator;
+import cn.walmart.app.detail.widget.VideoNumIndicator;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
 
@@ -39,15 +39,15 @@ public class ModuleProduct {
 
     public void initViewModel() {
         viewModel.bannerList.observe(activity, list -> {
-            Banner<GoodsBannerBean, BannerImageAdapter<GoodsBannerBean>> banner = binding.banner;
-            banner.setAdapter(new BannerImageAdapter<GoodsBannerBean>(list) {
-                @Override
-                public void onBindView(BannerImageHolder holder, GoodsBannerBean data, int position, int size) {
-                    Glide.with(holder.itemView).load(data.pictureUrl).centerCrop().into(holder.imageView);
-                }
-            });
+            Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
             banner.addBannerLifecycleObserver(activity);
-            banner.setIndicator(new NumIndicator(activity));
+            banner.setAdapter(new BannerMultipleTypesAdapter(activity, list));
+            if (list.get(0).type == 7) {
+                banner.setIndicator(new VideoNumIndicator(activity));
+            } else {
+                banner.setIndicator(new ImageNumIndicator(activity));
+            }
+
         });
         viewModel.productInfoVO.observe(activity, it -> {
             binding.tvGoodsName.setText(it.chineseName);
@@ -64,22 +64,22 @@ public class ModuleProduct {
                     case "1":
                         binding.tvGoodsDeliveryType.setText("极速达");
                         TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagFastDelivery);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity,R.drawable.bg_line_7f0071dc_r3));
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f0071dc_r3));
                         break;
                     case "2":
                         binding.tvGoodsDeliveryType.setText("半日达");
                         TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity,R.drawable.bg_line_7f54b92a_r3));
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f54b92a_r3));
                         break;
                     case "3":
-                        binding.tvGoodsDeliveryType.setText("次日达");
-                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity,R.drawable.bg_line_7f54b92a_r3));
+                        binding.tvGoodsDeliveryType.setText("全城配");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagCityWideDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f8e360d_r3));
                         break;
                     case "4":
                         binding.tvGoodsDeliveryType.setText("全球购");
                         TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagGlobalPurchasing);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity,R.drawable.bg_line_7f6a00b4_r3));
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f6a00b4_r3));
                         break;
                 }
             }
