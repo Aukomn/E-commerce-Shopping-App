@@ -2735,6 +2735,18 @@ public interface ApiService2 {
             @Query("itemsPerPage") int itemsPerPage
     );
 
+    /**
+     * 获取首页橱窗商品数据
+     */
+    @GET("cms-web/frontapi/common/module/product/get")
+    Observable<ResultCode<GoodModuleDataBean>> getProductDisplayWindow(
+            @Query("moduleId") long moduleId,
+            @Query("positioner") String positioner,
+            @Query("groupKeys") String groupKeys,
+            @Query("currentPage") int currentPage,
+            @Query("itemsPerPage") int itemsPerPage
+    );
+
     @GET("cms-web/frontapi/common/module/product/get")
     Observable<ResultCode<GoodModuleDataBean>> getProductHome(
             @Query("moduleId") String moduleId,
