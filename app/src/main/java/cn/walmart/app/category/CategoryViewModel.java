@@ -57,7 +57,7 @@ public class CategoryViewModel extends BaseViewModel {
     public void getNextLevelCateList(BaseFragment context, Long cateId) {
         Map<String, Object> params = new ArrayMap<>();
         params.put("navCategoryIds", cateId);
-        params.put("preview", 0);
+        params.put("preview", 1);
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getNextLevelCategoryList(params)

@@ -25,7 +25,7 @@ import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.widget.view.textview.NetworkImageSpanLoader;
+import cn.walmart.app.widget.view.textview.ImageTextHelper;
 
 
 public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryProductEntity, BaseViewHolder> {
@@ -123,8 +123,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             textView.setText(name);
 
         } else {
-            //        new ImageTextHelper(textView).insertNetworkImage(tag.scriptIconUrl, name);
-            new NetworkImageSpanLoader(mContext).loadImageSpan(tag.scriptIconUrl, textView, name, null);
+                    new ImageTextHelper(textView).insertNetworkImage(tag.scriptIconUrl, name);
+//            new NetworkImageSpanLoader(mContext).loadImageSpan(tag.scriptIconUrl, textView, name, null);
         }
     }
 

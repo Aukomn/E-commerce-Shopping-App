@@ -1,7 +1,5 @@
 package cn.walmart.app.widget.view.textview;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -15,6 +13,9 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
 
+/**
+ * @author j0d0pdy
+ */
 public class ImageTextHelper {
     private final TextView textView;
 
@@ -23,7 +24,10 @@ public class ImageTextHelper {
     }
 
     public void insertNetworkImage(String imageUrl, String text) {
-        final SpannableString spannableString = new SpannableString("  " + text);
+        // Create a SpannableString with a placeholder character
+        final SpannableString spannableString = new SpannableString("  " + text);  // Two spaces for image placeholder
+
+        // Calculate the height of the TextView line
         final int lineHeight = textView.getLineHeight();
 
         Glide.with(textView.getContext())
@@ -32,59 +36,26 @@ public class ImageTextHelper {
                     @Override
                     public void onResourceReady(@NonNull Drawable drawable,
                                                 @Nullable Transition<? super Drawable> transition) {
-                        // Get original dimensions
-                        int originalWidth = drawable.getIntrinsicWidth();
-                        int originalHeight = drawable.getIntrinsicHeight();
+                        // Calculate the proportional width based on the original aspect ratio
+                        float aspectRatio = (float) drawable.getIntrinsicWidth() /
+                                (float) drawable.getIntrinsicHeight();
+                        int calculatedWidth = (int) (lineHeight * aspectRatio);
 
-                        // Calculate new width based on aspect ratio
-                        float aspectRatio = (float) originalWidth / originalHeight;
-                        int newWidth = (int) (lineHeight * aspectRatio);
-
-                        // Convert drawable to bitmap for scaling
-                        Bitmap bitmap = null;
-                        if (drawable instanceof BitmapDrawable) {
-                            bitmap = ((BitmapDrawable) drawable).getBitmap();
-                        } else {
-                            // Create bitmap for non-BitmapDrawable
-                            bitmap = Bitmap.createBitmap(
-                                    originalWidth,
-                                    originalHeight,
-                                    Bitmap.Config.ARGB_8888
-                            );
-                            android.graphics.Canvas canvas = new android.graphics.Canvas(bitmap);
-                            drawable.setBounds(0, 0, canvas.getWidth(), canvas.getHeight());
-                            drawable.draw(canvas);
-                        }
-
-                        // Scale the bitmap
-                        Bitmap scaledBitmap = Bitmap.createScaledBitmap(
-                                bitmap,
-                                newWidth,
-                                lineHeight,
-                                true  // filter for better quality
-                        );
-
-                        // Create drawable from scaled bitmap
-                        BitmapDrawable scaledDrawable = new BitmapDrawable(
-                                textView.getResources(),
-                                scaledBitmap
-                        );
+                        // Set the bounds of the drawable
+                        drawable.setBounds(0, 0, calculatedWidth, lineHeight);
 
                         // Create ImageSpan with the scaled drawable
-                        ImageSpan imageSpan = new ImageSpan(
-                                scaledDrawable,
-                                ImageSpan.ALIGN_BOTTOM
-                        );
+                        ImageSpan imageSpan = new ImageSpan(drawable, ImageSpan.ALIGN_BOTTOM);
 
-                        // Apply the image span
+                        // Apply the image span to the first two characters (placeholder)
                         spannableString.setSpan(
                                 imageSpan,
-                                0,
-                                1,
+                                0,  // Start position
+                                1,  // End position
                                 Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
                         );
 
-                        // Set the final text
+                        // Set the final text to the TextView
                         textView.setText(spannableString);
                     }
 
