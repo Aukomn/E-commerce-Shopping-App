@@ -126,9 +126,13 @@ public class CategoryViewModel extends BaseViewModel {
                         for (CategoryProductEntity item : list) {
                             for (CategoryProductsPriceEntity priceEntity : productsPrice) {
                                 if (Objects.equals(item.mpId, priceEntity.mpId)) {
-                                    item.price = priceEntity.salePriceWithTax;
+                                    item.salePriceWithoutTax = priceEntity.salePriceWithoutTax;
+                                    item.salePriceWithTax = priceEntity.salePriceWithTax;
                                     item.marketPrice = priceEntity.marketPrice;
-                                    item.minPrice = priceEntity.livePrice;
+                                    item.hermesPrice = priceEntity.hermesPrice;
+                                    item.memberPrice = priceEntity.memberPrice;
+                                    item.unit = priceEntity.unit;
+
                                     item.stockNum = priceEntity.stockNum;
                                     item.hermesPriceTag = priceEntity.hermesPriceTag;
                                     item.optionTagList = priceEntity.optionTagList;

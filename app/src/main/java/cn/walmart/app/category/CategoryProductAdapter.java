@@ -1,38 +1,42 @@
 package cn.walmart.app.category;
 
-import android.graphics.Paint;
-import android.text.Html;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
+import android.graphics.Color;
 import android.text.TextUtils;
-import android.text.method.LinkMovementMethod;
-import android.text.style.AbsoluteSizeSpan;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
 
 import com.blankj.utilcode.util.CollectionUtils;
-import com.blankj.utilcode.util.SizeUtils;
+import com.blankj.utilcode.util.ConvertUtils;
+import com.blankj.utilcode.util.SpanUtils;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.view.textview.NetworkImageSpanLoader;
 
 
 public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryProductEntity, BaseViewHolder> {
+    private static final Map<String, Integer> mPriceTagMap = new HashMap<>();
+
+    static {
+        mPriceTagMap.put("新人价", R.mipmap.ic_new_price);
+        mPriceTagMap.put("秒杀价", R.mipmap.ic_instant_price);
+        mPriceTagMap.put("真香低价", R.mipmap.ic_bottom_price);
+    }
 
     public CategoryProductAdapter(List<CategoryProductEntity> data) {
         super(data);
@@ -50,11 +54,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             holder.setText(R.id.tv_title, item.categoryName);
             return;
         }
-        ImageView imageView = holder.getView(R.id.iv_picture);
-        Glide.with(mContext).load(item.picUrl).apply(GlideUtils.circleCrop(4)).into(imageView);
 
-        ImageView ivTemperature = holder.getView(R.id.iv_label_temperature);
-        setTemperatureLabel(ivTemperature, item.scripts);
+        setProductImage(holder, item);
 
         TextView tvName = holder.getView(R.id.tv_title);
         setProductName(tvName, item.mpName, item.scripts);
@@ -78,59 +79,39 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             holder.setGone(R.id.tv_coupon, false);
         }
 
-        holder.setGone(R.id.iv_label_price, item.hermesPriceTag != null);
-//        setPriceLabel(ivPrice, 0);
+        // 价格相关 View
+        setPriceViews(holder, item);
 
-        TextView tvPrice = holder.getView(R.id.tv_price);
-        setPrice(tvPrice, item.getPrice());
-
-        TextView tvCrossedPrice = holder.getView(R.id.tv_crossed_price);
-//        setCrossedPrice(tvCrossedPrice, "");
-
-        TextView quantityInCart = holder.getView(R.id.tv_count);
-        if (item.quantityInCart != null && item.quantityInCart > 0) {
-            quantityInCart.setText(item.quantityInCart.toString());
-            quantityInCart.setVisibility(View.VISIBLE);
-        } else {
-            quantityInCart.setText("");
-            quantityInCart.setVisibility(View.GONE);
-        }
-
-        holder.getView(R.id.btn_add).setOnClickListener(view -> {
-            if (shoppingListener != null) {
-                shoppingListener.onClick(item, holder.getLayoutPosition());
-            }
-        });
+        setAddCart(holder, item);
     }
 
-    /**
-     * 温度标签
-     */
-    private void setTemperatureLabel(ImageView imageView, List<CategoryProductEntity.ScriptsDTO> scriptsDTOList) {
-        if (CollectionUtils.isEmpty(scriptsDTOList)) {
+    private void setProductImage(BaseViewHolder holder, CategoryProductEntity item) {
+        ImageView imageView = holder.getView(R.id.iv_picture);
+        Glide.with(mContext).load(item.picUrl).apply(GlideUtils.circleCrop(4)).into(imageView);
+
+        List<CategoryProductEntity.ScriptsDTO> scripts = item.scripts;
+        if (CollectionUtils.isEmpty(scripts)) {
+            holder.setGone(R.id.iv_top_right, false);
+            holder.setGone(R.id.iv_bottom_left, false);
+
+        } else {
+            setProductImageTag(holder, scripts, R.id.iv_bottom_left, 1);
+            setProductImageTag(holder, scripts, R.id.iv_top_right, 2);
+        }
+    }
+
+    private void setProductImageTag(BaseViewHolder holder,
+                                    List<CategoryProductEntity.ScriptsDTO> scripts,
+                                    @IdRes int imageViewId, int tagType) {
+        CategoryProductEntity.ScriptsDTO leftTag = findTag(scripts, tagType);
+        ImageView imageView = holder.getView(imageViewId);
+        if (leftTag != null && leftTag.scriptIconUrl != null) {
+            imageView.setVisibility(View.VISIBLE);
+
+            Glide.with(mContext).load(leftTag.scriptIconUrl).into(imageView);
+        } else {
             imageView.setVisibility(View.GONE);
-            return;
         }
-
-        CategoryProductEntity.ScriptsDTO tag = findTag(scriptsDTOList, 2);
-
-        if (tag == null) {
-            return;
-        }
-
-        Glide.with(mContext).load(tag.scriptIconUrl).into(imageView);
-
-//        switch (tag.scriptName) {
-//            case "热食":
-//                imageView.setImageResource(R.mipmap.ic_hot_food);
-//                break;
-//            case "冷藏":
-//                imageView.setImageResource(R.mipmap.ic_refrigerate);
-//                break;
-//            case "冷冻":
-//                imageView.setImageResource(R.mipmap.ic_freezing);
-//                break;
-//        }
     }
 
     /**
@@ -140,27 +121,11 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                                 List<CategoryProductEntity.ScriptsDTO> scriptsDTOList) {
         CategoryProductEntity.ScriptsDTO tag = findTag(scriptsDTOList, 3);
 
-//        Drawable drawable = null;
-//        switch (label) {
-//            case 1:
-//                drawable = AppCompatResources.getDrawable(mContext, R.mipmap.ic_new_product);
-//                break;
-//            case 2:
-//                drawable = AppCompatResources.getDrawable(mContext, R.mipmap.ic_presell);
-//                break;
-//            case 3:
-//                drawable = AppCompatResources.getDrawable(mContext, R.mipmap.ic_walmart_exclusive);
-//                break;
-//            default:
-//                break;
-//        }
         if (tag == null || TextUtils.isEmpty(tag.scriptIconUrl)) {
             textView.setText(name);
             return;
         }
 
-//        SpannableString spannableString = new SpannableString(name);
-//        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
         NetworkImageSpanLoader loader = new NetworkImageSpanLoader(App.getInstance(),
                 mContext.getResources().getDimensionPixelSize(R.dimen.sp_14));
         loader.loadImageSpan(tag.scriptIconUrl, textView, name, null);
@@ -186,89 +151,136 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
      */
     private void setDeliveryLabel(TextView textView, List<String> deliveryTags) {
         if (CollectionUtils.isEmpty(deliveryTags)) {
-            textView.setVisibility(View.GONE);
+            textView.setVisibility(View.INVISIBLE);
             return;
         }
 
         textView.setVisibility(View.VISIBLE);
 
-
         switch (deliveryTags.get(0)) {
             case "极速达":
-//                imageView.setImageResource(R.mipmap.ic_very_fast_access);
                 TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagFastDelivery);
+                textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f0071dc_r3));
                 break;
             case "半日达":
-//                imageView.setImageResource(R.mipmap.ic_half_day_delivery);
                 TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagHalfDayDelivery);
+                textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f54b92a_r3));
                 break;
             case "全城配":
-//                imageView.setImageResource(R.mipmap.ic_citywide_distribution);
                 TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagCityWideDelivery);
+                textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f8e360d_r3));
                 break;
             case "沃选购":
-//                imageView.setImageResource(R.mipmap.ic_wal_purchase);
                 TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagWalCertificated);
+                textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7ff16e0d_r3));
                 break;
             case "全球购":
-//                imageView.setImageResource(R.mipmap.ic_global_shopping);
                 TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagGlobalPurchasing);
+                textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f6a00b4_r3));
                 break;
         }
     }
 
     /**
-     * 满减标签
+     * 价格标签，秒杀价/新人家，真香低价
      */
-    private void setMaxOut(LinearLayout layout, TextView textView, String content) {
-        if (TextUtils.isEmpty(content)) {
-            layout.setVisibility(View.GONE);
-            return;
+    private void setPriceLabel(ImageView imageView, List<CategoryProductsPriceEntity.TagItem> priceTags) {
+        for (CategoryProductsPriceEntity.TagItem tagItem : priceTags) {
+            if (!TextUtils.isEmpty(tagItem.tagName) && mPriceTagMap.containsKey(tagItem.tagName)) {
+                final Integer imageRes = mPriceTagMap.get(tagItem.tagName);
+                if (imageRes != null) {
+                    imageView.setVisibility(View.VISIBLE);
+                    imageView.setImageResource(imageRes);
+                    return;
+                }
+            }
         }
-        layout.setVisibility(View.VISIBLE);
-        textView.setText(content);
+
+        imageView.setVisibility(View.GONE);
     }
 
-    /**
-     * 价格标签
-     */
-    private void setPriceLabel(ImageView imageView, int type) {
-        switch (type) {
-            case 1:
-                imageView.setImageResource(R.mipmap.ic_new_price);
-                break;
-            case 2:
-                imageView.setImageResource(R.mipmap.ic_instant_price);
-                break;
-            case 3:
-                imageView.setImageResource(R.mipmap.ic_bottom_price);
-                break;
+    private void setPriceViews(BaseViewHolder holder, CategoryProductEntity item) {
+        // 价格标签
+        if (item.optionTagList != null && CollectionUtils.isNotEmpty(item.optionTagList.items)) {
+            setPriceLabel(holder.getView(R.id.iv_label_price), item.optionTagList.items);
+        } else {
+            holder.setGone(R.id.iv_label_price, false);
         }
+
+        // 售价和售卖单元
+        TextView tvPrice = holder.getView(R.id.tv_price);
+        setPrice(tvPrice, item.unit, item.marketPrice, item.salePriceWithTax, item.hermesPrice);
+
+//        // 划线价
+//        TextView tvCrossedPrice = holder.getView(R.id.tv_crossed_price);
+//        setCrossedPrice(tvCrossedPrice, item.hermesPrice);
     }
 
     /**
      * 价格
      */
-    private void setPrice(TextView textView, double price) {
-        SpannableStringBuilder spannableString = new SpannableStringBuilder(mContext.getString(R.string.price_unit));
-        spannableString.append(StringUtil.getPrice(price));
-        spannableString.setSpan(new AbsoluteSizeSpan(SizeUtils.dp2px(14)), 0, 1,
-                Spannable.SPAN_INCLUSIVE_EXCLUSIVE);
-        spannableString.setSpan(new AbsoluteSizeSpan(SizeUtils.dp2px(20)), 1,
-                spannableString.toString().indexOf("."), Spannable.SPAN_INCLUSIVE_EXCLUSIVE);
-        textView.setText(spannableString);
-        textView.setMovementMethod(LinkMovementMethod.getInstance());
+    private void setPrice(TextView textView, String unit,
+                          Double marketPrice, Double salePriceWithTax, Double hermesPrice) {
+        SpanUtils spanUtils = SpanUtils.with(textView)
+                .append(mContext.getString(R.string.price_unit))
+                .setFontSize(ConvertUtils.sp2px(12));
+
+        String firstPrice = String.valueOf(hermesPrice != null && hermesPrice > 0 ? hermesPrice : salePriceWithTax);
+        String[] prices = firstPrice.split("\\.");
+        spanUtils.append(prices[0]).setFontSize(ConvertUtils.sp2px(14));
+        if (prices.length == 2) {
+            spanUtils.append(".");
+            spanUtils.append(prices[1]).setFontSize(ConvertUtils.sp2px(12));
+        }
+
+        spanUtils.setForegroundColor(Color.parseColor("#ED220B"));
+
+        if (unit != null) {
+            spanUtils.append("/").append(unit).setFontSize(ConvertUtils.sp2px(12))
+                    .setForegroundColor(Color.parseColor("#AFB4B6"));
+        }
+
+        final Double secondPrice = getSecondPrice(marketPrice, salePriceWithTax, hermesPrice);
+        if (secondPrice != null) {
+            spanUtils.append(String.valueOf(secondPrice)).setStrikethrough();
+        }
+
+        spanUtils.create();
     }
 
-    /**
-     * 划线价
-     */
-    private void setCrossedPrice(TextView textView, String price) {
-        textView.getPaint().setFlags(Paint.UNDERLINE_TEXT_FLAG); //下划线
-        textView.getPaint().setAntiAlias(true);//抗锯齿
-        textView.setText(Html.fromHtml(mContext.getString(R.string.price_unit) + price));
-//        textView.getPaint().setFlags(Paint. STRIKE_THRU_TEXT_FLAG); //中划线
-//        textView.getPaint().setFlags(Paint. STRIKE_THRU_TEXT_FLAG|Paint.ANTI_ALIAS_FLAG); // 设置中划线并加清晰
+    private Double getSecondPrice(Double marketPrice, Double salePriceWithTax, Double hermesPrice) {
+        if (hermesPrice != null && hermesPrice > 0) {
+            if (salePriceWithTax != null && marketPrice != null) {
+                return salePriceWithTax > marketPrice
+                        ? salePriceWithTax : marketPrice;
+            } else if (salePriceWithTax != null) {
+                return salePriceWithTax;
+            } else if (marketPrice != null) {
+                return marketPrice;
+            }
+
+        } else if (salePriceWithTax < marketPrice) {
+            return marketPrice;
+        }
+
+        return null;
+    }
+
+    private void setAddCart(BaseViewHolder holder, CategoryProductEntity item) {
+        TextView quantityInCart = holder.getView(R.id.tv_count);
+        if (item.quantityInCart != null && item.quantityInCart > 0) {
+            quantityInCart.setText(item.quantityInCart.toString());
+            quantityInCart.setVisibility(View.VISIBLE);
+        } else {
+            quantityInCart.setText("");
+            quantityInCart.setVisibility(View.GONE);
+        }
+
+        holder.getView(R.id.btn_add).setOnClickListener(view -> {
+            if (shoppingListener != null) {
+                shoppingListener.onClick(item, holder.getLayoutPosition());
+            }
+        });
     }
 
     private OnAddShoppingListener shoppingListener;
