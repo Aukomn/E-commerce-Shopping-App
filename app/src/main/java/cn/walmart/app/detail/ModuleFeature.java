@@ -1,6 +1,8 @@
 package cn.walmart.app.detail;
 
 import android.view.View;
+import android.webkit.WebView;
+import android.widget.LinearLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -22,16 +24,22 @@ public class ModuleFeature {
     private void initViewModel() {
         viewModel.goodsFeature.observe(activity, it -> {
             if (it == null || it.isEmpty()) {
-                binding.webFeature.setVisibility(View.GONE);
+                binding.groupGoodsFeature.setVisibility(View.GONE);
+                binding.webFeatureLayout.removeAllViews();
                 return;
             }
-            binding.webFeature.setVisibility(View.VISIBLE);
+            binding.groupGoodsFeature.setVisibility(View.VISIBLE);
             StringBuilder builder = new StringBuilder("<head><style>img{max-width: 100%; width:auto; height: auto;}</style></head>");
             for (String content : it) {
                 builder.append(content.replaceAll("<p>", "").replaceAll("</p>", ""));
                 builder.append("<br/>");
             }
-            binding.webFeature.loadDataWithBaseURL(null, builder.toString(), "text/html", "UTF-8", null);
+            WebView webView = new WebView(activity);
+            webView.loadDataWithBaseURL(null, builder.toString(), "text/html", "UTF-8", null);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -1);
+            webView.setLayoutParams(params);
+            webView.setNestedScrollingEnabled(false);
+            binding.webFeatureLayout.addView(webView);
         });
     }
 

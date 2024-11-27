@@ -48,17 +48,20 @@
             android:textSize="@dimen/sp_14" />
     </RelativeLayout>
 
-    <LinearLayout
+    <RelativeLayout
         android:id="@+id/ll_cart_locate"
         android:layout_width="match_parent"
         android:layout_height="44dp"
+        android:layout_gravity="center_vertical"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         app:layout_scrollFlags="scroll|enterAlwaysCollapsed">
 
         <ImageView
+            android:id="@+id/iv_location"
             android:layout_width="22dp"
             android:layout_height="22dp"
+            android:layout_centerVertical="true"
             android:layout_marginLeft="@dimen/dp_12"
             android:src="@mipmap/gps_icon" />
 
@@ -66,35 +69,57 @@
             android:id="@+id/tv_cart_locate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="4dp"
+            android:layout_centerVertical="true"
+            android:layout_toRightOf="@id/iv_location"
+            android:ellipsize="middle"
+            android:maxWidth="280dp"
+
+            android:singleLine="true"
             android:textColor="@color/main_tv_color"
             android:textSize="16sp"
             tools:text="" />
 
-        <ImageView
-            android:layout_width="12dp"
-            android:layout_height="12dp"
-            android:layout_marginLeft="4dp"
-            android:src="@mipmap/cart_locate_more" />
-
-        <View
-
-            android:layout_width="0dp"
+        <RelativeLayout
+            android:id="@+id/ll_iv_more"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginRight="100dp" />
+
+            android:layout_marginRight="@dimen/dp_40"
+            android:layout_toRightOf="@id/tv_cart_locate"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/iv_more"
+                android:layout_width="14dp"
+                android:layout_height="18dp"
+                android:layout_centerVertical="true"
+                android:layout_gravity="left"
+
+                android:src="@mipmap/cart_locate_more" />
+        </RelativeLayout>
+
+        <!--        <View-->
+
+        <!--            android:layout_width="0dp"-->
+        <!--            -->
+        <!--            android:layout_height="match_parent"-->
+        <!--            android:layout_marginRight="100dp" />-->
 
         <CheckBox
             android:id="@+id/cb_edit"
-            android:layout_width="match_parent"
+
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="end|center_vertical"
-            android:layout_marginRight="10dp"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_gravity="right|center_vertical"
             android:button="@null"
-            android:gravity="center_vertical|end"
+            android:gravity="center_vertical|right"
+            android:paddingRight="10dp"
             android:text="删除"
             android:textColor="#888E91"
             android:textSize="14sp" />
-    </LinearLayout>
+    </RelativeLayout>
 
     <RelativeLayout
         android:id="@+id/ticket_rl"

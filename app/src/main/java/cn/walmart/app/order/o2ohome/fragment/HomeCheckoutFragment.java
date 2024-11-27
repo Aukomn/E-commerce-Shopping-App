@@ -1079,7 +1079,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     checkoutBeanList.add(walmartCheckoutBean);
                 }
             }
-            if(checkoutBeanList.size() > 0){
+            if(checkoutBeanList.size() == 1){
+                //单业态时，显示预计时间
                 WalmartCheckoutBean.DeliveryInfo deliveryInfo = checkoutBeanList.get(0).getDeliveryInfo();
                 deliveryDesc = deliveryInfo.getDeliveryDesc();
             }

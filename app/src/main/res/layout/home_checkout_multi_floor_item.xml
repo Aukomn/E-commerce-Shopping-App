@@ -110,6 +110,7 @@
         android:paddingRight="12dp">
 
         <TextView
+            android:id="@+id/tv_placement_location_tips"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:drawableRight="@mipmap/settlement_page_weizhi_icon"
