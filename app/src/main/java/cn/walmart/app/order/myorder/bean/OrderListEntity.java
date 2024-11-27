@@ -79,6 +79,8 @@ public class OrderListEntity implements Serializable {
         public Integer orderStatus;
         public String orderStatusStr;
         public Object orderCommunityGroupon;
+        public String extField1;
+        public String extField2;
 
     }
 

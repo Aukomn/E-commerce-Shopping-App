@@ -102,6 +102,7 @@ import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
 import cn.walmart.app.order.map.DeliveryPSListtBean;
 import cn.walmart.app.order.map.DeliverySelectBean;
 import cn.walmart.app.order.map.DeliverySelectListtBean;
+import cn.walmart.app.order.map.LogisticInfoDataBean;
 import cn.walmart.app.order.map.TransportDataBean;
 import cn.walmart.app.order.map.TransportTypeBean;
 import cn.walmart.app.order.myorder.bean.JdReturnTypeBean;
@@ -2035,6 +2036,10 @@ public interface ApiService2 {
     //获取骑手位置
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
     Observable<TransportDataBean> transportGetType(@QueryMap Map<String, Object> options);
+
+    //极速达、半日达物流轨迹详情
+    @GET("/oms-api/frontapi/myorderlogistics/order/logistics/get")
+    Observable<LogisticInfoDataBean> ordergetLogisticInfo(@QueryMap Map<String, Object> options);
 
     //物流查询
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")

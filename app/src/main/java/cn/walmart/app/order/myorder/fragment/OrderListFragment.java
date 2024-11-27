@@ -97,6 +97,7 @@ import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.LookInvoiceFragment;
 import cn.walmart.app.platform.usercenter.fragment.NormalOrderDetailFragment;
+import cn.walmart.app.platform.usercenter.fragment.ToEvaluateShopFragment;
 import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.LogisticsTracePopup;
 import cn.walmart.app.popup.PaymentPopup;
@@ -243,8 +244,11 @@ public class OrderListFragment extends BaseFragment {
         mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
             @Override
             public void goPay(OrderListEntity item, int position) {
-                showPaymentPopup(item.orderCode, item.paymentAmount, true);
-
+                if(!TextUtils.isEmpty(item.parentOrderCode)&&!item.parentOrderCode.equals("0")){
+                    orderListShow(item);
+                }else {
+                    showPaymentPopup(item.orderCode, item.paymentAmount, true);
+                }
             }
 
             @Override
@@ -260,6 +264,8 @@ public class OrderListFragment extends BaseFragment {
 
             @Override
             public void onCommon(OrderListEntity item, int position) {
+                String orderId = item.orderCode;
+                ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, ""));
 
             }
 
@@ -774,7 +780,99 @@ public class OrderListFragment extends BaseFragment {
         viewModel.getOrderList(OrderListFragment.this, params, loading);
 
     }
+    private PopupWindow popupWindowOrder;
 
+    //拆单支付Ot 取消订单
+    private void orderListShow(OrderListEntity item){
+        if(popupWindowOrder!=null){
+            if(popupWindowOrder.isShowing()){
+                return;
+            }
+        }
+        View inflateCard = View.inflate(getActivity(), R.layout.show_order_cdan_carlayout, null);
+        popupWindowOrder = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        popupWindowOrder.setFocusable(true);
+        popupWindowOrder.setOutsideTouchable(true);
+        popupWindowOrder.setAnimationStyle(R.style.anim_menu_bottombar);
+        WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+        lp.alpha = 0.8f;
+        getActivity().getWindow().setAttributes(lp);
+        popupWindowOrder.setOnDismissListener(new PopupWindow.OnDismissListener() {
+            @Override
+            public void onDismiss() {
+                WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+                lp.alpha = 1f;
+                getActivity().getWindow().setAttributes(lp);
+            }
+        });
+        RecyclerView recyclerView_CDshop=inflateCard.findViewById(R.id.recyclerView_CDshop);
+        recyclerView_CDshop.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
+        recyclerView_CDshop.setAdapter(new BaseRVAdapter(getActivity(),item.orders) {
+            @Override
+            public int getLayoutId(int viewType) {
+                return R.layout.recy_order_cd_item_layout;
+            }
+
+            @Override
+            public void onBind(BaseViewHolder holder, int position) {
+                ImageView iv_delivery_type=holder.getImageView(R.id.iv_delivery_type);
+                TextView tv_chadanTitle=holder.getTextView(R.id.tv_chadanTitle);
+                tv_chadanTitle.setText(item.orders.get(position).extField2);
+                RecyclerView rv_pictureView=holder.getView(R.id.rv_pictureView);
+                rv_pictureView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
+                rv_pictureView.setAdapter(new BaseRVAdapter(getActivity(),item.orders.get(position).items) {
+                    @Override
+                    public int getLayoutId(int viewType) {
+                        return R.layout.item_order_image_new;
+                    }
+
+                    @Override
+                    public void onBind(BaseViewHolder holder2, int position2) {
+                        ImageView imageView = holder2.getView(R.id.imageView);
+                        Glide.with(mContext)
+                                .load(item.allItems.get(position).productPicPath)
+                                .apply(GlideUtils.circleCrop(8))
+                                .into(imageView);
+                    }
+
+                });
+                switch (item.orders.get(position).extField1) {//1-极速达 2-半日达 3-全城配
+                    case "1":
+                    case "2":
+                        iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
+                        break;
+                    case "3":
+                        iv_delivery_type.setImageResource(R.drawable.ic_citywide_delivery);
+                        break;
+                    default:
+                        iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
+                        break;
+                }
+
+            }
+        });
+        inflateCard.findViewById(R.id.btn_cancle_shop).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                popupWindowOrder.dismiss();
+            }
+        });
+        inflateCard.findViewById(R.id.btn_close_shop).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                popupWindowOrder.dismiss();
+            }
+        });
+        inflateCard.findViewById(R.id.btn_GoPai_shop).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                showPaymentPopup(item.orderCode, item.paymentAmount, true);
+
+            }
+        });
+        popupWindowOrder.showAtLocation(getActivity().findViewById(R.id.ly_pull_refresh),
+                Gravity.BOTTOM, 0, 0);
+    }
 
     /**
      * 查询物流弹窗
