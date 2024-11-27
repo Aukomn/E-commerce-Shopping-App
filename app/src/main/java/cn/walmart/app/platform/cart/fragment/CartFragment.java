@@ -99,6 +99,7 @@ import cn.walmart.app.platform.dialog.SwitchYtaiDialog;
 import cn.walmart.app.platform.search.fragment.classify.PromotionGoodsFragment;
 import cn.walmart.app.platform.search.widget.CouponView;
 import cn.walmart.app.platform.usercenter.fragment.BuyCouponListFragment;
+import cn.walmart.app.popup.PromptCartWeightPopup;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.BigDecimalUtils;
@@ -431,6 +432,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     e.printStackTrace();
                     Toast.makeText(_mActivity, "结算失败，数据缺少", Toast.LENGTH_SHORT).show();
                 }
+
                 break;
             case R.id.buy_coupon_cart:
 
@@ -514,17 +516,25 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                             );
                                         } else {
                                             try {
-                                                StringBuffer stringBuffer = new StringBuffer();
+//                                                StringBuffer stringBuffer = new StringBuffer();
+                                                String name1 = "", content1 = "", name2 = "", content2 = "", name3 = "", content3 = "";
                                                 for (int i = 0; i < groupListBean.size(); i++) {
                                                     if (groupListBean.get(i).getGroup().equals("极速达")) {
-                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
+                                                        name1 = groupListBean.get(i).getGroup();
+                                                        content1 = "单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg";
+//                                                        stringBuffer.append(groupListBean.get(i).getGroup()
+//                                                                + "单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
                                                     } else if (groupListBean.get(i).getGroup().equals("半日达")) {
-                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
+                                                        name2 = groupListBean.get(i).getGroup();
+                                                        content2 = "单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg";
+//                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
                                                     } else {
-                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送冷藏/冷冻重量：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
+                                                        name3 = groupListBean.get(i).getGroup();
+                                                        content3 = "单笔订单可配送冷藏/冷冻重量：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg";
+//                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送冷藏/冷冻重量：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
                                                     }
                                                 }
-                                                confirmOwenWeightDialog("超重提示", stringBuffer.toString() + "请调整购物车");
+                                                confirmOwenWeightDialogOder(name1, content1, name2, content2, name3, content3);
                                             } catch (NullPointerException |
                                                      IndexOutOfBoundsException e) {
                                                 e.printStackTrace();
@@ -1176,9 +1186,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         promptNewPopup.showPopupWindow();
     }
 
-    /**
-     * 超重 type=1 极速达
-     */
+    PromptCartWeightPopup cartWeightPopup;
+
     protected void confirmOwenWeightDialog(String title, String message) {
         promptNewPopup = new PromptNewPopup(getContext())
                 .setImg()
@@ -1196,6 +1205,30 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 })
                 .setNewDismiss(false);
         promptNewPopup.showPopupWindow();
+    }
+
+    /**
+     * 超重 type=1 极速达
+     */
+    protected void confirmOwenWeightDialogOder(String name1, String content1, String name2, String content2, String name3, String content3) {
+        cartWeightPopup = new PromptCartWeightPopup(getContext())
+                .setImg()
+                .setContent1(name1, content1)
+                .setContent2(name2, content2)
+                .setContent3(name3, content3)
+                .setRightText("调整商品")
+                .setTitle("超重提示")
+                .withRightClick(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        if (cartWeightPopup != null) {
+                            cartWeightPopup.dismiss();
+                        }
+//                        getShopcarInfo();
+                    }
+                })
+                .setNewDismiss(false);
+        cartWeightPopup.showPopupWindow();
     }
 
     PromptNewPopup notLocationDialog;
