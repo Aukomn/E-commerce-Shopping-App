@@ -12,6 +12,7 @@ import android.text.TextUtils;
 import android.text.style.ForegroundColorSpan;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.ImageView;
@@ -23,6 +24,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -115,6 +117,7 @@ import cn.walmart.app.widget.drawable.CornerBorderDrawable;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
+import cn.walmart.app.widget.view.CartEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Consumer;
 import io.reactivex.internal.functions.Functions;
@@ -193,6 +196,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     TextView totalPrice;
     @BindView(R.id.go_pay)
     TextView goPay;
+    @BindView(R.id.scroll)
+    NestedScrollView scroll;
+    @BindView(R.id.ll_cart_locate)
+    RelativeLayout ll_cart_locate;
     //清空
     @BindView(R.id.btn_invalid_delete)
     TextView btn_invalid_delete;
@@ -279,22 +286,41 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             }
         });
         RxJavaPlugins.setErrorHandler(Functions.emptyConsumer());
-
-        String text = "9.9元购30元省钱包，无门槛抵现金使用";
-        SpannableString spannableString = new SpannableString(text);
-        int start99 = text.indexOf("9.9元");
-        int end99 = start99 + "9.9元".length();
-        spannableString.setSpan(new ForegroundColorSpan(Color.RED), start99, end99, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        int start30 = text.indexOf("30元");
-        int end30 = start30 + "30元".length();
-        spannableString.setSpan(new ForegroundColorSpan(Color.RED), start30, end30, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+//
+//        String text = "9.9元购30元省钱包，无门槛抵现金使用";
+//        SpannableString spannableString = new SpannableString(text);
+//        int start99 = text.indexOf("9.9元");
+//        int end99 = start99 + "9.9元".length();
+//        spannableString.setSpan(new ForegroundColorSpan(Color.RED), start99, end99, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+//        int start30 = text.indexOf("30元");
+//        int end30 = start30 + "30元".length();
+//        spannableString.setSpan(new ForegroundColorSpan(Color.RED), start30, end30, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
 //        tv_cart_coupon_title.setText(spannableString);
 
 //        getDistributionAddress();
 //        getAdSource();
     }
 
-    private void getcardList() {
+    private void isNoCart() {
+        if (cartBean != null) {
+            if (cartBean.getCartSummary() != null && cartBean.getCartSummary().getTotalNum() != 0) {
+//                ll_cart_locate 定位
+//                rv_list_one商品列表
+//                bottom_view底部全选 价格
+//                ll_cart_locate.setVisibility(View.VISIBLE);
+//                bindEmptyView();
+                bottom_view.setVisibility(View.VISIBLE);
+                return;
+            } else {
+//                ll_cart_locate.setVisibility(View.GONE);
+                bottom_view.setVisibility(View.GONE);
+            }
+        } else {
+//                ll_cart_locate.setVisibility(View.GONE);
+
+            bottom_view.setVisibility(View.GONE);
+        }
+
     }
 
     @Override
@@ -400,7 +426,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     } else {
                         checkStore();
                     }
-                } catch (NullPointerException | IndexOutOfBoundsException e) {
+                } catch (NullPointerException |
+                         IndexOutOfBoundsException e) {
                     e.printStackTrace();
                     Toast.makeText(_mActivity, "结算失败，数据缺少", Toast.LENGTH_SHORT).show();
                 }
@@ -1293,7 +1320,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //
 //                    }
 //                    bindCartInfo(result);
-                    mList.clear();
+//                        mList.clear();
                     checkedList.clear();
                     unCheckedList.clear();
                     Log.e("购物车", "firstItemAdapter==null");
@@ -1301,7 +1328,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                         mList = result.getCartStoreList();
                         firstItemAdapter = new FirstItemAdapter(mList);
-
+                        bindEmptyView();
                         if (result != null && result.getInvalidItemList() != null) {
                             if (result.getInvalidItemList().size() > 0) {
                                 rl_invalid.setVisibility(View.VISIBLE);
@@ -1344,8 +1371,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         Log.e("购物车", "firstItemAdapter==null");
                         firstItemAdapter.notifyDataSetChanged();
 //                        bindEmptyView();
+                        isNoCart();
                     } else {
-                        bottom_view.setVisibility(View.VISIBLE);
                         totalPrice.setText(PriceTextUtil.changTVsize(result.getCartSummary().getTotalAmount() + ""));
                         discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
@@ -1357,6 +1384,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
 //                        ticket_rl.setVisibility(View.VISIBLE);
                         firstItemAdapter.notifyDataSetChanged();
+                        isNoCart();
                     }
 //                    cb_item_choice.setChecked(getAllCheckState());
                 }, throwable -> {
@@ -1366,6 +1394,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                    bindEmptyView();
                     mList.clear();
                     firstItemAdapter.notifyDataSetChanged();
+                    isNoCart();
                     EventBus.getDefault().post(new CartNumberEvent());
 //                    cb_item_choice.setChecked(getAllCheckState());
                     Timber.e(throwable, throwable.getMessage());
@@ -1586,9 +1615,18 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      */
     private void bindEmptyView() {
         if (firstItemAdapter != null && firstItemAdapter.getEmptyView() == null) {
-            bottom_view.setVisibility(View.GONE);
-            ticket_rl.setVisibility(View.GONE);
-            YJGEmptyView emptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_SHOP_CART);
+//               int[] locat=new int[2];
+//                scroll .getLocationOnScreen(locat);
+            if (rl_invalid.getVisibility() == View.GONE) {
+                rvListOne.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, scroll.getHeight()));
+            } else {
+                if (mList != null && mList.size() > 0) {
+                    rvListOne.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                } else {
+                    rvListOne.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 700));
+                }
+            }
+            CartEmptyView emptyView = new CartEmptyView(getContext(), CartEmptyView.TYPE_SHOP_CART);
             emptyView.setEmptyDescription("心仪的都加进来");
             emptyView.setEmptyImage(R.mipmap.cert_null);
             emptyView.setEmptyActionEnable(true);
