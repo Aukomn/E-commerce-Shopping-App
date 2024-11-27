@@ -45,7 +45,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.category.CategoryPopup;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.FieldType;
@@ -66,7 +65,7 @@ import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
-import cn.walmart.app.platform.search.PriceFilterDialog;
+import cn.walmart.app.platform.search.widget.FilterView;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.event.RefreshSearchResultEvent;
 import cn.walmart.app.platform.search.helper.IGoodsCallback;
@@ -116,6 +115,8 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
     CheckBox cb_price;
     @BindView(R.id.sort_screen)
     TextView sort_screen;
+    @BindView(R.id.filterView)
+    FilterView filterView;
 
 //    @BindView(R.id.iv_cart)
 //    ImageView iv_cart;
@@ -246,6 +247,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                 pop();
                 break;
             case R.id.tv_delivery:
+                filterView.clear();
                 //极速达
                 if (params.getDeliveryCode() != 1) {
                     params.setDeliveryCode(1);
@@ -258,6 +260,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                 refreshTabStatus();
                 break;
             case R.id.tv_sale_num:
+                filterView.clear();
                 //销量
                 if (params.getField() == null) {
                     params.setSortBy(SortType.ASC);
@@ -280,7 +283,7 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                 break;
             case R.id.ll_price:
                 //价格
-                new PriceFilterDialog(requireContext(), (type, low, high) -> {
+                filterView.showPriceView((type, low, high) -> {
                     cb_price.setSelected(false);
                     if (low != 0 || high != 0) {
                         params.setPriceRange(low + "," + high);
@@ -292,11 +295,11 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                     //  params.setSortType(type);
                     search(true);
                     refreshTabStatus();
-                }).show();
+                });
                 break;
             case R.id.screen_container:
                 //筛选
-                CategoryPopup.showFilter(requireContext(), sort_container, filterList, (item, position) -> {
+                filterView.showFilterView(filterList, (item, position) -> {
                     for (int i = 0; i < filterList.size(); i++) {
                         if (position > 0) {
                             filterList.get(i).isSelected = i == position;
@@ -306,7 +309,11 @@ public class SearchAllFragment extends BaseFragment implements OnRefreshLoadMore
                     }
                     setSearchMode();
                     params.firstPage();
-                    params.setDeliveryCode(filterList.get(position).deliveryCode);
+                    if(position==-1){// reset按钮
+                        params.setDeliveryCode(0);
+                    }else{
+                        params.setDeliveryCode(filterList.get(position).deliveryCode);
+                    }
                     search(true);
                     refreshTabStatus();
                 });
