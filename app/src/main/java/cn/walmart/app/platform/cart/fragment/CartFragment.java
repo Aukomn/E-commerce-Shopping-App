@@ -420,50 +420,19 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                 break;
             case R.id.go_pay:
-//                try {
-//                    //todo 跳转到结算
-//                    if (null == ShareInfo.getInstance().getAddressInfo()) {
-//                        notLocationDialog();
-//                    } else {
-//                        checkStore();
-//                    }
-//                } catch (NullPointerException |
-//                         IndexOutOfBoundsException e) {
-//                    e.printStackTrace();
-//                    Toast.makeText(_mActivity, "结算失败，数据缺少", Toast.LENGTH_SHORT).show();
-//                }
-                List<CartErrorBean.GroupListBean> groupListBean =new ArrayList<>();
-                CartErrorBean.GroupListBean bean=new CartErrorBean.GroupListBean();
-                bean.setGroup("极速达");
-                bean.setSubGrossWeight(11);
-                bean.setOverGrossWeight(11);
-                groupListBean.add(bean);   CartErrorBean.GroupListBean bean2=new CartErrorBean.GroupListBean();
-                bean2.setGroup("半日达");
-                bean2.setSubGrossWeight(22);
-                bean2.setOverGrossWeight(22);
-                groupListBean.add(bean2);   CartErrorBean.GroupListBean bean3=new CartErrorBean.GroupListBean();
-                bean3.setGroup("全城配");
-                bean3.setSubGrossWeight(33);
-                bean3.setOverGrossWeight(33);
-                groupListBean.add(bean3);
-                String name1 = "", content1 = "", name2 = "", content2 = "", name3 = "", content3 = "";
-                for (int i = 0; i < groupListBean.size(); i++) {
-                    if (groupListBean.get(i).getGroup().equals("极速达")) {
-                        name1 = groupListBean.get(i).getGroup();
-                        content1 = "单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg";
-//                                                        stringBuffer.append(groupListBean.get(i).getGroup()
-//                                                                + "单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
-                    } else if (groupListBean.get(i).getGroup().equals("半日达")) {
-                        name2 = groupListBean.get(i).getGroup();
-                        content2 = "单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg";
-//                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
+                try {
+                    //todo 跳转到结算
+                    if (null == ShareInfo.getInstance().getAddressInfo()) {
+                        notLocationDialog();
                     } else {
-                        name3 = groupListBean.get(i).getGroup();
-                        content3 = "单笔订单可配送冷藏/冷冻重量：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg";
-//                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送冷藏/冷冻重量：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
+                        checkStore();
                     }
+                } catch (NullPointerException |
+                         IndexOutOfBoundsException e) {
+                    e.printStackTrace();
+                    Toast.makeText(_mActivity, "结算失败，数据缺少", Toast.LENGTH_SHORT).show();
                 }
-                confirmOwenWeightDialogOder(name1, content1, name2, content2, name3, content3);
+
                 break;
             case R.id.buy_coupon_cart:
 
