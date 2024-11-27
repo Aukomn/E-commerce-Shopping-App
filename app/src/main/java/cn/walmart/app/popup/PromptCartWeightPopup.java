@@ -104,6 +104,7 @@ public class PromptCartWeightPopup extends BasePopupWindow {
     public PromptCartWeightPopup setTitle(CharSequence charSequence) {
         tvTitle.setVisibility(View.VISIBLE);
         tvTitle.setText(charSequence);
+
         return this;
     }
 

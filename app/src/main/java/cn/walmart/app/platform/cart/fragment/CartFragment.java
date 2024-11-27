@@ -1190,7 +1190,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
     protected void confirmOwenWeightDialog(String title, String message) {
         promptNewPopup = new PromptNewPopup(getContext())
-                .setImg()
+
                 .setContent(message)
                 .setRightText("调整商品")
                 .setTitle(title)
@@ -1212,7 +1212,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      */
     protected void confirmOwenWeightDialogOder(String name1, String content1, String name2, String content2, String name3, String content3) {
         cartWeightPopup = new PromptCartWeightPopup(getContext())
-                .setImg()
+//                .setImg()
                 .setContent1(name1, content1)
                 .setContent2(name2, content2)
                 .setContent3(name3, content3)
