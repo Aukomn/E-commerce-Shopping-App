@@ -1391,7 +1391,7 @@ public class PlatformHomeFragment extends BaseFragment {
      * @return
      */
     private List<PlatformPageMultiItem> transformDataForProvider(ReleasePageBean releasePageBean) {
-        pageBgColor = "#F3F5F6";
+        pageBgColor = "#0787F3";
         String bgColor = releasePageBean.getBgColor();
         if (bgColor != null && !bgColor.isEmpty()) {
             pageBgColor = bgColor;

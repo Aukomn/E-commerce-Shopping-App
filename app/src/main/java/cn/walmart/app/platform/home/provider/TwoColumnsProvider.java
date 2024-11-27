@@ -154,7 +154,7 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
         LogUtils.d("TwoColumnsProvider","111111");
         pageBgColor = item.getModuleListBean().getPageBgColor();
         pageSize = item.getModuleListBean().getTemplateVariable().getDisplayNum();
-        id = item.getModuleListBean().getId();
+        moduleId = item.getModuleListBean().getId()+"";
         displayNav = item.getModuleListBean().getTemplateVariable().getDisplayNav();
         displayBuyBtn = item.getModuleListBean().getTemplateVariable().getDisplayBuyBtn();
         getGoods(helper,true);
