@@ -1,5 +1,7 @@
 package cn.walmart.app.platform.home.fragment;
 
+import static cn.walmart.app.qrcode.fragment.QRCodeScanFragment.TYPE_UNKNOWN;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -280,6 +282,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
     private AddressViewModel mAddressViewModel;
 
+    @SuppressLint("WrongConstant")
     @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
             R.id.ly_message, R.id.ly_message_style_A, R.id.tv_location_open,
             R.id.city_name, R.id.city_name_style_A, R.id.location_view_close,
@@ -289,7 +292,7 @@ public class PlatformHomeFragment extends BaseFragment {
         switch (view.getId()) {
             case R.id.iv_scan:
             case R.id.iv_scan_style_A:
-                ((SupportFragment) getParentFragment()).start(QRCodeScanFragment.newInstance(QRCodeScanFragment.TYPE_UNKNOWN).setBaseFragment(this));
+                ((SupportFragment) getParentFragment()).start(QRCodeScanFragment.newInstance(TYPE_UNKNOWN).setBaseFragment(this));
                 break;
             case R.id.ly_search:
             case R.id.ly_search_style_A:
