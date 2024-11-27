@@ -180,10 +180,16 @@
                 </LinearLayout>
 
             </androidx.core.widget.NestedScrollView>
+
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignParentBottom="true">
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_above="@+id/all_state_button"
+                    android:background="@color/color_F3F5F6"/>
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardview_more"
                     android:layout_width="wrap_content"
