@@ -87,7 +87,7 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     public static final int ITEM_HEAT_MAP = 19;//热图区
     public static final int ITEM_TABS = 21;//页签
     public static final int ITEM_COUPON = 29;//优惠券
-    public static final int DISPLAY_WINDOW = 47;//橱窗
+    public static final int DISPLAY_WINDOW = 48;//橱窗
     public static final int ITEM_GOODS_R1C2 = 31;//一行两列
     //未分页的情况，单独处理下(固定数量)
     public static final int ITEM_GOODS_R1C2_FIX_NUM = 41;//一行两列

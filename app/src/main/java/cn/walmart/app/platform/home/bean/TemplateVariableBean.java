@@ -122,6 +122,16 @@ public class TemplateVariableBean {
     private String marginTop;
     private int bgStyle;// 背景样式 1是背景色 2是背景图
 
+    private List<MagicCubesBean> magicCubes;
+
+    public List<MagicCubesBean> getMagicCubes() {
+        return magicCubes;
+    }
+
+    public void setMagicCubes(List<MagicCubesBean> magicCubes) {
+        this.magicCubes = magicCubes;
+    }
+
     public int getBgStyle() {
         return bgStyle;
     }
