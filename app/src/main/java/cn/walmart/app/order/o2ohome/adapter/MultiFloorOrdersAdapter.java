@@ -29,6 +29,7 @@ import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.popup.MultiGoodsDetailPopup;
 import cn.walmart.app.popup.PlacementLocationTipsPopup;
 import cn.walmart.app.popup.ShopListPopup;
 import cn.walmart.app.popup.StoreInfoPopup;
@@ -164,6 +165,10 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                 ivMultiCovers.get(i).setVisibility(View.VISIBLE);
                 Glide.with(fragment.getContext()).load(productBen.getPicUrl()).fitCenter().into(ivMultiCovers.get(i));
             }
+            /*helper.setOnClickListener(R.id.rl_multi_goods_item, v -> {
+                MultiGoodsDetailPopup multiGoodsDetailPopup = new MultiGoodsDetailPopup(fragment.getContext());
+                multiGoodsDetailPopup.showPopupWindow();
+            });*/
         } else if (productList != null && productList.size() > 0) {
             //单个商品信息
             rlMultiGoodsItem.setVisibility(View.GONE);
