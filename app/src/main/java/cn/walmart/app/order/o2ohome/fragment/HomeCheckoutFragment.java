@@ -1886,6 +1886,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     }
                 }, throwable -> {
                     hideLoading();
+                    EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_FAIL));
                 });
     }
 
