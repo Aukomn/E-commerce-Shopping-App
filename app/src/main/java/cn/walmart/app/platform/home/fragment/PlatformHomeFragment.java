@@ -282,7 +282,7 @@ public class PlatformHomeFragment extends BaseFragment {
     boolean manualCloseLocationTip = false;
 
     private AddressViewModel mAddressViewModel;
-    private boolean mShouldScroll = true;
+    private boolean mShouldScroll;
     private int mToPostion;
 
     @SuppressLint("WrongConstant")
