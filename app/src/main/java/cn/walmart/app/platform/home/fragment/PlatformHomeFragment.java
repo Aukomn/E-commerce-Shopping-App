@@ -282,6 +282,8 @@ public class PlatformHomeFragment extends BaseFragment {
     boolean manualCloseLocationTip = false;
 
     private AddressViewModel mAddressViewModel;
+    private boolean mShouldScroll = true;
+    private int mToPostion;
 
     @SuppressLint("WrongConstant")
     @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
@@ -1807,18 +1809,20 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     private void smoothMoveToPosition(RecyclerView recyclerView, int postion) {
-        int firstItem = recyclerView.getChildAdapterPosition(recyclerView.getChildAt(0));
-        int lastItem = recyclerView.getChildAdapterPosition(recyclerView.getChildAt(recyclerView.getChildCount() - 1));
+        int firstItem = recyclerView.getChildLayoutPosition(recyclerView.getChildAt(0));
+        int lastItem = recyclerView.getChildLayoutPosition(recyclerView.getChildAt(recyclerView.getChildCount() - 1));
         if (postion < firstItem) {
             recyclerView.smoothScrollToPosition(postion);
         } else if (postion <= lastItem) {
             int movePostion = postion - firstItem;
             if (movePostion >= 0 && movePostion < recyclerView.getChildCount()) {
                 int top = recyclerView.getChildAt(movePostion).getTop();
-                recyclerView.smoothScrollToPosition(top);
+                recyclerView.smoothScrollBy(0,top);
             }
         } else {
             recyclerView.smoothScrollToPosition(postion);
+            mShouldScroll = true;
+            mToPostion = postion;
         }
     }
 
@@ -1832,9 +1836,9 @@ public class PlatformHomeFragment extends BaseFragment {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
-                //第二种方法实现置顶
-                if (RecyclerView.SCROLL_STATE_IDLE == newState) {
-                    smoothMoveToPosition(recyclerView, newState);
+                if(mShouldScroll && RecyclerView.SCROLL_STATE_IDLE == newState){
+                    mShouldScroll = false;
+                    smoothMoveToPosition(recyclerView,mToPostion);
                 }
             }
 
