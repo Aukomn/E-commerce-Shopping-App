@@ -2,14 +2,9 @@ package cn.walmart.app.order.myorder.fragment;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
-import android.app.Activity;
-import android.content.pm.ActivityInfo;
-import android.graphics.Bitmap;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.ArrayMap;
@@ -18,6 +13,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.PopupWindow;
@@ -25,18 +21,13 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.azhon.appupdate.utils.LogUtil;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.chaoliu.spanlite.SpanBuilder;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
@@ -48,31 +39,20 @@ import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
-import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
-import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
-import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.event.OrderEvent;
-import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.globalshop.GlobalShopFragment;
-import cn.walmart.app.group.GroupFragment;
-import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesDetailFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyAfterSaleFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
 import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragment;
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
-import cn.walmart.app.order.comment.fragment.AddToCommentFragment;
-import cn.walmart.app.order.comment.fragment.CommentFragment;
-import cn.walmart.app.order.comment.fragment.PlatformCommentFragment;
-import cn.walmart.app.order.map.DistributionFragment;
 import cn.walmart.app.order.myorder.OrderAdapter;
 import cn.walmart.app.order.myorder.OrderViewModel;
 import cn.walmart.app.order.myorder.TipsClass;
@@ -80,32 +60,20 @@ import cn.walmart.app.order.myorder.bean.ExtFieldBean;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.myorder.bean.OrderListEntity;
 import cn.walmart.app.order.myorder.bean.OrderReq;
-import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
-import cn.walmart.app.order.paybill.fragment.PayBillOrderDetailFragment;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;
 import cn.walmart.app.order.platform.bean.ReturnAgainCartDataBean;
 import cn.walmart.app.order.platform.dialog.CancelOrderReasonDialog;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
-import cn.walmart.app.order.service.fragment.ServiceOrderDetailFragment;
-import cn.walmart.app.pay.bean.OrderVO;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
-import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
-import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.LookInvoiceFragment;
-import cn.walmart.app.platform.usercenter.fragment.NormalOrderDetailFragment;
 import cn.walmart.app.platform.usercenter.fragment.ToEvaluateShopFragment;
-import cn.walmart.app.popup.ContactPopup;
 import cn.walmart.app.popup.LogisticsTracePopup;
 import cn.walmart.app.popup.PaymentPopup;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
-import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.ColorUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.GlideUtils;
@@ -113,7 +81,6 @@ import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
@@ -133,7 +100,6 @@ import java.util.Map;
 import butterknife.BindView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.ISupportFragment;
 import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
@@ -245,7 +211,7 @@ public class OrderListFragment extends BaseFragment {
             @Override
             public void goPay(OrderListEntity item, int position) {
                 if(!TextUtils.isEmpty(item.parentOrderCode)&&!item.parentOrderCode.equals("0")){
-                    orderListShow(item);
+                    getGoodList(item.parentOrderCode,true);//合并支付
                 }else {
                     showPaymentPopup(item.orderCode, item.paymentAmount, true);
                 }
@@ -272,7 +238,11 @@ public class OrderListFragment extends BaseFragment {
             @Override
             public void onCancel(OrderListEntity item, int position) {
 //                cancelOrder(item.orderCode, true);
-                getCancelReason(item.orderCode);
+                if(!TextUtils.isEmpty(item.parentOrderCode)&&!item.parentOrderCode.equals("0")){
+                    getGoodList(item.parentOrderCode,false);//合并取消
+                }else {
+                    getCancelReason(item.orderCode);
+                }
             }
 
             @Override
@@ -780,10 +750,37 @@ public class OrderListFragment extends BaseFragment {
         viewModel.getOrderList(OrderListFragment.this, params, loading);
 
     }
+    //订单详情
+    private void getGoodList(String orderCode,boolean isPayOrcancle) {
+        Map<String, Object> options = new HashMap<>();
+//        options.put("flag", "fdpimcsr");
+//        options.put("orderCode", orderCode);
+//        options.put("platformId", 3);
+        options.put("flag", "fdpimcsro");
+        options.put("orderCode", orderCode);
+        options.put("platformId", 3);
+        showLoading();
+        RetrofitClient.getInstance().getNewApiService()
+                .getOrderDetails(options)
+                .map(new ResultCodeTransformFunction<>())
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    hideLoading();
+                    orderListShow(result,isPayOrcancle);
+
+                }, throwable -> {
+                    hideLoading();
+                    ToastUtil.alert(getContext(), "系统异常！");
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
     private PopupWindow popupWindowOrder;
 
     //拆单支付Ot 取消订单
-    private void orderListShow(OrderListEntity item){
+    private void orderListShow( OrderListBean.Data result, boolean isPayOrcancle){
         if(popupWindowOrder!=null){
             if(popupWindowOrder.isShowing()){
                 return;
@@ -805,9 +802,30 @@ public class OrderListFragment extends BaseFragment {
                 getActivity().getWindow().setAttributes(lp);
             }
         });
+        TextView tv_titleEG=inflateCard.findViewById(R.id.tv_titleEG);
+        TextView tv_Title=inflateCard.findViewById(R.id.tv_Title);
+        Button btn_cancle_shop=inflateCard.findViewById(R.id.btn_cancle_shop);
+        Button btn_GoPai_shop=inflateCard.findViewById(R.id.btn_GoPai_shop);
+
+        if(isPayOrcancle){
+            tv_Title.setText("合并支付");
+            tv_titleEG.setText("由于以下订单是合并下单的订单，需要一起支付");
+            btn_cancle_shop.setText("暂不支付");
+            btn_GoPai_shop.setText("继续支付");
+        }else {
+            tv_Title.setText("合并取消");
+            tv_titleEG.setText("由于以下订单是合并下单的订单，需要一起取消");
+            btn_cancle_shop.setText("暂不取消");
+            btn_GoPai_shop.setText("继续取消");
+
+        }
+        if(result.getOrders().size()>=3){
+            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 500, getResources().getDisplayMetrics());
+            popupWindowOrder.setHeight(heightInPx);
+        }
         RecyclerView recyclerView_CDshop=inflateCard.findViewById(R.id.recyclerView_CDshop);
         recyclerView_CDshop.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
-        recyclerView_CDshop.setAdapter(new BaseRVAdapter(getActivity(),item.orders) {
+        recyclerView_CDshop.setAdapter(new BaseRVAdapter(getActivity(),result.getOrders()) {
             @Override
             public int getLayoutId(int viewType) {
                 return R.layout.recy_order_cd_item_layout;
@@ -817,10 +835,20 @@ public class OrderListFragment extends BaseFragment {
             public void onBind(BaseViewHolder holder, int position) {
                 ImageView iv_delivery_type=holder.getImageView(R.id.iv_delivery_type);
                 TextView tv_chadanTitle=holder.getTextView(R.id.tv_chadanTitle);
-                tv_chadanTitle.setText(item.orders.get(position).extField2);
+                tv_chadanTitle.setText("配送单"+(position+1));
                 RecyclerView rv_pictureView=holder.getView(R.id.rv_pictureView);
+                TextView tv_count=holder.getTextView(R.id.tv_count);
+                TextView tv_price=holder.getTextView(R.id.tv_price);
+                int num=0;
+                for (int i=0;i<result.getOrders().get(position).getItems().size();i++){
+                    num=num+result.getOrders().get(position).getItems().get(i).getProductItemNum();
+                }
+                tv_count.setText("共"+num+"件");
+                SpannableString span6 = StringUtil.changTVsize("￥" + result.getOrders().get(position).getPaymentAmount(), 0.7f);
+                tv_price.setText(span6);
+
                 rv_pictureView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
-                rv_pictureView.setAdapter(new BaseRVAdapter(getActivity(),item.orders.get(position).items) {
+                rv_pictureView.setAdapter(new BaseRVAdapter(getActivity(),result.getOrders().get(position).getItems()) {
                     @Override
                     public int getLayoutId(int viewType) {
                         return R.layout.item_order_image_new;
@@ -830,28 +858,22 @@ public class OrderListFragment extends BaseFragment {
                     public void onBind(BaseViewHolder holder2, int position2) {
                         ImageView imageView = holder2.getView(R.id.imageView);
                         Glide.with(mContext)
-                                .load(item.allItems.get(position).productPicPath)
+                                .load(result.getOrders().get(position).getItems().get(position2).getProductPicPath())
                                 .apply(GlideUtils.circleCrop(8))
                                 .into(imageView);
                     }
 
                 });
-                switch (item.orders.get(position).extField1) {//1-极速达 2-半日达 3-全城配
-                    case "1":
-                    case "2":
-                        iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
-                        break;
-                    case "3":
-                        iv_delivery_type.setImageResource(R.drawable.ic_citywide_delivery);
-                        break;
-                    default:
-                        iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
-                        break;
+                if(!TextUtils.isEmpty(result.getOrders().get(position).getExtField1())&&result.getOrders().get(position).getExtField1().equals("3")){
+                    iv_delivery_type.setImageResource(R.drawable.ic_citywide_delivery);
+                }else {
+                    iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
                 }
+
 
             }
         });
-        inflateCard.findViewById(R.id.btn_cancle_shop).setOnClickListener(new View.OnClickListener() {
+        btn_cancle_shop.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 popupWindowOrder.dismiss();
@@ -863,10 +885,15 @@ public class OrderListFragment extends BaseFragment {
                 popupWindowOrder.dismiss();
             }
         });
-        inflateCard.findViewById(R.id.btn_GoPai_shop).setOnClickListener(new View.OnClickListener() {
+        btn_GoPai_shop.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                showPaymentPopup(item.orderCode, item.paymentAmount, true);
+                popupWindowOrder.dismiss();
+                if(isPayOrcancle){
+                    showPaymentPopup(result.getOrderCode(), result.getPaymentAmount(), true);
+                }else {
+                    getCancelReason(result.getOrderCode());
+                }
 
             }
         });
