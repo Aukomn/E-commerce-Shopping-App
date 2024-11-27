@@ -37,7 +37,7 @@ public class ModuleReviews {
                         tag.setText(String.format(Locale.getDefault(), "%s(%d+)", it.get(i).getEvaluateTagName().trim(), it.get(i).getCount()));
                         if (binding.llReviewsLayout.getChildCount() > 0) {
                             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
-                            params.setMarginStart(dpToPx(activity, 12));
+                            params.setMarginStart(dpToPx(activity));
                             tag.setLayoutParams(params);
                         }
                         binding.llReviewsLayout.addView(tag);
@@ -56,8 +56,8 @@ public class ModuleReviews {
         });
     }
 
-    private int dpToPx(Context context, int dp) {
-        return (int) (dp * context.getResources().getDisplayMetrics().density + 0.5f);
+    private int dpToPx(Context context) {
+        return (int) (12 * context.getResources().getDisplayMetrics().density + 0.5f);
     }
 
 }

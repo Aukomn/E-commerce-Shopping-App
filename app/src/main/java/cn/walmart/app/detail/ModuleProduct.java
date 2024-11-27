@@ -8,6 +8,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
+import com.youth.banner.Banner;
 
 import cn.walmart.app.R;
 import cn.walmart.app.bean.model.ShareInfo;
@@ -35,12 +36,15 @@ public class ModuleProduct {
 
     public void initViewModel() {
         viewModel.bannerList.observe(activity, list -> {
-            binding.banner.setAdapter(new BannerImageAdapter<GoodsBannerBean>(list) {
+            Banner<GoodsBannerBean, BannerImageAdapter<GoodsBannerBean>> banner = binding.banner;
+            banner.setAdapter(new BannerImageAdapter<GoodsBannerBean>(list) {
                 @Override
                 public void onBindView(BannerImageHolder holder, GoodsBannerBean data, int position, int size) {
                     Glide.with(holder.itemView).load(data.pictureUrl).centerCrop().into(holder.imageView);
                 }
-            }).addBannerLifecycleObserver(activity).setIndicator(new NumIndicator(activity));
+            });
+            banner.addBannerLifecycleObserver(activity);
+            banner.setIndicator(new NumIndicator(activity));
         });
         viewModel.productInfoVO.observe(activity, it -> {
             binding.tvGoodsName.setText(it.chineseName);
@@ -64,7 +68,7 @@ public class ModuleProduct {
                             text.setText(respCouponTag.getCouponTagList().get(i).getTagDesc());
                             if (binding.llCouponLayout.getChildCount() > 0) {
                                 LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
-                                params.setMarginStart(dpToPx(activity, 12));
+                                params.setMarginStart(dpToPx(activity));
                                 view.setLayoutParams(params);
                             }
                             binding.llCouponLayout.addView(view);
@@ -96,8 +100,8 @@ public class ModuleProduct {
     }
 
 
-    private int dpToPx(Context context, int dp) {
-        return (int) (dp * context.getResources().getDisplayMetrics().density + 0.5f);
+    private int dpToPx(Context context) {
+        return (int) (12 * context.getResources().getDisplayMetrics().density + 0.5f);
     }
 
 }
