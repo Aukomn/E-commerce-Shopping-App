@@ -106,6 +106,7 @@ import cn.walmart.app.order.platform.bean.CancelOrderReason;
 import cn.walmart.app.order.platform.bean.ExpressDeliveryInfoBean;
 import cn.walmart.app.order.platform.bean.PackageInfoBean;
 import cn.walmart.app.order.platform.bean.ReturnAgainCartDataBean;
+import cn.walmart.app.order.platform.bean.ShopMessageDataBean;
 import cn.walmart.app.order.platform.dialog.CancelOrderReasonDialog;
 import cn.walmart.app.pay.bean.PaymentResultPopBean;
 import cn.walmart.app.platform.MainFragment;
@@ -397,7 +398,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             R.id.btn_delivery_check, R.id.btn_logistics_track, R.id.btn_confirm_order, R.id.ll_right, R.id.tv_order_code_copy, R.id.ll_right_sun, R.id.order_detail_phone_linear, R.id.order_detail_wecht_linear,
             R.id.order_detail_red_package_fragment, R.id.order_detail_red_package_close, R.id.fr_lucky, R.id.btn_sun_order, R.id.tv_more_details
     ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.ll_peisongXQ,R.id.btn_OpenFP,R.id.btn_LookInvoice,R.id.iv_kefuBtn,R.id.btn_MoreOrBtn
-    ,R.id.tv_shanchudingdan,R.id.tv_shenqingshou,R.id.tv_ZaiCiOpen})
+    ,R.id.tv_shanchudingdan,R.id.tv_shenqingshou,R.id.tv_ZaiCiOpen,R.id.btn_GouPingJBtn})
     void onClick(View view) {
         switch (view.getId()) {
 
@@ -659,12 +660,15 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     cardview_more.setVisibility(View.GONE);
                 }
                 break;
+            case R.id.btn_GouPingJBtn://去评价
+                break;
             case R.id.tv_shenqingshou://申请售后
                 break;
             case R.id.tv_shanchudingdan://删除订单
                 doDeleteOrder(detailInfo.getOrderCode());
                 break;
             case R.id.iv_kefuBtn://客服
+                ShowCallDialog();
                 break;
 
         }
@@ -706,6 +710,121 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     Log.e("=====resultgetMessage==","=="+throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
+    }
+    //门店信息
+    private void getShopData(String storeId){
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getShopMessageData(storeId)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    Log.d("=====result==","=="+result.data);
+                    hideLoading();
+                    if (result != null && result.code.equals("0")) {
+                        ShowCenterDialog(result);
+
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    Log.e("=====resultgetMessage==","=="+throwable.getMessage());
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
+    private PopupWindow popupWindowShop;
+    private void ShowCenterDialog(ShopMessageDataBean result){
+        if(popupWindowShop!=null){
+            if(popupWindowShop.isShowing()){
+                return;
+            }
+        }
+        View inflateCard = View.inflate(getActivity(), R.layout.show_centershop_messagelayout, null);
+        popupWindowShop = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        popupWindowShop.setFocusable(true);
+        popupWindowShop.setOutsideTouchable(true);
+        popupWindowShop.setAnimationStyle(R.style.anim_popup_centerbar);
+        WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+        lp.alpha = 0.8f;
+        getActivity().getWindow().setAttributes(lp);
+        TextView tv_mendianMessage=inflateCard.findViewById(R.id.tv_mendianMessage);
+        TextView tv_mendianAddress=inflateCard.findViewById(R.id.tv_mendianAddress);
+        TextView tv_mendianPhone=inflateCard.findViewById(R.id.tv_mendianPhone);
+        tv_mendianMessage.setText(""+result.data.storeName);
+        tv_mendianAddress.setText(""+result.data.provinceName+result.data.cityName+result.data.regionName+result.data.detailAddress);
+        tv_mendianPhone.setText(""+result.data.contactMobileNo);
+
+        popupWindowShop.setOnDismissListener(new PopupWindow.OnDismissListener() {
+            @Override
+            public void onDismiss() {
+                WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+                lp.alpha = 1f;
+                getActivity().getWindow().setAttributes(lp);
+            }
+        });
+        inflateCard.findViewById(R.id.btn_closeBtn).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                popupWindowShop.dismiss();
+            }
+        });
+        popupWindowShop.showAtLocation(getActivity().findViewById(R.id.all_linyout),
+                Gravity.CENTER, 0, 0);
+    }
+    private PopupWindow popupWindowCall;
+    private void ShowCallDialog(){
+        if(popupWindowCall!=null){
+            if(popupWindowCall.isShowing()){
+                return;
+            }
+        }
+        View inflateCard = View.inflate(getActivity(), R.layout.show_bottom_calllayout, null);
+        popupWindowCall = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        popupWindowCall.setFocusable(true);
+        popupWindowCall.setOutsideTouchable(true);
+        popupWindowCall.setAnimationStyle(R.style.anim_menu_bottombar);
+        WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+        lp.alpha = 0.8f;
+        getActivity().getWindow().setAttributes(lp);
+        popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
+            @Override
+            public void onDismiss() {
+                WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+                lp.alpha = 1f;
+                getActivity().getWindow().setAttributes(lp);
+            }
+        });
+        inflateCard.findViewById(R.id.tv_callPhone).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
+                        .with(getView(), "权限被拒绝，请授权后使用")
+                        .withOpenSettingsButton(R.string.str_opening)
+                        .build();
+
+                Dexter.withActivity(getActivity())
+                        .withPermission(Manifest.permission.CALL_PHONE)
+                        .withListener(new CompositePermissionListener(new BasePermissionListener() {
+                            @Override
+                            public void onPermissionGranted(PermissionGrantedResponse response) {
+                                super.onPermissionGranted(response);
+
+                                AppUtil.makeSafePhoneCall(getContext(), "400-830-1366");
+                            }
+                        }, snackbarOnDeniedPermissionListener))
+                        .check();
+            }
+        });
+        inflateCard.findViewById(R.id.tv_cancleBtn).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                popupWindowCall.dismiss();
+            }
+        });
+        popupWindowCall.showAtLocation(getActivity().findViewById(R.id.all_linyout),
+                Gravity.BOTTOM, 0, 0);
     }
     private PopupWindow popupWindowCard;
     private int isxuanzheShop;
@@ -1219,6 +1338,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }
 
                 tv_AllShopNum_New.setText("共"+num+"件");
+                holder.getView(R.id.iv_MenDianMessage).setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        getShopData(ordersList.get(position).getStoreId()+"");
+                    }
+                });
                 ll_LookMoreShopList_New.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
