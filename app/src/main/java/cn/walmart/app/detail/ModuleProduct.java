@@ -1,11 +1,14 @@
 package cn.walmart.app.detail;
 
 import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.core.widget.TextViewCompat;
 
 import com.bumptech.glide.Glide;
 import com.youth.banner.Banner;
@@ -55,6 +58,31 @@ public class ModuleProduct {
         });
         viewModel.productVO.observe(activity, it -> {
             AmountUtil.formatAmount(binding.tvGoodsPrice, it.price);
+            binding.tvGoodsDeliveryType.setVisibility(TextUtils.isEmpty(it.deliveryTypes) ? View.GONE : View.VISIBLE);
+            if (!TextUtils.isEmpty(it.deliveryTypes)) {
+                switch (it.deliveryTypes.split(",")[0]) {
+                    case "1":
+                        binding.tvGoodsDeliveryType.setText("极速达");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagFastDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity,R.drawable.bg_line_7f0071dc_r3));
+                        break;
+                    case "2":
+                        binding.tvGoodsDeliveryType.setText("半日达");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity,R.drawable.bg_line_7f54b92a_r3));
+                        break;
+                    case "3":
+                        binding.tvGoodsDeliveryType.setText("次日达");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity,R.drawable.bg_line_7f54b92a_r3));
+                        break;
+                    case "4":
+                        binding.tvGoodsDeliveryType.setText("全球购");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagGlobalPurchasing);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity,R.drawable.bg_line_7f6a00b4_r3));
+                        break;
+                }
+            }
         });
         viewModel.couponTag.observe(activity, it -> {
             binding.llCouponLayout.removeAllViews();
