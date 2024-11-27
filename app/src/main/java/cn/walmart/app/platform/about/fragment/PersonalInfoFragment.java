@@ -33,6 +33,9 @@ import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.greenrobot.eventbus.EventBus;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -41,6 +44,7 @@ import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ResultCode;
+import cn.walmart.app.event.PictureEntityEvent;
 import cn.walmart.app.group.bean.GroupBannerBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
@@ -361,6 +365,8 @@ public class PersonalInfoFragment extends BaseFragment {
                         photoUri = data.getData();
                     }
                     doUploadPhoto(photoUri);
+                    //获取本地图片更新到头像上
+                    EventBus.getDefault().post(new PictureEntityEvent(this,1,photoUri));
                     break;
             }
         }
