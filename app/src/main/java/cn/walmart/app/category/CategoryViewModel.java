@@ -10,6 +10,7 @@ import com.blankj.utilcode.util.ObjectUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -90,24 +91,31 @@ public class CategoryViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    if (!ObjectUtils.isEmpty(result) && result.getData().containsKey(body.getNavCategoryIds())) {
-                        String str = result.getData().get(body.getNavCategoryIds());
-                        CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
+                    if (result.isSuccess()) {
+                        if (!ObjectUtils.isEmpty(result) && result.getData().containsKey(body.getNavCategoryIds())) {
+                            String str = result.getData().get(body.getNavCategoryIds());
+                            CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
 
-                        getProductsPrice(context, resp.dataList);
+                            getProductsPrice(context, resp.dataList);
+                        } else {
+                            categoryProduct.postValue(Collections.emptyList());
+                        }
+                    } else {
+                        categoryProduct.postValue(null);
                     }
-                    categoryProduct.postValue(new ArrayList<>());
+
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     hideLoading();
-                    categoryProduct.postValue(new ArrayList<>());
+                    categoryProduct.postValue(null);
                 });
     }
 
     private void getProductsPrice(BaseFragment context, List<CategoryProductEntity> list) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(),ShareInfo.getInstance().getPositioner())
+                .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(),
+                        ShareInfo.getInstance().getPositioner())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
