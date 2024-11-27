@@ -1,11 +1,20 @@
 package cn.walmart.app.popup;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.animation.Animation;
 import android.widget.ImageView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.target.CustomTarget;
+import com.bumptech.glide.request.target.SimpleTarget;
+import com.bumptech.glide.request.transition.Transition;
 
 import cn.walmart.app.R;
 import razerdp.basepopup.BasePopupWindow;
@@ -22,17 +31,16 @@ public class HomeAdPopup extends BasePopupWindow {
     private final static int AD_STYLE_BOTTOM = 1;//1-正下方风格
     private final static int AD_STYLE_TOPRIGHT = 2;//2-右上角风格
 
-    ImageView ivImage;
-    ImageView ivClose_bottom;
-    ImageView ivClose_topRight;
-    int buttonPosition;
+    private ImageView ivImage;
+    private ImageView ivClose_bottom;
+    private ImageView ivClose_topRight;
+    private int buttonPosition;
+
 
     public HomeAdPopup(Context context,int buttonPosition) {
         super(context);
-
-        setOutSideDismiss(true);
+        setOutSideDismiss(false);
         this.buttonPosition = buttonPosition;
-
         initView();
     }
 
@@ -62,7 +70,7 @@ public class HomeAdPopup extends BasePopupWindow {
             ivClose_bottom.setVisibility(View.GONE);
             ivClose_topRight.setVisibility(View.VISIBLE);
         }
-        setDismiss(true);
+        setDismiss(false);
 //        findViewById(R.id.ad_root_view).setOnClickListener(new View.OnClickListener() {
 //            @Override
 //            public void onClick(View v) {

@@ -34,6 +34,7 @@ import com.amap.api.maps2d.model.LatLng;
 import com.azhon.appupdate.config.UpdateConfiguration;
 import com.azhon.appupdate.manager.DownloadManager;
 import com.azhon.appupdate.utils.ApkUtil;
+import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
@@ -559,6 +560,13 @@ public class PlatformHomeFragment extends BaseFragment {
             homePageLocation(true);
         } else {
             rl_new_location.setVisibility(View.VISIBLE);
+            //自动弹位置授权
+            boolean isFirstCome = PreferenceUtil.getBoolean(getContext(),"first_come",true);
+            if(isFirstCome){
+                rl_new_location.findViewById(R.id.tv_location_open).performClick();
+                PreferenceUtil.putBoolean(getContext(),"first_come",false);
+            }
+
             mRefreshLy.setEnableRefresh(false);
 //            city_name.setText("深圳印力中心");
 //            city_name_style_A.setText("深圳印力中心");
@@ -710,9 +718,14 @@ public class PlatformHomeFragment extends BaseFragment {
      * @return true 表示开启
      */
     public boolean isGpsOPen(Context context) {
-        android.location.LocationManager locationManager
-                = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
-        return locationManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER);
+        try{
+            android.location.LocationManager locationManager
+                    = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+            return locationManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER);
+        }catch (Exception e){
+            LogUtil.e("isGpsOPen",e.toString());
+        }
+       return false;
     }
 
 //    public void showAddressSelectPop() {

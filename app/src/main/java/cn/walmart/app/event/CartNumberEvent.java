@@ -7,4 +7,13 @@ package cn.walmart.app.event;
  * @description : 更新购物车数量
  */
 public class CartNumberEvent extends BaseEvent {
+    private int num;
+
+    public int getNum() {
+        return num;
+    }
+
+    public void setNum(int num) {
+        this.num = num;
+    }
 }

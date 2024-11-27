@@ -156,6 +156,10 @@ public class CategoryPopup {
             popupWindow.dismiss();
         });
 
+        binding.grayCover.setOnClickListener(v -> {
+            popupWindow.dismiss();
+        });
+
     }
 
     public interface PrimaryCategoryCallback {

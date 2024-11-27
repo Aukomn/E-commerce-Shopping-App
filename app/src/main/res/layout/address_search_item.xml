@@ -1,53 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
 <cn.walmart.app.address.widget.AddressSearchItem xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="match_parent"
-              android:layout_height="60dp"
+    android:layout_width="match_parent"
+    android:layout_height="70dp"
     android:background="@drawable/list_view_gray_selector">
 
     <!--地址搜索列表-->
     <TextView
+        android:id="@+id/distance"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="#999999"
-        android:text="999米"
-        android:textSize="13sp"
         android:layout_alignParentRight="true"
-        android:layout_marginRight="12dp"
-        android:layout_marginLeft="5dp"
         android:layout_centerVertical="true"
-        android:id="@+id/distance"/>
+        android:layout_marginLeft="5dp"
+        android:layout_marginRight="12dp"
+        android:text="999米"
+        android:textColor="#999999"
+        android:textSize="13sp"
+        android:visibility="gone" />
 
     <TextView
+        android:id="@+id/name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/color_333333"
-        android:text="名称"
-        android:lines="1"
-        android:ellipsize="end"
-        android:textSize="12sp"
-        android:layout_marginLeft="12dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="12dp"
         android:layout_toLeftOf="@id/distance"
-        android:layout_marginTop="10dp"
-        android:id="@+id/name"/>
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="名称"
+        android:textColor="#111314"
+        android:textSize="16sp"
+        android:textStyle="bold" />
 
     <TextView
+        android:id="@+id/address"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="#999999"
-        android:text="地址"
-        android:textSize="13sp"
+        android:layout_below="@id/name"
         android:layout_alignLeft="@id/name"
         android:layout_alignRight="@id/name"
-        android:layout_alignParentBottom="true"
-        android:layout_marginBottom="10dp"
-        android:lines="1"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="12dp"
         android:ellipsize="end"
-        android:id="@+id/address"/>
+        android:maxLines="1"
+        android:text="地址"
+        android:textColor="#5C6163"
+        android:textSize="14sp" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_1_half"
         android:layout_alignParentBottom="true"
-        android:background="@color/color_e8e8e8"/>
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="#E3E5E6" />
 
 </cn.walmart.app.address.widget.AddressSearchItem>

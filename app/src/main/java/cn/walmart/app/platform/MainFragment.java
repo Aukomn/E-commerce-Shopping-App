@@ -540,8 +540,14 @@ public class MainFragment extends BaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void updateTabBar(CartNumberEvent event) {
-        // 更新购物车数量
-        updateCartCount();
+        int count = event.getNum();
+        if (count > -1){
+            AccountHelper.getInstance().getShopcart().setCount(count);
+            updateTabViewBadge(count);
+        }else {
+            // 更新购物车数量
+            updateCartCount();
+        }
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)

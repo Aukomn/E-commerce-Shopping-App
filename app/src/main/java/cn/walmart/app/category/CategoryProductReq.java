@@ -215,8 +215,12 @@ public class CategoryProductReq {
         params.put("areaCode", ShareInfo.getInstance().getAreaCode());
         params.put("historyType", 0);
         params.put("preview", 1);
-        params.put("field", field);
-        params.put("sortBy", sortBy);
+        if (field != null) {
+            params.put("field", field);
+        }
+        if (sortBy != null) {
+            params.put("sortBy", sortBy);
+        }
 
 //        String positioner = ShareInfo.getInstance().getPositioner();
         List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();
