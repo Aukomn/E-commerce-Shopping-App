@@ -233,11 +233,14 @@ public class PaymentResultFragment extends BaseFragment {
         }
     }
 
+    PaymentMethodPopup mPaymentPopup;
     private void showPaymentPopup() {
-        PaymentMethodPopup mPaymentPopup = new PaymentMethodPopup(getContext(), checkoutInfo, this, orderCode, orderAmount);
-        mPaymentPopup.setOnPaymentListener(() -> {
-            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true, deliveryDesc));
-        });
+        if(mPaymentPopup == null){
+            mPaymentPopup = new PaymentMethodPopup(getContext(), checkoutInfo, this, orderCode, orderAmount);
+            mPaymentPopup.setOnPaymentListener(() -> {
+                startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true, deliveryDesc));
+            });
+        }
         mPaymentPopup.showPopupWindow();
     }
 

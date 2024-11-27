@@ -568,22 +568,25 @@ public class CategoryFragment extends BaseFragment {
         });
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
-            if (ObjectUtils.isEmpty(data)) {
+            if (data == null) {
                 if (productAdapter.getData().isEmpty()) {
                     binding.llDefault.setVisibility(View.VISIBLE);
                 }
-                return;
-            }
 
-            lastPage = data.size() < params.getPageSize();
-            binding.llDefault.setVisibility(View.GONE);
+            } else if(data.isEmpty()) {
+                binding.llDefault.setVisibility(View.GONE);
+
+            } else {
+                lastPage = data.size() < params.getPageSize();
+                binding.llDefault.setVisibility(View.GONE);
 
 //            if (params.getPageNum() == 1) {
 //                CategoryProductEntity item = new CategoryProductEntity();
 //                item.categoryName = data.get(0).categoryName;
 //                productAdapter.addData(item);
 //            }
-            productAdapter.setNewData(data);
+                productAdapter.setNewData(data);
+            }
         });
 
         mViewModel.refreshOrLoadMore.observe(getViewLifecycleOwner(), aBoolean -> {

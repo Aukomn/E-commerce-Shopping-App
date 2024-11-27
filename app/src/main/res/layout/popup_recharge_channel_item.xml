@@ -5,8 +5,7 @@
     android:id="@+id/ly_item"
     android:layout_width="match_parent"
     android:layout_height="71dp"
-    android:paddingLeft="@dimen/dp_12"
-    android:paddingRight="@dimen/dp_16">
+    android:paddingLeft="@dimen/dp_12">
 
     <ImageView
         android:id="@+id/iv_logo"
@@ -53,12 +52,11 @@
         android:id="@+id/cb_item_choice"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:button="@drawable/tick_selector"
+        android:button="@drawable/pay_tick_selector"
         android:layout_centerVertical="true"
+        android:padding="12dp"
         android:clickable="false"
-        android:layout_alignParentRight="true"
-        android:paddingRight="@dimen/dp_8"
-        tools:text=" " />
+        android:layout_alignParentRight="true"/>
 
     <TextView
         android:id="@+id/tv_promotion_msg"

@@ -1801,11 +1801,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     .setGone(R.id.tv_promotion_msg, !TextUtils.isEmpty(item.getApp_des()))
                     .setGone(R.id.tv_gift_card_tips, PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id()))
                     .setText(R.id.tv_channel_name, item.getApp_display_name())
-                    .setOnClickListener(R.id.cb_item_choice, (view) -> {
-
-                        if (item.equals(choiceOuterChannel)) {
-                            item.setChoice(true);
-                        } else {
+                    .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
+                        if (isChecked) {
                             final List<PaymentChannelVO> data = getData();
                             for (PaymentChannelVO channelItem : data) {
                                 channelItem.setChoice(false);
@@ -1813,6 +1810,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                             item.setChoice(true);
                             choiceOuterChannel = item;
                             notifyDataSetChanged();
+                        } else {
+                            // 如果是当前选中的CheckBox，则不允许取消选中
+                            if (item.equals(choiceOuterChannel)) {
+                                cb_item_choice.setChecked(true); // 重新设置为选中状态
+                            }
                         }
                     });
         }
@@ -1850,6 +1852,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
+                    hideLoading();
                     Log.v("===dsaaaaa==",PaymentChannelVO.TYPE_ALI_PAY+"===daasaaa2=="+choiceOuterAppId);
                     if(PaymentChannelVO.TYPE_ALI_PAY.equals(choiceOuterAppId) ||PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterAppId)){
                         PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result, getActivity(), false);
@@ -1883,6 +1886,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     }
                 }, throwable -> {
                     hideLoading();
+                    EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_FAIL));
                 });
     }
 
@@ -1899,6 +1903,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     String orderCode = "";
     double orderAmount;
     public void submitorderPost() {
+        showLoading();
         String positioner = ShareInfo.getInstance().getPositioner();
         Map<String, Object> options = new HashMap<>();
         options.put("activityPlatform", "1");

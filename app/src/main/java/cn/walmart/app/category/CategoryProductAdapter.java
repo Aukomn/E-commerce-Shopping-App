@@ -8,7 +8,6 @@ import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.AbsoluteSizeSpan;
-import android.text.style.ImageSpan;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -27,9 +26,10 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import java.util.List;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
 import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.widget.view.NetworkImageSpan;
+import cn.walmart.app.widget.view.textview.NetworkImageSpanLoader;
 
 
 public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryProductEntity, BaseViewHolder> {
@@ -159,12 +159,11 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             return;
         }
 
-        SpannableString spannableString = new SpannableString(name);
+//        SpannableString spannableString = new SpannableString(name);
 //        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-        ImageSpan imageSpan = new NetworkImageSpan(mContext, tag.scriptIconUrl);
-        spannableString.setSpan(imageSpan, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        textView.setText(spannableString);
-        textView.setMovementMethod(LinkMovementMethod.getInstance());
+        NetworkImageSpanLoader loader = new NetworkImageSpanLoader(App.getInstance(),
+                mContext.getResources().getDimensionPixelSize(R.dimen.sp_14));
+        loader.loadImageSpan(tag.scriptIconUrl, textView, name, null);
     }
 
     @Nullable

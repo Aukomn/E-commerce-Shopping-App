@@ -3,6 +3,7 @@ package cn.walmart.app.address.widget;
 import android.content.Context;
 import android.content.Intent;
 import android.text.Editable;
+import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.view.KeyEvent;
@@ -19,6 +20,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import cn.walmart.app.R;
 import cn.walmart.app.address.fragment.AddressSearchFragment;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.ColorUtil;
@@ -236,6 +238,13 @@ public class ShopAddressSearchBar extends RelativeLayout {
 
     //文字输入改变
     private void afterTextChanged() {
+        String text = mEditText.getText().toString();
+        String selectCity = ShareInfo.getInstance().getSelectCity();
+        if (TextUtils.isEmpty(selectCity) && !TextUtils.isEmpty(text)) {
+            ToastUtil.alertCenter(getContext(), "请先选择收货城市 ");
+            mFragmentContainer.setVisibility(INVISIBLE);
+            return;
+        }
         if (mSearchFragment == null) {
             mSearchFragment = new AddressSearchFragment(mFragment.getContext());
             mSearchFragment.setSearchBar(this);
@@ -244,8 +253,6 @@ public class ShopAddressSearchBar extends RelativeLayout {
             transaction.add(mFragmentContainer.getId(), mSearchFragment);
             transaction.commitAllowingStateLoss();
         }
-
-        String text = mEditText.getText().toString();
         mSearchFragment.setSearchKey(text);
         mSearchFragment.search();
 

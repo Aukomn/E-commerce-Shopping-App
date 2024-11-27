@@ -15,6 +15,7 @@ import android.view.animation.Animation;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.CheckBox;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -70,12 +71,16 @@ import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.bean.PayFailResult;
 import cn.walmart.app.pay.bean.PromotionMsgBean;
+import cn.walmart.app.pay.dialog.PayPassDialog;
+import cn.walmart.app.pay.dialog.PayPassView;
+import cn.walmart.app.pay.fragment.PaymentResultFragment;
 import cn.walmart.app.pay.model.PayGatewayInfo;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
@@ -128,6 +133,10 @@ public class PaymentMethodPopup extends BasePopupWindow {
                 mLastTouchTime = time;
                 if(mRechargeChannelItemAdapter.getChoiceOuterChannel() == null){
                     mFragment.showToast("请选择支付方式");
+                    return;
+                }
+                if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(mRechargeChannelItemAdapter.getChoiceOuterChannel().getApp_id())){
+                    payDialog();
                     return;
                 }
                 getItemCateData();
@@ -209,11 +218,6 @@ public class PaymentMethodPopup extends BasePopupWindow {
         RecyclerView mRechargeChannelRV = findViewById(R.id.rv_channel_list);
         mRechargeChannelItemAdapter = new RechargeChannelItemAdapter(null);
         mRechargeChannelRV = findViewById(R.id.rv_channel_list);
-        mRechargeChannelRV.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
-                .colorResId(R.color.color_transparent)
-                .sizeResId(R.dimen.dp_16)
-                .showLastDivider()
-                .build());
         mRechargeChannelRV.setAdapter(mRechargeChannelItemAdapter);
 
         mImmediatelyPaymentBtn = findViewById(R.id.btn_immediately_payment);
@@ -243,15 +247,35 @@ public class PaymentMethodPopup extends BasePopupWindow {
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, PaymentChannelVO item) {
             Log.v("daasaaa","2=="+item.getApp_display_name());
-            helper.setSelected(R.id.ly_item, item.isChoice())
-                    .loadImage(R.id.iv_logo, getContext(), item.getImg())
+            CheckBox cb_item_choice = helper.getView(R.id.cb_item_choice);
+            if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id())){
+                if(item.getWftGiftCardStatus() == 0){
+                    helper.setText(R.id.tv_gift_card_tips, "无购物卡，可前往沃尔玛卡包小程序绑定");
+                    cb_item_choice.setEnabled(false);
+                    cb_item_choice.setClickable(false);
+                } else if(item.getWftGiftCardStatus() == 1){
+                    double wftGiftCardBalanceTotal = item.getWftGiftCardBalanceTotal();
+                    if(wftGiftCardBalanceTotal >= Double.parseDouble(orderAmount)){
+                        cb_item_choice.setEnabled(true);
+                        cb_item_choice.setClickable(true);
+                    } else {
+                        cb_item_choice.setEnabled(false);
+                        cb_item_choice.setClickable(false);
+                    }
+                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+wftGiftCardBalanceTotal+"）");
+                }
+            } else {
+                cb_item_choice.setEnabled(true);
+                cb_item_choice.setClickable(true);
+            }
+            cb_item_choice.setChecked(item.isChoice());
+            helper.loadImage(R.id.iv_logo, getContext(), item.getImg())
+                    .setText(R.id.tv_promotion_msg, item.getApp_des())
                     .setGone(R.id.tv_promotion_msg, !TextUtils.isEmpty(item.getApp_des()))
+                    .setGone(R.id.tv_gift_card_tips, PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id()))
                     .setText(R.id.tv_channel_name, item.getApp_display_name())
-                    .setOnClickListener(R.id.ly_item, (view) -> {
-
-                        if (item.equals(choiceOuterChannel)) {
-                            item.setChoice(true);
-                        } else {
+                    .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
+                        if (isChecked) {
                             final List<PaymentChannelVO> data = getData();
                             for (PaymentChannelVO channelItem : data) {
                                 channelItem.setChoice(false);
@@ -259,6 +283,11 @@ public class PaymentMethodPopup extends BasePopupWindow {
                             item.setChoice(true);
                             choiceOuterChannel = item;
                             notifyDataSetChanged();
+                        } else {
+                            // 如果是当前选中的CheckBox，则不允许取消选中
+                            if (item.equals(choiceOuterChannel)) {
+                                cb_item_choice.setChecked(true); // 重新设置为选中状态
+                            }
                         }
                     });
         }
@@ -274,6 +303,7 @@ public class PaymentMethodPopup extends BasePopupWindow {
 
     String choiceOuterAppId = "";
     public void getItemCateData() {
+        mFragment.showLoading();
         Map<String, Object> options = new HashMap<>();
         final PaymentChannelVO choiceOuterChannel = mRechargeChannelItemAdapter.getChoiceOuterChannel();
         if (choiceOuterChannel != null) {
@@ -286,7 +316,9 @@ public class PaymentMethodPopup extends BasePopupWindow {
         options.put("orderCode", orderCode);
         options.put("orderAmount", orderAmount);
         options.put("userAgent", "APP");
-        //options.put("wftGitfCardPwd", "111111");
+        if(!StringUtil.isEmpty(wftGitfCardPwd)){
+            options.put("wftGitfCardPwd", wftGitfCardPwd);
+        }
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .payAdd(options)
@@ -294,6 +326,7 @@ public class PaymentMethodPopup extends BasePopupWindow {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
+                    mFragment.hideLoading();
                     Log.v("===dsaaaaa==",PaymentChannelVO.TYPE_ALI_PAY+"===daasaaa2=="+choiceOuterAppId);
                     if(PaymentChannelVO.TYPE_ALI_PAY.equals(choiceOuterAppId) ||PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterAppId)){
                         PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result, mFragment.getActivity(), false);
@@ -310,6 +343,20 @@ public class PaymentMethodPopup extends BasePopupWindow {
                         } else {
                             mFragment.showToast("请先安装云闪付APP");
                             //start(H5WebPaymentFragment.getInstance(od));
+                        }
+                    } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
+                        JSONObject jsonObject = JSONObject.parseObject(result);
+                        JSONObject dataJSON = jsonObject.getJSONObject("data");
+                        JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
+                        String payStatus = paymentMessageJSON.getString("payStatus");
+                        String payResult = paymentMessageJSON.getString("payResult");
+                        if("PAY_SUCCESS".equals(payStatus)){
+                            dismiss();
+                            if (onPaymentListener != null) {
+                                onPaymentListener.onPaymentSuccess();
+                            }
+                        } else {
+                            mFragment.showToast(payResult);
                         }
                     }
                 }, throwable -> {
@@ -329,6 +376,36 @@ public class PaymentMethodPopup extends BasePopupWindow {
 
     public interface OnPaymentListener {
         void onPaymentSuccess();
+    }
+
+    private PayPassDialog dialog;
+    private PayPassView payViewPass;
+    private String wftGitfCardPwd;
+    private void payDialog() {
+        dialog = new PayPassDialog(getContext());
+        payViewPass = dialog.getPayViewPass();
+        if (payViewPass != null) {
+            payViewPass.setPayClickListener(new PayPassView.OnPayClickListener() {
+                @Override
+                public void onPassFinish(String password) {
+                    //6位输入完成回调
+                    wftGitfCardPwd = password;
+                    dialog.dismiss();
+                    getItemCateData();
+                }
+
+                @Override
+                public void onPayClose() {
+                    dialog.dismiss();
+                    //关闭回调
+                }
+
+                @Override
+                public void onPayForget() {
+                    dialog.dismiss();
+                }
+            });
+        }
     }
 
 }
