@@ -114,6 +114,7 @@ public class LookInvoiceFragment extends BaseFragment {
                 .subscribe(result -> {
                     DialogUtil.dismissLoadingDialog();
                     if(result.success){
+                        Log.d("=====发票==","=="+result.data);
                         bindDataView(result);
                     } else {
                         showToast(result.message);

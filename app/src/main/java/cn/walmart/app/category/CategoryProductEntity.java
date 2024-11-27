@@ -20,6 +20,7 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public String code;
     public String mpName;
     public String subtitle;
+    public String picUrl;
     public Integer type;
     public Long brandId;
     public String brandName;
@@ -36,17 +37,23 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public String storeName;
 
     public List<String> storeTags;
-    public Double price;
     public Object distance;
 
-    public Double minPrice;
-
+    public Double salePriceWithTax;
+    public Double salePriceWithoutTax;
+    // 市场价
     public Double marketPrice;
+    // 促销价
+    public Double hermesPrice;
+    // 会员价
+    public Double memberPrice;
+
     public Double stockNum;
-    public String picUrl;
 
     public CategoryProductsPriceEntity.Tags optionTagList;
     public String hermesPriceTag;
+
+    public String unit;
 
     public String url60x60;
     public String url100x100;
@@ -67,12 +74,5 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
         public Integer displayType;
         public String scriptName;
         public String scriptIconUrl;
-    }
-
-    public double getPrice() {
-        if (price == null) {
-            return 0;
-        }
-        return price;
     }
 }
