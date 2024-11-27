@@ -8,6 +8,8 @@ import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextPaint;
 import android.util.Log;
 import android.view.Gravity;
@@ -55,6 +57,7 @@ import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.TimeUtils;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetsSkipHelper;
 import cn.walmart.app.widget.drawable.CornerBorderDrawable;
@@ -98,6 +101,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     private RecyclerView rvAllKindsTab;
     private AllKindsTabAdapter mAllKindsAdapter;
     private String TAG = this.getClass().getSimpleName();
+    private boolean firstLoad = true;
+
+    private Handler handler = new Handler(Looper.getMainLooper());
 
     public WidgetsTabsProvider(BaseFragment mFragment, CmsHomeAdapter cmsHomeAdapter) {
         this.mFragment = mFragment;
@@ -369,15 +375,18 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             EventBus.getDefault().post(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,String.valueOf(moduleId)));
         });
 
-        ScrollView scrollView = helper.getView(R.id.scroll_view);
-        scrollView.getViewTreeObserver().addOnScrollChangedListener(() -> {
-            if (scrollView.getScrollY() > 0) {
-                // 这里表示已经向上滑动了，可根据需求做置顶相关逻辑，比如让某个重要控件始终显示在顶部可视区域
-                scrollView.scrollTo(0, 0); // 直接将滚动位置设置为顶部（简单的置顶效果实现方式）
-            }
-        });
         long moduleId = tabs.get(0).getModules().get(0).getId();
         LogUtils.d(TAG,"moduleId=="+moduleId);
+//        if(firstLoad){
+//            firstLoad = false;
+//            Runnable runnable = () -> {
+//                System.out.println("5秒时间到，执行发送消息给商品列表");
+//                EventBus.getDefault().postSticky(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,String.valueOf(moduleId)));
+//            };
+//            handler.postDelayed(runnable, 5000);
+//        }else {
+//            EventBus.getDefault().post(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,String.valueOf(moduleId)));
+//        }
         EventBus.getDefault().postSticky(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,String.valueOf(moduleId)));
     }
 

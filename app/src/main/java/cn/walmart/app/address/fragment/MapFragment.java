@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -25,6 +26,7 @@ import com.amap.api.services.core.PoiItem;
 import com.amap.api.services.poisearch.PoiResult;
 import com.amap.api.services.poisearch.PoiSearch;
 import com.gyf.immersionbar.ImmersionBar;
+
 import cn.walmart.app.R;
 import cn.walmart.app.address.model.PoiInfo;
 import cn.walmart.app.address.widget.MapAddressItem;
@@ -146,7 +148,10 @@ public class MapFragment extends BaseFragment implements AMap.OnCameraChangeList
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
 
-        mLatLng = ShareInfo.getInstance().getLatLng();
+        LatLng latLng = LocationManager.getInstance().getLatLng();
+        if (latLng != null) {
+            mLatLng = ShareInfo.getInstance().getLatLng();
+        }
         mAddress = getArguments().getString("address");
 
         mSearchBar = findViewById(R.id.search_bar);
@@ -160,7 +165,8 @@ public class MapFragment extends BaseFragment implements AMap.OnCameraChangeList
                 selectAddress(info);
             }
         });
-        city_name.setText(ShareInfo.getInstance().getSelectCity());
+        String selectCity = ShareInfo.getInstance().getSelectCity();
+        city_name.setText(TextUtils.isEmpty(selectCity) ? "请选择" : selectCity);
         city_name.setOnClickListener(new OnSingleClickListener() {
             @Override
             public void onSingleClick(View v) {
@@ -212,7 +218,7 @@ public class MapFragment extends BaseFragment implements AMap.OnCameraChangeList
 
     public void checkCity() {
         Intent intent = new Intent(getContext(), SelectCityActivity.class);
-        intent.putExtra("form","mapFragment");
+        intent.putExtra("form", "mapFragment");
         startActivityForResult(intent, REQUEST_CODE_SELECT_CITY);
     }
 
@@ -368,7 +374,7 @@ public class MapFragment extends BaseFragment implements AMap.OnCameraChangeList
         }
 
         PoiSearch.Query query = new PoiSearch.Query("",
-                "","");
+                "", "");
         query.setPageNum(mCurPage);
         query.setPageSize(10);
         mPoiSearch = new PoiSearch(getContext(), query);

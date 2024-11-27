@@ -3,6 +3,7 @@ package cn.walmart.app.address.permission;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 
@@ -54,6 +55,10 @@ public class ProxyApplyPermissions implements ApplyPermission {
                                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                                 activity.startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
                                 toLocationSetting = true;
+                            } else {
+                                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                                intent.setData(Uri.parse("package:" + activity.getPackageName()));
+                                activity.startActivity(intent);
                             }
                         }
                     }

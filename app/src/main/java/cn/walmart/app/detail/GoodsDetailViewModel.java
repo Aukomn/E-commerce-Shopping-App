@@ -188,8 +188,12 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .flatMap(it -> {
                     if (it.isSuccess()) {
                         return Observable.just(it);
+                    } else {
+                        BaseReq<List<EvaluateTag>> objectBaseReq = new BaseReq<>();
+                        objectBaseReq.setCode("0");
+                        objectBaseReq.setData(new ArrayList<>());
+                        return Observable.just(objectBaseReq);
                     }
-                    return Observable.error(new RuntimeException(it.getMessage()));
                 });
     }
 

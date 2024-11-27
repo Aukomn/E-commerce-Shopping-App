@@ -8,6 +8,7 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -561,10 +562,10 @@ public class PlatformHomeFragment extends BaseFragment {
         } else {
             rl_new_location.setVisibility(View.VISIBLE);
             //自动弹位置授权
-            boolean isFirstCome = PreferenceUtil.getBoolean(getContext(),"first_come",true);
-            if(isFirstCome){
+            boolean isFirstCome = PreferenceUtil.getBoolean(getContext(), "first_come", true);
+            if (isFirstCome) {
                 rl_new_location.findViewById(R.id.tv_location_open).performClick();
-                PreferenceUtil.putBoolean(getContext(),"first_come",false);
+                PreferenceUtil.putBoolean(getContext(), "first_come", false);
             }
 
             mRefreshLy.setEnableRefresh(false);
@@ -718,14 +719,14 @@ public class PlatformHomeFragment extends BaseFragment {
      * @return true 表示开启
      */
     public boolean isGpsOPen(Context context) {
-        try{
+        try {
             android.location.LocationManager locationManager
                     = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
             return locationManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER);
-        }catch (Exception e){
-            LogUtil.e("isGpsOPen",e.toString());
+        } catch (Exception e) {
+            LogUtil.e("isGpsOPen", e.toString());
         }
-       return false;
+        return false;
     }
 
 //    public void showAddressSelectPop() {
@@ -787,6 +788,11 @@ public class PlatformHomeFragment extends BaseFragment {
                             if (!isGpsOPen(getContext())) {
                                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                                 startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                                goToLocation = true;
+                            } else {
+                                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                                intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+                                startActivity(intent);
                                 goToLocation = true;
                             }
                         }
@@ -893,19 +899,19 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     /** 过滤出当前展示的广告素材 */
-    private HomePopupADListBean.AdInfo.AdMaterial filterAdMaterialBySort(HomePopupADListBean.AdInfo adInfo){
+    private HomePopupADListBean.AdInfo.AdMaterial filterAdMaterialBySort(HomePopupADListBean.AdInfo adInfo) {
         HomePopupADListBean.AdInfo.AdMaterial adMaterial = null;
-        if (adInfo!=null&&adInfo.getAdMaterialList() != null && adInfo.getAdMaterialList().size() > 0) {
+        if (adInfo != null && adInfo.getAdMaterialList() != null && adInfo.getAdMaterialList().size() > 0) {
             int curSort = -1;
-            for(int i = 0;i<adInfo.getAdMaterialList().size();i++){
+            for (int i = 0; i < adInfo.getAdMaterialList().size(); i++) {
                 HomePopupADListBean.AdInfo.AdMaterial curMaterial = adInfo.getAdMaterialList().get(i);
                 //素材类型：1-图片，2-视频，3-优惠券
-                if(curMaterial!=null&&1==curMaterial.getType()){//广告弹窗只支持图片类型素材
-                    if(curMaterial.getSort()>curSort&&curMaterial.getMaterialContent()!=null&&
-                            curMaterial.getMaterialContent().getPicture() != null&&
-                            !TextUtils.isEmpty(curMaterial.getMaterialContent().getPicture().getImg())){
+                if (curMaterial != null && 1 == curMaterial.getType()) {//广告弹窗只支持图片类型素材
+                    if (curMaterial.getSort() > curSort && curMaterial.getMaterialContent() != null &&
+                            curMaterial.getMaterialContent().getPicture() != null &&
+                            !TextUtils.isEmpty(curMaterial.getMaterialContent().getPicture().getImg())) {
                         adMaterial = curMaterial;
-                        curSort=curMaterial.getSort();
+                        curSort = curMaterial.getSort();
                     }
                 }
             }
@@ -921,21 +927,21 @@ public class PlatformHomeFragment extends BaseFragment {
         List<String> storeList = new ArrayList<>();
         List<String> deliveryTypesList = new ArrayList<>();
         List<StoreIdTypeBean> storeIdTypeList = ShareInfo.getInstance().getStoreIdTypeList();
-        if(storeIdTypeList!=null&&storeIdTypeList.size()>0){
-            for(int i = 0;i<storeIdTypeList.size();i++){
+        if (storeIdTypeList != null && storeIdTypeList.size() > 0) {
+            for (int i = 0; i < storeIdTypeList.size(); i++) {
                 StoreIdTypeBean storeIdTypeBean = storeIdTypeList.get(i);
-                String tempDeliveryType =storeIdTypeBean.getDeliveryType()+"";
-                String tmpStoreId = storeIdTypeBean.getStoreId()+"";
-                if(!storeList.contains(tmpStoreId)){
+                String tempDeliveryType = storeIdTypeBean.getDeliveryType() + "";
+                String tmpStoreId = storeIdTypeBean.getStoreId() + "";
+                if (!storeList.contains(tmpStoreId)) {
                     storeList.add(tmpStoreId);
                 }
-                if(!storeList.contains(tempDeliveryType)){
+                if (!storeList.contains(tempDeliveryType)) {
                     storeList.add(tempDeliveryType);
                 }
             }
 
         }
-        if(storeList!=null&&storeList.size()>0){
+        if (storeList != null && storeList.size() > 0) {
             storeIds = String.join(",", storeList);
         }
 
@@ -1797,18 +1803,18 @@ public class PlatformHomeFragment extends BaseFragment {
         };
     }
 
-    private void smoothMoveToPosition(RecyclerView recyclerView,int postion){
+    private void smoothMoveToPosition(RecyclerView recyclerView, int postion) {
         int firstItem = recyclerView.getChildAdapterPosition(recyclerView.getChildAt(0));
         int lastItem = recyclerView.getChildAdapterPosition(recyclerView.getChildAt(recyclerView.getChildCount() - 1));
-        if(postion < firstItem){
+        if (postion < firstItem) {
             recyclerView.smoothScrollToPosition(postion);
-        }else if(postion <= lastItem){
+        } else if (postion <= lastItem) {
             int movePostion = postion - firstItem;
-            if(movePostion >= 0 && movePostion < recyclerView.getChildCount()){
+            if (movePostion >= 0 && movePostion < recyclerView.getChildCount()) {
                 int top = recyclerView.getChildAt(movePostion).getTop();
                 recyclerView.smoothScrollToPosition(top);
             }
-        }else{
+        } else {
             recyclerView.smoothScrollToPosition(postion);
         }
     }
@@ -1824,8 +1830,8 @@ public class PlatformHomeFragment extends BaseFragment {
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
                 //第二种方法实现置顶
-                if(RecyclerView.SCROLL_STATE_IDLE == newState){
-                    smoothMoveToPosition(recyclerView,newState);
+                if (RecyclerView.SCROLL_STATE_IDLE == newState) {
+                    smoothMoveToPosition(recyclerView, newState);
                 }
             }
 
@@ -2077,11 +2083,11 @@ public class PlatformHomeFragment extends BaseFragment {
                     } else if (type == 1) {
                         sb.append("明天");
                     } else {
-                        String date = DateUtil.getAfterTime(type,"MM月dd日");
+                        String date = DateUtil.getAfterTime(type, "MM月dd日");
                         sb.append(date);
                     }
                     String time = GetDeliveryTimeBean.getDeliveryStartTime();
-                    if (time!= null || !time.isEmpty()){
+                    if (time != null || !time.isEmpty()) {
                         sb.append(time);
                     }
                     sb.append("送达");
