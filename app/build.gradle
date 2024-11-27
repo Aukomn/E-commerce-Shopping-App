@@ -286,6 +286,8 @@ dependencies {
 
     implementation 'com.baidu.mobstat:mtj-sdk-circle:latest.integration'
 
+    implementation 'com.blankj:utilcode:latest.release'
+
     debugImplementation 'cn.walmart.app:flutter_debug:1.0'
 //    profileImplementation 'cn.walmart.app:flutter_profile:1.0'
     releaseImplementation 'cn.walmart.app:flutter_release:1.0'
