@@ -19,6 +19,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -363,7 +364,16 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         binding = PlatformOrderDetailFragmentBinding.bind(view);
-        binding.actionBtns.btnCancelOrder.setOnClickListener(v -> cancelOrder(detailInfo.getOrderCode(), true));
+        binding.actionBtns.btnCancelOrder.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+//                if(!TextUtils.isEmpty(detailInfo.getParentOrderCode())&&!detailInfo.getParentOrderCode().equals("0")){
+//                    orderListShow(detailInfo,false);//合并取消
+//                }else {
+                    cancelOrder(detailInfo.getOrderCode(), true);//取消订单
+//                }
+            }
+        });
         binding.actionBtns.btnDeleteOrder.setOnClickListener(v -> doDeleteOrder(detailInfo.getOrderCode()));
     }
 
@@ -531,7 +541,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //                } else {
 //                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(), false);
 //                }
-                showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(),true);
+                Log.d("===ParentOrderCode===","=="+detailInfo.getParentOrderCode());
+//                if(!TextUtils.isEmpty(detailInfo.getParentOrderCode())&&!detailInfo.getParentOrderCode().equals("0")){
+//                    orderListShow(detailInfo,true);//合并支付
+//                }else {
+                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(),true);
+//                }
                 break;
             case R.id.btn_nav:
                 if (!TextUtils.isEmpty(captainMobile)) {
@@ -549,6 +564,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 break;
             case R.id.iv_goback:
                 pop();
+                EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, detailInfo.getOrderCode()));
                 break;
 
             case R.id.tv_order_code_copy:
@@ -1575,6 +1591,125 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 });
     }
 
+    private PopupWindow popupWindowOrder;
+
+    //拆单支付Ot 多态取消订单
+    private void orderListShow( OrderListBean.Data result, boolean isPayOrcancle){
+        if(popupWindowOrder!=null){
+            if(popupWindowOrder.isShowing()){
+                return;
+            }
+        }
+        View inflateCard = View.inflate(getActivity(), R.layout.show_order_cdan_carlayout, null);
+        popupWindowOrder = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        popupWindowOrder.setFocusable(true);
+        popupWindowOrder.setOutsideTouchable(true);
+        popupWindowOrder.setAnimationStyle(R.style.anim_menu_bottombar);
+        WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+        lp.alpha = 0.8f;
+        getActivity().getWindow().setAttributes(lp);
+        popupWindowOrder.setOnDismissListener(new PopupWindow.OnDismissListener() {
+            @Override
+            public void onDismiss() {
+                WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+                lp.alpha = 1f;
+                getActivity().getWindow().setAttributes(lp);
+            }
+        });
+        TextView tv_titleEG=inflateCard.findViewById(R.id.tv_titleEG);
+        TextView tv_Title=inflateCard.findViewById(R.id.tv_Title);
+        Button btn_cancle_shop=inflateCard.findViewById(R.id.btn_cancle_shop);
+        Button btn_GoPai_shop=inflateCard.findViewById(R.id.btn_GoPai_shop);
+
+        if(isPayOrcancle){
+            tv_Title.setText("合并支付");
+            tv_titleEG.setText("由于以下订单是合并下单的订单，需要一起支付");
+            btn_cancle_shop.setText("暂不支付");
+            btn_GoPai_shop.setText("继续支付");
+        }else {
+            tv_Title.setText("合并取消");
+            tv_titleEG.setText("由于以下订单是合并下单的订单，需要一起取消");
+            btn_cancle_shop.setText("暂不取消");
+            btn_GoPai_shop.setText("继续取消");
+
+        }
+        RecyclerView recyclerView_CDshop=inflateCard.findViewById(R.id.recyclerView_CDshop);
+        recyclerView_CDshop.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
+        recyclerView_CDshop.setAdapter(new BaseRVAdapter(getActivity(),result.getOrders()) {
+            @Override
+            public int getLayoutId(int viewType) {
+                return R.layout.recy_order_cd_item_layout;
+            }
+
+            @Override
+            public void onBind(BaseViewHolder holder, int position) {
+                ImageView iv_delivery_type=holder.getImageView(R.id.iv_delivery_type);
+                TextView tv_chadanTitle=holder.getTextView(R.id.tv_chadanTitle);
+                tv_chadanTitle.setText("配送单"+(position+1));
+                RecyclerView rv_pictureView=holder.getView(R.id.rv_pictureView);
+                TextView tv_count=holder.getTextView(R.id.tv_count);
+                TextView tv_price=holder.getTextView(R.id.tv_price);
+                int num=0;
+                for (int i=0;i<result.getOrders().get(position).getItems().size();i++){
+                    num=num+result.getOrders().get(position).getItems().get(i).getProductItemNum();
+                }
+                tv_count.setText("共"+num+"件");
+                SpannableString span6 = StringUtil.changTVsize("￥" + result.getOrders().get(position).getPaymentAmount(), 0.7f);
+                tv_price.setText(span6);
+
+                rv_pictureView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
+                rv_pictureView.setAdapter(new BaseRVAdapter(getActivity(),result.getOrders().get(position).getItems()) {
+                    @Override
+                    public int getLayoutId(int viewType) {
+                        return R.layout.item_order_image_new;
+                    }
+
+                    @Override
+                    public void onBind(BaseViewHolder holder2, int position2) {
+                        ImageView imageView = holder2.getView(R.id.imageView);
+                        Glide.with(mContext)
+                                .load(result.getOrders().get(position).getItems().get(position).getProductPicPath())
+                                .apply(GlideUtils.circleCrop(8))
+                                .into(imageView);
+                    }
+
+                });
+                if(!TextUtils.isEmpty(result.getOrders().get(position).getExtField1())&&result.getOrders().get(position).getExtField1().equals("3")){
+                    iv_delivery_type.setImageResource(R.drawable.ic_citywide_delivery);
+                }else {
+                    iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
+                }
+
+
+            }
+        });
+        btn_cancle_shop.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                popupWindowOrder.dismiss();
+            }
+        });
+        inflateCard.findViewById(R.id.btn_close_shop).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                popupWindowOrder.dismiss();
+            }
+        });
+        btn_GoPai_shop.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                popupWindowOrder.dismiss();
+                if(isPayOrcancle){
+                    showPaymentPopup(result.getOrderCode(), result.getPaymentAmount(), true);
+                }else {
+                    getCancelReason(result.getOrderCode());
+                }
+
+            }
+        });
+        popupWindowOrder.showAtLocation(getActivity().findViewById(R.id.ly_pull_refresh),
+                Gravity.BOTTOM, 0, 0);
+    }
 
     /**
      * 订单详情接口调用
@@ -1837,10 +1972,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             } else if (result.getOrderStatusStr().contains("已取消")) {
                 if (result.getOrderPaymentStatus() == 0) {
                     span6 = StringUtil.changTVsize("￥" + result.getNeedPaymentAmount(), 0.7f);
-                    helper.setText(R.id.tv_sfje_tips, "实付金额:");
+                    helper.setText(R.id.tv_sfje_tips, "实际支付:");
                 } else {
                     span6 = StringUtil.changTVsize("￥" + result.getPaymentAmount(), 0.7f);
-                    helper.setText(R.id.tv_sfje_tips, "实付金额:");
+                    helper.setText(R.id.tv_sfje_tips, "实际支付:");
                 }
                 helper.setGone(R.id.ll_time_remaining, true);
                 helper.setText(R.id.time_remaining, "取消时间：" + result.getOrderCancelDateStr());
@@ -1860,12 +1995,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }
                 }
                 span6 = StringUtil.changTVsize("￥" + result.getPaymentAmount(), 0.7f);
-                helper.setText(R.id.tv_sfje_tips, "实付金额:");
+                helper.setText(R.id.tv_sfje_tips, "实际支付:");
             }
             tv_add_comment.setText(span6);
         } else {
             span6 = StringUtil.changTVsize("￥" + result.getPaymentAmount(), 0.7f);
-            helper.setText(R.id.tv_sfje_tips, "实付金额:");
+            helper.setText(R.id.tv_sfje_tips, "实际支付:");
             tv_add_comment.setText(span6);
         }
         PaymentAmount=result.getPaymentAmount();

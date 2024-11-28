@@ -14,7 +14,12 @@ public class ActivityLinkBean implements Serializable {
     public final static String LINK_TYPE_CATEGORY = "5";//类目
     public final static String LINK_TYPE_CMSPAGE = "6";//cms页面名
 
-    public final static String LINK_PAGETYPE_PRIZE = "1";//抽奖
+    public final static String PAGE_TYPE_HOME = "首页";//首页
+    public final static String PAGE_TYPE_MINE = "个人中心";//个人中心
+    public final static String PAGE_TYPE_CART = "购物车";//购物车
+    public final static String PAGE_TYPE_CATEGORY = "分类";//分类
+    public final static String PAGE_TYPE_NOTIFY = "消息";//消息
+    public final static String PAGE_TYPE_LOGIN = "登录";//登录
 
     /**
     link.type = 1 //自定义链接

@@ -7,6 +7,7 @@ import android.annotation.SuppressLint;
 import android.content.ContentResolver;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -62,6 +63,8 @@ import cn.walmart.app.coupon.bean.CouponDetailBean;
 import cn.walmart.app.coupon.fragment.GetCouponFragment;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.dialog.CornerRound;
+import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.event.PictureEntityEvent;
 import cn.walmart.app.group.fragment.PartnerHomePageFragment;
 import cn.walmart.app.group.fragment.PartnerHomePageNewFragment;
 import cn.walmart.app.login.AccountHelper;
@@ -107,7 +110,12 @@ import cn.walmart.app.widget.YJGEmptyView;
 import com.youth.banner.Banner;
 import com.youth.banner.indicator.CircleIndicator;
 
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -152,7 +160,8 @@ public class UserCenterFragment extends BaseFragment {
 
     @BindView(R.id.iv_avatar)
     ImageView mAvatarIV;
-
+    @BindView(R.id.iv_avatar2)
+    ImageView mAvatarIV2;
 
     @BindView(R.id.fl_recommendation)
     FrameLayout mFlRVHolder;
@@ -361,7 +370,7 @@ public class UserCenterFragment extends BaseFragment {
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
-
+        EventBus.getDefault().register(this);
         //广告轮播图banner广告
         getWidgetsInfo();
 
@@ -1380,4 +1389,19 @@ public class UserCenterFragment extends BaseFragment {
         }
     }
 
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        EventBus.getDefault().unregister(this);
+    }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onPayEvent(PictureEntityEvent event) throws FileNotFoundException {
+        switch (event.getType()){
+            case 1:
+                Glide.with(_mActivity).load(event.getPictureUrl()).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);
+                mAvatarIV2.setImageBitmap(BitmapFactory.decodeStream(this.getContext().getContentResolver().openInputStream(event.getPictureUrl())));
+                break;
+        }
+
+    }
 }

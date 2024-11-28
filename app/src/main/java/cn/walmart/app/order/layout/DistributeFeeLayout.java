@@ -71,7 +71,7 @@ public class DistributeFeeLayout extends LinearLayout {
         if (freightAmount <= 0) {
             tvDistributeFee.setText("免配送费");
         } else {
-            tvDistributeFee.setText("￥" + freightAmount);
+            tvDistributeFee.setText("￥" + PriceUtils.zHuan22(freightAmount));
         }
 
         /*List<CheckoutBean.ExpenseList> expenseList = checkoutBean.getExpenseList();

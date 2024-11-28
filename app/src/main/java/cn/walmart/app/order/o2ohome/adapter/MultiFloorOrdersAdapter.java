@@ -54,13 +54,14 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     @Override
     protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean item) {
         //判断是否是多个商品，展示UI不同
+        int hasNotSupportReturnPolicy = item.getHasNotSupportReturnPolicy();
         if(item.getMpListSplitOrder() != null && item.getMpListSplitOrder().size() > 0){
             RecyclerView rv_order_goods_list = helper.getView(R.id.rv_order_goods_list);
             OrderGoodsItemAdapter orderGoodsItemAdapter = new OrderGoodsItemAdapter(item.getMpListSplitOrder());
             rv_order_goods_list.setAdapter(orderGoodsItemAdapter);
         } else {
             List<WalmartCheckoutBean.MpList> mpList = item.getMpList();
-            handlerGoodsInfo(helper, mpList);
+            handlerGoodsInfo(helper, mpList, hasNotSupportReturnPolicy);
         }
         //预计送达时间
         WalmartCheckoutBean.DeliveryInfo deliveryInfo = item.getDeliveryInfo();
@@ -74,7 +75,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         double packageAmount = item.getPackageAmount();
         if(packageAmount > 0){
             ll_package_price_sub.setVisibility(View.VISIBLE);
-            helper.setText(R.id.tv_package_price, "￥"+packageAmount+"");
+            helper.setText(R.id.tv_package_price, "￥"+PriceUtils.zHuan22(packageAmount));
         }
         //订单类型 1极速达
         int deliveryType = item.getDeliveryType();
@@ -129,7 +130,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     /**
      * 处理商品信息
      */
-    private void handlerGoodsInfo(BaseViewHolderExt helper,List<WalmartCheckoutBean.MpList> productList) {
+    private void handlerGoodsInfo(BaseViewHolderExt helper,List<WalmartCheckoutBean.MpList> productList, int hasNotSupportReturnPolicy) {
         RelativeLayout rlMultiGoodsItem = helper.getView(R.id.rl_multi_goods_item);
         RelativeLayout rlOnceShopInfo = helper.getView(R.id.rl_once_shop_info);
         RoundedImageView ivMultiCover1 = helper.getView(R.id.iv_multi_cover_1);
@@ -145,7 +146,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         TextView tvGoodsPrice = helper.getView(R.id.tv_goods_price);
         TextView tvGoodsMarketPrice = helper.getView(R.id.tv_goods_market_price);
         TextView tvGoodsCount = helper.getView(R.id.tv_goods_count);
-        TextView tvGoodsSpecs = helper.getView(R.id.tv_goods_specs);
+        TextView tv_return_goods_type = helper.getView(R.id.tv_return_goods_type);
         tv_multi_count.setText("共" + productList.size() + "件商品");
         if (productList != null && productList.size() > 1) {
             //多商品类表信息
@@ -192,6 +193,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             }
             //商品数量
             tvGoodsCount.setText("x" + productBean.getNum());
+            tv_return_goods_type.setVisibility(hasNotSupportReturnPolicy == 1 ? View.VISIBLE : View.GONE);
         }
     }
 
@@ -237,7 +239,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         protected void convert(@NonNull BaseViewHolderExt helper, List<WalmartCheckoutBean.MpList> item) {
             helper.setText(R.id.tv_order_num, "配送单"+interestsIndex);
             interestsIndex++;
-            handlerGoodsInfo(helper, item);
+            handlerGoodsInfo(helper, item, 0);
         }
 
     }

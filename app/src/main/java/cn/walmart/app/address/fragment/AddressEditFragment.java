@@ -65,6 +65,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.order.o2ohome.model.LocationNameBean;
+import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
 import cn.walmart.app.popup.DiyAddressTagPopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.popup.PromptNewPopup;
@@ -129,6 +130,10 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
     CheckBox cb_item_choice;
     @BindView(R.id.et_address_title)
     EditText et_address_title;
+    /** 极速达提示语 */
+    @BindView(R.id.tv_delivery_tip)
+    TextView tv_delivery_tip;
+
     PoiInfo poiInfo;
     //要编辑的地址信息，空表示新建地址
     private AddressInfo mAddressInfo;
@@ -282,6 +287,29 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
             shopId = getArguments().getString(SHOP_ID);
         }
         mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
+        mAddressViewModel.positionerLiveData.observe(this, new Observer<List<StoreIdTypeBean>>() {
+            @Override
+            public void onChanged(List<StoreIdTypeBean> storeIdTypeBeans) {
+                if (storeIdTypeBeans == null || storeIdTypeBeans.isEmpty()) {
+                    tv_delivery_tip.setVisibility(View.GONE);
+                    return;
+                }
+                for (StoreIdTypeBean storeIdTypeBean : storeIdTypeBeans) {
+                    //极速达显示提示语
+                    if (storeIdTypeBean.getDeliveryType() == 1) {
+                        tv_delivery_tip.setVisibility(View.VISIBLE);
+                        return;
+                    }
+                }
+                tv_delivery_tip.setVisibility(View.GONE);
+            }
+        });
+        mAddressViewModel.positionerFailLiveData.observe(this, new Observer<String>() {
+            @Override
+            public void onChanged(String s) {
+                tv_delivery_tip.setVisibility(View.GONE);
+            }
+        });
         mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
             @Override
             public void onChanged(Boolean success) {
@@ -298,6 +326,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         if (mAddressInfo != null) {
             //address_detailed.setVisibility(View.VISIBLE);
             addressLocation.setVisibility(View.GONE);
+            mAddressViewModel.getPositioner(this, mAddressInfo.latitude, mAddressInfo.longitude, mAddressInfo.regionCode);
             ll_tips.setVisibility(View.GONE);
             mNicknameET.setText(mAddressInfo.userName);
 
@@ -483,6 +512,9 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                     }
                 }
                 verifyInput();
+                LatLonPoint latLonPoint = poiInfo.getLatLonPoint();
+                if (latLonPoint == null || TextUtils.isEmpty(poiInfo.getAdCode())) return;
+                mAddressViewModel.getPositioner(this, latLonPoint.getLatitude(), latLonPoint.getLongitude(), poiInfo.getAdCode());
             }
         }
     }

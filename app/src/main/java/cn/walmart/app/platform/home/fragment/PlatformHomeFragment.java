@@ -499,6 +499,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 setRlNewLocationVisible();
                 getTip();
                 getWidgetsInfo(true);
+                getAdPopWidgetsInfo();
                 break;
         }
     }
@@ -592,7 +593,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
         EventBus.getDefault().register(this);
 
-        getWidgetsInfo();
+        getAdPopWidgetsInfo();
 
         if (AccountHelper.getInstance().isLogin()) {
             hoverWindow();
@@ -926,37 +927,37 @@ public class PlatformHomeFragment extends BaseFragment {
 
     //首页广告
     @SuppressLint("CheckResult")
-    private void getWidgetsInfo() {
+    private void getAdPopWidgetsInfo() {
         String storeIds = null;
         String deliveryTypes = "1,2,3";
-        List<String> storeList = new ArrayList<>();
-        List<String> deliveryTypesList = new ArrayList<>();
-        List<StoreIdTypeBean> storeIdTypeList = ShareInfo.getInstance().getStoreIdTypeList();
-        if (storeIdTypeList != null && storeIdTypeList.size() > 0) {
-            for (int i = 0; i < storeIdTypeList.size(); i++) {
-                StoreIdTypeBean storeIdTypeBean = storeIdTypeList.get(i);
-                String tempDeliveryType = storeIdTypeBean.getDeliveryType() + "";
-                String tmpStoreId = storeIdTypeBean.getStoreId() + "";
-                if (!storeList.contains(tmpStoreId)) {
-                    storeList.add(tmpStoreId);
-                }
-                if (!storeList.contains(tempDeliveryType)) {
-                    storeList.add(tempDeliveryType);
-                }
-            }
+//        List<String> storeList = new ArrayList<>();
+//        List<String> deliveryTypesList = new ArrayList<>();
+//        List<StoreIdTypeBean> storeIdTypeList = ShareInfo.getInstance().getStoreIdTypeList();
+//        if (storeIdTypeList != null && storeIdTypeList.size() > 0) {
+//            for (int i = 0; i < storeIdTypeList.size(); i++) {
+//                StoreIdTypeBean storeIdTypeBean = storeIdTypeList.get(i);
+//                String tempDeliveryType = storeIdTypeBean.getDeliveryType() + "";
+//                String tmpStoreId = storeIdTypeBean.getStoreId() + "";
+//                if (!storeList.contains(tmpStoreId)) {
+//                    storeList.add(tmpStoreId);
+//                }
+//                if (!storeList.contains(tempDeliveryType)) {
+//                    storeList.add(tempDeliveryType);
+//                }
+//            }
+//
+//        }
+//        if (storeList != null && storeList.size() > 0) {
+//            storeIds = String.join(",", storeList);
+//        }
 
-        }
-        if (storeList != null && storeList.size() > 0) {
-            storeIds = String.join(",", storeList);
-        }
-
-        if (deliveryTypesList != null && deliveryTypesList.size() > 0) {
-            deliveryTypes = String.join(",", deliveryTypesList);
-        }
-
+//        if (deliveryTypesList != null && deliveryTypesList.size() > 0) {
+//            positioner = String.join(",", deliveryTypesList);
+//        }
+        String positioner = ShareInfo.getInstance().getPositioner();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getHomePopupADList(1, 1, 204, deliveryTypes, storeIds, "3000")
+                .getHomePopupADList(1, 1, 204, positioner, "3000")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -998,7 +999,7 @@ public class PlatformHomeFragment extends BaseFragment {
                             }
                         }
                     });
-                    String prefKey = "latest_" + adMaterial.getId();
+                    String prefKey = "ad_latest_showtime";
                     if (isNeedShowADPop(prefKey) && !homeAdPopup.isShowing()) {
                         homeAdPopup.showPopupWindow();
                         PreferenceUtil.putLong(getContext(), prefKey, Calendar.getInstance().getTimeInMillis());
@@ -1018,7 +1019,6 @@ public class PlatformHomeFragment extends BaseFragment {
                 return false;
             }
         }
-        PreferenceUtil.clearStartWithSpecificKey(getContext(), "latest_");
         return true;
     }
 
@@ -2020,6 +2020,7 @@ public class PlatformHomeFragment extends BaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLoginSuccess(LoginSuccessEvent loginSuccessEvent) {
         getWidgetsInfo(true);
+        getAdPopWidgetsInfo();
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)

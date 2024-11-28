@@ -138,6 +138,11 @@
                             android:layout_width="54dp"
                             android:layout_height="54dp"
                             android:src="@mipmap/default_avatar_icon" />
+                        <ImageView
+                            android:id="@+id/iv_avatar2"
+                            android:layout_width="54dp"
+                            android:layout_height="54dp"
+                            android:src="@mipmap/default_avatar_icon" />
 
                     </androidx.cardview.widget.CardView>
 

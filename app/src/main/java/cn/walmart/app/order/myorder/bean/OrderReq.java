@@ -10,6 +10,8 @@ public class OrderReq {
     private String flag = "fprsci";
     private String orderStatus = "";
     private String excludeOrderSourceList = "17,7";
+    private String leaf = "4";
+
 
     public void setOrderStatus(String orderStatus) {
         this.orderStatus = orderStatus;
@@ -32,6 +34,7 @@ public class OrderReq {
         params.put("itemsPerPage", itemsPerPage);
         params.put("currentPage", currentPage);
         params.put("flag", flag);
+        params.put("leaf", 4);
         params.put("orderStatus", orderStatus);
         params.put("excludeOrderSourceList", excludeOrderSourceList);
         return params;

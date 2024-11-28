@@ -123,7 +123,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             textView.setText(name);
 
         } else {
-                    new ImageTextHelper(textView).insertNetworkImage(tag.scriptIconUrl, name);
+            new ImageTextHelper(textView).insertNetworkImage(tag.scriptIconUrl, name);
 //            new NetworkImageSpanLoader(mContext).loadImageSpan(tag.scriptIconUrl, textView, name, null);
         }
     }

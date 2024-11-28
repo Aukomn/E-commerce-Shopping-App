@@ -59,20 +59,28 @@
             android:layout_marginStart="2dp"
             android:textColor="#AFB4B6"
             android:textSize="12sp"
-            android:visibility="gone"
             app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_price"
             app:layout_constraintStart_toEndOf="@id/tv_goods_price" />
+
+        <TextView
+            android:id="@+id/tv_goods_line_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:textColor="#AFB4B6"
+            android:textSize="12sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_unit"
+            app:layout_constraintStart_toEndOf="@id/tv_goods_unit" />
 
         <TextView
             android:id="@+id/tv_goods_limit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
-            android:text="限购5件"
             android:textColor="#888E91"
             android:textSize="12sp"
             app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_unit"
-            app:layout_constraintStart_toEndOf="@id/tv_goods_unit" />
+            app:layout_constraintStart_toEndOf="@id/tv_goods_line_price" />
 
         <ImageView
             android:id="@+id/iv_goods_limit_flag"
@@ -204,8 +212,8 @@
             android:paddingTop="0.5dp"
             android:paddingEnd="4dp"
             android:paddingBottom="0.5dp"
-            android:textSize="11sp"
             android:text="极速达"
+            android:textSize="11sp"
             app:layout_constraintBottom_toBottomOf="@id/tv_goods_address_tips"
             app:layout_constraintStart_toEndOf="@id/tv_goods_address_tips"
             app:layout_constraintTop_toTopOf="@id/tv_goods_address_tips" />
@@ -228,7 +236,6 @@
             android:layout_marginStart="8dp"
             android:layout_marginTop="6dp"
             android:layout_marginEnd="12dp"
-            android:text="预计最快今天15:15-16:15 送达，具体以您在结算页选择的配送时间而定"
             android:textColor="#111314"
             android:textSize="12sp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -252,11 +259,17 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="不支持7天无理由退货"
             android:textColor="#111314"
             android:textSize="13sp"
             app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_safe_title"
             app:layout_constraintStart_toEndOf="@id/tv_goods_safe_title" />
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/group_safe"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:constraint_referenced_ids="tv_goods_safe_title,tv_goods_safe_tips" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
