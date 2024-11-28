@@ -10,13 +10,19 @@
         android:id="@+id/cardView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:outlineSpotShadowColor="@color/white"
         app:cardCornerRadius="@dimen/dp_12">
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/clCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="@dimen/dp_8"
-            >
+            android:paddingBottom="@dimen/dp_8">
+            <View
+                android:id="@+id/bgTop"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_0"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="@id/tvSlogan"/>
             <TextView
                 android:id="@+id/tvName"
                 android:layout_width="wrap_content"
@@ -26,7 +32,9 @@
                 android:textSize="@dimen/sp_16"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginHorizontal="@dimen/dp_8"
+                android:layout_marginTop="@dimen/dp_8"/>
             <TextView
                 android:id="@+id/tvSlogan"
                 android:layout_width="match_parent"
@@ -39,27 +47,33 @@
                 android:ellipsize="end"
                 android:textColor="@color/color_54b92a"
                 android:layout_marginTop="@dimen/dp_2"
+                android:layout_marginHorizontal="@dimen/dp_8"
                 app:layout_constraintStart_toStartOf="@id/tvName"
                 app:layout_constraintTop_toBottomOf="@id/tvName" />
             <com.youth.banner.Banner
-                android:id="@+id/banner1"
+                android:id="@+id/banner"
                 android:layout_width="match_parent"
                 android:layout_height="78dp"
                 android:layout_marginTop="@dimen/dp_6"
+                app:banner_orientation="vertical"
+                android:layout_marginHorizontal="@dimen/dp_8"
                 app:layout_constraintTop_toBottomOf="@id/tvSlogan"
                 app:layout_constraintStart_toStartOf="parent"/>
             <TextView
-                android:id="@+id/tvValue1"
+                android:id="@+id/tvValue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="¥46.9"
                 android:textSize="@dimen/sp_14"
                 android:textColor="@color/color_ed220b"
                 android:textStyle="bold"
-                android:layout_marginTop="@dimen/dp_2"
-                app:layout_constraintStart_toStartOf="@id/banner1"
-                app:layout_constraintEnd_toEndOf="@id/banner1"
-                app:layout_constraintTop_toBottomOf="@id/banner1" />
+                android:layout_marginTop="74dp"
+                android:paddingHorizontal="@dimen/dp_3"
+                android:paddingVertical="@dimen/dp_2"
+                android:background="@drawable/bg_fde9e7_r20"
+                app:layout_constraintStart_toStartOf="@id/banner"
+                app:layout_constraintEnd_toEndOf="@id/banner"
+                app:layout_constraintTop_toTopOf="@id/banner" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.cardview.widget.CardView>
 

@@ -305,9 +305,9 @@ public class PaymentResultFragment extends BaseFragment {
             tv_delivery_desc.setVisibility(View.VISIBLE);
             tv_delivery_desc.setText(deliveryDesc);
         }
-        getGoodList();
-        getShowPopup();
-        lotteryThemeWrite();
+        //getGoodList();
+        //getShowPopup();
+        //lotteryThemeWrite();
         if(mMerchantList != null){
             int operateType = mMerchantList.getOperateType();
             if(operateType == 0){
