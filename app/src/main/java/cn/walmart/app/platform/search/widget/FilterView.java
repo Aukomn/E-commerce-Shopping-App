@@ -183,29 +183,55 @@ public class FilterView extends LinearLayout {
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_improve_deliver, null);
         addView(view);
 
+        // TODO 赶时间，做法很挫....
         RadioGroup mRadioGroup = findViewById(R.id.radioGroup);
-        for (FilterEntity.DeliveryDTO deliveryDTO : filterList) {
-            View itemView = LayoutInflater.from(getContext()).inflate(R.layout.popup_improve_deliver_item, null);
-            RadioButton radioButton = itemView.findViewById(R.id.btn_item);
-            radioButton.setText(deliveryDTO.deliveryName);
-            mRadioGroup.addView(itemView);
+        RadioButton[] buttons = new RadioButton[6];
+        buttons[0] = findViewById(R.id.btn_item0);
+        buttons[1] = findViewById(R.id.btn_item1);
+        buttons[2] = findViewById(R.id.btn_item2);
+        buttons[3] = findViewById(R.id.btn_item3);
+        buttons[4] = findViewById(R.id.btn_item4);
+        buttons[5] = findViewById(R.id.btn_item5);
+        for (int i = 0; i < filterList.size() && i < 6; i++) {
+            FilterEntity.DeliveryDTO deliveryDTO = filterList.get(i);
+            buttons[i].setText(deliveryDTO.deliveryName);
+            buttons[i].setVisibility(VISIBLE);
+
         }
         mRadioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
-            Log.i("Alex", "+++++++++++++" + checkedId);
-//            switch (checkedId) {
-//                case R.id.btn_sale_num:
-//                    callback.callback(getContext().getString(R.string.sale_num_from_high_to_low), FieldType.SALE_NUM, SortType.DEC);
-//                    clear();
-//                    break;
-//                case R.id.btn_price_low_to_high:
-//                    callback.callback(getContext().getString(R.string.price_from_low_to_high), FieldType.PRICE, SortType.ASC);
-//                    clear();
-//                    break;
-//                case R.id.btn_price_high_to_low:
-//                    callback.callback(getContext().getString(R.string.price_from_high_to_low), FieldType.PRICE, SortType.DEC);
-//                    clear();
-//                    break;
-//            }
+            String deliveryName;
+            int deliverCode;
+            switch (checkedId) {
+                case R.id.btn_item0:
+                    deliveryName = filterList.get(0).deliveryName;
+                    deliverCode = filterList.get(0).deliveryCode;
+                    break;
+                case R.id.btn_item1:
+                    deliveryName = filterList.get(1).deliveryName;
+                    deliverCode = filterList.get(1).deliveryCode;
+                    break;
+                case R.id.btn_item2:
+                    deliveryName = filterList.get(2).deliveryName;
+                    deliverCode = filterList.get(2).deliveryCode;
+                    break;
+                case R.id.btn_item3:
+                    deliveryName = filterList.get(3).deliveryName;
+                    deliverCode = filterList.get(3).deliveryCode;
+                    break;
+                case R.id.btn_item4:
+                    deliveryName = filterList.get(4).deliveryName;
+                    deliverCode = filterList.get(4).deliveryCode;
+                    break;
+                case R.id.btn_item5:
+                    deliveryName = filterList.get(5).deliveryName;
+                    deliverCode = filterList.get(5).deliveryCode;
+                    break;
+                default:
+                    deliveryName = filterList.get(0).deliveryName;
+                    deliverCode = filterList.get(0).deliveryCode;
+            }
+            callback.callback(deliveryName, deliverCode);
+            clear();
         });
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
