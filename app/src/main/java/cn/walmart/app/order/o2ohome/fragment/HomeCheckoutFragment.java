@@ -85,6 +85,7 @@ import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.event.RemarkEvent;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
+import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.order.fragment.CheckoutBaseFragment;
 import cn.walmart.app.order.groupbuy.bean.MerchantSelfBean;
 import cn.walmart.app.order.groupbuy.dialog.SelectShipperPointDialog;
@@ -178,6 +179,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.internal.functions.Functions;
 import io.reactivex.plugins.RxJavaPlugins;
 import io.reactivex.schedulers.Schedulers;
+import me.yokeyword.fragmentation.ISupportFragment;
 import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
@@ -2253,7 +2255,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             case AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS:
                 //修改地址成功
                 Log.v("结算页","修改地址成功");
-                CheckStore();
+                ISupportFragment fragment = getTopFragment();
+                if (fragment instanceof ShopAddressSelectFragment) {
+                    CheckStore();
+                }
                 break;
         }
     }
