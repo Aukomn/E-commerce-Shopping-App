@@ -1,5 +1,6 @@
 package cn.walmart.app.messagecenter.fragment;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,6 +13,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.gyf.immersionbar.ImmersionBar;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentMsgCentreBinding;
 import cn.walmart.app.messagecenter.viewmodel.MsgCentreViewModel;
@@ -54,11 +56,14 @@ public class MsgCentreFragment extends BaseFragment {
 
         mViewBinding.closeHintBtn.setOnClickListener(v -> mViewBinding.hintOpenNotifyLayout.setVisibility(View.GONE));
 
-        mViewBinding.goOpenBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-            }
+        mViewBinding.goOpenBtn.setOnClickListener(v -> {
+            Intent intent = new Intent();
+            intent.setAction("android.settings.APP_NOTIFICATION_SETTINGS");
+            intent.putExtra("app_package", App.getInstance().getPackageName());
+            intent.putExtra("app_uid", App.getInstance().getApplicationInfo().uid);
+            // for Android 8 and above
+            intent.putExtra("android.provider.extra.APP_PACKAGE", App.getInstance().getPackageName());
+            startActivity(intent);
         });
     }
 
