@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#80111314"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/shape_bg_white_bottom_co_16"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/dp_16"
+        android:paddingTop="@dimen/dp_6"
+        android:paddingRight="@dimen/dp_16"
+        android:paddingBottom="@dimen/dp_16">
+
+        <RadioGroup
+            android:id="@+id/radioGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/btn_item0"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/transparent"
+                android:button="@null"
+                android:drawableEnd="@drawable/select_price_item_check"
+                android:paddingTop="@dimen/dp_10"
+                android:paddingBottom="@dimen/dp_10"
+                android:text="@string/price_from_high_to_low"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_13"
+                android:visibility="gone" />
+
+            <RadioButton
+                android:id="@+id/btn_item1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/transparent"
+                android:button="@null"
+                android:checked="true"
+                android:drawableEnd="@drawable/select_price_item_check"
+                android:paddingTop="@dimen/dp_10"
+                android:paddingBottom="@dimen/dp_10"
+                android:text="@string/price_from_low_to_high"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_13"
+                android:visibility="gone" />
+
+            <RadioButton
+                android:id="@+id/btn_item2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/transparent"
+                android:button="@null"
+                android:drawableEnd="@drawable/select_price_item_check"
+                android:paddingTop="@dimen/dp_10"
+                android:paddingBottom="@dimen/dp_10"
+                android:text="@string/price_from_low_to_high"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_13"
+                android:visibility="gone" />
+
+            <RadioButton
+                android:id="@+id/btn_item3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/transparent"
+                android:button="@null"
+                android:drawableEnd="@drawable/select_price_item_check"
+                android:paddingTop="@dimen/dp_10"
+                android:paddingBottom="@dimen/dp_10"
+                android:text="@string/price_from_high_to_low"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_13"
+                android:visibility="gone" />
+
+            <RadioButton
+                android:id="@+id/btn_item4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/transparent"
+                android:button="@null"
+                android:drawableEnd="@drawable/select_price_item_check"
+                android:paddingTop="@dimen/dp_10"
+                android:paddingBottom="@dimen/dp_10"
+                android:text="@string/price_from_high_to_low"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_13"
+                android:visibility="gone" />
+
+            <RadioButton
+                android:id="@+id/btn_item5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/transparent"
+                android:button="@null"
+                android:drawableEnd="@drawable/select_price_item_check"
+                android:paddingTop="@dimen/dp_10"
+                android:paddingBottom="@dimen/dp_10"
+                android:text="@string/price_from_high_to_low"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_13"
+                android:visibility="gone" />
+        </RadioGroup>
+
+    </LinearLayout>
+
+    <View
+        android:id="@+id/gray_cover"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>
