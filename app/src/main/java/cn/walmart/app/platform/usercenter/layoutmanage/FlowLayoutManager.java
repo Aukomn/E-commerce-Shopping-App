@@ -193,10 +193,7 @@ public class FlowLayoutManager extends RecyclerView.LayoutManager {
         return dy;
     }
 
-//    @Override
-//    public boolean canScrollVertically() {
-//        return true;
-//    }
+
     @Override
     public boolean canScrollHorizontally() {
         return false;
@@ -204,7 +201,7 @@ public class FlowLayoutManager extends RecyclerView.LayoutManager {
 
     @Override
     public boolean canScrollVertically() {
-        return false;
+        return true;
     }
     @Override
     public int scrollVerticallyBy(int dy, RecyclerView.Recycler recycler, RecyclerView.State state) {

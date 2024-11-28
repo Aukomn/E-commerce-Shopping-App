@@ -409,6 +409,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                                 getShopcarInfo();
                                             }, throwable -> {
                                                 DialogUtil.dismissYJGLoadingDialog();
+                                                getShopcarInfo();
                                                 ToastUtil.alertCenter(getContext(), throwable.getMessage());
                                                 // 修改失败重置数据
                                             });
@@ -2068,8 +2069,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                            .withRightClick(new View.OnClickListener() {
 //                                @Override
 //                                public void onClick(View v) {
-                                    deleteCart(itemListBean);
-                                    swipeMenuLayout.smoothClose();
+                    deleteCart(itemListBean);
+                    swipeMenuLayout.smoothClose();
 //                                }
 //                            }).withLeftClick(new View.OnClickListener() {
 //                                @Override

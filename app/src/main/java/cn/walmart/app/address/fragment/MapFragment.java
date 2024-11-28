@@ -16,10 +16,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.amap.api.maps2d.AMap;
-import com.amap.api.maps2d.CameraUpdateFactory;
-import com.amap.api.maps2d.MapView;
-import com.amap.api.maps2d.model.CameraPosition;
 import com.amap.api.maps2d.model.LatLng;
 import com.amap.api.services.core.LatLonPoint;
 import com.amap.api.services.core.PoiItem;
@@ -53,7 +49,7 @@ import pub.devrel.easypermissions.EasyPermissions;
  * @date : 2021/7/10 11:48
  * @description : 收货地址管理 - 地图 - 选择收货地址
  */
-public class MapFragment extends BaseFragment implements AMap.OnCameraChangeListener,
+public class MapFragment extends BaseFragment implements
         LocationManager.LocationHandler, PoiSearch.OnPoiSearchListener {
 
     public static final int TYPE_SELECT_POI = 0; //选择地址
@@ -68,9 +64,6 @@ public class MapFragment extends BaseFragment implements AMap.OnCameraChangeList
     //地图空视图
     private View mEmptyView;
 
-    //地图
-    private MapView mMapView;
-    private AMap mMap;
 
     //搜索栏
     private ShopAddressSearchBar mSearchBar;
@@ -174,18 +167,6 @@ public class MapFragment extends BaseFragment implements AMap.OnCameraChangeList
             }
         });
 
-        mMapView = findViewById(R.id.map_view);
-        mMapView.setVisibility(View.INVISIBLE);
-        mMapView.onCreate(savedInstanceState);
-        mMap = mMapView.getMap();
-        mMap.setOnMapTouchListener(new AMap.OnMapTouchListener() {
-            @Override
-            public void onTouch(MotionEvent motionEvent) {
-                mDragging = true;
-            }
-        });
-        mMap.setOnCameraChangeListener(this);
-
         locate();
         mAdapter = new MapAdapter(getContext());
         mListView.setAdapter(mAdapter);
@@ -238,60 +219,7 @@ public class MapFragment extends BaseFragment implements AMap.OnCameraChangeList
     @Override
     public void onDestroy() {
         super.onDestroy();
-        if (mMapView != null) {
-            mMapView.onDestroy();
-        }
         LocationManager.getInstance().removeHandler(this);
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        if (mMapView != null) {
-            mMapView.onResume();
-        }
-    }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        if (mMapView != null) {
-            mMapView.onPause();
-        }
-    }
-
-    @Override
-    public void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        if (mMapView != null) {
-            mMapView.onSaveInstanceState(outState);
-        }
-    }
-
-    @Override
-    public void onCameraChange(CameraPosition cameraPosition) {
-    }
-
-    @Override
-    public void onCameraChangeFinish(CameraPosition cameraPosition) {
-
-        if (mDragging) {
-            mDragged = true;
-            refresh();
-        }
-    }
-
-    //刷新
-    private void refresh() {
-        mDragged = true;
-        mCurPage = App.HttpFirstPage - 1;
-        mLatLng = mMap.getCameraPosition().target;
-        if (mPoiInfos != null) {
-            mPoiInfos.clear();
-        }
-        mAdapter.setLoadMoreEnable(true);
-        mAdapter.setShouldDisplayEmptyView(false);
-        mAdapter.loadMoreComplete(true);
     }
 
     //定位
@@ -326,9 +254,6 @@ public class MapFragment extends BaseFragment implements AMap.OnCameraChangeList
                 mAdapter.setShouldDisplayEmptyView(true);
                 mAdapter.notifyDataSetChanged();
             } else {
-                mMapView.setVisibility(View.VISIBLE);
-                mMap.moveCamera(CameraUpdateFactory.changeLatLng(mLatLng));
-                mMap.moveCamera(CameraUpdateFactory.zoomBy(12));
                 searchNear();
             }
         }

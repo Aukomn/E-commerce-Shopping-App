@@ -71,7 +71,7 @@
                 android:textSize="@dimen/sp_14"
                 android:visibility="gone"
                 app:normalBackgroundColor="@color/color_white"
-                app:normalTextColor="@color/color_ff101b"
+                app:normalTextColor="@color/color_4c96fc"
                 tools:visibility="visible" />
 
             <cn.walmart.app.widget.StateButton
@@ -86,7 +86,7 @@
                 android:stateListAnimator="@null"
                 android:text="确认"
                 android:textSize="@dimen/sp_14"
-                app:normalBackgroundColor="@color/color_ff101b"
+                app:normalBackgroundColor="@color/color_4c96fc"
                 app:normalTextColor="@color/color_white"
                 app:pressedBackgroundColor="@color/color_999999" />
 

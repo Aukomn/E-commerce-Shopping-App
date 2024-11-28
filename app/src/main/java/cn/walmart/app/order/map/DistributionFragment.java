@@ -20,8 +20,6 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.amap.api.maps2d.AMap;
@@ -60,6 +58,7 @@ import cn.walmart.app.event.OrderButtonEvent;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -73,7 +72,8 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 /**
  * 配送详情
  */
@@ -112,6 +112,8 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
     TextView tv_order_code_copy;
     @BindView(R.id.ll_kuaidiGS)
     LinearLayout ll_kuaidiGS;
+    @BindView(R.id.iv_logoKDGS)
+    ImageView iv_logoKDGS;
     private List<DeliveryPSListtBean.DataDTO.LogisticsStatusLogsDTO> logisticsStatusLogsDTOS=new ArrayList<>();
     private  TransportDataBean resultData;
     private String extField1;
@@ -235,22 +237,27 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                 @Override
                 public void onBind(BaseViewHolder holder, int position) {
                     LinearLayout user_info=holder.getView(R.id.user_info);
+                    TextView tv_phone_desc=holder.getTextView(R.id.tv_phone_desc);
                     TextView tv_name_phone_desc=holder.getTextView(R.id.tv_name_phone_desc);
                     if(position==0){
                         holder.getView(R.id.view_lineLeft).setVisibility(View.INVISIBLE);
-                        if(resultData!=null&&resultData.data!=null&&!TextUtils.isEmpty(resultData.data.courierName)){
-                            if(!TextUtils.isEmpty(resultData.data.courierName)){
-                                user_info.setVisibility(View.VISIBLE);
-                                tv_name_phone_desc.setText(""+resultData.data.courierName);
-                            }else {
-                                user_info.setVisibility(View.GONE);
+
+                    }else {
+                        user_info.setVisibility(View.GONE);
+                        holder.getView(R.id.view_lineLeft).setVisibility(View.VISIBLE);
+                    }
+                    if(!TextUtils.isEmpty(logisticsStatusLogsDTOS.get(position).courierTel)){
+                        if(!TextUtils.isEmpty(logisticsStatusLogsDTOS.get(position).courierTel)){
+                            user_info.setVisibility(View.VISIBLE);
+                            tv_name_phone_desc.setText("配送员："+logisticsStatusLogsDTOS.get(position).opeName);
+                            if(!TextUtils.isEmpty(logisticsStatusLogsDTOS.get(position).courierTel)){
+                                tv_phone_desc.setText(""+logisticsStatusLogsDTOS.get(position).courierTel);
                             }
                         }else {
                             user_info.setVisibility(View.GONE);
                         }
                     }else {
                         user_info.setVisibility(View.GONE);
-                        holder.getView(R.id.view_lineLeft).setVisibility(View.VISIBLE);
                     }
                     if(position==logisticsStatusLogsDTOS.size()-1){
                         holder.getView(R.id.ly_bottom_line).setVisibility(View.INVISIBLE);
@@ -260,12 +267,21 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                     user_info.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View view) {
-//                        doContractService(qsPhone);
+                            if(!TextUtils.isEmpty(logisticsStatusLogsDTOS.get(position).courierTel)){
+                                doContractService(logisticsStatusLogsDTOS.get(position).courierTel);
+                            }
                         }
                     });
                     TextView tv_stateText=holder.getTextView(R.id.tv_stateText);
                     TextView tv_state_desc=holder.getTextView(R.id.tv_state_desc);
+
                     TextView tv_date_time=holder.getTextView(R.id.tv_date_time);
+                    if(!TextUtils.isEmpty(logisticsStatusLogsDTOS.get(position).opeRemark)){
+                        tv_state_desc.setText(""+logisticsStatusLogsDTOS.get(position).opeRemark);
+                        tv_state_desc.setVisibility(View.VISIBLE);
+                    }else {
+                        tv_state_desc.setVisibility(View.GONE);
+                    }
                     tv_stateText.setText(""+logisticsStatusLogsDTOS.get(position).statusName);
                     tv_date_time.setText(""+logisticsStatusLogsDTOS.get(position).opeTime);
 
@@ -316,6 +332,12 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                     TextView tv_stateText=holder.getTextView(R.id.tv_stateText);
                     TextView tv_state_desc=holder.getTextView(R.id.tv_state_desc);
                     TextView tv_date_time=holder.getTextView(R.id.tv_date_time);
+                    if(!TextUtils.isEmpty(logisticsStatusLogsDTOS.get(position).opeRemark)){
+                        tv_state_desc.setText(""+logisticsStatusLogsDTOS.get(position).opeRemark);
+                        tv_state_desc.setVisibility(View.VISIBLE);
+                    }else {
+                        tv_state_desc.setVisibility(View.GONE);
+                    }
                     tv_stateText.setText(""+detailVOListDTOS.get(position).remark);
                     tv_date_time.setText(""+detailVOListDTOS.get(position).logisticsTime);
 
@@ -371,8 +393,17 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                 });
     }
     private void getNewDataList(String orderId) {
-        String data="{\"code\":\"0\",\"message\":\"成功\",\"data\":{\"deliveryProviderInfo\":null,\"orderInfoDelivery\":{\"storeId\":\"9635\",\"orderId\":\"8543223484433240064\",\"externalOrderSequence\":\"241108719621788004\",\"channelId\":\"111\",\"finalizeTime\":\"2024-11-08 22:28:45\",\"goodReceiverName\":\"12121\",\"province\":\"北京市\",\"city\":\"北京市\",\"district\":\"东城区\",\"streetName\":null,\"address\":\"12121\",\"zipcode\":null,\"goodReceiverMobile\":\"15527272122\",\"logisticsType\":10,\"deliveryPackageWeight\":0.39,\"deliveryPackageVolume\":60001.0,\"logisticsSendPrice\":0.0,\"goodsType\":null,\"isQuote\":0,\"questAccount\":0.0,\"deliveryJdPackageWeight\":null,\"deliverySupplierId\":\"8543234844009422848\",\"deliveryBusinessId\":\"16\",\"deliverySheetCompanyName\":\"顺丰速运\",\"getOrderTime\":null,\"deliveryFinishTime\":null,\"recName\":null,\"recMobile\":null,\"expressReceivedRate\":null,\"logisticsCost\":null,\"logisticsStatus\":\"430\",\"logisticsEndStatusRemark\":null,\"logisticeRemark\":null,\"sendTime\":null,\"logisticsUpdateTime\":null,\"logisticeSummaryTime\":null,\"createTime\":\"2024-11-08 22:28:45\",\"updateTime\":\"2024-11-08 22:30:28\",\"boxNumber\":1,\"reservedField1\":null,\"reservedField2\":null,\"senderName\":null,\"senderMobile\":null,\"isAfterSale\":0,\"isPacking\":null,\"isBilling\":0,\"externalSeq\":\"2\",\"userId\":\"2410160000000004\",\"externalReturnId\":null,\"currentCourierName\":null,\"currentCourierTle\":null,\"warehouseCode\":null,\"orderPrice\":null,\"orderQuantity\":null,\"deliveryStartTime\":\"2024-10-30 00:00:00\",\"deliveryEndTime\":\"2024-11-09 00:00:00\",\"changeLogisticsStatus\":null,\"deliveryId\":\"SF3128737995005\",\"adapterDeliveryId\":null,\"secondaryLogisticsStatus\":null,\"secondaryDeliveryBusinessId\":null,\"operationType\":\"hyper\",\"pickUpLocal\":null,\"cancelPushChannel\":0,\"exchangeType\":null,\"requestType\":null,\"pickStoreId\":\"9635\",\"commonType\":null,\"parentDeliverySupplierId\":null,\"logisticsRemark\":null,\"distributionArea\":null,\"thirdDeliveryPackageVolume\":null,\"thirdDeliveryPackageWeight\":null,\"thirdDeliveryFee\":null,\"thirdDeliveryDistance\":null,\"receiverLng\":119.123,\"receiverLat\":23.121,\"planPickupTime\":null,\"distributionBlock\":null,\"secondDistributionBlock\":null,\"secondDistributionBlockDescribe\":null,\"isFragile\":null,\"deliveryDistance\":0.0,\"walkingDeliveryDistance\":null,\"subDeliveryId\":null,\"delayPublishTime\":null,\"sorting\":null,\"planDeliveryTime\":null,\"addTimeliness\":null,\"timelinessTaskNo\":null,\"subDeliveryCompanyName\":null,\"carNumber\":null,\"productCode\":null,\"externalOrderStatus\":null,\"isNeedInstall\":null,\"txDeliveredDetail\":null,\"receiveFinishType\":null,\"receiveFinishLocation\":null,\"receiveFinishImgs\":null,\"receiveFinishImgList\":null,\"hasFrozen\":null,\"usePackage\":null,\"deliveryOperateSource\":null,\"currentCourierTleType\":null,\"forceFinishUpload\":null,\"hubId\":null,\"desensitizedFlag\":false,\"orderChannelTag\":null,\"fulfillOrderNo\":null,\"fulfillRorderNo\":null,\"viaOfc\":null,\"operateTime\":null,\"waybillRouteId\":null},\"logisticsStatusLogs\":[{\"storeId\":\"9635\",\"deliverySupplierId\":\"8543234844009422848\",\"statusBefore\":0,\"status\":210,\"statusName\":\"待抛单\",\"opeTitle\":\"待抛单\",\"opeTime\":\"2024-11-08 22:28:45\",\"courier\":null,\"opeRemark\":null,\"opeName\":null,\"courierTel\":null,\"waybillCode\":null,\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-08 22:28:45\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-08 22:28:45\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"2102024-11-08T22:28:45\"},{\"storeId\":\"9635\",\"deliverySupplierId\":\"8543234844009422848\",\"statusBefore\":210,\"status\":430,\"statusName\":\"妥投\",\"opeTitle\":\"出库\",\"opeTime\":\"2024-11-04 19:05:59\",\"courier\":null,\"opeRemark\":\"出库出库出库出库出库出库出库\",\"opeName\":null,\"courierTel\":null,\"waybillCode\":\"SF3128737995005\",\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-08 22:30:28\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-08 22:30:28\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"4302024-11-08T22:30:28\"},{\"storeId\":\"9635\",\"deliverySupplierId\":\"8543234844009422848\",\"statusBefore\":210,\"status\":230,\"statusName\":\"配送中\",\"opeTitle\":\"出库\",\"opeTime\":\"2024-11-04 19:05:59\",\"courier\":null,\"opeRemark\":\"出库出库出库出库出库出库出库\",\"opeName\":null,\"courierTel\":null,\"waybillCode\":\"SF3128737995005\",\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-08 22:29:04\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-08 22:29:04\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"2302024-11-08T22:29:04\"},{\"storeId\":\"9635\",\"deliverySupplierId\":\"8543234844009422848\",\"statusBefore\":210,\"status\":245,\"statusName\":\"处理中\",\"opeTitle\":\"打包\",\"opeTime\":\"2024-11-04 19:05:59\",\"courier\":null,\"opeRemark\":\"打包\",\"opeName\":null,\"courierTel\":null,\"waybillCode\":\"SF3128737995005\",\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-08 22:28:45\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-08 22:28:45\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"2452024-11-08T22:28:45\"}]},\"success\":true}";
+        String data="{\"code\":\"0\",\"message\":\"成功\",\"data\":{\"deliveryProviderInfo\":null,\"orderInfoDelivery\":{\"storeId\":\"1059\",\"orderId\":\"8545653959179751424\",\"externalOrderSequence\":\"241115529252589189\",\"channelId\":\"110\",\"finalizeTime\":\"2024-11-15 15:10:34\",\"goodReceiverName\":\"李超\",\"province\":\"上海市\",\"city\":\"上海市\",\"district\":\"徐汇区\",\"streetName\":null,\"address\":\"上海市上海市徐汇区桂林路402号74幢(桂林公园地铁站6号口步行310米) 沃尔玛(上海田林店) 101\",\"zipcode\":null,\"goodReceiverMobile\":\"13133667279\",\"logisticsType\":6,\"deliveryPackageWeight\":0.39,\"deliveryPackageVolume\":60001.0,\"logisticsSendPrice\":0.0,\"goodsType\":null,\"isQuote\":0,\"questAccount\":0.0,\"deliveryJdPackageWeight\":null,\"deliverySupplierId\":\"8545661288151498753\",\"deliveryBusinessId\":\"01\",\"deliverySheetCompanyName\":\"京东物流\",\"getOrderTime\":null,\"deliveryFinishTime\":null,\"recName\":null,\"recMobile\":null,\"expressReceivedRate\":null,\"logisticsCost\":null,\"logisticsStatus\":\"430\",\"logisticsEndStatusRemark\":null,\"logisticeRemark\":null,\"sendTime\":null,\"logisticsUpdateTime\":null,\"logisticeSummaryTime\":null,\"createTime\":\"2024-11-15 15:10:35\",\"updateTime\":\"2024-11-15 15:24:21\",\"boxNumber\":1,\"reservedField1\":null,\"reservedField2\":null,\"senderName\":null,\"senderMobile\":null,\"isAfterSale\":0,\"isPacking\":null,\"isBilling\":1,\"externalSeq\":\"L5\",\"userId\":\"2411120000000189\",\"externalReturnId\":null,\"currentCourierName\":\"梁可明\",\"currentCourierTle\":\"13164262820\",\"warehouseCode\":\"1\",\"orderPrice\":null,\"orderQuantity\":null,\"deliveryStartTime\":\"2024-11-15 18:00:00\",\"deliveryEndTime\":\"2024-11-16 22:00:00\",\"changeLogisticsStatus\":null,\"deliveryId\":\"JDVC27263320304\",\"adapterDeliveryId\":null,\"secondaryLogisticsStatus\":null,\"secondaryDeliveryBusinessId\":null,\"operationType\":\"hyper\",\"pickUpLocal\":null,\"cancelPushChannel\":0,\"exchangeType\":null,\"requestType\":null,\"pickStoreId\":\"1059\",\"commonType\":null,\"parentDeliverySupplierId\":null,\"logisticsRemark\":null,\"distributionArea\":null,\"thirdDeliveryPackageVolume\":null,\"thirdDeliveryPackageWeight\":null,\"thirdDeliveryFee\":null,\"thirdDeliveryDistance\":null,\"receiverLng\":121.417004,\"receiverLat\":31.171048,\"planPickupTime\":null,\"distributionBlock\":null,\"secondDistributionBlock\":null,\"secondDistributionBlockDescribe\":null,\"isFragile\":null,\"deliveryDistance\":0.0,\"walkingDeliveryDistance\":null,\"subDeliveryId\":null,\"delayPublishTime\":null,\"sorting\":null,\"planDeliveryTime\":null,\"addTimeliness\":null,\"timelinessTaskNo\":null,\"subDeliveryCompanyName\":null,\"carNumber\":null,\"productCode\":null,\"externalOrderStatus\":null,\"isNeedInstall\":null,\"txDeliveredDetail\":null,\"receiveFinishType\":null,\"receiveFinishLocation\":null,\"receiveFinishImgs\":null,\"receiveFinishImgList\":null,\"hasFrozen\":null,\"usePackage\":null,\"deliveryOperateSource\":null,\"currentCourierTleType\":null,\"forceFinishUpload\":null,\"hubId\":\"10595\",\"desensitizedFlag\":false,\"orderChannelTag\":null,\"fulfillOrderNo\":null,\"fulfillRorderNo\":null,\"viaOfc\":null,\"operateTime\":null,\"waybillRouteId\":null},\"logisticsStatusLogs\":[{\"storeId\":\"1059\",\"deliverySupplierId\":\"8545661288151498753\",\"statusBefore\":270,\"status\":430,\"statusName\":\"妥投\",\"opeTitle\":\"妥投\",\"opeTime\":\"2024-11-15 22:04:00\",\"courier\":null,\"opeRemark\":\"妥投\",\"opeName\":\"徐帅\",\"courierTel\":null,\"waybillCode\":\"JDVC27263320304\",\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-15 15:24:21\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-15 15:24:21\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"4302024-11-15T15:24:21\"},{\"storeId\":\"1059\",\"deliverySupplierId\":\"8545661288151498753\",\"statusBefore\":260,\"status\":270,\"statusName\":\"拒收\",\"opeTitle\":\"拒收\",\"opeTime\":\"2024-11-15 22:03:00\",\"courier\":null,\"opeRemark\":\"拒收原因：[要求拒收]\",\"opeName\":\"徐帅\",\"courierTel\":null,\"waybillCode\":\"JDVC27263320304\",\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-15 15:22:47\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-15 15:22:47\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"2702024-11-15T15:22:47\"},{\"storeId\":\"1059\",\"deliverySupplierId\":\"8545661288151498753\",\"statusBefore\":250,\"status\":260,\"statusName\":\"分配\",\"opeTitle\":\"配送员收货\",\"opeTime\":\"2024-11-15 22:02:00\",\"courier\":\"梁可明\",\"opeRemark\":\"您的订单正在配送途中（快递员：梁可明，电话：13164262820#2159），请您耐心等待。 \",\"opeName\":\"徐帅\",\"courierTel\":\"13164262820\",\"waybillCode\":\"JDVC27263320304\",\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-15 15:22:42\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-15 15:22:42\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"2602024-11-15T15:22:42\"},{\"storeId\":\"1059\",\"deliverySupplierId\":\"8545661288151498753\",\"statusBefore\":230,\"status\":250,\"statusName\":\"分拣\",\"opeTitle\":\"分拣中心发货\",\"opeTime\":\"2024-11-15 22:01:00\",\"courier\":null,\"opeRemark\":\"您的订单由京东【中山分拨中心】送往【珠海白蕉营业部】\",\"opeName\":\"徐帅\",\"courierTel\":null,\"waybillCode\":\"JDVC27263320304\",\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-15 15:22:37\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-15 15:22:37\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"2502024-11-15T15:22:37\"},{\"storeId\":\"1059\",\"deliverySupplierId\":\"8545661288151498753\",\"statusBefore\":225,\"status\":230,\"statusName\":\"配送中\",\"opeTitle\":\"快递接货\",\"opeTime\":\"2024-11-15 22:00:00\",\"courier\":null,\"opeRemark\":\"配送员王有超已经揽收完成\",\"opeName\":\"徐帅\",\"courierTel\":null,\"waybillCode\":\"JDVC27263320304\",\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-15 15:22:24\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-15 15:22:24\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"2302024-11-15T15:22:24\"},{\"storeId\":\"1059\",\"deliverySupplierId\":\"8545661288151498753\",\"statusBefore\":210,\"status\":225,\"statusName\":\"待取货\",\"opeTitle\":\"待取货\",\"opeTime\":\"2024-11-15 15:10:36\",\"courier\":null,\"opeRemark\":null,\"opeName\":null,\"courierTel\":null,\"waybillCode\":\"JDVC27263320304\",\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-15 15:10:36\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-15 15:10:36\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"2252024-11-15T15:10:36\"},{\"storeId\":\"1059\",\"deliverySupplierId\":\"8545661288151498753\",\"statusBefore\":0,\"status\":210,\"statusName\":\"待抛单\",\"opeTitle\":\"待抛单\",\"opeTime\":\"2024-11-15 15:10:35\",\"courier\":null,\"opeRemark\":null,\"opeName\":null,\"courierTel\":null,\"waybillCode\":null,\"lat\":0,\"lng\":0,\"gpsTime\":null,\"createTime\":\"2024-11-15 15:10:35\",\"isUse\":1,\"deliveryBusinessId\":null,\"updateTime\":\"2024-11-15 15:10:35\",\"deliverySupplierIdList\":null,\"opeLat\":null,\"opeLng\":null,\"statusAndCreateTime\":\"2102024-11-15T15:10:35\"}],\"latestUpdateTime\":\"2024-11-08 19:30:11\",\"deliveryLogoUrl\":\"https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/qa/ouser-web/1732718902421_64.78400220097471_0abf3fac-efe7-470c-849a-074b2fb524f5.jpg\",\"remark\":\"已送达\"},\"success\":true}";
         DeliveryPSListtBean deliveryPSListtBean=new Gson().fromJson(data,DeliveryPSListtBean.class);
+        if(deliveryPSListtBean!=null&&deliveryPSListtBean.data!=null&&deliveryPSListtBean.data.deliveryLogoUrl!=null){
+            Glide.with(getActivity())
+                    .load(deliveryPSListtBean.data.deliveryLogoUrl)
+                    .apply(GlideUtils.circleCrop(8))
+                    .into(iv_logoKDGS);
+            _tv_kuaidiGS.setText("快递公司："+deliveryPSListtBean.data.orderInfoDelivery.deliverySheetCompanyName);
+            tv_order_code.setText(""+deliveryPSListtBean.data.orderInfoDelivery.deliverySupplierId);
+
+        }
         logisticsStatusLogsDTOS.clear();
         logisticsStatusLogsDTOS.addAll(deliveryPSListtBean.data.logisticsStatusLogs);
         baseRVAdapter.notifyDataSetChanged();

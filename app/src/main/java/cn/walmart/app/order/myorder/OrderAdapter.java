@@ -3,6 +3,7 @@ package cn.walmart.app.order.myorder;
 import android.content.Context;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
@@ -49,6 +50,13 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 //        recyclerView.setNestedScrollingEnabled(false);
 //        recyclerView.setAdapter(imageAdapter);
 //        imageAdapter.setNewData(item.allItems);
+        TextView tv_yujiTime=holder.getView(R.id.tv_yujiTime);
+        if(!TextUtils.isEmpty(item.expectArrivalEndTime)){
+            tv_yujiTime.setText("预计 "+item.expectArrivalEndTime+" 送达");
+            tv_yujiTime.setVisibility(View.VISIBLE);
+        }else {
+            tv_yujiTime.setVisibility(View.GONE);
+        }
         recyclerView.setAdapter(new BaseRVAdapter(mContext,item.allItems) {
             @Override
             public int getLayoutId(int viewType) {

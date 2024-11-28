@@ -25,4 +25,11 @@
     <string name="clear_unread">清除未读</string>
     <string name="go_open">去开启</string>
     <string name="open_notification_hint">去开启消息通知，及时了解订单及沃尔玛优惠信息</string>
+
+    <string name="brand_intro">品牌介绍</string>
+    <string name="brand_intro_content">沃尔玛APP为顾客提供丰富的商品选择,将门店在售的万余种高品质商品"搬到"线上,主打鲜食、母婴、粮油、零食酒水、个护日化、家居清洁和服装等品类一站式满足繁忙家庭日常所需。</string>
+    <string name="title_of_privacy_policy">获取您授权同意隐私政策的目的</string>
+    <string name="detail_of_privacy_policy_1">1、为保护您的个人信息，《沃尔玛小程序隐私政策》依据法律规定明确各业务场景下处理的个人信息及规则、小程序申请使用的系统权限等内容，请您理解。</string>
+    <string name="detail_of_privacy_policy_2">2、在您勾选同意《沃尔玛小程序隐私政策》相关文件后，我们才能根据您的选择为您判断和匹配附近的沃尔玛门店/仓库，为您展示相应的商品或服务。</string>
+    <string name="special_category">特色分类</string>
 </resources>

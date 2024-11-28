@@ -74,7 +74,7 @@
             android:layout_marginHorizontal="35dp"
             android:background="@drawable/shape_user_head_doing">
             <ImageView
-                android:src="@mipmap/default_avatar_icon"
+                android:src="@mipmap/boy_avatar"
                 android:id="@+id/boy_avatar"
                 android:layout_width="@dimen/dp_80"
                 android:layout_height="@dimen/dp_80"/>
@@ -102,7 +102,7 @@
             android:layout_height="@dimen/dp_80"
             android:background="@drawable/shape_user_head_doing">
             <ImageView
-                android:src="@mipmap/default_avatar_icon"
+                android:src="@mipmap/girl_avatar"
                 android:id="@+id/girl_avatar"
                 android:layout_width="@dimen/dp_80"
                 android:layout_height="@dimen/dp_80"/>
