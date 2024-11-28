@@ -236,18 +236,18 @@ public class SearchViewModel extends BaseViewModel {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     Map<String, Integer> cartCountMap = result.getData();
-                    if (result.isSuccess() && !cartCountMap.isEmpty()) {
-                        for (CategoryProductEntity entity : list) {
-                            if (entity.mpId == null) {
-                                continue;
-                            }
-                            String key = entity.mpId.toString();
-                            if (cartCountMap.containsKey(key)) {
-                                entity.quantityInCart = cartCountMap.get(key);
-                            }
+                    for (CategoryProductEntity entity : list) {
+                        if (entity.mpId == null) {
+                            continue;
                         }
-                        cartCountUpdated.setValue(true);
+                        String key = entity.mpId.toString();
+                        if (cartCountMap.containsKey(key)) {
+                            entity.quantityInCart = cartCountMap.get(key);
+                        } else {
+                            entity.quantityInCart = 0;
+                        }
                     }
+                    cartCountUpdated.setValue(true);
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                 });
