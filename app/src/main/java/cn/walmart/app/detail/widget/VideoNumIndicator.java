@@ -35,12 +35,16 @@ public class VideoNumIndicator extends BaseIndicator {
     private final Path combinedBackgroundPath = new Path();
     private final RectF whiteBackgroundRect = new RectF();
 
-    public VideoNumIndicator(Context context) {
+    private int videoPosition;
+
+    public VideoNumIndicator(Context context, int videoPosition) {
         this(context, null);
+        this.videoPosition = videoPosition;
     }
 
     public VideoNumIndicator(Context context, AttributeSet attrs) {
         this(context, attrs, 0);
+        this.videoPosition = 0;
     }
 
     public VideoNumIndicator(Context context, AttributeSet attrs, int defStyleAttr) {
@@ -113,9 +117,9 @@ public class VideoNumIndicator extends BaseIndicator {
         canvas.drawPath(combinedBackgroundPath, mPaint);
 
         int padding = innerPadding;
-        boolean isFirstPosition = config.getCurrentPosition() + 1 == 1;
+        boolean isVideoPosition = config.getCurrentPosition() == videoPosition;
 
-        if (isFirstPosition) {
+        if (isVideoPosition) {
             whiteBackgroundRect.set(padding, padding, videoIndicatorWidth - padding, videoIndicatorHeight - padding);
         } else {
             whiteBackgroundRect.set(videoIndicatorWidth + spacing + padding, padding, videoIndicatorWidth + spacing + indicatorWidth - padding, indicatorHeight - padding);
@@ -125,12 +129,12 @@ public class VideoNumIndicator extends BaseIndicator {
 
         String videoText = "视频";
         textPaint.setTextSize(videoIndicatorTextSize);
-        textPaint.setColor(isFirstPosition ? videoIndicatorTextColor : videoIndicatorInnerBackgroundColor);
+        textPaint.setColor(isVideoPosition ? videoIndicatorTextColor : videoIndicatorInnerBackgroundColor);
         drawCenteredText(canvas, videoText, videoIndicatorWidth / 2f, videoIndicatorHeight / 2f, textPaint);
 
         String imageText = "图片(" + (config.getCurrentPosition() + 1) + "/" + count + ")";
         textPaint.setTextSize(indicatorTextSize);
-        textPaint.setColor(isFirstPosition ? videoIndicatorInnerBackgroundColor : videoIndicatorTextColor);
+        textPaint.setColor(isVideoPosition ? videoIndicatorInnerBackgroundColor : videoIndicatorTextColor);
         drawCenteredText(canvas, imageText, videoIndicatorWidth + spacing + indicatorWidth / 2f, indicatorHeight / 2f, textPaint);
 
     }
