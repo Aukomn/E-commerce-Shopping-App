@@ -1,6 +1,7 @@
 package cn.walmart.app.messagecenter.fragment;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,6 +10,7 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.gyf.immersionbar.ImmersionBar;
 
@@ -16,7 +18,9 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentMsgCentreBinding;
+import cn.walmart.app.messagecenter.adapter.MsgListAdapter;
 import cn.walmart.app.messagecenter.viewmodel.MsgCentreViewModel;
+import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 /**
  * @author j0d0pdy
@@ -24,6 +28,8 @@ import cn.walmart.app.messagecenter.viewmodel.MsgCentreViewModel;
 public class MsgCentreFragment extends BaseFragment {
     private FragmentMsgCentreBinding mViewBinding;
     private MsgCentreViewModel mViewModel;
+
+    private MsgListAdapter msgListAdapter;
 
     @Override
     protected int getLayoutId() {
@@ -65,6 +71,19 @@ public class MsgCentreFragment extends BaseFragment {
             intent.putExtra("android.provider.extra.APP_PACKAGE", App.getInstance().getPackageName());
             startActivity(intent);
         });
+
+        msgListAdapter = new MsgListAdapter();
+        msgListAdapter.setOnItemClickListener((baseQuickAdapter, view1, i) -> {
+
+        });
+        mViewBinding.msgListRv.setLayoutManager(new LinearLayoutManager(getContext()));
+        mViewBinding.msgListRv.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
+                .color(Color.TRANSPARENT)
+                .size(getResources().getDimensionPixelSize(R.dimen.dp_8))
+                .showFirstDivider()
+                .showLastDivider()
+                .build());
+        mViewBinding.msgListRv.setAdapter(msgListAdapter);
     }
 
     @Override
@@ -73,9 +92,8 @@ public class MsgCentreFragment extends BaseFragment {
 
         mViewModel = new ViewModelProvider(this).get(MsgCentreViewModel.class);
 
-        mViewModel.unreadMsgListLiveData.observe(this, unreadMsgList -> {
-
-        });
+        mViewModel.unreadMsgListLiveData.observe(this,
+                unreadMsgList -> msgListAdapter.setNewData(unreadMsgList));
 
         mViewModel.clearLiveData.observe(this, response -> {
 
