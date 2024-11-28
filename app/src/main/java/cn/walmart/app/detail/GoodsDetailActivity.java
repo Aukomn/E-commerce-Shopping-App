@@ -24,7 +24,6 @@ import org.greenrobot.eventbus.EventBus;
 
 import java.util.Objects;
 
-import cn.walmart.app.MainActivity;
 import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.databinding.ActivityGoodsDetailBinding;
 import cn.walmart.app.detail.adapter.BannerVideoHolder;
@@ -209,9 +208,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         });
         binding.viewCartIcon.setOnClickListener(v -> {
             EventBus.getDefault().post(new CartEvent());
-            Intent intent = new Intent(this, MainActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent);
+            finish();
         });
     }
 
