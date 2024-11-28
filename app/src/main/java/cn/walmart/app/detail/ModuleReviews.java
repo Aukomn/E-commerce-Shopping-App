@@ -1,6 +1,7 @@
 package cn.walmart.app.detail;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -24,6 +25,7 @@ public class ModuleReviews {
         this.activity = activity;
         this.viewModel = viewModel;
         initViewModel();
+        initListener();
     }
 
     private void initViewModel() {
@@ -52,6 +54,18 @@ public class ModuleReviews {
             if (it.getData() != null && !it.getData().isEmpty()) {
                 binding.tvReviewsCount.setText(String.format(Locale.getDefault(), "(%d+)", it.getTotal()));
                 ReviewsUtil.reviewMapping(binding.layoutReviewsItem, it.getData().get(0));
+            }
+        });
+    }
+
+
+    private void initListener() {
+        binding.tvReviewsAllTips.setOnClickListener(v -> {
+            if (viewModel.reviewsList.getValue() != null && viewModel.reviewsList.getValue().isSuccess() && !viewModel.reviewsList.getValue().getData().isEmpty()) {
+                Intent intent = new Intent(activity, ReviewsActivity.class);
+                intent.putExtra("reviews", viewModel.reviewsList.getValue().getData());
+                intent.putExtra("tags", viewModel.statisticsList.getValue());
+                activity.startActivity(intent);
             }
         });
     }

@@ -43,8 +43,8 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public final MutableLiveData<List<MerchantProductBean.SuperscriptVO>> superscriptVO = new MutableLiveData<>();
     public final MutableLiveData<MerchantProductBean.MpRestrictVO> mpRestrictVO = new MutableLiveData<>();
     public final MutableLiveData<List<RespCouponTag>> couponTag = new MutableLiveData<>();
-    public final MutableLiveData<BaseReq<List<ReviewsData>>> reviewsList = new MutableLiveData<>();
-    public final MutableLiveData<List<EvaluateTag>> statisticsList = new MutableLiveData<>();
+    public final MutableLiveData<BaseReq<ArrayList<ReviewsData>>> reviewsList = new MutableLiveData<>();
+    public final MutableLiveData<ArrayList<EvaluateTag>> statisticsList = new MutableLiveData<>();
     public final MutableLiveData<List<String>> goodsFeature = new MutableLiveData<>();
     public final MutableLiveData<GoodsDelivery> goodsDelivery = new MutableLiveData<>();
 
@@ -173,7 +173,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
         }
     }
 
-    public Observable<BaseReq<List<ReviewsData>>> getCommonList(String goodsId) {
+    public Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(String goodsId) {
         Map<String, Object> params = new ArrayMap<>();
         params.put("mpId", goodsId);
         params.put("page", 1);
@@ -191,7 +191,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 });
     }
 
-    public Observable<BaseReq<List<EvaluateTag>>> getStatistics(String goodsId) {
+    public Observable<BaseReq<ArrayList<EvaluateTag>>> getStatistics(String goodsId) {
         Map<String, Object> params = new ArrayMap<>();
         params.put("merchantProductId", goodsId);
         return RetrofitClient.getInstance()
@@ -203,7 +203,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                     if (it.isSuccess()) {
                         return Observable.just(it);
                     } else {
-                        BaseReq<List<EvaluateTag>> objectBaseReq = new BaseReq<>();
+                        BaseReq<ArrayList<EvaluateTag>> objectBaseReq = new BaseReq<>();
                         objectBaseReq.setCode("0");
                         objectBaseReq.setData(new ArrayList<>());
                         return Observable.just(objectBaseReq);

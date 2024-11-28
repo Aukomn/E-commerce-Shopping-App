@@ -1,6 +1,7 @@
 package cn.walmart.app.base.network;
 
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -2664,14 +2665,14 @@ public interface ApiService2 {
      * 获取评论
      */
     @GET("/social-web/frontapi/productcommentlist/product/comment/list")
-    Observable<BaseReq<List<ReviewsData>>> getCommonList(
+    Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(
             @QueryMap Map<String, Object> params);
 
     /**
      * 获取标签
      */
     @GET("/social-web/frontapi/productcommentlist/product/comment/evaluateTag/statistics")
-    Observable<BaseReq<List<EvaluateTag>>> getStatistics(
+    Observable<BaseReq<ArrayList<EvaluateTag>>> getStatistics(
             @QueryMap Map<String, Object> params
     );
 

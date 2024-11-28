@@ -265,6 +265,14 @@ public class GoodsDetailActivity extends HyperBaseActivity {
             public void onClickStartIcon(String url, Object... objects) {
                 super.onClickStartIcon(url, objects);
                 binding.moduleProduct.banner.isAutoLoop(false);
+                binding.moduleProduct.banner.stop();
+            }
+        });
+        player.getFullscreenButton().setOnClickListener(v -> {
+            if (viewModel.bannerList.getValue() != null && !viewModel.bannerList.getValue().isEmpty()) {
+                Intent intent = new Intent(this, GoodsVideoActivity.class);
+                intent.putExtra("videoUrl", viewModel.bannerList.getValue().get(0).pictureUrl);
+                startActivity(intent);
             }
         });
     }

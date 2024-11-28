@@ -1,41 +1,87 @@
 package cn.walmart.app.detail.entity;
 
-public class CommentShine{
+import android.os.Parcel;
+import android.os.Parcelable;
 
-	private long mpCommentId;
-	private String videoUrl;
-	private Object videoCover;
-	private String pic;
+public class CommentShine implements Parcelable {
 
-	public void setMpCommentId(long mpCommentId){
-		this.mpCommentId = mpCommentId;
-	}
+    private Long mpCommentId;
+    private String videoUrl;
+    private String videoCover;
+    private String pic;
 
-	public long getMpCommentId(){
-		return mpCommentId;
-	}
+    public Long getMpCommentId() {
+        return mpCommentId;
+    }
 
-	public void setVideoUrl(String videoUrl){
-		this.videoUrl = videoUrl;
-	}
+    public void setMpCommentId(Long mpCommentId) {
+        this.mpCommentId = mpCommentId;
+    }
 
-	public String getVideoUrl(){
-		return videoUrl;
-	}
+    public String getVideoUrl() {
+        return videoUrl;
+    }
 
-	public void setVideoCover(Object videoCover){
-		this.videoCover = videoCover;
-	}
+    public void setVideoUrl(String videoUrl) {
+        this.videoUrl = videoUrl;
+    }
 
-	public Object getVideoCover(){
-		return videoCover;
-	}
+    public String getVideoCover() {
+        return videoCover;
+    }
 
-	public void setPic(String pic){
-		this.pic = pic;
-	}
+    public void setVideoCover(String videoCover) {
+        this.videoCover = videoCover;
+    }
 
-	public String getPic(){
-		return pic;
-	}
+    public String getPic() {
+        return pic;
+    }
+
+    public void setPic(String pic) {
+        this.pic = pic;
+    }
+
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeValue(this.mpCommentId);
+        dest.writeString(this.videoUrl);
+        dest.writeString(this.videoCover);
+        dest.writeString(this.pic);
+    }
+
+    public void readFromParcel(Parcel source) {
+        this.mpCommentId = (Long) source.readValue(Long.class.getClassLoader());
+        this.videoUrl = source.readString();
+        this.videoCover = source.readString();
+        this.pic = source.readString();
+    }
+
+    public CommentShine() {
+    }
+
+    protected CommentShine(Parcel in) {
+        this.mpCommentId = (Long) in.readValue(Long.class.getClassLoader());
+        this.videoUrl = in.readString();
+        this.videoCover = in.readString();
+        this.pic = in.readString();
+    }
+
+    public static final Parcelable.Creator<CommentShine> CREATOR = new Parcelable.Creator<CommentShine>() {
+        @Override
+        public CommentShine createFromParcel(Parcel source) {
+            return new CommentShine(source);
+        }
+
+        @Override
+        public CommentShine[] newArray(int size) {
+            return new CommentShine[size];
+        }
+    };
 }
