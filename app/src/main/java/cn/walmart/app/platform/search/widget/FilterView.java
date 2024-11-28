@@ -3,10 +3,12 @@ package cn.walmart.app.platform.search.widget;
 import android.content.Context;
 import android.text.TextUtils;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 
@@ -21,6 +23,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import cn.walmart.app.R;
 import cn.walmart.app.category.CategoryPopup;
+import cn.walmart.app.category.FieldType;
 import cn.walmart.app.category.FilterAdapter;
 import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.category.SortType;
@@ -108,8 +111,7 @@ public class FilterView extends LinearLayout {
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
 
-
-    public void showImprovePriceView(CategoryPopup.PriceSortCallback callback) {
+    public void showImprovePriceView(CategoryPopup.ImprovePriceCallback callback) {
         clear();
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_price_sort_improve, null);
         addView(view);
@@ -137,17 +139,74 @@ public class FilterView extends LinearLayout {
                 adapter.getData().get(i).isSelected = false;
                 adapter.notifyItemChanged(i);
             }
-            callback.callback(0, 0, 0);
+            callback.callback("全部", 0, 0);
             clear();
         });
 
         TextView btnDone = findViewById(R.id.btn_done);
         btnDone.setOnClickListener(v -> {
             PriceFilterAdapter.PriceRange priceRange = adapter.getItem(mPosition.get());
-            callback.callback(0, priceRange.min, priceRange.max);
+            callback.callback(priceRange.name, priceRange.min, priceRange.max);
             clear();
         });
 
+        findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
+    }
+
+    public void showImproveSortView(CategoryPopup.ImproveSortCallback callback) {
+        clear();
+        View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_improve_sort, null);
+        addView(view);
+
+        RadioGroup mRadioGroup = findViewById(R.id.radioGroup);
+        mRadioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
+            switch (checkedId) {
+                case R.id.btn_sale_num:
+                    callback.callback(getContext().getString(R.string.sale_num_from_high_to_low), FieldType.SALE_NUM, SortType.DEC);
+                    clear();
+                    break;
+                case R.id.btn_price_low_to_high:
+                    callback.callback(getContext().getString(R.string.price_from_low_to_high), FieldType.PRICE, SortType.ASC);
+                    clear();
+                    break;
+                case R.id.btn_price_high_to_low:
+                    callback.callback(getContext().getString(R.string.price_from_high_to_low), FieldType.PRICE, SortType.DEC);
+                    clear();
+                    break;
+            }
+        });
+        findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
+    }
+
+    public void showImproveDeliverView(List<FilterEntity.DeliveryDTO> filterList, CategoryPopup.ImproveDeliverCallback callback) {
+        clear();
+        View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_improve_deliver, null);
+        addView(view);
+
+        RadioGroup mRadioGroup = findViewById(R.id.radioGroup);
+        for (FilterEntity.DeliveryDTO deliveryDTO : filterList) {
+            View itemView = LayoutInflater.from(getContext()).inflate(R.layout.popup_improve_deliver_item, null);
+            RadioButton radioButton = itemView.findViewById(R.id.btn_item);
+            radioButton.setText(deliveryDTO.deliveryName);
+            mRadioGroup.addView(itemView);
+        }
+        mRadioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
+            Log.i("Alex", "+++++++++++++" + checkedId);
+//            switch (checkedId) {
+//                case R.id.btn_sale_num:
+//                    callback.callback(getContext().getString(R.string.sale_num_from_high_to_low), FieldType.SALE_NUM, SortType.DEC);
+//                    clear();
+//                    break;
+//                case R.id.btn_price_low_to_high:
+//                    callback.callback(getContext().getString(R.string.price_from_low_to_high), FieldType.PRICE, SortType.ASC);
+//                    clear();
+//                    break;
+//                case R.id.btn_price_high_to_low:
+//                    callback.callback(getContext().getString(R.string.price_from_high_to_low), FieldType.PRICE, SortType.DEC);
+//                    clear();
+//                    break;
+//            }
+        });
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
 
