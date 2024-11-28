@@ -40,6 +40,7 @@ public class SearchViewModel extends BaseViewModel {
     public final MutableLiveData<List<CategoryProductEntity>> searchData = new MutableLiveData<>();
     public final MutableLiveData<List<CategoryProductEntity>> recommendedData = new MutableLiveData<>();
     public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> cartCountUpdated = new MutableLiveData<>();
 
 
     public void fuzzySearch(BaseFragment context, String key) {
@@ -148,7 +149,7 @@ public class SearchViewModel extends BaseViewModel {
     }
 
     private void refreshCartItemsTagCount(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
-        if (isRecommended || !AccountHelper.getInstance().isLogin()) {
+        if (!AccountHelper.getInstance().isLogin()) {
             if (isRecommended) {
                 recommendedData.setValue(list);
             } else {
@@ -186,16 +187,69 @@ public class SearchViewModel extends BaseViewModel {
                                 entity.quantityInCart = cartCountMap.get(key);
                             }
                         }
-                        searchData.setValue(list);
+                        if (isRecommended) {
+                            recommendedData.setValue(list);
+                        } else {
+                            searchData.setValue(list);
+                        }
                         return;
                     }
-                    searchData.setValue(list);
+                    if (isRecommended) {
+                        recommendedData.setValue(list);
+                    } else {
+                        searchData.setValue(list);
+                    }
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     if (isLoading) {
                         hideLoading();
                     }
-                    searchData.setValue(list);
+                    if (isRecommended) {
+                        recommendedData.setValue(list);
+                    } else {
+                        searchData.setValue(list);
+                    }
+                });
+    }
+
+    public void refreshCartItemsTagCount(BaseFragment context, List<CategoryProductEntity> list) {
+        if (!AccountHelper.getInstance().isLogin()) {
+            return;
+        }
+        StringBuilder ids = new StringBuilder();
+        for (int i = 0, len = list.size(); i < len; i++) {
+            CategoryProductEntity entity = list.get(i);
+            if (entity.mpId == null) {
+                continue;
+            }
+            if (i != 0) {
+                ids.append(",");
+            }
+            ids.append(entity.mpId);
+        }
+        String storePositions = ShareInfo.getInstance().getPositioner();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getCartDetail(1, 1, storePositions, ids.toString())
+                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    Map<String, Integer> cartCountMap = result.getData();
+                    if (result.isSuccess() && !cartCountMap.isEmpty()) {
+                        for (CategoryProductEntity entity : list) {
+                            if (entity.mpId == null) {
+                                continue;
+                            }
+                            String key = entity.mpId.toString();
+                            if (cartCountMap.containsKey(key)) {
+                                entity.quantityInCart = cartCountMap.get(key);
+                            }
+                        }
+                        cartCountUpdated.setValue(true);
+                    }
+                }, throwable -> {
+                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                 });
     }
 
