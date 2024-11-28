@@ -26,13 +26,10 @@ import java.util.Objects;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
 import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.utils.JsonHelper;
-import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
 public class CategoryFragment extends BaseFragment {
@@ -106,63 +103,59 @@ public class CategoryFragment extends BaseFragment {
 
         // 急速達
         binding.btnVeryFastAccess.setOnClickListener(v -> {
-            String positioner = ShareInfo.getInstance().getPositioner();
-            Log.d(CategoryFragment.class.getName(), "full positioner:" + positioner);
-            if (StringUtil.isEmpty(positioner)) {
-                //TODO 异常处理
-                ToastUtil.alertCenter(requireContext(), "当前位置不在配送范围");
-                return;
+
+            binding.filterView.clear();
+
+            //极速达
+            if (params.getDeliveryCode() != 1) {
+                params.setDeliveryCode(1);
+            } else {
+                params.setDeliveryCode(0);
             }
-
-            final String result = getPositioner(positioner, binding.btnVeryFastAccess.isChecked() ? 1 : 0);
-            Log.d(CategoryFragment.class.getName(), "get products with positioner:" + result);
-
-            params.setPositioner(result);
             params.firstPage();
             getProducts();
+
         });
 
         //銷量
         binding.btnSalesVolume.setOnClickListener(v -> {
-            if (binding.btnSalesVolume.isChecked()) {
-                binding.tvPrice.setChecked(false);
 
+            binding.filterView.clear();
+            //销量
+            if (params.getField() == null) {
+                params.setSortBy(SortType.ASC);
+                params.setField(FieldType.SALE_NUM);
+            } else if (params.getField().equals(FieldType.SALE_NUM)) {
+                params.setField(FieldType.PRICE);
+                params.setSortBy(SortType.DEFAULT);
+            } else {
+                params.setSortBy(SortType.ASC);
                 params.setField(FieldType.SALE_NUM);
             }
-
             params.firstPage();
             getProducts();
+
+
         });
 
         binding.btnPrice.setOnClickListener(v -> {
             binding.cbPrice.setChecked(true);
-            CategoryPopup.showPriceSort(requireContext(), binding.llSort, (type, low, high) -> {
-                binding.cbPrice.setChecked(false);
-
-                if (type != SortType.DEFAULT || low != 0 || high != 0) {
-                    binding.tvPrice.setChecked(true);
-                    binding.btnSalesVolume.setChecked(false);
-                    params.setSortBy(type);
-                    params.setField(FieldType.PRICE);
-                } else {
-                    binding.tvPrice.setChecked(false);
-                }
-
+            binding.filterView.showPriceView((type, low, high) -> {
                 if (low != 0 || high != 0) {
                     params.setPriceRange(low + "," + high);
                 }
-
                 params.firstPage();
+                params.setSortBy(type);
+                params.setField(FieldType.PRICE);
                 getProducts();
             });
         });
 
         binding.btnFilter.setOnClickListener(v -> {
-            //筛选
             if (filterList.isEmpty()) {
                 return;
             }
-            CategoryPopup.showFilter(requireContext(), binding.llSort, filterList, (item, position) -> {
+            binding.filterView.showFilterView(filterList, (item, position) -> {
                 for (int i = 0; i < filterList.size(); i++) {
                     if (position > 0) {
                         filterList.get(i).isSelected = i == position;
@@ -170,10 +163,11 @@ public class CategoryFragment extends BaseFragment {
                         filterList.get(i).isSelected = false;
                     }
                 }
-                if (item != null) {
-                    params.setDeliveryCode(item.deliveryCode);
-                } else {
+                params.firstPage();
+                if (position == -1) {
                     params.setDeliveryCode(0);
+                } else {
+                    params.setDeliveryCode(filterList.get(position).deliveryCode);
                 }
                 getProducts();
             });

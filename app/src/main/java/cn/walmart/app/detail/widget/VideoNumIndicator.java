@@ -15,6 +15,10 @@ import androidx.annotation.NonNull;
 import com.youth.banner.indicator.BaseIndicator;
 import com.youth.banner.util.BannerUtils;
 
+import java.util.ArrayList;
+
+import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
+
 public class VideoNumIndicator extends BaseIndicator {
 
     private int indicatorWidth;
@@ -35,16 +39,14 @@ public class VideoNumIndicator extends BaseIndicator {
     private final Path combinedBackgroundPath = new Path();
     private final RectF whiteBackgroundRect = new RectF();
 
-    private int videoPosition;
+    private ArrayList<GoodsBannerBean> list;
 
-    public VideoNumIndicator(Context context, int videoPosition) {
+    public VideoNumIndicator(Context context) {
         this(context, null);
-        this.videoPosition = videoPosition;
     }
 
     public VideoNumIndicator(Context context, AttributeSet attrs) {
         this(context, attrs, 0);
-        this.videoPosition = 0;
     }
 
     public VideoNumIndicator(Context context, AttributeSet attrs, int defStyleAttr) {
@@ -117,7 +119,7 @@ public class VideoNumIndicator extends BaseIndicator {
         canvas.drawPath(combinedBackgroundPath, mPaint);
 
         int padding = innerPadding;
-        boolean isVideoPosition = config.getCurrentPosition() == videoPosition;
+        boolean isVideoPosition = getVideoPosition(config.getCurrentPosition());
 
         if (isVideoPosition) {
             whiteBackgroundRect.set(padding, padding, videoIndicatorWidth - padding, videoIndicatorHeight - padding);
@@ -144,4 +146,14 @@ public class VideoNumIndicator extends BaseIndicator {
         float textOffset = (textHeight / 2) - paint.descent();
         canvas.drawText(text, centerX, centerY + textOffset, paint);
     }
+
+    private boolean getVideoPosition(int position) {
+        if (list == null || list.isEmpty()) return false;
+        return list.get(position).type == 7;
+    }
+
+    public void setList(ArrayList<GoodsBannerBean> list) {
+        this.list = list;
+    }
+
 }

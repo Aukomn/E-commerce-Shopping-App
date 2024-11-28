@@ -245,7 +245,14 @@ public class CategoryProductReq {
 //        String positioner = ShareInfo.getInstance().getPositioner();
 //        String storeId = ShareInfo.getInstance().getConfirmShopInfo().id;
 //        positioner = positioner + "-" + deliveryCode;
-        if (!TextUtils.isEmpty(positioner)) {
+        List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();
+        if (stores != null && !stores.isEmpty()) {
+            //替换deliverCode方式
+//            positioner = replaceDeliverCode(positioner, deliveryCode);
+            //筛选deliverCode方式
+//            positioner = searchDeliverCode(positioner, deliveryCode);
+            //筛选deliverCode方式
+            positioner = searchDeliverCode(stores, deliveryCode);
             params.put("positioner", positioner);
         } else { //test
             params.put("positioner", ShareInfo.getInstance().getPositioner());

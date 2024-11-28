@@ -312,7 +312,6 @@
             android:id="@+id/group_safe"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:visibility="gone"
             app:constraint_referenced_ids="tv_goods_safe_title,tv_goods_safe_tips" />
 
         <androidx.constraintlayout.widget.Group

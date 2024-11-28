@@ -59,16 +59,16 @@ public class ModuleProduct {
             banner.addBannerLifecycleObserver(activity);
             banner.setAdapter(new BannerMultipleTypesAdapter(activity, list));
             boolean hasVideo = false;
-            int videoPosition = 0;
             for (int i = 0; i < list.size(); i++) {
                 if (list.get(i).type == 7) {
                     hasVideo = true;
-                    videoPosition = i;
                     break;
                 }
             }
             if (hasVideo) {
-                banner.setIndicator(new VideoNumIndicator(activity, videoPosition));
+                VideoNumIndicator videoNumIndicator = new VideoNumIndicator(activity);
+                videoNumIndicator.setList(viewModel.bannerList.getValue());
+                banner.setIndicator(videoNumIndicator);
                 banner.setOnBannerListener((data, position) -> {
                     if (position != 0) {
                         ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
@@ -91,15 +91,16 @@ public class ModuleProduct {
             binding.tvGoodsUnit.setVisibility(it.unit == null ? View.GONE : View.VISIBLE);
             binding.groupSafe.setVisibility(it.returnPolicy != null ? View.VISIBLE : View.GONE);
             if (it.returnPolicy != null) {
-                if (it.returnPolicy == 0) {
-                    binding.tvGoodsSafeTips.setText("不支持7天无理由退货");
-                } else if (it.returnPolicy == 1) {
+                if (it.returnPolicy == 1) {
                     binding.tvGoodsSafeTips.setText("支持7天无理由退货");
+                } else if (it.returnPolicy == 0) {
+                    binding.tvGoodsSafeTips.setText("不支持7天无理由退货");
                 } else {
                     binding.groupSafe.setVisibility(View.GONE);
                 }
+            } else {
+                binding.groupSafe.setVisibility(View.GONE);
             }
-
         });
         viewModel.productVO.observe(activity, it -> {
             binding.tvGoodsLinePrice.setVisibility(View.VISIBLE);
