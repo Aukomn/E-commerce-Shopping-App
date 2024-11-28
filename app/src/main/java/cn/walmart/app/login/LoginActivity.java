@@ -279,8 +279,6 @@ public class LoginActivity extends HyperBaseActivity {
         }
     }
 
-<<<<<<< Updated upstream
-=======
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void displayPrivacyAction(int event) {
         switch (event) {
@@ -302,7 +300,6 @@ public class LoginActivity extends HyperBaseActivity {
         }
     }
 
->>>>>>> Stashed changes
     private Observable<Long> createSmsCodeDisposable() {
         return Observable.interval(0, 1, TimeUnit.SECONDS)
                 .take(60)
