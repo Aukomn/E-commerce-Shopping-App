@@ -86,6 +86,7 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimeUtils;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetsSkipHelper;
+import cn.walmart.app.widget.CenteredImageSpan;
 import cn.walmart.app.widget.drawable.CornerBorderDrawable;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
@@ -760,9 +761,11 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                                 .into(new CustomTarget<Bitmap>() {
                                                     @Override
                                                     public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
-                                                        ImageSpan imageSpan = new ImageSpan(mContext, resource);
+                                                        BitmapDrawable drawable = new BitmapDrawable(mContext.getResources(), resource);
+                                                        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+                                                        CenteredImageSpan centeredImageSpan = new CenteredImageSpan(drawable);
                                                         spannableString1.append(" ");  // 添加一个空格占位，便于图片显示位置调整
-                                                        spannableString1.setSpan(imageSpan, spannableString1.length() - 1, spannableString1.length(), 0);
+                                                        spannableString1.setSpan(centeredImageSpan, spannableString1.length() - 1, spannableString1.length(), 0);
                                                         spannableString1.append(item.getMpName());
                                                         tv_recommend_goods_description.setText(spannableString1);
                                                     }
