@@ -756,12 +756,12 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(result -> {
                         //判断是否选择了默认地址
-                        if (cb_item_choice.isChecked()) {
-                            setDefaultSelectAddress(mAddressInfo.receiverId + "", mAddressInfo, true);
-                        } else {
+//                        if (cb_item_choice.isChecked()) {
+//                            setDefaultSelectAddress(mAddressInfo.receiverId + "", mAddressInfo, true);
+//                        } else {
                             hideLoading();
                             popResult(mAddressInfo);
-                        }
+//                        }
                     }, throwable -> {
                         hideLoading();
 
@@ -853,12 +853,12 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                     //判断是否选择了默认地址
                     info.receiverId = result != null ? result.getData() : 0;
 
-                    if (cb_item_choice.isChecked()) {
-                        setDefaultSelectAddress(info.receiverId + "", info, false);
-                    } else {
+//                    if (cb_item_choice.isChecked()) {
+//                        setDefaultSelectAddress(info.receiverId + "", info, false);
+//                    } else {
                         hideLoading();
                         setAddressLocation(info);
-                    }
+//                    }
                 }, throwable -> {
                     hideLoading();
                     Timber.e(throwable, throwable.getMessage());
