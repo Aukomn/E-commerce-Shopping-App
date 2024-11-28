@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#fff3f5f6"
+    android:orientation="vertical"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout
+        android:background="#fff3f5f6"
+        android:id="@+id/ly_title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal">
+        <ImageView
+            android:id="@+id/iv_goback"
+            android:layout_width="@dimen/dp_40"
+            android:layout_height="@dimen/dp_48"
+            android:layout_alignParentLeft="true"
+            android:scaleType="centerInside"
+            android:src="@mipmap/back_icon"
+            app:tint="@color/main_tv_color" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="修改头像"
+            android:textSize="@dimen/sp_18"
+            android:textColor="#111314"
+            android:paddingTop="@dimen/dp_10"
+            android:paddingBottom="@dimen/dp_10"
+            android:gravity="center"/>
+
+    </RelativeLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="@dimen/dp_20"
+        android:layout_marginHorizontal="28dp">
+
+        <RelativeLayout
+            android:layout_gravity="center_horizontal"
+            android:layout_width="@dimen/dp_80"
+            android:layout_height="@dimen/dp_80"
+            android:id="@+id/default_avatar"
+            android:background="@drawable/shape_user_head_doing">
+            <ImageView
+                android:src="@mipmap/default_avatar_icon"
+                android:layout_width="@dimen/dp_80"
+                android:layout_height="@dimen/dp_80"/>
+            <RelativeLayout
+                android:id="@+id/default_edit_ava"
+                android:background="@drawable/bg_use_head_choice_doing"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentRight="true"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/iv_default_choice_head_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:visibility="gone"
+                    android:src="@mipmap/user_head_picture_choice" />
+            </RelativeLayout>
+
+        </RelativeLayout>
+        <RelativeLayout
+            android:id="@+id/boy_rl_ava"
+            android:layout_gravity="center_horizontal"
+            android:layout_width="@dimen/dp_80"
+            android:layout_height="@dimen/dp_80"
+            android:layout_marginHorizontal="35dp"
+            android:background="@drawable/shape_user_head_doing">
+            <ImageView
+                android:src="@mipmap/default_avatar_icon"
+                android:id="@+id/boy_avatar"
+                android:layout_width="@dimen/dp_80"
+                android:layout_height="@dimen/dp_80"/>
+            <RelativeLayout
+                android:background="@drawable/bg_use_head_choice_doing"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentRight="true"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/iv_choice_boy_head_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:visibility="gone"
+                    android:src="@mipmap/user_head_picture_choice" />
+            </RelativeLayout>
+
+        </RelativeLayout>
+        <RelativeLayout
+            android:id="@+id/girl_rl_ava"
+            android:layout_gravity="center_horizontal"
+            android:layout_width="@dimen/dp_80"
+            android:layout_height="@dimen/dp_80"
+            android:background="@drawable/shape_user_head_doing">
+            <ImageView
+                android:src="@mipmap/default_avatar_icon"
+                android:id="@+id/girl_avatar"
+                android:layout_width="@dimen/dp_80"
+                android:layout_height="@dimen/dp_80"/>
+            <RelativeLayout
+                android:background="@drawable/bg_use_head_choice_doing"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentRight="true"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/iv_choice_girl_head_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:visibility="gone"
+                    android:src="@mipmap/user_head_picture_choice" />
+            </RelativeLayout>
+
+        </RelativeLayout>
+    </LinearLayout>
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <TextView
+            android:id="@+id/tv_persion_picture_head_btn"
+            android:background="@drawable/shape_persion_picture_update_button"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:text="确认"
+            android:layout_marginHorizontal="@dimen/dp_16"
+            android:layout_marginBottom="@dimen/dp_16"
+            android:layout_alignParentBottom="true"
+            android:layout_gravity="bottom"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_48"/>
+    </RelativeLayout>
+</LinearLayout>
