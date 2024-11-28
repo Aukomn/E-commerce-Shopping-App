@@ -7,8 +7,8 @@
     android:layout_height="wrap_content"
     android:visibility="gone"
     android:layout_marginTop="8dp"
-    android:layout_marginLeft="@dimen/dp_12"
-    android:layout_marginRight="@dimen/dp_12"
+    android:layout_marginLeft="@dimen/dp_8"
+    android:layout_marginRight="@dimen/dp_8"
     android:background="@drawable/bg_ffffff_r12"
     android:gravity="center_vertical"
     android:orientation="vertical"
@@ -16,14 +16,16 @@
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="40dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
             android:layout_width="wrap_content"
-            android:layout_height="20dp"
+            android:layout_height="wrap_content"
             android:layout_marginLeft="12dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="6dp"
             android:text="附近地址"
             android:textColor="#ff5c6163"
             android:textSize="14sp" />
@@ -34,7 +36,8 @@
             android:layout_height="24dp"
             android:layout_alignParentRight="true"
             android:layout_marginRight="12dp"
-            android:background="@drawable/shape_r20_0787f3"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/shape_r34_0787f3"
             android:gravity="center"
             android:text="重新定位"
             android:textColor="#ff0787f3"
