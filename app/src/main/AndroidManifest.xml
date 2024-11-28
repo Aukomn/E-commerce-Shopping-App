@@ -176,7 +176,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:launchMode="singleTop"
+            android:launchMode="singleTask"
             android:screenOrientation="portrait"
             android:theme="@style/splashTheme_start"
             android:windowSoftInputMode="adjustPan|adjustResize">
