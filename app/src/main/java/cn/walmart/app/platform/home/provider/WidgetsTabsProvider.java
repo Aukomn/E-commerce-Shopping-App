@@ -105,6 +105,11 @@ import java.util.Map;
 public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
     private BaseFragment mFragment;
 
+    static final int PAGE_SIZE = 20;
+    private int mPageNum = 1;
+
+    private boolean canLoadMore;
+
     //页签里当前选择的挂件
     int tabCurrentWidgets;
 
@@ -562,7 +567,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         String positioner = ShareInfo.getInstance().getPositioner();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductHome(moduleId, positioner, 1, SysGlobal.getAreaCode(), longitude, latitude, 1, 20, 0)
+                .getProductHome(moduleId, positioner, 1, SysGlobal.getAreaCode(), longitude, latitude, mPageNum, PAGE_SIZE, 0)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -646,6 +651,10 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 //                    if (isLoading) {
 //                        mFragment.hideLoading();
 //                    }
+                    if(result == null || result.getData() == null){
+                        LogUtils.d(TAG,"getGoodsCount empty");
+                        return;
+                    }
                     Map<String, Integer> cartCountMap = result.getData();
                     // 获取值的集合的迭代器
                     for (Map.Entry<String, Integer> entry : cartCountMap.entrySet()) {
