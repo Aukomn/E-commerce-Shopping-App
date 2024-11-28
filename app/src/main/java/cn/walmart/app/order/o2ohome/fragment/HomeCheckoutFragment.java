@@ -789,8 +789,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     outStockPopup = new OutStockPopup(getContext(), this, outStockList);
                     outStockPopup.mCallBack = new OutStockPopup.CallBack() {
                         @Override
-                        public void callBack(String selectLeakGoodsCode) {
-                            tv_out_stock_tips.setText(selectLeakGoodsCode);
+                        public void callBack(String selectLeakGoodsCode, String selectLeakGoodsInfo) {
+                            tv_out_stock_tips.setText(selectLeakGoodsInfo);
+                            selectLeakGoodsString = selectLeakGoodsInfo;
                             leakGoodUpdate(selectLeakGoodsCode);
                         }
                     };
@@ -832,6 +833,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     OutStockPopup outStockPopup;
+    String selectLeakGoodsString;
 
     private void CheckStore() {
         DialogUtil.showYJGLoadingDialog(getContext());
@@ -1125,14 +1127,16 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             sessionId = walmartCheckoutBean.getSessionId();
             payGatewayList = walmartCheckoutBean.getPayGatewayList();
             String leakGoodsMapString = walmartCheckoutBean.getLeakGoodsMap();
-            if(!StringUtil.isEmpty(leakGoodsMapString)){
+            if(!StringUtil.isEmpty(leakGoodsMapString) && outStockList.size() == 0){
                 Map<String, String> leakGoodsMap = JSON.parseObject(leakGoodsMapString, Map.class);
                 // 遍历Map并将条目转换成KeyValue对象添加到List中
                 for (Map.Entry<String, String> entry : leakGoodsMap.entrySet()) {
                     outStockList.add(new OutStockBean(entry.getKey(), entry.getValue()));
                 }
                 if(outStockList != null && outStockList.size() > 0){
-                    tv_out_stock_tips.setText(outStockList.get(0).getLeakGoodInfo());
+                    if(StringUtil.isEmpty(selectLeakGoodsString)){
+                        tv_out_stock_tips.setText(outStockList.get(0).getLeakGoodInfo());
+                    }
                 }
             }
             double packageAmount = walmartCheckoutBean.getPackageAmount();
