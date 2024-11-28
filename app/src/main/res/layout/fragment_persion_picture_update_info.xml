@@ -35,7 +35,8 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:layout_marginTop="@dimen/dp_20"
-        android:layout_marginHorizontal="28dp">
+        android:layout_marginLeft="28dp"
+        android:layout_marginRight="10dp">
 
         <RelativeLayout
             android:layout_gravity="center_horizontal"
