@@ -1455,7 +1455,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 } else if ("img-map".equals(widgets_type)) {//热区图组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
                 } else if ("showcase".equals(widgets_type)) {//橱窗组件
-                    //multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
+                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
                 } else if ("goods-recommend".equals(widgets_type)) {//商品推荐组件
 
                 } else if ("coupon".equals(widgets_type)) {//优惠券组件

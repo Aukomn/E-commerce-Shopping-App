@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="#fff3f5f6"
+    android:background="#ffffff"
     android:orientation="vertical"
     android:layout_height="match_parent">
     <RelativeLayout
@@ -33,6 +34,7 @@
     </RelativeLayout>
     <TextView
         android:id="@+id/logout"
+        android:layout_above="@id/ly_title_bar"
         android:background="@drawable/shape_34dp_logout"
         android:textStyle="bold"
         android:textColor="@color/main_tv_color"
@@ -45,15 +47,13 @@
         android:layout_gravity="bottom"
         android:layout_width="match_parent"
         android:layout_height="48dp"/>
-    <ScrollView
-        android:layout_marginBottom="@dimen/dp_64"
-        android:layout_above="@+id/logout"
-        android:layout_below="@+id/ly_title_bar"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
+
         <LinearLayout
+            android:layout_above="@id/logout"
+            android:layout_below="@id/ly_title_bar"
             android:orientation="vertical"
             android:layout_width="match_parent"
+
             android:layout_height="wrap_content">
             <TextView
                 android:textColor="@color/main_tv_color"
@@ -65,49 +65,18 @@
                 android:text="将 157****6932 所绑定的账号注销"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
-            <TextView
-                android:textColor="@color/main_tv_color"
-                android:textSize="14sp"
-                android:layout_marginTop="@dimen/dp_12"
-                android:layout_marginHorizontal="@dimen/dp_16"
-                android:text="注意须知"
-                android:textStyle="bold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-            <TextView
+
+            <WebView
                 android:textColor="@color/main_tv_color"
                 android:textSize="13sp"
+                android:id="@+id/content"
                 android:layout_marginTop="@dimen/dp_8"
                 android:layout_marginHorizontal="@dimen/dp_16"
                 android:text="1、您也可以通过“沃尔玛客服热线”与沃尔玛中国官方平台取得联系，并请根据热线电话的提示进行相关操作。"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-            <TextView
-                android:textColor="@color/main_tv_color"
-                android:textSize="13sp"
-                android:layout_marginTop="@dimen/dp_8"
-                android:layout_marginHorizontal="@dimen/dp_16"
-                android:text="2、个人隐私信息为了维护您和其他用户的合法利益，您应知晓并确认，您所申请注销的账号，应当不存在未了结的权利义务、或任何其他因为注销该账号会产生纠纷或争议的情况，不存在任何未完结交易，也没有任何卡券等资产或项目。
-"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-            <TextView
-                android:textColor="@color/main_tv_color"
-                android:textSize="13sp"
-                android:layout_marginTop="@dimen/dp_8"
-                android:layout_marginHorizontal="@dimen/dp_16"
-                android:text="3、您应知晓并确认，一旦注销将导致沃尔玛中国官方平台不再为您提供服务，且沃尔玛中国官方平台与您之间的相关权利义务终止（依本协议其他条款另行约定不得终止的或依其性质不能终止的除外），且您将无法使用任何沃尔玛中国官方平台的服务，同时还可能产生如下结果：账号内的任何积分或卡券（包括但不限于优惠券、兑换券、卡券余额等任何与账号关联的兑换代码、卡券）均即刻作废，账号记录、账号功能、交易记录等将无法向您提供；冻结期过后，您的账号的相关信息将被彻底删除或被进行匿名化处理（但法律法规另有规定者除外）。
-"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-            <TextView
-                android:textColor="@color/main_tv_color"
-                android:textSize="13sp"
-                android:layout_marginTop="@dimen/dp_8"
-                android:layout_marginHorizontal="@dimen/dp_16"
-                android:text="4、您特别知晓并同意：在注销账号后，如所关联的原手机号被您或任何第三方用于再次注册账号的，沃尔玛中国官方平台可对通过该原手机号再次注册的账号的部分或全部已享受的或可享受的权利、权力和权益作出限制。由此产生的任何争议、纠纷、责任等，均应由您自行承担，沃尔玛中国官方平台对此不承担任何责任，且如因此对沃尔玛中国官方平台造成任何损失或损害的，您承诺（且沃尔玛中国官方平台有权要求您）对沃尔玛中国官方平台予以充分的赔偿或补偿。"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
+                android:layout_width="match_parent"
+                android:layout_marginBottom="20dp"
+                android:layout_height="match_parent"
+                tools:ignore="WebViewLayout" />
+
         </LinearLayout>
-    </ScrollView>
 </RelativeLayout>
