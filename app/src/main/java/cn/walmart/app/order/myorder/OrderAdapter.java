@@ -39,6 +39,8 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         ImageView deliveryLabel = holder.getView(R.id.iv_delivery_type);
         setDeliveryLabel(deliveryLabel, item.extField1+"");
         setOrderState(holder.getView(R.id.tv_order_state), item.orderStatus);
+        TextView tv_order_state=holder.getView(R.id.tv_order_state);
+        tv_order_state.setText(item.orderStatusStr);
         RecyclerView recyclerView = holder.getView(R.id.rv_picture);
 //        OrderImageAdapter imageAdapter = new OrderImageAdapter();
         LinearLayoutManager layoutManager = new LinearLayoutManager(mContext);
@@ -56,6 +58,14 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             tv_yujiTime.setVisibility(View.VISIBLE);
         }else {
             tv_yujiTime.setVisibility(View.GONE);
+        }
+        TextView tv_ShopNameText=holder.getView(R.id.tv_ShopNameText);
+        if(item.allItems.size()==1){
+            tv_ShopNameText.setText(""+item.allItems.get(0).productCname);
+            tv_ShopNameText.setVisibility(View.VISIBLE);
+        }else {
+            tv_ShopNameText.setVisibility(View.GONE);
+
         }
         recyclerView.setAdapter(new BaseRVAdapter(mContext,item.allItems) {
             @Override
@@ -160,6 +170,13 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         });
         //申请售后
         holder.getView(R.id.tv_shenqingshou).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onSHOrder(item,holder.getLayoutPosition());
+
+            }
+        });
+        holder.getView(R.id.btn_ShenQSH).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 onActionListener.onSHOrder(item,holder.getLayoutPosition());
@@ -325,24 +342,24 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
     private void setOrderState(TextView textView, int state) {
         switch (state) {
             case 1010: // 待支付
-                textView.setText("待付款");
+//                textView.setText("待付款");
                 textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_ed220b));
                 break;
             case 1050://待发货
-                textView.setText("待配货");
+//                textView.setText("待配货");
                 textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_0787f3));
 
                 break;
             case 1060: //待收货
-                textView.setText("待收货");
+//                textView.setText("待收货");
                 textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_0787f3));
                 break;
             case 1999://已完成
-                textView.setText("已完成");
+//                textView.setText("已完成");
                 textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_111314));
                 break;
             case 9000:
-                textView.setText("已取消");
+//                textView.setText("已取消");
                 textView.setTextColor(ContextCompat.getColor(mContext, R.color.color_111314));
                 break;
             default:

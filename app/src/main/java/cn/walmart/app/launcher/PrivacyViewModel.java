@@ -4,16 +4,19 @@ import android.annotation.SuppressLint;
 
 import androidx.lifecycle.MutableLiveData;
 
+import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
+import cn.walmart.app.base.App;
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.launcher.bean.EntryTerm;
+import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -38,6 +41,7 @@ public class PrivacyViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(entryTerms -> {
                             hideLoading();
+                            CacheUtil.savePrefs(App.getInstance(), "entry_protocol", new Gson().toJson(entryTerms));
                             termsLiveData.setValue(entryTerms);
                         },
                         throwable -> {

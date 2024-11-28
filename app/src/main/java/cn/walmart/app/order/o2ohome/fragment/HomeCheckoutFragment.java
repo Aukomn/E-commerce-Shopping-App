@@ -106,6 +106,7 @@ import cn.walmart.app.order.o2ohome.model.Ext;
 import cn.walmart.app.order.o2ohome.model.JiJiBaoBean;
 import cn.walmart.app.order.o2ohome.model.MpListBean;
 import cn.walmart.app.order.o2ohome.model.OutStockBean;
+import cn.walmart.app.order.o2ohome.model.PackingTipBean;
 import cn.walmart.app.order.o2ohome.model.PrescriptionInfoBean;
 import cn.walmart.app.order.platform.bean2.CheckoutBean;
 import cn.walmart.app.order.platform.bean2.OrderCodeBean;
@@ -325,6 +326,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     LinearLayout ll_pay_list;
     @BindView(R.id.ll_channel_list_popup)
     LinearLayout ll_channel_list_popup;
+    @BindView(R.id.ll_package_price_sub)
+    LinearLayout ll_package_price_sub;
+    @BindView(R.id.tv_package_price)
+    TextView tv_package_price;
+    @BindView(R.id.dfl_distribute_fee)
+    LinearLayout dfl_distribute_fee;
+    @BindView(R.id.tv_distribute_fee)
+    TextView tv_distribute_fee;
     private List<String> cartIds;
     private DeliveryTimeListDialog timeListDialog;
     /**
@@ -509,7 +518,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         initListener();
         //getSettlementWithCheckStore(cartIds);
 //        CheckStore();
-        getTimeoutFlag();
+        //getTimeoutFlag();
         RxJavaPlugins.setErrorHandler(Functions.emptyConsumer());
 
         multiFloorOrdersAdapter = new MultiFloorOrdersAdapter(null, this);
@@ -625,7 +634,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             R.id.rl_ziti_address_info, R.id.iv_ziti_address_arrow, R.id.tv_contact_mobile, R.id.tv_ziti_reach_time, R.id.ll_prescription,
             R.id.ll_choice_coupons, R.id.tv_commit, R.id.iv_dismiss_bubble, R.id.ly_show_bubble, R.id.tv_show_bubble,
             R.id.user_protocol, R.id.iv_rule, R.id.iv_explain, R.id.tv_buyer_reading, R.id.tv_out_stock_tips
-            , R.id.rl_pay_tip, R.id.iv_close_popup, R.id.bg_view})
+            , R.id.rl_pay_tip, R.id.iv_close_popup, R.id.bg_view, R.id.tv_distribute_fee_title, R.id.tv_package_price_title})
     public void onViewClick(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
@@ -780,8 +789,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     outStockPopup = new OutStockPopup(getContext(), this, outStockList);
                     outStockPopup.mCallBack = new OutStockPopup.CallBack() {
                         @Override
-                        public void callBack(String selectLeakGoodsCode) {
-                            tv_out_stock_tips.setText(selectLeakGoodsCode);
+                        public void callBack(String selectLeakGoodsCode, String selectLeakGoodsInfo) {
+                            tv_out_stock_tips.setText(selectLeakGoodsInfo);
+                            selectLeakGoodsString = selectLeakGoodsInfo;
                             leakGoodUpdate(selectLeakGoodsCode);
                         }
                     };
@@ -795,6 +805,19 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             case R.id.iv_close_popup:
             case R.id.bg_view:
                 ll_channel_list_popup.setVisibility(View.GONE);
+                break;
+            case R.id.tv_distribute_fee_title:
+                PackingTipBean packingTipBean = new PackingTipBean();
+                WalmartCheckoutBean.PackageFeeSummary packageFeeSummary = walmartCheckoutBean.getPackageFeeSummary();
+                if(packageFeeSummary != null){
+                    double packageAmount = walmartCheckoutBean.getPackageAmount();
+                    packingTipBean.setFee(""+packageAmount);
+                    List<String> descList = packageFeeSummary.全城配.descList;
+                    Log.v("sddsss","packageFeeSummary=="+packageFeeSummary.全城配.descList);
+                }
+
+                break;
+            case R.id.tv_package_price_title:
                 break;
         }
     }
@@ -810,6 +833,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     }
 
     OutStockPopup outStockPopup;
+    String selectLeakGoodsString;
 
     private void CheckStore() {
         DialogUtil.showYJGLoadingDialog(getContext());
@@ -1103,15 +1127,27 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             sessionId = walmartCheckoutBean.getSessionId();
             payGatewayList = walmartCheckoutBean.getPayGatewayList();
             String leakGoodsMapString = walmartCheckoutBean.getLeakGoodsMap();
-            if(!StringUtil.isEmpty(leakGoodsMapString)){
+            if(!StringUtil.isEmpty(leakGoodsMapString) && outStockList.size() == 0){
                 Map<String, String> leakGoodsMap = JSON.parseObject(leakGoodsMapString, Map.class);
                 // 遍历Map并将条目转换成KeyValue对象添加到List中
                 for (Map.Entry<String, String> entry : leakGoodsMap.entrySet()) {
                     outStockList.add(new OutStockBean(entry.getKey(), entry.getValue()));
                 }
                 if(outStockList != null && outStockList.size() > 0){
-                    tv_out_stock_tips.setText(outStockList.get(0).getLeakGoodInfo());
+                    if(StringUtil.isEmpty(selectLeakGoodsString)){
+                        tv_out_stock_tips.setText(outStockList.get(0).getLeakGoodInfo());
+                    }
                 }
+            }
+            double packageAmount = walmartCheckoutBean.getPackageAmount();
+            if(packageAmount > 0){
+                ll_package_price_sub.setVisibility(View.VISIBLE);
+                tv_package_price.setText("￥"+PriceUtils.zHuan22(packageAmount));
+            }
+            double freightAmount = walmartCheckoutBean.getFreightAmount();
+            if(freightAmount > 0){
+                dfl_distribute_fee.setVisibility(View.VISIBLE);
+                tv_distribute_fee.setText("￥"+PriceUtils.zHuan22(freightAmount));
             }
             setPaymentChannelVOList(PayGatewayInfo.getInstance().getPayGatewayListNew(payGatewayList, false, false));
             List<WalmartCheckoutBean> checkoutBeanList = new ArrayList<>();

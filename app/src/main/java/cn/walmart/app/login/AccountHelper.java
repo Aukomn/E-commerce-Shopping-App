@@ -146,6 +146,7 @@ public class AccountHelper {
                                     userInfo.setMobile(result.getData().getMobile());
                                     userInfo.setNickname(result.getData().getNickname());
                                     userInfo.setUserId(result.getData().getId() + "");
+                                    userInfo.setExtField1(result.getData().getExtField1());
                                     UserInfoBean.Data data = new UserInfoBean.Data();
                                     data.setUserInfo(userInfo);
                                     userInfoBean.setData(data);

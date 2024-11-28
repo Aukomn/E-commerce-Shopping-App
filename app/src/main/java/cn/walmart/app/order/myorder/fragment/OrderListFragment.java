@@ -53,6 +53,7 @@ import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesDetailFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyAfterSaleFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
+import cn.walmart.app.order.aftersales.fragment.ApplySaleListsFragment;
 import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragment;
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.myorder.OrderAdapter;
@@ -257,7 +258,8 @@ public class OrderListFragment extends BaseFragment {
 
             @Override
             public void onSHOrder(OrderListEntity item, int position) {
-
+                Log.v("--->OrderListFragment","onSHOrder.position="+position);
+                ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(item.orderCode));
             }
 
             @Override

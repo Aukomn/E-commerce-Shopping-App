@@ -1,5 +1,6 @@
 package cn.walmart.app.detail;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.widget.TextView;
@@ -12,7 +13,6 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.flexbox.FlexboxLayout;
 import com.gyf.immersionbar.ImmersionBar;
-import com.luck.picture.lib.decoration.RecycleViewDivider;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -24,6 +24,7 @@ import cn.walmart.app.databinding.LayoutReviewsItemBinding;
 import cn.walmart.app.detail.entity.EvaluateTag;
 import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.detail.utils.ReviewsUtil;
+import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 public class ReviewsActivity extends HyperBaseActivity {
 
@@ -64,7 +65,12 @@ public class ReviewsActivity extends HyperBaseActivity {
 
     private void initView() {
         binding.recycler.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
-        binding.recycler.addItemDecoration(new RecycleViewDivider(this, LinearLayoutManager.VERTICAL, dpToPx(), 0xffffffff));
+        binding.recycler.addItemDecoration(
+                new HorizontalDividerItemDecoration.Builder(this)
+                        .color(Color.parseColor("#ffffffff"))
+                        .size(getResources().getDimensionPixelSize(R.dimen.dp_12))
+                        .build()
+        );
         binding.recycler.setAdapter(new BaseQuickAdapter<ReviewsData, BaseViewHolder>(R.layout.layout_reviews_item, getIntentData1()) {
             @Override
             protected void convert(@NonNull BaseViewHolder baseViewHolder, ReviewsData reviewsData) {

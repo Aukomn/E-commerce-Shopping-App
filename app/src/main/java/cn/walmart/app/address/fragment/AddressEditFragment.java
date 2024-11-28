@@ -238,7 +238,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
             case R.id.et_address_title:
             case R.id.address_change: {
                 //选择地址
-                startForResult(new MapFragment(), MapFragment.TYPE_SELECT_POI);
+                startForResult(new LocationFragment(), LocationFragment.TYPE_SELECT_POI);
             }
             break;
             case R.id.delete_btn:
@@ -492,8 +492,8 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         if (data == null) {
             return;
         }
-        if (resultCode == MapFragment.TYPE_SELECT_POI) {
-            poiInfo = data.getParcelable(MapFragment.POI);
+        if (resultCode == LocationFragment.TYPE_SELECT_POI) {
+            poiInfo = data.getParcelable(LocationFragment.POI);
             if (poiInfo != null) {
                 //address_detailed.setVisibility(View.VISIBLE);
                 addressLocation.setVisibility(View.GONE);
