@@ -206,10 +206,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     @BindView(R.id.tv_add_comment)
     TextView tv_add_comment;
 
-    @BindView(R.id.tv_remarks)
-    TextView tv_remarks;
-    @BindView(R.id.ly_remarks)
-    LinearLayout ly_remarks;
+    @BindView(R.id.tv_remarkNew)
+    TextView tv_remarkNew;
+    @BindView(R.id.ly_remarkNew)
+    LinearLayout ly_remarkNew;
+
     @BindView(R.id.ll_right)
     LinearLayout ll_right;
     @BindView(R.id.ly_invoice)
@@ -2108,10 +2109,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
 
         if (TextUtils.isEmpty(ordersBean.getOrderRemarkUser())) {
-            ly_remarks.setVisibility(View.GONE);
+            ly_remarkNew.setVisibility(View.GONE);
         } else {
-            ly_remarks.setVisibility(View.VISIBLE);
-            tv_remarks.setText(ordersBean.getOrderRemarkUser());
+            ly_remarkNew.setVisibility(View.VISIBLE);
+            tv_remarkNew.setText(ordersBean.getOrderRemarkUser());
         }
 
         SpannableString span2 = StringUtil.changTVsize("￥" + ordersBean.getTotalProductAmount(), 0.83f);
