@@ -3,6 +3,8 @@ package cn.walmart.app.address.fragment;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Html;
 import android.util.Log;
 import android.view.View;
@@ -159,9 +161,13 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
         city_name = findViewById(R.id.city_name);
         mSearchBar.setTranslucentView(findViewById(R.id.translucent_view));
         mSearchBar.setFragment(this);
-        mSearchBar.setFragmentContainer((FrameLayout) findViewById(R.id.fragment_container));
-        mSearchBar.setAddressSearchHandler(info -> {
-            selectPoiInfo(info);
+        FrameLayout fragmentContainer = (FrameLayout) findViewById(R.id.fragment_container);
+        mSearchBar.setFragmentContainer(fragmentContainer);
+        mSearchBar.setAddressSearchHandler(new AddressSearchFragment.AddressSearchHandler() {
+            @Override
+            public void onSelectAddress(PoiInfo info) {
+               selectPoiInfo(info);
+            }
         });
         if (!StringUtil.isEmpty(ShareInfo.getInstance().getSelectCity())) {
             city_name.setText(ShareInfo.getInstance().getSelectCity());
@@ -367,10 +373,12 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
     }
 
     private void selectPoiInfo(PoiInfo info) {
-        final Bundle bundle = new Bundle();
-        bundle.putParcelable(POI, info);
-        setFragmentResult(TYPE_SELECT_POI, bundle);
-        pop();
+        new Handler(Looper.getMainLooper()).post(() -> {
+            Bundle bundle = new Bundle();
+            bundle.putParcelable(POI, info);
+            setFragmentResult(TYPE_SELECT_POI, bundle);
+            pop();
+        });
     }
 
 
