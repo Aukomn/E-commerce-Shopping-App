@@ -958,6 +958,12 @@ public class PlatformHomeFragment extends BaseFragment {
 //            positioner = String.join(",", deliveryTypesList);
 //        }
         String positioner = ShareInfo.getInstance().getPositioner();
+        if(!TextUtils.isEmpty(positioner)){
+                int lastIndex = positioner.lastIndexOf("-");
+                if (lastIndex != -1) {
+                    positioner=positioner.substring(0, lastIndex);
+                }
+        }
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getHomePopupADList(1, 1, 204, positioner, "3000")
