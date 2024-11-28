@@ -30,10 +30,6 @@ public class GoodsVideoActivity extends HyperBaseActivity {
         initListener();
     }
 
-    private void initListener() {
-        binding.toolbar.setNavigationOnClickListener(v -> finish());
-    }
-
     private void initIntent() {
         if (getIntentData() == null) {
             showToast("缺少 videoUrl 参数");
@@ -49,6 +45,10 @@ public class GoodsVideoActivity extends HyperBaseActivity {
         binding.player.setUp(getIntentData(), true, null);
         binding.player.getBackButton().setVisibility(View.GONE);
         binding.player.getFullscreenButton().setVisibility(View.GONE);
+    }
+
+    private void initListener() {
+        binding.toolbar.setNavigationOnClickListener(v -> finish());
     }
 
     @Override
