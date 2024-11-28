@@ -1,6 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_ffffff_r12"
+    android:paddingStart="12dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="16dp">
 
+    <ImageView
+        android:id="@+id/icon_iv"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_centerVertical="true"
+        tools:src="@drawable/icon_msg_order" />
+
+    <TextView
+        android:id="@+id/title_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="@dimen/dp_8"
+        android:layout_toEndOf="@id/icon_iv"
+        android:textColor="@color/color_111314"
+        android:textSize="@dimen/sp_14"
+        android:textStyle="bold"
+        tools:text="订单信息" />
+
+    <TextView
+        android:id="@+id/content_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/title_tv"
+        android:layout_alignStart="@id/title_tv"
+        android:layout_marginTop="@dimen/dp_4"
+        android:textColor="@color/color_5c6163"
+        android:textSize="@dimen/sp_12"
+        tools:text="您有1个订单正在配送中" />
+
+    <ImageView
+        android:id="@+id/go_iv"
+        android:layout_width="6dp"
+        android:layout_height="12dp"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:drawableEnd="@drawable/iv_arrow"
+        app:tint="@color/color_5c6163" />
+
+    <TextView
+        android:id="@+id/unread_count_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/dp_14"
+        android:layout_centerVertical="true"
+        android:layout_toStartOf="@id/go_iv"
+        android:background="@drawable/red_round_background"
+        android:gravity="center"
+        android:minWidth="@dimen/dp_14"
+        android:textColor="@color/white"
+        android:textSize="@dimen/sp_10"
+        tools:text="83+" />
 </RelativeLayout>
