@@ -254,6 +254,7 @@
     <string name="pack_up">收起</string>
     <string name="all_category">全部分类</string>
     <string name="custom_price">自定义价格</string>
+    <string name="sale_num_from_high_to_low">销量从高到低</string>
     <string name="price_from_high_to_low">价格从高到低</string>
     <string name="price_from_low_to_high">价格从低到高</string>
     <string name="default_sort">默认排序</string>
