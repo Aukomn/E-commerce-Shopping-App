@@ -198,6 +198,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
 
             @Override
             public void onPageSelected(int position) {
+                stopVideo(position);
                 binding.moduleProduct.banner.isAutoLoop(true);
                 binding.moduleProduct.banner.start();
             }
