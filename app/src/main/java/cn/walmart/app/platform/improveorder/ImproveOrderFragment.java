@@ -111,6 +111,14 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 start(CartContainerFragment.newInstance());
                 break;
             case R.id.filter_deliverType:
+                int deliverCode = params.getDeliveryCode();
+                for (FilterEntity.DeliveryDTO deliveryDTO : this.filterList) {
+                    if (deliveryDTO.deliveryCode == deliverCode) {
+                        deliveryDTO.isSelected = true;
+                    } else {
+                        deliveryDTO.isSelected = false;
+                    }
+                }
                 filterView.showImproveDeliverView(this.filterList, new CategoryPopup.ImproveDeliverCallback() {
                     @Override
                     public void callback(String name, int deliverCode) {
@@ -192,6 +200,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 filter_deliverType_name.setText(this.filterList.get(0).deliveryName);
             }
         });
+        searchViewModel.getFilter(this);
 
         getData();
     }
