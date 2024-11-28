@@ -155,7 +155,7 @@ public class MainFragment extends BaseFragment {
         //先设置默认导航栏
         mTabLayout.setTabData(getTabEntities(null));
         mTabLayout.setOnTabSelectListener(getTabSelectListener());
-        if (isNetTab){
+        if (isNetTab) {
             //默认深圳北站
             double longitude = 114.0295;
             double latitude = 22.609875;
@@ -257,6 +257,7 @@ public class MainFragment extends BaseFragment {
 
     /**
      * 设置底部导航对应fragment
+     *
      * @return
      */
     private Map<Integer, SupportFragment> getFragments() {
@@ -271,6 +272,7 @@ public class MainFragment extends BaseFragment {
 
     /**
      * 底部导航栏的监听
+     *
      * @return
      */
     private TabLayout.OnSimpleTabSelectListener getTabSelectListener() {
@@ -280,7 +282,8 @@ public class MainFragment extends BaseFragment {
                 if (position == TAB_INDEX_MEMBER_CODE) {
                     if (AccountHelper.getInstance().isLogin()) {
                         startScanBuy(AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile(),
-                                AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getId());
+                                AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
+                                AccountHelper.getInstance().getToken());
                     } else {
                         ToastUtil.alertCenter(getContext(), "请先登录");
                     }
@@ -313,14 +316,14 @@ public class MainFragment extends BaseFragment {
     /**
      * 开始扫码购
      */
-    private void startScanBuy(String mobile, String giftCardId) {
+    private void startScanBuy(String mobile, String uid, String token) {
         FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_SGO);
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng == null) {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
         engine.getNavigationChannel().setInitialRoute(
-                "/sgo/main?uid=" + giftCardId + "&mobile=" + mobile + "&token=token&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude
+                "/sgo/main?uid=" + uid + "&mobile=" + mobile + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude
         );
         engine.getDartExecutor()
                 .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("main"));
@@ -341,6 +344,7 @@ public class MainFragment extends BaseFragment {
 
     /**
      * 设置底部导航栏数据
+     *
      * @param listTab
      * @return
      */
@@ -377,7 +381,7 @@ public class MainFragment extends BaseFragment {
                 if (i == 0) {
                     bigHomeIcon = tabVO.getSelectedIconPath();
                 }
-                if (i==2/*tabVO.getText().equals("扫码购")*/) {
+                if (i == 2/*tabVO.getText().equals("扫码购")*/) {
                     scangoIcon = tabVO.getSelectedIconPath();
                 }
                 tabEntity.setTitle(tabVO.getText());
@@ -513,7 +517,7 @@ public class MainFragment extends BaseFragment {
             String positioner = ShareInfo.getInstance().getPositioner();
             if (positioner == null || positioner.isEmpty()) {
                 //positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
-                positioner= "";
+                positioner = "";
             }
             params.put("positioner", positioner);
             //params.put("positioner", "2410170000000004-1-0");
