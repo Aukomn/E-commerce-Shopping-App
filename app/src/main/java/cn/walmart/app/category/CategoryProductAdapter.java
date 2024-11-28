@@ -70,11 +70,14 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         if (item.optionTagList != null
                 && CollectionUtils.isNotEmpty(item.optionTagList.items)) {
-            holder.setGone(R.id.tv_coupon, true);
+
             CategoryProductsPriceEntity.TagItem tagItem = item.optionTagList.items.get(0);
+            String subTypeStr = String.valueOf(tagItem.subType);
+            holder.setGone(R.id.tv_ticket, subTypeStr.startsWith("35") || subTypeStr.startsWith("46"));
             holder.setText(R.id.tv_coupon, tagItem.tagName);
         } else {
             holder.setGone(R.id.tv_coupon, false);
+            holder.setGone(R.id.tv_ticket, false);
         }
 
         // 价格相关 View
