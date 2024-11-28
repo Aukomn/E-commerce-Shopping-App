@@ -19,6 +19,8 @@
     <string name="city_wide_delivery">全城配</string>
     <string name="wal_certificated">沃选购</string>
     <string name="global_purchasing">全球购</string>
+    <string name="empty_products">暂无商品</string>
+    <string name="take_high_quality_products_home">把好物带回家</string>
 
     <string name="clear_unread">清除未读</string>
     <string name="go_open">去开启</string>
