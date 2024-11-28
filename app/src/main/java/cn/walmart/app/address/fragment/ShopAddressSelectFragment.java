@@ -392,6 +392,12 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             int showItem = Math.min(addressVOList.size(), EXPAND_SIZE);
             addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
             rl_expand.setVisibility(addressVOList.size() > EXPAND_SIZE ? View.VISIBLE : View.GONE);
+            mAddressExpand = false;
+            tv_expand.setText(mAddressExpand ? "收起全部地址" : "展开更多地址");
+            Drawable drawable = getDrawable(mAddressExpand ? R.mipmap.arrow_up_dark : R.mipmap
+                    .arrow_down_dark);
+            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+            tv_expand.setCompoundDrawables(null, null, drawable, null);
         } else if (addressVOList != null && addressVOList.size() == 0) {
             addressListItemAdapter.setNewData(addressVOList);
             ll_harvest_address.setVisibility(View.GONE);
