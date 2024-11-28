@@ -259,6 +259,7 @@ import cn.walmart.app.service.shopdetails.bean.StorePayCouponBean;
 import cn.walmart.app.widget.tabBar.TabEntityBean;
 import io.reactivex.Observable;
 import okhttp3.RequestBody;
+import okhttp3.ResponseBody;
 import retrofit2.http.Body;
 import retrofit2.http.Field;
 import retrofit2.http.FieldMap;
