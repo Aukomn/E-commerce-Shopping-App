@@ -160,6 +160,7 @@
                     android:layout_width="match_parent"
                     android:paddingLeft="@dimen/dp_12"
                     android:layout_height="wrap_content"
+                    android:visibility="gone"
                     app:layout_behavior="@string/appbar_scrolling_view_behavior"
                     android:paddingTop="@dimen/dp_12"/>
                 <LinearLayout
@@ -198,6 +199,7 @@
                     android:id="@+id/reccy_SJMYDView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:visibility="gone"
                     android:layout_marginBottom="@dimen/dp_12"
                     android:paddingLeft="12dp"
                     app:layout_behavior="@string/appbar_scrolling_view_behavior"

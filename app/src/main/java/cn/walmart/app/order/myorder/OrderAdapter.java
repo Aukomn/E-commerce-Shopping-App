@@ -41,12 +41,12 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         setOrderState(holder.getView(R.id.tv_order_state), item.orderStatus);
         RecyclerView recyclerView = holder.getView(R.id.rv_picture);
 //        OrderImageAdapter imageAdapter = new OrderImageAdapter();
-//        LinearLayoutManager layoutManager = new LinearLayoutManager(mContext);
-//        layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
-//        recyclerView.setLayoutManager(layoutManager);
-        NoScrollLayoutManager layoutManager = new NoScrollLayoutManager(mContext);
+        LinearLayoutManager layoutManager = new LinearLayoutManager(mContext);
         layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
         recyclerView.setLayoutManager(layoutManager);
+//        NoScrollLayoutManager layoutManager = new NoScrollLayoutManager(mContext);
+//        layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
+//        recyclerView.setLayoutManager(layoutManager);
 //        recyclerView.setNestedScrollingEnabled(false);
 //        recyclerView.setAdapter(imageAdapter);
 //        imageAdapter.setNewData(item.allItems);
@@ -74,7 +74,6 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                     @Override
                     public void onClick(View view) {
                         onActionListener.onImageClick(holder.getLayoutPosition());
-
                     }
                 });
             }
