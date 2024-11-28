@@ -118,8 +118,6 @@ public class CategoryFragment extends BaseFragment {
             Log.d(CategoryFragment.class.getName(), "get products with positioner:" + result);
 
             params.setPositioner(result);
-            params.setField(FieldType.PRICE);
-            params.setSortBy(SortType.ASC);
             params.firstPage();
             getProducts();
         });
@@ -303,6 +301,7 @@ public class CategoryFragment extends BaseFragment {
 
     private void setProductList() {
         binding.rvProduct.setLayoutManager(new LinearLayoutManager(requireContext()));
+        productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
         binding.rvProduct.setAdapter(productAdapter);
 
         productAdapter.setOnAddShoppingListener((item, position)
@@ -312,7 +311,7 @@ public class CategoryFragment extends BaseFragment {
             // 进入商品详情
             long mpId = Objects.requireNonNull(productAdapter.getItem(i)).mpId;
 //            start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
-            GoodsDetailActivity.startActivity(getContext(),String.valueOf(mpId));
+            GoodsDetailActivity.startActivity(getContext(), String.valueOf(mpId));
         });
 
         binding.refreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
@@ -563,8 +562,9 @@ public class CategoryFragment extends BaseFragment {
 
             secondaryCategoryAdapter.setNewData(data.getChildren());
             params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
-            List<SecondaryCategoryEntity> threeCategory = secondaryCategoryAdapter.getItem(0).getChildren();
-            setThreeCategoryData(threeCategory);
+
+//            List<SecondaryCategoryEntity> threeCategory = secondaryCategoryAdapter.getItem(1).getChildren();
+//            setThreeCategoryData(threeCategory);
         });
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
@@ -573,8 +573,9 @@ public class CategoryFragment extends BaseFragment {
                     binding.llDefault.setVisibility(View.VISIBLE);
                 }
 
-            } else if(data.isEmpty()) {
+            } else if (data.isEmpty()) {
                 binding.llDefault.setVisibility(View.GONE);
+                productAdapter.setNewData(data);
 
             } else {
                 lastPage = data.size() < params.getPageSize();
