@@ -505,7 +505,6 @@ public class PlatformHomeFragment extends BaseFragment {
                 setRlNewLocationVisible();
                 getTip();
                 getWidgetsInfo(true);
-                getAdPopWidgetsInfo();
                 break;
         }
     }
@@ -599,7 +598,15 @@ public class PlatformHomeFragment extends BaseFragment {
 
         EventBus.getDefault().register(this);
 
-        getAdPopWidgetsInfo();
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+               if(isNeedShowADPop()){
+                   getAdPopWidgetsInfo();
+               }
+            }
+        },3000);
+
 
         if (AccountHelper.getInstance().isLogin()) {
             hoverWindow();
@@ -1011,18 +1018,17 @@ public class PlatformHomeFragment extends BaseFragment {
                             }
                         }
                     });
-                    String prefKey = "ad_latest_showtime";
-                    if (isNeedShowADPop(prefKey) && !homeAdPopup.isShowing()) {
+                    if (!homeAdPopup.isShowing()) {
                         homeAdPopup.showPopupWindow();
-                        PreferenceUtil.putLong(getContext(), prefKey, System.currentTimeMillis());
+                        PreferenceUtil.putLong(getContext(), PreferenceUtil.KEY_AD_LATEST_SHOW, System.currentTimeMillis());
                     }
                 }, throwable -> {
                     Timber.e(throwable.getMessage());
                 });
     }
 
-    private boolean isNeedShowADPop(String prefKey) {
-        long latestTimeStamp = PreferenceUtil.getLong(getContext(), prefKey, -1);
+    private boolean isNeedShowADPop() {
+        long latestTimeStamp = PreferenceUtil.getLong(getContext(), PreferenceUtil.KEY_AD_LATEST_SHOW, -1);
         if(latestTimeStamp>0){
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             String latestDate = sdf.format(new Date(latestTimeStamp));
