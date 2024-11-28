@@ -106,7 +106,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     private Observable<BaseReq<MerchantProductBean>> getProductDetails(String productId) {
         Map<String, Object> params = new HashMap<>();
         params.put("mpId", productId);
-        params.put("type", "1,2,3,4,5,6,7,8,9");
+        params.put("type", "1,2,3,4,5,6,7,8,9,10");
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductDetails(params)
