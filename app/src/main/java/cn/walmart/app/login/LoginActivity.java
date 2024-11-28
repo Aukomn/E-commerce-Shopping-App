@@ -48,7 +48,6 @@ import cn.walmart.app.bean.ResultCode;
 import cn.walmart.app.databinding.ActivityLoginBinding;
 import cn.walmart.app.event.AuthEvent;
 import cn.walmart.app.event.LoginSuccessEvent;
-import cn.walmart.app.event.PrivacyEvent;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
@@ -262,27 +261,6 @@ public class LoginActivity extends HyperBaseActivity {
                                 hideLoading();
                             }
                     );
-        }
-    }
-
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    public void displayPrivacyAction(int event){
-        switch (event){
-            case 1001:
-                bumpProtocolPage(1001);
-                break;
-            case 1002:
-
-                break;
-            case 1003:
-
-                break;
-            case 1004:
-
-                break;
-            case 1005:
-
-                break;
         }
     }
 
