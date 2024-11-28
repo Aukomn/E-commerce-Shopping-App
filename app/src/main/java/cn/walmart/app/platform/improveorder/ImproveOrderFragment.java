@@ -24,13 +24,17 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.category.CategoryPopup;
 import cn.walmart.app.category.CategoryProductAdapter;
+import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.FieldType;
 import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.category.SortType;
 import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
+import cn.walmart.app.platform.goods.bean.AddCartReq;
+import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.platform.search.fragment.SearchAllFragment;
 import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.helper.IGoodsCallback;
 import cn.walmart.app.platform.search.widget.FilterView;
@@ -64,13 +68,17 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     TextView filter_price_name;
     @BindView(R.id.filterView)
     FilterView filterView;
+    @BindView(R.id.tv_cart_badge)
+    TextView tv_cart_badge;
 
     private ImproveViewModel improveViewModel;
     private SearchViewModel searchViewModel;
+    private GoodsDetailsViewModel detailsViewModel;
     private CategoryProductReq params = new CategoryProductReq();
     private CategoryProductAdapter mAdapter = new CategoryProductAdapter(new ArrayList<>());
     private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
     private String promotionId;
+    private Long addItemId;
 
     @Override
     public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
@@ -80,9 +88,109 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     }
 
     @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        if (mAdapter != null && detailsViewModel != null && searchViewModel != null && mAdapter.getData() != null && !mAdapter.getData().isEmpty()) {
+            detailsViewModel.getCartCount(ImproveOrderFragment.this);
+            searchViewModel.refreshCartItemsTagCount(this, mAdapter.getData());
+        }
+    }
+
+    @Override
     public void onDestroy() {
         super.onDestroy();
 //        EventBus.getDefault().unregister(this);
+    }
+
+    @Override
+    public void onLazyInitView(@Nullable Bundle savedInstanceState) {
+        super.onLazyInitView(savedInstanceState);
+
+        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+        recyclerView.setAdapter(mAdapter);
+        refreshLayout.setEnableRefresh(false);
+        refreshLayout.setOnLoadMoreListener(this);
+
+        improveViewModel = new ViewModelProvider(this).get(ImproveViewModel.class);
+        improveViewModel.improveItemList.observe(getViewLifecycleOwner(), data -> {
+            if (params.getPageNum() == 1) {
+                mAdapter.setNewData(data);
+            } else {
+                mAdapter.addData(data);
+            }
+            searchViewModel.refreshCartItemsTagCount(this, mAdapter.getData());
+        });
+
+        searchViewModel = new ViewModelProvider(this).get(SearchViewModel.class);
+        searchViewModel.filterData.observe(getViewLifecycleOwner(), data -> {
+            this.filterList.clear();
+            this.filterList.addAll(data);
+            if (!this.filterList.isEmpty()) {
+                filter_deliverType_name.setText(this.filterList.get(0).deliveryName);
+            }
+        });
+        searchViewModel.cartCountUpdated.observe(getViewLifecycleOwner(), hasUpdate -> {
+            if (hasUpdate) {
+                mAdapter.notifyDataSetChanged();
+            }
+        });
+
+        detailsViewModel = new ViewModelProvider(this).get(GoodsDetailsViewModel.class);
+        detailsViewModel.cartCount.observe(getViewLifecycleOwner(), count -> {
+            if (count > 0) {
+                tv_cart_badge.setVisibility(View.VISIBLE);
+                if (count < 100) {
+                    tv_cart_badge.setText(String.valueOf(count));
+                } else {
+                    tv_cart_badge.setText("99+");
+                }
+                return;
+            }
+            tv_cart_badge.setVisibility(View.GONE);
+        });
+        detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
+            if (success) {
+                showToast("已加入购物车");
+                List<CategoryProductEntity> itemList = mAdapter.getData();
+                for (int i = 0, len = itemList.size(); i < len; i++) {
+                    CategoryProductEntity entity = itemList.get(i);
+                    if (entity.mpId == null) {
+                        continue;
+                    }
+                    if (addItemId.compareTo(entity.mpId) == 0) {
+                        if (entity.quantityInCart == null) {
+                            entity.quantityInCart = 1;
+                        } else {
+                            entity.quantityInCart++;
+                        }
+                        mAdapter.notifyItemChanged(i);
+                        break;
+                    }
+                }
+                detailsViewModel.getCartCount(ImproveOrderFragment.this);
+            } else {
+                showToast("操作失败，请再次尝试");
+            }
+        });
+
+        mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
+            CategoryProductEntity entity = mAdapter.getItem(i);
+            if (entity == null || entity.mpId == null) {
+                return;
+            }
+            GoodsDetailActivity.startActivity(getContext(), String.valueOf(entity.mpId));
+        });
+        mAdapter.setOnAddShoppingListener((item, position) -> {
+            addItemId = item.mpId;
+            AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
+            AddCartReq params = AddCartReq.getParams();
+            params.detail = req;
+            detailsViewModel.addCart(ImproveOrderFragment.this, params);
+        });
+
+        getData();
+        searchViewModel.getFilter(this);
+        detailsViewModel.getCartCount(this);
     }
 
     @OnClick({R.id.btn_back, R.id.goto_cart_layout, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})
@@ -156,37 +264,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 });
                 break;
         }
-    }
-
-    @Override
-    public void onLazyInitView(@Nullable Bundle savedInstanceState) {
-        super.onLazyInitView(savedInstanceState);
-
-        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
-        recyclerView.setAdapter(mAdapter);
-        refreshLayout.setEnableRefresh(false);
-        refreshLayout.setOnLoadMoreListener(this);
-
-        improveViewModel = new ViewModelProvider(this).get(ImproveViewModel.class);
-        improveViewModel.improveItemList.observe(getViewLifecycleOwner(), data -> {
-            if (params.getPageNum() == 1) {
-                mAdapter.setNewData(data);
-            } else {
-                mAdapter.addData(data);
-            }
-        });
-
-        searchViewModel = new ViewModelProvider(this).get(SearchViewModel.class);
-        searchViewModel.filterData.observe(getViewLifecycleOwner(), data -> {
-            this.filterList.clear();
-            this.filterList.addAll(data);
-            if (!this.filterList.isEmpty()) {
-                filter_deliverType_name.setText(this.filterList.get(0).deliveryName);
-            }
-        });
-        searchViewModel.getFilter(this);
-
-        getData();
     }
 
     private void getData() {
