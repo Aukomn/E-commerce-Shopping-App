@@ -1,6 +1,7 @@
 package cn.walmart.app.detail;
 
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Paint;
 import android.text.TextUtils;
 import android.view.View;
@@ -14,6 +15,7 @@ import androidx.core.widget.TextViewCompat;
 import com.bumptech.glide.Glide;
 import com.youth.banner.Banner;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
 
@@ -49,10 +51,19 @@ public class ModuleProduct {
             banner.setAdapter(new BannerMultipleTypesAdapter(activity, list));
             if (list.get(0).type == 7) {
                 banner.setIndicator(new VideoNumIndicator(activity));
+                banner.setOnBannerListener((data, position) -> {
+                    if (position != 0) {
+                        ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
+                        newList.remove(0);
+                        startToImageActivity(newList);
+                    }
+                });
             } else {
                 banner.setIndicator(new ImageNumIndicator(activity));
+                banner.setOnBannerListener((data, position) -> {
+                    startToImageActivity(viewModel.bannerList.getValue());
+                });
             }
-
         });
         viewModel.productInfoVO.observe(activity, it -> {
             binding.tvGoodsName.setText(it.chineseName);
@@ -60,7 +71,17 @@ public class ModuleProduct {
             binding.tvGoodsDesc.setVisibility(it.subtitle == null ? View.GONE : View.VISIBLE);
             binding.tvGoodsUnit.setText(it.unit == null ? "" : "/" + it.unit);
             binding.tvGoodsUnit.setVisibility(it.unit == null ? View.GONE : View.VISIBLE);
-            binding.groupSafe.setVisibility(it.returnPolicy != null && it.returnPolicy == 1 ? View.VISIBLE : View.GONE);
+            binding.groupSafe.setVisibility(it.returnPolicy != null ? View.VISIBLE : View.GONE);
+            if (it.returnPolicy != null) {
+                if (it.returnPolicy == 0) {
+                    binding.tvGoodsSafeTips.setText("不支持7天无理由退货");
+                } else if (it.returnPolicy == 1) {
+                    binding.tvGoodsSafeTips.setText("支持7天无理由退货");
+                } else {
+                    binding.groupSafe.setVisibility(View.GONE);
+                }
+            }
+
         });
         viewModel.productVO.observe(activity, it -> {
             binding.tvGoodsLinePrice.setVisibility(View.VISIBLE);
@@ -87,14 +108,14 @@ public class ModuleProduct {
                         binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f0071dc_r3));
                         break;
                     case "2":
-                        binding.tvGoodsDeliveryType.setText("半日达");
-                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f54b92a_r3));
-                        break;
-                    case "3":
                         binding.tvGoodsDeliveryType.setText("全城配");
                         TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagCityWideDelivery);
                         binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f8e360d_r3));
+                        break;
+                    case "3":
+                        binding.tvGoodsDeliveryType.setText("半日达");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f54b92a_r3));
                         break;
                     case "4":
                         binding.tvGoodsDeliveryType.setText("全球购");
@@ -179,6 +200,11 @@ public class ModuleProduct {
         });
     }
 
+    private void startToImageActivity(ArrayList<GoodsBannerBean> list) {
+        Intent intent = new Intent(activity, GoodsImageActivity.class);
+        intent.putExtra("images", list);
+        activity.startActivity(intent);
+    }
 
     private int dpToPx(Context context) {
         return (int) (12 * context.getResources().getDisplayMetrics().density + 0.5f);

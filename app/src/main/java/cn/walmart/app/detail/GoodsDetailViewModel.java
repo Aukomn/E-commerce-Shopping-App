@@ -37,7 +37,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
 
     public final MutableLiveData<Boolean> init = new MutableLiveData<>();
     public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
-    public final MutableLiveData<List<GoodsBannerBean>> bannerList = new MutableLiveData<>();
+    public final MutableLiveData<ArrayList<GoodsBannerBean>> bannerList = new MutableLiveData<>();
     public final MutableLiveData<MerchantProductBean.ProductVODTO> productVO = new MutableLiveData<>();
     public final MutableLiveData<MerchantProductBean.ProductInfoVODTO> productInfoVO = new MutableLiveData<>();
     public final MutableLiveData<List<MerchantProductBean.SuperscriptVO>> superscriptVO = new MutableLiveData<>();
@@ -250,8 +250,8 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     }
 
 
-    private List<GoodsBannerBean> mappingBanner(MerchantProductBean bean) {
-        List<GoodsBannerBean> list = new ArrayList<>();
+    private ArrayList<GoodsBannerBean> mappingBanner(MerchantProductBean bean) {
+        ArrayList<GoodsBannerBean> list = new ArrayList<>();
         if (!ObjectUtils.isEmpty(bean.merchantProdMediaList)) {
             for (int i = 0; i < bean.merchantProdMediaList.size(); i++) {
                 GoodsBannerBean bannerBean = new GoodsBannerBean();
