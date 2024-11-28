@@ -22,7 +22,7 @@
             app:tint="@color/main_tv_color" />
 
         <TextView
-            android:id="@+id/login"
+            android:id="@+id/confim_annul_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
@@ -33,7 +33,7 @@
             android:textSize="18sp" />
     </RelativeLayout>
     <TextView
-        android:id="@+id/logout"
+        android:id="@+id/confim_annul_tv"
         android:layout_above="@id/ly_title_bar"
         android:background="@drawable/shape_34dp_logout"
         android:textStyle="bold"
@@ -49,7 +49,7 @@
         android:layout_height="48dp"/>
 
         <LinearLayout
-            android:layout_above="@id/logout"
+            android:layout_above="@id/confim_annul_tv"
             android:layout_below="@id/ly_title_bar"
             android:orientation="vertical"
             android:layout_width="match_parent"

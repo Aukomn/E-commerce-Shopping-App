@@ -1396,9 +1396,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         mRefreshLy.finishRefresh();
                         totalPrice.setText(PriceTextUtil.changTVsize("0"));
                         goPay.setText("去结算(0)");
-                        CartNumberEvent cartNumberEvent = new CartNumberEvent();
-                        cartNumberEvent.setNum(0);
-                        EventBus.getDefault().post(cartNumberEvent);
+
+                        EventBus.getDefault().post(new CartNumberEvent());
 
 
                         discount_money.setText("已减¥" + "0");
@@ -1411,9 +1410,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
-                        CartNumberEvent cartNumberEvent = new CartNumberEvent();
-                        cartNumberEvent.setNum(result.getCartSummary().getTotalNum());
-                        EventBus.getDefault().post(cartNumberEvent);
+                        EventBus.getDefault().post(new CartNumberEvent());
+
 
 
 //                        ticket_rl.setVisibility(View.VISIBLE);
