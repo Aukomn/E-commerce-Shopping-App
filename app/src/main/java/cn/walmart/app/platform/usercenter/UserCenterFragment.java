@@ -6,7 +6,6 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ContentResolver;
 import android.content.res.Resources;
-import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Build;
@@ -17,7 +16,6 @@ import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -33,8 +31,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.CircleCrop;
 import com.bumptech.glide.request.RequestOptions;
-import com.bumptech.glide.request.target.SimpleTarget;
-import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.gyf.immersionbar.ImmersionBar;
@@ -48,22 +44,34 @@ import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+import com.youth.banner.Banner;
+import com.youth.banner.indicator.CircleIndicator;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
+import java.io.FileNotFoundException;
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
-import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.CouponBean;
-import cn.walmart.app.base.network.CouponData;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.coupon.bean.CouponDetailBean;
 import cn.walmart.app.coupon.fragment.GetCouponFragment;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.dialog.CornerRound;
-import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.event.PictureEntityEvent;
 import cn.walmart.app.group.fragment.PartnerHomePageFragment;
 import cn.walmart.app.group.fragment.PartnerHomePageNewFragment;
@@ -72,13 +80,12 @@ import cn.walmart.app.login.bean.MemberCashCouponBean;
 import cn.walmart.app.login.bean.MemberInfoBean;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.messagecenter.activity.CustomerServiceActivity;
-import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
+import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesListFragment;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.platform.about.dialog.ServiceDialog;
 import cn.walmart.app.platform.about.fragment.AboutFragment;
 import cn.walmart.app.platform.about.fragment.PersonalInfoFragment;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.usercenter.adapters.RecommendationItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserCeneterServiceNavItemAdapter;
 import cn.walmart.app.platform.usercenter.bean.BuyCouponBean;
@@ -100,31 +107,11 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetJumpHelper;
 import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.YJGEmptyView;
-import com.youth.banner.Banner;
-import com.youth.banner.indicator.CircleIndicator;
-
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
-
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -339,7 +326,7 @@ public class UserCenterFragment extends BaseFragment {
             try {
                 final String headPicUrl = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.headPicUrl", "");
 //                Glide.with(_mActivity).load(headPicUrl).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);//暂时不用远端太丑的图片该功能暂时注释
-                 Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);
+                Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }
@@ -359,7 +346,7 @@ public class UserCenterFragment extends BaseFragment {
         }
     }
 
-    private String getMipmapToUri(int resId){
+    private String getMipmapToUri(int resId) {
         Resources r = getResources();
         Uri uri = Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE + "://"
                 + r.getResourcePackageName(resId) + "/"
@@ -367,6 +354,7 @@ public class UserCenterFragment extends BaseFragment {
                 + r.getResourceEntryName(resId));
         return uri.toString();
     }
+
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
@@ -758,7 +746,7 @@ public class UserCenterFragment extends BaseFragment {
 //        rv_buy_coupon.setAdapter(couponItemAdapter);
     }*/
 
-    private void bindBuyCouponAction(List<BuyCouponBean.Data> data){
+    private void bindBuyCouponAction(List<BuyCouponBean.Data> data) {
         data = new ArrayList<>();
         BuyCouponBean.Data data1 = new BuyCouponBean.Data();
         data1.setActivityCode("1元");
@@ -773,7 +761,7 @@ public class UserCenterFragment extends BaseFragment {
         couponListAdapter.setOnItemChildClickListener((adapter, view, position) -> {
             switch (view.getId()) {
                 case R.id.ll_coupon_item:
-                    Toast.makeText(getContext(),"暂时未开放",Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), "暂时未开放", Toast.LENGTH_SHORT).show();
                     break;
             }
         });
@@ -793,35 +781,35 @@ public class UserCenterFragment extends BaseFragment {
         mPaymentPopup.showPopupWindow();
     }
 
-  /*  class CouponItemAdapter extends BaseQuickAdapter<BuyCouponBean.Data, BaseViewHolderExt> {
-        public CouponItemAdapter(@Nullable ArrayList<BuyCouponBean.Data> data) {
-            super(R.layout.user_center_buy_coupon_item_center, data);
-        }
+    /*  class CouponItemAdapter extends BaseQuickAdapter<BuyCouponBean.Data, BaseViewHolderExt> {
+          public CouponItemAdapter(@Nullable ArrayList<BuyCouponBean.Data> data) {
+              super(R.layout.user_center_buy_coupon_item_center, data);
+          }
 
-        @Override
-        protected void convert(@NonNull BaseViewHolderExt helper, BuyCouponBean.Data item) {
+          @Override
+          protected void convert(@NonNull BaseViewHolderExt helper, BuyCouponBean.Data item) {
 
-            int screenWidth = ScreenUtils.getScreenWidth();
-            int itemWidth = screenWidth / 2 - ScreenUtils.dp2px(28);
-            ImageView imageView = helper.getView(R.id.iv_coupon_picture);
-            Glide.with(UserCenterFragment.this).asBitmap().load(item.getActivityImg()).into(new SimpleTarget<Bitmap>() {
-                @Override
-                public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                    LinearLayout ll_buy_coupon_item_item = helper.getView(R.id.ll_buy_coupon_item_item);
-                    if (ll_buy_coupon_item_item != null) {
-                        ViewGroup.LayoutParams params = ll_buy_coupon_item_item.getLayoutParams();
-                        params.width = itemWidth;
-                        ll_buy_coupon_item_item.setLayoutParams(params);
-                        imageView.setImageBitmap(resource);
-                    }
-                }
-            });
+              int screenWidth = ScreenUtils.getScreenWidth();
+              int itemWidth = screenWidth / 2 - ScreenUtils.dp2px(28);
+              ImageView imageView = helper.getView(R.id.iv_coupon_picture);
+              Glide.with(UserCenterFragment.this).asBitmap().load(item.getActivityImg()).into(new SimpleTarget<Bitmap>() {
+                  @Override
+                  public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+                      LinearLayout ll_buy_coupon_item_item = helper.getView(R.id.ll_buy_coupon_item_item);
+                      if (ll_buy_coupon_item_item != null) {
+                          ViewGroup.LayoutParams params = ll_buy_coupon_item_item.getLayoutParams();
+                          params.width = itemWidth;
+                          ll_buy_coupon_item_item.setLayoutParams(params);
+                          imageView.setImageBitmap(resource);
+                      }
+                  }
+              });
 
-            helper.setText(R.id.tv_price, getPrice2("¥" + PriceUtils.zHuan22(item.getThreshold())))
-                    .addOnClickListener(R.id.tv_buy_coupon);
-        }
-    }
-*/
+              helper.setText(R.id.tv_price, getPrice2("¥" + PriceUtils.zHuan22(item.getThreshold())))
+                      .addOnClickListener(R.id.tv_buy_coupon);
+          }
+      }
+  */
     private SpannableString getPrice2(String price) {
         SpannableString spanColor = new SpannableString(price);
         if (price.contains(".")) {
@@ -1062,7 +1050,7 @@ public class UserCenterFragment extends BaseFragment {
      */
     private void startMessageIfLogin() {
         AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-            ((SupportFragment) getParentFragment()).start(new MessageCenterFragment());
+            ((SupportFragment) getParentFragment()).start(new MsgCentreFragment());
         });
     }
 
@@ -1394,9 +1382,10 @@ public class UserCenterFragment extends BaseFragment {
         super.onDestroy();
         EventBus.getDefault().unregister(this);
     }
+
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPayEvent(PictureEntityEvent event) throws FileNotFoundException {
-        switch (event.getType()){
+        switch (event.getType()) {
             case 1:
                 Glide.with(_mActivity).load(event.getPictureUrl()).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);
                 mAvatarIV2.setImageBitmap(BitmapFactory.decodeStream(this.getContext().getContentResolver().openInputStream(event.getPictureUrl())));

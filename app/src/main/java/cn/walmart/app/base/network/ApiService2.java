@@ -78,6 +78,8 @@ import cn.walmart.app.login.bean.WXLoginResultBean;
 import cn.walmart.app.mall.MallVO;
 import cn.walmart.app.messagecenter.bean.MessageListBean;
 import cn.walmart.app.messagecenter.bean.MessageNotifyBean;
+import cn.walmart.app.messagecenter.model.entity.MsgPage;
+import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
@@ -269,6 +271,7 @@ import retrofit2.http.PartMap;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 import retrofit2.http.QueryMap;
+import retrofit2.http.QueryName;
 import retrofit2.http.Url;
 
 /**
@@ -2893,4 +2896,22 @@ public interface ApiService2 {
     @GET("/hermes-web/frontapi/mycoupon/list")
     Observable<ResultCode<List<MyCouponItemBean>>> getMycouponList(@Query("page") int page, @Query("limit") int limit, @Query("couponScope") String couponScope);
 
+    /**
+     * 获取消息未读接口
+     */
+    @GET("/social-web/frontapi/mynewscenter/msg/summary/get")
+    Observable<BaseReq<List<UnreadMsg>>> getUnreadMsgList(@QueryName int status, @QueryName int reType);
+
+    /**
+     * 获取消息列表
+     */
+    @GET("/social-web/frontapi/mynewscenter/msg/info/list")
+    Observable<BaseReq<MsgPage>> getMsgPage(@QueryName int pageNo, @QueryName int pageSize,
+                                            @QueryName int messageType, @QueryName boolean isUpdate);
+
+    /**
+     * 全部消息已读-清除未读消息
+     */
+    @GET("/social-web/frontapi/mynewscenter/msg/status/update")
+    Observable<BaseReq<Object>> clearAllMsg();
 }

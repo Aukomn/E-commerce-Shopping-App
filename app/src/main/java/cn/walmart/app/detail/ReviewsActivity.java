@@ -63,8 +63,8 @@ public class ReviewsActivity extends HyperBaseActivity {
 
 
     private void initView() {
-        binding.recycler.setLayoutManager(new LinearLayoutManager(this));
-        binding.recycler.addItemDecoration(new RecycleViewDivider(this, LinearLayoutManager.HORIZONTAL, dpToPx(), 0xffffffff));
+        binding.recycler.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
+        binding.recycler.addItemDecoration(new RecycleViewDivider(this, LinearLayoutManager.VERTICAL, dpToPx(), 0xffffffff));
         binding.recycler.setAdapter(new BaseQuickAdapter<ReviewsData, BaseViewHolder>(R.layout.layout_reviews_item, getIntentData1()) {
             @Override
             protected void convert(@NonNull BaseViewHolder baseViewHolder, ReviewsData reviewsData) {
