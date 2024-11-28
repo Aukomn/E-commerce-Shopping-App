@@ -5,13 +5,13 @@
     android:id="@+id/ll_nearby_addresses"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:visibility="gone"
-    android:layout_marginTop="8dp"
     android:layout_marginLeft="@dimen/dp_8"
+    android:layout_marginTop="8dp"
     android:layout_marginRight="@dimen/dp_8"
     android:background="@drawable/bg_ffffff_r12"
-    android:gravity="center_vertical"
     android:orientation="vertical"
+    android:paddingBottom="8dp"
+    android:visibility="gone"
     tools:visibility="visible">
 
     <RelativeLayout
@@ -35,8 +35,8 @@
             android:layout_width="72dp"
             android:layout_height="24dp"
             android:layout_alignParentRight="true"
-            android:layout_marginRight="12dp"
             android:layout_marginTop="12dp"
+            android:layout_marginRight="12dp"
             android:background="@drawable/shape_r34_0787f3"
             android:gravity="center"
             android:text="重新定位"

@@ -1,0 +1,104 @@
+package cn.walmart.app.order.o2ohome.adapter;
+
+import android.annotation.SuppressLint;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.widget.LinearLayoutCompat;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
+import com.luck.picture.lib.entity.LocalMedia;
+
+
+import java.util.ArrayList;
+
+import cn.walmart.app.R;
+import cn.walmart.app.utils.GlideUtils;
+
+public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.SelectPicHolder> {
+    ArrayList<LocalMedia> localMedialist =new ArrayList<LocalMedia>();
+    public void setList(ArrayList<LocalMedia> localMedialist){
+        this.localMedialist=localMedialist;
+        notifyDataSetChanged();
+    }
+    @NonNull
+    @Override
+    public SelectPicHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        return new SelectPicHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_selectpic,parent,false));
+    }
+    OnItemClick  monItemClick;
+    public void setOnItem(OnItemClick onItemClick){
+        this.monItemClick=onItemClick;
+    }
+    @Override
+    public void onBindViewHolder(@NonNull SelectPicHolder holder, @SuppressLint("RecyclerView") int position) {
+          try {
+              LocalMedia localMedia = localMedialist.get(position);
+
+              if(TextUtils.isEmpty(localMedia.getPath())){
+                 holder.ctl_iv.setVisibility(View.GONE);
+                 holder.ly_def.setVisibility(View.VISIBLE);
+              }else {
+                  holder.ctl_iv.setVisibility(View.VISIBLE);
+                  holder.ly_def.setVisibility(View.GONE);
+                  Glide.with(holder.itemView.getContext()).load(localMedia.getPath()).apply(GlideUtils.circleCrop(8)).into(holder.iv);
+              }
+
+              holder.itemView.setOnClickListener(new View.OnClickListener() {
+                  @Override
+                  public void onClick(View view) {
+                      monItemClick.Click(position);
+                  }
+              });
+              holder.iv_delete.setOnClickListener(new View.OnClickListener() {
+                  @Override
+                  public void onClick(View view) {
+                      monItemClick.delete(position);
+                  }
+              });
+              if(position==0){
+                  holder.tv_num.setText("0/6");
+              }else {
+                  holder.tv_num.setText((position)+"/6");
+              }
+
+          }catch (Exception e){
+              e.printStackTrace();
+
+          }
+    }
+
+    @Override
+    public int getItemCount() {
+        return localMedialist.size();
+    }
+
+    class SelectPicHolder extends RecyclerView.ViewHolder{
+        ImageView iv;
+        ImageView iv_delete;
+        LinearLayoutCompat ly_def;
+        TextView tv_num;
+        ConstraintLayout ctl_iv;
+        public SelectPicHolder(@NonNull View itemView) {
+            super(itemView);
+            iv=itemView.findViewById(R.id.iv);
+            iv_delete=itemView.findViewById(R.id.iv_delete);
+            ly_def=itemView.findViewById(R.id.ly_def);
+            tv_num=itemView.findViewById(R.id.tv_num);
+            ctl_iv=itemView.findViewById(R.id.ctl_iv);
+        }
+    }
+    public interface  OnItemClick{
+        public void Click( int position);
+        public void delete(int position);
+    }
+}

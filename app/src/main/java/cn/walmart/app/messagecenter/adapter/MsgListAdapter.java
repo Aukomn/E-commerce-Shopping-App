@@ -1,13 +1,14 @@
 package cn.walmart.app.messagecenter.adapter;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+import android.widget.ImageView;
 
+import androidx.annotation.NonNull;
+
+import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 
-import java.util.List;
-
+import cn.walmart.app.R;
 import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
 
 /**
@@ -15,12 +16,18 @@ import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
  */
 public class MsgListAdapter extends BaseQuickAdapter<UnreadMsg, BaseViewHolder> {
 
-    public MsgListAdapter(@Nullable List<UnreadMsg> data) {
-        super(data);
+    public MsgListAdapter() {
+        super(R.layout.item_private_msg);
     }
 
     @Override
     protected void convert(@NonNull BaseViewHolder baseViewHolder, UnreadMsg unreadMsg) {
+        if (unreadMsg.iconUrl != null) {
+            ImageView iconView = baseViewHolder.getView(R.id.icon_iv);
+            Glide.with(mContext).load(unreadMsg).into(iconView);
+        }
 
+        baseViewHolder.setText(R.id.title_tv, unreadMsg.msgTitle);
+        baseViewHolder.setText(R.id.content_tv, unreadMsg.msgContent);
     }
 }

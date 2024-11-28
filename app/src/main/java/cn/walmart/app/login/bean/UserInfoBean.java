@@ -52,6 +52,15 @@ public class UserInfoBean {
         private long birthday;
         private String realName;
         private String userAddress;
+        private String extField1;
+
+        public String getExtField1() {
+            return extField1;
+        }
+
+        public void setExtField1(String extField1) {
+            this.extField1 = extField1;
+        }
 
         public String getId() {
             return id;

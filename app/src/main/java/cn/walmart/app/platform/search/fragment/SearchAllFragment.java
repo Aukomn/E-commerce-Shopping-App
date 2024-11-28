@@ -7,6 +7,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -58,6 +59,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
+import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.cart.model.CartListBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
@@ -98,6 +100,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     BadgeValueTextView tv_cart_badge;
     @BindView(R.id.recyclerView)
     RecyclerView recyclerView;
+    @BindView(R.id.noDataLayout)
+    RelativeLayout noDataLayout;
 
     @BindView(R.id.ly_pull_refresh)
     SmartRefreshLayout refreshLayout;
@@ -279,8 +283,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 refreshTabStatus();
                 break;
             case R.id.goto_cart_layout:
-//                start(CartContainerFragment.newInstance());
-                start(ImproveOrderFragment.newInstance(null));
+                start(CartContainerFragment.newInstance());
+//                start(ImproveOrderFragment.newInstance(null));
                 break;
             case R.id.ll_price:
                 //价格
@@ -371,8 +375,10 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
-//        updateCartCount();
-//        getCartInfo();
+        if (mAdapter != null && viewModel != null && mAdapter.getData() != null && !mAdapter.getData().isEmpty()) {
+            detailsViewModel.getCartCount(SearchAllFragment.this);
+            viewModel.refreshCartItemsTagCount(this, mAdapter.getData());
+        }
     }
 
     /**
@@ -401,6 +407,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     }
 
     private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
+    private Long addItemId;
 
     @Override
     public void onLazyInitViewExt(@Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
@@ -413,11 +420,14 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         recyclerView.setAdapter(mAdapter);
 
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
-            long id = Objects.requireNonNull(mAdapter.getItem(i)).mpId;
-//            start(GoodsDetailFragment.newInstance(String.valueOf(id)));
-            GoodsDetailActivity.startActivity(getContext(), String.valueOf(id));
+            CategoryProductEntity entity = mAdapter.getItem(i);
+            if (entity == null || entity.mpId == null) {
+                return;
+            }
+            GoodsDetailActivity.startActivity(getContext(), String.valueOf(entity.mpId));
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
+            addItemId = item.mpId;
             AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
             AddCartReq params = AddCartReq.getParams();
             params.detail = req;
@@ -479,10 +489,16 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     getRecommendedData();
                 }
             } else {
-                setRecommendMode();
-                params.firstPage();
-                // search数据到底了，开始推荐
-                getRecommendedData();
+                if (params.getPageNum() == 1) {
+                    // 无数据,不拉推荐
+                    noDataLayout.setVisibility(View.VISIBLE);
+                    refreshLayout.setEnableLoadMore(false);
+                } else {
+                    setRecommendMode();
+                    params.firstPage();
+                    // search数据到底了，开始推荐
+                    getRecommendedData();
+                }
             }
         });
 
@@ -507,9 +523,40 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             refreshTabStatus();
         });
 
+        viewModel.cartCountUpdated.observe(getViewLifecycleOwner(), hasUpdate -> {
+            if (hasUpdate) {
+                mAdapter.notifyDataSetChanged();
+            }
+        });
+
         detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
             if (success) {
                 showToast("已加入购物车");
+                List<CategoryProductEntity> itemList = mAdapter.getData();
+                for (int i = 0, len = itemList.size(); i < len; i++) {
+                    CategoryProductEntity entity = itemList.get(i);
+                    if (entity.mpId == null) {
+                        continue;
+                    }
+                    if (addItemId.compareTo(entity.mpId) == 0) {
+                        if (entity.quantityInCart == null) {
+                            entity.quantityInCart = 1;
+                        } else {
+                            entity.quantityInCart++;
+                        }
+                        mAdapter.notifyItemChanged(i);
+                        break;
+                    }
+                }
+//                List<CategoryProductEntity> itemList2 = viewModel.recommendedData.getValue();
+//                for (int i = 0, len = itemList2.size(); i < len; i++) {
+//                    CategoryProductEntity entity = itemList2.get(i);
+//                    if (entity.mpId.compareTo(addItemId) == 0) {
+//                        entity.quantityInCart++;
+//                        mAdapter.notifyItemChanged(itemList.size() +  i);
+//                        break;
+//                    }
+//                }
                 detailsViewModel.getCartCount(SearchAllFragment.this);
             } else {
                 showToast("操作失败，请再次尝试");

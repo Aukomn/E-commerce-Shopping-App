@@ -16,17 +16,14 @@ import java.util.Objects;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
-import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmenyIndivBinding;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.about.view.Switch;
 import cn.walmart.app.platform.about.viewmodel.IndividualViewModel;
 import cn.walmart.app.popup.PromptNewPopup;
-import cn.walmart.app.utils.CacheUtil;
 
 public class IndivFragment extends BaseFragment {
-    private static final String KEY_CUSTOMIZE_SWITCH = "customizeSwitch";
-
     private FragmenyIndivBinding mBinding;
 
     @BindView(R.id.switch_indiv)
@@ -48,7 +45,11 @@ public class IndivFragment extends BaseFragment {
 
         mBinding = FragmenyIndivBinding.bind(view);
 
-        final boolean open = CacheUtil.loadPrefsBoolean(requireContext(), KEY_CUSTOMIZE_SWITCH, false);
+        boolean open = false;
+        if (AccountHelper.getInstance().isLogin()) {
+            open = "1".equals(AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getExtField1());
+        }
+
         if (open) {
             mBinding.switchIndiv.open();
         } else {
@@ -67,10 +68,8 @@ public class IndivFragment extends BaseFragment {
             }
 
             if (switchIndiv.isOpen()) {
-                CacheUtil.savePrefs(App.getInstance(), KEY_CUSTOMIZE_SWITCH, false);
                 switchIndiv.close();
             } else {
-                CacheUtil.savePrefs(App.getInstance(), KEY_CUSTOMIZE_SWITCH, true);
                 switchIndiv.open();
             }
         });

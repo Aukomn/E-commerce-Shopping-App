@@ -37,6 +37,8 @@ import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
+import com.scwang.smartrefresh.layout.api.RefreshLayout;
+import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -51,6 +53,7 @@ import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesDetailFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyAfterSaleFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
+import cn.walmart.app.order.aftersales.fragment.ApplySaleListsFragment;
 import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragment;
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.myorder.OrderAdapter;
@@ -187,6 +190,7 @@ public class OrderListFragment extends BaseFragment {
         getOrderList(true);
 
         mRefreshLy.setEnableRefresh(true);
+        mRefreshLy.setEnableLoadMore(true);
         mRefreshLy.setOnRefreshListener(refreshLayout -> {
             params.firstPage();
             getOrderList(false);
@@ -196,10 +200,11 @@ public class OrderListFragment extends BaseFragment {
         mAdapter.setLoadMoreView(new YJGLoadMoreView());
         mAdapter.setEnableLoadMore(true);
         mAdapter.setUpFetchEnable(true);
-//        mAdapter.setOnLoadMoreListener(() -> {
-//            params.nextPage();
-//            getOrderList(false);
-//        });
+        mAdapter.setOnLoadMoreListener(() -> {
+            params.nextPage();
+            getOrderList(false);
+        });
+
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情
             String orderId = mAdapter.getItem(i).orderCode;
@@ -253,7 +258,8 @@ public class OrderListFragment extends BaseFragment {
 
             @Override
             public void onSHOrder(OrderListEntity item, int position) {
-
+                Log.v("--->OrderListFragment","onSHOrder.position="+position);
+                ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(item.orderCode));
             }
 
             @Override
@@ -297,6 +303,8 @@ public class OrderListFragment extends BaseFragment {
                 return;
             }
             mAdapter.addData(data);
+            mAdapter.loadMoreEnd();
+
         });
 
 
@@ -746,7 +754,6 @@ public class OrderListFragment extends BaseFragment {
         if (viewModel == null) {
             return;
         }
-
         viewModel.getOrderList(OrderListFragment.this, params, loading);
 
     }
@@ -817,7 +824,6 @@ public class OrderListFragment extends BaseFragment {
             tv_titleEG.setText("由于以下订单是合并下单的订单，需要一起取消");
             btn_cancle_shop.setText("暂不取消");
             btn_GoPai_shop.setText("继续取消");
-
         }
         if(result.getOrders().size()>=3){
             int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 500, getResources().getDisplayMetrics());
@@ -844,7 +850,7 @@ public class OrderListFragment extends BaseFragment {
                     num=num+result.getOrders().get(position).getItems().get(i).getProductItemNum();
                 }
                 tv_count.setText("共"+num+"件");
-                SpannableString span6 = StringUtil.changTVsize("￥" + result.getOrders().get(position).getPaymentAmount(), 0.7f);
+                SpannableString span6 = StringUtil.changTVsize("￥" + result.getPaymentAmount(), 0.7f);
                 tv_price.setText(span6);
 
                 rv_pictureView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
@@ -890,7 +896,7 @@ public class OrderListFragment extends BaseFragment {
             public void onClick(View view) {
                 popupWindowOrder.dismiss();
                 if(isPayOrcancle){
-                    showPaymentPopup(result.getOrderCode(), result.getPaymentAmount(), true);
+                    showPaymentPopup(result.getParentOrderCode(), result.getPaymentAmount(), true);
                 }else {
                     getCancelReason(result.getOrderCode());
                 }
@@ -1154,7 +1160,6 @@ public class OrderListFragment extends BaseFragment {
                 .setRightText("确定")
                 .withRightClick(v -> {
                     DialogUtil.showYJGLoadingDialog(this.getContext());
-
                     RetrofitClient.getInstance()
                             .getNewApiService()
                             .confirmReceived(orderNo, "3")

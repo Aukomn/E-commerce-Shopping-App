@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:background="@color/color_F3F5F6" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/shape_ffffff_top_16">
+
+        <TextView
+            android:id="@+id/tv_reason"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="14sp"
+            android:layout_marginTop="12dp"
+            android:text="退款原因"
+            android:textColor="@color/color_111314"
+            android:textStyle="bold"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="*"
+            android:textColor="@color/color_ed220b"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_reason"
+            app:layout_constraintLeft_toRightOf="@+id/tv_reason"
+            app:layout_constraintTop_toTopOf="@+id/tv_reason" />
+
+        <TextView
+            android:id="@+id/tv_content"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="14sp"
+            android:layout_marginTop="21dp"
+            android:text="退款说明"
+            android:textColor="@color/color_111314"
+            android:textStyle="bold"
+
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_reason" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="*"
+            android:textColor="@color/color_ed220b"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_content"
+            app:layout_constraintLeft_toRightOf="@+id/tv_content"
+            app:layout_constraintTop_toTopOf="@+id/tv_content" />
+
+        <TextView
+            android:id="@+id/tv_select_reason"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="14sp"
+            android:layout_marginRight="16dp"
+            android:drawableRight="@drawable/iv_arrow"
+            android:drawablePadding="4dp"
+            android:text="请选择退款原因"
+            android:textColor="@color/color_888e91"
+            android:textStyle="bold"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tv_reason" />
+<androidx.appcompat.widget.LinearLayoutCompat
+    android:orientation="vertical"
+    android:id="@+id/ly_reason"
+    android:padding="8dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginRight="16dp"
+    android:layout_marginLeft="16dp"
+    android:background="@drawable/shape_f3f5f6_6"
+    app:layout_constraintLeft_toLeftOf="@+id/tv_content"
+    app:layout_constraintRight_toRightOf="@+id/tv_select_reason"
+    app:layout_constraintTop_toBottomOf="@+id/tv_content"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <EditText
+        android:id="@+id/et_reason"
+        android:layout_width="match_parent"
+        android:layout_height="90dp"
+        android:gravity="start"
+        android:background="@null"
+        android:hint="「必填」填写更多退款说明～"
+        android:maxLength="200"
+        android:textSize="13sp"/>
+ <androidx.recyclerview.widget.RecyclerView
+     android:id="@+id/picry"
+     android:layout_marginTop="6dp"
+     android:layout_width="match_parent"
+     android:layout_height="wrap_content"/>
+</androidx.appcompat.widget.LinearLayoutCompat>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintTop_toBottomOf="@+id/ly_reason">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ctl_store_refund"
+                android:layout_width="match_parent"
+                android:layout_height="65dp">
+
+                <TextView
+                    android:id="@+id/tv_refund"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="14sp"
+                    android:layout_marginTop="12dp"
+                    android:text="前往门店退货"
+                    android:textColor="@color/color_111314"
+                    android:textStyle="bold"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_refund_content"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="自行前往沃尔玛香蜜湖店进行办理"
+                    android:textColor="@color/color_111314"
+                    android:textSize="12sp"
+                    app:layout_constraintLeft_toLeftOf="@+id/tv_refund"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_refund" />
+
+                <CheckBox
+                    android:id="@+id/cb_store"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="16dp"
+                    android:button="@drawable/sel_default_address_choice"
+                    android:checked="false"
+                    android:clickable="false"
+                    android:drawablePadding="@dimen/dp_3"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ctl_floor_return"
+                android:layout_width="match_parent"
+                android:layout_height="82dp">
+
+                <TextView
+                    android:id="@+id/tv_refund_return"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="14sp"
+                    android:layout_marginTop="12dp"
+                    android:text="上门取货"
+                    android:textColor="@color/color_111314"
+                    android:textStyle="bold"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_refund_content_return"
+                    android:layout_width="300dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lines="2"
+                    android:text="商品重量已超过20.99kg 不支持上门取货，如需上门取货请调整商品"
+                    android:textColor="@color/color_111314"
+                    android:textSize="12sp"
+                    app:layout_constraintLeft_toLeftOf="@+id/tv_refund_return"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_refund_return" />
+
+                <CheckBox
+                    android:id="@+id/cb_floor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="16dp"
+                    android:button="@drawable/sel_default_address_choice"
+                    android:checked="false"
+                    android:clickable="false"
+                    android:drawablePadding="@dimen/dp_3"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

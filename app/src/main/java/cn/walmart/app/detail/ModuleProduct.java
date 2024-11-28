@@ -58,8 +58,17 @@ public class ModuleProduct {
             Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
             banner.addBannerLifecycleObserver(activity);
             banner.setAdapter(new BannerMultipleTypesAdapter(activity, list));
-            if (list.get(0).type == 7) {
-                banner.setIndicator(new VideoNumIndicator(activity));
+            boolean hasVideo = false;
+            int videoPosition = 0;
+            for (int i = 0; i < list.size(); i++) {
+                if (list.get(i).type == 7) {
+                    hasVideo = true;
+                    videoPosition = i;
+                    break;
+                }
+            }
+            if (hasVideo) {
+                banner.setIndicator(new VideoNumIndicator(activity, videoPosition));
                 banner.setOnBannerListener((data, position) -> {
                     if (position != 0) {
                         ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
@@ -184,8 +193,10 @@ public class ModuleProduct {
         viewModel.goodsSerial.observe(activity, it -> {
             if (it != null && !it.isEmpty()) {
                 for (MerchantProductBean.GoodsSerial goodsSerial : it) {
-                    goodsSerial.merchantProdMedia = new MerchantProductBean.SerialMerchantProdMedia();
-                    goodsSerial.merchantProdMedia.pictureUrl = "https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg";
+                    if (goodsSerial.merchantProdMedia == null || TextUtils.isEmpty(goodsSerial.merchantProdMedia.pictureUrl)) {
+                        goodsSerial.merchantProdMedia = new MerchantProductBean.SerialMerchantProdMedia();
+                        goodsSerial.merchantProdMedia.pictureUrl = "https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg";
+                    }
                 }
                 MerchantProductBean.GoodsSerial goodsSerial = it.get(0);
                 binding.tvGoodsStandard.setText(String.format(Locale.getDefault(), "%s / %s", goodsSerial.mainAttrValueName, goodsSerial.secondaryAttrValueName));
@@ -216,21 +227,20 @@ public class ModuleProduct {
         viewModel.goodsDelivery.observe(activity, it -> {
             if (it != null && it.getDeliveryday() != null) {
                 if (it.getDeliveryday() == 0) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 今天 %s - %s 送达，具体以您在结算页选择的配送时间而定",
-                            DateUtil.formatDate(new Date(System.currentTimeMillis() + 1000 * 60 * 30), DateUtil.DateFormatHm),
-                            DateUtil.formatDate(new Date(System.currentTimeMillis() + 1000 * 60 * 60), DateUtil.DateFormatHm)
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 今天 %s 送达，具体以您在结算页选择的配送时间而定",
+                            it.getDeliveryStartTime()
                     ));
                 } else if (it.getDeliveryday() == 1) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 明天 %s 送达，具体以您在结算页选择的配送时间而定", "9:00"));
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 明天 %s 送达，具体以您在结算页选择的配送时间而定", it.getDeliveryStartTime()));
                 } else if (it.getDeliveryday() == 2) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 后天 %s 送达，具体以您在结算页选择的配送时间而定", "9:00"));
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 后天 %s 送达，具体以您在结算页选择的配送时间而定", it.getDeliveryStartTime()));
                 } else {
                     binding.tvGoodsTimeTips.setText(
                             String.format(Locale.getDefault(),
                                     "预计最快 %s %s 送达，具体以您在结算页选择的配送时间而定",
                                     DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
                                             DateUtil.DateFormatMd),
-                                    "9:00"
+                                    it.getDeliveryStartTime()
                             )
                     );
                 }

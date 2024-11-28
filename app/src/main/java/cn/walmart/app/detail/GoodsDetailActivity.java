@@ -27,8 +27,7 @@ import java.util.Objects;
 import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.databinding.ActivityGoodsDetailBinding;
 import cn.walmart.app.detail.adapter.BannerVideoHolder;
-import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.event.CartEvent;
 
 public class GoodsDetailActivity extends HyperBaseActivity {
 
@@ -198,6 +197,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
 
             @Override
             public void onPageSelected(int position) {
+                stopVideo(position);
                 binding.moduleProduct.banner.isAutoLoop(true);
                 binding.moduleProduct.banner.start();
             }
@@ -207,10 +207,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
             }
         });
         binding.viewCartIcon.setOnClickListener(v -> {
-            EventBus.getDefault().post(new TabBarEvent()
-                    .setPageType(TabBarEvent.PAGE_HOME)
-                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
-                    .setIndex(MainFragment.TAB_INDEX_CART));
+            EventBus.getDefault().post(new CartEvent());
             finish();
         });
     }

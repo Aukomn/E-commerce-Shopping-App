@@ -110,6 +110,7 @@ import cn.walmart.app.order.map.LogisticInfoDataBean;
 import cn.walmart.app.order.map.TransportDataBean;
 import cn.walmart.app.order.map.TransportTypeBean;
 import cn.walmart.app.order.myorder.bean.JdReturnTypeBean;
+import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.myorder.bean.OrderListEntity;
 import cn.walmart.app.order.myorder.bean.TipsColorBean;
@@ -2440,13 +2441,14 @@ public interface ApiService2 {
     //开票申请
     @POST("ouser-web/nuoNuo/requestBillingNew")
     Observable<LoginResult> requestBillingNew(@Body Map<String, Object> options);
+
     //开票申请
     @POST("oms-api/order/invoice/apply")
     Observable<LoginResult> requestBillingApplyNew(@Body Map<String, Object> options);
+
     //再次开票
     @POST("oms-api/order/invoice/reopen")
     Observable<LoginResult> requestInvoiceReopenNew(@Body Map<String, Object> options);
-
 
 
     //查看发票
@@ -2702,7 +2704,7 @@ public interface ApiService2 {
      * 获取购物车商品
      */
     @GET("/frontier-trade-web/frontapi/cart/product/count/get")
-    Observable<BaseReq<Map<String,Integer>>> getCartDetail(
+    Observable<BaseReq<Map<String, Integer>>> getCartDetail(
             @Query("businessType") int businessType,
             @Query("activityPlatform") int activityPlatform,
             @Query("positioner") String positioner,
@@ -2880,7 +2882,27 @@ public interface ApiService2 {
 
     //删除收货地址
     @POST("/crm-web/frontapi/myaddress/address/delete")
-    Observable<AddAddressFromBean> addressDelete(@Body Map<String, Object> options);
+    Observable<AddAddressFromBean> addressDelete(@Body Map<String, Object> options);    //删除收货地址
+
+    /**
+     * 根据当前登录用户校验验证码-注销时可用
+     *
+     * @param options scene
+     * @return
+     */
+    @POST("/ouser-web/frontapi/captchas/mobile/login/add")
+    Observable<ResultCode> unnulCode(@Body Map<String, Object> options);
+
+    /**
+     * 根据当前登录用户校验验证码-注销时可用
+     *
+     * @param options scene captchas
+     * @return
+     */
+    @Headers({"Content-Type:application/json;charset=UTF-8", "Accept:application/json"})
+
+    @POST("/ouser-web/frontapi/verifi/mobile/login/get")
+    Observable<ResultCode> unnulVerifiCode(@Body Map<String, Object> options);
 
     /**
      * 获取首页广告弹窗列表
@@ -2924,5 +2946,13 @@ public interface ApiService2 {
      */
     @GET("/social-web/frontapi/mynewscenter/msg/status/update")
     Observable<BaseReq<Object>> clearAllMsg();
+    //申请售后
+    @POST("/oms-api/frontapi/myreverseordercenter/order/return/add")
+    Observable<ResponseBody> postMyreverseordercenter(@Body MyreverseordercenterRequest request);
 
+
+
+    //订单详情
+    @POST("/oms-api/frontapi/myorderdetail/order/info/get")
+    Observable<ResponseBody> getmyorderdetailOrderCode(@Body Map<String, Object> options);
 }

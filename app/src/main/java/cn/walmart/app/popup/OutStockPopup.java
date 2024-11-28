@@ -55,7 +55,7 @@ public class OutStockPopup extends BasePopupWindow {
                     dismiss();
                     break;
                 case R.id.tv_sure:
-                    mCallBack.callBack(selectLeakGoodsCode);
+                    mCallBack.callBack(selectLeakGoodsCode, selectLeakGoodsInfo);
                     dismiss();
                     break;
             }
@@ -70,6 +70,7 @@ public class OutStockPopup extends BasePopupWindow {
         if(outStockList != null && outStockList.size() > 0){
             outStockList.get(0).setChecked(1);
             selectLeakGoodsCode = outStockList.get(0).getLeakGoodCode();
+            selectLeakGoodsInfo = outStockList.get(0).getLeakGoodInfo();
         }
         OutStockItemAdapter adapter = new OutStockItemAdapter(outStockList);
         rv_store_info_list.setAdapter(adapter);
@@ -89,7 +90,7 @@ public class OutStockPopup extends BasePopupWindow {
     }
 
 
-    String selectLeakGoodsCode;
+    String selectLeakGoodsCode, selectLeakGoodsInfo;
     class OutStockItemAdapter extends BaseQuickAdapter<OutStockBean, BaseViewHolderExt> {
         public OutStockItemAdapter(@Nullable List<OutStockBean> data) {
             super(R.layout.popup_out_stock_item, data);
@@ -115,14 +116,15 @@ public class OutStockPopup extends BasePopupWindow {
                 }
                 bean.setChecked(1);
                 selectLeakGoodsCode = bean.getLeakGoodCode();
+                selectLeakGoodsInfo = bean.getLeakGoodInfo();
+                notifyDataSetChanged();
             }
-            notifyDataSetChanged();
         }
     }
 
 
 
     public interface CallBack {
-        void callBack(String selectLeakGoodsCode);
+        void callBack(String selectLeakGoodsCode, String selectLeakGoodsInfo);
     }
 }
