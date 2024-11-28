@@ -958,6 +958,12 @@ public class PlatformHomeFragment extends BaseFragment {
 //            positioner = String.join(",", deliveryTypesList);
 //        }
         String positioner = ShareInfo.getInstance().getPositioner();
+        if(!TextUtils.isEmpty(positioner)){
+                int lastIndex = positioner.lastIndexOf("-");
+                if (lastIndex != -1) {
+                    positioner=positioner.substring(0, lastIndex);
+                }
+        }
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getHomePopupADList(1, 1, 204, positioner, "3000")
@@ -1449,7 +1455,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 } else if ("img-map".equals(widgets_type)) {//热区图组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
                 } else if ("showcase".equals(widgets_type)) {//橱窗组件
-                    //multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
+                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
                 } else if ("goods-recommend".equals(widgets_type)) {//商品推荐组件
 
                 } else if ("coupon".equals(widgets_type)) {//优惠券组件

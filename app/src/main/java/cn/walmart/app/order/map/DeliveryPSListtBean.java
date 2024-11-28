@@ -14,6 +14,9 @@ public class DeliveryPSListtBean {
         public Object deliveryProviderInfo;
         public OrderInfoDeliveryDTO orderInfoDelivery;
         public List<LogisticsStatusLogsDTO> logisticsStatusLogs;
+        public String latestUpdateTime;
+        public String deliveryLogoUrl;
+        public String remark;
 
         public static class OrderInfoDeliveryDTO {
             public String storeId;
@@ -65,9 +68,9 @@ public class DeliveryPSListtBean {
             public String externalSeq;
             public String userId;
             public Object externalReturnId;
-            public Object currentCourierName;
-            public Object currentCourierTle;
-            public Object warehouseCode;
+            public String currentCourierName;
+            public String currentCourierTle;
+            public String warehouseCode;
             public Object orderPrice;
             public Object orderQuantity;
             public String deliveryStartTime;
@@ -121,7 +124,7 @@ public class DeliveryPSListtBean {
             public Object deliveryOperateSource;
             public Object currentCourierTleType;
             public Object forceFinishUpload;
-            public Object hubId;
+            public String hubId;
             public boolean desensitizedFlag;
             public Object orderChannelTag;
             public Object fulfillOrderNo;
@@ -140,10 +143,10 @@ public class DeliveryPSListtBean {
             public String opeTitle;
             public String opeTime;
             public Object courier;
-            public Object opeRemark;
-            public Object opeName;
-            public Object courierTel;
-            public Object waybillCode;
+            public String opeRemark;
+            public String opeName;
+            public String courierTel;
+            public String waybillCode;
             public int lat;
             public int lng;
             public Object gpsTime;

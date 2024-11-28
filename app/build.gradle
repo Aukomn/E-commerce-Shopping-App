@@ -97,7 +97,11 @@ android {
     buildFeatures {
         viewBinding true
     }
-
+    repositories {
+        flatDir {
+            dirs 'libs'
+        }
+    }
     configurations.all {
         resolutionStrategy {
             force 'androidx.core:core:1.6.0'
@@ -239,7 +243,6 @@ dependencies {
     implementation 'com.amap.api:map2d:6.0.0'
     implementation 'com.amap.api:search:7.1.0'
     implementation 'com.amap.api:location:4.8.0'
-
     //图片选择器，占位图
     implementation 'com.github.LuckSiege.PictureSelector:picture_library:v2.2.3'
 
