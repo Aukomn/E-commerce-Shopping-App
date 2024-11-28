@@ -227,21 +227,20 @@ public class ModuleProduct {
         viewModel.goodsDelivery.observe(activity, it -> {
             if (it != null && it.getDeliveryday() != null) {
                 if (it.getDeliveryday() == 0) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 今天 %s - %s 送达，具体以您在结算页选择的配送时间而定",
-                            DateUtil.formatDate(new Date(System.currentTimeMillis() + 1000 * 60 * 30), DateUtil.DateFormatHm),
-                            DateUtil.formatDate(new Date(System.currentTimeMillis() + 1000 * 60 * 60), DateUtil.DateFormatHm)
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 今天 %s 送达，具体以您在结算页选择的配送时间而定",
+                            it.getDeliveryStartTime()
                     ));
                 } else if (it.getDeliveryday() == 1) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 明天 %s 送达，具体以您在结算页选择的配送时间而定", "9:00"));
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 明天 %s 送达，具体以您在结算页选择的配送时间而定", it.getDeliveryStartTime()));
                 } else if (it.getDeliveryday() == 2) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 后天 %s 送达，具体以您在结算页选择的配送时间而定", "9:00"));
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 后天 %s 送达，具体以您在结算页选择的配送时间而定", it.getDeliveryStartTime()));
                 } else {
                     binding.tvGoodsTimeTips.setText(
                             String.format(Locale.getDefault(),
                                     "预计最快 %s %s 送达，具体以您在结算页选择的配送时间而定",
                                     DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
                                             DateUtil.DateFormatMd),
-                                    "9:00"
+                                    it.getDeliveryStartTime()
                             )
                     );
                 }

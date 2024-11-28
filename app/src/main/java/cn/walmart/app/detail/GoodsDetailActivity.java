@@ -24,11 +24,11 @@ import org.greenrobot.eventbus.EventBus;
 
 import java.util.Objects;
 
+import cn.walmart.app.MainActivity;
 import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.databinding.ActivityGoodsDetailBinding;
 import cn.walmart.app.detail.adapter.BannerVideoHolder;
-import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.event.CartEvent;
 
 public class GoodsDetailActivity extends HyperBaseActivity {
 
@@ -208,11 +208,10 @@ public class GoodsDetailActivity extends HyperBaseActivity {
             }
         });
         binding.viewCartIcon.setOnClickListener(v -> {
-            EventBus.getDefault().post(new TabBarEvent()
-                    .setPageType(TabBarEvent.PAGE_HOME)
-                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
-                    .setIndex(MainFragment.TAB_INDEX_CART));
-            finish();
+            EventBus.getDefault().post(new CartEvent());
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
         });
     }
 

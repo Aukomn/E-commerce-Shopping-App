@@ -55,10 +55,12 @@
         android:layout_height="@dimen/dp_14"
         android:layout_centerVertical="true"
         android:layout_toStartOf="@id/go_iv"
-        android:background="@drawable/red_round_background"
+        android:background="@drawable/bg_ed220b_r7"
         android:gravity="center"
         android:minWidth="@dimen/dp_14"
+        android:paddingStart="@dimen/dp_4"
+        android:paddingEnd="@dimen/dp_4"
         android:textColor="@color/white"
         android:textSize="@dimen/sp_10"
-        tools:text="83+" />
+        tools:text="99+" />
 </RelativeLayout>
