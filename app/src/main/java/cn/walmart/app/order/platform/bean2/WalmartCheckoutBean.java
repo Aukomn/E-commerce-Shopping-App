@@ -113,6 +113,15 @@ public class WalmartCheckoutBean implements Parcelable {
 
     private int hasNotSupportReturnPolicy;
 
+    private PackageFeeSummary packageFeeSummary;
+
+    public void setPackageFeeSummary(PackageFeeSummary packageFeeSummary) {
+        this.packageFeeSummary = packageFeeSummary;
+    }
+    public PackageFeeSummary getPackageFeeSummary() {
+        return packageFeeSummary;
+    }
+
     protected WalmartCheckoutBean(Parcel in) {
         userId = in.readLong();
         cashier = in.readString();
@@ -3707,6 +3716,23 @@ public class WalmartCheckoutBean implements Parcelable {
             return endTime;
         }
 
+    }
+
+    public static class PackageFeeSummary {
+        public JidasuDa 极速达;
+        public Quanchengpei 全城配;
+
+        // 内部类，用于表示"极速达"的数据
+        public static class JidasuDa {
+            public int packageFee;
+            public List<String> descList;
+        }
+
+        // 内部类，用于表示"全城配"的数据
+        public static class Quanchengpei {
+            public int packageFee;
+            public List<String> descList;
+        }
     }
 
 }

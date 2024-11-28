@@ -168,7 +168,7 @@ public class ApplyRefundFragment extends BaseFragment {
         super.onLazyInitView(savedInstanceState);
 
         orderCode = getArguments().getString(EXTRA_ORDER_CODE);
-
+       Log.v("--->orderCode","orderCode="+orderCode);
         afterSaleCauseItemAdapter = new AfterSaleCauseItemAdapter(null);
         afterSaleCauseItemAdapter.setOnItemChildClickListener((adapter, view, position) -> {
             final RefundCauseBean item = afterSaleCauseItemAdapter.getItem(position);

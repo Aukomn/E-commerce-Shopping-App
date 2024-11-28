@@ -110,6 +110,7 @@ import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.order.aftersales.bean.AfterSalesBean;
 import cn.walmart.app.order.aftersales.fragment.ApplyAfterSaleFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
+import cn.walmart.app.order.aftersales.fragment.ApplySaleListsFragment;
 import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragment;
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.comment.fragment.AddToCommentFragment;
@@ -374,7 +375,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         bundle.putBoolean(EXTRA_JD_STORE, isJdStore);
         PlatformOrderDetailFragment fragment = new PlatformOrderDetailFragment();
         fragment.setArguments(bundle);
-
         return fragment;
     }
 
@@ -490,38 +490,39 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 checkRefundNum(orderCode);
                 break;
             case R.id.btn_apply_after_sales:
+                start(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
                 //申请售后
-                if (isJdStore) {
-                    getReturnDetailByOrderCode(false);
-                    break;
-                }
-                if (detailInfo.getOrderType() == 104) {
-                    start(ApplyAfterSaleFragment.newInstance(detailInfo.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_RETURN));
-                } else {
-//                    if (detailInfo.getProductOperateType().getOperateType() != 0) {
-//                        if (detailInfo.getOrderSource() == 17 && "24".equals(detailInfo.getOrders().get(0).getOrderDeliveryMethodId())) {
-//                            List<OrderListBean.Items> OrderListItems = detailInfo.getOrders().get(0).getItems();
-//                            boolean hasVerifyNum = false;
-//                            if (OrderListItems != null && !OrderListItems.isEmpty()) {
-//                                for (OrderListBean.Items orderListItem : OrderListItems) {
-//                                    if (orderListItem.getVerifyNum() > 0) {
-//                                        hasVerifyNum = true;
-//                                    }
-//                                }
-//                            }
-//                            if (hasVerifyNum) {
-//                                showApplyAfterSalesPopup(detailInfo.getOrderCode());
-//                            } else {
-//                                start(ApplyAfterSaleFragment.newInstance(detailInfo.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_HOME));
-//                            }
-//                        } else {
-//                            showApplyAfterSalesPopup(detailInfo.getOrderCode());
-//                        }
-//
-//                    } else {
-//                        start(ApplyAfterSaleFragment.newInstance(detailInfo.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_HOME));
-//                    }
-                }
+//                if (isJdStore) {
+//                    getReturnDetailByOrderCode(false);
+//                    break;
+//                }
+//                if (detailInfo.getOrderType() == 104) {
+//                    start(ApplyAfterSaleFragment.newInstance(detailInfo.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_RETURN));
+//                } else {
+////                    if (detailInfo.getProductOperateType().getOperateType() != 0) {
+////                        if (detailInfo.getOrderSource() == 17 && "24".equals(detailInfo.getOrders().get(0).getOrderDeliveryMethodId())) {
+////                            List<OrderListBean.Items> OrderListItems = detailInfo.getOrders().get(0).getItems();
+////                            boolean hasVerifyNum = false;
+////                            if (OrderListItems != null && !OrderListItems.isEmpty()) {
+////                                for (OrderListBean.Items orderListItem : OrderListItems) {
+////                                    if (orderListItem.getVerifyNum() > 0) {
+////                                        hasVerifyNum = true;
+////                                    }
+////                                }
+////                            }
+////                            if (hasVerifyNum) {
+////                                showApplyAfterSalesPopup(detailInfo.getOrderCode());
+////                            } else {
+////                                start(ApplyAfterSaleFragment.newInstance(detailInfo.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_HOME));
+////                            }
+////                        } else {
+////                            showApplyAfterSalesPopup(detailInfo.getOrderCode());
+////                        }
+////
+////                    } else {
+////                        start(ApplyAfterSaleFragment.newInstance(detailInfo.getOrderCode(), ApplyAfterSaleFragment.EXTRA_AFTER_SALE_REFUND_HOME));
+////                    }
+//                }
                 break;
             case R.id.btn_immediately_rate:
                 //订单评论

@@ -110,6 +110,7 @@ import cn.walmart.app.order.map.LogisticInfoDataBean;
 import cn.walmart.app.order.map.TransportDataBean;
 import cn.walmart.app.order.map.TransportTypeBean;
 import cn.walmart.app.order.myorder.bean.JdReturnTypeBean;
+import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.myorder.bean.OrderListEntity;
 import cn.walmart.app.order.myorder.bean.TipsColorBean;
@@ -258,6 +259,7 @@ import cn.walmart.app.service.shopdetails.bean.StorePayCouponBean;
 import cn.walmart.app.widget.tabBar.TabEntityBean;
 import io.reactivex.Observable;
 import okhttp3.RequestBody;
+import okhttp3.ResponseBody;
 import retrofit2.http.Body;
 import retrofit2.http.Field;
 import retrofit2.http.FieldMap;
@@ -1505,6 +1507,10 @@ public interface ApiService2 {
     @FormUrlEncoded
     @POST("api/fileUpload/putStringWithForm.do")
     Observable<ResultCode<GetUrlPicBean>> putStringWithForm(@Field("file") String file);
+
+    @FormUrlEncoded
+    @POST("api/fileUpload/putStringWithForm.do")
+    Observable<ResponseBody> putStringWithForm1(@Field("file") String file);
 
     //获取base64照片地址(有问题，后续再改)
     @Multipart
@@ -2914,4 +2920,13 @@ public interface ApiService2 {
      */
     @GET("/social-web/frontapi/mynewscenter/msg/status/update")
     Observable<BaseReq<Object>> clearAllMsg();
+    //申请售后
+    @POST("/oms-api/frontapi/myreverseordercenter/order/return/add")
+    Observable<ResponseBody> postMyreverseordercenter(@Body MyreverseordercenterRequest request);
+
+
+
+    //订单详情
+    @POST("/oms-api/frontapi/myorderdetail/order/info/get")
+    Observable<ResponseBody> getmyorderdetailOrderCode(@Body Map<String, Object> options);
 }

@@ -63,6 +63,7 @@ public abstract class HyperBaseActivity extends SupportActivity implements Lifec
     @Override
     protected void onStart() {
         super.onStart();
+
         lifecycleSubject.onNext(ActivityEvent.START);
     }
 
