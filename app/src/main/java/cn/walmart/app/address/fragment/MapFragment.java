@@ -6,7 +6,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -23,6 +22,10 @@ import com.amap.api.services.poisearch.PoiResult;
 import com.amap.api.services.poisearch.PoiSearch;
 import com.gyf.immersionbar.ImmersionBar;
 
+import java.util.ArrayList;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.address.model.PoiInfo;
 import cn.walmart.app.address.widget.MapAddressItem;
@@ -36,11 +39,6 @@ import cn.walmart.app.widget.App;
 import cn.walmart.app.widget.listener.OnSingleClickListener;
 import cn.walmart.app.widget.listview.AbsListViewAdapter;
 import cn.walmart.app.widget.listview.StickListView;
-
-import java.util.ArrayList;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import pub.devrel.easypermissions.EasyPermissions;
 
 /**
@@ -143,7 +141,7 @@ public class MapFragment extends BaseFragment implements
 
         LatLng latLng = LocationManager.getInstance().getLatLng();
         if (latLng != null) {
-            mLatLng = ShareInfo.getInstance().getLatLng();
+            mLatLng = latLng;
         }
         mAddress = getArguments().getString("address");
 
@@ -280,8 +278,10 @@ public class MapFragment extends BaseFragment implements
         mLocated = true;
         LocationManager manager = LocationManager.getInstance();
         mLocationError = manager.getError();
-        mAddress = manager.getAddress();
-        mLatLng = manager.getLatLng();
+        if (mLocationError == LocationManager.ERROR_NOT) {
+            mAddress = manager.getAddress();
+            mLatLng = manager.getLatLng();
+        }
         onLocateFinish();
     }
 
