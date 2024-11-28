@@ -71,6 +71,12 @@ public class BigDecimalUtils {
         BigDecimal b2 = new BigDecimal(TextUtils.isEmpty(v2) || !isNumber(v2) ? "0" : v2);
         return b1.add(b2);
     }
+    //加法 四舍五入
+    public static BigDecimal add1(String v1, String v2) {
+        BigDecimal b1 = new BigDecimal(v1);
+        BigDecimal b2 = new BigDecimal(v2);
+        return b1.add(b2).setScale(2,BigDecimal.ROUND_HALF_UP);
+    }
 
     /**
      * 提供精确的减法运算。
@@ -91,6 +97,12 @@ public class BigDecimalUtils {
         BigDecimal b1 = new BigDecimal(TextUtils.isEmpty(v1) || !isNumber(v1) ? "0" : v1);
         BigDecimal b2 = new BigDecimal(TextUtils.isEmpty(v2) || !isNumber(v2) ? "0" : v2);
         return b1.multiply(b2);
+    }
+    //乘法 四舍五入
+    public static BigDecimal multiply1(String v1, String v2) {
+        BigDecimal b1 = new BigDecimal(v1);
+        BigDecimal b2 = new BigDecimal(v2);
+        return b1.multiply(b2).setScale(2,BigDecimal.ROUND_HALF_UP);
     }
 
     /**

@@ -1405,8 +1405,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         Log.e("购物车", "firstItemAdapter==null");
                         firstItemAdapter.notifyDataSetChanged();
 //                        bindEmptyView();
-                        isNoCart();
                     } else {
+                        bottom_view.setVisibility(View.VISIBLE);
                         totalPrice.setText(PriceTextUtil.changTVsize(result.getCartSummary().getTotalAmount() + ""));
                         discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
@@ -1418,7 +1418,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
 //                        ticket_rl.setVisibility(View.VISIBLE);
                         firstItemAdapter.notifyDataSetChanged();
-                        isNoCart();
                     }
 //                    cb_item_choice.setChecked(getAllCheckState());
                 }, throwable -> {
@@ -1428,7 +1427,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                    bindEmptyView();
                     mList.clear();
                     firstItemAdapter.notifyDataSetChanged();
-                    isNoCart();
                     EventBus.getDefault().post(new CartNumberEvent());
 //                    cb_item_choice.setChecked(getAllCheckState());
                     Timber.e(throwable, throwable.getMessage());

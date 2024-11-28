@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:padding="16dp"
+    android:orientation="vertical"
+    android:background="@drawable/shape_ffffff_top_16">
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+  <TextView
+      app:layout_constraintLeft_toLeftOf="parent"
+       android:text="订单时间"
+      android:textSize="14sp"
+      android:textColor="@color/color_5c6163"
+      android:layout_width="wrap_content"
+      android:layout_height="match_parent"/>
+
+    <TextView
+        app:layout_constraintRight_toRightOf="parent"
+        android:text="订单时间"
+        android:textSize="14sp"
+        android:textColor="@color/color_111314"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            app:layout_constraintLeft_toLeftOf="parent"
+            android:text="订单编号"
+            android:textSize="14sp"
+            android:textColor="@color/color_5c6163"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"/>
+
+        <TextView
+            app:layout_constraintRight_toRightOf="parent"
+            android:text="订单编号"
+            android:textSize="14sp"
+            android:textColor="@color/color_111314"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            app:layout_constraintLeft_toLeftOf="parent"
+            android:text="售后编号"
+            android:textSize="14sp"
+            android:textColor="@color/color_5c6163"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"/>
+
+        <TextView
+            app:layout_constraintRight_toRightOf="parent"
+            android:text="售后编号"
+            android:textSize="14sp"
+            android:textColor="@color/color_111314"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            app:layout_constraintLeft_toLeftOf="parent"
+            android:text="服务门店"
+            android:textSize="14sp"
+            android:textColor="@color/color_5c6163"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"/>
+
+        <TextView
+            app:layout_constraintRight_toRightOf="parent"
+            android:text="服务门店"
+            android:textSize="14sp"
+            android:textColor="@color/color_111314"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            app:layout_constraintLeft_toLeftOf="parent"
+            android:text="门店地址"
+            android:textSize="14sp"
+            android:textColor="@color/color_5c6163"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"/>
+
+        <TextView
+            app:layout_constraintRight_toRightOf="parent"
+            android:text="门店地址"
+            android:textSize="14sp"
+            android:textColor="@color/color_111314"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            app:layout_constraintLeft_toLeftOf="parent"
+            android:text="退款方式"
+            android:textSize="14sp"
+            android:textColor="@color/color_5c6163"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"/>
+
+        <TextView
+            app:layout_constraintRight_toRightOf="parent"
+            android:text="退款方式"
+            android:textSize="14sp"
+            android:textColor="@color/color_111314"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.appcompat.widget.LinearLayoutCompat>

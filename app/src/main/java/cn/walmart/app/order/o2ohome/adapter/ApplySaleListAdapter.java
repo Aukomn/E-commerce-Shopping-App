@@ -1,0 +1,47 @@
+package cn.walmart.app.order.o2ohome.adapter;
+
+import android.util.Log;
+import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
+import com.bumptech.glide.Glide;
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
+import com.google.gson.Gson;
+import cn.walmart.app.R;
+import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
+import cn.walmart.app.utils.GlideUtils;
+
+public class ApplySaleListAdapter extends BaseQuickAdapter<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO, BaseViewHolder> {
+    public ApplySaleListAdapter() {
+        super(R.layout.item_applysalelists);
+    }
+    @Override
+    protected void convert(@NonNull BaseViewHolder baseViewHolder, MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO itemsDTO) {
+              try {
+                  TextView tv_apply_num= baseViewHolder.getView(R.id.tv_apply_num);
+                  ImageView iv_check= baseViewHolder.getView(R.id.iv_check);
+                 ImageView iv_food= baseViewHolder.getView(R.id.iv_food);
+                 TextView tv_food_introduce= baseViewHolder.getView(R.id.tv_food_introduce);
+                  TextView tv_price= baseViewHolder.getView(R.id.tv_price);
+                  TextView tv_number= baseViewHolder.getView(R.id.tv_number);
+                  Glide.with(mContext).load(itemsDTO.productPicPath).apply(GlideUtils.circleCrop(8)).into(iv_food);
+                  tv_food_introduce.setText(itemsDTO.productCname);
+                  MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO supportedReturnTypesDTO=  itemsDTO.getSupportedReturnTypes().get(0);
+                  tv_price.setText(supportedReturnTypesDTO.getAvailableReturnProductAmount());
+                  tv_number.setText(supportedReturnTypesDTO.getAvailableReturnProductItemNum());
+                  tv_apply_num.setText(itemsDTO.getApplynum());
+                  if(itemsDTO.checked!=null&&itemsDTO.getChecked().equals("1")){
+                      iv_check.setBackgroundResource(R.mipmap.icon_check);
+                  }else {
+                      iv_check.setBackgroundResource(R.mipmap.icon_uncheck);
+                  }
+                  baseViewHolder.addOnClickListener(R.id.iv_check);
+                  baseViewHolder.addOnClickListener(R.id.iv_reduce);
+                  baseViewHolder.addOnClickListener(R.id.iv_add);
+                  Log.v("--->ApplySaleList",new Gson().toJson(itemsDTO));
+              }catch (Exception e){
+                  e.printStackTrace();
+              }
+    }
+}

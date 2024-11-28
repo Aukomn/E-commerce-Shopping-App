@@ -166,6 +166,13 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 
             }
         });
+        holder.getView(R.id.btn_ShenQSH).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onSHOrder(item,holder.getLayoutPosition());
+
+            }
+        });
         //再次开票
         holder.getView(R.id.btn_zaicOpenInvoice).setOnClickListener(new View.OnClickListener() {
             @Override

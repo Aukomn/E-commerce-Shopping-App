@@ -480,7 +480,7 @@
             android:layout_marginRight="@dimen/dp_8"
             android:layout_marginBottom="@dimen/dp_2"
             android:clickable="true"
-            android:src="@mipmap/icon_add" />
+            android:src="@mipmap/icon_add_iv" />
 
         <View
             android:id="@+id/view_reset"
