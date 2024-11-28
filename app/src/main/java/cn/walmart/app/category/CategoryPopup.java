@@ -174,6 +174,18 @@ public class CategoryPopup {
         void callback(int type, float low, float high);
     }
 
+    public interface ImproveSortCallback {
+        void callback(String name, String fieldType, int sortType);
+    }
+
+    public interface ImprovePriceCallback {
+        void callback(String name, float low, float high);
+    }
+
+    public interface ImproveDeliverCallback {
+        void callback(String name, int deliverCode);
+    }
+
     public interface FilterCallback {
         void callback(FilterEntity.DeliveryDTO item, int position);
     }

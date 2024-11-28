@@ -16,7 +16,7 @@ public class MerchantProductBean {
     public List<MerchantProdSecurityListDTO> merchantProdSecurityList;//商品保障信息
     public List<SuperscriptVO> superscriptVO;//商品角标
     public MpRestrictVO mpRestrictVO;
-    public List<GoodsSerial> serialList;
+    public ArrayList<GoodsSerial> serialList;
 
     public static class GoodsSerial {
         public String mpid;
