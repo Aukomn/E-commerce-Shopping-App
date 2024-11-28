@@ -157,22 +157,27 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         switch (deliveryTags.get(0)) {
             case "极速达":
                 TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagFastDelivery);
+                textView.setText(R.string.fast_delivery);
                 textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f0071dc_r3));
                 break;
             case "半日达":
                 TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagHalfDayDelivery);
+                textView.setText(R.string.half_day_delivery);
                 textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f54b92a_r3));
                 break;
             case "全城配":
                 TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagCityWideDelivery);
+                textView.setText(R.string.city_wide_delivery);
                 textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f8e360d_r3));
                 break;
             case "沃选购":
                 TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagWalCertificated);
+                textView.setText(R.string.wal_certificated);
                 textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7ff16e0d_r3));
                 break;
             case "全球购":
                 TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagGlobalPurchasing);
+                textView.setText(R.string.global_purchasing);
                 textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f6a00b4_r3));
                 break;
         }
