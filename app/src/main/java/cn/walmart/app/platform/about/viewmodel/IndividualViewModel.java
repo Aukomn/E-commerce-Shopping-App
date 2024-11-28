@@ -14,6 +14,7 @@ import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -30,8 +31,11 @@ public class IndividualViewModel extends BaseViewModel {
         showLoading(context.requireContext());
         Map<String, Object> params = new ArrayMap<>();
         params.put("extField1", value);
-        params.put("headPicUrl", AccountHelper.getInstance()
-                .getUserInfo().getData().getUserInfo().getHeadPicUrl());
+
+        UserInfoBean userInfo = AccountHelper.getInstance().getUserInfo();
+        if (userInfo != null && userInfo.getData() != null && userInfo.getData().getUserInfo() != null) {
+            params.put("headPicUrl", userInfo.getData().getUserInfo().getHeadPicUrl());
+        }
 
         Disposable subscribe = RetrofitClient.getInstance()
                 .getNewApiService()
