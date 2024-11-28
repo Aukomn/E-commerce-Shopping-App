@@ -98,7 +98,9 @@ import cn.walmart.app.order.layout.PromotionLayout;
 import cn.walmart.app.order.layout.RemarkLayout;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.order.o2ohome.adapter.MultiFloorOrdersAdapter;
+import cn.walmart.app.order.o2ohome.dialog.CheckoutPaymentPopup;
 import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
+import cn.walmart.app.order.o2ohome.dialog.PaymentMethodPopup;
 import cn.walmart.app.order.o2ohome.model.DistributeType;
 import cn.walmart.app.order.o2ohome.model.Ext;
 import cn.walmart.app.order.o2ohome.model.JiJiBaoBean;
@@ -317,6 +319,12 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     NestedScrollView ns_view;
     @BindView(R.id.tv_out_stock_tips)
     TextView tv_out_stock_tips;
+    @BindView(R.id.rl_pay_tip)
+    RelativeLayout rl_pay_tip;
+    @BindView(R.id.ll_pay_list)
+    LinearLayout ll_pay_list;
+    @BindView(R.id.ll_channel_list_popup)
+    LinearLayout ll_channel_list_popup;
     private List<String> cartIds;
     private DeliveryTimeListDialog timeListDialog;
     /**
@@ -381,7 +389,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     private MultiFloorOrdersAdapter multiFloorOrdersAdapter;
 
     RechargeChannelItemAdapter mRechargeChannelItemAdapter;
+    RechargeChannelItemPopupAdapter mRechargeChannelItemPopupAdapter;
     RecyclerView mRechargeChannelRV;
+
+    RecyclerView mRechargeChannelPopupRV;
 
     public static final String EXTRA_USER_ADDRESS_ID = "userAddressId";
     public static final String EXTRA_STORE_MP_NUM = "mpList";
@@ -414,6 +425,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     int hasNotSupportReturnPolicy;
     //缺货描述
     List<OutStockBean> outStockList = new ArrayList<>();
+
+    private Rect rect = new Rect();
 
     public static HomeCheckoutFragment newInstance(ArrayList<MpListBean> mpListInfo, String userAddressId) {
         Bundle bundle = new Bundle();
@@ -550,16 +563,43 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         });
 
         mRechargeChannelItemAdapter = new RechargeChannelItemAdapter(null);
+        mRechargeChannelItemPopupAdapter = new RechargeChannelItemPopupAdapter(null);
         mRechargeChannelRV = findViewById(R.id.rv_channel_list);
+        mRechargeChannelPopupRV = findViewById(R.id.rv_channel_list_popup);
         mRechargeChannelRV.setAdapter(mRechargeChannelItemAdapter);
+        mRechargeChannelPopupRV.setAdapter(mRechargeChannelItemPopupAdapter);
 
         tv_buyer_reading.getPaint().setFlags(Paint.UNDERLINE_TEXT_FLAG); //下划线
+
+        ns_view.getViewTreeObserver().addOnScrollChangedListener(new ViewTreeObserver.OnScrollChangedListener() {
+            @Override
+            public void onScrollChanged() {
+                checkRlPayTipVisibility();
+            }
+        });
 
 
         if(checkoutInfo != null){
             bindGoodsInfo(checkoutInfo);
         } else {
             CheckStore();
+        }
+    }
+
+    private void checkRlPayTipVisibility() {
+        // 获取ll_pay_list的位置和大小
+        ll_pay_list.getGlobalVisibleRect(rect);
+
+        // 获取屏幕的高度
+        int screenHeight = getResources().getDisplayMetrics().heightPixels;
+
+        // 检查ll_pay_list是否在屏幕上
+        if (rect.bottom >= 0 && rect.top <= screenHeight) {
+            // ll_pay_list出现在屏幕内
+            rl_pay_tip.setVisibility(View.GONE);
+        } else {
+            // ll_pay_list不在屏幕内
+            rl_pay_tip.setVisibility(View.VISIBLE);
         }
     }
 
@@ -581,7 +621,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     @OnClick({R.id.iv_goback, R.id.rl_go_home, R.id.rl_let_me, R.id.tv_add, R.id.rl_distribute_address_info,
             R.id.rl_ziti_address_info, R.id.iv_ziti_address_arrow, R.id.tv_contact_mobile, R.id.tv_ziti_reach_time, R.id.ll_prescription,
             R.id.ll_choice_coupons, R.id.tv_commit, R.id.iv_dismiss_bubble, R.id.ly_show_bubble, R.id.tv_show_bubble,
-            R.id.user_protocol, R.id.iv_rule, R.id.iv_explain, R.id.tv_buyer_reading, R.id.tv_out_stock_tips})
+            R.id.user_protocol, R.id.iv_rule, R.id.iv_explain, R.id.tv_buyer_reading, R.id.tv_out_stock_tips
+            , R.id.rl_pay_tip, R.id.iv_close_popup, R.id.bg_view})
     public void onViewClick(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
@@ -683,11 +724,12 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 /*if (isVerifyCommit()) {
                     startPaymentPage();
                 }*/
-                if(mRechargeChannelItemAdapter.getChoiceOuterChannel() == null){
+                if(mRechargeChannelItemAdapter.getChoiceOuterChannel() == null  && mRechargeChannelItemPopupAdapter.getChoiceOuterChannel() == null){
                     showToast("请选择支付方式");
                     return;
                 }
                 if(ll_exchange_goods_describe.getVisibility() == View.VISIBLE && !cb_checkbox_exchange_goods.isChecked()){
+                    ll_channel_list_popup.setVisibility(View.GONE);
                     ns_view.smoothScrollTo(0, ns_view.getBottom());
                     // 延时300毫秒后显示弹窗
                     new Handler().postDelayed(new Runnable() {
@@ -698,7 +740,13 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     }, 300); // 延时300毫秒
                     return;
                 }
-                if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(mRechargeChannelItemAdapter.getChoiceOuterChannel().getApp_id())){
+                PaymentChannelVO choiceOuterChannel = null;
+                if(mRechargeChannelItemAdapter.getChoiceOuterChannel() != null){
+                    choiceOuterChannel = mRechargeChannelItemAdapter.getChoiceOuterChannel();
+                } else if (mRechargeChannelItemPopupAdapter.getChoiceOuterChannel() != null) {
+                    choiceOuterChannel = mRechargeChannelItemPopupAdapter.getChoiceOuterChannel();
+                }
+                if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterChannel.getApp_id())){
                     payDialog();
                     return;
                 }
@@ -737,7 +785,25 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 }
                 outStockPopup.showPopupWindow();
                 break;
+            case R.id.rl_pay_tip:
+                ll_channel_list_popup.setVisibility(View.VISIBLE);
+                //showPaymentPopup();
+                break;
+            case R.id.iv_close_popup:
+            case R.id.bg_view:
+                ll_channel_list_popup.setVisibility(View.GONE);
+                break;
         }
+    }
+
+    CheckoutPaymentPopup mPaymentPopup;
+    private void showPaymentPopup() {
+        if(mPaymentPopup == null){
+            mPaymentPopup = new CheckoutPaymentPopup(getContext(), checkoutInfo, this, orderAmount);
+            mPaymentPopup.setOnPaymentListener(() -> {
+            });
+        }
+        mPaymentPopup.showPopupWindow();
     }
 
     OutStockPopup outStockPopup;
@@ -1763,6 +1829,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         }
         Log.v("daasaaa","=="+paymentChannelVOList.get(0).getApp_display_name());
         mRechargeChannelItemAdapter.setNewData(paymentChannelVOList);
+        mRechargeChannelItemPopupAdapter.setNewData(paymentChannelVOList);
     }
 
     public class RechargeChannelItemAdapter extends BaseQuickAdapter<PaymentChannelVO, BaseViewHolderExt> {
@@ -1829,15 +1896,83 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         }
     }
 
+    public class RechargeChannelItemPopupAdapter extends BaseQuickAdapter<PaymentChannelVO, BaseViewHolderExt> {
+        private PaymentChannelVO choiceOuterChannel;
+
+        public RechargeChannelItemPopupAdapter(@Nullable List<PaymentChannelVO> data) {
+            super(R.layout.popup_recharge_channel_item, data);
+        }
+
+        @Override
+        protected void convert(@NonNull BaseViewHolderExt helper, PaymentChannelVO item) {
+            Log.v("daasaaa","2=="+item.getApp_display_name());
+            CheckBox cb_item_choice = helper.getView(R.id.cb_item_choice);
+            if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id())){
+                if(item.getWftGiftCardStatus() == 0){
+                    helper.setText(R.id.tv_gift_card_tips, "无购物卡，可前往沃尔玛卡包小程序绑定");
+                    cb_item_choice.setEnabled(false);
+                    cb_item_choice.setClickable(false);
+                } else if(item.getWftGiftCardStatus() == 1){
+                    double wftGiftCardBalanceTotal = item.getWftGiftCardBalanceTotal();
+                    if(wftGiftCardBalanceTotal >= orderAmount){
+                        cb_item_choice.setEnabled(true);
+                        cb_item_choice.setClickable(true);
+                    } else {
+                        cb_item_choice.setEnabled(false);
+                        cb_item_choice.setClickable(false);
+                    }
+                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+wftGiftCardBalanceTotal+"）");
+                }
+            } else {
+                cb_item_choice.setEnabled(true);
+                cb_item_choice.setClickable(true);
+            }
+            cb_item_choice.setChecked(item.isChoice());
+            helper.loadImage(R.id.iv_logo, getContext(), item.getImg())
+                    .setText(R.id.tv_promotion_msg, item.getApp_des())
+                    .setGone(R.id.tv_promotion_msg, !TextUtils.isEmpty(item.getApp_des()))
+                    .setGone(R.id.tv_gift_card_tips, PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id()))
+                    .setText(R.id.tv_channel_name, item.getApp_display_name())
+                    .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
+                        if (isChecked) {
+                            final List<PaymentChannelVO> data = getData();
+                            for (PaymentChannelVO channelItem : data) {
+                                channelItem.setChoice(false);
+                            }
+                            item.setChoice(true);
+                            choiceOuterChannel = item;
+                            notifyDataSetChanged();
+                        } else {
+                            // 如果是当前选中的CheckBox，则不允许取消选中
+                            if (item.equals(choiceOuterChannel)) {
+                                cb_item_choice.setChecked(true); // 重新设置为选中状态
+                            }
+                        }
+                    });
+        }
+
+        public PaymentChannelVO getChoiceOuterChannel() {
+            return choiceOuterChannel;
+        }
+
+        public void setChoiceOuterChannelCancel() {
+            choiceOuterChannel = null;
+        }
+    }
+
     String choiceOuterAppId = "";
     public void getItemCateData() {
         Map<String, Object> options = new HashMap<>();
         final PaymentChannelVO choiceOuterChannel = mRechargeChannelItemAdapter.getChoiceOuterChannel();
+        final PaymentChannelVO choiceOuterChannelPopup = mRechargeChannelItemPopupAdapter.getChoiceOuterChannel();
         if (choiceOuterChannel != null) {
             long paymentConfigId = choiceOuterChannel.getPaymentConfigId();
-            //options.put("paymentConfigId", "24100814354639");
             options.put("paymentConfigId", paymentConfigId);
             choiceOuterAppId = choiceOuterChannel.getApp_id();
+        } else if (choiceOuterChannelPopup != null) {
+            long paymentConfigId = choiceOuterChannelPopup.getPaymentConfigId();
+            options.put("paymentConfigId", paymentConfigId);
+            choiceOuterAppId = choiceOuterChannelPopup.getApp_id();
         }
         options.put("activityPlatform", "1");
         options.put("orderCode", orderCode);
