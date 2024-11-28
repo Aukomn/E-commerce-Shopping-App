@@ -89,6 +89,7 @@ import cn.walmart.app.utils.WidgetsSkipHelper;
 import cn.walmart.app.widget.CenteredImageSpan;
 import cn.walmart.app.widget.drawable.CornerBorderDrawable;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
+import cn.walmart.app.widget.recyclerView.itemdecoration.StaggeredGridSpacingItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -511,6 +512,10 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 if (cate.getTitle().equals(title)) {
                     cmsHomeAdapter.setDefaultTab(i);
                     cateInfo.setCheck(true);
+                    if(mAllKindsAdapter != null){
+                        mAllKindsAdapter.notifyDataSetChanged();
+                    }
+
                     long moduleId = tabs.get(i).getModules().get(0).getId();
                     LogUtils.d(TAG,"moduleId=="+moduleId);
                     getGoods(mhelper,String.valueOf(moduleId),true);
@@ -676,7 +681,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 protected void convert(@NonNull BaseViewHolderExt helper, GoodModuleDataBean.ListObj item) {
                     boolean hasGoodsNameTag = false;
                     int screenWidth = ScreenUtils.getScreenWidth(); //  减去左右两边边距
-                    int itemWidth = screenWidth / 2 - ScreenUtils.dp2px(8);
+                    int itemWidth = screenWidth / 2 ;
                     LogUtils.d(TAG,"CardView itemWidth=="+itemWidth);
                     try {
                         ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
@@ -860,11 +865,16 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
             recommendGoodsRV.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
             if (recommendGoodsRV.getItemDecorationCount() == 0) {
-                recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(mContext)
-                        .horSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
-                        .verSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
-                        .showLastDivider(false)
-                        .build());
+                // 创建并添加ItemDecoration来设置间距
+                int spacing = DisplayUtil.dip2px(mContext,8);  // 间距大小，可根据实际需求调整
+                boolean includeEdge = true;  // 是否包含边缘间距，按需选择
+                recommendGoodsRV.addItemDecoration(new StaggeredGridSpacingItemDecoration(2, spacing, includeEdge));
+
+//                recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(mContext)
+//                        .horSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
+//                        .verSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
+//                        .showLastDivider(false)
+//                        .build());
             }
             recommendGoodsRV.setAdapter(mGoodsAdapter);
         }

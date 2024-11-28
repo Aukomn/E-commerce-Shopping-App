@@ -1976,6 +1976,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     tvTitle.setTextSize(16);
                     tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
                     ivSelectFire.setVisibility(View.VISIBLE);
+                    helper.setGone(R.id.view_select_indicates,true);
                     /*if (!StringUtil.isEmpty(subActiveColorBean.getActiveSubBgColor())) {
                         CornerBorderDrawable.setDrawable(tv_category_name,
                                 SizeUtil.pxFormDip(10, mContext),
@@ -1989,6 +1990,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     ivSelectFire.setVisibility(View.INVISIBLE);
                     tvTitle.setTextSize(14);
                     tvTitle.setTypeface(Typeface.DEFAULT);
+                    helper.setGone(R.id.view_select_indicates,false);
                     //CornerBorderDrawable.setDrawable(tv_category_name,
                     //     SizeUtil.pxFormDip(10, mContext),
                     //    Color.parseColor(StringUtil.isEmpty(subDefaultColorBean.getSubBgColor()) ? "#00000000" : subDefaultColorBean.getSubBgColor()));//没选中，子标题背景色设置为透明
