@@ -39,6 +39,17 @@
         android:visibility="invisible"
         android:src="@mipmap/tab_select_fire" />
 
+    <View
+        android:id="@+id/view_select_indicates"
+        android:layout_width="44dp"
+        android:layout_height="6dp"
+        android:layout_alignBottom="@+id/tv_category_title"
+        android:layout_centerHorizontal="true"
+        android:visibility= "gone"
+        android:alpha="0.8"
+        android:background="@drawable/bg_select_indicates"
+        />
+
     <TextView
         android:id="@+id/tv_category_name"
         android:layout_width="66dp"
