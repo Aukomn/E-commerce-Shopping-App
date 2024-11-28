@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
@@ -16,6 +17,7 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -95,6 +97,7 @@ import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.LinkJumpHelper;
+import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PreferenceUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
@@ -499,6 +502,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 setRlNewLocationVisible();
                 getTip();
                 getWidgetsInfo(true);
+                getAdPopWidgetsInfo();
                 break;
         }
     }
@@ -592,7 +596,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
         EventBus.getDefault().register(this);
 
-        getWidgetsInfo();
+        getAdPopWidgetsInfo();
 
         if (AccountHelper.getInstance().isLogin()) {
             hoverWindow();
@@ -926,37 +930,37 @@ public class PlatformHomeFragment extends BaseFragment {
 
     //首页广告
     @SuppressLint("CheckResult")
-    private void getWidgetsInfo() {
+    private void getAdPopWidgetsInfo() {
         String storeIds = null;
         String deliveryTypes = "1,2,3";
-        List<String> storeList = new ArrayList<>();
-        List<String> deliveryTypesList = new ArrayList<>();
-        List<StoreIdTypeBean> storeIdTypeList = ShareInfo.getInstance().getStoreIdTypeList();
-        if (storeIdTypeList != null && storeIdTypeList.size() > 0) {
-            for (int i = 0; i < storeIdTypeList.size(); i++) {
-                StoreIdTypeBean storeIdTypeBean = storeIdTypeList.get(i);
-                String tempDeliveryType = storeIdTypeBean.getDeliveryType() + "";
-                String tmpStoreId = storeIdTypeBean.getStoreId() + "";
-                if (!storeList.contains(tmpStoreId)) {
-                    storeList.add(tmpStoreId);
-                }
-                if (!storeList.contains(tempDeliveryType)) {
-                    storeList.add(tempDeliveryType);
-                }
-            }
+//        List<String> storeList = new ArrayList<>();
+//        List<String> deliveryTypesList = new ArrayList<>();
+//        List<StoreIdTypeBean> storeIdTypeList = ShareInfo.getInstance().getStoreIdTypeList();
+//        if (storeIdTypeList != null && storeIdTypeList.size() > 0) {
+//            for (int i = 0; i < storeIdTypeList.size(); i++) {
+//                StoreIdTypeBean storeIdTypeBean = storeIdTypeList.get(i);
+//                String tempDeliveryType = storeIdTypeBean.getDeliveryType() + "";
+//                String tmpStoreId = storeIdTypeBean.getStoreId() + "";
+//                if (!storeList.contains(tmpStoreId)) {
+//                    storeList.add(tmpStoreId);
+//                }
+//                if (!storeList.contains(tempDeliveryType)) {
+//                    storeList.add(tempDeliveryType);
+//                }
+//            }
+//
+//        }
+//        if (storeList != null && storeList.size() > 0) {
+//            storeIds = String.join(",", storeList);
+//        }
 
-        }
-        if (storeList != null && storeList.size() > 0) {
-            storeIds = String.join(",", storeList);
-        }
-
-        if (deliveryTypesList != null && deliveryTypesList.size() > 0) {
-            deliveryTypes = String.join(",", deliveryTypesList);
-        }
-
+//        if (deliveryTypesList != null && deliveryTypesList.size() > 0) {
+//            positioner = String.join(",", deliveryTypesList);
+//        }
+        String positioner = ShareInfo.getInstance().getPositioner();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getHomePopupADList(1, 1, 204, deliveryTypes, storeIds, "3000")
+                .getHomePopupADList(1, 1, 204, positioner, "3000")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -998,7 +1002,7 @@ public class PlatformHomeFragment extends BaseFragment {
                             }
                         }
                     });
-                    String prefKey = "latest_" + adMaterial.getId();
+                    String prefKey = "ad_latest_showtime";
                     if (isNeedShowADPop(prefKey) && !homeAdPopup.isShowing()) {
                         homeAdPopup.showPopupWindow();
                         PreferenceUtil.putLong(getContext(), prefKey, Calendar.getInstance().getTimeInMillis());
@@ -1018,7 +1022,6 @@ public class PlatformHomeFragment extends BaseFragment {
                 return false;
             }
         }
-        PreferenceUtil.clearStartWithSpecificKey(getContext(), "latest_");
         return true;
     }
 
@@ -1835,6 +1838,7 @@ public class PlatformHomeFragment extends BaseFragment {
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
                 if(mShouldScroll && RecyclerView.SCROLL_STATE_IDLE == newState){
+                    LogUtil.d("PlatformHome","onScrollStateChanged  SCROLL_STATE_IDLE and ShouldScroll");
                     mShouldScroll = false;
                     smoothMoveToPosition(recyclerView,mToPostion);
                 }
@@ -1898,12 +1902,14 @@ public class PlatformHomeFragment extends BaseFragment {
         if (rv_category_filter.getItemDecorationCount() == 0) {
             rv_category_filter.addItemDecoration(new VerticalDividerItemDecoration.Builder(getContext())
                     .colorResId(R.color.color_transparent)
-                    .sizeResId(R.dimen.dp_16)
+                    .sizeResId(R.dimen.dp_3)
                     .build());
         }
-        if (!StringUtil.isEmpty(pageBgColor)) {
-            rv_category_filter.setBackgroundColor(Color.parseColor(pageBgColor));
+        String tabBackColor = tabTVB.getBackgroundColor();
+        if (StringUtil.isEmpty(tabBackColor)) {
+            tabBackColor = "#ffffffff";
         }
+        rv_category_filter.setBackgroundColor(Color.parseColor(tabBackColor));
         rv_category_filter.setAdapter(mTabAdapter);
     }
 
@@ -1928,6 +1934,16 @@ public class PlatformHomeFragment extends BaseFragment {
             SubActiveColorBean subActiveColorBean = tabTVB.getSubActiveColor();*/
             //背景图
             String backgroundImg = tabTVB.getBackgroundImg();
+            ImageView tabIcon = helper.getView(R.id.iv_tab_icon);
+            TextView tvTitle = helper.getView(R.id.tv_category_title);
+            if(StringUtil.isEmpty(cate.getPic())){
+                tabIcon.setVisibility(View.GONE);
+                tvTitle.setVisibility(View.VISIBLE);
+            }else {
+                tabIcon.setVisibility(View.VISIBLE);
+                Glide.with(mContext).load(cate.getPic()).into(tabIcon);
+                tvTitle.setVisibility(View.GONE);
+            }
             try {
                 helper.setText(R.id.tv_category_title, cate.getTitle())
                         .setText(R.id.tv_category_name, cate.getName())
@@ -1940,13 +1956,20 @@ public class PlatformHomeFragment extends BaseFragment {
                                 : *//*Color.parseColor(defaultColorBean.getFontColor()))*/
                         .setOnClickListener(R.id.ly_cate, v -> {
                             refreshThreeColumns(cate, allCate);
-                            mCmsHomeAdapter.checkItem(cate);
+                            mCmsHomeAdapter.checkItem(cate);  //  通知下面tab 刷新最新选中效果
                         });
 
 
                 TextView tv_category_name = helper.getView(R.id.tv_category_name);
-                LinearLayout ly_cate = helper.getView(R.id.ly_cate);
+                RelativeLayout ly_cate = helper.getView(R.id.ly_cate);
+                ly_cate.setBackgroundColor(getResources().getColor(R.color.white));
+                ly_cate.setGravity(Gravity.CENTER_VERTICAL);
+                ImageView ivSelectFire = helper.getView(R.id.iv_select_fire);
                 if (cate.getCheck()) {
+                    LogUtils.d(TAG,cate.getTitle()+" is checked");
+                    tvTitle.setTextSize(16);
+                    tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
+                    ivSelectFire.setVisibility(View.VISIBLE);
                     /*if (!StringUtil.isEmpty(subActiveColorBean.getActiveSubBgColor())) {
                         CornerBorderDrawable.setDrawable(tv_category_name,
                                 SizeUtil.pxFormDip(10, mContext),
@@ -1956,10 +1979,14 @@ public class PlatformHomeFragment extends BaseFragment {
                         ly_cate.setBackgroundColor(Color.parseColor(activeColorBean.getActiveBgColor()));
                     }*/
                 } else {
+                    LogUtils.d(TAG,cate.getTitle()+" is unchecked");
+                    ivSelectFire.setVisibility(View.INVISIBLE);
+                    tvTitle.setTextSize(14);
+                    tvTitle.setTypeface(Typeface.DEFAULT);
                     //CornerBorderDrawable.setDrawable(tv_category_name,
                     //     SizeUtil.pxFormDip(10, mContext),
                     //    Color.parseColor(StringUtil.isEmpty(subDefaultColorBean.getSubBgColor()) ? "#00000000" : subDefaultColorBean.getSubBgColor()));//没选中，子标题背景色设置为透明
-                    ly_cate.setBackgroundColor(Color.parseColor("#00000000"));
+//                    ly_cate.setBackgroundColor(Color.parseColor("#00000000"));
                 }
 
             } catch (Exception e) {
@@ -2020,6 +2047,7 @@ public class PlatformHomeFragment extends BaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLoginSuccess(LoginSuccessEvent loginSuccessEvent) {
         getWidgetsInfo(true);
+        getAdPopWidgetsInfo();
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)

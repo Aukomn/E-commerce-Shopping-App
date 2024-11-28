@@ -19,7 +19,8 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.detail.entity.EvaluateTag;
-import cn.walmart.app.detail.entity.Quintuple;
+import cn.walmart.app.detail.entity.GoodsDelivery;
+import cn.walmart.app.detail.entity.Hexuple;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.login.AccountHelper;
@@ -36,20 +37,22 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
 
     public final MutableLiveData<Boolean> init = new MutableLiveData<>();
     public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
-    public final MutableLiveData<List<GoodsBannerBean>> bannerList = new MutableLiveData<>();
+    public final MutableLiveData<ArrayList<GoodsBannerBean>> bannerList = new MutableLiveData<>();
     public final MutableLiveData<MerchantProductBean.ProductVODTO> productVO = new MutableLiveData<>();
     public final MutableLiveData<MerchantProductBean.ProductInfoVODTO> productInfoVO = new MutableLiveData<>();
     public final MutableLiveData<List<MerchantProductBean.SuperscriptVO>> superscriptVO = new MutableLiveData<>();
+    public final MutableLiveData<MerchantProductBean.MpRestrictVO> mpRestrictVO = new MutableLiveData<>();
     public final MutableLiveData<List<RespCouponTag>> couponTag = new MutableLiveData<>();
-    public final MutableLiveData<BaseReq<List<ReviewsData>>> reviewsList = new MutableLiveData<>();
-    public final MutableLiveData<List<EvaluateTag>> statisticsList = new MutableLiveData<>();
+    public final MutableLiveData<BaseReq<ArrayList<ReviewsData>>> reviewsList = new MutableLiveData<>();
+    public final MutableLiveData<ArrayList<EvaluateTag>> statisticsList = new MutableLiveData<>();
     public final MutableLiveData<List<String>> goodsFeature = new MutableLiveData<>();
+    public final MutableLiveData<GoodsDelivery> goodsDelivery = new MutableLiveData<>();
 
     public void fetchProductInfo(String productId) {
         showLoading();
         Disposable subscribe = Observable
                 .zip(getProductDetails(productId), getProductsTagList(Long.parseLong(productId)), getCommonList(productId), getStatistics(productId), getCartCount(), (item1, item2, item3, item4, item5)
-                        -> new Quintuple<>(item1.getData(), item2.getData(), item3, item4.getData(), item5.getData()))
+                        -> new Hexuple<>(item1.getData(), item2.getData(), item3, item4.getData(), item5.getData(), null))
                 .flatMap(it -> getProductsPrice(it.getFirst().productVO.id)
                         .flatMap(priceItem -> {
                             if (priceItem.isSuccess() && !ObjectUtils.isEmpty(priceItem.getData())) {
@@ -64,7 +67,16 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                 }
                                 return Observable.just(it);
                             }
-                            return Observable.error(new RuntimeException("结果返回异常"));
+                            return Observable.error(new RuntimeException(priceItem.getMessage()));
+                        })
+                ).flatMap(it -> getDeliveryTime(String.valueOf(it.getFirst().productVO.storeId))
+                        .flatMap(result -> {
+                            if (result.isSuccess()) {
+                                it.setSixth(result.getData());
+                                return Observable.just(it);
+                            } else {
+                                return Observable.error(new RuntimeException(result.getMessage()));
+                            }
                         })
                 )
                 .subscribe(
@@ -76,7 +88,9 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             superscriptVO.setValue(result.getFirst().superscriptVO);
                             reviewsList.setValue(result.getThird());
                             statisticsList.setValue(result.getFourth());
+                            mpRestrictVO.setValue(result.getFirst().mpRestrictVO);
                             goodsFeature.setValue(mappingFeature(result.getFirst()));
+                            goodsDelivery.setValue((GoodsDelivery) result.getSixth());
                             cartCount.setValue(result.getFifth());
                             init.setValue(true);
                             dismissLoading();
@@ -92,7 +106,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     private Observable<BaseReq<MerchantProductBean>> getProductDetails(String productId) {
         Map<String, Object> params = new HashMap<>();
         params.put("mpId", productId);
-        params.put("type", "1,2,3,4,5,6,7,8");
+        params.put("type", "1,2,3,4,5,6,7,8,9");
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductDetails(params)
@@ -159,7 +173,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
         }
     }
 
-    public Observable<BaseReq<List<ReviewsData>>> getCommonList(String goodsId) {
+    public Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(String goodsId) {
         Map<String, Object> params = new ArrayMap<>();
         params.put("mpId", goodsId);
         params.put("page", 1);
@@ -177,7 +191,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 });
     }
 
-    public Observable<BaseReq<List<EvaluateTag>>> getStatistics(String goodsId) {
+    public Observable<BaseReq<ArrayList<EvaluateTag>>> getStatistics(String goodsId) {
         Map<String, Object> params = new ArrayMap<>();
         params.put("merchantProductId", goodsId);
         return RetrofitClient.getInstance()
@@ -189,11 +203,25 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                     if (it.isSuccess()) {
                         return Observable.just(it);
                     } else {
-                        BaseReq<List<EvaluateTag>> objectBaseReq = new BaseReq<>();
+                        BaseReq<ArrayList<EvaluateTag>> objectBaseReq = new BaseReq<>();
                         objectBaseReq.setCode("0");
                         objectBaseReq.setData(new ArrayList<>());
                         return Observable.just(objectBaseReq);
                     }
+                });
+    }
+
+    public Observable<BaseReq<GoodsDelivery>> getDeliveryTime(String storeId) {
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getDeliveryTimeNew(ShareInfo.getInstance().getPositioner(), storeId)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .flatMap(it -> {
+                    if (it.isSuccess()) {
+                        return Observable.just(it);
+                    }
+                    return Observable.error(new RuntimeException(it.getMessage()));
                 });
     }
 
@@ -222,8 +250,8 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     }
 
 
-    private List<GoodsBannerBean> mappingBanner(MerchantProductBean bean) {
-        List<GoodsBannerBean> list = new ArrayList<>();
+    private ArrayList<GoodsBannerBean> mappingBanner(MerchantProductBean bean) {
+        ArrayList<GoodsBannerBean> list = new ArrayList<>();
         if (!ObjectUtils.isEmpty(bean.merchantProdMediaList)) {
             for (int i = 0; i < bean.merchantProdMediaList.size(); i++) {
                 GoodsBannerBean bannerBean = new GoodsBannerBean();

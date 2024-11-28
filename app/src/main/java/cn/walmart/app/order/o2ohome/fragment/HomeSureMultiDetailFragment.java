@@ -130,7 +130,7 @@ public class HomeSureMultiDetailFragment extends BaseFragment {
             holder.setText(R.id.tv_goods_count, "x" + productBean.getNum());
 
             //处方药标签
-            holder.setGone(R.id.tv_medical_type, productBean.getIsMedicalRx() == 1);
+            //holder.setGone(R.id.tv_medical_type, productBean.getIsMedicalRx() == 1);
 
 //            if (productBean.getOriginalPrice() > 0) {
 //                holder.setVisible(R.id.tv_goods_market_price, true);

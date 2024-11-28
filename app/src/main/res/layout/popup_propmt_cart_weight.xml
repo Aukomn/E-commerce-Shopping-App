@@ -39,8 +39,8 @@
             android:textColor="@color/color_111314"
             android:textSize="@dimen/sp_16"
             android:textStyle="bold"
-            android:visibility="gone"
-            tools:text="优惠券使用说明"
+
+            tools:text="超重提示"
             tools:visibility="visible" />
 
         <LinearLayout

@@ -1,6 +1,7 @@
 package cn.walmart.app.base.network;
 
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -34,6 +35,7 @@ import cn.walmart.app.depositcard.bean.DepositCardBillItemBean;
 import cn.walmart.app.depositcard.bean.DepositCardCodeBean;
 import cn.walmart.app.depositcard.bean.DepositCardItemBean;
 import cn.walmart.app.detail.entity.EvaluateTag;
+import cn.walmart.app.detail.entity.GoodsDelivery;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.group.bean.ApplyRefundBean;
@@ -2663,14 +2665,14 @@ public interface ApiService2 {
      * 获取评论
      */
     @GET("/social-web/frontapi/productcommentlist/product/comment/list")
-    Observable<BaseReq<List<ReviewsData>>> getCommonList(
+    Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(
             @QueryMap Map<String, Object> params);
 
     /**
      * 获取标签
      */
     @GET("/social-web/frontapi/productcommentlist/product/comment/evaluateTag/statistics")
-    Observable<BaseReq<List<EvaluateTag>>> getStatistics(
+    Observable<BaseReq<ArrayList<EvaluateTag>>> getStatistics(
             @QueryMap Map<String, Object> params
     );
 
@@ -2852,6 +2854,9 @@ public interface ApiService2 {
     @GET("/ouser-web/frontapi/coverage/getDeliveryTime")
     Observable<ResultCode<GetDeliveryTimeBean>> getDeliveryTime(@Query("positioner") String positioner, @Query("storeId") String storeId);
 
+    @GET("/ouser-web/frontapi/coverage/getDeliveryTime")
+    Observable<BaseReq<GoodsDelivery>> getDeliveryTimeNew(@Query("positioner") String positioner, @Query("storeId") String storeId);
+
     //选择配送时间
     @POST("/frontier-trade-web/frontapi/checkout/user/delivery/update")
     Observable<HttpResponse<WalmartCheckoutBean>> deliveryUpdate(@Body Map<String, Object> options);
@@ -2872,8 +2877,7 @@ public interface ApiService2 {
             @Query("pageNo") int pageNo,
             @Query("pageSize") int pageSize,
             @Query("space") int space,
-            @Query("deliveryTypes") String deliveryTypes,
-            @Query("storeIds") String storeIds,
+            @Query("positioner") String positioner,
             @Query("companyId") String companyId
 
     );
