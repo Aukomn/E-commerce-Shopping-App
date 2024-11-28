@@ -7,6 +7,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -99,6 +100,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     BadgeValueTextView tv_cart_badge;
     @BindView(R.id.recyclerView)
     RecyclerView recyclerView;
+    @BindView(R.id.noDataLayout)
+    RelativeLayout noDataLayout;
 
     @BindView(R.id.ly_pull_refresh)
     SmartRefreshLayout refreshLayout;
@@ -486,10 +489,16 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     getRecommendedData();
                 }
             } else {
-                setRecommendMode();
-                params.firstPage();
-                // search数据到底了，开始推荐
-                getRecommendedData();
+                if (params.getPageNum() == 1) {
+                    // 无数据,不拉推荐
+                    noDataLayout.setVisibility(View.VISIBLE);
+                    refreshLayout.setEnableLoadMore(false);
+                } else {
+                    setRecommendMode();
+                    params.firstPage();
+                    // search数据到底了，开始推荐
+                    getRecommendedData();
+                }
             }
         });
 
