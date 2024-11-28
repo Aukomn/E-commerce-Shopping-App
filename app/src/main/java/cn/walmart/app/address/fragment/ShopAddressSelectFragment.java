@@ -623,6 +623,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, PoiInfo item) {
+            helper.setVisible(R.id.divider, helper.getLayoutPosition() != (getItemCount() - 1));
             int position = helper.getLayoutPosition();
             helper.setText(R.id.tv_location_poi, Html.fromHtml(position == 0
                             ? "<font color='#5C6163'>[当前位置]</font>" + item.poiItem.getTitle() : item.poiItem.getTitle()))
