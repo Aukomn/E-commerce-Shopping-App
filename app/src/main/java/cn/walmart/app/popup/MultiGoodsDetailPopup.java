@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.animation.Animation;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -22,6 +23,7 @@ import cn.walmart.app.bundle.DataHolder;
 import cn.walmart.app.order.o2ohome.model.StoreInfoItemBean;
 import cn.walmart.app.order.platform.bean2.CheckoutBean;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import razerdp.basepopup.BasePopupWindow;
@@ -32,31 +34,27 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
 
     RecyclerView recycler_view;
     ImageView close;
+    List<WalmartCheckoutBean.MpList> productList;
+    TextView tv_total_weight;
+    String orderWeight;
 
-    public MultiGoodsDetailPopup(Context context) {
+    public MultiGoodsDetailPopup(Context context, List<WalmartCheckoutBean.MpList> productList, String orderWeight) {
         super(context);
         setOutSideDismiss(true);
+        this.productList = productList;
+        this.orderWeight = orderWeight;
         initView();
     }
 
     @Override
     public View onCreateContentView() {
-        return createPopupById(R.layout.popup_location_tips);
-    }
-
-    @Override
-    protected Animation onCreateShowAnimation() {
-        return SimpleAnimationUtils.getDefaultScaleAnimation(true);
-    }
-
-    @Override
-    protected Animation onCreateDismissAnimation() {
-        return SimpleAnimationUtils.getDefaultScaleAnimation(false);
+        return createPopupById(R.layout.popup_multi_goods);
     }
 
     private void initView() {
         recycler_view = findViewById(R.id.recycler_view);
         close = findViewById(R.id.close);
+        tv_total_weight = findViewById(R.id.tv_total_weight);
 
         close.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -65,10 +63,12 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
             }
         });
 
-        List<WalmartCheckoutBean.MpList> productList = DataHolder.getInstance().getProductList();
         MultiDetailAdapter detailAdapter = new MultiDetailAdapter(productList, getContext());
         recycler_view.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
         recycler_view.setAdapter(detailAdapter);
+        if(!StringUtil.isEmpty(orderWeight)){
+            tv_total_weight.setText("包裹重量约为："+orderWeight+"kg");
+        }
     }
 
 
