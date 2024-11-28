@@ -192,6 +192,51 @@
         app:layout_constraintTop_toBottomOf="@id/cl_product_info">
 
         <TextView
+            android:id="@+id/tv_goods_standard_tips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="12dp"
+            android:text="已选"
+            android:textColor="#888E91"
+            android:textSize="13sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_goods_standard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:textColor="#111314"
+            android:textSize="13sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_standard_tips"
+            app:layout_constraintStart_toEndOf="@id/tv_goods_standard_tips"
+            app:layout_goneMarginStart="8dp" />
+
+        <TextView
+            android:id="@+id/tv_goods_standard_select"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:drawableEnd="@drawable/ic_goods_detail_arrow_gray_14"
+            android:textColor="#5C6163"
+            android:textSize="13sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_standard_tips"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_goneMarginStart="8dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintEnd_toEndOf="@id/tv_goods_standard_select"
+            app:layout_constraintStart_toEndOf="@id/tv_goods_standard_tips"
+            app:layout_constraintTop_toBottomOf="@id/tv_goods_standard_tips" />
+
+        <TextView
             android:id="@+id/tv_goods_address_tips"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -201,7 +246,7 @@
             android:textColor="#888E91"
             android:textSize="13sp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toBottomOf="@id/recycler" />
 
         <TextView
             android:id="@+id/tv_goods_delivery_type"
@@ -212,7 +257,6 @@
             android:paddingTop="0.5dp"
             android:paddingEnd="4dp"
             android:paddingBottom="0.5dp"
-            android:text="极速达"
             android:textSize="11sp"
             app:layout_constraintBottom_toBottomOf="@id/tv_goods_address_tips"
             app:layout_constraintStart_toEndOf="@id/tv_goods_address_tips"
@@ -270,6 +314,13 @@
             android:layout_height="wrap_content"
             android:visibility="gone"
             app:constraint_referenced_ids="tv_goods_safe_title,tv_goods_safe_tips" />
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/group_standard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:constraint_referenced_ids="tv_goods_standard_tips,tv_goods_standard,tv_goods_standard_select,recycler" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

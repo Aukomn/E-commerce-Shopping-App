@@ -2061,23 +2061,23 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 @Override
                 public void onClick(View view) {
                     //删除单个商品
-                    new PromptNewPopup(getContext())
-                            .setContent("确定删除该商品？")
-                            .setLeftText("取消")
-                            .setRightText("删除")
-                            .withRightClick(new View.OnClickListener() {
-                                @Override
-                                public void onClick(View v) {
+//                    new PromptNewPopup(getContext())
+//                            .setContent("确定删除该商品？")
+//                            .setLeftText("取消")
+//                            .setRightText("删除")
+//                            .withRightClick(new View.OnClickListener() {
+//                                @Override
+//                                public void onClick(View v) {
                                     deleteCart(itemListBean);
                                     swipeMenuLayout.smoothClose();
-                                }
-                            }).withLeftClick(new View.OnClickListener() {
-                                @Override
-                                public void onClick(View view) {
-                                    swipeMenuLayout.smoothClose();
-                                }
-                            })
-                            .showPopupWindow();
+//                                }
+//                            }).withLeftClick(new View.OnClickListener() {
+//                                @Override
+//                                public void onClick(View view) {
+//                                    swipeMenuLayout.smoothClose();
+//                                }
+//                            })
+//                            .showPopupWindow();
 
                 }
             });

@@ -19,4 +19,8 @@
     <string name="city_wide_delivery">全城配</string>
     <string name="wal_certificated">沃选购</string>
     <string name="global_purchasing">全球购</string>
+
+    <string name="clear_unread">清除未读</string>
+    <string name="go_open">去开启</string>
+    <string name="open_notification_hint">去开启消息通知，及时了解订单及沃尔玛优惠信息</string>
 </resources>

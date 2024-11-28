@@ -1250,7 +1250,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             e.printStackTrace();
             Log.v("结算页","e=="+e.getMessage());
             llContainer.setVisibility(View.GONE);
-            emptyView.setVisibility(View.VISIBLE);
+            //emptyView.setVisibility(View.VISIBLE);
         }
     }
 
@@ -2122,7 +2122,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 DialogUtil.dismissYJGLoadingDialog();
                 Log.v("dsaassss","message=="+message);
                 llContainer.setVisibility(View.GONE);
-                emptyView.setVisibility(View.VISIBLE);
+                //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
                 //llContainer.setVisibility(View.VISIBLE);
             }
@@ -2161,7 +2161,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 DialogUtil.dismissYJGLoadingDialog();
                 Log.v("dsaassss","message=="+message);
                 llContainer.setVisibility(View.GONE);
-                emptyView.setVisibility(View.VISIBLE);
+                //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
                 //llContainer.setVisibility(View.VISIBLE);
             }
@@ -2198,7 +2198,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 DialogUtil.dismissYJGLoadingDialog();
                 Log.v("dsaassss","message=="+message);
                 llContainer.setVisibility(View.GONE);
-                emptyView.setVisibility(View.VISIBLE);
+                //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
                 //llContainer.setVisibility(View.VISIBLE);
             }

@@ -10,7 +10,6 @@ import com.blankj.utilcode.util.ObjectUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -71,6 +70,16 @@ public class CategoryViewModel extends BaseViewModel {
 
                         String str = result.getData().get(String.valueOf(cateId));
                         SecondaryCategoryEntity entity = GsonUtils.fromJson(str, SecondaryCategoryEntity.class);
+                        for (SecondaryCategoryEntity child : entity.getChildren()) {
+                            child.setSelected(false);
+                        }
+
+                        SecondaryCategoryEntity recommend = new SecondaryCategoryEntity();
+                        recommend.setSelected(true);
+                        recommend.setName("为您推荐");
+
+                        entity.getChildren().add(0, recommend);
+
                         secondaryCategory.postValue(entity);
                     } else {
                         secondaryCategory.postValue(null);

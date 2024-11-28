@@ -2,17 +2,25 @@ package cn.walmart.app.detail;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.text.TextUtils;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestOptions;
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
 import com.youth.banner.Banner;
 
 import java.util.ArrayList;
@@ -30,6 +38,7 @@ import cn.walmart.app.detail.widget.VideoNumIndicator;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
 import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
 public class ModuleProduct {
 
@@ -171,6 +180,38 @@ public class ModuleProduct {
                 binding.tvGoodsNameFlag.setVisibility(View.GONE);
             }
         });
+
+        viewModel.goodsSerial.observe(activity, it -> {
+            if (it != null && !it.isEmpty()) {
+                for (MerchantProductBean.GoodsSerial goodsSerial : it) {
+                    goodsSerial.merchantProdMedia = new MerchantProductBean.SerialMerchantProdMedia();
+                    goodsSerial.merchantProdMedia.pictureUrl = "https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg";
+                }
+                MerchantProductBean.GoodsSerial goodsSerial = it.get(0);
+                binding.tvGoodsStandard.setText(String.format(Locale.getDefault(), "%s / %s", goodsSerial.mainAttrValueName, goodsSerial.secondaryAttrValueName));
+                binding.tvGoodsStandardSelect.setText(String.format(Locale.getDefault(), "%d款可选", it.size()));
+                binding.groupStandard.setVisibility(View.VISIBLE);
+                binding.recycler.setLayoutManager(new LinearLayoutManager(activity, LinearLayoutManager.HORIZONTAL, false));
+                binding.recycler.addItemDecoration(
+                        new VerticalDividerItemDecoration.Builder(activity)
+                                .color(Color.parseColor("#ffffffff"))
+                                .size(activity.getResources().getDimensionPixelSize(R.dimen.dp_8))
+                                .build()
+                );
+                binding.recycler.setAdapter(new BaseQuickAdapter<MerchantProductBean.GoodsSerial, BaseViewHolder>(R.layout.layout_standard_image_item, it) {
+                    @Override
+                    protected void convert(@NonNull BaseViewHolder baseViewHolder, MerchantProductBean.GoodsSerial s) {
+                        ImageView view = baseViewHolder.getView(R.id.iv_image);
+                        Glide.with(view)
+                                .load(s.merchantProdMedia.pictureUrl)
+                                .centerCrop()
+                                .apply(RequestOptions.bitmapTransform(new RoundedCorners((int) (4 * view.getResources().getDisplayMetrics().density))))
+                                .into(view);
+                    }
+                });
+            }
+        });
+
         binding.tvGoodsAddress.setText(ShareInfo.getInstance().getAddress());
         viewModel.goodsDelivery.observe(activity, it -> {
             if (it != null && it.getDeliveryday() != null) {
