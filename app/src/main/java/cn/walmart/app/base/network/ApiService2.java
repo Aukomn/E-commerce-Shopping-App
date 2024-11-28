@@ -2721,7 +2721,17 @@ public interface ApiService2 {
      */
     @GET("/search/frontapi/search/list")
     Observable<BaseReq<SearchEntity>> search(@QueryMap Map<String, Object> params);
-
+    @GET("/search/frontapi/search/list")
+    Observable<ResultCode<SearchEntity>> reviewSearch(
+            @Query("pageNum") int pageNum,
+            @Query("pageSize") int pageSize,
+            @Query("longitude") double longitude,
+            @Query("latitude") double latitude,
+            @Query("areaCode") String areaCode,
+            @Query("historyType") int historyType,
+            @Query("preview") int preview,
+            @Query("searchRequestType") int searchRequestType,
+            @Query("positioner") String positioner);
     @GET("ouser-web/admin/getEncryption")
     Observable<EncryptionBean> getEncryption();
 
@@ -2914,4 +2924,5 @@ public interface ApiService2 {
      */
     @GET("/social-web/frontapi/mynewscenter/msg/status/update")
     Observable<BaseReq<Object>> clearAllMsg();
+
 }
