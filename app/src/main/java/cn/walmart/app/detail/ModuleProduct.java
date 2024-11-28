@@ -2,21 +2,30 @@ package cn.walmart.app.detail;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.text.TextUtils;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestOptions;
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
 import com.youth.banner.Banner;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
 import cn.walmart.app.R;
@@ -30,6 +39,7 @@ import cn.walmart.app.detail.widget.VideoNumIndicator;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
 import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
 public class ModuleProduct {
 
@@ -143,7 +153,7 @@ public class ModuleProduct {
                             text.setText(respCouponTag.getCouponTagList().get(i).getTagDesc());
                             if (binding.llCouponLayout.getChildCount() > 0) {
                                 LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
-                                params.setMarginStart(dpToPx(activity));
+                                params.setMarginStart(dpToPx(activity, 12));
                                 view.setLayoutParams(params);
                             }
                             binding.llCouponLayout.addView(view);
@@ -171,6 +181,29 @@ public class ModuleProduct {
                 binding.tvGoodsNameFlag.setVisibility(View.GONE);
             }
         });
+
+        binding.groupStandard.setVisibility(View.VISIBLE);
+        binding.recycler.setLayoutManager(new LinearLayoutManager(activity, LinearLayoutManager.HORIZONTAL, false));
+        binding.recycler.addItemDecoration(
+                new VerticalDividerItemDecoration.Builder(activity)
+                        .color(Color.parseColor("#ffffffff"))
+                        .size(activity.getResources().getDimensionPixelSize(R.dimen.dp_8))
+                        .showFirstDivider()
+                        .showLastDivider()
+                        .build()
+        );
+        binding.recycler.setAdapter(new BaseQuickAdapter<String, BaseViewHolder>(R.layout.layout_standard_image_item, getUrlList()) {
+            @Override
+            protected void convert(@NonNull BaseViewHolder baseViewHolder, String s) {
+                ImageView view = baseViewHolder.getView(R.id.iv_image);
+                Glide.with(view)
+                        .load(s)
+                        .centerCrop()
+                        .apply(RequestOptions.bitmapTransform(new RoundedCorners((int) (4 * view.getResources().getDisplayMetrics().density))))
+                        .into(view);
+            }
+        });
+
         binding.tvGoodsAddress.setText(ShareInfo.getInstance().getAddress());
         viewModel.goodsDelivery.observe(activity, it -> {
             if (it != null && it.getDeliveryday() != null) {
@@ -206,8 +239,18 @@ public class ModuleProduct {
         activity.startActivity(intent);
     }
 
-    private int dpToPx(Context context) {
-        return (int) (12 * context.getResources().getDisplayMetrics().density + 0.5f);
+    private int dpToPx(Context context, int dp) {
+        return (int) (dp * context.getResources().getDisplayMetrics().density + 0.5f);
+    }
+
+    private static @NonNull List<String> getUrlList() {
+        List<String> urls = new ArrayList<>();
+        urls.add("https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg");
+        urls.add("https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg");
+        urls.add("https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg");
+        urls.add("https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg");
+        urls.add("https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg");
+        return urls;
     }
 
 }
