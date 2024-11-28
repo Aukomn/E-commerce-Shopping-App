@@ -119,11 +119,54 @@ public class CategoryProductReq {
         return pageSize;
     }
 
-
     public Map<String, Object> getParams() {
         Map<String, Object> params = createMap();
         params.put("navCategoryIds", navCategoryIds);
         params.put("searchRequestType", 4);
+        return params;
+    }
+
+    public Map<String, Object> getImproveParams(String promotionId) {
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("searchRequestType", promotionId == null ? 5 : 8);//运费凑单传5，满足、优惠券凑单传8
+        List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();
+        params.put("storeIdList", stores.get(0).getStoreId());
+        params.put("thirdFrontCateIds", "1,2,3");
+        params.put("promotionId", promotionId == null ? "" : promotionId);
+
+//        params.put("is_point_mp", 0);
+        params.put("pageNum", pageNum);
+        params.put("pageSize", pageSize);
+        if (ShareInfo.getInstance().getLatLng() != null) {
+            params.put("latitude", ShareInfo.getInstance().getLatLng().latitude);
+            params.put("longitude", ShareInfo.getInstance().getLatLng().longitude);
+        } else { //test
+            params.put("latitude", 22.544656);
+            params.put("longitude", 114.012133);
+        }
+        params.put("areaCode", ShareInfo.getInstance().getAreaCode());
+//        params.put("historyType", 0);
+//        params.put("preview", 1);
+        if (field != null) {
+            params.put("field", field);
+        }
+        if (sortBy != null) {
+            params.put("sortBy", sortBy);
+        }
+
+//        String positioner = ShareInfo.getInstance().getPositioner();
+//        positioner = positioner + "-" + deliveryCode;
+        if (!TextUtils.isEmpty(positioner)) {
+            params.put("positioner", positioner);
+        } else { //test
+            params.put("positioner", ShareInfo.getInstance().getPositioner());
+        }
+        if (!TextUtils.isEmpty(priceRange)) {
+            params.put("priceRange", priceRange);
+        }
+        if (!TextUtils.isEmpty(sequenceId)) {
+            params.put("sequenceId", sequenceId);
+        }
         return params;
     }
 
@@ -152,8 +195,12 @@ public class CategoryProductReq {
         params.put("historyType", 0);
         params.put("preview", 1);
         params.put("keyword", keyword);
-//        params.put("field", field);
-//        params.put("sortBy", sortBy);
+//        if (field != null) {
+//            params.put("field", field);
+//        }
+//        if (sortBy != null) {
+//            params.put("sortBy", sortBy);
+//        }
 
 //        String positioner = ShareInfo.getInstance().getPositioner();
 //        positioner = positioner + "-" + deliveryCode;
@@ -185,8 +232,12 @@ public class CategoryProductReq {
         params.put("areaCode", ShareInfo.getInstance().getAreaCode());
         params.put("historyType", 0);
         params.put("preview", 1);
-        params.put("field", field);
-        params.put("sortBy", sortBy);
+        if (field != null) {
+            params.put("field", field);
+        }
+        if (sortBy != null) {
+            params.put("sortBy", sortBy);
+        }
 
         params.put("firstFrontCateIds", firstFrontCateIds);
         params.put("secondFrontCateIds", secondFrontCateIds);

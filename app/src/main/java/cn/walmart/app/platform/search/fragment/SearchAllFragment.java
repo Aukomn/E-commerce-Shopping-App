@@ -24,7 +24,6 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
-import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -59,13 +58,13 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.cart.model.CartListBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
+import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.search.widget.FilterView;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.event.RefreshSearchResultEvent;
@@ -280,7 +279,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 refreshTabStatus();
                 break;
             case R.id.goto_cart_layout:
-                start(CartContainerFragment.newInstance());
+//                start(CartContainerFragment.newInstance());
+                start(ImproveOrderFragment.newInstance(null));
                 break;
             case R.id.ll_price:
                 //价格
