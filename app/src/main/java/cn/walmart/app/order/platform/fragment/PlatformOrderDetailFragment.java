@@ -7,6 +7,8 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.Html;
@@ -18,6 +20,7 @@ import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -36,6 +39,17 @@ import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+
+import com.amap.api.maps2d.AMap;
+import com.amap.api.maps2d.CameraUpdateFactory;
+import com.amap.api.maps2d.MapView;
+import com.amap.api.maps2d.UiSettings;
+import com.amap.api.maps2d.model.BitmapDescriptorFactory;
+import com.amap.api.maps2d.model.LatLng;
+import com.amap.api.maps2d.model.Marker;
+import com.amap.api.maps2d.model.MarkerOptions;
+import com.amap.api.maps2d.model.Text;
+import com.amap.api.maps2d.model.TextOptions;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
@@ -55,6 +69,8 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
@@ -280,6 +296,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     TextView tv_shanchudingdan;
     @BindView(R.id.tw_activeNew_timer)
     TimerWidget tw_activeNew_timer;
+    @BindView(R.id.map_Newview)
+    MapView map_Newview;
     private String shareCardUrl;//分享的卡片
 
     OrderDetailItemAdapter orderDetailItemAdapter;
@@ -1270,12 +1288,16 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     }
     private BaseRVAdapter baseRVAdapter;
     private List<OrderListBean.Orders>ordersList=new ArrayList<>();
+    AMap aMap;
+
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
         }
+        map_Newview.onCreate(savedInstanceState);
+        initMapView();
         orderCode = getArguments().getString(EXTRA_ORDER_CODE);
         codeList = getArguments().getStringArrayList(EXTRA_PACKAGE_CODE_LIST);
         isGroup = getArguments().getBoolean(EXTRA_ORDER_GROUP);
@@ -1400,6 +1422,25 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         lotteryThemeWrite();
         getAdSource();
     }
+    private UiSettings uiSettings;
+    private void initMapView(){
+        if (aMap == null) {
+            aMap = map_Newview.getMap();
+//            //地图ui界面设置
+            uiSettings = aMap.getUiSettings();
+//            //地图比例尺的开启
+            uiSettings.setScaleControlsEnabled(false);
+//            //关闭地图缩放按钮 就是那个加号 和减号
+            uiSettings.setZoomControlsEnabled(false);
+
+//            aMap.setOnMapClickListener(this);
+            //对amap添加移动地图事件监听器
+//            aMap.setOnCameraChangeListener(this);
+//            aMap.setMapType(com.amap.api.maps.AMap.MAP_TYPE_NIGHT);//夜景地图模式
+
+        }
+
+    }
 
     private void getAdSource() {
         RetrofitClient.getInstance()
@@ -1521,7 +1562,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     }
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onOrderEvent(OrderButtonEvent event) {
-        Log.d("====","=11111=");
         if(event.isUpData()){
             getGoodList();
         }
@@ -1700,7 +1740,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             public void onClick(View view) {
                 popupWindowOrder.dismiss();
                 if(isPayOrcancle){
-                    showPaymentPopup(result.getOrderCode(), result.getPaymentAmount(), true);
+                    showPaymentPopup(result.getParentOrderCode(), result.getPaymentAmount(), true);
                 }else {
                     getCancelReason(result.getOrderCode());
                 }
@@ -1864,6 +1904,51 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }else {
             binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
         }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            //5.0 全透明实现
+            //getWindow.setStatusBarColor(Color.TRANSPARENT)
+            Window window = getActivity().getWindow();
+            window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+            window.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            window.setStatusBarColor(Color.TRANSPARENT);
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+            //4.4 全透明状态栏
+            getActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+        }
+        Log.d("===getExtField7==","=="+result.getExtField7());
+        Log.d("===getExtField8==","=="+result.getExtField8());
+        //我的  终点
+        if (!TextUtils.isEmpty(result.getExtField7())) {
+            //文字显示标注，可以设置显示内容，位置，字体大小颜色，背景色旋转角度,Z值等
+            TextOptions textOptions = new TextOptions()
+                    .position(new LatLng(Double.parseDouble(result.getExtField8()), Double.parseDouble(result.getExtField7())))
+                    .text("终点").fontColor(Color.BLUE).fontSize(30).rotate(0).align(Text.ALIGN_CENTER_HORIZONTAL, Text.ALIGN_CENTER_VERTICAL)
+                    .zIndex(1.f).typeface(Typeface.DEFAULT_BOLD)
+                    ;
+            aMap.addText(textOptions);
+            Marker marker1 = aMap.addMarker(new MarkerOptions()
+                    .anchor(0.5f, 0.5f)
+                    .position(new LatLng(Double.parseDouble(result.getExtField8()), Double.parseDouble(result.getExtField7())))
+                    .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
+                            .decodeResource(getResources(), R.mipmap.icon_my_home)))
+                    .draggable(true));
+//            marker1.setTitle("终点");
+            marker1.showInfoWindow();
+            aMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(Double.parseDouble(result.getExtField8()),
+                    Double.parseDouble(result.getExtField7())), 15));
+        }
+//        if (!TextUtils.isEmpty(result.getStoreLat())) {
+//            Marker marker = aMap.addMarker(new MarkerOptions()
+//                    .position(new LatLng(Double.parseDouble(bean.getStoreLat()), Double.parseDouble(bean.getStoreLng())))
+//                    .icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory
+//                            .decodeResource(getResources(), R.mipmap.icon_shop_hourse)))
+//                    .draggable(true));
+//
+//            marker.setTitle("商家已接单");
+//            marker.showInfoWindow();
+//        }
         if(result.getOrderStatus()==1999){
            btn_MoreOrBtn.setVisibility(View.VISIBLE);
             if(result.operations.canReorderInvoice.display){
@@ -1884,6 +1969,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //            }
 //            tv_shanchudingdan.setVisibility(View.GONE);
         }else if(result.getOrderStatus()==1060){
+            map_Newview.setVisibility(View.VISIBLE);
             btn_MoreOrBtn.setVisibility(View.VISIBLE);
             if(result.operations.canReorderInvoice.display){
                 tv_ZaiCiOpen.setVisibility(View.VISIBLE);
@@ -2297,7 +2383,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
 
         if (result.getOrderStatus() == 1010) {
-            helper.setTextColor(R.id.title_status, Color.parseColor("#FF2942"));
             TimerWidget mPaymentTimeoutLy = helper.getView(R.id.tw_active_timer);
             String endTime = result.getCountDownEndTimeStr();
             if (!TextUtils.isEmpty(endTime)) {
@@ -2968,10 +3053,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         options.put("activityTimeEnd", endTime);
         options.put("savePrice", zHuan2(String.valueOf(result.getOrderPromotionDiscount() + result.getOrderPaidByCoupon())));
         options.put("itemNum", result.getOrders().get(0).getTotalProductNum());
-
-
         ArrayList<ShareRequestItem> items = new ArrayList<>();
-
         for (int i = 0; i < orderDetailItemAdapter.getData().size(); i++) {
             ShareRequestItem shareRequestItem = new ShareRequestItem();
             shareRequestItem.setTitle(orderDetailItemAdapter.getData().get(i).getProductCname());
@@ -2981,9 +3063,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             shareRequestItem.setTop(0);
             items.add(shareRequestItem);
         }
-
         options.put("items", items);
-
         RetrofitClient.getInstance().getNewApiService()
                 .getOrderPosterShare(options)
 //                .map(new ResultCodeTransformFunction<>())

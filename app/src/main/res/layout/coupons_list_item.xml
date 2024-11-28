@@ -127,7 +127,7 @@
                 android:text="去使用"
                 android:layout_marginLeft="@dimen/dp_12"
                 android:layout_marginRight="@dimen/dp_12"
-                android:layout_marginTop="@dimen/public_space_value_23"
+                android:layout_marginTop="23dp"
                 android:textColor="@color/color_ed220b"
                 />
         </LinearLayout>

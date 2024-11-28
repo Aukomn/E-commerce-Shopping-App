@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.gyf.immersionbar.ImmersionBar;
@@ -61,6 +62,10 @@ public class ToEvaluateShopFragment extends BaseFragment {
     TextView tv_SJMYD;
     @BindView(R.id.tv_NMPingJ)
     TextView tv_NMPingJ;
+    @BindView(R.id.reccy_QSMYDView)
+    RecyclerView reccy_QSMYDView;
+    @BindView(R.id.reccy_SJMYDView)
+    RecyclerView reccy_SJMYDView;
     private BaseRVAdapter baseRVAdapter;
     public static ToEvaluateShopFragment newInstance(String param1, String param2) {
         ToEvaluateShopFragment fragment = new ToEvaluateShopFragment();
@@ -128,6 +133,11 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 ImageView iv_pingjiaCP=holder.getImageView(R.id.iv_pingjiaCP);
                 ImageView iv_pingjiaHP=holder.getImageView(R.id.iv_pingjiaHP);
                 RecyclerView recy_PJBQView=holder.getView(R.id.recy_PJBQView);
+                LinearLayout ll_pingjiaView=holder.getView(R.id.ll_pingjiaView);
+
+                if(position==0){
+                    ll_pingjiaView.setVisibility(View.VISIBLE);
+                }
                 recy_PJBQView.setLayoutManager(new FlowLayoutManager());
                 List<String> list1=new ArrayList<>();
                 list1.add("分量足");list1.add("口味佳");list1.add("日期新鲜");list1.add("品质放心");list1.add("口感酥脆");list1.add("包装完整");
@@ -153,7 +163,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 holder.getView(R.id.ll_itemViewbtn).setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-
+                        ll_pingjiaView.setVisibility(View.VISIBLE);
                     }
                 });
                 RecyclerView recy_imageView=holder.getView(R.id.recy_imageView);
@@ -192,6 +202,54 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
         };
         recyclerEvaluate.setAdapter(baseRVAdapter);
+        List<String> list1=new ArrayList<>();
+        list1.add("敲门不礼貌");list1.add("未签收已送达");list1.add("未提醒核对商品");
+        list1.add("服务态度差");list1.add("不愿意送货上门");list1.add("包装完整");
+        list1.add("仪表不整");
+        reccy_QSMYDView.setLayoutManager(new FlowLayoutManager());
+        reccy_QSMYDView.setAdapter(new BaseRVAdapter(getActivity(),list1) {
+            @Override
+            public int getLayoutId(int viewType) {
+                return R.layout.recy_shoppingjia_item_layout;
+            }
+
+            @Override
+            public void onBind(BaseViewHolder holder, int position) {
+                TextView tv_shuxing=holder.getTextView(R.id.tv_shuxing);
+                tv_shuxing.setText(list1.get(position));
+                tv_shuxing.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
+                        tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
+                    }
+                });
+            }
+
+
+        });
+        reccy_SJMYDView.setLayoutManager(new FlowLayoutManager());
+        reccy_SJMYDView.setAdapter(new BaseRVAdapter(getActivity(),list1) {
+            @Override
+            public int getLayoutId(int viewType) {
+                return R.layout.recy_shoppingjia_item_layout;
+            }
+
+            @Override
+            public void onBind(BaseViewHolder holder, int position) {
+                TextView tv_shuxing=holder.getTextView(R.id.tv_shuxing);
+                tv_shuxing.setText(list1.get(position));
+                tv_shuxing.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
+                        tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
+                    }
+                });
+            }
+
+
+        });
     }
 
 

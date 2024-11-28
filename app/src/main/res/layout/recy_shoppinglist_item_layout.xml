@@ -44,8 +44,10 @@
             android:src="@mipmap/haoping_icons"/>
     </LinearLayout>
     <LinearLayout
+        android:id="@+id/ll_pingjiaView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         android:paddingTop="@dimen/dp_12"
         android:orientation="vertical">
         <androidx.recyclerview.widget.RecyclerView
