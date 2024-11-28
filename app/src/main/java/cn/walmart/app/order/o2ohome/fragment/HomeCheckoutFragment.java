@@ -588,6 +588,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     private void checkRlPayTipVisibility() {
         // 获取ll_pay_list的位置和大小
+        if(ll_pay_list == null){
+            return;
+        }
         ll_pay_list.getGlobalVisibleRect(rect);
 
         // 获取屏幕的高度
@@ -1160,7 +1163,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             //handlerGoodsInfo(mpList);
             //商品总额
             gtlGoodsTotal.setGoodsTotalData(walmartCheckoutBean);
-            tv_actual_price.setText(walmartCheckoutBean.getFinalAmount()+"");
+            tv_actual_price.setText(getPrice("¥" + PriceUtils.zHuan22(walmartCheckoutBean.getFinalAmount())));
             //底部价格和优惠
             bslSubmit.setBottomPriceData(walmartCheckoutBean);
 
@@ -2290,6 +2293,16 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 }
             });
         }
+    }
+
+    private SpannableString getPrice(String price) {
+        SpannableString spanColor = new SpannableString(price);
+        if(!StringUtil.isEmpty(price) && price.contains(".")){
+            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.indexOf("."), 0);
+        }else {
+            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.length(), 0);
+        }
+        return spanColor;
     }
 
 }

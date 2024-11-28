@@ -80,7 +80,7 @@
                 android:layout_height="wrap_content"
                 android:paddingTop="@dimen/dp_8"
                 android:textColor="#111314"
-                android:textSize="18sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 tools:text="￥ 30.00"
                 tools:visibility="visible" />

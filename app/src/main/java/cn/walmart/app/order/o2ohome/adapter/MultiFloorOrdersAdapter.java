@@ -74,7 +74,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         double packageAmount = item.getPackageAmount();
         if(packageAmount > 0){
             ll_package_price_sub.setVisibility(View.VISIBLE);
-            helper.setText(R.id.tv_package_price, "￥"+packageAmount+"");
+            helper.setText(R.id.tv_package_price, "￥"+PriceUtils.zHuan22(packageAmount));
         }
         //订单类型 1极速达
         int deliveryType = item.getDeliveryType();
