@@ -24,6 +24,7 @@ import cn.walmart.app.category.CategoryPopup;
 import cn.walmart.app.category.FilterAdapter;
 import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.category.SortType;
+import cn.walmart.app.platform.improveorder.PriceFilterAdapter;
 
 public class FilterView extends LinearLayout {
 
@@ -105,7 +106,49 @@ public class FilterView extends LinearLayout {
         });
 
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
+    }
 
+
+    public void showImprovePriceView(CategoryPopup.PriceSortCallback callback) {
+        clear();
+        View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_price_sort_improve, null);
+        addView(view);
+
+        RecyclerView recyclerView = findViewById(R.id.recyclerView);
+        recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 3));
+        recyclerView.setItemAnimator(null);
+        PriceFilterAdapter adapter = new PriceFilterAdapter();
+        recyclerView.setAdapter(adapter);
+        adapter.addData(adapter.getPriceFilterData());
+
+        AtomicInteger mPosition = new AtomicInteger();
+        adapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            for (int i = 0; i < adapter.getData().size(); i++) {
+                adapter.getData().get(i).isSelected = i == position;
+                adapter.notifyItemChanged(i);
+            }
+            mPosition.set(position);
+
+
+        });
+        TextView btnReset = findViewById(R.id.btn_reset);
+        btnReset.setOnClickListener(v -> {
+            for (int i = 0; i < adapter.getData().size(); i++) {
+                adapter.getData().get(i).isSelected = false;
+                adapter.notifyItemChanged(i);
+            }
+            callback.callback(0, 0, 0);
+            clear();
+        });
+
+        TextView btnDone = findViewById(R.id.btn_done);
+        btnDone.setOnClickListener(v -> {
+            PriceFilterAdapter.PriceRange priceRange = adapter.getItem(mPosition.get());
+            callback.callback(0, priceRange.min, priceRange.max);
+            clear();
+        });
+
+        findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
 
     public void clear() {
