@@ -512,7 +512,8 @@ public class MainFragment extends BaseFragment {
             params.put("businessType", 1);
             String positioner = ShareInfo.getInstance().getPositioner();
             if (positioner == null || positioner.isEmpty()) {
-                positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
+                //positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
+                positioner= "";
             }
             params.put("positioner", positioner);
             //params.put("positioner", "2410170000000004-1-0");
@@ -540,14 +541,16 @@ public class MainFragment extends BaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void updateTabBar(CartNumberEvent event) {
+        // 更新购物车数量
+        updateCartCount();
         int count = event.getNum();
-        if (count > -1){
+        /*if (count > 0){
             AccountHelper.getInstance().getShopcart().setCount(count);
             updateTabViewBadge(count);
         }else {
             // 更新购物车数量
             updateCartCount();
-        }
+        }*/
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
