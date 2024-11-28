@@ -14,6 +14,7 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
@@ -114,8 +115,10 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -958,12 +961,12 @@ public class PlatformHomeFragment extends BaseFragment {
 //            positioner = String.join(",", deliveryTypesList);
 //        }
         String positioner = ShareInfo.getInstance().getPositioner();
-        if(!TextUtils.isEmpty(positioner)){
-                int lastIndex = positioner.lastIndexOf("-");
-                if (lastIndex != -1) {
-                    positioner=positioner.substring(0, lastIndex);
-                }
-        }
+//        if(!TextUtils.isEmpty(positioner)){
+//                int lastIndex = positioner.lastIndexOf("-");
+//                if (lastIndex != -1) {
+//                    positioner=positioner.substring(0, lastIndex);
+//                }
+//        }
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getHomePopupADList(1, 1, 204, positioner, "3000")
@@ -1011,7 +1014,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     String prefKey = "ad_latest_showtime";
                     if (isNeedShowADPop(prefKey) && !homeAdPopup.isShowing()) {
                         homeAdPopup.showPopupWindow();
-                        PreferenceUtil.putLong(getContext(), prefKey, Calendar.getInstance().getTimeInMillis());
+                        PreferenceUtil.putLong(getContext(), prefKey, System.currentTimeMillis());
                     }
                 }, throwable -> {
                     Timber.e(throwable.getMessage());
@@ -1019,12 +1022,12 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     private boolean isNeedShowADPop(String prefKey) {
-        long lastShown = PreferenceUtil.getLong(getContext(), prefKey, -1);
-        Calendar calendar = Calendar.getInstance();
-        long currentTime = calendar.getTimeInMillis();
-        if (lastShown > 0) {
-            // 判断是否已经过了24小时
-            if (currentTime - lastShown <= 24 * 60 * 60 * 1000) {
+        long latestTimeStamp = PreferenceUtil.getLong(getContext(), prefKey, -1);
+        if(latestTimeStamp>0){
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+            String latestDate = sdf.format(new Date(latestTimeStamp));
+            String todayDate = sdf.format(new Date());
+            if(latestDate!=null&&latestDate.equals(todayDate)){
                 return false;
             }
         }
@@ -2055,7 +2058,6 @@ public class PlatformHomeFragment extends BaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLoginSuccess(LoginSuccessEvent loginSuccessEvent) {
         getWidgetsInfo(true);
-        getAdPopWidgetsInfo();
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
