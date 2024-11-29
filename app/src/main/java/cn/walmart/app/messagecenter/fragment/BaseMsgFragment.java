@@ -11,13 +11,13 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentCommonMsgBinding;
 import cn.walmart.app.messagecenter.adapter.CommonMsgAdapter;
+import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
 import cn.walmart.app.messagecenter.viewmodel.MsgCentreViewModel;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
@@ -36,7 +36,7 @@ public abstract class BaseMsgFragment extends BaseFragment {
 
     protected abstract int getMsgType();
 
-    protected abstract BaseQuickAdapter.OnItemClickListener getOnItemClickListener();
+    protected abstract void onClickMsg(OrderSectionEntity item);
 
     protected final BaseFragment getFragment() {
         return this;
@@ -82,7 +82,12 @@ public abstract class BaseMsgFragment extends BaseFragment {
                 .showLastDivider()
                 .build());
 
-        mAdapter.setOnItemClickListener(getOnItemClickListener());
+        mAdapter.setOnItemClickListener((baseQuickAdapter, view1, i) -> {
+            OrderSectionEntity item = mAdapter.getItem(i);
+            if (item != null && !item.isHeader) {
+                onClickMsg(item);
+            }
+        });
 
         mAdapter.setUpFetchEnable(true);
         mAdapter.setUpFetchListener(() -> mViewModel.getMsgPage(getFragment(), 1, getMsgType()));

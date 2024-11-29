@@ -1,10 +1,7 @@
 package cn.walmart.app.messagecenter.fragment;
 
-import android.view.View;
-
-import com.chad.library.adapter.base.BaseQuickAdapter;
-
 import cn.walmart.app.R;
+import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
 
 /**
  * @author j0d0pdy
@@ -22,12 +19,7 @@ public class OrderMsgFragment extends BaseMsgFragment {
     }
 
     @Override
-    protected BaseQuickAdapter.OnItemClickListener getOnItemClickListener() {
-        return new BaseQuickAdapter.OnItemClickListener() {
-            @Override
-            public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+    protected void onClickMsg(OrderSectionEntity item) {
 
-            }
-        };
     }
 }
