@@ -1,6 +1,7 @@
 package cn.walmart.app.address.viewmodel;
 
 import android.annotation.SuppressLint;
+import android.util.Log;
 
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.MutableLiveData;
@@ -207,12 +208,16 @@ public class AddressViewModel extends BaseViewModel {
                     ShareInfo info = ShareInfo.getInstance();
                     info.setPositioner(positioner);
                     info.setStoreIdTypeList(storeIdTypeList);
-                    if (locationAddressInfo != null) {
-                        ShareInfo.getInstance().setLocationAddressInfo(locationAddressInfo);
-                        LocationManager.getInstance().callAddressChange();
-                    } else if (currentAddressInfo != null) {
-                        ShareInfo.getInstance().setCurrentAddressInfo(currentAddressInfo);
-                        LocationManager.getInstance().callAddressChange();
+                    try {
+                        if (locationAddressInfo != null) {
+                            ShareInfo.getInstance().setLocationAddressInfo(locationAddressInfo);
+                            LocationManager.getInstance().callAddressChange();
+                        } else if (currentAddressInfo != null) {
+                            ShareInfo.getInstance().setCurrentAddressInfo(currentAddressInfo);
+                            LocationManager.getInstance().callAddressChange();
+                        }
+                    } catch (Exception e) {
+                        Log.e("callAddressChange", e.getMessage());
                     }
                     EventBus.getDefault().post(new AddressChangeSuccessEvent(this, AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS));
                     callAddressChangeLiveData.setValue(true);
