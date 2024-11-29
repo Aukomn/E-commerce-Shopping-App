@@ -17,12 +17,14 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
+import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmenyIndivBinding;
 import cn.walmart.app.platform.about.view.Switch;
 import cn.walmart.app.platform.about.viewmodel.IndividualViewModel;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.Constants;
 
 public class IndivFragment extends BaseFragment {
     private static final String KEY_CUSTOMIZE_SWITCH = "customizeSwitch";
@@ -48,18 +50,27 @@ public class IndivFragment extends BaseFragment {
 
         mBinding = FragmenyIndivBinding.bind(view);
 
-        final boolean open = CacheUtil.loadPrefsBoolean(requireContext(), KEY_CUSTOMIZE_SWITCH, false);
-        if (open) {
-            mBinding.switchIndiv.open();
-        } else {
-            mBinding.switchIndiv.close();
-        }
+
     }
 
     @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
         mViewModel = new ViewModelProvider(this).get(IndividualViewModel.class);
+
+        final boolean isFirst = CacheUtil.loadPrefsBoolean(requireContext(), Constants.INDIVIDUATION_SWITCH, false);
+        if (!isFirst) {
+            mViewModel.updateCustomizeStatus(IndivFragment.this, "1");
+            CacheUtil.savePrefs(App.getInstance(), Constants.INDIVIDUATION_SWITCH, true);
+            CacheUtil.savePrefs(App.getInstance(), KEY_CUSTOMIZE_SWITCH, true);
+        } else {
+            final boolean open = CacheUtil.loadPrefsBoolean(requireContext(), KEY_CUSTOMIZE_SWITCH, false);
+            if (open) {
+                mBinding.switchIndiv.open();
+            } else {
+                mBinding.switchIndiv.close();
+            }
+        }
 
         mViewModel.updateLiveData.observe(this, s -> {
             if (s == null) {
