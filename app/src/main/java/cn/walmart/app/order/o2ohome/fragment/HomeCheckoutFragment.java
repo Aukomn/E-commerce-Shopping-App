@@ -101,6 +101,8 @@ import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.order.o2ohome.adapter.MultiFloorOrdersAdapter;
 import cn.walmart.app.order.o2ohome.dialog.CheckoutPaymentPopup;
 import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
+import cn.walmart.app.order.o2ohome.dialog.FrightTipsPopup;
+import cn.walmart.app.order.o2ohome.dialog.PackingTipsPopup;
 import cn.walmart.app.order.o2ohome.dialog.PaymentMethodPopup;
 import cn.walmart.app.order.o2ohome.model.DistributeType;
 import cn.walmart.app.order.o2ohome.model.Ext;
@@ -809,17 +811,57 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 ll_channel_list_popup.setVisibility(View.GONE);
                 break;
             case R.id.tv_distribute_fee_title:
-                PackingTipBean packingTipBean = new PackingTipBean();
-                WalmartCheckoutBean.PackageFeeSummary packageFeeSummary = walmartCheckoutBean.getPackageFeeSummary();
-                if(packageFeeSummary != null){
-                    double packageAmount = walmartCheckoutBean.getPackageAmount();
-                    packingTipBean.setFee(""+packageAmount);
-                    List<String> descList = packageFeeSummary.全城配.descList;
-                    Log.v("sddsss","packageFeeSummary=="+packageFeeSummary.全城配.descList);
+                WalmartCheckoutBean.FrightSummary frightSummary = walmartCheckoutBean.getFrightSummary();
+                if(frightSummary == null){
+                    return;
                 }
-
+                ArrayList<WalmartCheckoutBean.FrightSummary.FrightDa> frightDas = new ArrayList<>();
+                frightDas.clear();
+                if(frightSummary.极速达 != null){
+                    frightSummary.极速达.frightName = "极速达运费";
+                    frightDas.add(frightSummary.极速达);
+                }
+                if(frightSummary.半日达 != null){
+                    frightSummary.半日达.frightName = "半日达运费";
+                    frightDas.add(frightSummary.半日达);
+                }
+                if(frightSummary.全城配 != null){
+                    frightSummary.全城配.frightName = "全城配运费";
+                    frightDas.add(frightSummary.全城配);
+                }
+                FrightTipsPopup frightTipsPopup = new FrightTipsPopup(getContext(), frightDas);
+                frightTipsPopup.showPopupWindow();
                 break;
             case R.id.tv_package_price_title:
+                WalmartCheckoutBean.PackageFeeSummary packageFeeSummary = walmartCheckoutBean.getPackageFeeSummary();
+                if(packageFeeSummary == null){
+                    return;
+                }
+                ArrayList<PackingTipBean> packingTipList = new ArrayList<>();
+                packingTipList.clear();
+                if(packageFeeSummary.极速达 != null){
+                    PackingTipBean packingTipJiSu = new PackingTipBean();
+                    packingTipJiSu.setFee(packageFeeSummary.极速达.packageFee+"");
+                    packingTipJiSu.setInfo(packageFeeSummary.极速达.descList);
+                    packingTipJiSu.setPackingName("极速达包装费");
+                    packingTipList.add(packingTipJiSu);
+                }
+                if(packageFeeSummary.全城配 != null){
+                    PackingTipBean packingTipQuanChen = new PackingTipBean();
+                    packingTipQuanChen.setFee(packageFeeSummary.全城配.packageFee+"");
+                    packingTipQuanChen.setInfo(packageFeeSummary.全城配.descList);
+                    packingTipQuanChen.setPackingName("全城配包装费");
+                    packingTipList.add(packingTipQuanChen);
+                }
+                if(packageFeeSummary.半日达 != null){
+                    PackingTipBean packingTipBanRi = new PackingTipBean();
+                    packingTipBanRi.setFee(packageFeeSummary.半日达.packageFee+"");
+                    packingTipBanRi.setInfo(packageFeeSummary.半日达.descList);
+                    packingTipBanRi.setPackingName("半日达包装费");
+                    packingTipList.add(packingTipBanRi);
+                }
+                PackingTipsPopup packingTipsPopup = new PackingTipsPopup(getContext(), packingTipList);
+                packingTipsPopup.showPopupWindow();
                 break;
         }
     }

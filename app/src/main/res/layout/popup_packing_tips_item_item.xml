@@ -7,7 +7,7 @@
     android:layout_gravity="bottom"
     android:orientation="vertical">
 
-    <TextView
+    <!--<TextView
         android:id="@+id/tv_item_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -15,7 +15,7 @@
         android:divider="@drawable/shape_separator_horizontal"
         android:text="基础包装费"
         android:textColor="#5C6163"
-        android:textSize="13sp"/>
+        android:textSize="13sp"/>-->
 
     <TextView
         android:id="@+id/tv_item_content"
