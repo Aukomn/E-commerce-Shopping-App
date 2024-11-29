@@ -20,6 +20,8 @@ public class OrderListEntity implements Serializable {
     public String storeName;
     public Double paymentAmount;
     public OperationsDTO operations;
+    public HeaderVODTO headerVO;
+
     public Double remainPaymentAmount;
     public Object presell;
     public Object vCardType;
@@ -41,8 +43,23 @@ public class OrderListEntity implements Serializable {
         }
         return (int) itemsTotalCount.longValue();
     }
+    public static class HeaderVODTO {
+        public String orderCode;
+        public int orderStatus;
+        public int orderSource;
+        public String orderStatusStr;
+        public String statusDescribe;
+        public double currentPaymentAmount;
+        public int orderType;
+        public Object delivery;
+        public String countDownEndTimeStr;
+        public int countDownType;
+        public Object presell;
+        public Object orderSourceCode;
+        public int orderPaymentType;
 
-    public static class OperationsDTO {
+    }
+        public static class OperationsDTO {
         public OperationDTO canPay;
         public OperationDTO canPayRemaining;
         public OperationDTO canPayBooking;

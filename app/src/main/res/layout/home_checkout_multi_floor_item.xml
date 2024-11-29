@@ -173,12 +173,41 @@
 
     </LinearLayout>
 
-    <cn.walmart.app.order.layout.RemarkLayout
-        android:id="@+id/rl_remark"
+    <LinearLayout
+        android:id="@+id/ll_order_remakes"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="12dp"
-        android:layout_marginRight="12dp" />
+        android:layout_height="40dp"
+        android:paddingLeft="@dimen/dp_12"
+        android:paddingRight="@dimen/dp_12"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:text="备注："
+            android:textColor="#111314"
+            android:textSize="14sp" />
+
+        <cn.walmart.app.widget.SeaEditText
+            android:id="@+id/et_remark"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="80dp"
+            android:background="@null"
+            android:ellipsize="end"
+            android:gravity="right|center_vertical"
+            android:hint="买家留言"
+            android:maxLength="60"
+            android:imeOptions="actionDone"
+            android:maxLines="2"
+            android:textColor="#111314"
+            android:textColorHint="#888E91"
+            android:textSize="14sp"
+            app:clear_icon="@mipmap/clear_btn" />
+
+    </LinearLayout>
 
     <View
         style="@style/divide_line_1"

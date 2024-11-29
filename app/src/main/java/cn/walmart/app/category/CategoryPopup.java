@@ -179,7 +179,7 @@ public class CategoryPopup {
     }
 
     public interface ImprovePriceCallback {
-        void callback(String name, float low, float high);
+        void callback(String name, String priceRange);
     }
 
     public interface ImproveDeliverCallback {

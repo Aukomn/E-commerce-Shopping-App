@@ -2191,6 +2191,7 @@ public class OrderListBean {
         private String orderCancelDateStr;
 //        private Operations operations;
         public OrderListEntity.OperationsDTO operations;
+        public OrderListEntity.HeaderVODTO headerVO;
 
         private Switches switches;
         private String presell;

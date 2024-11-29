@@ -18,6 +18,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Base64;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -35,6 +36,7 @@ import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.sobot.chat.utils.ToastUtil;
+import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -47,6 +49,7 @@ import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.order.comment.bean.AddCommentGoodsBean;
 import cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView;
 import cn.walmart.app.order.myorder.NoScrollLayoutManager;
+import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.platform.usercenter.bean.LocalMedia;
 import cn.walmart.app.platform.usercenter.layoutmanage.FlowLayoutManager;
@@ -76,6 +79,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 /**
  * A simple {@link Fragment} subclass.
  * Use the {@link ToEvaluateShopFragment#newInstance} factory method to
@@ -107,6 +111,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
     RecyclerView reccy_QSMYDView;
     @BindView(R.id.reccy_SJMYDView)
     RecyclerView reccy_SJMYDView;
+    @BindView(R.id.ll_serviceView)
+    LinearLayout ll_serviceView;
     private static final int REQUEST_CODE_TAKE_PHOTO = 1;
     private static final int REQUEST_CODE_CHOICE_PHOTO = 2;
     Uri photoUri;
@@ -145,7 +151,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
         selectList.clear();
         selectList.add(new LocalMedia());
 
-
         shop_QSscore.setScoreHandler(new GoodsCommentAddScoreView.GoodsCommentAddScoreHandler() {
             @Override
             public void onScoreChange(int score) {
@@ -159,6 +164,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }else {
                     reccy_QSMYDView.setVisibility(View.GONE);
                 }
+                getShopFWBiaoQian("RIDER SATISFACTION");
+
             }
         });
         logistics_SJscore.setScoreHandler(new GoodsCommentAddScoreView.GoodsCommentAddScoreHandler() {
@@ -174,6 +181,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }else {
                     reccy_SJMYDView.setVisibility(View.GONE);
                 }
+                getShopFWBiaoQian("MERCHANT SATISFACTION");
+
             }
         });
         NoScrollLayoutManager layoutManager = new NoScrollLayoutManager(getActivity());
@@ -181,7 +190,9 @@ public class ToEvaluateShopFragment extends BaseFragment {
         recyclerEvaluate.setLayoutManager(layoutManager);
         List<String> list=new ArrayList<>();
         list.add("");list.add("");list.add("");
-        baseRVAdapterAll= new BaseRVAdapter(getActivity(),list) {
+        recyclerEvaluate.setHasFixedSize(true);
+
+        baseRVAdapterAll= new BaseRVAdapter(getActivity(),orderlist) {
             @Override
             public int getLayoutId(int viewType) {
                 return R.layout.recy_shoppinglist_item_layout;
@@ -189,11 +200,17 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
             @Override
             public void onBind(BaseViewHolder holder, int position) {
+                ImageView iv_picture=holder.getImageView(R.id.iv_picture);
                 ImageView iv_pingjiaCP=holder.getImageView(R.id.iv_pingjiaCP);
                 ImageView iv_pingjiaHP=holder.getImageView(R.id.iv_pingjiaHP);
                 RecyclerView recy_PJBQView=holder.getView(R.id.recy_PJBQView);
                 LinearLayout ll_pingjiaView=holder.getView(R.id.ll_pingjiaView);
-
+                TextView tv_ShopName=holder.getView(R.id.tv_ShopName);
+                tv_ShopName.setText(orderlist.get(position).getItems().get(0).getProductCname());
+                Glide.with(mContext)
+                        .load(orderlist.get(position).getItems().get(0).getProductPicPath())
+                        .apply(GlideUtils.circleCrop(8))
+                        .into(iv_picture);
 //                if(position==0){
 //                    ll_pingjiaView.setVisibility(View.VISIBLE);
 //                }else {
@@ -222,6 +239,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 recy_PJBQView.setLayoutManager(new FlowLayoutManager());
                 List<String> list1=new ArrayList<>();
                 list1.add("分量足");list1.add("口味佳");list1.add("日期新鲜");list1.add("品质放心");list1.add("口感酥脆");list1.add("包装完整");
+                recy_PJBQView.setHasFixedSize(true);
                 recy_PJBQView.setAdapter(new BaseRVAdapter(getActivity(),list1) {
                     @Override
                     public int getLayoutId(int viewType) {
@@ -290,9 +308,14 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     public void onClick(View view) {
                         iv_pingjiaCP.setImageResource(R.mipmap.pingjia_chaping_icons);
                         iv_pingjiaHP.setImageResource(R.mipmap.haoping_icons);
+                        et_pingjia.setHint("我哪里做的不好，你一定要告诉我！");
                         if(position==0){
                             ll_pingjiaView.setVisibility(View.VISIBLE);
+                        }else {
+                            ll_pingjiaView.setVisibility(View.GONE);
                         }
+                        getShopBiaoQian(orderlist.get(position).getItems().get(0).getStoreMpId()+"","1");
+                        notifyDataSetChanged();
                     }
                 });
                 iv_pingjiaHP.setOnClickListener(new View.OnClickListener() {
@@ -300,9 +323,14 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     public void onClick(View view) {
                         iv_pingjiaCP.setImageResource(R.mipmap.chaping_icons);
                         iv_pingjiaHP.setImageResource(R.mipmap.pingjia_haoping_icons);
+                        et_pingjia.setHint("尽情夸奖我吧！");
                         if(position==0){
                             ll_pingjiaView.setVisibility(View.VISIBLE);
+                        }else {
+                            ll_pingjiaView.setVisibility(View.GONE);
                         }
+                        getShopBiaoQian(orderlist.get(position).getItems().get(0).getStoreMpId()+"","0");
+                       notifyDataSetChanged();
                     }
                 });
 
@@ -315,6 +343,10 @@ public class ToEvaluateShopFragment extends BaseFragment {
         list1.add("服务态度差");list1.add("不愿意送货上门");list1.add("包装完整");
         list1.add("仪表不整");
         reccy_QSMYDView.setLayoutManager(new FlowLayoutManager());
+//        reccy_QSMYDView.setLayoutManager(new GridLayoutManager(getActivity(),2,LinearLayoutManager.VERTICAL,false));
+        reccy_QSMYDView.setHasFixedSize(true);
+        reccy_QSMYDView.setNestedScrollingEnabled(false);
+
         reccy_QSMYDView.setAdapter(new BaseRVAdapter(getActivity(),list1) {
             @Override
             public int getLayoutId(int viewType) {
@@ -337,6 +369,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
         });
         reccy_SJMYDView.setLayoutManager(new FlowLayoutManager());
+        reccy_SJMYDView.setHasFixedSize(true);
+        reccy_SJMYDView.setNestedScrollingEnabled(false);
         reccy_SJMYDView.setAdapter(new BaseRVAdapter(getActivity(),list1) {
             @Override
             public int getLayoutId(int viewType) {
@@ -358,15 +392,46 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
 
         });
+        int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, ll_serviceView.getHeight(), getResources().getDisplayMetrics());
+        ll_serviceView.getLayoutParams().height = heightInPx+30;
+        ll_serviceView.requestLayout();
+        getGoodList();
+        getShopFWBiaoQian("RIDER SATISFACTION");
     }
-
-
+    private List<OrderListBean.Orders> orderlist=new ArrayList<>();
+    private void getGoodList() {
+        Map<String, Object> options = new HashMap<>();
+//        options.put("flag", "fdpimcsr");
+//        options.put("orderCode", orderCode);
+//        options.put("platformId", 3);
+        options.put("flag", "fdpimcsro");
+        options.put("orderCode", mParam1);
+        options.put("platformId", 3);
+        showLoading();
+        RetrofitClient.getInstance().getNewApiService()
+                .getOrderDetails(options)
+                .map(new ResultCodeTransformFunction<>())
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    hideLoading();
+                    orderlist.clear();
+                    orderlist.addAll(result.getOrders());
+                    baseRVAdapterAll.notifyDataSetChanged();
+                }, throwable -> {
+                    hideLoading();
+                    cn.walmart.app.utils.ToastUtil.alert(getContext(), "系统异常！");
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
 
     @OnClick({R.id.iv_goback,R.id.tv_NMPingJ,R.id.commit_btn})
     public void OnEvenView(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
                 pop();
+
                 break;
             case R.id.tv_NMPingJ:
                 if(tv_NMPingJ.isSelected()){
@@ -378,6 +443,48 @@ public class ToEvaluateShopFragment extends BaseFragment {
             case R.id.commit_btn:
                 break;
         }
+    }
+    private void getShopBiaoQian(String mpId,String tagFlag){
+        Map<String, Object> option = new HashMap<>();
+        option.put("mpId", mpId);
+        option.put("tagFlag", tagFlag);
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getShopevaluateTags(option)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    Log.d("=====result==","=="+result.getData());
+                    hideLoading();
+                    if (result != null && result.isSuccessful()) {
+
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+    private void getShopFWBiaoQian(String categories){
+        Map<String, Object> option = new HashMap<>();
+        option.put("categories", categories);
+        option.put("pool", "social");
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getShoplistMultiCode(option)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    Log.d("=====result==","=="+result.getData());
+                    hideLoading();
+                    if (result != null && result.isSuccessful()) {
+
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
+                });
     }
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
@@ -425,7 +532,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     DialogUtil.dismissLoadingDialog();
                     List<LocalMedia> localList=new ArrayList<>();
                     final String uploadVOUrl = uploadVO.getUrl();
-                    Log.d("===uploadVOUrl==","=="+uploadVOUrl);
+//                    Log.d("===uploadVOUrl==","=="+uploadVOUrl);
                     LocalMedia localMedia=new  LocalMedia();
                     localMedia.setPath(uploadVOUrl);
                     localList.add(localMedia);
