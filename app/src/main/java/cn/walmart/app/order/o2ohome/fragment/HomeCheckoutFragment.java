@@ -439,8 +439,6 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     //缺货描述
     List<OutStockBean> outStockList = new ArrayList<>();
 
-    private Rect rect = new Rect();
-
     public static HomeCheckoutFragment newInstance(ArrayList<MpListBean> mpListInfo, String userAddressId) {
         Bundle bundle = new Bundle();
         bundle.putParcelableArrayList(EXTRA_STORE_MP_NUM, mpListInfo);
@@ -584,10 +582,31 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
         tv_buyer_reading.getPaint().setFlags(Paint.UNDERLINE_TEXT_FLAG); //下划线
 
-        ns_view.getViewTreeObserver().addOnScrollChangedListener(new ViewTreeObserver.OnScrollChangedListener() {
+        ns_view.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() {
             @Override
-            public void onScrollChanged() {
-                checkRlPayTipVisibility();
+            public void onScrollChange(NestedScrollView scrollView, int x, int y, int oldX, int oldY) {
+                // 获取ll_pay_list的位置和高度
+                int[] location = new int[2];
+                ll_pay_list.getLocationOnScreen(location);
+
+                // ll_pay_list的顶部和底部位置
+                int llTop = location[1];  // 相对于屏幕顶部的距离
+                int llBottom = llTop + ll_pay_list.getHeight();  // 控件底部位置
+
+                // 获取屏幕的高度
+                int screenHeight = getResources().getDisplayMetrics().heightPixels;
+
+                // 判断ll_pay_list是否完全进入屏幕内
+                if (llTop >= 0 && llBottom <= screenHeight) {
+                    // ll_pay_list完全在屏幕内
+                    Log.d("Scroll", "ll_pay_list is fully visible.");
+                } else if (llTop < screenHeight && llBottom > 0) {
+                    // ll_pay_list部分可见
+                    rl_pay_tip.setVisibility(View.GONE);
+                } else {
+                    // ll_pay_list完全不可见
+                    rl_pay_tip.setVisibility(View.VISIBLE);
+                }
             }
         });
 
@@ -599,25 +618,6 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         }
     }
 
-    private void checkRlPayTipVisibility() {
-        // 获取ll_pay_list的位置和大小
-        if(ll_pay_list == null){
-            return;
-        }
-        ll_pay_list.getGlobalVisibleRect(rect);
-
-        // 获取屏幕的高度
-        int screenHeight = getResources().getDisplayMetrics().heightPixels;
-
-        // 检查ll_pay_list是否在屏幕上
-        if (rect.bottom >= 0 && rect.top <= screenHeight) {
-            // ll_pay_list出现在屏幕内
-            rl_pay_tip.setVisibility(View.GONE);
-        } else {
-            // ll_pay_list不在屏幕内
-            rl_pay_tip.setVisibility(View.VISIBLE);
-        }
-    }
 
     /**
      * 初始化监听
