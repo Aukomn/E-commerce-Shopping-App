@@ -13,9 +13,9 @@ import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
 /**
  * @author j0d0pdy
  */
-public class OrderMsgAdapter extends BaseSectionQuickAdapter<OrderSectionEntity, BaseViewHolder> {
-    public OrderMsgAdapter() {
-        super(R.layout.item_order_msg, R.layout.item_section_list_header_time, Collections.emptyList());
+public class CommonMsgAdapter extends BaseSectionQuickAdapter<OrderSectionEntity, BaseViewHolder> {
+    public CommonMsgAdapter() {
+        super(R.layout.item_common_msg, R.layout.item_section_list_header_time, Collections.emptyList());
     }
 
     @Override
