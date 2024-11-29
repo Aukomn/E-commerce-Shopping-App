@@ -58,6 +58,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.TabSelectEvent;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllKindsTabAdapter;
@@ -105,11 +106,6 @@ import java.util.Map;
 public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
     private BaseFragment mFragment;
 
-    static final int PAGE_SIZE = 20;
-    private int mPageNum = 1;
-
-    private boolean canLoadMore;
-
     //页签里当前选择的挂件
     int tabCurrentWidgets;
 
@@ -146,6 +142,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     private BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> mGoodsAdapter;
     private RecyclerView recommendGoodsRV;
 
+    static final int PAGE_SIZE = 20;
+    private int mPageNum = 1;
+    //  是否可以加载下一页商品数据
+    private boolean canLoadMore;
+    private int curTabPos;  //  当前选中tab位置
+
     public WidgetsTabsProvider(BaseFragment mFragment, CmsHomeAdapter cmsHomeAdapter) {
         this.mFragment = mFragment;
         this.cmsHomeAdapter = cmsHomeAdapter;
@@ -155,6 +157,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     //用来加载更多
     @RequiresApi(api = Build.VERSION_CODES.O)
     public void load(){
+        if (canLoadMore) {
+            long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
+            LogUtils.d(TAG,"moduleId=="+moduleId);
+            getGoods(mhelper, String.valueOf(moduleId),false);
+        }
+
         Log.v("asdasdasdas","11111=========="+tabCurrentWidgets);
         switch (tabCurrentWidgets) {
             case CmsHomeAdapter.ITEM_GOODS_R1C2:
@@ -223,7 +231,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     SubActiveColorBean subActiveColorBean;*/
     //背景图
     String backgroundImg;
-    List<ThreeColumnsTitle> allCate = new ArrayList<>();
+    List<ThreeColumnsTitle> allCate = new ArrayList<>();  //  用于渲染UI的页签数据list
     //页签rv
     RecyclerView mCategoryFilterRV;
     //页签内容展示样式
@@ -236,6 +244,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
         this.mhelper = helper;
+        curTabPos = 0;
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
         pageBgColor = item.getModuleListBean().getPageBgColor();
         pageBgColor = "#F3F5F6";
@@ -403,7 +412,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         rvAllKindsTab.setLayoutManager(new GridLayoutManager(mContext, 3));
         ivTabRow.setOnClickListener(v ->
                 {
-                    rlAllKindsTab.setVisibility(View.VISIBLE);
+                    EventBus.getDefault().post(new TabSelectEvent(this,TabSelectEvent.EVENT_SHOW_TAB_WINDOW,allCate));
+//                    rlAllKindsTab.setVisibility(View.VISIBLE);
                     /*Toast.makeText(ivTabRow.getContext(), "箭头上下测试",Toast.LENGTH_SHORT).show();*/
                 }
 
@@ -413,15 +423,16 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         rvAllKindsTab.setAdapter(mAllKindsAdapter);
         mAllKindsAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             LogUtils.d(TAG,"pos=="+i);
+            switchTab(i);
             ThreeColumnsTitle threeColumnsTitle = allCate.get(i);
             refreshThreeColumns(threeColumnsTitle);
             mAllKindsAdapter.notifyDataSetChanged();
-            long moduleId = tabs.get(i).getModules().get(0).getId();
+            long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
             LogUtils.d(TAG,"moduleId=="+moduleId);
             getGoods(helper,String.valueOf(moduleId),true);
         });
 
-        long moduleId = tabs.get(0).getModules().get(0).getId();
+        long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
         LogUtils.d(TAG,"moduleId=="+moduleId);
         getGoods(helper,String.valueOf(moduleId),true);
     }
@@ -432,6 +443,17 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         LogUtils.d(TAG,"首页商品列表: onCartNumberEvent");
         if(mCatList != null  && !mCatList.isEmpty()){
             getGoodsCount(mCatList);
+        }
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onShowAllKindTabsWindow(TabSelectEvent event) {
+        if(event.getType() == TabSelectEvent.EVENT_TYPE_CHANGED){
+            if(curTabPos == event.getPos()){
+                return;
+            }
+            switchTab(event.getPos());
+            refreshThreeColumns(allCate.get(event.getPos()));
         }
     }
 
@@ -507,6 +529,10 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         }
     }
 
+    /**
+     *
+     * @param cate 点击的tab 的信息
+     */
     //  刷新页签 tab数据
     @SuppressLint("NewApi")
     public void refreshThreeColumns(ThreeColumnsTitle cate) {
@@ -520,8 +546,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     if(mAllKindsAdapter != null){
                         mAllKindsAdapter.notifyDataSetChanged();
                     }
-
-                    long moduleId = tabs.get(i).getModules().get(0).getId();
+                    switchTab(i);
+                    long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
                     LogUtils.d(TAG,"moduleId=="+moduleId);
                     getGoods(mhelper,String.valueOf(moduleId),true);
 //                    EventBus.getDefault().post(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,String.valueOf(moduleId)));
@@ -553,6 +579,13 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         }
     }
 
+    // 切换tab 重置数据
+    private void switchTab(int index){
+        curTabPos = index;
+        mPageNum = 1;
+        canLoadMore = false;
+    }
+
     //获取商品
     @SuppressLint("CheckResult")
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -575,7 +608,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 .subscribe(result -> {
                     mFragment.hideLoading();
                     if(result == null || result.getListObj() == null || result.getListObj().isEmpty()){
-                        if(mGoodsAdapter != null){
+                        canLoadMore = false;
+//                        helper.setGone(R.id.load_tips, false);
+                        if(mPageNum == 1 && mGoodsAdapter != null){
                             mGoodsAdapter.setNewData(null);
                         }
                         return;
@@ -615,8 +650,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             }
                         }
                     }
-                    mCatList.clear();
-                    mCatList.addAll(listObj);
+//                    mCatList.clear();
+//                    mCatList.addAll(listObj);
                     setMultiItem(helper, listObj);
                     getGoodsCount(listObj);
                     //还要调一下距离接口
@@ -648,9 +683,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-//                    if (isLoading) {
-//                        mFragment.hideLoading();
-//                    }
                     if(result == null || result.getData() == null){
                         LogUtils.d(TAG,"getGoodsCount empty");
                         return;
@@ -678,11 +710,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     }
 
     public void setMultiItem(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj) {
-
-        helper.setGone(R.id.rv_recommendation_goods, listObj != null && !listObj.isEmpty());
+        if(listObj == null) return;
+        helper.setGone(R.id.rv_recommendation_goods, !listObj.isEmpty());
         if (!StringUtil.isEmpty(pageBgColor)) {
             helper.setBackgroundColor(R.id.rv_recommendation_goods, Color.parseColor(pageBgColor));
         }
+
         if(mGoodsAdapter == null){
             mGoodsAdapter = new BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt>(
                     R.layout.fragment_new_home_goods_two_columns_item3, listObj) {
@@ -867,7 +900,29 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 }
             };
         }else {
-            mGoodsAdapter.setNewData(listObj);
+            if (mPageNum == 1) {
+                mGoodsAdapter.setNewData(listObj);
+                mCatList.clear();
+            } else {
+                mGoodsAdapter.addData(listObj);
+            }
+            mCatList.addAll(listObj);
+//            mGoodsAdapter.setNewData(listObj);
+        }
+
+        if (listObj.size() < PAGE_SIZE) {
+            canLoadMore = true;
+            mPageNum++;
+//            helper.setGone(R.id.load_tips, true);
+//            if (!StringUtil.isEmpty(pageBgColor)) {
+//                helper.setBackgroundColor(R.id.load_tips, Color.parseColor(pageBgColor));
+//            }
+        } else {
+            canLoadMore = false;
+//            helper.setGone(R.id.load_tips, false);
+//            if (isLastWidgets) {
+//                helper.setGone(R.id.load_end_view, true);
+//            }
         }
 
         if(recommendGoodsRV == null){
