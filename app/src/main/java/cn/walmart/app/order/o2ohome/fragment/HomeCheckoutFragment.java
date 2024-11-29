@@ -439,6 +439,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     //缺货描述
     List<OutStockBean> outStockList = new ArrayList<>();
 
+    //合计价格
+    private double finalAmount;
+
     public static HomeCheckoutFragment newInstance(ArrayList<MpListBean> mpListInfo, String userAddressId) {
         Bundle bundle = new Bundle();
         bundle.putParcelableArrayList(EXTRA_STORE_MP_NUM, mpListInfo);
@@ -1243,6 +1246,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             //handlerGoodsInfo(mpList);
             //商品总额
             gtlGoodsTotal.setGoodsTotalData(walmartCheckoutBean);
+            finalAmount = walmartCheckoutBean.getFinalAmount();
             tv_actual_price.setText(getPrice("¥" + PriceUtils.zHuan22(walmartCheckoutBean.getFinalAmount())));
             //底部价格和优惠
             bslSubmit.setBottomPriceData(walmartCheckoutBean);
@@ -1933,14 +1937,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     cb_item_choice.setClickable(false);
                 } else if(item.getWftGiftCardStatus() == 1){
                     double wftGiftCardBalanceTotal = item.getWftGiftCardBalanceTotal();
-                    if(wftGiftCardBalanceTotal >= orderAmount){
+                    if(wftGiftCardBalanceTotal >= finalAmount){
                         cb_item_choice.setEnabled(true);
                         cb_item_choice.setClickable(true);
                     } else {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+wftGiftCardBalanceTotal+"）");
+                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+PriceUtils.zHuan22(wftGiftCardBalanceTotal)+"）");
                 }
             } else {
                 cb_item_choice.setEnabled(true);
@@ -1997,14 +2001,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     cb_item_choice.setClickable(false);
                 } else if(item.getWftGiftCardStatus() == 1){
                     double wftGiftCardBalanceTotal = item.getWftGiftCardBalanceTotal();
-                    if(wftGiftCardBalanceTotal >= orderAmount){
+                    if(wftGiftCardBalanceTotal >= finalAmount){
                         cb_item_choice.setEnabled(true);
                         cb_item_choice.setClickable(true);
                     } else {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+wftGiftCardBalanceTotal+"）");
+                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+PriceUtils.zHuan22(wftGiftCardBalanceTotal)+"）");
                 }
             } else {
                 cb_item_choice.setEnabled(true);
