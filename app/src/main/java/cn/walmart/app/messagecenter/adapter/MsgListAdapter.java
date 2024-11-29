@@ -24,10 +24,21 @@ public class MsgListAdapter extends BaseQuickAdapter<UnreadMsg, BaseViewHolder> 
     protected void convert(@NonNull BaseViewHolder baseViewHolder, UnreadMsg unreadMsg) {
         if (unreadMsg.iconUrl != null) {
             ImageView iconView = baseViewHolder.getView(R.id.icon_iv);
-            Glide.with(mContext).load(unreadMsg).into(iconView);
+            Glide.with(mContext).load(unreadMsg).centerCrop().into(iconView);
         }
 
         baseViewHolder.setText(R.id.title_tv, unreadMsg.msgTitle);
         baseViewHolder.setText(R.id.content_tv, unreadMsg.msgContent);
+
+        if (unreadMsg.unReadMsgCount > 0) {
+            baseViewHolder.setVisible(R.id.unread_count_tv, true);
+            baseViewHolder.setText(R.id.unread_count_tv,
+                    unreadMsg.unReadMsgCount > 99
+                            ? String.valueOf(unreadMsg.unReadMsgCount)
+                            : "99+");
+
+        } else {
+            baseViewHolder.setVisible(R.id.unread_count_tv, false);
+        }
     }
 }
