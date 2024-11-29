@@ -36,12 +36,12 @@ public class PriceFilterAdapter extends BaseQuickAdapter<PriceFilterAdapter.Pric
 
     public List<PriceRange> getPriceFilterData() {
         List<PriceRange> rangeList = new ArrayList<>();
-        rangeList.add(new PriceRange("全部", 0, 0));
+        rangeList.add(new PriceRange("全部", 0, -1));
         rangeList.add(new PriceRange("0-10元", 0, 10));
         rangeList.add(new PriceRange("10-20元", 10, 20));
         rangeList.add(new PriceRange("20-50元", 20, 50));
         rangeList.add(new PriceRange("50-100元", 50, 100));
-        rangeList.add(new PriceRange("100元以上", 100, 0));
+        rangeList.add(new PriceRange("100元以上", 100, -1));
         return rangeList;
     }
 }

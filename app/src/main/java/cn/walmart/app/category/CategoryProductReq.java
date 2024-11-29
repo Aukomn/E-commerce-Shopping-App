@@ -28,6 +28,7 @@ public class CategoryProductReq {
 
     private String storeList; //凑单参数
     private String promotionId;//凑单参数
+    private String promotionType;//凑单参数
 
     public void setStoreList(String storeList) {
         this.storeList = storeList;
@@ -35,6 +36,10 @@ public class CategoryProductReq {
 
     public void setPromotionId(String promotionId) {
         this.promotionId = promotionId;
+    }
+
+    public void setPromotionType(String promotionType) {
+        this.promotionType = promotionType;
     }
 
     private int deliveryCode;
@@ -151,7 +156,7 @@ public class CategoryProductReq {
         }
         params.put("areaCode", ShareInfo.getInstance().getAreaCode());
 //        params.put("historyType", 0);
-//        params.put("preview", 1);
+        params.put("preview", 1);
         if (field != null) {
             params.put("field", field);
         }
@@ -163,9 +168,20 @@ public class CategoryProductReq {
         if (storeList != null) {
             params.put("storeList", storeList);
         }
-        params.put("thirdFrontCateIds", thirdFrontCateIds);
+        if (firstFrontCateIds != null && !firstFrontCateIds.isEmpty()) {
+            params.put("firstFrontCateIds", firstFrontCateIds.get(0));
+        }
+        if (secondFrontCateIds != null && !secondFrontCateIds.isEmpty()) {
+            params.put("secondFrontCateIds", secondFrontCateIds.get(0));
+        }
+        if (thirdFrontCateIds != null && !thirdFrontCateIds.isEmpty()) {
+            params.put("thirdFrontCateIds", thirdFrontCateIds.get(0));
+        }
         if (promotionId != null) {
             params.put("promotionId", promotionId);
+        }
+        if (promotionType != null) {
+            params.put("promotionType", promotionType);
         }
 
         List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();

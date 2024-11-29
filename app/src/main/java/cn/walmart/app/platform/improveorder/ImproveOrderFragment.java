@@ -41,29 +41,47 @@ import cn.walmart.app.platform.search.widget.FilterView;
 
 public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {
 
-    private static final String EXTRA_TYPE = "EXTRA_TYPE";//5运费推荐，8满减+优惠
-    private static final String EXTRA_STORE_LIST = "EXTRA_STORE_LIST";//5必传
-    private static final String EXTRA_THIRD_FRONT_CATE_IDS = "EXTRA_THIRD_FRONT_CATE_IDS";//5必传
+    private static final String EXTRA_TYPE = "EXTRA_TYPE";//11运费推荐，8满减+优惠
+    private static final String EXTRA_STORE_LIST = "EXTRA_STORE_LIST";//11必传
+    private static final String EXTRA_THIRD_FRONT_CATE1_IDS = "EXTRA_THIRD_FRONT_CATE1_IDS";//11必传
+    private static final String EXTRA_THIRD_FRONT_CATE2_IDS = "EXTRA_THIRD_FRONT_CATE2_IDS";//11必传
+    private static final String EXTRA_THIRD_FRONT_CATE3_IDS = "EXTRA_THIRD_FRONT_CATE3_IDS";//11必传
     private static final String EXTRA_PROMOTION_ID = "EXTRA_PROMOTION_ID";//8必传
+    private static final String EXTRA_PROMOTION_TYPE = "EXTRA_PROMOTION_TYPE";//8必传
 
-    public static ImproveOrderFragment newInstance(String storeList, String frontCateIds) {
+    public static ImproveOrderFragment newInstanceTest() {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
-        bundle.putString(EXTRA_TYPE, "5");
+        bundle.putString(EXTRA_TYPE, "11");
+        bundle.putString(EXTRA_STORE_LIST, "");
+        bundle.putString(EXTRA_THIRD_FRONT_CATE1_IDS, "2410170000000197");
+        bundle.putString(EXTRA_THIRD_FRONT_CATE2_IDS, "");
+        bundle.putString(EXTRA_THIRD_FRONT_CATE3_IDS, "2411130000000571");
+        fragment.setArguments(bundle);
+        return fragment;
+    }
+
+    public static ImproveOrderFragment newInstance(String storeList, String frontCate1Ids, String frontCate2Ids, String frontCate3Ids) {
+        ImproveOrderFragment fragment = new ImproveOrderFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_TYPE, "11");
         bundle.putString(EXTRA_STORE_LIST, storeList);
-        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, frontCateIds);
+        bundle.putString(EXTRA_THIRD_FRONT_CATE1_IDS, frontCate1Ids);
+        bundle.putString(EXTRA_THIRD_FRONT_CATE2_IDS, frontCate2Ids);
+        bundle.putString(EXTRA_THIRD_FRONT_CATE3_IDS, frontCate3Ids);
         fragment.setArguments(bundle);
         return fragment;
     }
 
-    public static ImproveOrderFragment newInstance(String promotionId) {
-        ImproveOrderFragment fragment = new ImproveOrderFragment();
-        Bundle bundle = new Bundle();
-        bundle.putString(EXTRA_TYPE, "8");
-        bundle.putString(EXTRA_PROMOTION_ID, promotionId);
-        fragment.setArguments(bundle);
-        return fragment;
-    }
+//    public static ImproveOrderFragment newInstance(String promotionId, String promotionType) {//100 活动，200 券
+//        ImproveOrderFragment fragment = new ImproveOrderFragment();
+//        Bundle bundle = new Bundle();
+//        bundle.putString(EXTRA_TYPE, "8");
+//        bundle.putString(EXTRA_PROMOTION_ID, promotionId);
+//        bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
+//        fragment.setArguments(bundle);
+//        return fragment;
+//    }
 
     @Override
     protected int getLayoutId() {
@@ -92,7 +110,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private CategoryProductAdapter mAdapter = new CategoryProductAdapter(new ArrayList<>());
     private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
     private Long addItemId;
-    private int improveType;//5,8
+    private int improveType;//11,8
 
     @Override
     public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
@@ -100,17 +118,23 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 //        EventBus.getDefault().register(this);
         improveType = Integer.parseInt(getArguments().getString(EXTRA_TYPE));
         switch (improveType) {
-            case 5:
+            case 11:
                 String storeList = getArguments().getString(EXTRA_STORE_LIST);
-                String frontCateIds = getArguments().getString(EXTRA_THIRD_FRONT_CATE_IDS);
-                params.setSearchRequestType(5);
+                String frontCate1Ids = getArguments().getString(EXTRA_THIRD_FRONT_CATE1_IDS);
+                String frontCate2Ids = getArguments().getString(EXTRA_THIRD_FRONT_CATE2_IDS);
+                String frontCate3Ids = getArguments().getString(EXTRA_THIRD_FRONT_CATE3_IDS);
+                params.setSearchRequestType(11);
                 params.setStoreList(storeList);
-                params.setThirdFrontCateIds(frontCateIds);
+                params.setFirstFrontCateIds(frontCate1Ids);
+                params.setSecondFrontCateIds(frontCate2Ids);
+                params.setThirdFrontCateIds(frontCate3Ids);
                 break;
             case 8:
                 String promotionId = getArguments().getString(EXTRA_PROMOTION_ID);
+                String promotionType = getArguments().getString(EXTRA_PROMOTION_TYPE);
                 params.setSearchRequestType(8);
                 params.setPromotionId(promotionId);
+                params.setPromotionType(promotionType);
                 break;
         }
     }
@@ -276,14 +300,14 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             case R.id.filter_price:
                 filterView.showImprovePriceView(new CategoryPopup.ImprovePriceCallback() {
                     @Override
-                    public void callback(String name, float low, float high) {
-                        params.setField(FieldType.PRICE);
-                        params.setSortBy(SortType.DEFAULT);
-                        params.setPriceRange(low + "," + high);
+                    public void callback(String name, String priceRange) {
+//                        params.setField(FieldType.PRICE);
+//                        params.setSortBy(SortType.DEFAULT);
+                        params.setPriceRange(priceRange);
                         params.firstPage();
 
                         filter_price_name.setText(name);
-                        if (low != 0 || high != 0) {
+                        if (priceRange != null) {
                             filter_price_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
                         } else {
                             filter_price_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));

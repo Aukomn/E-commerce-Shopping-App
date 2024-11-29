@@ -41,7 +41,6 @@ public class ImproveViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     if (result.isSuccess()) {
-                        result.getData().productList.addAll(DataMaker.getSearchResult(context.getContext()));
                         if (!ObjectUtils.isEmpty(result.getData().productList)) {
                             refreshProductsPrice(context, params, result.getData().productList, isLoading);
                             return;

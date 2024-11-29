@@ -139,14 +139,20 @@ public class FilterView extends LinearLayout {
                 adapter.getData().get(i).isSelected = false;
                 adapter.notifyItemChanged(i);
             }
-            callback.callback("全部", 0, 0);
+            callback.callback("全部", null);
             clear();
         });
 
         TextView btnDone = findViewById(R.id.btn_done);
         btnDone.setOnClickListener(v -> {
             PriceFilterAdapter.PriceRange priceRange = adapter.getItem(mPosition.get());
-            callback.callback(priceRange.name, priceRange.min, priceRange.max);
+            if (priceRange.min == 0 && priceRange.max == -1) {
+                callback.callback("全部", null);
+            } else if (priceRange.max == -1) {
+                callback.callback(priceRange.name, priceRange.min + ",");
+            } else {
+                callback.callback(priceRange.name, priceRange.min + "," + priceRange.max);
+            }
             clear();
         });
 
