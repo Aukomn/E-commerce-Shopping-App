@@ -10,6 +10,7 @@ import com.youth.banner.Banner;
 import com.youth.banner.listener.OnPageChangeListener;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.databinding.ActivityGoodsImageBinding;
@@ -42,12 +43,12 @@ public class GoodsImageActivity extends HyperBaseActivity {
     }
 
     private ArrayList<GoodsBannerBean> getIntentData() {
-        ArrayList<GoodsBannerBean> images = getIntent().getParcelableArrayListExtra("images", GoodsBannerBean.class);
+        ArrayList<GoodsBannerBean> images = getIntent().getParcelableArrayListExtra("images");
         return (images != null && !images.isEmpty()) ? images : new ArrayList<>();
     }
 
     private void initView() {
-        binding.tvToolbarTitle.setText("1 / " + getIntentData().size());
+        binding.tvToolbarTitle.setText(String.format(Locale.getDefault(), "1 / %d", getIntentData().size()));
         Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
         banner.addBannerLifecycleObserver(this);
         banner.setAdapter(new BannerMultipleTypesAdapter(this, getIntentData()));
