@@ -1466,11 +1466,13 @@ public class UserCenterFragment extends BaseFragment {
         }
         String positioner = ShareInfo.getInstance().getPositioner();
         if (positioner == null || positioner.isEmpty()) {
-            positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
+            positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
         }
-        longitude = 114.0295;
-        latitude = 22.609875;
+        longitude = 114.030865;
+        latitude = 22.610815;
         areaCode = "440309";
+        positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
+
         RetrofitClient.getInstance().getNewApiService()
                 .reviewSearch(10, 1, longitude, latitude, areaCode,0, 1, 10, positioner)
                 .map(new ResultCodeTransformFunction<>())
@@ -1796,19 +1798,19 @@ public class UserCenterFragment extends BaseFragment {
                             CategoryProductEntity.ScriptsDTO scriptBean = new CategoryProductEntity.ScriptsDTO();
                             if(i == 0){
                                 scriptBean.displayType = 1;
-                                scriptBean.scriptIconUrl = ("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
+//                                scriptBean.scriptIconUrl = ("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
                             }
                             if(i == 1){
                                 scriptBean.displayType = 2;
-                                scriptBean.scriptIconUrl = ("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
+//                                scriptBean.scriptIconUrl = ("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
                             }
                             if(i == 2){
                                 scriptBean.displayType = 3;
-                                scriptBean.scriptIconUrl = ("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
+//                                scriptBean.scriptIconUrl = ("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
                             }
                             if(i == 3){
                                 scriptBean.displayType = 4;
-                                scriptBean.scriptIconUrl = ("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
+//                                scriptBean.scriptIconUrl = ("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
                             }
                             scriptBeans.add(scriptBean);
                         }
@@ -1884,6 +1886,7 @@ public class UserCenterFragment extends BaseFragment {
                         }
                         //  计算出展示价格
                         double realPrice = getRealPirce(item.salePriceWithTax + "",item.memberPrice+"", item.hermesPrice+"");
+                        realPrice = 4.0;
                         TextView tvPrice2 = helper.getView(R.id.tv_price2);
                         if(realPrice < (item.marketPrice != null? item.marketPrice:0)){
                             double price2 = item.marketPrice != null? item.marketPrice:0;
@@ -1952,12 +1955,14 @@ public class UserCenterFragment extends BaseFragment {
     private GoodModuleDataBean.ListObj categoryProductEntityToListObj(CategoryProductEntity entityParam){
         GoodModuleDataBean.ListObj listObj = new GoodModuleDataBean.ListObj();
         if(entityParam != null){
-            listObj.setBrandId(!"null".equals(entityParam.brandId)?entityParam.brandId+"":"");
-            listObj.setBrandName(!"null".equals(entityParam.brandName)?entityParam.brandName:"");
-            listObj.setCalculationUnit(!"null".equals(entityParam.unit)?entityParam.unit:"");
-            /*listObj.setCategoryId(entityParam.categoryId != null?entityParam.categoryId:0);*/
-            listObj.setCategoryName(!"null".equals(entityParam.categoryName)?entityParam.categoryName:"");
-            listObj.setChannel(!"null".equals(entityParam.deliveryTags)? entityParam.deliveryTags.get(0):"");
+            listObj.setBrandId(!"null".equals(entityParam.brandId) && (null != entityParam.brandId)?entityParam.brandId+"":"");
+            listObj.setBrandName(!"null".equals(entityParam.brandName) && (null != entityParam.brandName) ?entityParam.brandName:"");
+            listObj.setCalculationUnit(!"null".equals(entityParam.unit) && (null != entityParam.unit)?entityParam.unit:"");
+            listObj.setCategoryId(!"null".equals(entityParam.categoryId) && (null != entityParam.categoryId)?entityParam.categoryId:0);
+            listObj.setCategoryName(!"null".equals(entityParam.categoryName) && (null != entityParam.categoryName) ?entityParam.categoryName:"");
+/*
+            listObj.setChannel(!"null".equals(entityParam.scripts.get(0).displayType) && (null != entityParam.scripts)? entityParam.scripts.get(0).displayType+":);
+*/
             /* *         private String code;
              *         private long companyId;
              *         private String contentType;
@@ -2038,7 +2043,7 @@ public class UserCenterFragment extends BaseFragment {
              *
              *         private String index;//首页橱窗栏目
              */
-            /*listObj.setMinPrice(!"null".equals(entityParam.memberPrice)?(entityParam.memberPrice!= null?entityParam.memberPrice:0):0);*/
+            listObj.setMinPrice(!"null".equals(entityParam.memberPrice) && (null != entityParam.memberPrice)?entityParam.memberPrice:0);
         }
         return listObj;
     }
