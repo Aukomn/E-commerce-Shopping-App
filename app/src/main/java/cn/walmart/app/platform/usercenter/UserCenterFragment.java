@@ -1885,8 +1885,8 @@ public class UserCenterFragment extends BaseFragment {
                         //  计算出展示价格
                         double realPrice = getRealPirce(item.salePriceWithTax + "",item.memberPrice+"", item.hermesPrice+"");
                         TextView tvPrice2 = helper.getView(R.id.tv_price2);
-                        if(realPrice < item.marketPrice){
-                            double price2 = item.marketPrice;
+                        if(realPrice < (item.marketPrice != null? item.marketPrice:0)){
+                            double price2 = item.marketPrice != null? item.marketPrice:0;
                             tvPrice2.setVisibility(View.VISIBLE);
                             helper.setTextFormatPriceStrickout2(R.id.tv_price2, PriceUtils.zHuan2(price2));
                             tvPrice2.setPaintFlags(tvPrice2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
@@ -1895,8 +1895,8 @@ public class UserCenterFragment extends BaseFragment {
                         }
 
                         TextView tv_goods_count = helper.getView(R.id.tv_goods_count);
-                        if(item.quantityInCart > 0){
-                            int count = item.quantityInCart;
+                        if((item.quantityInCart != null?item.quantityInCart:0) > 0){
+                            int count = item.quantityInCart != null?item.quantityInCart:0;
                             if(count > 99){
                                 tv_goods_count.setText("99+");
                                 tv_goods_count.setVisibility(View.VISIBLE);
@@ -1920,12 +1920,12 @@ public class UserCenterFragment extends BaseFragment {
 
                                 .setOnClickListener(R.id.rl_top_view, v -> {
                                     /*WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                    widgetsGoodsCommonsHelper.clickItem(item);*/
-                                    Toast.makeText(getContext(),"页面详情",Toast.LENGTH_SHORT).show();
+                                    widgetsGoodsCommonsHelper.clickItem(categoryProductEntityToListObj(item));*/
+                                    Toast.makeText(getContext(),"暂未开放页面详情功能",Toast.LENGTH_SHORT).show();
                                 }).setOnClickListener(R.id.add, v -> {
-                                   /* WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                    widgetsGoodsCommonsHelper.addCartNew(item);*/
-                                    Toast.makeText(getContext(),"添加购物车",Toast.LENGTH_SHORT).show();
+                                    /*WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item));*/
+                                    Toast.makeText(getContext(),"暂未开放该功能",Toast.LENGTH_SHORT).show();
                                 });
 
                     } catch (Exception e) {
@@ -1948,6 +1948,100 @@ public class UserCenterFragment extends BaseFragment {
 
     }
 
+
+    private GoodModuleDataBean.ListObj categoryProductEntityToListObj(CategoryProductEntity entityParam){
+        GoodModuleDataBean.ListObj listObj = new GoodModuleDataBean.ListObj();
+        if(entityParam != null){
+            listObj.setBrandId(!"null".equals(entityParam.brandId)?entityParam.brandId+"":"");
+            listObj.setBrandName(!"null".equals(entityParam.brandName)?entityParam.brandName:"");
+            listObj.setCalculationUnit(!"null".equals(entityParam.unit)?entityParam.unit:"");
+            /*listObj.setCategoryId(entityParam.categoryId != null?entityParam.categoryId:0);*/
+            listObj.setCategoryName(!"null".equals(entityParam.categoryName)?entityParam.categoryName:"");
+            listObj.setChannel(!"null".equals(entityParam.deliveryTags)? entityParam.deliveryTags.get(0):"");
+            /* *         private String code;
+             *         private long companyId;
+             *         private String contentType;
+             *         private String customDesc;
+             *         private String customName;
+             *         private String customPic;
+             *         private String dataType;
+             *         private boolean exist;
+             *         private String frontCategorySet;
+             *         private String h5DetailUrl;
+             *         private String iconTexts;
+             *         private String iconUrls;
+             *         private String lackOfStock;
+             *         private String linkUrl;
+             *         private String liveStatus;
+             *         private String marketPrice;
+             *         private long merchantId;
+             *         private String merchantName;
+             *         private long mmpId;
+             *         private String moduleDataId;
+             *         private String moduleId;
+             *         private String mpCode;
+             *         private String mpId;
+             *         private String mpName;
+             *         private String subtitle;
+             *         private int mpType;
+             *         private String mpsId;
+             *         private String pcDetailUrl;
+             *         private String picUrl;
+             *         private String playTime;
+             *         private int positiveRate;
+             *         private String price;
+             *         private String productId;
+             *         private ProductOperateType productOperateType;
+             *         private String promEndDate;
+             *         private String promStartDate;
+             *         private String promType;
+             *         private String promotionId;
+             *         private String promotionInfoExtVO;
+             *         private String promotionPrice;
+             *         private String promotionType;
+             *         private int rate;
+             *         private int ratingCount;
+             *         private String rootCategoryId;
+             *         private String rootCategoryName;
+             *         private String rootCategoryPictureUrl;
+             *         private String rootCategorySort;
+             *         private String sortValue;
+             *         private String standard;
+             *         private String status;
+             *         private String stockNum;
+             *         private long storeId;
+             *         private String storeName;
+             *         private String logoUrl;
+             *         private String merchantRate;
+             *         private String thirdCode;
+             *         private String videoUrl;
+             *         private String volume4sale;
+             *         private int typeOfProduct;      // 规格类型  0单规格  >0多规格
+             *         private String extField5;
+             *         private boolean isLianSheng;//是联盛团商品
+             *         public double captainCommission;//团长佣金
+             *         public double minPrice;//起送价
+             *
+             *         private boolean isOpen;//店铺营业状态
+             *
+             *         private int inStoreFlag;//为0就是普通模式，为1是进店模式
+             *
+             *         private int addCartFlag;//0是不可加购，1是可加购
+             *
+             *         // 1:极速达
+             *         //2:半日达
+             *         //3:全城配
+             *         //4:全球购
+             *         private int deliveryType;
+             *
+             *         private int quantityInCart; //  已加车个数
+             *
+             *         private String index;//首页橱窗栏目
+             */
+            /*listObj.setMinPrice(!"null".equals(entityParam.memberPrice)?(entityParam.memberPrice!= null?entityParam.memberPrice:0):0);*/
+        }
+        return listObj;
+    }
     //改变bitmap尺寸的方法
     public Bitmap zoomImg(Bitmap bm, int newWidth, int newHeight) {
         // 获得图片的宽高
