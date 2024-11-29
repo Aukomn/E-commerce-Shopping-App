@@ -265,7 +265,7 @@ public class MainFragment extends BaseFragment {
     private Map<Integer, SupportFragment> getFragments() {
         final LinkedHashMap<Integer, SupportFragment> map = new LinkedHashMap<>();
         map.put(TAB_INDEX_HOME, mHomeFragment = new PlatformHomeFragment());
-        map.put(TAB_INDEX_DISCOVER, CategoryFragment.newInstance(false));
+        map.put(TAB_INDEX_DISCOVER, new CategoryFragment());
         map.put(TAB_INDEX_MEMBER_CODE, new MemberCodeFragment());
         map.put(TAB_INDEX_CART, new CartFragment());
         map.put(TAB_INDEX_MINE, new UserCenterFragment());

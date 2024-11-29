@@ -31,6 +31,7 @@ import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import me.yokeyword.fragmentation.SupportFragment;
 
 public class CategoryFragment extends BaseFragment {
     private FragmentCategoryBinding binding;
@@ -93,7 +94,11 @@ public class CategoryFragment extends BaseFragment {
         binding.btnCart.setOnClickListener(v -> {
             //进入购物车
         });
-        binding.etKey.setOnClickListener(v -> start(PlatformSearchFragment.newInstance()));
+        binding.etKey.setOnClickListener(v ->{
+            ((SupportFragment) getParentFragment()).start(PlatformSearchFragment.newInstance("category"));
+        });
+
+//                start(PlatformSearchFragment.newInstance()));
 
         setPrimary();
         setSecondary();
