@@ -159,6 +159,7 @@ import cn.walmart.app.utils.TagHelper;
 import cn.walmart.app.utils.TimerHelper;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.SoftKeyBoardListener;
+import cn.walmart.app.widget.keyboad.KeyboardVisibleEvent;
 import cn.walmart.app.widget.keyboad.SoftInputHelper;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
@@ -442,6 +443,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     //合计价格
     private double finalAmount;
 
+    //传过来的备注信息
+    String reMake;
+
     public static HomeCheckoutFragment newInstance(ArrayList<MpListBean> mpListInfo, String userAddressId) {
         Bundle bundle = new Bundle();
         bundle.putParcelableArrayList(EXTRA_STORE_MP_NUM, mpListInfo);
@@ -573,6 +577,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     }
                     specifyLocationUpdate();
                 }
+            }
+            @Override
+            public void onItemRemark(WalmartCheckoutBean item, String remark) {
+                orderId = item.getOrderId();
+                reMake = remark;
             }
         });
 
@@ -2390,6 +2399,60 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.length(), 0);
         }
         return spanColor;
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onEventMainThread(KeyboardVisibleEvent event) {
+        //Toast.makeText(getContext(), event.isVisible ? "键盘弹起" : "键盘收起", Toast.LENGTH_SHORT).show();
+        if (event.isVisible) {
+            return;
+        }
+        try {
+            Log.v("dsaaaaa","reMake==");
+            if(!StringUtil.isEmpty(reMake)){
+                remarkUpdate();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void remarkUpdate() {
+        DialogUtil.showYJGLoadingDialog(getContext());
+        String positioner = ShareInfo.getInstance().getPositioner();
+        Map<String, Object> options = getOptions();
+        options.put("positioner", positioner);
+        options.put("orderId", orderId);
+        options.put("sessionId", sessionId);
+        options.put("note", reMake);
+        options.put("enable", true);
+        options.put("activityPlatform", 1);
+        options.put("businessType", 1);//普通购物车结算
+        HttpObserver<WalmartCheckoutBean> httpObserver = new HttpObserver<WalmartCheckoutBean>(_mActivity) {
+            @Override
+            public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
+                DialogUtil.dismissYJGLoadingDialog();
+                Log.v("dsaassss","onSuccess==");
+                bindGoodsInfo(walmartCheckoutBean);
+            }
+
+            @Override
+            public void onFailure(String code, String message) {
+                super.onFailure(code, message);
+                DialogUtil.dismissYJGLoadingDialog();
+                Log.v("dsaassss","message=="+message);
+                llContainer.setVisibility(View.GONE);
+                //emptyView.setVisibility(View.VISIBLE);
+                confirmCancelCatDialog(code, message);
+                //llContainer.setVisibility(View.VISIBLE);
+            }
+        };
+        //设置网络请求错误不提示toast
+        httpObserver.setToastErro(false);
+        RetrofitClient.getInstance().getNewApiService()
+                .specifylocationUpdate(options)
+                .compose(HttpSchedulers.applySchedulers())
+                .subscribe(httpObserver);
     }
 
 }
