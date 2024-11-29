@@ -77,7 +77,7 @@
             android:singleLine="true"
             android:textColor="@color/main_tv_color"
             android:textSize="16sp"
-            tools:text="fwkjrtk认可了份未发而非无非为了分威风威风了我我翻了翻网络服务费昆仑万维付款了午饭晚饭路口" />
+            tools:text="" />
 
         <RelativeLayout
             android:id="@+id/ll_iv_more"
