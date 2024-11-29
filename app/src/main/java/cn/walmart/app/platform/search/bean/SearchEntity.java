@@ -23,7 +23,7 @@ public class SearchEntity implements Serializable {
     public Object zeroRecommendResult;
     public Object maybeInterestedKeywords;
     public String sequenceId;
-    public Object hasMore;
+    public boolean hasMore;
 
 
 

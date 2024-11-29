@@ -241,8 +241,12 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 .arrow_down_dark);
         drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
         tv_expand.setCompoundDrawables(null, null, drawable, null);
-        int showItem = mAddressExpand ? addressVOList.size() : EXPAND_SIZE;
-        addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
+        if (addressVOList.size() > EXPAND_SIZE) {
+            int showItem = mAddressExpand ? addressVOList.size() : EXPAND_SIZE;
+            addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
+        } else {
+            addressListItemAdapter.setNewData(addressVOList);
+        }
     }
 
     @Override
@@ -390,8 +394,6 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         setNoPermissionVisible(4);
         if (hasAddressInfo()) {
             ll_harvest_address.setVisibility(View.VISIBLE);
-            int showItem = Math.min(addressVOList.size(), EXPAND_SIZE);
-            addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
             mAddressExpand = false;
             setAddressData();
         } else if (addressVOList != null && addressVOList.size() == 0) {

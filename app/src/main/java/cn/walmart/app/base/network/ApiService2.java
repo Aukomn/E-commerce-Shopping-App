@@ -233,6 +233,7 @@ import cn.walmart.app.platform.usercenter.bean.JiuLongDetailsListBean;
 import cn.walmart.app.platform.usercenter.bean.JiuLongInterestsBean;
 import cn.walmart.app.platform.usercenter.bean.JiuLongSalonBean;
 import cn.walmart.app.platform.usercenter.bean.LookInvoiceData;
+import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
 import cn.walmart.app.platform.usercenter.bean.OrderStatusNumBean;
 import cn.walmart.app.platform.usercenter.bean.PartnerDataBean;
 import cn.walmart.app.platform.usercenter.bean.PartnerHeadListBean;
@@ -2928,6 +2929,9 @@ public interface ApiService2 {
     //购物须知
     @GET("ouser-web/frontapi/common/entryTerms/get")
     Observable<ResultCode<ShuiFeiContent>> getEntryTermNew(@Query("entryType") String entryType);
+    //省钱卡
+    @GET("/crm-web/frontapi/myequitycardcenter/card/list")
+    Observable<ResultCode<MoneySaveCardBean>> getMoneySaveCardList(@Query("positioner") String positioner);
 
     //缺货提醒
     @POST("frontier-trade-web/frontapi/checkout/user/leakGood/update")

@@ -24,11 +24,11 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.appcompat.widget.AppCompatImageView;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -68,6 +68,7 @@ import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.event.TabSelectEvent;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
@@ -92,7 +93,6 @@ import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
 import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.BaseTopSmoothScroller;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
@@ -104,6 +104,7 @@ import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetPopupHelper;
+import cn.walmart.app.widget.AllkindTabsPopuWinsow;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
@@ -117,7 +118,6 @@ import org.greenrobot.eventbus.ThreadMode;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -244,6 +244,12 @@ public class PlatformHomeFragment extends BaseFragment {
     @BindView(R.id.tv_category_name)
     TextView tvCategoryName;
 
+    @BindView(R.id.layout_category_filter)
+    View layoutCategoryFilter;
+
+    @BindView(R.id.iv_tab_arrow)
+    AppCompatImageView ivTabArrow;
+
     QuickPopup mFullScreenPlayerPopup;
 
     CmsHomeAdapter mCmsHomeAdapter;
@@ -290,13 +296,14 @@ public class PlatformHomeFragment extends BaseFragment {
     private AddressViewModel mAddressViewModel;
     private boolean mShouldScroll;
     private int mToPostion;
+    private List<ThreeColumnsTitle> mAllCateS = new ArrayList<>();;
 
     @SuppressLint("WrongConstant")
     @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
             R.id.ly_message, R.id.ly_message_style_A, R.id.tv_location_open,
             R.id.city_name, R.id.city_name_style_A, R.id.location_view_close,
             R.id.iv_location_icon_style_A, R.id.tvDeliveryTime,
-            R.id.tv_select_location, R.id.tv_open_positioning, R.id.rl_new_user_login})
+            R.id.tv_select_location, R.id.tv_open_positioning, R.id.rl_new_user_login,R.id.iv_tab_arrow})
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_scan:
@@ -386,6 +393,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     rl_new_location.setVisibility(View.GONE);
                     manualCloseLocationTip = true;
                 }
+                break;
+            case R.id.iv_tab_arrow:
+                showAllKindTabsWindow(mAllCateS);
                 break;
         }
     }
@@ -1893,12 +1903,12 @@ public class PlatformHomeFragment extends BaseFragment {
                 final LinearLayoutManager linearLayoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
                 final int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();
                 if (firstVisibleItemPosition == recyclerView.getLayoutManager().getItemCount() - 1 && lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS) {
-                    if (rv_category_filter != null) {
+                    if (layoutCategoryFilter != null) {
                         showTab();
-                        rv_category_filter.setVisibility(View.VISIBLE);
+                        layoutCategoryFilter.setVisibility(View.VISIBLE);
                     }
                 } else {
-                    if (rv_category_filter != null) rv_category_filter.setVisibility(View.GONE);
+                    if (layoutCategoryFilter != null) layoutCategoryFilter.setVisibility(View.GONE);
                 }
 
             }
@@ -1907,13 +1917,15 @@ public class PlatformHomeFragment extends BaseFragment {
 
     public void showTab() {
         List<TabsBean> tabs = tabTVB.getTabs();
-        //默认选中的tab项
-        int defaultTabItem = defaultTab == 0 ? tabTVB.getDefaultTab() : defaultTab;
-        List<ThreeColumnsTitle> allCate = new ArrayList<>();
-        for (int i = 0; i < tabs.size(); i++) {
-            allCate.add(new ThreeColumnsTitle(tabs.get(i).getTitle(), tabs.get(i).getSubtitle(), i == defaultTabItem));
+        if(mAllCateS.isEmpty()){
+            //默认选中的tab项
+            int defaultTabItem = defaultTab == 0 ? tabTVB.getDefaultTab() : defaultTab;
+            for (int i = 0; i < tabs.size(); i++) {
+                mAllCateS.add(new ThreeColumnsTitle(tabs.get(i).getTitle(), tabs.get(i).getSubtitle(), i == defaultTabItem));
+            }
         }
-        mTabAdapter = new TabAdapterStyle2(allCate);
+
+        mTabAdapter = new TabAdapterStyle2(mAllCateS);
         if (rv_category_filter.getItemDecorationCount() == 0) {
             rv_category_filter.addItemDecoration(new VerticalDividerItemDecoration.Builder(getContext())
                     .colorResId(R.color.color_transparent)
@@ -1929,11 +1941,11 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     public class TabAdapterStyle2 extends BaseQuickAdapter<ThreeColumnsTitle, BaseViewHolderExt> {
-        List<ThreeColumnsTitle> allCate = new ArrayList<>();
+//        List<ThreeColumnsTitle> allCate = new ArrayList<>();
 
         public TabAdapterStyle2(@Nullable List<ThreeColumnsTitle> data) {
             super(R.layout.fragment_new_home_goods_two_columns_item, data);
-            allCate = data;
+//            allCate = data;
         }
 
         @Override
@@ -1970,7 +1982,7 @@ public class PlatformHomeFragment extends BaseFragment {
                                 Color.parseColor(activeColorBean.getActiveFontColor())
                                 : *//*Color.parseColor(defaultColorBean.getFontColor()))*/
                         .setOnClickListener(R.id.ly_cate, v -> {
-                            refreshThreeColumns(cate, allCate);
+                            refreshThreeColumns(cate);
                             mCmsHomeAdapter.checkItem(cate);  //  通知下面tab 刷新最新选中效果
                         });
 
@@ -2026,16 +2038,12 @@ public class PlatformHomeFragment extends BaseFragment {
         }
     }
 
-    public void refreshThreeColumns(ThreeColumnsTitle cate, List<ThreeColumnsTitle> allCate) {
-        if (allCate != null && allCate.size() > 0) {
-            for (int i = 0; i < allCate.size(); i++) {
-                final ThreeColumnsTitle cateInfo = allCate.get(i);
+    public void refreshThreeColumns(ThreeColumnsTitle cate) {
+        if (mAllCateS != null && !mAllCateS.isEmpty()) {
+            for (int i = 0; i < mAllCateS.size(); i++) {
+                final ThreeColumnsTitle cateInfo = mAllCateS.get(i);
                 String title = cateInfo.getTitle();
-                if (cate.getTitle().equals(title)) {
-                    cateInfo.setCheck(true);
-                } else {
-                    cateInfo.setCheck(false);
-                }
+                cateInfo.setCheck(cate.getTitle().equals(title));
             }
             mTabAdapter.notifyDataSetChanged();
         }
@@ -2070,6 +2078,26 @@ public class PlatformHomeFragment extends BaseFragment {
     public void onLogoutSuccess(UserEvent userEvent) {
         if (locationEnable() && isGpsOPen(getContext())) {
             getWidgetsInfo(true);
+        }
+    }
+
+    /**
+     * 接收tab展开弹窗、切换tab等事件
+     * @param event
+     */
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onShowAllKindTabsWindow(TabSelectEvent event) {
+        if(event.getType() == TabSelectEvent.EVENT_SHOW_TAB_WINDOW){
+            showAllKindTabsWindow(event.getAllCates());
+        }else if(event.getType() == TabSelectEvent.EVENT_TYPE_CHANGED){
+            refreshThreeColumns(mAllCateS.get(event.getPos()));
+        }
+    }
+
+    private void showAllKindTabsWindow(List<ThreeColumnsTitle> allCates){
+        if(!AllkindTabsPopuWinsow.isShowing() && allCates!= null && !allCates.isEmpty()){
+            AllkindTabsPopuWinsow.createPopupWindow(getActivity(),allCates,getActivity().getWindow());
+            AllkindTabsPopuWinsow.showPopupWindowAsDropDown(mSearchBarLy_style_A);
         }
     }
 
