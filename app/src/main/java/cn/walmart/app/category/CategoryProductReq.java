@@ -26,6 +26,17 @@ public class CategoryProductReq {
     private int pageNum = 1;
     private int pageSize = 10;
 
+    private String storeList; //凑单参数
+    private String promotionId;//凑单参数
+
+    public void setStoreList(String storeList) {
+        this.storeList = storeList;
+    }
+
+    public void setPromotionId(String promotionId) {
+        this.promotionId = promotionId;
+    }
+
     private int deliveryCode;
 
     public void setDeliveryCode(int deliveryCode) {
@@ -126,14 +137,8 @@ public class CategoryProductReq {
         return params;
     }
 
-    public Map<String, Object> getImproveParams(String promotionId) {
+    public Map<String, Object> getImproveParams() {
         Map<String, Object> params = new ArrayMap<>();
-        params.put("searchRequestType", promotionId == null ? 5 : 8);//运费凑单传5，满足、优惠券凑单传8
-        List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();
-        params.put("storeIdList", stores.get(0).getStoreId());
-        params.put("thirdFrontCateIds", "1,2,3");
-        params.put("promotionId", promotionId == null ? "" : promotionId);
-
 //        params.put("is_point_mp", 0);
         params.put("pageNum", pageNum);
         params.put("pageSize", pageSize);
@@ -154,11 +159,25 @@ public class CategoryProductReq {
             params.put("sortBy", sortBy);
         }
 
-//        String positioner = ShareInfo.getInstance().getPositioner();
-//        positioner = positioner + "-" + deliveryCode;
-        if (!TextUtils.isEmpty(positioner)) {
+        params.put("searchRequestType", searchRequestType);
+        if (storeList != null) {
+            params.put("storeList", storeList);
+        }
+        params.put("thirdFrontCateIds", thirdFrontCateIds);
+        if (promotionId != null) {
+            params.put("promotionId", promotionId);
+        }
+
+        List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();
+        if (stores != null && !stores.isEmpty()) {
+            //替换deliverCode方式
+//            positioner = replaceDeliverCode(positioner, deliveryCode);
+            //筛选deliverCode方式
+//            positioner = searchDeliverCode(positioner, deliveryCode);
+            //筛选deliverCode方式
+            positioner = searchDeliverCode(stores, deliveryCode);
             params.put("positioner", positioner);
-        } else { //test
+        } else {
             params.put("positioner", ShareInfo.getInstance().getPositioner());
         }
         if (!TextUtils.isEmpty(priceRange)) {
