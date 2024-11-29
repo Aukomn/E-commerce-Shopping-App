@@ -152,19 +152,25 @@ public class OrderFragment extends BaseFragment {
         binding.radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == R.id.rbtn_store_order) {
                 if (AccountHelper.getInstance().isLogin()) {
-                    FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_ORDER);
-                    engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=" + AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getId() + "&mobile="
-                            + AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile() + "&token=token");
-                    engine.getDartExecutor()
-                            .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("order"));
-                    Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_ORDER)
-                            .build(Objects.requireNonNull(getActivity()));
-                    startActivity(intent);
+                    startToShopOrder(AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile(),
+                            AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
+                            AccountHelper.getInstance().getToken());
                 } else {
                     ToastUtil.alertCenter(getContext(), "请先登录");
                 }
             }
         });
+    }
+
+    private void startToShopOrder(String mobile, String uid, String token) {
+        FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_ORDER);
+        engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=" + uid + "&mobile="
+                + mobile + "&token=" + token);
+        engine.getDartExecutor()
+                .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("order"));
+        Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_ORDER)
+                .build(Objects.requireNonNull(getActivity()));
+        startActivity(intent);
     }
 
     @Override
