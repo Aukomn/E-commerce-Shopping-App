@@ -60,6 +60,7 @@ import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.bean.DeductInfo;
 import cn.walmart.app.pay.bean.PayFailResult;
 import cn.walmart.app.pay.bean.PromotionMsgBean;
+import cn.walmart.app.pay.fragment.PaymentResultFragment;
 import cn.walmart.app.pay.model.PayGatewayInfo;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.utils.AppUtil;
@@ -329,6 +330,19 @@ public class PaymentPopup extends BasePopupWindow {
                             mFragment.showToast("请先安装云闪付APP");
 
                             //start(H5WebPaymentFragment.getInstance(od));
+                        }
+                    }else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
+                        JSONObject jsonObject = JSONObject.parseObject(result);
+                        JSONObject dataJSON = jsonObject.getJSONObject("data");
+                        JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
+                        String payStatus = paymentMessageJSON.getString("payStatus");
+                        String payResult = paymentMessageJSON.getString("payResult");
+                        if("PAY_SUCCESS".equals(payStatus)){
+                            mFragment.showToast(payResult);
+                            mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, amount+"", true, null));
+                        } else {
+                            mFragment.showToast(payResult);
+                            mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, amount+"", false, null, null));
                         }
                     }
                 }, throwable -> {

@@ -2,6 +2,7 @@ package cn.walmart.app.order.myorder.fragment;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.SpannableString;
@@ -21,6 +22,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -48,8 +50,10 @@ import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
+import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesDetailFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyAfterSaleFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
@@ -101,6 +105,7 @@ import java.util.List;
 import java.util.Map;
 
 import butterknife.BindView;
+import cn.walmart.app.widget.view.CartEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -195,8 +200,8 @@ public class OrderListFragment extends BaseFragment {
             params.firstPage();
             getOrderList(false);
         });
-
-        mAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER));
+        YJGEmptyView yjgEmptyView= new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER);
+        mAdapter.setEmptyView(yjgEmptyView);
         mAdapter.setLoadMoreView(new YJGLoadMoreView());
         mAdapter.setEnableLoadMore(true);
         mAdapter.setUpFetchEnable(true);
@@ -204,7 +209,22 @@ public class OrderListFragment extends BaseFragment {
             params.nextPage();
             getOrderList(false);
         });
+        yjgEmptyView.setEmptyActionText("逛一逛");
+        yjgEmptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
+        yjgEmptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
+        yjgEmptyView.setEmptyActionTextColor(Color.parseColor("#111314"));
+        yjgEmptyView.setEmptyActionBgSe(Color.parseColor("#FFFFFF"));
+        yjgEmptyView.setEmptyActionStrokeSe(Color.parseColor("#ffc9cdcf"));
+        yjgEmptyView.setEmptyActionTextColorSe(Color.parseColor("#111314"));
+        yjgEmptyView.setEmptyActionListener(view -> {
+            EventBus.getDefault().post(new TabBarEvent()
+                    .setPageType(TabBarEvent.PAGE_HOME)
+                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                    .setIndex(MainFragment.TAB_INDEX_HOME));
+            ((SupportFragment) getParentFragment()).popTo(MainFragment.class,false);
 
+
+        });
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情
             String orderId = mAdapter.getItem(i).orderCode;
