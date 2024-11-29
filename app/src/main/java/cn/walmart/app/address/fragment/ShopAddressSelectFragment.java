@@ -197,19 +197,14 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 //                if (TextUtils.isEmpty(selectCity)) {
 //                    showToast("请先选择收货城市 ");
 //                } else {
-                    AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-                        editAddress(null);
-                    });
+                AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+                    editAddress(null);
+                });
 //                }
                 break;
             case R.id.rl_expand:
                 mAddressExpand = !mAddressExpand;
-                tv_expand.setText(mAddressExpand ? "收起全部地址" : "展开更多地址");
-                Drawable drawable = getDrawable(mAddressExpand ? R.mipmap.arrow_up_dark : R.mipmap
-                        .arrow_down_dark);
-                drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-                tv_expand.setCompoundDrawables(null, null, drawable, null);
-                setAddressDate();
+                setAddressData();
                 break;
             case R.id.tv_open_positioning:
                 doApplyPermissions(getActivity());
@@ -239,7 +234,13 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     }
 
-    private void setAddressDate() {
+    private void setAddressData() {
+        rl_expand.setVisibility(addressVOList.size() <= EXPAND_SIZE ? View.GONE : View.VISIBLE);
+        tv_expand.setText(mAddressExpand ? "收起全部地址" : "展开更多地址");
+        Drawable drawable = getDrawable(mAddressExpand ? R.mipmap.arrow_up_dark : R.mipmap
+                .arrow_down_dark);
+        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        tv_expand.setCompoundDrawables(null, null, drawable, null);
         int showItem = mAddressExpand ? addressVOList.size() : EXPAND_SIZE;
         addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
     }
@@ -391,13 +392,8 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             ll_harvest_address.setVisibility(View.VISIBLE);
             int showItem = Math.min(addressVOList.size(), EXPAND_SIZE);
             addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
-            rl_expand.setVisibility(addressVOList.size() > EXPAND_SIZE ? View.VISIBLE : View.GONE);
             mAddressExpand = false;
-            tv_expand.setText(mAddressExpand ? "收起全部地址" : "展开更多地址");
-            Drawable drawable = getDrawable(mAddressExpand ? R.mipmap.arrow_up_dark : R.mipmap
-                    .arrow_down_dark);
-            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-            tv_expand.setCompoundDrawables(null, null, drawable, null);
+            setAddressData();
         } else if (addressVOList != null && addressVOList.size() == 0) {
             addressListItemAdapter.setNewData(addressVOList);
             ll_harvest_address.setVisibility(View.GONE);
