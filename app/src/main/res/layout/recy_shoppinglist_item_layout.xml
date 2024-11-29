@@ -22,6 +22,7 @@
             app:riv_ratio="0"
             tools:src="@drawable/image_placeholder" />
         <TextView
+            android:id="@+id/tv_ShopName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"

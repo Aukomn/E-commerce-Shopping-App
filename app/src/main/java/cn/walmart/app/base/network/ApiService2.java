@@ -1529,6 +1529,7 @@ public interface ApiService2 {
     Observable<ResultCode<OrderListBean.Data>> getOrderDetails(
             @QueryMap Map<String, Object> options);
 
+
     //多笔自提核销订单查询
     @POST("oms-api/order/so/queryUserPickupOrder")
     Observable<ZiTiOrderListBean> queryUserPickupOrder(
@@ -2552,6 +2553,12 @@ public interface ApiService2 {
     //门店信息
     @GET("ouser-web/frontapi/store/home/info/get")
     Observable<ShopMessageDataBean> getShopMessageData(@Query("storeId") String storeId);
+    //商品标签
+    @POST("social-web/frontapi/mycommentpublish/comment/evaluateTags")
+    Observable<ResultCode> getShopevaluateTags(@Body Map<String, Object> options);
+    //获取物流和店铺标签-字典
+    @POST("social-web/public/config/listMultiCode")
+    Observable<ResultCode> getShoplistMultiCode(@Body Map<String, Object> options);
 
     //京东取消ouser-web/frontapi/store/home/info/get订单/申请售后原因列表
     @POST("oms-api/jd/order/getApplyReason")
@@ -2926,8 +2933,8 @@ public interface ApiService2 {
     @POST("frontier-trade-web/frontapi/checkout/user/leakGood/update")
     Observable<HttpResponse<WalmartCheckoutBean>> leakGoodUpdate(@Body Map<String, Object> options);
 
-    @GET("/hermes-web/frontapi/mycoupon/list")
-    Observable<ResultCode<List<MyCouponItemBean>>> getMycouponList(@Query("page") int page, @Query("limit") int limit, @Query("couponScope") String couponScope);
+    @GET("hermes-web/frontapi/mycoupon/list")
+    Observable<MyCouponItemBean> getMycouponList(@Query("page") int page, @Query("limit") int limit, @Query("couponScope") String couponScope);
 
     /**
      * 获取消息未读接口

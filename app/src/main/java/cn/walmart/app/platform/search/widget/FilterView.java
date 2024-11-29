@@ -139,43 +139,74 @@ public class FilterView extends LinearLayout {
                 adapter.getData().get(i).isSelected = false;
                 adapter.notifyItemChanged(i);
             }
-            callback.callback("全部", 0, 0);
+            callback.callback("全部", null);
             clear();
         });
 
         TextView btnDone = findViewById(R.id.btn_done);
         btnDone.setOnClickListener(v -> {
             PriceFilterAdapter.PriceRange priceRange = adapter.getItem(mPosition.get());
-            callback.callback(priceRange.name, priceRange.min, priceRange.max);
+            if (priceRange.min == 0 && priceRange.max == -1) {
+                callback.callback("全部", null);
+            } else if (priceRange.max == -1) {
+                callback.callback(priceRange.name, priceRange.min + ",");
+            } else {
+                callback.callback(priceRange.name, priceRange.min + "," + priceRange.max);
+            }
             clear();
         });
 
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
 
-    public void showImproveSortView(CategoryPopup.ImproveSortCallback callback) {
+    public void showImproveSortView(String currentText, CategoryPopup.ImproveSortCallback callback) {
         clear();
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_improve_sort, null);
-        addView(view);
+        String textSale = getContext().getString(R.string.sale_num_from_high_to_low);
+        String textPriceLowToHigh = getContext().getString(R.string.price_from_low_to_high);
+        String textPriceHighToLow = getContext().getString(R.string.price_from_high_to_low);
+        if (currentText == null) {
+            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
+            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
+            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
+        } else if (currentText.equals(textSale)) {
+            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
+            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
+            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
+        } else if (currentText.equals(textPriceLowToHigh)) {
+            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
+            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(true);
+            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
+        } else if (currentText.equals(textPriceHighToLow)) {
+            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
+            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
+            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(true);
+        } else {
+            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
+            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
+            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
+        }
 
+        addView(view);
         RadioGroup mRadioGroup = findViewById(R.id.radioGroup);
         mRadioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
             switch (checkedId) {
                 case R.id.btn_sale_num:
-                    callback.callback(getContext().getString(R.string.sale_num_from_high_to_low), FieldType.SALE_NUM, SortType.DEC);
+                    callback.callback(textSale, FieldType.SALE_NUM, SortType.DEC);
                     clear();
                     break;
                 case R.id.btn_price_low_to_high:
-                    callback.callback(getContext().getString(R.string.price_from_low_to_high), FieldType.PRICE, SortType.ASC);
+                    callback.callback(textPriceLowToHigh, FieldType.PRICE, SortType.ASC);
                     clear();
                     break;
                 case R.id.btn_price_high_to_low:
-                    callback.callback(getContext().getString(R.string.price_from_high_to_low), FieldType.PRICE, SortType.DEC);
+                    callback.callback(textPriceHighToLow, FieldType.PRICE, SortType.DEC);
                     clear();
                     break;
             }
         });
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
+
     }
 
     public void showImproveDeliverView(List<FilterEntity.DeliveryDTO> filterList, CategoryPopup.ImproveDeliverCallback callback) {
@@ -196,7 +227,7 @@ public class FilterView extends LinearLayout {
             FilterEntity.DeliveryDTO deliveryDTO = filterList.get(i);
             buttons[i].setText(deliveryDTO.deliveryName);
             buttons[i].setVisibility(VISIBLE);
-
+            buttons[i].setChecked(deliveryDTO.isSelected);
         }
         mRadioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
             String deliveryName;

@@ -653,7 +653,8 @@ public static class HermesBean implements Serializable {
         private int deliveryType;
         private String deliveryDesc;
         private int freight;
-        private Object freightDesc;
+        private int   freightStatus;
+        private String freightDesc;
         private Object freightCategoryList;
         private double packageFee;
         private String warehouseCode;
@@ -780,11 +781,19 @@ public static class HermesBean implements Serializable {
             this.freight = freight;
         }
 
-        public Object getFreightDesc() {
+        public int getFreightStatus() {
+            return freightStatus;
+        }
+
+        public void setFreightStatus(int freightStatus) {
+            this.freightStatus = freightStatus;
+        }
+
+        public String getFreightDesc() {
             return freightDesc;
         }
 
-        public void setFreightDesc(Object freightDesc) {
+        public void setFreightDesc(String freightDesc) {
             this.freightDesc = freightDesc;
         }
 

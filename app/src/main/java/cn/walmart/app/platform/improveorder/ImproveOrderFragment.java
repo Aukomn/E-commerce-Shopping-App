@@ -41,15 +41,47 @@ import cn.walmart.app.platform.search.widget.FilterView;
 
 public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {
 
-    private static final String EXTRA_PROMOTION_ID = "EXTRA_PROMOTION_ID";
+    private static final String EXTRA_TYPE = "EXTRA_TYPE";//11运费推荐，8满减+优惠
+    private static final String EXTRA_STORE_LIST = "EXTRA_STORE_LIST";//11必传
+    private static final String EXTRA_THIRD_FRONT_CATE1_IDS = "EXTRA_THIRD_FRONT_CATE1_IDS";//11必传
+    private static final String EXTRA_THIRD_FRONT_CATE2_IDS = "EXTRA_THIRD_FRONT_CATE2_IDS";//11必传
+    private static final String EXTRA_THIRD_FRONT_CATE3_IDS = "EXTRA_THIRD_FRONT_CATE3_IDS";//11必传
+    private static final String EXTRA_PROMOTION_ID = "EXTRA_PROMOTION_ID";//8必传
+    private static final String EXTRA_PROMOTION_TYPE = "EXTRA_PROMOTION_TYPE";//8必传
 
-    public static ImproveOrderFragment newInstance(String promotionId) {
+    public static ImproveOrderFragment newInstanceTest() {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
-        bundle.putString(EXTRA_PROMOTION_ID, promotionId);
+        bundle.putString(EXTRA_TYPE, "11");
+        bundle.putString(EXTRA_STORE_LIST, "");
+        bundle.putString(EXTRA_THIRD_FRONT_CATE1_IDS, "2410170000000197");
+        bundle.putString(EXTRA_THIRD_FRONT_CATE2_IDS, "");
+        bundle.putString(EXTRA_THIRD_FRONT_CATE3_IDS, "2411130000000571");
         fragment.setArguments(bundle);
         return fragment;
     }
+
+    public static ImproveOrderFragment newInstance(String storeList, String frontCate1Ids, String frontCate2Ids, String frontCate3Ids) {
+        ImproveOrderFragment fragment = new ImproveOrderFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_TYPE, "11");
+        bundle.putString(EXTRA_STORE_LIST, storeList);
+        bundle.putString(EXTRA_THIRD_FRONT_CATE1_IDS, frontCate1Ids);
+        bundle.putString(EXTRA_THIRD_FRONT_CATE2_IDS, frontCate2Ids);
+        bundle.putString(EXTRA_THIRD_FRONT_CATE3_IDS, frontCate3Ids);
+        fragment.setArguments(bundle);
+        return fragment;
+    }
+
+//    public static ImproveOrderFragment newInstance(String promotionId, String promotionType) {//100 活动，200 券
+//        ImproveOrderFragment fragment = new ImproveOrderFragment();
+//        Bundle bundle = new Bundle();
+//        bundle.putString(EXTRA_TYPE, "8");
+//        bundle.putString(EXTRA_PROMOTION_ID, promotionId);
+//        bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
+//        fragment.setArguments(bundle);
+//        return fragment;
+//    }
 
     @Override
     protected int getLayoutId() {
@@ -77,14 +109,34 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private CategoryProductReq params = new CategoryProductReq();
     private CategoryProductAdapter mAdapter = new CategoryProductAdapter(new ArrayList<>());
     private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
-    private String promotionId;
     private Long addItemId;
+    private int improveType;//11,8
 
     @Override
     public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 //        EventBus.getDefault().register(this);
-        promotionId = getArguments().getString(EXTRA_PROMOTION_ID);
+        improveType = Integer.parseInt(getArguments().getString(EXTRA_TYPE));
+        switch (improveType) {
+            case 11:
+                String storeList = getArguments().getString(EXTRA_STORE_LIST);
+                String frontCate1Ids = getArguments().getString(EXTRA_THIRD_FRONT_CATE1_IDS);
+                String frontCate2Ids = getArguments().getString(EXTRA_THIRD_FRONT_CATE2_IDS);
+                String frontCate3Ids = getArguments().getString(EXTRA_THIRD_FRONT_CATE3_IDS);
+                params.setSearchRequestType(11);
+                params.setStoreList(storeList);
+                params.setFirstFrontCateIds(frontCate1Ids);
+                params.setSecondFrontCateIds(frontCate2Ids);
+                params.setThirdFrontCateIds(frontCate3Ids);
+                break;
+            case 8:
+                String promotionId = getArguments().getString(EXTRA_PROMOTION_ID);
+                String promotionType = getArguments().getString(EXTRA_PROMOTION_TYPE);
+                params.setSearchRequestType(8);
+                params.setPromotionId(promotionId);
+                params.setPromotionType(promotionType);
+                break;
+        }
     }
 
     @Override
@@ -227,7 +279,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 });
                 break;
             case R.id.sort_saleNum:
-                filterView.showImproveSortView(new CategoryPopup.ImproveSortCallback() {
+                String text = sort_saleNum_name.getText().toString();
+                filterView.showImproveSortView(text, new CategoryPopup.ImproveSortCallback() {
                     @Override
                     public void callback(String name, String fieldType, int sortType) {
                         params.setField(fieldType);
@@ -247,14 +300,14 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             case R.id.filter_price:
                 filterView.showImprovePriceView(new CategoryPopup.ImprovePriceCallback() {
                     @Override
-                    public void callback(String name, float low, float high) {
-                        params.setField(FieldType.PRICE);
-                        params.setSortBy(SortType.DEFAULT);
-                        params.setPriceRange(low + "," + high);
+                    public void callback(String name, String priceRange) {
+//                        params.setField(FieldType.PRICE);
+//                        params.setSortBy(SortType.DEFAULT);
+                        params.setPriceRange(priceRange);
                         params.firstPage();
 
                         filter_price_name.setText(name);
-                        if (low != 0 || high != 0) {
+                        if (priceRange != null) {
                             filter_price_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
                         } else {
                             filter_price_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
@@ -267,7 +320,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     }
 
     private void getData() {
-        improveViewModel.getImproveData(ImproveOrderFragment.this, params, promotionId, true);
+        improveViewModel.getImproveData(ImproveOrderFragment.this, params, true);
     }
 
     @Override
@@ -287,7 +340,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     @Override
     public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
         params.nextPage();
-        improveViewModel.getImproveData(ImproveOrderFragment.this, params, promotionId, true);
+        improveViewModel.getImproveData(ImproveOrderFragment.this, params, true);
         refreshLayout.finishLoadMore();
     }
 }

@@ -114,12 +114,20 @@ public class WalmartCheckoutBean implements Parcelable {
     private int hasNotSupportReturnPolicy;
 
     private PackageFeeSummary packageFeeSummary;
+    private FrightSummary frightSummary;
 
     public void setPackageFeeSummary(PackageFeeSummary packageFeeSummary) {
         this.packageFeeSummary = packageFeeSummary;
     }
     public PackageFeeSummary getPackageFeeSummary() {
         return packageFeeSummary;
+    }
+
+    public void setFrightSummary(FrightSummary frightSummary) {
+        this.frightSummary = frightSummary;
+    }
+    public FrightSummary getFrightSummary() {
+        return frightSummary;
     }
 
     protected WalmartCheckoutBean(Parcel in) {
@@ -3720,18 +3728,37 @@ public class WalmartCheckoutBean implements Parcelable {
 
     public static class PackageFeeSummary {
         public JidasuDa 极速达;
-        public Quanchengpei 全城配;
+        public JidasuDa 全城配;
+        public JidasuDa 半日达;
 
         // 内部类，用于表示"极速达"的数据
         public static class JidasuDa {
-            public int packageFee;
+            public double packageFee;
             public List<String> descList;
         }
 
-        // 内部类，用于表示"全城配"的数据
+        /*// 内部类，用于表示"全城配"的数据
         public static class Quanchengpei {
             public int packageFee;
             public List<String> descList;
+        }*/
+    }
+
+    public static class FrightSummary {
+        public FrightDa 极速达;
+        public FrightDa 全城配;
+        public FrightDa 半日达;
+        // 内部类，用于表示"极速达"的数据
+        public static class FrightDa {
+            public String frightName;
+            public double fright;
+            public int status;
+            public double baseFright;
+            public double overWeightFees;
+            public double overDistanceFees;
+            public double reduce;
+            public String descByCheckout;
+            public String descByOther;
         }
     }
 
