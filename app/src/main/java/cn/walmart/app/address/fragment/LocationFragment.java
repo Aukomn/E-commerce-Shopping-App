@@ -185,7 +185,7 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
         locationListItemAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                PoiInfo info = (PoiInfo) locationListItemAdapter.getData().get(i);
+                PoiInfo info = locationListItemAdapter.getData().get(i);
                 selectPoiInfo(info);
             }
         });

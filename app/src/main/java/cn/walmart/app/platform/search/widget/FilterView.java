@@ -1,7 +1,9 @@
 package cn.walmart.app.platform.search.widget;
 
 import android.content.Context;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -111,7 +113,7 @@ public class FilterView extends LinearLayout {
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
 
-    public void showImprovePriceView(CategoryPopup.ImprovePriceCallback callback) {
+    public void showImprovePriceView(String currentLabel, CategoryPopup.ImprovePriceCallback callback) {
         clear();
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_price_sort_improve, null);
         addView(view);
@@ -121,7 +123,20 @@ public class FilterView extends LinearLayout {
         recyclerView.setItemAnimator(null);
         PriceFilterAdapter adapter = new PriceFilterAdapter();
         recyclerView.setAdapter(adapter);
-        adapter.addData(adapter.getPriceFilterData());
+        List<PriceFilterAdapter.PriceRange> list = adapter.getPriceFilterData();
+        adapter.addData(list);
+
+        for (int i = 0, len = list.size(); i < len; i++) {
+            PriceFilterAdapter.PriceRange priceRange = list.get(i);
+            if (priceRange.name.equals(currentLabel)) {
+                priceRange.isSelected = true;
+                adapter.notifyItemChanged(i);
+                break;
+            }
+        }
+
+        EditText etLow = findViewById(R.id.et_low);
+        EditText etHigh = findViewById(R.id.et_high);
 
         AtomicInteger mPosition = new AtomicInteger();
         adapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
@@ -130,8 +145,9 @@ public class FilterView extends LinearLayout {
                 adapter.notifyItemChanged(i);
             }
             mPosition.set(position);
-
-
+            etLow.clearFocus();
+            etHigh.clearFocus();
+            KeyboardUtils.hideSoftInput(view);
         });
         TextView btnReset = findViewById(R.id.btn_reset);
         btnReset.setOnClickListener(v -> {
@@ -143,15 +159,60 @@ public class FilterView extends LinearLayout {
             clear();
         });
 
+        etLow.setOnFocusChangeListener(new OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if (hasFocus) {
+                    for (int i = 0; i < adapter.getData().size(); i++) {
+                        adapter.getData().get(i).isSelected = false;
+                        adapter.notifyItemChanged(i);
+                    }
+                    mPosition.set(-1);
+                }
+            }
+        });
+        etHigh.setOnFocusChangeListener(new OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if (hasFocus) {
+                    for (int i = 0; i < adapter.getData().size(); i++) {
+                        adapter.getData().get(i).isSelected = false;
+                        adapter.notifyItemChanged(i);
+                    }
+                    mPosition.set(-1);
+                }
+            }
+        });
+
         TextView btnDone = findViewById(R.id.btn_done);
         btnDone.setOnClickListener(v -> {
-            PriceFilterAdapter.PriceRange priceRange = adapter.getItem(mPosition.get());
-            if (priceRange.min == 0 && priceRange.max == -1) {
-                callback.callback("全部", null);
-            } else if (priceRange.max == -1) {
-                callback.callback(priceRange.name, priceRange.min + ",");
+            if (mPosition.get() == -1) {
+                float low = 0;
+                float high = 0;
+                String lowStr = etLow.getText().toString().trim();
+                String highStr = etHigh.getText().toString().trim();
+                if (!TextUtils.isEmpty(lowStr)) {
+                    low = Float.parseFloat(lowStr);
+                }
+                if (!TextUtils.isEmpty(highStr)) {
+                    high = Float.parseFloat(highStr);
+                }
+                if (high == 0) {
+//                    callback.callback(low + "元以上", low + ",");
+                    callback.callback("自定义区间", low + ",");
+                } else {
+//                    callback.callback(low + "-" + high + "元", low + "," + high);
+                    callback.callback("自定义区间", low + "," + high);
+                }
             } else {
-                callback.callback(priceRange.name, priceRange.min + "," + priceRange.max);
+                PriceFilterAdapter.PriceRange priceRange = adapter.getItem(mPosition.get());
+                if (priceRange.min == 0 && priceRange.max == -1) {
+                    callback.callback("全部", null);
+                } else if (priceRange.max == -1) {
+                    callback.callback(priceRange.name, priceRange.min + ",");
+                } else {
+                    callback.callback(priceRange.name, priceRange.min + "," + priceRange.max);
+                }
             }
             clear();
         });
@@ -159,25 +220,25 @@ public class FilterView extends LinearLayout {
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
 
-    public void showImproveSortView(String currentText, CategoryPopup.ImproveSortCallback callback) {
+    public void showImproveSortView(String currentLabel, CategoryPopup.ImproveSortCallback callback) {
         clear();
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_improve_sort, null);
         String textSale = getContext().getString(R.string.sale_num_from_high_to_low);
         String textPriceLowToHigh = getContext().getString(R.string.price_from_low_to_high);
         String textPriceHighToLow = getContext().getString(R.string.price_from_high_to_low);
-        if (currentText == null) {
+        if (currentLabel == null) {
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
-        } else if (currentText.equals(textSale)) {
+        } else if (currentLabel.equals(textSale)) {
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
-        } else if (currentText.equals(textPriceLowToHigh)) {
+        } else if (currentLabel.equals(textPriceLowToHigh)) {
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(true);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
-        } else if (currentText.equals(textPriceHighToLow)) {
+        } else if (currentLabel.equals(textPriceHighToLow)) {
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(true);

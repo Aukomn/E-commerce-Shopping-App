@@ -1210,11 +1210,16 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             List<WalmartCheckoutBean> children = walmartCheckoutBean.getChildren();
             ignoreChildrenOnSummary = walmartCheckoutBean.getIgnoreChildrenOnSummary();
             if(ignoreChildrenOnSummary){
-                List<List<WalmartCheckoutBean.MpList>> mpListSplitOrder = new ArrayList<>();
+                List<WalmartCheckoutBean.SplitOrderInformation> mpListSplitOrder = new ArrayList<>();
                 if(children != null && children.size() > 0){
                     for (WalmartCheckoutBean checkoutItem : children) {
+                        WalmartCheckoutBean.SplitOrderInformation splitOrderInformation = new WalmartCheckoutBean.SplitOrderInformation();
                         List<WalmartCheckoutBean.MpList> mpList = checkoutItem.getMpList();
-                        mpListSplitOrder.add(mpList);
+                        splitOrderInformation.mpList = mpList;
+                        splitOrderInformation.hasNotSupportReturnPolicy = checkoutItem.getHasNotSupportReturnPolicy();
+                        splitOrderInformation.orderWeight = checkoutItem.getOrderWeight();
+                        splitOrderInformation.num = checkoutItem.getNum();
+                        mpListSplitOrder.add(splitOrderInformation);
                     }
                     walmartCheckoutBean.setMpListSplitOrder(mpListSplitOrder);
                 }
@@ -1224,12 +1229,17 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     for (WalmartCheckoutBean checkoutItem : children) {
                         ignoreChildrenOnSummary = checkoutItem.getIgnoreChildrenOnSummary();
                         if(ignoreChildrenOnSummary){
-                            List<List<WalmartCheckoutBean.MpList>> mpListSplitOrder = new ArrayList<>();
+                            List<WalmartCheckoutBean.SplitOrderInformation> mpListSplitOrder = new ArrayList<>();
                             List<WalmartCheckoutBean> childrenItemList = checkoutItem.getChildren();
                             if(childrenItemList != null && childrenItemList.size() > 0){
                                 for (WalmartCheckoutBean checkoutListItem : childrenItemList) {
+                                    WalmartCheckoutBean.SplitOrderInformation splitOrderInformation = new WalmartCheckoutBean.SplitOrderInformation();
                                     List<WalmartCheckoutBean.MpList> mpList = checkoutListItem.getMpList();
-                                    mpListSplitOrder.add(mpList);
+                                    splitOrderInformation.mpList = mpList;
+                                    splitOrderInformation.hasNotSupportReturnPolicy = checkoutItem.getHasNotSupportReturnPolicy();
+                                    splitOrderInformation.orderWeight = checkoutItem.getOrderWeight();
+                                    splitOrderInformation.num = checkoutItem.getNum();
+                                    mpListSplitOrder.add(splitOrderInformation);
                                 }
                                 checkoutItem.setMpListSplitOrder(mpListSplitOrder);
                             }

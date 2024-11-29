@@ -19,7 +19,7 @@ public class WalmartCheckoutBean implements Parcelable {
     private String channelCode;
     private List<MpList> mpList;
 
-    private List<List<MpList>> mpListSplitOrder;
+    private List<SplitOrderInformation> mpListSplitOrder;
     private int freight;
     private int freightDiscount;
     private double freightAmount;
@@ -347,10 +347,10 @@ public class WalmartCheckoutBean implements Parcelable {
         return mpList;
     }
 
-    public void setMpListSplitOrder(List<List<MpList>> mpListSplitOrder) {
+    public void setMpListSplitOrder(List<SplitOrderInformation> mpListSplitOrder) {
         this.mpListSplitOrder = mpListSplitOrder;
     }
-    public List<List<MpList>> getMpListSplitOrder() {
+    public List<SplitOrderInformation> getMpListSplitOrder() {
         return mpListSplitOrder;
     }
 
@@ -3760,6 +3760,13 @@ public class WalmartCheckoutBean implements Parcelable {
             public String descByCheckout;
             public String descByOther;
         }
+    }
+
+    public static class SplitOrderInformation {
+        public List<MpList> mpList;
+        public int hasNotSupportReturnPolicy;
+        public String orderWeight;
+        public int num;
     }
 
 }

@@ -106,15 +106,6 @@
         android:paddingTop="@dimen/dp_10"
         android:paddingBottom="@dimen/dp_10">
 
-        <ImageView
-            android:id="@+id/iv_mark"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/dp_5"
-            android:paddingEnd="@dimen/dp_5"
-            android:src="@mipmap/coupon_saving"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/tv_coupons_title"
@@ -123,15 +114,14 @@
             android:layout_marginRight="@dimen/dp_12"
             android:layout_marginBottom="@dimen/dp_1"
             android:ellipsize="end"
-            android:maxLines="1"
+            android:maxLines="2"
             android:textColor="@color/color_111314"
             android:textSize="@dimen/sp_14"
             android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@id/iv_mark"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/iv_mark"
-            app:layout_constraintTop_toTopOf="@id/iv_mark"
-            tools:text="全场28元" />
+            app:layout_constraintEnd_toStartOf="@id/tv_shiyong"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="全场28元全场28元全场28元全场28元" />
 
         <TextView
             android:id="@+id/tv_coupons_time"
@@ -140,8 +130,8 @@
             android:textColor="@color/color_888E91"
             android:textFontWeight="@integer/material_motion_duration_medium_1"
             android:textSize="@dimen/sp_12"
-            app:layout_constraintStart_toStartOf="@id/iv_mark"
-            app:layout_constraintTop_toBottomOf="@id/iv_mark"
+            app:layout_constraintStart_toStartOf="@id/tv_coupons_title"
+            app:layout_constraintTop_toBottomOf="@id/tv_coupons_title"
             tools:text="2024.0809 - 2026.09.09" />
 
 
@@ -154,7 +144,7 @@
             android:textColor="@color/color_5c6163"
             android:textSize="@dimen/sp_12"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="@id/iv_mark"
+            app:layout_constraintStart_toStartOf="@id/tv_coupons_title"
             tools:text="APP可用 | 门店可用" />
 
         <LinearLayout
@@ -197,6 +187,18 @@
             app:layout_constraintBottom_toTopOf="@id/lila_guize"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/iv_stat"
+            android:layout_width="@dimen/dp_58"
+            android:layout_height="@dimen/dp_62"
+            android:scaleType="centerCrop"
+            android:layout_marginRight="@dimen/dp_12"
+            android:visibility="gone"
+            android:src="@mipmap/coupon_guoqi_logo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </LinearLayout>

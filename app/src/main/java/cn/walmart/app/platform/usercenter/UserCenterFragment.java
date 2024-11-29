@@ -73,6 +73,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -202,6 +203,8 @@ public class UserCenterFragment extends BaseFragment {
     LinearLayout ly_birthday_bar;
     @BindView(R.id.user_name)
     TextView userName;
+    @BindView(R.id.money_saving_card_login)
+    TextView mTvMoneyCard;
 
     //服务导航
     List<ServiceNavItem> serviceNavList = new ArrayList<>();
@@ -359,7 +362,7 @@ public class UserCenterFragment extends BaseFragment {
         getMsgCount();
 
         bindBuyCouponAction(null);
-
+        setMoneySaveCard(AccountHelper.getInstance().isLogin());
         if (AccountHelper.getInstance().isLogin()) {
             try {
                 final String headPicUrl = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.headPicUrl", "");
@@ -386,6 +389,25 @@ public class UserCenterFragment extends BaseFragment {
         initGoodsShoopingView(mCatList);
         getGoodsShoppingAction();
 
+    }
+
+    /**
+     * 刷新省钱卡状态
+     *
+     * @param loginStatus
+     */
+    void setMoneySaveCard(boolean loginStatus) {
+        if (loginStatus) {
+            //已登录
+            mTvMoneyCard.setText("立即开通");
+            mTvMoneyCard.setTextColor(getResources().getColor(R.color.color_683300));
+            mTvMoneyCard.setBackground(getResources().getDrawable(R.mipmap.icon_goto_open_card));
+        } else {
+            mTvMoneyCard.setTextColor(getResources().getColor(R.color.white));
+            mTvMoneyCard.setText("注册即送超值省钱卡 每月可用12张券");
+            mTvMoneyCard.setBackground(null);
+
+        }
     }
 
     private String getMipmapToUri(int resId) {
@@ -2160,4 +2182,27 @@ public class UserCenterFragment extends BaseFragment {
                 });
     }
 
+    /**
+     * 省钱卡
+     */
+    @SuppressLint("CheckResult")
+    private void getMoneySaveCardInfo() {
+        RetrofitClient.getInstance().getNewApiService()
+                .getMoneySaveCardList(ShareInfo.getInstance().getPositioner() == null ? "" : ShareInfo.getInstance().getPositioner())
+
+                .timeout(5, TimeUnit.SECONDS)
+                .compose(bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+
+                        },
+                        throwable -> {
+                            Timber.tag("MoneySaveCard").e(throwable);
+                            hideLoading();
+//                            termsLiveData.setValue(null);
+                        },
+                        () -> Timber.tag("MoneySaveCard").d("end")
+                );
+    }
 }
