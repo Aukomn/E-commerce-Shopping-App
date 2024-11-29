@@ -35,7 +35,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -66,7 +65,6 @@ import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
-import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.search.widget.FilterView;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.event.RefreshSearchResultEvent;
@@ -475,29 +473,32 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         detailsViewModel.getCartCount(this);
         viewModel.getFilter(SearchAllFragment.this);
 
+        viewModel.searchDataCompleted.observe(getViewLifecycleOwner(), isCompleted -> {
+            if (isCompleted) {
+                if (mAdapter.getData().isEmpty()) {
+                    // 无数据，不做推荐
+                    noDataLayout.setVisibility(View.VISIBLE);
+                    refreshLayout.setEnableLoadMore(false);
+                } else {
+                    setRecommendMode();
+                    params.firstPage();
+                    // 开始推荐
+                    getRecommendedData();
+                }
+            }
+        });
+        viewModel.recommendDataCompleted.observe(getViewLifecycleOwner(), isCompleted -> {
+            if (isCompleted) {
+                refreshLayout.setEnableLoadMore(false);
+            }
+        });
+
         viewModel.searchData.observe(getViewLifecycleOwner(), data -> {
             if (!ObjectUtils.isEmpty(data)) {
                 if (params.getPageNum() == 1) {
                     mAdapter.setNewData(data);
                 } else {
                     mAdapter.addData(data);
-                }
-                if (data.size() < 10) {
-                    setRecommendMode();
-                    params.firstPage();
-                    // search数据到底了，开始推荐
-                    getRecommendedData();
-                }
-            } else {
-                if (params.getPageNum() == 1) {
-                    // 无数据,不拉推荐
-                    noDataLayout.setVisibility(View.VISIBLE);
-                    refreshLayout.setEnableLoadMore(false);
-                } else {
-                    setRecommendMode();
-                    params.firstPage();
-                    // search数据到底了，开始推荐
-                    getRecommendedData();
                 }
             }
         });
@@ -510,11 +511,6 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     mAdapter.addData(entity);
                 }
                 mAdapter.addData(data);
-                if (data.size() < 10) {
-                    refreshLayout.setEnableLoadMore(false);
-                }
-            } else {
-                refreshLayout.setEnableLoadMore(false);
             }
         });
 
@@ -523,7 +519,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             refreshTabStatus();
         });
 
-        viewModel.cartCountUpdated.observe(getViewLifecycleOwner(), hasUpdate -> {
+        viewModel.needRefreshAllData.observe(getViewLifecycleOwner(), hasUpdate -> {
             if (hasUpdate) {
                 mAdapter.notifyDataSetChanged();
             }

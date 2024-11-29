@@ -2,15 +2,12 @@ package cn.walmart.app.platform.search.fragment;
 
 import android.annotation.SuppressLint;
 import android.util.ArrayMap;
-import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
-import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
-import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -24,12 +21,10 @@ import cn.walmart.app.platform.search.bean.FuzzySearchEntity;
 import cn.walmart.app.utils.ToastUtil;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -40,7 +35,9 @@ public class SearchViewModel extends BaseViewModel {
     public final MutableLiveData<List<CategoryProductEntity>> searchData = new MutableLiveData<>();
     public final MutableLiveData<List<CategoryProductEntity>> recommendedData = new MutableLiveData<>();
     public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
-    public final MutableLiveData<Boolean> cartCountUpdated = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> needRefreshAllData = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> searchDataCompleted = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> recommendDataCompleted = new MutableLiveData<>();
 
 
     public void fuzzySearch(BaseFragment context, String key) {
@@ -84,8 +81,11 @@ public class SearchViewModel extends BaseViewModel {
                 .subscribe(result -> {
                     if (result.isSuccess()) {
                         if (!ObjectUtils.isEmpty(result.getData().productList)) {
-                            refreshProductsPrice(context, params, result.getData().productList, isLoading, isRecommended);
+                            refreshProductsPrice(context, params, result.getData().productList, isLoading, isRecommended, result.getData().hasMore);
                             return;
+                        }
+                        if (isLoading) {
+                            hideLoading();
                         }
                         if (params.getPageNum() == 1 && !isRecommended) {
                             ToastUtil.alertCenter(context.requireContext(), "没搜到相关数据");
@@ -95,8 +95,12 @@ public class SearchViewModel extends BaseViewModel {
                         } else {
                             searchData.setValue(new ArrayList<>());
                         }
-                        if (isLoading) {
-                            hideLoading();
+                        if (!result.getData().hasMore) {
+                            if (isRecommended) {
+                                recommendDataCompleted.setValue(true);
+                            } else {
+                                searchDataCompleted.setValue(true);
+                            }
                         }
                     }
 
@@ -106,15 +110,10 @@ public class SearchViewModel extends BaseViewModel {
                         hideLoading();
                     }
                     params.lastPage();
-//                    if (isRecommended) {
-//                        recommendedData.setValue(new ArrayList<>());
-//                    } else {
-//                        searchData.setValue(new ArrayList<>());
-//                    }
                 });
     }
 
-    private void refreshProductsPrice(BaseFragment context, CategoryProductReq params, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
+    private void refreshProductsPrice(BaseFragment context, CategoryProductReq params, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended, boolean hasMore) {
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner())
@@ -122,6 +121,10 @@ public class SearchViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
+                    if (isLoading) {
+                        hideLoading();
+                    }
+
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
                         List<CategoryProductsPriceEntity> productsPrice = result.getData();
                         for (CategoryProductEntity item : list) {
@@ -134,81 +137,30 @@ public class SearchViewModel extends BaseViewModel {
                                 }
                             }
                         }
-                        refreshCartItemsTagCount(context, list, isLoading, isRecommended);
+
+                        if (isRecommended) {
+                            recommendedData.setValue(list);
+                        } else {
+                            searchData.setValue(list);
+                        }
+                        if (!hasMore) {
+                            if (isRecommended) {
+                                recommendDataCompleted.setValue(true);
+                            } else {
+                                searchDataCompleted.setValue(true);
+                            }
+                        }
+                        refreshCartItemsTagCount(context, list);
                         return;
                     }
-                    refreshCartItemsTagCount(context, list, isLoading, isRecommended);
+                    ToastUtil.alertCenter(context.requireContext(), "价格更新失败");
+                    params.lastPage();
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     if (isLoading) {
                         hideLoading();
                     }
                     params.lastPage();
-//                    refreshCartItemsTagCount(context, list, isLoading, isRecommended);
-                });
-    }
-
-    private void refreshCartItemsTagCount(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
-        if (!AccountHelper.getInstance().isLogin()) {
-            if (isRecommended) {
-                recommendedData.setValue(list);
-            } else {
-                searchData.setValue(list);
-            }
-            if (isLoading) {
-                hideLoading();
-            }
-            return;
-        }
-        StringBuilder ids = new StringBuilder();
-        for (int i = 0, len = list.size(); i < len; i++) {
-            CategoryProductEntity entity = list.get(i);
-            if (i != 0) {
-                ids.append(",");
-            }
-            ids.append(entity.mpId);
-        }
-        String storePositions = ShareInfo.getInstance().getPositioner();
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getCartDetail(1, 1, storePositions, ids.toString())
-                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    if (isLoading) {
-                        hideLoading();
-                    }
-                    Map<String, Integer> cartCountMap = result.getData();
-                    if (result.isSuccess() && !cartCountMap.isEmpty()) {
-                        for (CategoryProductEntity entity : list) {
-                            String key = entity.mpId.toString();
-                            if (cartCountMap.containsKey(key)) {
-                                entity.quantityInCart = cartCountMap.get(key);
-                            }
-                        }
-                        if (isRecommended) {
-                            recommendedData.setValue(list);
-                        } else {
-                            searchData.setValue(list);
-                        }
-                        return;
-                    }
-                    if (isRecommended) {
-                        recommendedData.setValue(list);
-                    } else {
-                        searchData.setValue(list);
-                    }
-                }, throwable -> {
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
-                    if (isLoading) {
-                        hideLoading();
-                    }
-                    if (isRecommended) {
-                        recommendedData.setValue(list);
-                    } else {
-                        searchData.setValue(list);
-                    }
                 });
     }
 
@@ -247,7 +199,7 @@ public class SearchViewModel extends BaseViewModel {
                             entity.quantityInCart = 0;
                         }
                     }
-                    cartCountUpdated.setValue(true);
+                    needRefreshAllData.setValue(true);
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                 });

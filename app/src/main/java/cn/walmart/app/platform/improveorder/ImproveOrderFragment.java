@@ -22,19 +22,16 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.category.CategoryPopup;
 import cn.walmart.app.category.CategoryProductAdapter;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.FieldType;
 import cn.walmart.app.category.FilterEntity;
-import cn.walmart.app.category.SortType;
 import cn.walmart.app.detail.GoodsDetailActivity;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
-import cn.walmart.app.platform.search.fragment.SearchAllFragment;
 import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.helper.IGoodsCallback;
 import cn.walmart.app.platform.search.widget.FilterView;
@@ -184,7 +181,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 filter_deliverType_name.setText(this.filterList.get(0).deliveryName);
             }
         });
-        searchViewModel.cartCountUpdated.observe(getViewLifecycleOwner(), hasUpdate -> {
+        searchViewModel.needRefreshAllData.observe(getViewLifecycleOwner(), hasUpdate -> {
             if (hasUpdate) {
                 mAdapter.notifyDataSetChanged();
             }
