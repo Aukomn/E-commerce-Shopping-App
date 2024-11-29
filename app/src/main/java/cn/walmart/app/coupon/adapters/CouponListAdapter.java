@@ -51,11 +51,21 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
         }
         if (item.getCouponScope() == 2) {
             helper.setText(R.id.tv_coupons_type, "全场券");
-        } else if (item.getCouponScope() == 1) {
+        } else if (item.getCouponScope() == 21) {
             helper.setText(R.id.tv_coupons_type, "商品券");
         }
 
-        if (couponType == "-1") {
+//        1、根据哪个字段显示"省钱卡"，根据哪个字段显示"省钱卡显示"，或者"不显示"；
+//        2、根据哪个字段显示"未到生效时间"，"当前地区不可用"；
+//        3、字段中 type  类型值代表什么；
+//        4、是不是只有优惠券  ，subType  券形式 3501-固定面额券 3502-折扣券 3503-随机面额券 3504-兑换券 4601-固定面额券 4602-折扣券 4603-随机面额券 4604-兑换券；
+//        5、字段中 couponUsageStatus  使用状态 值是多少；  历史优惠券 ：已过期、已使用
+//        6、字段中 appCanUse APP可用  值是多少；
+//        7、列表中 什么时候显示"去使用"，什么时候显示"适用商品"
+
+
+        if (couponType.equals("-1")) {
+            helper.setBackgroundRes(R.id.iv_coupons_over, R.mipmap.bg_coupon_guoqi);
             helper.setBackgroundRes(R.id.tv_coupons_type, R.drawable.bg_coupon_type_three);
             helper.setTextColorRes(R.id.tv_coupons_type, R.color.color_afb4b6);
             helper.setTextColorRes(R.id.tv_coupons_face_pre, R.color.color_afb4b6);
@@ -72,9 +82,12 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
             helper.setTextColorRes(R.id.tv_coupons_time, R.color.color_888E91);
             helper.setTextColorRes(R.id.tv_coupons_use, R.color.color_5c6163);
             helper.setTextColorRes(R.id.tv_coupons_type, R.color.color_111314);
+
+            helper.setBackgroundRes(R.id.iv_coupons_over, R.mipmap.bg_coupon_guoqi);
+
             if (item.getCouponScope() == 2) {
                 helper.setBackgroundRes(R.id.tv_coupons_type, R.drawable.bg_coupon_type_two);
-            } else if (item.getCouponScope() == 1) {
+            } else if (item.getCouponScope() == 21) {
                 helper.setBackgroundRes(R.id.tv_coupons_type, R.drawable.bg_coupon_type_one);
             }
             //省钱卡显示
