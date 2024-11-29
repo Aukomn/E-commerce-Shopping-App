@@ -14,7 +14,7 @@
         android:orientation="horizontal">
 
         <ImageView
-            android:id="@+id/iv_goback"
+            android:id="@+id/back_iv"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_centerVertical="true"
@@ -27,9 +27,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:text="消息通知"
+            android:text="@string/msg_notification"
             android:textColor="@color/color_111314"
-            android:textSize="@dimen/sp_18" />
+            android:textSize="@dimen/sp_18"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/clear_btn"

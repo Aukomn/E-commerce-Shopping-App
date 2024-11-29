@@ -159,6 +159,7 @@ import cn.walmart.app.utils.TagHelper;
 import cn.walmart.app.utils.TimerHelper;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.SoftKeyBoardListener;
+import cn.walmart.app.widget.keyboad.KeyboardVisibleEvent;
 import cn.walmart.app.widget.keyboad.SoftInputHelper;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
@@ -439,7 +440,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     //缺货描述
     List<OutStockBean> outStockList = new ArrayList<>();
 
-    private Rect rect = new Rect();
+    //合计价格
+    private double finalAmount;
+
+    //传过来的备注信息
+    String reMake;
 
     public static HomeCheckoutFragment newInstance(ArrayList<MpListBean> mpListInfo, String userAddressId) {
         Bundle bundle = new Bundle();
@@ -573,6 +578,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     specifyLocationUpdate();
                 }
             }
+            @Override
+            public void onItemRemark(WalmartCheckoutBean item, String remark) {
+                orderId = item.getOrderId();
+                reMake = remark;
+            }
         });
 
         mRechargeChannelItemAdapter = new RechargeChannelItemAdapter(null);
@@ -584,10 +594,31 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
         tv_buyer_reading.getPaint().setFlags(Paint.UNDERLINE_TEXT_FLAG); //下划线
 
-        ns_view.getViewTreeObserver().addOnScrollChangedListener(new ViewTreeObserver.OnScrollChangedListener() {
+        ns_view.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() {
             @Override
-            public void onScrollChanged() {
-                checkRlPayTipVisibility();
+            public void onScrollChange(NestedScrollView scrollView, int x, int y, int oldX, int oldY) {
+                // 获取ll_pay_list的位置和高度
+                int[] location = new int[2];
+                ll_pay_list.getLocationOnScreen(location);
+
+                // ll_pay_list的顶部和底部位置
+                int llTop = location[1];  // 相对于屏幕顶部的距离
+                int llBottom = llTop + ll_pay_list.getHeight();  // 控件底部位置
+
+                // 获取屏幕的高度
+                int screenHeight = getResources().getDisplayMetrics().heightPixels;
+
+                // 判断ll_pay_list是否完全进入屏幕内
+                if (llTop >= 0 && llBottom <= screenHeight) {
+                    // ll_pay_list完全在屏幕内
+                    Log.d("Scroll", "ll_pay_list is fully visible.");
+                } else if (llTop < screenHeight && llBottom > 0) {
+                    // ll_pay_list部分可见
+                    rl_pay_tip.setVisibility(View.GONE);
+                } else {
+                    // ll_pay_list完全不可见
+                    rl_pay_tip.setVisibility(View.VISIBLE);
+                }
             }
         });
 
@@ -599,25 +630,6 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         }
     }
 
-    private void checkRlPayTipVisibility() {
-        // 获取ll_pay_list的位置和大小
-        if(ll_pay_list == null){
-            return;
-        }
-        ll_pay_list.getGlobalVisibleRect(rect);
-
-        // 获取屏幕的高度
-        int screenHeight = getResources().getDisplayMetrics().heightPixels;
-
-        // 检查ll_pay_list是否在屏幕上
-        if (rect.bottom >= 0 && rect.top <= screenHeight) {
-            // ll_pay_list出现在屏幕内
-            rl_pay_tip.setVisibility(View.GONE);
-        } else {
-            // ll_pay_list不在屏幕内
-            rl_pay_tip.setVisibility(View.VISIBLE);
-        }
-    }
 
     /**
      * 初始化监听
@@ -1243,6 +1255,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             //handlerGoodsInfo(mpList);
             //商品总额
             gtlGoodsTotal.setGoodsTotalData(walmartCheckoutBean);
+            finalAmount = walmartCheckoutBean.getFinalAmount();
             tv_actual_price.setText(getPrice("¥" + PriceUtils.zHuan22(walmartCheckoutBean.getFinalAmount())));
             //底部价格和优惠
             bslSubmit.setBottomPriceData(walmartCheckoutBean);
@@ -1933,14 +1946,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     cb_item_choice.setClickable(false);
                 } else if(item.getWftGiftCardStatus() == 1){
                     double wftGiftCardBalanceTotal = item.getWftGiftCardBalanceTotal();
-                    if(wftGiftCardBalanceTotal >= orderAmount){
+                    if(wftGiftCardBalanceTotal >= finalAmount){
                         cb_item_choice.setEnabled(true);
                         cb_item_choice.setClickable(true);
                     } else {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+wftGiftCardBalanceTotal+"）");
+                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+PriceUtils.zHuan22(wftGiftCardBalanceTotal)+"）");
                 }
             } else {
                 cb_item_choice.setEnabled(true);
@@ -1997,14 +2010,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     cb_item_choice.setClickable(false);
                 } else if(item.getWftGiftCardStatus() == 1){
                     double wftGiftCardBalanceTotal = item.getWftGiftCardBalanceTotal();
-                    if(wftGiftCardBalanceTotal >= orderAmount){
+                    if(wftGiftCardBalanceTotal >= finalAmount){
                         cb_item_choice.setEnabled(true);
                         cb_item_choice.setClickable(true);
                     } else {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+wftGiftCardBalanceTotal+"）");
+                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+PriceUtils.zHuan22(wftGiftCardBalanceTotal)+"）");
                 }
             } else {
                 cb_item_choice.setEnabled(true);
@@ -2386,6 +2399,60 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.length(), 0);
         }
         return spanColor;
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onEventMainThread(KeyboardVisibleEvent event) {
+        //Toast.makeText(getContext(), event.isVisible ? "键盘弹起" : "键盘收起", Toast.LENGTH_SHORT).show();
+        if (event.isVisible) {
+            return;
+        }
+        try {
+            Log.v("dsaaaaa","reMake==");
+            if(!StringUtil.isEmpty(reMake)){
+                remarkUpdate();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void remarkUpdate() {
+        DialogUtil.showYJGLoadingDialog(getContext());
+        String positioner = ShareInfo.getInstance().getPositioner();
+        Map<String, Object> options = getOptions();
+        options.put("positioner", positioner);
+        options.put("orderId", orderId);
+        options.put("sessionId", sessionId);
+        options.put("note", reMake);
+        options.put("enable", true);
+        options.put("activityPlatform", 1);
+        options.put("businessType", 1);//普通购物车结算
+        HttpObserver<WalmartCheckoutBean> httpObserver = new HttpObserver<WalmartCheckoutBean>(_mActivity) {
+            @Override
+            public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
+                DialogUtil.dismissYJGLoadingDialog();
+                Log.v("dsaassss","onSuccess==");
+                bindGoodsInfo(walmartCheckoutBean);
+            }
+
+            @Override
+            public void onFailure(String code, String message) {
+                super.onFailure(code, message);
+                DialogUtil.dismissYJGLoadingDialog();
+                Log.v("dsaassss","message=="+message);
+                llContainer.setVisibility(View.GONE);
+                //emptyView.setVisibility(View.VISIBLE);
+                confirmCancelCatDialog(code, message);
+                //llContainer.setVisibility(View.VISIBLE);
+            }
+        };
+        //设置网络请求错误不提示toast
+        httpObserver.setToastErro(false);
+        RetrofitClient.getInstance().getNewApiService()
+                .specifylocationUpdate(options)
+                .compose(HttpSchedulers.applySchedulers())
+                .subscribe(httpObserver);
     }
 
 }

@@ -22,6 +22,9 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.about.view.Switch;
 import cn.walmart.app.platform.about.viewmodel.IndividualViewModel;
 import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.Constants;
+
 
 public class IndivFragment extends BaseFragment {
     private FragmenyIndivBinding mBinding;
@@ -45,6 +48,7 @@ public class IndivFragment extends BaseFragment {
 
         mBinding = FragmenyIndivBinding.bind(view);
 
+
         boolean open = false;
         if (AccountHelper.getInstance().isLogin()) {
             open = "1".equals(AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getExtField1());
@@ -61,6 +65,20 @@ public class IndivFragment extends BaseFragment {
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
         mViewModel = new ViewModelProvider(this).get(IndividualViewModel.class);
+
+//        final boolean isFirst = CacheUtil.loadPrefsBoolean(requireContext(), Constants.INDIVIDUATION_SWITCH, false);
+//        if (!isFirst) {
+//            mViewModel.updateCustomizeStatus(IndivFragment.this, "1");
+//            CacheUtil.savePrefs(App.getInstance(), Constants.INDIVIDUATION_SWITCH, true);
+//            CacheUtil.savePrefs(App.getInstance(), KEY_CUSTOMIZE_SWITCH, true);
+//        } else {
+//            final boolean open = CacheUtil.loadPrefsBoolean(requireContext(), KEY_CUSTOMIZE_SWITCH, false);
+//            if (open) {
+//                mBinding.switchIndiv.open();
+//            } else {
+//                mBinding.switchIndiv.close();
+//            }
+//        }
 
         mViewModel.updateLiveData.observe(this, s -> {
             if (s == null) {

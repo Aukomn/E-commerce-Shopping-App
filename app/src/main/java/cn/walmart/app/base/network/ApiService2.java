@@ -2926,8 +2926,8 @@ public interface ApiService2 {
     @POST("frontier-trade-web/frontapi/checkout/user/leakGood/update")
     Observable<HttpResponse<WalmartCheckoutBean>> leakGoodUpdate(@Body Map<String, Object> options);
 
-    @GET("/hermes-web/frontapi/mycoupon/list")
-    Observable<ResultCode<List<MyCouponItemBean>>> getMycouponList(@Query("page") int page, @Query("limit") int limit, @Query("couponScope") String couponScope);
+    @GET("hermes-web/frontapi/mycoupon/list")
+    Observable<MyCouponItemBean> getMycouponList(@Query("page") int page, @Query("limit") int limit, @Query("couponScope") String couponScope);
 
     /**
      * 获取消息未读接口

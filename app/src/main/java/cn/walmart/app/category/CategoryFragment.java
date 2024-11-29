@@ -562,24 +562,17 @@ public class CategoryFragment extends BaseFragment {
         });
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
-            if (data == null) {
+            params.setPriceRange(null);
+            if (data == null || data.isEmpty()) {
                 if (productAdapter.getData().isEmpty()) {
                     binding.llDefault.setVisibility(View.VISIBLE);
                 }
-
-            } else if (data.isEmpty()) {
                 binding.llDefault.setVisibility(View.GONE);
-                productAdapter.setNewData(data);
-
+                productAdapter.getData().clear();
+                productAdapter.notifyDataSetChanged();
             } else {
                 lastPage = data.size() < params.getPageSize();
                 binding.llDefault.setVisibility(View.GONE);
-
-//            if (params.getPageNum() == 1) {
-//                CategoryProductEntity item = new CategoryProductEntity();
-//                item.categoryName = data.get(0).categoryName;
-//                productAdapter.addData(item);
-//            }
                 productAdapter.setNewData(data);
             }
         });

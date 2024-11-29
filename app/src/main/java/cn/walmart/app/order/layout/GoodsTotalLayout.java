@@ -57,7 +57,7 @@ public class GoodsTotalLayout extends LinearLayout {
             return;
         }
         //商家支持发票的状态。0：不支持 1:支持
-        tvGoodsTotalPrice.setText(PriceUtils.formatPrice(checkoutBean.getTotalAmount()));
+        tvGoodsTotalPrice.setText(PriceUtils.formatPrice(checkoutBean.getOrderAmount()));
 
         int totalNum = checkoutBean.getTotalNum();
         if (totalNum > 0) {

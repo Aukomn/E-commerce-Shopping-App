@@ -2,7 +2,9 @@ package cn.walmart.app.order.o2ohome.adapter;
 
 
 import android.graphics.Paint;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
@@ -17,6 +19,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.makeramen.roundedimageview.RoundedImageView;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bundle.DataHolder;
@@ -35,6 +42,9 @@ import cn.walmart.app.popup.ShopListPopup;
 import cn.walmart.app.popup.StoreInfoPopup;
 import cn.walmart.app.popup.TemporaryStoragePopup;
 import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.widget.keyboad.KeyboardVisibleEvent;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 import java.util.ArrayList;
@@ -100,6 +110,23 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                 }
             }
         }
+        SeaEditText etRemark = helper.getView(R.id.et_remark);
+        etRemark.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                String reMake = etRemark.getText().toString();
+                callBackListener.onItemRemark(item, reMake);
+            }
+        });
         helper.setText(R.id.tv_shop_name, item.getStoreName())
                 .setOnClickListener(R.id.tv_location_index, v -> {
                     TemporaryStoragePopup temporaryStoragePopup = new TemporaryStoragePopup(fragment.getContext(), fragment, specifyLocation);
@@ -127,6 +154,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
 
 
     }
+
 
     /**
      * 处理商品信息
@@ -227,6 +255,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         //item点击
         void onItemClick(WalmartCheckoutBean.EstimateTimeList data, WalmartCheckoutBean item);
         void onItemPosition(WalmartCheckoutBean item);
+        void onItemRemark(WalmartCheckoutBean item, String remark);
     }
 
     public class OrderGoodsItemAdapter extends BaseQuickAdapter<List<WalmartCheckoutBean.MpList>, BaseViewHolderExt> {

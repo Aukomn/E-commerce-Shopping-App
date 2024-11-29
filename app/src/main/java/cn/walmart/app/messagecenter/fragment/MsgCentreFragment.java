@@ -14,7 +14,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.gyf.immersionbar.ImmersionBar;
 
 import java.util.Calendar;
-import java.util.Collections;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -64,7 +63,7 @@ public class MsgCentreFragment extends BaseFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        mViewBinding.ivGoback.setOnClickListener(v -> pop());
+        mViewBinding.backIv.setOnClickListener(v -> pop());
 
         NotificationPermissionHelper permissionHelper = new NotificationPermissionHelper(requireContext());
 
@@ -125,7 +124,7 @@ public class MsgCentreFragment extends BaseFragment {
         mViewModel.clearLiveData.observe(this, response -> {
             if (response != null) {
                 ToastUtil.alertCenter(requireContext(), getString(R.string.cleared));
-                msgListAdapter.setNewData(Collections.emptyList());
+                mViewModel.getUnreadMsgList(this);
             }
         });
 
