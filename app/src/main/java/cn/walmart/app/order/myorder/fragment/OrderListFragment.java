@@ -849,6 +849,17 @@ public class OrderListFragment extends BaseFragment {
                 for (int i=0;i<result.getOrders().get(position).getItems().size();i++){
                     num=num+result.getOrders().get(position).getItems().get(i).getProductItemNum();
                 }
+                for (int i=0;i<result.getOrders().size()-1;i++){
+                    if( result.getOrders().get(i).getExtField1().equals(result.getOrders().get(position).getExtField1())){
+                        if(position==0){
+                            iv_delivery_type.setVisibility(View.VISIBLE);
+                        }else {
+                            iv_delivery_type.setVisibility(View.GONE);
+                        }
+                    }else {
+                        iv_delivery_type.setVisibility(View.VISIBLE);
+                    }
+                }
                 tv_count.setText("共"+num+"件");
                 SpannableString span6 = StringUtil.changTVsize("￥" + result.getPaymentAmount(), 0.7f);
                 tv_price.setText(span6);
@@ -870,10 +881,19 @@ public class OrderListFragment extends BaseFragment {
                     }
 
                 });
-                if(!TextUtils.isEmpty(result.getOrders().get(position).getExtField1())&&result.getOrders().get(position).getExtField1().equals("3")){
-                    iv_delivery_type.setImageResource(R.drawable.ic_citywide_delivery);
-                }else {
-                    iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
+                switch (result.getOrders().get(position).getExtField1()){//1-极速达 2-半日达 3-全城配
+                    case "1":
+                        iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
+                        break;
+                    case "2":
+                        iv_delivery_type.setImageResource(R.mipmap.mine_half_day_delivery);
+                        break;
+                    case "3":
+                        iv_delivery_type.setImageResource(R.drawable.ic_citywide_delivery);
+                        break;
+                    default:
+                        iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
+                        break;
                 }
 
 
@@ -992,16 +1012,16 @@ public class OrderListFragment extends BaseFragment {
     @SuppressLint("CheckResult")
     private void doDeleteOrder(int position, String orderNo) {
         new PromptNewPopup(getContext())
-                .setImg()
+                .setTitle("提示")
                 .setContent("确定删除订单吗？")
-                .setLeftText("取消")
-                .setRightText("确定")
+                .setLeftText("暂不删除")
+                .setRightText("确认删除")
                 .withRightClick(v -> {
                     DialogUtil.showYJGLoadingDialog(this.getContext());
 
                     RetrofitClient.getInstance()
                             .getNewApiService()
-                            .OrderDelete(orderNo, "3")
+                            .orderDelete(orderNo)
                             .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                             .observeOn(AndroidSchedulers.mainThread())
                             .subscribeOn(Schedulers.io())

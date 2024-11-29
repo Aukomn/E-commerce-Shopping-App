@@ -118,6 +118,7 @@ import cn.walmart.app.order.map.DistributionFragment;
 import cn.walmart.app.order.myorder.NoScrollLayoutManager;
 import cn.walmart.app.order.myorder.bean.ExtFieldBean;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
+import cn.walmart.app.order.myorder.bean.OrderNewListBean;
 import cn.walmart.app.order.myorder.bean.SoVerificationCodeBean;
 import cn.walmart.app.order.o2ohome.model.JiJiBaoBean;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;
@@ -584,7 +585,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 break;
             case R.id.iv_goback:
                 pop();
-                EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, detailInfo.getOrderCode()));
+                if(detailInfo!=null){
+                    EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, detailInfo.getOrderCode()));
+                }
                 break;
 
             case R.id.tv_order_code_copy:
@@ -1355,11 +1358,21 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 layoutManager2.setOrientation(LinearLayoutManager.VERTICAL);
                 tv_goods_list_New.setLayoutManager(layoutManager2);
                 ImageView iv_delivery_type=holder.getImageView(R.id.iv_delivery_type);
-                if(!TextUtils.isEmpty(ordersList.get(position).getExtField1())&&ordersList.get(position).getExtField1().equals("3")){
-                    iv_delivery_type.setImageResource(R.drawable.ic_citywide_delivery);
-                }else {
-                    iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
+                switch (ordersList.get(position).getExtField1()){//1-极速达 2-半日达 3-全城配
+                        case "1":
+                            iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
+                            break;
+                        case "2":
+                            iv_delivery_type.setImageResource(R.mipmap.mine_half_day_delivery);
+                            break;
+                        case "3":
+                            iv_delivery_type.setImageResource(R.drawable.ic_citywide_delivery);
+                            break;
+                        default:
+                            iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
+                            break;
                 }
+
 
                 OrderDetailItemAdapter   orderDetailItemAdapter2 = new OrderDetailItemAdapter(null);
 
@@ -1829,33 +1842,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         binding.actionBtns.btnImmediatelyPayment.setVisibility(View.GONE);
         binding.actionBtns.btnConfirmOrder.setVisibility(View.GONE);
         binding.actionBtns.btnBuyAgain.setVisibility(View.GONE);
-        switch (result.getOrderStatus()) {
-            case 1010:
-                binding.tvTips.setText("请及时付款");
-//                binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
-//                binding.actionBtns.btnImmediatelyPayment.setVisibility(View.VISIBLE);
-                break;
-            case 1050:
-                binding.tvTips.setText("订单已提交");
-                binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
-//                binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
-                break;
-            case 1060:
-                binding.tvTips.setText("等待揽件配送");
-                binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
-//                binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
-                break;
-            case 1999:
-                binding.tvTips.setText("感谢在沃尔玛购物，欢迎下次光临");
-                break;
-            case 9000:
-                binding.tvTips.setText("订单支付超时,已取消订单");
-//                binding.actionBtns.btnBuyAgain.setVisibility(View.VISIBLE);
-//                binding.actionBtns.btnDeleteOrder.setVisibility(View.VISIBLE);
-                break;
-            default:
-                binding.tvTips.setText("");
-                break;
+        binding.tvTips.setText(result.headerVO.statusDescribe+"");
+        if(result.getOrderStatus()==1050||result.getOrderStatus()==1060){
+            binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
         }
 
         if(result.operations.canPay.display){//去支付
@@ -2386,7 +2375,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         if (result.getOrderStatus() == 1010) {
             TimerWidget mPaymentTimeoutLy = helper.getView(R.id.tw_active_timer);
-            String endTime = result.getCountDownEndTimeStr();
+//            String endTime = result.getCountDownEndTimeStr();
+            String endTime = result.headerVO.countDownEndTimeStr+"";
+            Log.d("====endTime==","=="+endTime);
             if (!TextUtils.isEmpty(endTime)) {
                 long longEndTime = DateUtil.timestampFromTime(endTime, DateUtil.DateFormatYMdHms);
                 mPaymentTimeoutLy.start(longEndTime - System.currentTimeMillis());
@@ -2495,7 +2486,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
 
         helper.setGone(R.id.all_state_button, ordersBean.getExtField1() != null);
-
         helper.setGone(R.id.ll_yyhje, (result.getOrderPromotionDiscount() + result.getOrderPaidByCoupon()) != 0);
         helper.setText(R.id.tv_yyhje, "￥" + zHuan(String.valueOf(result.getOrderPromotionDiscount() + result.getOrderPaidByCoupon())));
 
@@ -2555,7 +2545,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     @SuppressLint("CheckResult")
     private void doDeleteOrder(String orderNo) {
         new PromptNewPopup(getContext())
-//                .setImg()
                 .setTitle("提示")
                 .setContent("确认删除此订单？")
                 .setLeftText("暂不删除")

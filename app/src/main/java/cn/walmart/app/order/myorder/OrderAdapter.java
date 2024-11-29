@@ -55,7 +55,13 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         TextView tv_yujiTime=holder.getView(R.id.tv_yujiTime);
         if(!TextUtils.isEmpty(item.expectArrivalEndTime)){
             tv_yujiTime.setText("预计 "+item.expectArrivalEndTime+" 送达");
-            tv_yujiTime.setVisibility(View.VISIBLE);
+            if(item.orderStatus==1010){
+                tv_yujiTime.setVisibility(View.GONE);
+
+            }else {
+                tv_yujiTime.setVisibility(View.VISIBLE);
+
+            }
         }else {
             tv_yujiTime.setVisibility(View.GONE);
         }
@@ -327,8 +333,10 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 
         switch (type) {//1-极速达 2-半日达 3-全城配
             case "1":
-            case "2":
                 imageView.setImageResource(R.drawable.ic_order_fast_access);
+                break;
+            case "2":
+                imageView.setImageResource(R.mipmap.mine_half_day_delivery);
                 break;
             case "3":
                 imageView.setImageResource(R.drawable.ic_citywide_delivery);

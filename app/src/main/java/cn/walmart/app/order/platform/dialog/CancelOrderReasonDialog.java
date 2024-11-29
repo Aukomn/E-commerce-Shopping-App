@@ -8,13 +8,17 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.CheckBox;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.ScreenUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
+import cn.walmart.app.baseadapter.BaseRVAdapter;
+import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.databinding.DialogCancelOrderReasonBinding;
 import cn.walmart.app.order.platform.adapter.CancelOrderReasonAdapter;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;
@@ -45,7 +49,18 @@ public class CancelOrderReasonDialog extends Dialog {
         mAdapter.setNewData(list);
 
         binding.recyclerView.setAdapter(mAdapter);
-        mAdapter.notifyDataSetChanged();
+        mAdapter.setOnActionListener(new CancelOrderReasonAdapter.OnActionListener() {
+            @Override
+            public void btCancle(int Position) {
+                for (int i = 0; i < mAdapter.getData().size(); i++) {
+                    mAdapter.getData().get(i).isCheck = i == Position;
+                    mAdapter.notifyItemChanged(i);
+                }
+                reason = mAdapter.getItem(Position);
+                binding.btnSubmit.setEnabled(true);
+                binding.btnSubmit.setAlpha(1);
+            }
+        });
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, position) -> {
             for (int i = 0; i < mAdapter.getData().size(); i++) {
                 mAdapter.getData().get(i).isCheck = i == position;
