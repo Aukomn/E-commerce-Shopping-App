@@ -68,6 +68,7 @@ public class AboutFragment extends BaseFragment {
             case R.id.rel1:
                 break;
             case R.id.rel2:
+                bumpProtocolPage(1005);
                 break;
             case R.id.rel_privacy:
                 start(new PrivacyFragment());

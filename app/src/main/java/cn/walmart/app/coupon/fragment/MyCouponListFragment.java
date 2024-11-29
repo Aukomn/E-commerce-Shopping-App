@@ -2,6 +2,7 @@ package cn.walmart.app.coupon.fragment;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
+import android.text.TextUtils;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -9,18 +10,25 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.json.JSONObject;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.coupon.adapters.CouponListAdapter;
+import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
+import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+
 import java.util.List;
 
 import butterknife.BindView;
+import io.flutter.Log;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 
@@ -55,6 +63,7 @@ public class MyCouponListFragment extends BaseFragment {
     private int mPageSize = 12;
     private String mCurSelectCate = "";
 
+
     @Override
     protected int getLayoutId() {
         return R.layout.my_coupon_list;
@@ -64,7 +73,9 @@ public class MyCouponListFragment extends BaseFragment {
     public void onSupportVisible() {
         super.onSupportVisible();
         mCurPageNum = 1;
-        getCouponListByType(true, false);
+        if (!TextUtils.isEmpty(couponType)) {
+            getCouponListByType(true, false);
+        }
     }
 
     @Override
@@ -72,14 +83,29 @@ public class MyCouponListFragment extends BaseFragment {
         super.onLazyInitViewExt(savedInstanceState);
         couponType = getArguments().getString(EXTRA_COUPON_TYPE);
         rv_coupons_list.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
-        rv_coupons_list.setHasFixedSize(true);
-        mRefreshLy.setEnableRefresh(true);
+        rv_coupons_list.setHasFixedSize(false);
+        couponsItemAdapter = new CouponListAdapter(null,couponType);
+        couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_MY_COUPONS, "#FFF3F5F6"));
+        couponsItemAdapter.setLoadMoreView(new YJGLoadMoreView());
+        couponsItemAdapter.setEnableLoadMore(false);
+        couponsItemAdapter.setOnLoadMoreListener(() -> {
+            getCouponListByType(false, true);
+        }, rv_coupons_list);
+
+        rv_coupons_list.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
+                .sizeResId(R.dimen.dp_9)
+                .colorResId(R.color.color_transparent)
+                .showFirstDivider(R.dimen.dp_12)
+                .showLastDivider()
+                .build());
+        rv_coupons_list.setAdapter(couponsItemAdapter);
+//        mRefreshLy.setEnableRefresh(true);
         mRefreshLy.setOnRefreshListener(refreshLayout -> {
             if (null != couponsItemAdapter) couponsItemAdapter.setEnableLoadMore(false);
             mCurPageNum = 1;
             getCouponListByType(false, false);
         });
-        if ("1".equals(couponType)) {
+        if ("0".equals(couponType) && !TextUtils.isEmpty(couponType)) {
             getCouponListByType(true, false);
         }
     }
@@ -98,45 +124,27 @@ public class MyCouponListFragment extends BaseFragment {
 
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMycouponList(mCurPageNum,mPageSize,mCurSelectCate)
-                .map(new ResultCodeTransformFunction<>())
+                .getMycouponList(mCurPageNum, mPageSize, couponType)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
-                .subscribe(resultBean -> {
+                .subscribe(result -> {
                     hideLoading();
-                    setPageData(resultBean, isLoadMore);
+                    setPageData((MyCouponItemBean) result, isLoadMore);
                 }, throwable -> {
+                    Log.e("dddd", "eeeee");
                     hideLoading();
                 });
     }
 
-    private void setPageData(List<MyCouponItemBean> resultBean, boolean isLoadMore) {
+    private void setPageData(MyCouponItemBean resultBean, boolean isLoadMore) {
         mRefreshLy.finishRefresh();
-        if (null == couponsItemAdapter) {
-            couponsItemAdapter = new CouponListAdapter(resultBean);
-            couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_MY_COUPONS,"#FFF3F5F6"));
-            couponsItemAdapter.setLoadMoreView(new YJGLoadMoreView());
-            couponsItemAdapter.setEnableLoadMore(false);
-            couponsItemAdapter.setOnLoadMoreListener(() -> {
-                getCouponListByType(false, true);
-            }, rv_coupons_list);
-
-            rv_coupons_list.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
-                    .sizeResId(R.dimen.dp_9)
-                    .colorResId(R.color.color_transparent)
-                    .showFirstDivider(R.dimen.dp_12)
-                    .showLastDivider()
-                    .build());
-            rv_coupons_list.setAdapter(couponsItemAdapter);
-        } else {
-            if (isLoadMore) {
-                couponsItemAdapter.addData(resultBean);
-            } else {
-                couponsItemAdapter.setNewData(resultBean);
-            }
+        if(mCurPageNum==1){
+            couponsItemAdapter.setNewData(resultBean.getData());
+        }else{
+            couponsItemAdapter.addData(resultBean.getData());
         }
-        checkNoMoreData(resultBean.size());
+        checkNoMoreData(resultBean.getData().size());
         mCurPageNum++;
     }
 
@@ -147,7 +155,7 @@ public class MyCouponListFragment extends BaseFragment {
      */
     private void checkNoMoreData(int total) {
         couponsItemAdapter.loadMoreComplete();
-        if ( mPageSize > total) {
+        if (mPageSize > total) {
             couponsItemAdapter.setEnableLoadMore(false);
         } else {
             couponsItemAdapter.setEnableLoadMore(true);
