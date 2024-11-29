@@ -144,7 +144,7 @@
             android:textColor="@color/color_5c6163"
             android:textSize="@dimen/sp_12"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="@id/iv_mark"
+            app:layout_constraintStart_toStartOf="@id/tv_coupons_title"
             tools:text="APP可用 | 门店可用" />
 
         <LinearLayout
@@ -187,6 +187,18 @@
             app:layout_constraintBottom_toTopOf="@id/lila_guize"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/iv_stat"
+            android:layout_width="@dimen/dp_58"
+            android:layout_height="@dimen/dp_62"
+            android:scaleType="centerCrop"
+            android:layout_marginRight="@dimen/dp_12"
+            android:visibility="gone"
+            android:src="@mipmap/coupon_guoqi_logo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </LinearLayout>

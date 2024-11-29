@@ -66,6 +66,7 @@ public class MyCouponItemBean {
         private Object descZh;
         private long hermesId;
         private String couponId;
+        private int isInterestCard;//是否省钱卡：0否，1是
         private int couponScope;
         private int couponType;
         private int useLimit;
@@ -83,6 +84,9 @@ public class MyCouponItemBean {
         private Object storeList;
         private Object deliveryTypeList;
         private Object stackingCouponTypeList;
+
+
+
 
         public String getId() {
             return id;
@@ -258,6 +262,14 @@ public class MyCouponItemBean {
 
         public void setStackingCouponTypeList(Object stackingCouponTypeList) {
             this.stackingCouponTypeList = stackingCouponTypeList;
+        }
+
+        public int getIsInterestCard() {
+            return isInterestCard;
+        }
+
+        public void setIsInterestCard(int isInterestCard) {
+            this.isInterestCard = isInterestCard;
         }
     }
 }
