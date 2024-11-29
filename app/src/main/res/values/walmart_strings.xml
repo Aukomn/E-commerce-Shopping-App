@@ -22,10 +22,12 @@
     <string name="empty_products">暂无商品</string>
     <string name="take_high_quality_products_home">把好物带回家</string>
 
+    <string name="msg_notification">消息通知</string>
     <string name="clear_unread">清除未读</string>
     <string name="go_open">去开启</string>
     <string name="open_notification_hint">去开启消息通知，及时了解订单及沃尔玛优惠信息</string>
     <string name="cleared">已清除</string>
+    <string name="msg_of_order">订单信息</string>
 
     <string name="brand_intro">品牌介绍</string>
     <string name="brand_intro_content">沃尔玛APP为顾客提供丰富的商品选择,将门店在售的万余种高品质商品"搬到"线上,主打鲜食、母婴、粮油、零食酒水、个护日化、家居清洁和服装等品类一站式满足繁忙家庭日常所需。</string>
