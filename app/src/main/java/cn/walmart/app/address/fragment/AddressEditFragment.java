@@ -238,7 +238,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
             case R.id.et_address_title:
             case R.id.address_change: {
                 //选择地址
-                startForResult(new MapFragment(), MapFragment.TYPE_SELECT_POI);
+                startForResult(new LocationFragment(), LocationFragment.TYPE_SELECT_POI);
             }
             break;
             case R.id.delete_btn:
@@ -492,8 +492,8 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         if (data == null) {
             return;
         }
-        if (resultCode == MapFragment.TYPE_SELECT_POI) {
-            poiInfo = data.getParcelable(MapFragment.POI);
+        if (resultCode == LocationFragment.TYPE_SELECT_POI) {
+            poiInfo = data.getParcelable(LocationFragment.POI);
             if (poiInfo != null) {
                 //address_detailed.setVisibility(View.VISIBLE);
                 addressLocation.setVisibility(View.GONE);
@@ -756,12 +756,12 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(result -> {
                         //判断是否选择了默认地址
-                        if (cb_item_choice.isChecked()) {
-                            setDefaultSelectAddress(mAddressInfo.receiverId + "", mAddressInfo, true);
-                        } else {
+//                        if (cb_item_choice.isChecked()) {
+//                            setDefaultSelectAddress(mAddressInfo.receiverId + "", mAddressInfo, true);
+//                        } else {
                             hideLoading();
                             popResult(mAddressInfo);
-                        }
+//                        }
                     }, throwable -> {
                         hideLoading();
 
@@ -853,12 +853,12 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
                     //判断是否选择了默认地址
                     info.receiverId = result != null ? result.getData() : 0;
 
-                    if (cb_item_choice.isChecked()) {
-                        setDefaultSelectAddress(info.receiverId + "", info, false);
-                    } else {
+//                    if (cb_item_choice.isChecked()) {
+//                        setDefaultSelectAddress(info.receiverId + "", info, false);
+//                    } else {
                         hideLoading();
                         setAddressLocation(info);
-                    }
+//                    }
                 }, throwable -> {
                     hideLoading();
                     Timber.e(throwable, throwable.getMessage());

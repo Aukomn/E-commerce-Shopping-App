@@ -8,14 +8,17 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -95,6 +98,7 @@ import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.LinkJumpHelper;
+import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PreferenceUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
@@ -111,8 +115,10 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -499,7 +505,6 @@ public class PlatformHomeFragment extends BaseFragment {
                 setRlNewLocationVisible();
                 getTip();
                 getWidgetsInfo(true);
-                getAdPopWidgetsInfo();
                 break;
         }
     }
@@ -593,7 +598,15 @@ public class PlatformHomeFragment extends BaseFragment {
 
         EventBus.getDefault().register(this);
 
-        getAdPopWidgetsInfo();
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+               if(isNeedShowADPop()){
+                   getAdPopWidgetsInfo();
+               }
+            }
+        },3000);
+
 
         if (AccountHelper.getInstance().isLogin()) {
             hoverWindow();
@@ -955,6 +968,12 @@ public class PlatformHomeFragment extends BaseFragment {
 //            positioner = String.join(",", deliveryTypesList);
 //        }
         String positioner = ShareInfo.getInstance().getPositioner();
+//        if(!TextUtils.isEmpty(positioner)){
+//                int lastIndex = positioner.lastIndexOf("-");
+//                if (lastIndex != -1) {
+//                    positioner=positioner.substring(0, lastIndex);
+//                }
+//        }
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getHomePopupADList(1, 1, 204, positioner, "3000")
@@ -999,23 +1018,22 @@ public class PlatformHomeFragment extends BaseFragment {
                             }
                         }
                     });
-                    String prefKey = "ad_latest_showtime";
-                    if (isNeedShowADPop(prefKey) && !homeAdPopup.isShowing()) {
+                    if (!homeAdPopup.isShowing()) {
                         homeAdPopup.showPopupWindow();
-                        PreferenceUtil.putLong(getContext(), prefKey, Calendar.getInstance().getTimeInMillis());
+                        PreferenceUtil.putLong(getContext(), PreferenceUtil.KEY_AD_LATEST_SHOW, System.currentTimeMillis());
                     }
                 }, throwable -> {
                     Timber.e(throwable.getMessage());
                 });
     }
 
-    private boolean isNeedShowADPop(String prefKey) {
-        long lastShown = PreferenceUtil.getLong(getContext(), prefKey, -1);
-        Calendar calendar = Calendar.getInstance();
-        long currentTime = calendar.getTimeInMillis();
-        if (lastShown > 0) {
-            // 判断是否已经过了24小时
-            if (currentTime - lastShown <= 24 * 60 * 60 * 1000) {
+    private boolean isNeedShowADPop() {
+        long latestTimeStamp = PreferenceUtil.getLong(getContext(), PreferenceUtil.KEY_AD_LATEST_SHOW, -1);
+        if(latestTimeStamp>0){
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+            String latestDate = sdf.format(new Date(latestTimeStamp));
+            String todayDate = sdf.format(new Date());
+            if(latestDate!=null&&latestDate.equals(todayDate)){
                 return false;
             }
         }
@@ -1446,7 +1464,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 } else if ("img-map".equals(widgets_type)) {//热区图组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
                 } else if ("showcase".equals(widgets_type)) {//橱窗组件
-                    //multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
+                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
                 } else if ("goods-recommend".equals(widgets_type)) {//商品推荐组件
 
                 } else if ("coupon".equals(widgets_type)) {//优惠券组件
@@ -1835,6 +1853,7 @@ public class PlatformHomeFragment extends BaseFragment {
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
                 if(mShouldScroll && RecyclerView.SCROLL_STATE_IDLE == newState){
+                    LogUtil.d("PlatformHome","onScrollStateChanged  SCROLL_STATE_IDLE and ShouldScroll");
                     mShouldScroll = false;
                     smoothMoveToPosition(recyclerView,mToPostion);
                 }
@@ -1898,12 +1917,14 @@ public class PlatformHomeFragment extends BaseFragment {
         if (rv_category_filter.getItemDecorationCount() == 0) {
             rv_category_filter.addItemDecoration(new VerticalDividerItemDecoration.Builder(getContext())
                     .colorResId(R.color.color_transparent)
-                    .sizeResId(R.dimen.dp_16)
+                    .sizeResId(R.dimen.dp_3)
                     .build());
         }
-        if (!StringUtil.isEmpty(pageBgColor)) {
-            rv_category_filter.setBackgroundColor(Color.parseColor(pageBgColor));
+        String tabBackColor = tabTVB.getBackgroundColor();
+        if (StringUtil.isEmpty(tabBackColor)) {
+            tabBackColor = "#ffffffff";
         }
+        rv_category_filter.setBackgroundColor(Color.parseColor(tabBackColor));
         rv_category_filter.setAdapter(mTabAdapter);
     }
 
@@ -1928,6 +1949,16 @@ public class PlatformHomeFragment extends BaseFragment {
             SubActiveColorBean subActiveColorBean = tabTVB.getSubActiveColor();*/
             //背景图
             String backgroundImg = tabTVB.getBackgroundImg();
+            ImageView tabIcon = helper.getView(R.id.iv_tab_icon);
+            TextView tvTitle = helper.getView(R.id.tv_category_title);
+            if(StringUtil.isEmpty(cate.getPic())){
+                tabIcon.setVisibility(View.GONE);
+                tvTitle.setVisibility(View.VISIBLE);
+            }else {
+                tabIcon.setVisibility(View.VISIBLE);
+                Glide.with(mContext).load(cate.getPic()).into(tabIcon);
+                tvTitle.setVisibility(View.GONE);
+            }
             try {
                 helper.setText(R.id.tv_category_title, cate.getTitle())
                         .setText(R.id.tv_category_name, cate.getName())
@@ -1940,13 +1971,21 @@ public class PlatformHomeFragment extends BaseFragment {
                                 : *//*Color.parseColor(defaultColorBean.getFontColor()))*/
                         .setOnClickListener(R.id.ly_cate, v -> {
                             refreshThreeColumns(cate, allCate);
-                            mCmsHomeAdapter.checkItem(cate);
+                            mCmsHomeAdapter.checkItem(cate);  //  通知下面tab 刷新最新选中效果
                         });
 
 
                 TextView tv_category_name = helper.getView(R.id.tv_category_name);
-                LinearLayout ly_cate = helper.getView(R.id.ly_cate);
+                RelativeLayout ly_cate = helper.getView(R.id.ly_cate);
+                ly_cate.setBackgroundColor(getResources().getColor(R.color.white));
+                ly_cate.setGravity(Gravity.CENTER_VERTICAL);
+                ImageView ivSelectFire = helper.getView(R.id.iv_select_fire);
                 if (cate.getCheck()) {
+                    LogUtils.d(TAG,cate.getTitle()+" is checked");
+                    tvTitle.setTextSize(16);
+                    tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
+                    ivSelectFire.setVisibility(View.VISIBLE);
+                    helper.setGone(R.id.view_select_indicates,true);
                     /*if (!StringUtil.isEmpty(subActiveColorBean.getActiveSubBgColor())) {
                         CornerBorderDrawable.setDrawable(tv_category_name,
                                 SizeUtil.pxFormDip(10, mContext),
@@ -1956,10 +1995,15 @@ public class PlatformHomeFragment extends BaseFragment {
                         ly_cate.setBackgroundColor(Color.parseColor(activeColorBean.getActiveBgColor()));
                     }*/
                 } else {
+                    LogUtils.d(TAG,cate.getTitle()+" is unchecked");
+                    ivSelectFire.setVisibility(View.INVISIBLE);
+                    tvTitle.setTextSize(14);
+                    tvTitle.setTypeface(Typeface.DEFAULT);
+                    helper.setGone(R.id.view_select_indicates,false);
                     //CornerBorderDrawable.setDrawable(tv_category_name,
                     //     SizeUtil.pxFormDip(10, mContext),
                     //    Color.parseColor(StringUtil.isEmpty(subDefaultColorBean.getSubBgColor()) ? "#00000000" : subDefaultColorBean.getSubBgColor()));//没选中，子标题背景色设置为透明
-                    ly_cate.setBackgroundColor(Color.parseColor("#00000000"));
+//                    ly_cate.setBackgroundColor(Color.parseColor("#00000000"));
                 }
 
             } catch (Exception e) {
@@ -2020,7 +2064,6 @@ public class PlatformHomeFragment extends BaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLoginSuccess(LoginSuccessEvent loginSuccessEvent) {
         getWidgetsInfo(true);
-        getAdPopWidgetsInfo();
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)

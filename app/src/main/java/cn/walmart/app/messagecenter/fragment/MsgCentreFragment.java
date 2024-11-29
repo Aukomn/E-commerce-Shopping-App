@@ -1,0 +1,134 @@
+package cn.walmart.app.messagecenter.fragment;
+
+import android.graphics.Color;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+
+import com.gyf.immersionbar.ImmersionBar;
+
+import java.util.Calendar;
+import java.util.Collections;
+
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.databinding.FragmentMsgCentreBinding;
+import cn.walmart.app.messagecenter.adapter.MsgListAdapter;
+import cn.walmart.app.messagecenter.utils.NotificationPermissionHelper;
+import cn.walmart.app.messagecenter.viewmodel.MsgCentreViewModel;
+import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+
+/**
+ * @author j0d0pdy
+ */
+public class MsgCentreFragment extends BaseFragment {
+    private static final String SP_KEY_NOTIFICATION_HINT_DATE = "notification_permission_hint_time";
+
+    private FragmentMsgCentreBinding mViewBinding;
+    private MsgCentreViewModel mViewModel;
+
+    private MsgListAdapter msgListAdapter;
+
+    @Override
+    protected int getLayoutId() {
+        return R.layout.fragment_msg_centre;
+    }
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        mViewBinding = FragmentMsgCentreBinding.inflate(inflater);
+        return mViewBinding.getRoot();
+    }
+
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_title_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.white)
+                .init();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        mViewBinding.ivGoback.setOnClickListener(v -> pop());
+
+        NotificationPermissionHelper permissionHelper = new NotificationPermissionHelper(requireContext());
+
+        final long current = System.currentTimeMillis();
+        if (permissionHelper.hasNotificationPermission()) {
+            mViewBinding.hintOpenNotifyLayout.setVisibility(View.GONE);
+
+        } else if (needShowHint()) {
+            mViewBinding.hintOpenNotifyLayout.setVisibility(View.VISIBLE);
+            mViewBinding.closeHintBtn.setOnClickListener(v -> {
+                CacheUtil.savePrefs(requireContext(), SP_KEY_NOTIFICATION_HINT_DATE, String.valueOf(current));
+                mViewBinding.hintOpenNotifyLayout.setVisibility(View.GONE);
+            });
+            mViewBinding.goOpenBtn.setOnClickListener(v -> permissionHelper.openNotificationSettings());
+        }
+
+        mViewBinding.clearBtn.setOnClickListener(v -> mViewModel.clearUnread(MsgCentreFragment.this));
+
+        msgListAdapter = new MsgListAdapter();
+        msgListAdapter.setOnItemClickListener((baseQuickAdapter, view1, i) -> {
+
+        });
+        mViewBinding.msgListRv.setLayoutManager(new LinearLayoutManager(getContext()));
+        mViewBinding.msgListRv.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
+                .color(Color.TRANSPARENT)
+                .size(getResources().getDimensionPixelSize(R.dimen.dp_8))
+                .showFirstDivider()
+                .showLastDivider()
+                .build());
+        mViewBinding.msgListRv.setAdapter(msgListAdapter);
+    }
+
+    private boolean needShowHint() {
+        final String savedTimeStr = CacheUtil.loadPrefsString(requireContext(), SP_KEY_NOTIFICATION_HINT_DATE, null);
+
+        if (savedTimeStr != null) {
+            Calendar todayMidnight = Calendar.getInstance();
+            todayMidnight.set(Calendar.HOUR_OF_DAY, 0);
+            todayMidnight.set(Calendar.MINUTE, 0);
+            todayMidnight.set(Calendar.SECOND, 0);
+            todayMidnight.set(Calendar.MILLISECOND, 0);
+
+            return Long.parseLong(savedTimeStr) < todayMidnight.getTimeInMillis();
+        } else {
+            return true;
+        }
+    }
+
+    @Override
+    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+
+        mViewModel = new ViewModelProvider(this).get(MsgCentreViewModel.class);
+
+        mViewModel.unreadMsgListLiveData.observe(this,
+                unreadMsgList -> msgListAdapter.setNewData(unreadMsgList));
+
+        mViewModel.clearLiveData.observe(this, response -> {
+            if (response != null) {
+                ToastUtil.alertCenter(requireContext(), getString(R.string.cleared));
+                msgListAdapter.setNewData(Collections.emptyList());
+            }
+        });
+
+        mViewModel.getUnreadMsgList(this);
+    }
+}

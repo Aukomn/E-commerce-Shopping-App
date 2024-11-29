@@ -50,6 +50,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.OnCheckedChanged;
@@ -409,6 +410,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                                 getShopcarInfo();
                                             }, throwable -> {
                                                 DialogUtil.dismissYJGLoadingDialog();
+                                                getShopcarInfo();
                                                 ToastUtil.alertCenter(getContext(), throwable.getMessage());
                                                 // 修改失败重置数据
                                             });
@@ -1345,6 +1347,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
+                .timeout(5, TimeUnit.SECONDS)
                 .subscribe(result -> {
 
                     mRefreshLy.finishRefresh();
@@ -1395,29 +1398,25 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         mRefreshLy.finishRefresh();
                         totalPrice.setText(PriceTextUtil.changTVsize("0"));
                         goPay.setText("去结算(0)");
-                        CartNumberEvent cartNumberEvent = new CartNumberEvent();
-                        cartNumberEvent.setNum(0);
-                        EventBus.getDefault().post(cartNumberEvent);
+
+                        EventBus.getDefault().post(new CartNumberEvent());
 
 
                         discount_money.setText("已减¥" + "0");
                         Log.e("购物车", "firstItemAdapter==null");
                         firstItemAdapter.notifyDataSetChanged();
 //                        bindEmptyView();
-                        isNoCart();
                     } else {
+                        bottom_view.setVisibility(View.VISIBLE);
                         totalPrice.setText(PriceTextUtil.changTVsize(result.getCartSummary().getTotalAmount() + ""));
                         discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
-                        CartNumberEvent cartNumberEvent = new CartNumberEvent();
-                        cartNumberEvent.setNum(result.getCartSummary().getTotalNum());
-                        EventBus.getDefault().post(cartNumberEvent);
+                        EventBus.getDefault().post(new CartNumberEvent());
 
 
 //                        ticket_rl.setVisibility(View.VISIBLE);
                         firstItemAdapter.notifyDataSetChanged();
-                        isNoCart();
                     }
 //                    cb_item_choice.setChecked(getAllCheckState());
                 }, throwable -> {
@@ -1427,7 +1426,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                    bindEmptyView();
                     mList.clear();
                     firstItemAdapter.notifyDataSetChanged();
-                    isNoCart();
                     EventBus.getDefault().post(new CartNumberEvent());
 //                    cb_item_choice.setChecked(getAllCheckState());
                     Timber.e(throwable, throwable.getMessage());
@@ -1697,10 +1695,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         options.put("itemIds", itemIds);
         RetrofitClient.getInstance()
                 .getNewApiService()
+
                 .removeItemBatch(options)
                 .compose(CartFragment.this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
+                .timeout(5, TimeUnit.SECONDS)
                 .subscribe(result -> {
                     DialogUtil.dismissYJGLoadingDialog();
                     if (result.isSuccessful()) {
@@ -1857,6 +1857,22 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             RecyclerView recyclerView = baseViewHolder.getView(R.id.rv_list_one);
             TextView tv_deliveryDesc = baseViewHolder.getView(R.id.tv_deliveryDesc);
             TextView tv_deliveryName = baseViewHolder.getView(R.id.tv_deliveryName);
+            TextView tv_freightStatus = baseViewHolder.getView(R.id.tv_freightStatus);
+            //运费
+            if (cartStoreListBean.getFreight() == 0) {
+                tv_freightStatus.setText("已包邮");
+                tv_freightStatus.setClickable(false);
+            } else {
+                if (cartStoreListBean.getFreightStatus() == 0) {
+                    //NEW-0-未命中减免规则，无需凑单；1-命中减免规则但未满金额，需要凑单 2-命中减免规则且达到金额，已减运费，无需凑单；3-还命中下一级减免规则，可继续凑单
+                    tv_freightStatus.setText("运费:" + cartStoreListBean.getFreight() + "元");
+
+                    tv_freightStatus.setClickable(false);
+                } else {
+                    tv_freightStatus.setText(!TextUtils.isEmpty(cartStoreListBean.getFreightDesc()) ? cartStoreListBean.getFreightDesc() : "" + "去凑单");
+                    tv_freightStatus.setClickable(true);
+                }
+            }
             if (!TextUtils.isEmpty(cartStoreListBean.getDeliveryName())) {
                 switch (cartStoreListBean.getDeliveryName()) {
                     case "极速达":
@@ -2061,23 +2077,23 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 @Override
                 public void onClick(View view) {
                     //删除单个商品
-                    new PromptNewPopup(getContext())
-                            .setContent("确定删除该商品？")
-                            .setLeftText("取消")
-                            .setRightText("删除")
-                            .withRightClick(new View.OnClickListener() {
-                                @Override
-                                public void onClick(View v) {
-                                    deleteCart(itemListBean);
-                                    swipeMenuLayout.smoothClose();
-                                }
-                            }).withLeftClick(new View.OnClickListener() {
-                                @Override
-                                public void onClick(View view) {
-                                    swipeMenuLayout.smoothClose();
-                                }
-                            })
-                            .showPopupWindow();
+//                    new PromptNewPopup(getContext())
+//                            .setContent("确定删除该商品？")
+//                            .setLeftText("取消")
+//                            .setRightText("删除")
+//                            .withRightClick(new View.OnClickListener() {
+//                                @Override
+//                                public void onClick(View v) {
+                    deleteCart(itemListBean);
+                    swipeMenuLayout.smoothClose();
+//                                }
+//                            }).withLeftClick(new View.OnClickListener() {
+//                                @Override
+//                                public void onClick(View view) {
+//                                    swipeMenuLayout.smoothClose();
+//                                }
+//                            })
+//                            .showPopupWindow();
 
                 }
             });

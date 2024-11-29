@@ -6,6 +6,8 @@ import android.view.LayoutInflater;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.gyf.immersionbar.ImmersionBar;
+
 import cn.walmart.app.databinding.ActivityProtocolExplainBinding;
 
 /**
@@ -22,6 +24,8 @@ public class ProtocolExplainActivity extends AppCompatActivity {
         setContentView(mViewBinding.getRoot());
 
         mViewBinding.goShoppingBtn.setOnClickListener(v -> finish());
+
+        ImmersionBar.with(this).init();
     }
 
     @Override

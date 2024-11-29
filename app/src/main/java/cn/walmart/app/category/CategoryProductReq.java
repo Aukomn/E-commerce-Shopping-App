@@ -26,6 +26,17 @@ public class CategoryProductReq {
     private int pageNum = 1;
     private int pageSize = 10;
 
+    private String storeList; //凑单参数
+    private String promotionId;//凑单参数
+
+    public void setStoreList(String storeList) {
+        this.storeList = storeList;
+    }
+
+    public void setPromotionId(String promotionId) {
+        this.promotionId = promotionId;
+    }
+
     private int deliveryCode;
 
     public void setDeliveryCode(int deliveryCode) {
@@ -119,11 +130,62 @@ public class CategoryProductReq {
         return pageSize;
     }
 
-
     public Map<String, Object> getParams() {
         Map<String, Object> params = createMap();
         params.put("navCategoryIds", navCategoryIds);
         params.put("searchRequestType", 4);
+        return params;
+    }
+
+    public Map<String, Object> getImproveParams() {
+        Map<String, Object> params = new ArrayMap<>();
+//        params.put("is_point_mp", 0);
+        params.put("pageNum", pageNum);
+        params.put("pageSize", pageSize);
+        if (ShareInfo.getInstance().getLatLng() != null) {
+            params.put("latitude", ShareInfo.getInstance().getLatLng().latitude);
+            params.put("longitude", ShareInfo.getInstance().getLatLng().longitude);
+        } else { //test
+            params.put("latitude", 22.544656);
+            params.put("longitude", 114.012133);
+        }
+        params.put("areaCode", ShareInfo.getInstance().getAreaCode());
+//        params.put("historyType", 0);
+//        params.put("preview", 1);
+        if (field != null) {
+            params.put("field", field);
+        }
+        if (sortBy != null) {
+            params.put("sortBy", sortBy);
+        }
+
+        params.put("searchRequestType", searchRequestType);
+        if (storeList != null) {
+            params.put("storeList", storeList);
+        }
+        params.put("thirdFrontCateIds", thirdFrontCateIds);
+        if (promotionId != null) {
+            params.put("promotionId", promotionId);
+        }
+
+        List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();
+        if (stores != null && !stores.isEmpty()) {
+            //替换deliverCode方式
+//            positioner = replaceDeliverCode(positioner, deliveryCode);
+            //筛选deliverCode方式
+//            positioner = searchDeliverCode(positioner, deliveryCode);
+            //筛选deliverCode方式
+            positioner = searchDeliverCode(stores, deliveryCode);
+            params.put("positioner", positioner);
+        } else {
+            params.put("positioner", ShareInfo.getInstance().getPositioner());
+        }
+        if (!TextUtils.isEmpty(priceRange)) {
+            params.put("priceRange", priceRange);
+        }
+        if (!TextUtils.isEmpty(sequenceId)) {
+            params.put("sequenceId", sequenceId);
+        }
         return params;
     }
 
@@ -152,8 +214,12 @@ public class CategoryProductReq {
         params.put("historyType", 0);
         params.put("preview", 1);
         params.put("keyword", keyword);
-//        params.put("field", field);
-//        params.put("sortBy", sortBy);
+//        if (field != null) {
+//            params.put("field", field);
+//        }
+//        if (sortBy != null) {
+//            params.put("sortBy", sortBy);
+//        }
 
 //        String positioner = ShareInfo.getInstance().getPositioner();
 //        positioner = positioner + "-" + deliveryCode;
@@ -185,8 +251,12 @@ public class CategoryProductReq {
         params.put("areaCode", ShareInfo.getInstance().getAreaCode());
         params.put("historyType", 0);
         params.put("preview", 1);
-        params.put("field", field);
-        params.put("sortBy", sortBy);
+        if (field != null) {
+            params.put("field", field);
+        }
+        if (sortBy != null) {
+            params.put("sortBy", sortBy);
+        }
 
         params.put("firstFrontCateIds", firstFrontCateIds);
         params.put("secondFrontCateIds", secondFrontCateIds);
@@ -194,7 +264,14 @@ public class CategoryProductReq {
 //        String positioner = ShareInfo.getInstance().getPositioner();
 //        String storeId = ShareInfo.getInstance().getConfirmShopInfo().id;
 //        positioner = positioner + "-" + deliveryCode;
-        if (!TextUtils.isEmpty(positioner)) {
+        List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();
+        if (stores != null && !stores.isEmpty()) {
+            //替换deliverCode方式
+//            positioner = replaceDeliverCode(positioner, deliveryCode);
+            //筛选deliverCode方式
+//            positioner = searchDeliverCode(positioner, deliveryCode);
+            //筛选deliverCode方式
+            positioner = searchDeliverCode(stores, deliveryCode);
             params.put("positioner", positioner);
         } else { //test
             params.put("positioner", ShareInfo.getInstance().getPositioner());

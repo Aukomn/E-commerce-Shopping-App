@@ -15,6 +15,9 @@ public class PreferenceUtil {
      */
     private static final String APP_CACHE_NAME = "app_config_cache";
 
+    public static final String KEY_AD_LATEST_SHOW = "ad_latest_showtime";
+
+
     /**
      * 存字符串
      *

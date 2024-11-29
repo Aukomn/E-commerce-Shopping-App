@@ -15,6 +15,10 @@ import androidx.annotation.NonNull;
 import com.youth.banner.indicator.BaseIndicator;
 import com.youth.banner.util.BannerUtils;
 
+import java.util.ArrayList;
+
+import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
+
 public class VideoNumIndicator extends BaseIndicator {
 
     private int indicatorWidth;
@@ -34,6 +38,8 @@ public class VideoNumIndicator extends BaseIndicator {
     private final TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
     private final Path combinedBackgroundPath = new Path();
     private final RectF whiteBackgroundRect = new RectF();
+
+    private ArrayList<GoodsBannerBean> list;
 
     public VideoNumIndicator(Context context) {
         this(context, null);
@@ -113,9 +119,9 @@ public class VideoNumIndicator extends BaseIndicator {
         canvas.drawPath(combinedBackgroundPath, mPaint);
 
         int padding = innerPadding;
-        boolean isFirstPosition = config.getCurrentPosition() + 1 == 1;
+        boolean isVideoPosition = getVideoPosition(config.getCurrentPosition());
 
-        if (isFirstPosition) {
+        if (isVideoPosition) {
             whiteBackgroundRect.set(padding, padding, videoIndicatorWidth - padding, videoIndicatorHeight - padding);
         } else {
             whiteBackgroundRect.set(videoIndicatorWidth + spacing + padding, padding, videoIndicatorWidth + spacing + indicatorWidth - padding, indicatorHeight - padding);
@@ -125,12 +131,12 @@ public class VideoNumIndicator extends BaseIndicator {
 
         String videoText = "视频";
         textPaint.setTextSize(videoIndicatorTextSize);
-        textPaint.setColor(isFirstPosition ? videoIndicatorTextColor : videoIndicatorInnerBackgroundColor);
+        textPaint.setColor(isVideoPosition ? videoIndicatorTextColor : videoIndicatorInnerBackgroundColor);
         drawCenteredText(canvas, videoText, videoIndicatorWidth / 2f, videoIndicatorHeight / 2f, textPaint);
 
         String imageText = "图片(" + (config.getCurrentPosition() + 1) + "/" + count + ")";
         textPaint.setTextSize(indicatorTextSize);
-        textPaint.setColor(isFirstPosition ? videoIndicatorInnerBackgroundColor : videoIndicatorTextColor);
+        textPaint.setColor(isVideoPosition ? videoIndicatorInnerBackgroundColor : videoIndicatorTextColor);
         drawCenteredText(canvas, imageText, videoIndicatorWidth + spacing + indicatorWidth / 2f, indicatorHeight / 2f, textPaint);
 
     }
@@ -140,4 +146,14 @@ public class VideoNumIndicator extends BaseIndicator {
         float textOffset = (textHeight / 2) - paint.descent();
         canvas.drawText(text, centerX, centerY + textOffset, paint);
     }
+
+    private boolean getVideoPosition(int position) {
+        if (list == null || list.isEmpty()) return false;
+        return list.get(position).type == 7;
+    }
+
+    public void setList(ArrayList<GoodsBannerBean> list) {
+        this.list = list;
+    }
+
 }

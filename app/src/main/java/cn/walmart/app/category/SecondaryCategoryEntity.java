@@ -66,9 +66,9 @@ public class SecondaryCategoryEntity implements Serializable {
     }
 
     public List<SecondaryCategoryEntity> getChildren() {
-        if (!ObjectUtils.isEmpty(children)) {
-            children.get(0).setSelected(true);
-        }
+//        if (!ObjectUtils.isEmpty(children)) {
+//            children.get(0).setSelected(true);
+//        }
         return children;
     }
 

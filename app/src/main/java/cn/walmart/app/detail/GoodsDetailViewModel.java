@@ -45,6 +45,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public final MutableLiveData<List<RespCouponTag>> couponTag = new MutableLiveData<>();
     public final MutableLiveData<BaseReq<ArrayList<ReviewsData>>> reviewsList = new MutableLiveData<>();
     public final MutableLiveData<ArrayList<EvaluateTag>> statisticsList = new MutableLiveData<>();
+    public final MutableLiveData<ArrayList<MerchantProductBean.GoodsSerial>> goodsSerial = new MutableLiveData<>();
     public final MutableLiveData<List<String>> goodsFeature = new MutableLiveData<>();
     public final MutableLiveData<GoodsDelivery> goodsDelivery = new MutableLiveData<>();
 
@@ -90,6 +91,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             statisticsList.setValue(result.getFourth());
                             mpRestrictVO.setValue(result.getFirst().mpRestrictVO);
                             goodsFeature.setValue(mappingFeature(result.getFirst()));
+                            goodsSerial.setValue(result.getFirst().serialList);
                             goodsDelivery.setValue((GoodsDelivery) result.getSixth());
                             cartCount.setValue(result.getFifth());
                             init.setValue(true);
@@ -106,7 +108,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     private Observable<BaseReq<MerchantProductBean>> getProductDetails(String productId) {
         Map<String, Object> params = new HashMap<>();
         params.put("mpId", productId);
-        params.put("type", "1,2,3,4,5,6,7,8,9");
+        params.put("type", "1,2,3,4,5,6,7,8,9,10");
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductDetails(params)

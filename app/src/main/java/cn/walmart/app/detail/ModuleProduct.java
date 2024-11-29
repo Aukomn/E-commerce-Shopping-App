@@ -2,17 +2,25 @@ package cn.walmart.app.detail;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.text.TextUtils;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestOptions;
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
 import com.youth.banner.Banner;
 
 import java.util.ArrayList;
@@ -30,6 +38,7 @@ import cn.walmart.app.detail.widget.VideoNumIndicator;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
 import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
 public class ModuleProduct {
 
@@ -49,8 +58,17 @@ public class ModuleProduct {
             Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
             banner.addBannerLifecycleObserver(activity);
             banner.setAdapter(new BannerMultipleTypesAdapter(activity, list));
-            if (list.get(0).type == 7) {
-                banner.setIndicator(new VideoNumIndicator(activity));
+            boolean hasVideo = false;
+            for (int i = 0; i < list.size(); i++) {
+                if (list.get(i).type == 7) {
+                    hasVideo = true;
+                    break;
+                }
+            }
+            if (hasVideo) {
+                VideoNumIndicator videoNumIndicator = new VideoNumIndicator(activity);
+                videoNumIndicator.setList(viewModel.bannerList.getValue());
+                banner.setIndicator(videoNumIndicator);
                 banner.setOnBannerListener((data, position) -> {
                     if (position != 0) {
                         ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
@@ -73,15 +91,16 @@ public class ModuleProduct {
             binding.tvGoodsUnit.setVisibility(it.unit == null ? View.GONE : View.VISIBLE);
             binding.groupSafe.setVisibility(it.returnPolicy != null ? View.VISIBLE : View.GONE);
             if (it.returnPolicy != null) {
-                if (it.returnPolicy == 0) {
-                    binding.tvGoodsSafeTips.setText("不支持7天无理由退货");
-                } else if (it.returnPolicy == 1) {
+                if (it.returnPolicy == 1) {
                     binding.tvGoodsSafeTips.setText("支持7天无理由退货");
+                } else if (it.returnPolicy == 0) {
+                    binding.tvGoodsSafeTips.setText("不支持7天无理由退货");
                 } else {
                     binding.groupSafe.setVisibility(View.GONE);
                 }
+            } else {
+                binding.groupSafe.setVisibility(View.GONE);
             }
-
         });
         viewModel.productVO.observe(activity, it -> {
             binding.tvGoodsLinePrice.setVisibility(View.VISIBLE);
@@ -171,25 +190,58 @@ public class ModuleProduct {
                 binding.tvGoodsNameFlag.setVisibility(View.GONE);
             }
         });
+
+        viewModel.goodsSerial.observe(activity, it -> {
+            if (it != null && !it.isEmpty()) {
+                for (MerchantProductBean.GoodsSerial goodsSerial : it) {
+                    if (goodsSerial.merchantProdMedia == null || TextUtils.isEmpty(goodsSerial.merchantProdMedia.pictureUrl)) {
+                        goodsSerial.merchantProdMedia = new MerchantProductBean.SerialMerchantProdMedia();
+                        goodsSerial.merchantProdMedia.pictureUrl = "https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg";
+                    }
+                }
+                MerchantProductBean.GoodsSerial goodsSerial = it.get(0);
+                binding.tvGoodsStandard.setText(String.format(Locale.getDefault(), "%s / %s", goodsSerial.mainAttrValueName, goodsSerial.secondaryAttrValueName));
+                binding.tvGoodsStandardSelect.setText(String.format(Locale.getDefault(), "%d款可选", it.size()));
+                binding.groupStandard.setVisibility(View.VISIBLE);
+                binding.recycler.setLayoutManager(new LinearLayoutManager(activity, LinearLayoutManager.HORIZONTAL, false));
+                binding.recycler.addItemDecoration(
+                        new VerticalDividerItemDecoration.Builder(activity)
+                                .color(Color.parseColor("#ffffffff"))
+                                .size(activity.getResources().getDimensionPixelSize(R.dimen.dp_8))
+                                .build()
+                );
+                binding.recycler.setAdapter(new BaseQuickAdapter<MerchantProductBean.GoodsSerial, BaseViewHolder>(R.layout.layout_standard_image_item, it) {
+                    @Override
+                    protected void convert(@NonNull BaseViewHolder baseViewHolder, MerchantProductBean.GoodsSerial s) {
+                        ImageView view = baseViewHolder.getView(R.id.iv_image);
+                        Glide.with(view)
+                                .load(s.merchantProdMedia.pictureUrl)
+                                .centerCrop()
+                                .apply(RequestOptions.bitmapTransform(new RoundedCorners((int) (4 * view.getResources().getDisplayMetrics().density))))
+                                .into(view);
+                    }
+                });
+            }
+        });
+
         binding.tvGoodsAddress.setText(ShareInfo.getInstance().getAddress());
         viewModel.goodsDelivery.observe(activity, it -> {
             if (it != null && it.getDeliveryday() != null) {
                 if (it.getDeliveryday() == 0) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 今天 %s - %s 送达，具体以您在结算页选择的配送时间而定",
-                            DateUtil.formatDate(new Date(System.currentTimeMillis() + 1000 * 60 * 30), DateUtil.DateFormatHm),
-                            DateUtil.formatDate(new Date(System.currentTimeMillis() + 1000 * 60 * 60), DateUtil.DateFormatHm)
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 今天 %s 送达，具体以您在结算页选择的配送时间而定",
+                            it.getDeliveryStartTime()
                     ));
                 } else if (it.getDeliveryday() == 1) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 明天 %s 送达，具体以您在结算页选择的配送时间而定", "9:00"));
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 明天 %s 送达，具体以您在结算页选择的配送时间而定", it.getDeliveryStartTime()));
                 } else if (it.getDeliveryday() == 2) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 后天 %s 送达，具体以您在结算页选择的配送时间而定", "9:00"));
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 后天 %s 送达，具体以您在结算页选择的配送时间而定", it.getDeliveryStartTime()));
                 } else {
                     binding.tvGoodsTimeTips.setText(
                             String.format(Locale.getDefault(),
                                     "预计最快 %s %s 送达，具体以您在结算页选择的配送时间而定",
                                     DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
                                             DateUtil.DateFormatMd),
-                                    "9:00"
+                                    it.getDeliveryStartTime()
                             )
                     );
                 }

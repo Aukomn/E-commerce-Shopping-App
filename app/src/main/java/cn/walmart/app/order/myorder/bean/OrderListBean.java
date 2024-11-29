@@ -2227,6 +2227,8 @@ public class OrderListBean {
         private String extField3;
         private String extField4;
         private String extField5;
+        private String extField7;
+        private String extField8;
         private String salesmanName;
         private String salesmanId;
         private String mobile;
@@ -3150,6 +3152,22 @@ public class OrderListBean {
 
         public void setExtField5(String extField5) {
             this.extField5 = extField5;
+        }
+
+        public String getExtField7() {
+            return extField7;
+        }
+
+        public void setExtField7(String extField7) {
+            this.extField7 = extField7;
+        }
+
+        public String getExtField8() {
+            return extField8;
+        }
+
+        public void setExtField8(String extField8) {
+            this.extField8 = extField8;
         }
 
         public String getSalesmanName() {

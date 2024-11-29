@@ -17,7 +17,7 @@ public class BaseScrollView extends ScrollView {
     private int mTouchSlop;
     private OnScrollListener onScrollListener;
     /**
-     * 主要是用在用户手指离开MyScrollView，MyScrollView还在继续滑动，我们用来保存Y的距离，然后做比较
+     * 主要是用在用户手指离开McrollView，ScrollView还在继续滑动，我们用来保存Y的距离，然后做比较
      */
     private int lastScrollY;
 

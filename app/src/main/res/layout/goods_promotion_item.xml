@@ -365,7 +365,7 @@
                 android:id="@+id/iv_add"
                 android:layout_width="19.5dp"
                 android:layout_height="19.5dp"
-                android:src="@mipmap/icon_add" />
+                android:src="@mipmap/icon_add_iv" />
 
             <cn.walmart.app.widget.business.BuyWidget
                 android:id="@+id/ly_buy_widget"

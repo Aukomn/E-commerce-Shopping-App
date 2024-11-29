@@ -17,7 +17,7 @@ public class PersonInfoBean {
     private Object identityCardName;
     private int identityVerifyStatus;
     private Object identityVerifyFailureNum;
-    private Object extField1;
+    private String extField1;
     private Object sexStr;
 
     public String getHeadPicUrl() {
@@ -116,11 +116,11 @@ public class PersonInfoBean {
         this.identityVerifyFailureNum = identityVerifyFailureNum;
     }
 
-    public Object getExtField1() {
+    public String getExtField1() {
         return extField1;
     }
 
-    public void setExtField1(Object extField1) {
+    public void setExtField1(String extField1) {
         this.extField1 = extField1;
     }
 

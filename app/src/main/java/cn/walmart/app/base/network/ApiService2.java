@@ -78,6 +78,8 @@ import cn.walmart.app.login.bean.WXLoginResultBean;
 import cn.walmart.app.mall.MallVO;
 import cn.walmart.app.messagecenter.bean.MessageListBean;
 import cn.walmart.app.messagecenter.bean.MessageNotifyBean;
+import cn.walmart.app.messagecenter.model.entity.MsgPage;
+import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
@@ -108,6 +110,7 @@ import cn.walmart.app.order.map.LogisticInfoDataBean;
 import cn.walmart.app.order.map.TransportDataBean;
 import cn.walmart.app.order.map.TransportTypeBean;
 import cn.walmart.app.order.myorder.bean.JdReturnTypeBean;
+import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.myorder.bean.OrderListEntity;
 import cn.walmart.app.order.myorder.bean.TipsColorBean;
@@ -256,6 +259,7 @@ import cn.walmart.app.service.shopdetails.bean.StorePayCouponBean;
 import cn.walmart.app.widget.tabBar.TabEntityBean;
 import io.reactivex.Observable;
 import okhttp3.RequestBody;
+import okhttp3.ResponseBody;
 import retrofit2.http.Body;
 import retrofit2.http.Field;
 import retrofit2.http.FieldMap;
@@ -269,6 +273,7 @@ import retrofit2.http.PartMap;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 import retrofit2.http.QueryMap;
+import retrofit2.http.QueryName;
 import retrofit2.http.Url;
 
 /**
@@ -2437,13 +2442,14 @@ public interface ApiService2 {
     //开票申请
     @POST("ouser-web/nuoNuo/requestBillingNew")
     Observable<LoginResult> requestBillingNew(@Body Map<String, Object> options);
+
     //开票申请
     @POST("oms-api/order/invoice/apply")
     Observable<LoginResult> requestBillingApplyNew(@Body Map<String, Object> options);
+
     //再次开票
     @POST("oms-api/order/invoice/reopen")
     Observable<LoginResult> requestInvoiceReopenNew(@Body Map<String, Object> options);
-
 
 
     //查看发票
@@ -2699,7 +2705,7 @@ public interface ApiService2 {
      * 获取购物车商品
      */
     @GET("/frontier-trade-web/frontapi/cart/product/count/get")
-    Observable<BaseReq<Map<String,Integer>>> getCartDetail(
+    Observable<BaseReq<Map<String, Integer>>> getCartDetail(
             @Query("businessType") int businessType,
             @Query("activityPlatform") int activityPlatform,
             @Query("positioner") String positioner,
@@ -2718,7 +2724,17 @@ public interface ApiService2 {
      */
     @GET("/search/frontapi/search/list")
     Observable<BaseReq<SearchEntity>> search(@QueryMap Map<String, Object> params);
-
+    @GET("/search/frontapi/search/list")
+    Observable<ResultCode<SearchEntity>> reviewSearch(
+            @Query("pageNum") int pageNum,
+            @Query("pageSize") int pageSize,
+            @Query("longitude") double longitude,
+            @Query("latitude") double latitude,
+            @Query("areaCode") String areaCode,
+            @Query("historyType") int historyType,
+            @Query("preview") int preview,
+            @Query("searchRequestType") int searchRequestType,
+            @Query("positioner") String positioner);
     @GET("ouser-web/admin/getEncryption")
     Observable<EncryptionBean> getEncryption();
 
@@ -2867,7 +2883,27 @@ public interface ApiService2 {
 
     //删除收货地址
     @POST("/crm-web/frontapi/myaddress/address/delete")
-    Observable<AddAddressFromBean> addressDelete(@Body Map<String, Object> options);
+    Observable<AddAddressFromBean> addressDelete(@Body Map<String, Object> options);    //删除收货地址
+
+    /**
+     * 根据当前登录用户校验验证码-注销时可用
+     *
+     * @param options scene
+     * @return
+     */
+    @POST("/ouser-web/frontapi/captchas/mobile/login/add")
+    Observable<ResultCode> unnulCode(@Body Map<String, Object> options);
+
+    /**
+     * 根据当前登录用户校验验证码-注销时可用
+     *
+     * @param options scene captchas
+     * @return
+     */
+    @Headers({"Content-Type:application/json;charset=UTF-8", "Accept:application/json"})
+
+    @POST("/ouser-web/frontapi/verifi/mobile/login/get")
+    Observable<ResultCode> unnulVerifiCode(@Body Map<String, Object> options);
 
     /**
      * 获取首页广告弹窗列表
@@ -2893,4 +2929,31 @@ public interface ApiService2 {
     @GET("hermes-web/frontapi/mycoupon/list")
     Observable<MyCouponItemBean> getMycouponList(@Query("page") int page, @Query("limit") int limit, @Query("couponScope") String couponScope);
 
+    /**
+     * 获取消息未读接口
+     */
+    @GET("/social-web/frontapi/mynewscenter/msg/summary/get")
+    Observable<BaseReq<List<UnreadMsg>>> getUnreadMsgList(@QueryName int status, @QueryName int reType);
+
+    /**
+     * 获取消息列表
+     */
+    @GET("/social-web/frontapi/mynewscenter/msg/info/list")
+    Observable<BaseReq<MsgPage>> getMsgPage(@QueryName int pageNo, @QueryName int pageSize,
+                                            @QueryName int messageType, @QueryName boolean isUpdate);
+
+    /**
+     * 全部消息已读-清除未读消息
+     */
+    @GET("/social-web/frontapi/mynewscenter/msg/status/update")
+    Observable<BaseReq<Object>> clearAllMsg();
+    //申请售后
+    @POST("/oms-api/frontapi/myreverseordercenter/order/return/add")
+    Observable<ResponseBody> postMyreverseordercenter(@Body MyreverseordercenterRequest request);
+
+
+
+    //订单详情
+    @POST("/oms-api/frontapi/myorderdetail/order/info/get")
+    Observable<ResponseBody> getmyorderdetailOrderCode(@Body Map<String, Object> options);
 }

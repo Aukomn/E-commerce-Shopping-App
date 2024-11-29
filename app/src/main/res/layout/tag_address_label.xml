@@ -16,5 +16,5 @@
         android:paddingBottom="1dp"
         android:text="公司"
         android:textColor="@color/color_0787f3"
-        android:textSize="13sp" />
+        android:textSize="9sp" />
 </LinearLayout>

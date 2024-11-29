@@ -58,14 +58,13 @@
                 android:text="已签收" />
 
             <TextView
-                android:visibility="gone"
                 android:id="@+id/tv_state_desc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="9.5dp"
                 android:textColor="#999999"
                 android:textSize="@dimen/sp_13"
-                android:text="【岳阳市】已签收，签收人：卡布达感谢使用申通快递，期待再次为您服务。"
+                android:text=""
                 tools:visibility="visible"/>
 
             <LinearLayout
@@ -88,6 +87,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textColor="#999999"
+                    android:layout_marginLeft="@dimen/dp_5"
                     android:textSize="@dimen/sp_13"
                     android:text="" />
                 <TextView

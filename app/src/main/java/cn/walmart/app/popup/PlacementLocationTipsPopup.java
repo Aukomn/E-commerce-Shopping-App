@@ -39,15 +39,6 @@ public class PlacementLocationTipsPopup extends BasePopupWindow {
         return createPopupById(R.layout.popup_location_tips);
     }
 
-    @Override
-    protected Animation onCreateShowAnimation() {
-        return SimpleAnimationUtils.getDefaultScaleAnimation(true);
-    }
-
-    @Override
-    protected Animation onCreateDismissAnimation() {
-        return SimpleAnimationUtils.getDefaultScaleAnimation(false);
-    }
 
     private void initView() {
         rv_store_info_list = findViewById(R.id.rv_store_info_list);

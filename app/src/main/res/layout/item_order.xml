@@ -33,6 +33,7 @@
         android:layout_height="wrap_content"
         android:layout_marginRight="@dimen/dp_80"
         app:layout_constraintLeft_toLeftOf="parent"
+        android:orientation="horizontal"
         android:layout_marginTop="@dimen/dp_8"
         app:layout_constraintTop_toBottomOf="@id/iv_delivery_type">
         <androidx.recyclerview.widget.RecyclerView
@@ -41,6 +42,13 @@
             android:layout_height="wrap_content"
             tools:itemCount="1"
             tools:listitem="@layout/item_order_image" />
+        <TextView
+            android:id="@+id/tv_ShopNameText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="15dp"
+            tools:text="维达 山茶花家庭装湿纸巾80片6包"
+            android:textColor="#111314"/>
 
     </LinearLayout>
 
@@ -86,7 +94,21 @@
         android:layout_height="wrap_content"
         app:barrierDirection="start"
         app:constraint_referenced_ids="tv_count,tv_price" />
-
+    <TextView
+        android:id="@+id/tv_yujiTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/order_yujisongda_bg"
+        android:layout_marginTop="@dimen/dp_8"
+        android:paddingTop="@dimen/dp_4"
+        android:paddingBottom="@dimen/dp_4"
+        android:visibility="gone"
+        android:textColor="@color/color_888E91"
+        android:textSize="13sp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        android:paddingLeft="6dp"
+        app:layout_constraintTop_toBottomOf="@id/ll_action"
+        tools:text="预计送达时间：2024-10-12" />
     <TextView
         android:id="@+id/tv_order_time"
         android:layout_width="wrap_content"
@@ -95,7 +117,7 @@
         android:textColor="@color/color_888E91"
         android:textSize="13sp"
         app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ll_action"
+        app:layout_constraintTop_toBottomOf="@id/tv_yujiTime"
         tools:text="下单时间：2024-10-12" />
 
     <androidx.cardview.widget.CardView
