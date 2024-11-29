@@ -198,7 +198,10 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                                 if (cl > rowList.size()){
                                     index = rowList.size();
                                 }
-                                bigList.add(rowList.get(index));
+                                if(rowList.size() > index){
+                                    bigList.add(rowList.get(index));
+                                }
+
                             }
                         }
                     }else{//均分
