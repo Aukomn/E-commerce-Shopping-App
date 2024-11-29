@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
@@ -34,6 +35,7 @@ import cn.walmart.app.detail.adapter.BannerMultipleTypesAdapter;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.detail.widget.ImageNumIndicator;
+import cn.walmart.app.detail.widget.StandardBottomSheet;
 import cn.walmart.app.detail.widget.VideoNumIndicator;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
@@ -51,6 +53,14 @@ public class ModuleProduct {
         this.activity = activity;
         this.viewModel = viewModel;
         initViewModel();
+        initListener();
+    }
+
+    private void initListener() {
+        binding.tvGoodsStandardSelect.setOnClickListener(v -> {
+            StandardBottomSheet bottomSheet = new StandardBottomSheet(viewModel);
+            bottomSheet.show(activity.getSupportFragmentManager(), "bottom_sheet");
+        });
     }
 
     public void initViewModel() {
@@ -132,7 +142,7 @@ public class ModuleProduct {
                         binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f8e360d_r3));
                         break;
                     case "3":
-                        binding.tvGoodsDeliveryType.setText("半日达");
+                        binding.tvGoodsDeliveryType.setText("准时达");
                         TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
                         binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f54b92a_r3));
                         break;
@@ -210,7 +220,7 @@ public class ModuleProduct {
                                 .size(activity.getResources().getDimensionPixelSize(R.dimen.dp_8))
                                 .build()
                 );
-                binding.recycler.setAdapter(new BaseQuickAdapter<MerchantProductBean.GoodsSerial, BaseViewHolder>(R.layout.layout_standard_image_item, it) {
+                binding.recycler.setAdapter(new BaseQuickAdapter<>(R.layout.layout_standard_image_item, it) {
                     @Override
                     protected void convert(@NonNull BaseViewHolder baseViewHolder, MerchantProductBean.GoodsSerial s) {
                         ImageView view = baseViewHolder.getView(R.id.iv_image);

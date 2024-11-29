@@ -279,27 +279,6 @@ public class LoginActivity extends HyperBaseActivity {
         }
     }
 
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    public void displayPrivacyAction(int event) {
-        switch (event) {
-            case 1001:
-                bumpProtocolPage(1001);
-                break;
-            case 1002:
-
-                break;
-            case 1003:
-
-                break;
-            case 1004:
-
-                break;
-            case 1005:
-
-                break;
-        }
-    }
-
     private Observable<Long> createSmsCodeDisposable() {
         return Observable.interval(0, 1, TimeUnit.SECONDS)
                 .take(60)

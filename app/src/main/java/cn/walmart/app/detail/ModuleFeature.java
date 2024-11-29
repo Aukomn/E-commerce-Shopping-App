@@ -6,6 +6,8 @@ import android.widget.LinearLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.Locale;
+
 import cn.walmart.app.databinding.ModuleFeatureBinding;
 
 public class ModuleFeature {
@@ -31,7 +33,11 @@ public class ModuleFeature {
             binding.groupGoodsFeature.setVisibility(View.VISIBLE);
             StringBuilder builder = new StringBuilder("<head><style>img{max-width: 100%; width:auto; height: auto;}</style></head>");
             for (String content : it) {
-                builder.append(content.replaceAll("<p>", "").replaceAll("</p>", ""));
+                if (!content.contains("<p>") && !content.contains("<img>") && (content.contains(".jpg") || content.contains(".png") || content.contains(".jpeg"))) {
+                    builder.append(String.format(Locale.getDefault(), "<img src='%s' />", content));
+                } else {
+                    builder.append(content.replaceAll("<p>", "").replaceAll("</p>", ""));
+                }
                 builder.append("<br/>");
             }
             WebView webView = new WebView(activity);

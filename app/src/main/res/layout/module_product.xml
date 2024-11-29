@@ -219,9 +219,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="12dp"
-            android:drawableEnd="@drawable/ic_goods_detail_arrow_gray_14"
             android:textColor="#5C6163"
             android:textSize="13sp"
+            app:drawableEndCompat="@drawable/ic_goods_detail_arrow_gray_14"
             app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_standard_tips"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_goneMarginStart="8dp" />
