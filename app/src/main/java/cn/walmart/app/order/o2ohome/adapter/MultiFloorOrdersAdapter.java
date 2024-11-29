@@ -63,17 +63,24 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
 
     @Override
     protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean item) {
-        //判断是否是多个商品，展示UI不同
+        /*//判断是否是多个商品，展示UI不同
         int hasNotSupportReturnPolicy = item.getHasNotSupportReturnPolicy();
-        String orderWeight = item.getOrderWeight();
+        String orderWeight = item.getOrderWeight();*/
         if(item.getMpListSplitOrder() != null && item.getMpListSplitOrder().size() > 0){
-            RecyclerView rv_order_goods_list = helper.getView(R.id.rv_order_goods_list);
-            OrderGoodsItemAdapter orderGoodsItemAdapter = new OrderGoodsItemAdapter(item.getMpListSplitOrder());
-            rv_order_goods_list.setAdapter(orderGoodsItemAdapter);
         } else {
+            List<WalmartCheckoutBean.SplitOrderInformation> mpListSplitOrder = new ArrayList<>();
             List<WalmartCheckoutBean.MpList> mpList = item.getMpList();
-            handlerGoodsInfo(helper, mpList, hasNotSupportReturnPolicy, orderWeight);
+            WalmartCheckoutBean.SplitOrderInformation splitOrderInformation = new WalmartCheckoutBean.SplitOrderInformation();
+            splitOrderInformation.mpList = mpList;
+            splitOrderInformation.hasNotSupportReturnPolicy = item.getHasNotSupportReturnPolicy();
+            splitOrderInformation.orderWeight = item.getOrderWeight();
+            splitOrderInformation.num = item.getNum();
+            mpListSplitOrder.add(splitOrderInformation);
+            item.setMpListSplitOrder(mpListSplitOrder);
         }
+        RecyclerView rv_order_goods_list = helper.getView(R.id.rv_order_goods_list);
+        OrderGoodsItemAdapter orderGoodsItemAdapter = new OrderGoodsItemAdapter(item.getMpListSplitOrder());
+        rv_order_goods_list.setAdapter(orderGoodsItemAdapter);
         //预计送达时间
         WalmartCheckoutBean.DeliveryInfo deliveryInfo = item.getDeliveryInfo();
         String deliverDesc = deliveryInfo.getDeliveryDesc();
@@ -159,7 +166,11 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     /**
      * 处理商品信息
      */
-    private void handlerGoodsInfo(BaseViewHolderExt helper,List<WalmartCheckoutBean.MpList> productList, int hasNotSupportReturnPolicy, String orderWeight) {
+    private void handlerGoodsInfo(BaseViewHolderExt helper,WalmartCheckoutBean.SplitOrderInformation item) {
+        List<WalmartCheckoutBean.MpList> productList = item.mpList;
+        int hasNotSupportReturnPolicy = item.hasNotSupportReturnPolicy;
+        String orderWeight = item.orderWeight;
+        int num = item.num;
         RelativeLayout rlMultiGoodsItem = helper.getView(R.id.rl_multi_goods_item);
         RelativeLayout rlOnceShopInfo = helper.getView(R.id.rl_once_shop_info);
         RoundedImageView ivMultiCover1 = helper.getView(R.id.iv_multi_cover_1);
@@ -176,7 +187,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         TextView tvGoodsMarketPrice = helper.getView(R.id.tv_goods_market_price);
         TextView tvGoodsCount = helper.getView(R.id.tv_goods_count);
         TextView tv_return_goods_type = helper.getView(R.id.tv_return_goods_type);
-        tv_multi_count.setText("共" + productList.size() + "件商品");
+        tv_multi_count.setText("共" + num + "件商品");
         if (productList != null && productList.size() > 1) {
             //多商品类表信息
             DataHolder.getInstance().setProductList(productList);
@@ -258,18 +269,18 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         void onItemRemark(WalmartCheckoutBean item, String remark);
     }
 
-    public class OrderGoodsItemAdapter extends BaseQuickAdapter<List<WalmartCheckoutBean.MpList>, BaseViewHolderExt> {
+    public class OrderGoodsItemAdapter extends BaseQuickAdapter<WalmartCheckoutBean.SplitOrderInformation, BaseViewHolderExt> {
 
         int interestsIndex = 1;
-        public OrderGoodsItemAdapter(@Nullable List<List<WalmartCheckoutBean.MpList>> data) {
+        public OrderGoodsItemAdapter(@Nullable List<WalmartCheckoutBean.SplitOrderInformation> data) {
             super(R.layout.order_goods_list_item, data);
         }
 
         @Override
-        protected void convert(@NonNull BaseViewHolderExt helper, List<WalmartCheckoutBean.MpList> item) {
+        protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.SplitOrderInformation item) {
             helper.setText(R.id.tv_order_num, "配送单"+interestsIndex);
             interestsIndex++;
-            handlerGoodsInfo(helper, item, 0, "");
+            handlerGoodsInfo(helper, item);
         }
 
     }
