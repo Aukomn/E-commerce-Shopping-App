@@ -739,7 +739,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    Log.d("=====result==","=="+result.data.itemList.size());
+//                    Log.d("=====result==","=="+result.data.itemList.size());
                     hideLoading();
                     if (result != null && result.code.equals("0")) {
                         if(result.data.itemList!=null&&result.data.itemList.size()>0){
@@ -752,8 +752,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }
                 }, throwable -> {
                     hideLoading();
+                    ShowDialogShopNull();
                     Log.e("=====resultgetMessage==","=="+throwable.getMessage());
-                    Timber.e(throwable, throwable.getMessage());
+//                    Timber.e(throwable, throwable.getMessage());
                 });
     }
     //门店信息
@@ -981,16 +982,36 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     checkbox_shopAll.setChecked(false);
                     tv_yixuanNum.setText("已选0件");
                 }
-                holder.getView(R.id.ll_itemOnclick).setOnClickListener(new View.OnClickListener() {
+
+                checkbox_shop.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
                         if(itemListDTOS.get(position2).isCheckBox){
-//                            isxuanzheShop--;
                             isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
                             checkbox_shop.setChecked(false);
                             itemListDTOS.get(position2).isCheckBox=false;
                         }else {
-//                            isxuanzheShop++;
+                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
+                            checkbox_shop.setChecked(true);
+                            itemListDTOS.get(position2).isCheckBox=true;
+                        }
+                        if(isxuanzheShop>0){
+                            checkbox_shopAll.setChecked(true);
+                            tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
+                        }else {
+                            checkbox_shopAll.setChecked(false);
+                            tv_yixuanNum.setText("已选0件");
+                        }
+                    }
+                });
+                holder.getView(R.id.ll_itemOnclick).setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        if(itemListDTOS.get(position2).isCheckBox){
+                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
+                            checkbox_shop.setChecked(false);
+                            itemListDTOS.get(position2).isCheckBox=false;
+                        }else {
                             isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
 
                             checkbox_shop.setChecked(true);

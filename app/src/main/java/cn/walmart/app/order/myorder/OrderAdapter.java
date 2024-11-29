@@ -57,10 +57,8 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             tv_yujiTime.setText("预计 "+item.expectArrivalEndTime+" 送达");
             if(item.orderStatus==1010){
                 tv_yujiTime.setVisibility(View.GONE);
-
             }else {
                 tv_yujiTime.setVisibility(View.VISIBLE);
-
             }
         }else {
             tv_yujiTime.setVisibility(View.GONE);
