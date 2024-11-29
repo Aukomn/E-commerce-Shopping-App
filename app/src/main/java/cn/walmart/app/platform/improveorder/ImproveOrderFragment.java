@@ -227,7 +227,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 });
                 break;
             case R.id.sort_saleNum:
-                filterView.showImproveSortView(new CategoryPopup.ImproveSortCallback() {
+                String text = sort_saleNum_name.getText().toString();
+                filterView.showImproveSortView(text, new CategoryPopup.ImproveSortCallback() {
                     @Override
                     public void callback(String name, String fieldType, int sortType) {
                         params.setField(fieldType);
