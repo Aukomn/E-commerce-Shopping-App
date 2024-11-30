@@ -73,6 +73,7 @@ import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
+import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
 import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
 import cn.walmart.app.order.o2ohome.model.MpListBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
@@ -326,12 +327,16 @@ public class PlatformHomeFragment extends BaseFragment {
                 mpListBean2.setStoreMpId("2411130000008963");
                 mpListBean2.setNum(1);
                 mpListBeans.add(mpListBean2);*/
-                MpListBean mpListBean3 = new MpListBean();
-                mpListBean3.setStoreMpId("2411130000008590");
-                mpListBean3.setNum(1);
-                mpListBeans.add(mpListBean3);
-                String userAddressId = "2411130000024320";
-                ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(mpListBeans, userAddressId));
+//                MpListBean mpListBean3 = new MpListBean();
+//                mpListBean3.setStoreMpId("2411130000008590");
+//                mpListBean3.setNum(1);
+//                mpListBeans.add(mpListBean3);
+//                String userAddressId = "2411130000024320";
+//                ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(mpListBeans, userAddressId));
+                //跳转到消息中心
+                AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+                    ((SupportFragment) getParentFragment()).start(new MsgCentreFragment());
+                });
                 break;
             /*case R.id.city_name:
             case R.id.city_name_style_A:

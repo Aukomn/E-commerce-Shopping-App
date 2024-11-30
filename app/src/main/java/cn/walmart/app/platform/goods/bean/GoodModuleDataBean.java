@@ -865,6 +865,9 @@ public class GoodModuleDataBean {
             this.deliveryType = deliveryType;
         }
 
+        public void setProductOperateType(String s) {
+        }
+
         public static class ScriptBean{
             private String scriptName;  // 角标名称
 
