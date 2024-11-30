@@ -42,6 +42,7 @@ import cn.walmart.app.platform.search.widget.FilterView;
 public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {
 
     private static final String EXTRA_TYPE = "EXTRA_TYPE";//11运费推荐，8满减+优惠
+    private static final String EXTRA_TITLE = "EXTRA_TITLE";//11运费推荐，8满减+优惠
     private static final String EXTRA_STORE_LIST = "EXTRA_STORE_LIST";//11必传
     private static final String EXTRA_FIRST_FRONT_CATE_IDS = "EXTRA_FIRST_FRONT_CATE_IDS";//11必传
     private static final String EXTRA_SECOND_FRONT_CATE_IDS = "EXTRA_SECOND_FRONT_CATE_IDS";//11必传
@@ -77,10 +78,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     /**
      * 运费凑单
      */
-    public static ImproveOrderFragment newInstanceDeliverFee(String firstCateIds, String thirdCateIds) {
+    public static ImproveOrderFragment newInstanceDeliverFee(String title, String firstCateIds, String thirdCateIds) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "11");
+        bundle.putString(EXTRA_TITLE, title);
         bundle.putString(EXTRA_STORE_LIST, "");
         bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, firstCateIds);
         bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
@@ -92,10 +94,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     /**
      * promotionType: 100 活动，200 券
      */
-    public static ImproveOrderFragment newInstancePromotion(String promotionId, String promotionType) {
+    public static ImproveOrderFragment newInstancePromotion(String title, String promotionId, String promotionType) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "8");
+        bundle.putString(EXTRA_TITLE, title);
         bundle.putString(EXTRA_PROMOTION_ID, promotionId);
         bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
         fragment.setArguments(bundle);
@@ -137,11 +140,16 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private Long addItemId;
     private String improveType;
     private String promotionType;
+    private String title;
 
     @Override
     public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         improveType = getArguments().getString(EXTRA_TYPE);
+        title = getArguments().getString(EXTRA_TITLE);
+        if (title == null || title.isEmpty()) {
+            title = "默认Title";
+        }
         switch (improveType) {
             case "11":
                 String storeList = getArguments().getString(EXTRA_STORE_LIST);
@@ -268,6 +276,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             detailsViewModel.addCart(ImproveOrderFragment.this, params);
         });
 
+        improve_desc.setText(title);
         switch (improveType) {
             case "11":
                 improve_type.setText("运费优惠");
