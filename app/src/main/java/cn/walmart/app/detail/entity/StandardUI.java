@@ -2,6 +2,7 @@ package cn.walmart.app.detail.entity;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -107,6 +108,21 @@ public class StandardUI {
                 .findFirst()
                 .get()
                 .setCheck(true);
+    }
+
+    public String showErrorToast(Standard standard) {
+        if (standard.getMainAttrValueId() == null) {
+            if (standard.isStockZero()) {
+                return String.format(Locale.getDefault(), "%s%s正在补货中", main.getTitle(), standard.getAttrValueName());
+            }
+        } else {
+            if (standard.isStockZero()) {
+                return String.format(Locale.getDefault(), "%s%s的%s正在补货中", main.getTitle(), getCheckItem4List(main).getAttrValueName(), standard.getAttrValueName());
+            } else if (!standard.isEnable()) {
+                return String.format(Locale.getDefault(), "%s%s没有%s规格", main.getTitle(), getCheckItem4List(main).getAttrValueName(), standard.getAttrValueName());
+            }
+        }
+        return null;
     }
 
     public void updateViewPrice() {
