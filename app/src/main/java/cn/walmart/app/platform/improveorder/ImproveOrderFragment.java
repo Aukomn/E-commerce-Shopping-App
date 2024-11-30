@@ -1,7 +1,9 @@
 package cn.walmart.app.platform.improveorder;
 
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -28,6 +30,7 @@ import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.FieldType;
 import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.dialog.BottomDialog;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
@@ -39,6 +42,7 @@ import cn.walmart.app.platform.search.widget.FilterView;
 public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {
 
     private static final String EXTRA_TYPE = "EXTRA_TYPE";//11运费推荐，8满减+优惠
+    private static final String EXTRA_TITLE = "EXTRA_TITLE";//11运费推荐，8满减+优惠
     private static final String EXTRA_STORE_LIST = "EXTRA_STORE_LIST";//11必传
     private static final String EXTRA_FIRST_FRONT_CATE_IDS = "EXTRA_FIRST_FRONT_CATE_IDS";//11必传
     private static final String EXTRA_SECOND_FRONT_CATE_IDS = "EXTRA_SECOND_FRONT_CATE_IDS";//11必传
@@ -49,29 +53,39 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     public static ImproveOrderFragment newInstanceTest() {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
-//        bundle.putString(EXTRA_TYPE, "11");
-//        bundle.putString(EXTRA_STORE_LIST, "");
-//        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
-//        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
-//        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
 
-        bundle.putString(EXTRA_TYPE, "8");
-        bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");//901018017900001 ,,,,,903021241112501,903002241112505,903002241112503
-        bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
-        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "");
+        // 运费凑单
+        bundle.putString(EXTRA_TYPE, "11");
+        bundle.putString(EXTRA_STORE_LIST, "");
+        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
         bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
         bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
+
+        // 活动凑单
+//        bundle.putString(EXTRA_TYPE, "8");
+//        bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");
+//        bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
+
+        // 券凑单
+//        bundle.putString(EXTRA_TYPE, "8");
+//        bundle.putString(EXTRA_PROMOTION_ID, "903002241128012");
+//        bundle.putString(EXTRA_PROMOTION_TYPE, "200"); //100 活动，200 商品券全场券
+
         fragment.setArguments(bundle);
         return fragment;
     }
 
-    public static ImproveOrderFragment newInstance(String storeList, String firstCateIds, String secondCateIds, String thirdCateIds) {
+    /**
+     * 运费凑单
+     */
+    public static ImproveOrderFragment newInstanceDeliverFee(String title, String firstCateIds, String thirdCateIds) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "11");
-        bundle.putString(EXTRA_STORE_LIST, storeList);
+        bundle.putString(EXTRA_TITLE, title);
+        bundle.putString(EXTRA_STORE_LIST, "");
         bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, firstCateIds);
-        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, secondCateIds);
+        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
         bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, thirdCateIds);
         fragment.setArguments(bundle);
         return fragment;
@@ -80,10 +94,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     /**
      * promotionType: 100 活动，200 券
      */
-    public static ImproveOrderFragment newInstance(String promotionId, String promotionType) {
+    public static ImproveOrderFragment newInstancePromotion(String title, String promotionId, String promotionType) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "8");
+        bundle.putString(EXTRA_TITLE, title);
         bundle.putString(EXTRA_PROMOTION_ID, promotionId);
         bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
         fragment.setArguments(bundle);
@@ -109,6 +124,12 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     FilterView filterView;
     @BindView(R.id.tv_cart_badge)
     TextView tv_cart_badge;
+    @BindView(R.id.noDataLayout)
+    RelativeLayout noDataLayout;
+    @BindView(R.id.improve_type)
+    TextView improve_type;
+    @BindView(R.id.improve_desc)
+    TextView improve_desc;
 
     private ImproveViewModel improveViewModel;
     private SearchViewModel searchViewModel;
@@ -117,15 +138,20 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private CategoryProductAdapter mAdapter = new CategoryProductAdapter(new ArrayList<>());
     private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
     private Long addItemId;
-    private int improveType;//11,8
+    private String improveType;
+    private String promotionType;
+    private String title;
 
     @Override
     public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-//        EventBus.getDefault().register(this);
-        improveType = Integer.parseInt(getArguments().getString(EXTRA_TYPE));
+        improveType = getArguments().getString(EXTRA_TYPE);
+        title = getArguments().getString(EXTRA_TITLE);
+        if (title == null || title.isEmpty()) {
+            title = "默认Title";
+        }
         switch (improveType) {
-            case 11:
+            case "11":
                 String storeList = getArguments().getString(EXTRA_STORE_LIST);
                 String frontCate1Ids = getArguments().getString(EXTRA_FIRST_FRONT_CATE_IDS);
                 String frontCate2Ids = getArguments().getString(EXTRA_SECOND_FRONT_CATE_IDS);
@@ -136,18 +162,12 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 params.setSecondFrontCateIds(frontCate2Ids);
                 params.setThirdFrontCateIds(frontCate3Ids);
                 break;
-            case 8:
+            case "8":
                 String promotionId = getArguments().getString(EXTRA_PROMOTION_ID);
-                String promotionType = getArguments().getString(EXTRA_PROMOTION_TYPE);
-                frontCate1Ids = getArguments().getString(EXTRA_FIRST_FRONT_CATE_IDS);
-                frontCate2Ids = getArguments().getString(EXTRA_SECOND_FRONT_CATE_IDS);
-                frontCate3Ids = getArguments().getString(EXTRA_THIRD_FRONT_CATE_IDS);
+                promotionType = getArguments().getString(EXTRA_PROMOTION_TYPE);
                 params.setSearchRequestType(8);
                 params.setPromotionId(promotionId);
                 params.setPromotionType(promotionType);
-                params.setFirstFrontCateIds(frontCate1Ids);
-                params.setSecondFrontCateIds(frontCate2Ids);
-                params.setThirdFrontCateIds(frontCate3Ids);
                 break;
         }
     }
@@ -162,15 +182,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     }
 
     @Override
-    public void onDestroy() {
-        super.onDestroy();
-//        EventBus.getDefault().unregister(this);
-    }
-
-    @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
-
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         recyclerView.setAdapter(mAdapter);
         refreshLayout.setEnableRefresh(false);
@@ -189,8 +202,9 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             if (hasMore) {
                 refreshLayout.setEnableLoadMore(true);
             } else {
-                // 无数据，展示空布局
-                // TODO noDataLayout.setVisibility(View.VISIBLE);
+                if (mAdapter.getData().isEmpty()) {
+                    noDataLayout.setVisibility(View.VISIBLE);
+                }
                 refreshLayout.setEnableLoadMore(false);
             }
         });
@@ -262,16 +276,51 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             detailsViewModel.addCart(ImproveOrderFragment.this, params);
         });
 
+        improve_desc.setText(title);
+        switch (improveType) {
+            case "11":
+                improve_type.setText("运费优惠");
+                break;
+            case "8":
+                switch (promotionType) {
+                    case "100":
+                        improve_type.setText("满减");
+                        break;
+                    case "200":
+                        improve_type.setText("优惠券");
+                        break;
+                }
+                break;
+        }
         resetAndGetImproveData();
         searchViewModel.getFilter(this);
         detailsViewModel.getCartCount(this);
     }
 
-    @OnClick({R.id.btn_back, R.id.goto_cart_layout, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})
+    @OnClick({R.id.btn_back, R.id.improve_detail_icon, R.id.goto_cart_layout, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.btn_back:
                 pop();
+                break;
+            case R.id.improve_detail_icon:
+                BottomDialog bottomDialog = new BottomDialog(getActivity()) {
+                    @NonNull
+                    @Override
+                    protected View createContentView() {
+                        View dialogView = LayoutInflater.from(getContext()).inflate(R.layout.dialog_improve_tip, null);
+                        TextView title = dialogView.findViewById(R.id.policy_title);
+                        TextView content = dialogView.findViewById(R.id.policy_content);
+                        dialogView.findViewById(R.id.policy_close).setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View v) {
+                                dismiss();
+                            }
+                        });
+                        return dialogView;
+                    }
+                };
+                bottomDialog.show();
                 break;
             case R.id.goto_cart_layout:
                 start(CartContainerFragment.newInstance());
@@ -336,6 +385,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
     private void resetAndGetImproveData() {
         mAdapter.setNewData(new ArrayList<>());
+        noDataLayout.setVisibility(View.GONE);
         improveViewModel.getImproveData(ImproveOrderFragment.this, params, true);
     }
 

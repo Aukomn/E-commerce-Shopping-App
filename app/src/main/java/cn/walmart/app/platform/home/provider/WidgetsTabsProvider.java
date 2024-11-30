@@ -558,7 +558,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             break;
                         case 1:
                         case 3:
-                            final List<PlatformPageMultiItem> multiItems = transformDataForProvider(tabs.get(i).getModules());
+//                            final List<PlatformPageMultiItem> multiItems = transformDataForProvider(tabs.get(i).getModules());
                             //if (multiItems != null) {
 //                            cmsTabHomeAdapter.setNewData(multiItems);
                             //}
@@ -722,9 +722,10 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 @Override
                 protected void convert(@NonNull BaseViewHolderExt helper, GoodModuleDataBean.ListObj item) {
                     boolean hasGoodsNameTag = false;
-                    int screenWidth = ScreenUtils.getScreenWidth(); //  减去左右两边边距
-                    int itemWidth = screenWidth / 2 ;
-                    LogUtils.d(TAG,"CardView itemWidth=="+itemWidth);
+                    int screenWidth = ScreenUtils.getScreenWidthNew();
+                    //  减去左右两边边距及itemDecepetion设置的间距
+                    int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
+                    LogUtils.d(TAG,"homepage CardView itemWidth=="+itemWidth);
                     try {
                         ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
                         Glide.with(mFragment).asBitmap().load(item.getPicUrl()).into(new SimpleTarget<Bitmap>() {
@@ -930,15 +931,15 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             recommendGoodsRV.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
             if (recommendGoodsRV.getItemDecorationCount() == 0) {
                 // 创建并添加ItemDecoration来设置间距
-                int spacing = DisplayUtil.dip2px(mContext,8);  // 间距大小，可根据实际需求调整
-                boolean includeEdge = true;  // 是否包含边缘间距，按需选择
-                recommendGoodsRV.addItemDecoration(new StaggeredGridSpacingItemDecoration(2, spacing, includeEdge));
+//                int spacing = DisplayUtil.dip2px(mContext,8);  // 间距大小，可根据实际需求调整
+//                boolean includeEdge = true;  // 是否包含边缘间距，按需选择
+//                recommendGoodsRV.addItemDecoration(new StaggeredGridSpacingItemDecoration(2, spacing, includeEdge));
 
-//                recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(mContext)
-//                        .horSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
-//                        .verSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
-//                        .showLastDivider(false)
-//                        .build());
+                recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(mContext)
+                        .horSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
+                        .verSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
+                        .showLastDivider(false)
+                        .build());
             }
             recommendGoodsRV.setAdapter(mGoodsAdapter);
         }
@@ -1012,7 +1013,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         float scaleHeight = ((float) newHeight) / height;
         // 取得想要缩放的matrix参数
         Matrix matrix = new Matrix();
-        matrix.postScale(scaleWidth, scaleHeight);
+        //  设置宽高同等比例拉伸或缩放
+        matrix.postScale(scaleWidth, scaleWidth);
+//        matrix.postScale(scaleWidth, scaleHeight);
         // 得到新的图片
         Bitmap newbm = Bitmap.createBitmap(bm, 0, 0, width, height, matrix, true);
         return newbm;

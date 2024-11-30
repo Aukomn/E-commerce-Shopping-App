@@ -33,12 +33,19 @@ import cn.walmart.app.platform.improveorder.PriceFilterAdapter;
 
 public class FilterView extends LinearLayout {
 
+    public String currentTab = "clear";
+
     public FilterView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
     }
 
     public void showPriceView(CategoryPopup.PriceSortCallback callback) {
         clear();
+        if (currentTab.equals("showPriceView")) {
+            currentTab = "clear";
+            return;
+        }
+        currentTab = "showPriceView";
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_price_sort, null);
         addView(view);
         RadioGroup mRadioGroup = findViewById(R.id.radioGroup);
@@ -75,6 +82,11 @@ public class FilterView extends LinearLayout {
 
     public void showFilterView(List<FilterEntity.DeliveryDTO> data, CategoryPopup.FilterCallback callback) {
         clear();
+        if (currentTab.equals("showFilterView")) {
+            currentTab = "clear";
+            return;
+        }
+        currentTab = "showFilterView";
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_filter, null);
         addView(view);
 
@@ -115,6 +127,11 @@ public class FilterView extends LinearLayout {
 
     public void showImprovePriceView(String currentLabel, CategoryPopup.ImprovePriceCallback callback) {
         clear();
+        if (currentTab.equals("showImprovePriceView")) {
+            currentTab = "clear";
+            return;
+        }
+        currentTab = "showImprovePriceView";
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_price_sort_improve, null);
         addView(view);
 
@@ -222,6 +239,11 @@ public class FilterView extends LinearLayout {
 
     public void showImproveSortView(String currentLabel, CategoryPopup.ImproveSortCallback callback) {
         clear();
+        if (currentTab.equals("showImproveSortView")) {
+            currentTab = "clear";
+            return;
+        }
+        currentTab = "showImproveSortView";
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_improve_sort, null);
         String textSale = getContext().getString(R.string.sale_num_from_high_to_low);
         String textPriceLowToHigh = getContext().getString(R.string.price_from_low_to_high);
@@ -272,6 +294,11 @@ public class FilterView extends LinearLayout {
 
     public void showImproveDeliverView(List<FilterEntity.DeliveryDTO> filterList, CategoryPopup.ImproveDeliverCallback callback) {
         clear();
+        if (currentTab.equals("showImproveDeliverView")) {
+            currentTab = "clear";
+            return;
+        }
+        currentTab = "showImproveDeliverView";
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_improve_deliver, null);
         addView(view);
 

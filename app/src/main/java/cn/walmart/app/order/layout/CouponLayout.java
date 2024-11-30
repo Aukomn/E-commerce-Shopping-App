@@ -65,12 +65,13 @@ public class CouponLayout extends LinearLayout {
      * 设置数据
      */
     @SuppressLint("SetTextI18n")
-    public void setData(CheckoutBean.AllCoupon allCoupon) {
-        if (allCoupon == null) {
+    public void setData(double discountAmount) {
+        if (discountAmount <= 0) {
             return;
         }
+        tvCouponsPrice.setText("-￥" + discountAmount);
 
-        if (!isSelectCoupon) {
+        /*if (!isSelectCoupon) {
             //未选择
             tvChoiceCoupons.setVisibility(GONE);
             tvCouponsPrice.setText(allCoupon.getAvailableQuantity() + "张可用");
@@ -153,7 +154,7 @@ public class CouponLayout extends LinearLayout {
             tvChoiceCoupons.setVisibility(VISIBLE);
         } else {
             tvChoiceCoupons.setVisibility(GONE);
-        }
+        }*/
     }
 
     /**

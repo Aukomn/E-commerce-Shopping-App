@@ -25,9 +25,9 @@ public class ModuleFeature {
 
     private void initViewModel() {
         viewModel.goodsFeature.observe(activity, it -> {
+            binding.webFeatureLayout.removeAllViews();
             if (it == null || it.isEmpty()) {
                 binding.groupGoodsFeature.setVisibility(View.GONE);
-                binding.webFeatureLayout.removeAllViews();
                 return;
             }
             binding.groupGoodsFeature.setVisibility(View.VISIBLE);

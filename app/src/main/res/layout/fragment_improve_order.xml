@@ -72,12 +72,13 @@
             android:id="@+id/improve_type"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="#FFFF0000"
+            android:background="@drawable/bg_tag"
             android:paddingLeft="5dp"
             android:paddingTop="2dp"
             android:paddingRight="5dp"
             android:paddingBottom="2dp"
-            android:text="运费优惠" />
+            android:text="优惠"
+            android:textColor="#FFFFFFFF" />
 
         <TextView
             android:id="@+id/improve_desc"
@@ -85,7 +86,8 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="2dp"
             android:maxLines="1"
-            android:text="满69元包邮" />
+            android:text="满69元包邮"
+            android:textColor="#FF111314" />
 
         <ImageView
             android:id="@+id/improve_detail_icon"
@@ -205,6 +207,8 @@
             android:layout_height="wrap_content"
             android:background="@color/white"
             android:orientation="vertical">
+
+            <include layout="@layout/include_list_no_data" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"

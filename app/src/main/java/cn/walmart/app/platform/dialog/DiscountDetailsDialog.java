@@ -21,6 +21,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.platform.cart.bean.NewCartBean;
+import cn.walmart.app.utils.MoneyTextUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.dialog.NewBaseDialog;
@@ -59,7 +60,7 @@ public class DiscountDetailsDialog extends NewBaseDialog {
         View view = LayoutInflater.from(mContext).inflate(R.layout.dialog_order_detail, parent, false);
         total_price_tv = view.findViewById(R.id.total_price_tv);
         if (cartSummaryBean != null) {
-            total_price_tv.setText("" + cartSummaryBean.getTotalAmount());
+            total_price_tv.setText("" + MoneyTextUtils.toMoney2(cartSummaryBean.getTotalAmount()));
 
         }
         //关闭
@@ -159,16 +160,16 @@ public class DiscountDetailsDialog extends NewBaseDialog {
             }
             try {
 //            if (!TextUtils.isEmpty(hermesBean.getSubOriginalAmount())) {
-                holder.setText(R.id.subOriginalAmount, "¥" + hermesBean.getSubOriginalAmount());
+                holder.setText(R.id.subOriginalAmount, "¥" + MoneyTextUtils.toMoney2(hermesBean.getSubOriginalAmount()));
 //            }
-                holder.setText(R.id.subCouponDiscountAmount, "- ¥" + hermesBean.getSubCouponDiscountAmount());
+                holder.setText(R.id.subCouponDiscountAmount, "- ¥" +MoneyTextUtils.toMoney2( hermesBean.getSubCouponDiscountAmount()));
 //            if (!TextUtils.isEmpty(hermesBean.getDeliveryName())) {
-                holder.setText(R.id.subHermesDiscountAmount, "- ¥" + hermesBean.getSubHermesDiscountAmount());
+                holder.setText(R.id.subHermesDiscountAmount, "- ¥" +MoneyTextUtils.toMoney2( hermesBean.getSubHermesDiscountAmount()));
 //            }
 
-                holder.setText(R.id.subFreight, "+ ¥" + hermesBean.getSubFreight());
-                holder.setText(R.id.subPackageFee, "+ ¥" + hermesBean.getSubPackageFee());
-                holder.setText(R.id.subOrderAmount, "¥" + hermesBean.getSubOrderAmount());
+                holder.setText(R.id.subFreight, "+ ¥" +MoneyTextUtils.toMoney2( hermesBean.getSubFreight()));
+                holder.setText(R.id.subPackageFee, "+ ¥" + MoneyTextUtils.toMoney2(hermesBean.getSubPackageFee()));
+                holder.setText(R.id.subOrderAmount, "¥" +MoneyTextUtils.toMoney2( hermesBean.getSubOrderAmount()));
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }

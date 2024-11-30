@@ -1,33 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="70dp"
+    android:layout_height="wrap_content"
     android:layout_marginLeft="@dimen/dp_12"
-    android:layout_marginRight="@dimen/dp_12"
-    android:gravity="center_vertical"
-    android:orientation="vertical">
+    android:layout_marginRight="@dimen/dp_12">
 
     <!-- 第一个水平LinearLayout -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
         android:orientation="vertical">
 
         <TextView
             android:id="@+id/tv_location_poi"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_12"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:text="位置标题"
-            android:textStyle="bold"
             android:textColor="#111314"
-            android:textSize="16sp" />
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tv_location_detail"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:layout_marginBottom="@dimen/dp_12"
+            android:ellipsize="end"
+            android:maxLines="2"
             android:text="位置地址"
             android:textColor="#5C6163"
             android:textSize="14sp" />

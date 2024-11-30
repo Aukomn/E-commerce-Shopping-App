@@ -90,42 +90,7 @@
             android:background="@color/white"
             android:orientation="vertical">
 
-            <RelativeLayout
-                android:id="@+id/noDataLayout"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerInParent="true"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="160dp"
-                        android:layout_height="160dp"
-                        android:src="@drawable/icon_no_data" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="搜索结果为空"
-                        android:textColor="#FF111314"
-                        android:textSize="18sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="换个词试试"
-                        android:textColor="#FF888E91"
-                        android:textSize="16sp" />
-
-
-                </LinearLayout>
-
-            </RelativeLayout>
+            <include layout="@layout/include_list_no_data" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"

@@ -13,7 +13,7 @@ import java.util.Locale;
  */
 
 public class DateUtil {
-     //2022-04-24 11:37:06
+    //2022-04-24 11:37:06
     //yyyy-MM-dd HH:mm:ss
     public static final String DateFormatYMdHms = "yyyy-MM-dd HH:mm:ss";
 
@@ -234,6 +234,15 @@ public class DateUtil {
         return String.format(Locale.getDefault(), "%02d:%02d:%02d", hour, minute, second);
     }
 
+
+    public static String hasFormatSeconds(int seconds) {
+        int second = (seconds % 3600) % 60;
+        int minute = (seconds % 3600) / 60;
+        int hour = seconds / 1000 / 60 / 60;
+
+        return String.format(Locale.getDefault(), "%02d:%02d:%02d", hour, minute, second);
+    }
+
     /**
      * 获取符合java的时间戳
      *
@@ -348,11 +357,30 @@ public class DateUtil {
     /**
      * 获取后几天的日期
      */
-    public static String getAfterTime(int day,String type){
+    public static String getAfterTime(int day, String type) {
         Calendar calendar = Calendar.getInstance();
         calendar.add(Calendar.DAY_OF_MONTH, day); // 当前日期后面的7天
         Date date = calendar.getTime();
-        return formatDate(date,type);
+        return formatDate(date, type);
+    }
+
+    public static boolean isToday(Calendar date) {
+        Calendar today = Calendar.getInstance();
+        return date.get(Calendar.YEAR) == today.get(Calendar.YEAR)
+                && date.get(Calendar.MONTH) == today.get(Calendar.MONTH)
+                && date.get(Calendar.DAY_OF_MONTH) == today.get(Calendar.DAY_OF_MONTH);
+    }
+
+    /**
+     * 是否是当天
+     *
+     * @param timestamp
+     * @return
+     */
+    public static boolean isToday(long timestamp) {
+        Calendar date = Calendar.getInstance();
+        date.setTimeInMillis(timestamp);
+        return isToday(date);
     }
 
 }

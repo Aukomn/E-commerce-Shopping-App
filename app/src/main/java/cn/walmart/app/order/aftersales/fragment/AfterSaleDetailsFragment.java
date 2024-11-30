@@ -6,6 +6,8 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -13,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.GsonUtils;
 import com.google.gson.Gson;
+import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.math.BigDecimal;
@@ -35,16 +38,20 @@ import io.reactivex.schedulers.Schedulers;
 import okhttp3.ResponseBody;
 import timber.log.Timber;
 
-//售后详情
+//售后详情tv_apply
 public class AfterSaleDetailsFragment extends BaseFragment {
     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList;
+    @BindView(R.id.iv_goback)
+    ImageView iv_goback;
     @BindView(R.id.recyclerview)
     RecyclerView recyclerview;
+
+    @BindView(R.id.tv_apply)
+    TextView tv_apply;
     AfterSaleDetailsAdapter afterSaleDetailsAdapter;
 
     @Override
     protected int getLayoutId() {
-        getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
         return R.layout.fragment_aftersaledetails;
     }
     public static final String EXTRA_ORDER_CODE = "orderCode";
@@ -55,7 +62,15 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         fragment.setArguments(bundle);
         return fragment;
     }
-
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_title_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_F3F5F6)
+                .init();
+    }
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         itemsDTOList = new ArrayList<>();
         recyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -64,12 +79,25 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         afterSaleDetailsAdapter.setNewData(itemsDTOList);
         View foot_aftersaledetails = LayoutInflater.from(getContext()).inflate(R.layout.foot_aftersaledetails, null);
         afterSaleDetailsAdapter.addFooterView(foot_aftersaledetails);
+        iv_goback.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                pop();
+            }
+        });
+        tv_apply.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                getMyorderdetailreturncancel();
+            }
+        });
         getmyorderdetailOrderCode();
     }
 
     @SuppressLint("CheckResult")
     public void getmyorderdetailOrderCode() {
-        FileWriteUtils.writeTxtToFile(getArguments().getString(EXTRA_ORDER_CODE));
+        showLoading();
+        Log.v("--->getMyorderdetailre","orderCode="+getArguments().getString(EXTRA_ORDER_CODE));
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getMyorderdetailreturnid(getArguments().getString(EXTRA_ORDER_CODE))
@@ -100,7 +128,45 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                     @Override
                     public void onComplete() {
+                      hideLoading();
+                    }
+                });
 
+    }
+
+    public void getMyorderdetailreturncancel(){
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getMyorderdetailreturncancel(getArguments().getString(EXTRA_ORDER_CODE))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(new Observer<ResponseBody>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
+
+                    }
+
+                    @Override
+                    public void onNext(ResponseBody responseBody) {
+                        try {
+                            String results=  responseBody.string();
+                            Log.v("--->returncancel","results="+results);
+                            FileWriteUtils.writeTxtToFile(results);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            Log.v("--->returncancel", "onNextException=" + e.getMessage());
+                        }
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        Log.v("--->returncancel", "onNextException=" + e.getMessage());
+                    }
+
+                    @Override
+                    public void onComplete() {
+                             hideLoading();
                     }
                 });
     }

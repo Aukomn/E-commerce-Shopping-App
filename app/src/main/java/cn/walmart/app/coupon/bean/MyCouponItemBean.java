@@ -63,10 +63,12 @@ public class MyCouponItemBean {
     public static class DataDTO {
         private String id;
         private String title;
-        private Object descZh;
+        private String descZh;
         private long hermesId;
         private String couponId;
         private int isInterestCard;//是否省钱卡：0否，1是
+
+        private String interestCardTag;//是否省钱卡标签
         private int couponScope;
         private int couponType;
         private int useLimit;
@@ -75,18 +77,25 @@ public class MyCouponItemBean {
         private int faceValue;
         private String startTime;
         private String endTime;
-        private Object unusableReasons;
+        private String unusableReasons;
         private String bindTime;
         private int couponUsageStatus;
         private List<Integer> batchReceiveMethodList;
         private int appCanUse;
         private int storeCanUse;
-        private Object storeList;
-        private Object deliveryTypeList;
-        private Object stackingCouponTypeList;
+        private List<StoreListBean> storeList;
+        private List<DeliveryTypeListBean> deliveryTypeList;
+        private int[] stackingCouponTypeList;
 
 
 
+        public String getInterestCardTag() {
+            return interestCardTag;
+        }
+
+        public void setInterestCardTag(String interestCardTag) {
+            this.interestCardTag = interestCardTag;
+        }
 
         public String getId() {
             return id;
@@ -104,11 +113,11 @@ public class MyCouponItemBean {
             this.title = title;
         }
 
-        public Object getDescZh() {
+        public String getDescZh() {
             return descZh;
         }
 
-        public void setDescZh(Object descZh) {
+        public void setDescZh(String descZh) {
             this.descZh = descZh;
         }
 
@@ -192,11 +201,11 @@ public class MyCouponItemBean {
             this.endTime = endTime;
         }
 
-        public Object getUnusableReasons() {
+        public String getUnusableReasons() {
             return unusableReasons;
         }
 
-        public void setUnusableReasons(Object unusableReasons) {
+        public void setUnusableReasons(String unusableReasons) {
             this.unusableReasons = unusableReasons;
         }
 
@@ -240,27 +249,27 @@ public class MyCouponItemBean {
             this.storeCanUse = storeCanUse;
         }
 
-        public Object getStoreList() {
+        public List<StoreListBean> getStoreList() {
             return storeList;
         }
 
-        public void setStoreList(Object storeList) {
+        public void setStoreList(List<StoreListBean> storeList) {
             this.storeList = storeList;
         }
 
-        public Object getDeliveryTypeList() {
+        public List<DeliveryTypeListBean> getDeliveryTypeList() {
             return deliveryTypeList;
         }
 
-        public void setDeliveryTypeList(Object deliveryTypeList) {
+        public void setDeliveryTypeList(List<DeliveryTypeListBean> deliveryTypeList) {
             this.deliveryTypeList = deliveryTypeList;
         }
 
-        public Object getStackingCouponTypeList() {
+        public int[] getStackingCouponTypeList() {
             return stackingCouponTypeList;
         }
 
-        public void setStackingCouponTypeList(Object stackingCouponTypeList) {
+        public void setStackingCouponTypeList(int[] stackingCouponTypeList) {
             this.stackingCouponTypeList = stackingCouponTypeList;
         }
 
@@ -270,6 +279,85 @@ public class MyCouponItemBean {
 
         public void setIsInterestCard(int isInterestCard) {
             this.isInterestCard = isInterestCard;
+        }
+
+        public static class StoreListBean {
+            private String address;
+            private String name;
+            private String storeNbr;
+
+
+            public String getAddress() {
+                return address;
+            }
+
+            public void setAddress(String address) {
+                this.address = address;
+            }
+
+            public String getName() {
+                return name;
+            }
+
+            public void setName(String name) {
+                this.name = name;
+            }
+
+            public String getStoreNbr() {
+                return storeNbr;
+            }
+
+            public void setStoreNbr(String storeNbr) {
+                this.storeNbr = storeNbr;
+            }
+        }
+
+        public static class DeliveryTypeListBean {
+            private String descZh;
+            private String endTime;
+            private int faceValue;
+            private String hermesId;
+            private String id;
+
+            public String getDescZh() {
+                return descZh;
+            }
+
+            public void setDescZh(String descZh) {
+                this.descZh = descZh;
+            }
+
+            public String getEndTime() {
+                return endTime;
+            }
+
+            public void setEndTime(String endTime) {
+                this.endTime = endTime;
+            }
+
+            public int getFaceValue() {
+                return faceValue;
+            }
+
+            public void setFaceValue(int faceValue) {
+                this.faceValue = faceValue;
+            }
+
+            public String getHermesId() {
+                return hermesId;
+            }
+
+            public void setHermesId(String hermesId) {
+                this.hermesId = hermesId;
+            }
+
+            public String getId() {
+                return id;
+            }
+
+            public void setId(String id) {
+                this.id = id;
+            }
         }
     }
 }

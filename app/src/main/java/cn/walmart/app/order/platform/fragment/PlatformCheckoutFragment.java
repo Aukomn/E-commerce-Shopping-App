@@ -444,7 +444,7 @@ public class PlatformCheckoutFragment extends CheckoutBaseFragment {
             fftlFreight.setVisibility(isCouponGoods ? View.GONE : View.VISIBLE);
 
             //优惠券
-            clCoupon.setData(checkoutBean.getAllCoupon());
+            //clCoupon.setData(checkoutBean.getAllCoupon());
 
             //发票信息
             ilInvoice.setInvoiceData(checkoutBean, mOrderType);

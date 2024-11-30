@@ -3,12 +3,17 @@ package cn.walmart.app.coupon.fragment;
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.blankj.utilcode.util.GsonUtils;
+import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
+import com.sobot.chat.api.apiUtils.GsonUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.json.JSONObject;
@@ -21,6 +26,7 @@ import cn.walmart.app.coupon.adapters.CouponListAdapter;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.utils.JsonHelper;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
@@ -31,6 +37,7 @@ import butterknife.BindView;
 import io.flutter.Log;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
+import me.yokeyword.fragmentation.SupportFragment;
 
 /**
  * @author : LiChao
@@ -84,10 +91,19 @@ public class MyCouponListFragment extends BaseFragment {
         couponType = getArguments().getString(EXTRA_COUPON_TYPE);
         rv_coupons_list.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
         rv_coupons_list.setHasFixedSize(false);
-        couponsItemAdapter = new CouponListAdapter(null,couponType);
+        couponsItemAdapter = new CouponListAdapter(null, couponType);
         couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_MY_COUPONS, "#FFF3F5F6"));
         couponsItemAdapter.setLoadMoreView(new YJGLoadMoreView());
         couponsItemAdapter.setEnableLoadMore(false);
+        couponsItemAdapter.setOnItemChildClickListener((baseQuickAdapter, view, i) -> {
+            if (view.getId() == R.id.tv_shiyong || view.getId() == R.id.tv_shiyong2) {
+                showToast("跳转到优惠券凑单页");
+            }
+        });
+        couponsItemAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
+            MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO)baseQuickAdapter.getData().get(i);
+            ((SupportFragment) getParentFragment()).start(MyCouponDetail2Fragment.getInstance(GsonUtils.toJson(canUseCouponList), couponType));
+        });
         couponsItemAdapter.setOnLoadMoreListener(() -> {
             getCouponListByType(false, true);
         }, rv_coupons_list);
@@ -139,9 +155,9 @@ public class MyCouponListFragment extends BaseFragment {
 
     private void setPageData(MyCouponItemBean resultBean, boolean isLoadMore) {
         mRefreshLy.finishRefresh();
-        if(mCurPageNum==1){
+        if (mCurPageNum == 1) {
             couponsItemAdapter.setNewData(resultBean.getData());
-        }else{
+        } else {
             couponsItemAdapter.addData(resultBean.getData());
         }
         checkNoMoreData(resultBean.getData().size());

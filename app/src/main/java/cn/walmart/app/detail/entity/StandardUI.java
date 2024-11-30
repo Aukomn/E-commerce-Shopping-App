@@ -1,0 +1,156 @@
+package cn.walmart.app.detail.entity;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
+
+public class StandardUI {
+
+    private List<MerchantProductBean.GoodsSerial> database;
+
+    public String mpId;
+    public String name;
+
+    public Double price;
+    public Double marketPrice;
+    public Double hermesPrice;
+
+    public StandardView main = new StandardView();
+    public StandardView secondary = new StandardView();
+
+    public void init(List<MerchantProductBean.GoodsSerial> database) {
+        this.database = database;
+        MerchantProductBean.GoodsSerial goodsSerial = this.database.get(0);
+        main.setTitle(goodsSerial.mainSaleAttrName);
+        secondary.setTitle(goodsSerial.secondarySaleAttrName);
+
+        price = goodsSerial.price;
+        marketPrice = goodsSerial.marketPrice;
+        hermesPrice = goodsSerial.hermesPrice;
+
+        main.setList(
+                this.database.stream()
+                        .filter(distinctByKey(MerchantProductBean.GoodsSerial::getMainAttrValueId))
+                        .map(it -> new Standard(it.mainAttrValueId, it.mainAttrValueName))
+                        .collect(Collectors.toList())
+        );
+        secondary.setList(
+                this.database.stream()
+                        .filter(distinctByKey(MerchantProductBean.GoodsSerial::getSecondaryAttrValueId))
+                        .map(it -> new Standard(it.mainAttrValueId, it.secondaryAttrValueId, it.secondaryAttrValueName))
+                        .collect(Collectors.toList())
+        );
+        updateMainView();
+        updateSecondaryView(main.getList().get(0));
+    }
+
+    public void updateMainView() {
+        main.getList().forEach(it -> {
+            it.setStockZero(
+                    database.stream()
+                            .filter(obj -> obj.getMainAttrValueId().equals(it.getAttrValueId()))
+                            .filter(obj -> obj.stockNum > 0)
+                            .count() == 0
+            );
+        });
+        main.getList().stream()
+                .filter(it -> !it.isStockZero())
+                .filter(Standard::isEnable)
+                .findFirst()
+                .get()
+                .setCheck(true);
+    }
+
+    public void setCheck(Standard standard) {
+        (standard.getMainAttrValueId() == null ? main : secondary).getList().stream()
+                .forEach(it -> {
+                    it.setCheck(false);
+                });
+        (standard.getMainAttrValueId() == null ? main : secondary)
+                .getList().stream()
+                .filter(it -> it.getAttrValueId().equals(standard.getAttrValueId()))
+                .findFirst()
+                .get()
+                .setCheck(true);
+        if (standard.getMainAttrValueId() == null) {
+            updateSecondaryView(standard);
+        }
+        updateViewPrice();
+    }
+
+    public void updateSecondaryView(Standard standard) {
+        secondary.getList().stream()
+                .map(it -> {
+                    it.setEnable(false);
+                    it.setCheck(false);
+                    return it;
+                })
+                .filter(it -> it.getMainAttrValueId().equals(standard.getAttrValueId()))
+                .map(it -> {
+                    it.setEnable(true);
+                    return it;
+                })
+                .forEach(it -> {
+                    List<MerchantProductBean.GoodsSerial> collect = database.stream()
+                            .filter(obj -> obj.getMainAttrValueId().equals(it.getMainAttrValueId()))
+                            .filter(obj -> obj.getSecondaryAttrValueId().equals(it.getAttrValueId()))
+                            .collect(Collectors.toList());
+                    if (collect.isEmpty()) it.setStockZero(true);
+                    else it.setStockZero(collect.get(0).stockNum == 0);
+                });
+        secondary.getList().stream()
+                .filter(it -> !it.isStockZero())
+                .filter(Standard::isEnable)
+                .findFirst()
+                .get()
+                .setCheck(true);
+    }
+
+    public void updateViewPrice() {
+        MerchantProductBean.GoodsSerial dataBaseCheckItem = getDataBaseCheckItem(
+                getCheckItem4List(main).getAttrValueId(),
+                getCheckItem4List(secondary).getAttrValueId()
+        );
+        price = dataBaseCheckItem.price;
+        marketPrice = dataBaseCheckItem.marketPrice;
+        hermesPrice = dataBaseCheckItem.hermesPrice;
+    }
+
+    public String getBindingImage() {
+        return getBindingImage(
+                getCheckItem4List(main).getAttrValueId(),
+                getCheckItem4List(secondary).getAttrValueId()
+        );
+    }
+
+    private String getBindingImage(String mainAttrValueId, String secondaryAttrValueId) {
+        return getDataBaseCheckItem(mainAttrValueId, secondaryAttrValueId).merchantProdMedia.pictureUrl;
+    }
+
+    public String getStandardBuild() {
+        return getCheckItem4List(main).getAttrValueName() + " / " + getCheckItem4List(secondary).getAttrValueName();
+    }
+
+    private Standard getCheckItem4List(StandardView view) {
+        return view.getList().stream()
+                .filter(Standard::isCheck)
+                .collect(Collectors.toList())
+                .get(0);
+    }
+
+    private MerchantProductBean.GoodsSerial getDataBaseCheckItem(String mainAttrValueId, String secondaryAttrValueId) {
+        return database.stream()
+                .filter(it -> it.getMainAttrValueId().equals(mainAttrValueId))
+                .filter(it -> it.getSecondaryAttrValueId().equals(secondaryAttrValueId))
+                .findFirst().get();
+    }
+
+    public static <T> java.util.function.Predicate<T> distinctByKey(java.util.function.Function<? super T, ?> keyExtractor) {
+        Map<Object, Boolean> seen = new HashMap<>();
+        return t -> seen.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
+    }
+
+}

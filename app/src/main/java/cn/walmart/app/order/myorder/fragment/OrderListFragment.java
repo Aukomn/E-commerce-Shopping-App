@@ -228,7 +228,7 @@ public class OrderListFragment extends BaseFragment {
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情
             String orderId = mAdapter.getItem(i).orderCode;
-//            start(NormalOrderDetailFragment.getInstance(orderId));
+         //  start(AfterSaleDetailsFragment.getInstance(orderId));
             ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
 
         });
@@ -255,8 +255,10 @@ public class OrderListFragment extends BaseFragment {
 
             @Override
             public void onCommon(OrderListEntity item, int position) {
-                String orderId = item.orderCode;
-                ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, ""));
+//                String orderId = item.orderCode;
+                String orderId = mAdapter.getItem(position).orderCode;
+
+                ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, item.storeId+""));
 
             }
 
@@ -795,7 +797,7 @@ public class OrderListFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     hideLoading();
-                    orderListShow(result,isPayOrcancle);
+                    orderListShow(orderCode,result,isPayOrcancle);
 
                 }, throwable -> {
                     hideLoading();
@@ -807,7 +809,7 @@ public class OrderListFragment extends BaseFragment {
     private PopupWindow popupWindowOrder;
 
     //拆单支付Ot 取消订单
-    private void orderListShow( OrderListBean.Data result, boolean isPayOrcancle){
+    private void orderListShow( String orderCode,OrderListBean.Data result, boolean isPayOrcancle){
         if(popupWindowOrder!=null){
             if(popupWindowOrder.isShowing()){
                 return;
@@ -869,17 +871,17 @@ public class OrderListFragment extends BaseFragment {
                 for (int i=0;i<result.getOrders().get(position).getItems().size();i++){
                     num=num+result.getOrders().get(position).getItems().get(i).getProductItemNum();
                 }
-                for (int i=0;i<result.getOrders().size()-1;i++){
-                    if( result.getOrders().get(i).getExtField1().equals(result.getOrders().get(position).getExtField1())){
-                        if(position==0){
-                            iv_delivery_type.setVisibility(View.VISIBLE);
-                        }else {
-                            iv_delivery_type.setVisibility(View.GONE);
-                        }
-                    }else {
-                        iv_delivery_type.setVisibility(View.VISIBLE);
-                    }
-                }
+                iv_delivery_type.setVisibility(View.VISIBLE);
+//                for (int i=0;i<result.getOrders().size()-1;i++){
+//                    if( result.getOrders().get(i).getExtField1().equals(result.getOrders().get(position).getExtField1())){
+////                        if(position==0){
+////                            iv_delivery_type.setVisibility(View.VISIBLE);
+////                        }else {
+////                            iv_delivery_type.setVisibility(View.GONE);
+////                        }
+//                    }else {
+//                    }
+//                }
                 tv_count.setText("共"+num+"件");
                 SpannableString span6 = StringUtil.changTVsize("￥" + result.getPaymentAmount(), 0.7f);
                 tv_price.setText(span6);
@@ -936,7 +938,7 @@ public class OrderListFragment extends BaseFragment {
             public void onClick(View view) {
                 popupWindowOrder.dismiss();
                 if(isPayOrcancle){
-                    showPaymentPopup(result.getParentOrderCode(), result.getPaymentAmount(), true);
+                    showPaymentPopup(orderCode, result.getPaymentAmount(), true);
                 }else {
                     getCancelReason(result.getOrderCode());
                 }

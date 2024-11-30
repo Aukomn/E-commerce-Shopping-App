@@ -49,11 +49,14 @@
     <dimen name="dp_86">86dp</dimen>
     <dimen name="dp_88">88dp</dimen>
     <dimen name="dp_100">100dp</dimen>
+    <dimen name="dp_102">102dp</dimen>
+    <dimen name="dp_127">127dp</dimen>
     <dimen name="dp_136">136dp</dimen>
     <dimen name="dp_200">200dp</dimen>
     <dimen name="dp_250">250dp</dimen>
     <dimen name="dp_300">300dp</dimen>
     <dimen name="dp_350">350dp</dimen>
+    <dimen name="dp_730">730dp</dimen>
 
     <dimen name="sp_8">8sp</dimen>
     <dimen name="sp_9">9sp</dimen>

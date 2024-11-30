@@ -1,7 +1,12 @@
 package cn.walmart.app.platform.home.selectcity.utils;
 
 import android.content.Context;
+import android.graphics.Rect;
+import android.os.Build;
 import android.view.WindowManager;
+import android.view.WindowMetrics;
+
+import cn.walmart.app.utils.LogUtils;
 
 /**
  * Created by fySpring
@@ -21,10 +26,28 @@ public class ScreenUtils {
         return wm.getDefaultDisplay().getWidth();
     }
 
+    public static int getScreenWidthNew() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowManager windowManager = (WindowManager) sContext.getSystemService(Context.WINDOW_SERVICE);
+            WindowMetrics windowMetrics = windowManager.getCurrentWindowMetrics();
+            Rect bounds = windowMetrics.getBounds();
+            int width = bounds.width();
+            int height = bounds.height();
+            LogUtils.d("ScreenSize", "屏幕宽度: " + width + ", 屏幕高度: " + height);
+            return width;
+        } else {
+            WindowManager wm = (WindowManager) sContext.getSystemService(Context.WINDOW_SERVICE);
+            return wm.getDefaultDisplay().getWidth();
+        }
+//        WindowManager wm = (WindowManager) sContext.getSystemService(Context.WINDOW_SERVICE);
+//        return wm.getDefaultDisplay().getWidth();
+    }
+
     public static int getScreenHeight() {
         WindowManager wm = (WindowManager) sContext.getSystemService(Context.WINDOW_SERVICE);
         return wm.getDefaultDisplay().getHeight();
     }
+
 
     /**
      * 获取状态栏高度

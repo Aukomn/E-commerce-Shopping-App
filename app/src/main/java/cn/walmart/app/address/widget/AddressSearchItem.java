@@ -2,6 +2,8 @@ package cn.walmart.app.address.widget;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.text.Html;
+import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.RelativeLayout;
@@ -52,10 +54,14 @@ public class AddressSearchItem extends RelativeLayout {
         mDivider = findViewById(R.id.divider);
     }
 
-    public void setPoiInfo(PoiInfo poiInfo) {
+    public void setPoiInfo(String searchKey, PoiInfo poiInfo) {
         if (mPoiInfo != poiInfo) {
             mPoiInfo = poiInfo;
-            mNameTextView.setText(mPoiInfo.poiItem.getTitle());
+            String poiItemTitle = mPoiInfo.poiItem.getTitle();
+            if (!TextUtils.isEmpty(searchKey)) {
+                poiItemTitle = poiItemTitle.replace(searchKey, "<font color='#0787F3'>" + searchKey + "</font>");
+            }
+            mNameTextView.setText(Html.fromHtml(poiItemTitle));
             mAddressTextView.setText(mPoiInfo.poiItem.getSnippet());
             mDistanceTextView.setText(mPoiInfo.distance);
 

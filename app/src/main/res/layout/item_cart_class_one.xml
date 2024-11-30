@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cart_root_rl"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="match_parent">
 
     <RelativeLayout
         android:id="@+id/bottom_view"
@@ -114,16 +114,17 @@
             android:layout_alignBaseline="@+id/pay_detail"
             android:layout_marginRight="@dimen/dp_8"
             android:layout_toLeftOf="@+id/pay_detail"
-            android:text="已减¥0"
+            android:text="已减¥0.00"
             android:textColor="@color/main_tv_color"
             android:textSize="11sp"
             android:visibility="visible" />
     </RelativeLayout>
 
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:fillViewport="true"
         android:layout_above="@id/bottom_view"
         android:layout_alignParentTop="true"
         android:layout_marginBottom="1dp">
@@ -131,11 +132,14 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:descendantFocusability="blocksDescendants"
+
             android:orientation="vertical">
 
             <cn.walmart.app.widget.recyclerView.NoRecyclerView
                 android:id="@+id/rv_list_one"
                 android:layout_width="match_parent"
+
                 android:layout_height="wrap_content"
                 android:overScrollMode="never"
                 android:scrollbars="none"
@@ -224,5 +228,5 @@
                     android:src="@mipmap/icon_cart_no_more_right" />
             </LinearLayout>
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 </RelativeLayout>
