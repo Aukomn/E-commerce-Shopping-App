@@ -2106,11 +2106,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         String od = paymentMessageJSON.getString("mweb_url");
                         String respReserved = paymentMessageJSON.getString("respReserved");
                         if (AppUtil.isUnionPayInstalled(getContext())) {
-                            //webView.loadUrl(od);
                             checkoutYSFOrderPay(respReserved);
                         } else {
-                            showToast("请先安装云闪付APP");
-                            //start(H5WebPaymentFragment.getInstance(od));
+                            showToast("未安装云闪付APP");
+                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean));
                         }
                     } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
                         JSONObject jsonObject = JSONObject.parseObject(result);

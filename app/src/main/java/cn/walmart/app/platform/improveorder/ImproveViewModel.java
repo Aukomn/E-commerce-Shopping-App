@@ -28,6 +28,7 @@ import timber.log.Timber;
 public class ImproveViewModel extends BaseViewModel {
 
     public final MutableLiveData<List<CategoryProductEntity>> improveItemList = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> loadDataHasMore = new MutableLiveData<>();
 
     public void getImproveData(BaseFragment context, CategoryProductReq params, boolean isLoading) {
         if (isLoading) {
@@ -41,17 +42,28 @@ public class ImproveViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     if (result.isSuccess()) {
+                        if (result.getData().totalCount != null && result.getData().totalCount != 0) {
+                            // totalCount计算
+                            int showCount = params.getPageNum() * params.getPageSize();
+                            if (showCount >= result.getData().totalCount) {
+                                result.getData().hasMore = false;
+                            } else {
+                                result.getData().hasMore = true;
+                            }
+                        }
+                        boolean hasMore = result.getData().hasMore;
                         if (!ObjectUtils.isEmpty(result.getData().productList)) {
-                            refreshProductsPrice(context, params, result.getData().productList, isLoading);
+                            refreshProductsPrice(context, params, result.getData().productList, isLoading, hasMore);
                             return;
+                        }
+                        if (isLoading) {
+                            hideLoading();
                         }
                         if (params.getPageNum() == 1) {
                             ToastUtil.alertCenter(context.requireContext(), "没搜到相关数据");
                         }
                         improveItemList.setValue(new ArrayList<>());
-                        if (isLoading) {
-                            hideLoading();
-                        }
+                        loadDataHasMore.setValue(hasMore);
                     }
 
                 }, throwable -> {
@@ -63,7 +75,7 @@ public class ImproveViewModel extends BaseViewModel {
                 });
     }
 
-    private void refreshProductsPrice(BaseFragment context, CategoryProductReq params, List<CategoryProductEntity> list, boolean isLoading) {
+    private void refreshProductsPrice(BaseFragment context, CategoryProductReq params, List<CategoryProductEntity> list, boolean isLoading, boolean hasMore) {
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner())
@@ -87,9 +99,11 @@ public class ImproveViewModel extends BaseViewModel {
                             }
                         }
                         improveItemList.setValue(list);
+                        loadDataHasMore.setValue(hasMore);
                         return;
                     }
-                    improveItemList.setValue(list);
+                    ToastUtil.alertCenter(context.requireContext(), "刷新价格失败！");
+                    params.lastPage();
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     if (isLoading) {

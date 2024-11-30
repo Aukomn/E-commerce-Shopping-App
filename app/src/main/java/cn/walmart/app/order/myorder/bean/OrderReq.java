@@ -1,5 +1,6 @@
 package cn.walmart.app.order.myorder.bean;
 
+import android.text.TextUtils;
 import android.util.ArrayMap;
 
 import java.util.Map;
@@ -35,7 +36,9 @@ public class OrderReq {
         params.put("currentPage", currentPage);
         params.put("flag", flag);
         params.put("leaf", 4);
-        params.put("orderStatus", orderStatus);
+        if(!TextUtils.isEmpty(orderStatus)){
+            params.put("orderStatus", orderStatus);
+        }
         params.put("excludeOrderSourceList", excludeOrderSourceList);
         return params;
     }

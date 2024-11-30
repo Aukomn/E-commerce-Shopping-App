@@ -159,6 +159,9 @@ public class CategoryProductReq {
         params.put("preview", 1);
         if (field != null) {
             params.put("field", field);
+        } else {
+            params.put("field", FieldType.SALE_NUM);
+            params.put("sortBy", SortType.ASC);
         }
         if (sortBy != null) {
             params.put("sortBy", sortBy);

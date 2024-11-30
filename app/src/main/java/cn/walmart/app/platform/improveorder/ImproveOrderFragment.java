@@ -49,9 +49,16 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     public static ImproveOrderFragment newInstanceTest() {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
-        bundle.putString(EXTRA_TYPE, "11");
-        bundle.putString(EXTRA_STORE_LIST, "");
-        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
+//        bundle.putString(EXTRA_TYPE, "11");
+//        bundle.putString(EXTRA_STORE_LIST, "");
+//        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
+//        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
+//        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
+
+        bundle.putString(EXTRA_TYPE, "8");
+        bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");//901018017900001 ,,,,,903021241112501,903002241112505,903002241112503
+        bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
+        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "");
         bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
         bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
         fragment.setArguments(bundle);
@@ -132,9 +139,15 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             case 8:
                 String promotionId = getArguments().getString(EXTRA_PROMOTION_ID);
                 String promotionType = getArguments().getString(EXTRA_PROMOTION_TYPE);
+                frontCate1Ids = getArguments().getString(EXTRA_FIRST_FRONT_CATE_IDS);
+                frontCate2Ids = getArguments().getString(EXTRA_SECOND_FRONT_CATE_IDS);
+                frontCate3Ids = getArguments().getString(EXTRA_THIRD_FRONT_CATE_IDS);
                 params.setSearchRequestType(8);
                 params.setPromotionId(promotionId);
                 params.setPromotionType(promotionType);
+                params.setFirstFrontCateIds(frontCate1Ids);
+                params.setSecondFrontCateIds(frontCate2Ids);
+                params.setThirdFrontCateIds(frontCate3Ids);
                 break;
         }
     }
@@ -171,6 +184,15 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 mAdapter.addData(data);
             }
             searchViewModel.refreshCartItemsTagCount(this, mAdapter.getData());
+        });
+        improveViewModel.loadDataHasMore.observe(getViewLifecycleOwner(), hasMore -> {
+            if (hasMore) {
+                refreshLayout.setEnableLoadMore(true);
+            } else {
+                // 无数据，展示空布局
+                // TODO noDataLayout.setVisibility(View.VISIBLE);
+                refreshLayout.setEnableLoadMore(false);
+            }
         });
 
         searchViewModel = new ViewModelProvider(this).get(SearchViewModel.class);
@@ -240,7 +262,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             detailsViewModel.addCart(ImproveOrderFragment.this, params);
         });
 
-        getData();
+        resetAndGetImproveData();
         searchViewModel.getFilter(this);
         detailsViewModel.getCartCount(this);
     }
@@ -272,7 +294,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     } else {
                         filter_deliverType_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
                     }
-                    getData();
+                    resetAndGetImproveData();
                 });
                 break;
             case R.id.sort_saleNum:
@@ -288,7 +310,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     } else {
                         sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
                     }
-                    getData();
+                    resetAndGetImproveData();
                 });
                 break;
             case R.id.filter_price:
@@ -306,13 +328,14 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     } else {
                         filter_price_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
                     }
-                    getData();
+                    resetAndGetImproveData();
                 });
                 break;
         }
     }
 
-    private void getData() {
+    private void resetAndGetImproveData() {
+        mAdapter.setNewData(new ArrayList<>());
         improveViewModel.getImproveData(ImproveOrderFragment.this, params, true);
     }
 

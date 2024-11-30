@@ -256,7 +256,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 } else {
                     params.setDeliveryCode(0);
                 }
-                setSearchMode();
+                resetDataAndMode();
                 params.firstPage();
                 search(true);
                 refreshTabStatus();
@@ -275,7 +275,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     params.setField(FieldType.SALE_NUM);
                 }
 //                params.setSortType(15);
-                setSearchMode();
+                resetDataAndMode();
                 params.firstPage();
                 search(true);
                 refreshTabStatus();
@@ -291,7 +291,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     if (low != 0 || high != 0) {
                         params.setPriceRange(low + "," + high);
                     }
-                    setSearchMode();
+                    resetDataAndMode();
                     params.firstPage();
                     params.setSortBy(type);
                     params.setField(FieldType.PRICE);
@@ -310,7 +310,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                             filterList.get(i).isSelected = false;
                         }
                     }
-                    setSearchMode();
+                    resetDataAndMode();
                     params.firstPage();
                     if (position == -1) {// reset按钮
                         params.setDeliveryCode(0);
@@ -473,8 +473,10 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         detailsViewModel.getCartCount(this);
         viewModel.getFilter(SearchAllFragment.this);
 
-        viewModel.searchDataCompleted.observe(getViewLifecycleOwner(), isCompleted -> {
-            if (isCompleted) {
+        viewModel.searchDataHasMore.observe(getViewLifecycleOwner(), hasMore -> {
+            if (hasMore) {
+                refreshLayout.setEnableLoadMore(true);
+            } else {
                 if (mAdapter.getData().isEmpty()) {
                     // 无数据，不做推荐
                     noDataLayout.setVisibility(View.VISIBLE);
@@ -487,8 +489,10 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 }
             }
         });
-        viewModel.recommendDataCompleted.observe(getViewLifecycleOwner(), isCompleted -> {
-            if (isCompleted) {
+        viewModel.recommendDataHasMore.observe(getViewLifecycleOwner(), hasMore -> {
+            if (hasMore) {
+                refreshLayout.setEnableLoadMore(true);
+            } else {
                 refreshLayout.setEnableLoadMore(false);
             }
         });
@@ -875,19 +879,12 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         }
     }
 
-    /**
-     * 下拉刷新
-     */
-//    @Override
-//    public void onRefresh(@NonNull @NotNull RefreshLayout refreshLayout) {
-//        setSearchMode();
-//        params.firstPage();
-//        search(false);
-//        refreshLayout.finishRefresh();
-//    }
-    private void setSearchMode() {
+    private void resetDataAndMode() {
         searchMode = true;
+        mAdapter.setNewData(new ArrayList<>());
+        viewModel.searchData.setValue(new ArrayList<>());
         viewModel.recommendedData.setValue(new ArrayList<>());
+        noDataLayout.setVisibility(View.GONE);
     }
 
     private void setRecommendMode() {
