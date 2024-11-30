@@ -485,11 +485,15 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     // 开始推荐
                     getRecommendedData();
                 }
+            } else {
+                refreshLayout.setEnableLoadMore(true);
             }
         });
         viewModel.recommendDataCompleted.observe(getViewLifecycleOwner(), isCompleted -> {
             if (isCompleted) {
                 refreshLayout.setEnableLoadMore(false);
+            } else {
+                refreshLayout.setEnableLoadMore(true);
             }
         });
 

@@ -172,6 +172,15 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             }
             searchViewModel.refreshCartItemsTagCount(this, mAdapter.getData());
         });
+        improveViewModel.loadDataCompleted.observe(getViewLifecycleOwner(), completed -> {
+            if (completed) {
+                // 无数据，不做推荐
+                // TODO noDataLayout.setVisibility(View.VISIBLE);
+                refreshLayout.setEnableLoadMore(false);
+            } else {
+                refreshLayout.setEnableLoadMore(true);
+            }
+        });
 
         searchViewModel = new ViewModelProvider(this).get(SearchViewModel.class);
         searchViewModel.filterData.observe(getViewLifecycleOwner(), data -> {
