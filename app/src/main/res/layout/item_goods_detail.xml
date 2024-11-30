@@ -36,17 +36,18 @@
                     android:id="@+id/tv_manjian"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
                     android:layout_marginLeft="8dp"
-                    android:layout_marginTop="@dimen/dp_4"
                     android:background="@drawable/shape_3dp_manjian"
                     android:paddingHorizontal="@dimen/dp_4"
                     android:text="满减"
+android:layout_centerVertical="true"
+                    android:gravity="center"
                     android:textColor="#FFED220B"
                     android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/tips"
+                    android:gravity="center"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
