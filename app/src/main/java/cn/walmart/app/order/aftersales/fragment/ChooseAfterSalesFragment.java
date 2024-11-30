@@ -28,6 +28,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.alibaba.fastjson.JSON;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import com.gyf.immersionbar.ImmersionBar;
 
 import com.luck.picture.lib.basic.PictureSelector;
@@ -41,6 +42,7 @@ import com.luck.picture.lib.interfaces.OnResultCallbackListener;
 import com.sobot.chat.api.apiUtils.GsonUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import org.json.JSONObject;
 import org.w3c.dom.Text;
 
 import java.io.ByteArrayOutputStream;
@@ -56,6 +58,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.order.aftersales.bean.CommonResultBean;
+import cn.walmart.app.order.comment.fragment.CommenShopBean;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.order.o2ohome.adapter.ChooseAfterSalesAdapter;
@@ -64,8 +68,10 @@ import cn.walmart.app.order.o2ohome.model.GlideEngine;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;
 import cn.walmart.app.order.platform.dialog.ApplySaleOrderReasonDialog;
 import cn.walmart.app.order.platform.dialog.CancelOrderReasonDialog;
+import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.BigDecimalUtils;
+import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.GlideUtils;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -98,6 +104,8 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     CheckBox cb_floor;
     String goodsReturnType = "";
     String returnReason = "";
+
+    String returnReasonId = "";
     ChooseAfterSalesAdapter chooseAfterSalesAdapter;
     CancelOrderReason cancelOrderReason;
     String addresult = "0";
@@ -108,8 +116,9 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> selectresultlist;
     PictureSelector pictureSelector;
     SelectPicAdapter selectPicAdapter;
-    ArrayList<LocalMedia> localMedialist ;
-    List<String>  returnPicList;
+    ArrayList<LocalMedia> localMedialist;
+    List<String> returnPicList;
+
     @Override
     protected int getLayoutId() {
         getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
@@ -140,19 +149,20 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
     @SuppressLint({"CheckResult", "MissingInflatedId"})
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
-
+    Log.v("--->orderCode","orderCode="+getArguments().getString(EXTRA_ORDER_CODE).toString());
         iv_goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 pop();
             }
         });
-        returnPicList=new ArrayList<>();
+        returnPicList = new ArrayList<>();
         recyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
         chooseAfterSalesAdapter = new ChooseAfterSalesAdapter();
         //添加默认的分割线
         try {
             selectresultlist = JSON.parseArray(getArguments().getString(ITEMLIST, ""), MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.class);
+            Log.v("--->selectresultlist", new Gson().toJson(selectresultlist));
             for (int index = 0; index < selectresultlist.size(); index++) {
                 List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionDTO> list = new ArrayList<>();
                 MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionDTO proportionDTO0 = new MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionDTO("0.1", "0");
@@ -164,10 +174,10 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 list.add(proportionDTO2);
                 list.add(proportionDTO3);
                 selectresultlist.get(index).setProportionDTOList(list);
-                for(int kkk=0;kkk<selectresultlist.get(index).getProportionDTOList().size();kkk++){
-                    if(selectresultlist.get(index).getProportionDTOList().get(kkk).getCheck().equals("1")){
-                        selectresultlist.get(index).setTotalAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getSupportedReturnTypes().get(0).getProductItemUnionAmount(),selectresultlist.get(index).getApplynum()).toString());
-                      Log.v("--->getTotalAmount","-->"+ selectresultlist.get(index).getTotalAmount());
+                for (int kkk = 0; kkk < selectresultlist.get(index).getProportionDTOList().size(); kkk++) {
+                    if (selectresultlist.get(index).getProportionDTOList().get(kkk).getCheck().equals("1")) {
+                        selectresultlist.get(index).setTotalAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getSupportedReturnTypes().get(0).getProductItemUnionAmount(), selectresultlist.get(index).getApplynum()).toString());
+                        Log.v("--->getTotalAmount", "-->" + selectresultlist.get(index).getTotalAmount());
                     }
                 }
 
@@ -176,16 +186,16 @@ public class ChooseAfterSalesFragment extends BaseFragment {
             recyclerview.setAdapter(chooseAfterSalesAdapter);
 
             for (int index = 0; index < selectresultlist.size(); index++) {
-                addresult=   BigDecimalUtils.add1(addresult,selectresultlist.get(index).getTotalAmount()).toString();
+                addresult = BigDecimalUtils.add1(addresult, selectresultlist.get(index).getTotalAmount()).toString();
             }
             tvPrice.setText("¥ " + addresult);
 
             chooseAfterSalesAdapter.setChoosepercent(new ChooseAfterSalesAdapter.Choosepercent() {
                 @Override
                 public void selectResult() {
-                    addresult="0";
+                    addresult = "0";
                     for (int index = 0; index < selectresultlist.size(); index++) {
-                        addresult=  BigDecimalUtils.add1(addresult,selectresultlist.get(index).getTotalAmount()).toString();
+                        addresult = BigDecimalUtils.add1(addresult, selectresultlist.get(index).getTotalAmount()).toString();
 
                     }
                     tvPrice.setText("¥ " + addresult);
@@ -209,11 +219,11 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         et_reason = foot_chooseaftersales.findViewById(R.id.et_reason);
         ctl_store_refund = foot_chooseaftersales.findViewById(R.id.ctl_store_refund);
         ctl_floor_return = foot_chooseaftersales.findViewById(R.id.ctl_floor_return);
-        picry=foot_chooseaftersales.findViewById(R.id.picry);
+        picry = foot_chooseaftersales.findViewById(R.id.picry);
         picry.setLayoutManager(new GridLayoutManager(requireContext(), 3));
-        pictureSelector=PictureSelector.create(requireActivity());
-        localMedialist =new ArrayList<LocalMedia>();
-        selectPicAdapter= new SelectPicAdapter();
+        pictureSelector = PictureSelector.create(requireActivity());
+        localMedialist = new ArrayList<LocalMedia>();
+        selectPicAdapter = new SelectPicAdapter();
         localMedialist.add(new LocalMedia());
         picry.setAdapter(selectPicAdapter);
         selectPicAdapter.setList(localMedialist);
@@ -221,7 +231,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
             @Override
             public void Click(int position) {
                 if (localMedialist.size() - 1 == position) {
-                    if(TextUtils.isEmpty(localMedialist.get(position).getRealPath())){
+                    if (TextUtils.isEmpty(localMedialist.get(position).getRealPath())) {
                         choicePic();
                     }
                 }
@@ -230,7 +240,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
             @Override
             public void delete(int position) {
                 localMedialist.remove(position);
-                if(localMedialist.size()==0||localMedialist.size()==6){
+                if (localMedialist.size() == 0 || localMedialist.size() == 6) {
                     localMedialist.add(new LocalMedia());
                 }
                 selectPicAdapter.setList(localMedialist);
@@ -269,7 +279,6 @@ public class ChooseAfterSalesFragment extends BaseFragment {
             }
         });
 
-  //      androidx.core.content.OnConfigurationChangedProvider
         ctl_return.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -296,21 +305,28 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
                 for (int index = 0; index < selectresultlist.size(); index++) {
                     MyreverseordercenterRequest.ItemListDTO itemListDTO = new MyreverseordercenterRequest.ItemListDTO();
-                    itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getApplynum()).toString());
-                    itemListDTO.setGoodsStatus(2);
-                    itemListDTO.setReturnProductItemNum(2);
-                    itemListDTO.setReturnReason(returnReason);
-                    if (!TextUtils.isEmpty(et_reason.getText().toString())) {
-                        itemListDTO.setReturnRemark(et_reason.getText().toString());
-                    }
+                    itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getSupportedReturnTypes().get(0).getProductItemUnionAmount()).toString());
+                    itemListDTO.setGoodsStatus(1);
+                    itemListDTO.setReturnProductItemNum(Integer.parseInt(selectresultlist.get(index).getApplynum()));
+
                     itemListDTO.setSoItemId(selectresultlist.get(index).getSoItemId());
                     itemListDTOList.add(itemListDTO);
                 }
+                if (!TextUtils.isEmpty(et_reason.getText().toString())) {
+                    myreverseordercenterRequest.setReturnRemark(et_reason.getText().toString());
+                }
+                   if(TextUtils.isEmpty(returnReason)){
+                       ToastUtils.show("请选择退款原因");
+                   }else {
+                       myreverseordercenterRequest.setReturnReason(returnReason);
+                       myreverseordercenterRequest.setReturnReasonId(returnReasonId);
+                   }
+
                 myreverseordercenterRequest.setItemList(itemListDTOList);
                 myreverseordercenterRequest.setType(type);
                 myreverseordercenterRequest.setGoodsReturnType(goodsReturnType);
                 myreverseordercenterRequest.setOrderCode(getArguments().getString(EXTRA_ORDER_CODE));
-
+                myreverseordercenterRequest.setReturnPicList(returnPicList);
                 RetrofitClient.getInstance()
                         .getNewApiService()
                         .postMyreverseordercenter(myreverseordercenterRequest)
@@ -319,8 +335,16 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                         .subscribe(result -> {
                             try {
                                 String results = result.string();
-                                Log.v("--->postMyreverseord", "results=" + results);
-
+                                if (!TextUtils.isEmpty(results)) {
+                                   CommonResultBean commonResultBean= new Gson().fromJson(results, CommonResultBean.class);
+                                   if(commonResultBean.getCode().equals("0")){
+                                       startWithPop(PlatformOrderDetailFragment.newInstance(getArguments().getString(EXTRA_ORDER_CODE), false));
+                                       pop();
+                                   }else {
+                                       ToastUtils.show(commonResultBean.getMessage());
+                                   }
+                                }
+                                hideLoading();
                             } catch (Exception e) {
                                 e.printStackTrace();
                             }
@@ -362,11 +386,13 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     tv_select_reason.setText(item.value);
                     cancelOrderReason = item;
                     returnReason = item.code;
+                    returnReasonId=item.value;
                 }).show();
     }
+
     private void choicePic() {
-        for(int index=0;index<localMedialist.size();index++){
-            if(TextUtils.isEmpty(localMedialist.get(index).getPath())){
+        for (int index = 0; index < localMedialist.size(); index++) {
+            if (TextUtils.isEmpty(localMedialist.get(index).getPath())) {
                 localMedialist.remove(index);
             }
         }
@@ -377,32 +403,21 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 .setSelectedData(localMedialist) // 设置已被选中的数据
                 .forResult(PictureConfig.CHOOSE_REQUEST);
     }
+
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode == RESULT_OK) {
             if (requestCode == PictureConfig.CHOOSE_REQUEST || requestCode == PictureConfig.REQUEST_CAMERA) {
-                localMedialist.clear();
-                ArrayList<LocalMedia> result = PictureSelector.obtainSelectorList(data);
-                localMedialist.addAll(result);
-                if(localMedialist.size()<6){
-                    localMedialist.add(new LocalMedia());
-                }
-                selectPicAdapter.setList(localMedialist);
-                  ArrayList<Uri> resulturi=new ArrayList<>();
-                for(int index=0;index<localMedialist.size();index++){
-                    Log.v("--->getRealPath","getRealPath="+localMedialist.get(index).getPath());
-                    if(!TextUtils.isEmpty(localMedialist.get(index).getPath())){
-                        resulturi.add(Uri.parse(localMedialist.get(index).getPath()));
-                    }
-                }
+
                 try {
-                    updatePersonAvatar(resulturi);
+                    ArrayList<LocalMedia> result = PictureSelector.obtainSelectorList(data);
+                    updatePersonAvatar(result);
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
             }
         } else if (resultCode == RESULT_CANCELED) {
-            if(localMedialist.size()==0||localMedialist.size()<6){
+            if (localMedialist.size() == 0 || localMedialist.size() < 6) {
                 localMedialist.add(new LocalMedia());
             }
             selectPicAdapter.setList(localMedialist);
@@ -410,38 +425,47 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     }
 
     @SuppressLint("CheckResult")
-    public void updatePersonAvatar(ArrayList<Uri> urilist) throws Exception {
-        //returnPicList
-        for(int index=0;index<urilist.size();index++){
-            StringBuilder stringBuilder = new StringBuilder();
-            stringBuilder.append("data:image/png;base64,").append(convertUriToBase64(_mActivity, urilist.get(index)));
-            HashMap<String, Object> map = new HashMap<>();
-            map.put("file", stringBuilder.toString());
-            RetrofitClient.getInstance().getNewApiService().updatePersonAvatar(map)
+    public void updatePersonAvatar(ArrayList<LocalMedia> urilist) throws Exception {
+        localMedialist.clear();
+        returnPicList.clear();
+        for (int index = 0; index < urilist.size(); index++) {
+            final InputStream inputStream = getContext().getContentResolver().openInputStream(Uri.parse(urilist.get(index).getPath()));
+            final byte[] bytes = FileUtil.toByteArray(inputStream);
+            final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
+
+            StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
+            String str = stringBuilder.toString();
+
+            HashMap<String, String> map = new HashMap<>();
+            map.put("file", str);
+            RetrofitClient.getInstance().getNewApiService().updatePersonAvatar1(map)
                     .map(new ResultCodeTransformFunction<>())
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(result -> {
-                        Log.v("--->updatePersonAvatar","result="+new Gson().toJson(result));
+                        if (!TextUtils.isEmpty(result.getUrl())) {
+                            LocalMedia localMedia = new LocalMedia();
+                            localMedia.setPath(result.getUrl());
+                            localMedialist.add(localMedia);
+                            returnPicList.add(result.getUrl());
+                        }
+                        if (urilist.size() == localMedialist.size()) {
+                            if (localMedialist.size() < 6) {
+                                localMedialist.clear();
+                                localMedialist.addAll(urilist);
+                                localMedialist.add(new LocalMedia());
+                            }
+                            selectPicAdapter.setList(localMedialist);
+                            Log.v("--->returnPicList", "gson=" + new Gson().toJson(returnPicList));
+                        }
+
                     }, throwable -> {
                         hideLoading();
-                        Log.v("--->updatePersonAvatar","throwable="+throwable.getMessage());
+
                         Timber.e(throwable, throwable.getMessage());
                     });
         }
-    }
-    public static String convertUriToBase64(Context context, Uri imageUri) throws Exception {
-        ContentResolver contentResolver = context.getContentResolver();
-        InputStream inputStream = contentResolver.openInputStream(imageUri);
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
 
-        byte[] buffer = new byte[1024];
-        int bytesRead;
-        while ((bytesRead = inputStream.read(buffer)) != -1) {
-            byteArrayOutputStream.write(buffer, 0, bytesRead);
-        }
-
-        byte[] imageBytes = byteArrayOutputStream.toByteArray();
-        return Base64.encodeToString(imageBytes, Base64.DEFAULT);
     }
+
 }

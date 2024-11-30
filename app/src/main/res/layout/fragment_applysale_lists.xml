@@ -44,6 +44,7 @@
  </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 
      <androidx.constraintlayout.widget.ConstraintLayout
+         android:id="@+id/ctl_enter"
          android:layout_width="match_parent"
          android:layout_height="wrap_content">
 

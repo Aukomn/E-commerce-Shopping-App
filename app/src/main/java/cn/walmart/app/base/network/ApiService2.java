@@ -2868,6 +2868,10 @@ public interface ApiService2 {
     @POST("/api/fileUpload/putStringWithForm.do")
     Observable<ResultCode<GetUrlPicBean>> updatePersonAvatar(@Body Map<String, Object> map);
 
+
+    @Multipart
+    @POST("api/fileUpload/putStringWithForm.do")
+    Observable<ResultCode<GetUrlPicBean>> updatePersonAvatar1(@PartMap Map<String, String> map);
     /**
      * 获取预计送达时间
      *
@@ -2962,9 +2966,11 @@ public interface ApiService2 {
     @POST("/oms-api/frontapi/myreverseordercenter/order/return/add")
     Observable<ResponseBody> postMyreverseordercenter(@Body MyreverseordercenterRequest request);
 
-
-
     //订单详情
-    @POST("/oms-api/frontapi/myorderdetail/order/info/get")
-    Observable<ResponseBody> getmyorderdetailOrderCode(@Body Map<String, Object> options);
+    @GET("/oms-api/frontapi/myorderdetail/order/info/get")
+    Observable<ResponseBody> getmyorderdetailOrderCode(@Query("orderCode")String orderCode,@Query("flag") String flag);
+
+    //售后详情
+    @GET("/oms-api/frontapi/myreverseorderdetail/order/return/get")
+    Observable<ResponseBody> getMyorderdetailreturnid(@Query("id")String id);
 }

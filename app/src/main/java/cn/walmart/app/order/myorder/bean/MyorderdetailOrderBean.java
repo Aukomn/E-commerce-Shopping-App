@@ -51,15 +51,15 @@ public class MyorderdetailOrderBean {
 
         private String parentOrderCode;
 
-        private Integer isLeaf;
+        private String isLeaf;
 
         private Object userId;
 
         private Object orderSourceCode;
 
-        private Integer orderSource;
+        private String orderSource;
 
-        private Integer orderStatus;
+        private String orderStatus;
 
         private String orderStatusStr;
 
@@ -79,17 +79,17 @@ public class MyorderdetailOrderBean {
 
         private String orderPaymentTypeStr;
 
-        private Integer orderPaymentStatus;
+        private String orderPaymentStatus;
 
         private Double productAmount;
 
         private Double orderAmount;
 
-        private Integer orderDeliveryFee;
+        private String orderDeliveryFee;
 
-        private Integer orderBeforeDeliveryFee;
+        private String orderBeforeDeliveryFee;
 
-        private Integer taxAmount;
+        private String taxAmount;
 
         private Object orderPromotionDiscount;
 
@@ -99,13 +99,13 @@ public class MyorderdetailOrderBean {
 
         private Object firstPaymentAmount;
 
-        private Integer remainPaymentAmount;
+        private String remainPaymentAmount;
 
         private Object currentPaymentAmount;
 
         private Double paymentAmount;
 
-        private Integer itemsTotalCount;
+        private String itemsTotalCount;
 
         private Object orderCreateTime;
 
@@ -135,7 +135,7 @@ public class MyorderdetailOrderBean {
 
         private Object hermesList;
 
-        private Integer pmUsedPoints;
+        private String pmUsedPoints;
 
         private Object orderRemarkUser;
 
@@ -175,11 +175,11 @@ public class MyorderdetailOrderBean {
             this.parentOrderCode = parentOrderCode;
         }
 
-        public Integer getIsLeaf() {
+        public String getIsLeaf() {
             return isLeaf;
         }
 
-        public void setIsLeaf(Integer isLeaf) {
+        public void setIsLeaf(String isLeaf) {
             this.isLeaf = isLeaf;
         }
 
@@ -199,19 +199,19 @@ public class MyorderdetailOrderBean {
             this.orderSourceCode = orderSourceCode;
         }
 
-        public Integer getOrderSource() {
+        public String getOrderSource() {
             return orderSource;
         }
 
-        public void setOrderSource(Integer orderSource) {
+        public void setOrderSource(String orderSource) {
             this.orderSource = orderSource;
         }
 
-        public Integer getOrderStatus() {
+        public String getOrderStatus() {
             return orderStatus;
         }
 
-        public void setOrderStatus(Integer orderStatus) {
+        public void setOrderStatus(String orderStatus) {
             this.orderStatus = orderStatus;
         }
 
@@ -287,11 +287,11 @@ public class MyorderdetailOrderBean {
             this.orderPaymentTypeStr = orderPaymentTypeStr;
         }
 
-        public Integer getOrderPaymentStatus() {
+        public String getOrderPaymentStatus() {
             return orderPaymentStatus;
         }
 
-        public void setOrderPaymentStatus(Integer orderPaymentStatus) {
+        public void setOrderPaymentStatus(String orderPaymentStatus) {
             this.orderPaymentStatus = orderPaymentStatus;
         }
 
@@ -311,27 +311,27 @@ public class MyorderdetailOrderBean {
             this.orderAmount = orderAmount;
         }
 
-        public Integer getOrderDeliveryFee() {
+        public String getOrderDeliveryFee() {
             return orderDeliveryFee;
         }
 
-        public void setOrderDeliveryFee(Integer orderDeliveryFee) {
+        public void setOrderDeliveryFee(String orderDeliveryFee) {
             this.orderDeliveryFee = orderDeliveryFee;
         }
 
-        public Integer getOrderBeforeDeliveryFee() {
+        public String getOrderBeforeDeliveryFee() {
             return orderBeforeDeliveryFee;
         }
 
-        public void setOrderBeforeDeliveryFee(Integer orderBeforeDeliveryFee) {
+        public void setOrderBeforeDeliveryFee(String orderBeforeDeliveryFee) {
             this.orderBeforeDeliveryFee = orderBeforeDeliveryFee;
         }
 
-        public Integer getTaxAmount() {
+        public String getTaxAmount() {
             return taxAmount;
         }
 
-        public void setTaxAmount(Integer taxAmount) {
+        public void setTaxAmount(String taxAmount) {
             this.taxAmount = taxAmount;
         }
 
@@ -367,11 +367,11 @@ public class MyorderdetailOrderBean {
             this.firstPaymentAmount = firstPaymentAmount;
         }
 
-        public Integer getRemainPaymentAmount() {
+        public String getRemainPaymentAmount() {
             return remainPaymentAmount;
         }
 
-        public void setRemainPaymentAmount(Integer remainPaymentAmount) {
+        public void setRemainPaymentAmount(String remainPaymentAmount) {
             this.remainPaymentAmount = remainPaymentAmount;
         }
 
@@ -391,11 +391,11 @@ public class MyorderdetailOrderBean {
             this.paymentAmount = paymentAmount;
         }
 
-        public Integer getItemsTotalCount() {
+        public String getItemsTotalCount() {
             return itemsTotalCount;
         }
 
-        public void setItemsTotalCount(Integer itemsTotalCount) {
+        public void setItemsTotalCount(String itemsTotalCount) {
             this.itemsTotalCount = itemsTotalCount;
         }
 
@@ -511,11 +511,11 @@ public class MyorderdetailOrderBean {
             this.hermesList = hermesList;
         }
 
-        public Integer getPmUsedPoints() {
+        public String getPmUsedPoints() {
             return pmUsedPoints;
         }
 
-        public void setPmUsedPoints(Integer pmUsedPoints) {
+        public void setPmUsedPoints(String pmUsedPoints) {
             this.pmUsedPoints = pmUsedPoints;
         }
 
@@ -1258,21 +1258,21 @@ public class MyorderdetailOrderBean {
 
             private String amount;
 
-            private Integer amountSharePromotion;
+            private String amountSharePromotion;
 
-            private Integer amountShareCoupon;
+            private String amountShareCoupon;
 
-            private Integer orderReferralAmount;
+            private String orderReferralAmount;
 
-            private Integer pmUsedPoints;
+            private String pmUsedPoints;
 
-            private Integer pmUsedMoney;
+            private String pmUsedMoney;
 
-            private Integer pmPaidByAccount;
+            private String pmPaidByAccount;
 
-            private Integer pmGiftCardAmount;
+            private String pmGiftCardAmount;
 
-            private Integer amountShareDeliveryFee;
+            private String amountShareDeliveryFee;
 
             private Double amountSharePackaging;
 
@@ -1318,67 +1318,67 @@ public class MyorderdetailOrderBean {
                 this.amount = amount;
             }
 
-            public Integer getAmountSharePromotion() {
+            public String getAmountSharePromotion() {
                 return amountSharePromotion;
             }
 
-            public void setAmountSharePromotion(Integer amountSharePromotion) {
+            public void setAmountSharePromotion(String amountSharePromotion) {
                 this.amountSharePromotion = amountSharePromotion;
             }
 
-            public Integer getAmountShareCoupon() {
+            public String getAmountShareCoupon() {
                 return amountShareCoupon;
             }
 
-            public void setAmountShareCoupon(Integer amountShareCoupon) {
+            public void setAmountShareCoupon(String amountShareCoupon) {
                 this.amountShareCoupon = amountShareCoupon;
             }
 
-            public Integer getOrderReferralAmount() {
+            public String getOrderReferralAmount() {
                 return orderReferralAmount;
             }
 
-            public void setOrderReferralAmount(Integer orderReferralAmount) {
+            public void setOrderReferralAmount(String orderReferralAmount) {
                 this.orderReferralAmount = orderReferralAmount;
             }
 
-            public Integer getPmUsedPoints() {
+            public String getPmUsedPoints() {
                 return pmUsedPoints;
             }
 
-            public void setPmUsedPoints(Integer pmUsedPoints) {
+            public void setPmUsedPoints(String pmUsedPoints) {
                 this.pmUsedPoints = pmUsedPoints;
             }
 
-            public Integer getPmUsedMoney() {
+            public String getPmUsedMoney() {
                 return pmUsedMoney;
             }
 
-            public void setPmUsedMoney(Integer pmUsedMoney) {
+            public void setPmUsedMoney(String pmUsedMoney) {
                 this.pmUsedMoney = pmUsedMoney;
             }
 
-            public Integer getPmPaidByAccount() {
+            public String getPmPaidByAccount() {
                 return pmPaidByAccount;
             }
 
-            public void setPmPaidByAccount(Integer pmPaidByAccount) {
+            public void setPmPaidByAccount(String pmPaidByAccount) {
                 this.pmPaidByAccount = pmPaidByAccount;
             }
 
-            public Integer getPmGiftCardAmount() {
+            public String getPmGiftCardAmount() {
                 return pmGiftCardAmount;
             }
 
-            public void setPmGiftCardAmount(Integer pmGiftCardAmount) {
+            public void setPmGiftCardAmount(String pmGiftCardAmount) {
                 this.pmGiftCardAmount = pmGiftCardAmount;
             }
 
-            public Integer getAmountShareDeliveryFee() {
+            public String getAmountShareDeliveryFee() {
                 return amountShareDeliveryFee;
             }
 
-            public void setAmountShareDeliveryFee(Integer amountShareDeliveryFee) {
+            public void setAmountShareDeliveryFee(String amountShareDeliveryFee) {
                 this.amountShareDeliveryFee = amountShareDeliveryFee;
             }
 
@@ -1436,17 +1436,17 @@ public class MyorderdetailOrderBean {
 
             private String orderCode;
 
-            private Integer orderStatus;
+            private String orderStatus;
 
-            private Integer orderSource;
+            private String orderSource;
 
             private String orderStatusStr;
 
             private String statusDescribe;
 
-            private Integer currentPaymentAmount;
+            private String currentPaymentAmount;
 
-            private Integer orderType;
+            private String orderType;
 
             private Object delivery;
 
@@ -1458,7 +1458,7 @@ public class MyorderdetailOrderBean {
 
             private Object orderSourceCode;
 
-            private Integer orderPaymentType;
+            private String orderPaymentType;
 
             public String getOrderCode() {
                 return orderCode;
@@ -1468,19 +1468,19 @@ public class MyorderdetailOrderBean {
                 this.orderCode = orderCode;
             }
 
-            public Integer getOrderStatus() {
+            public String getOrderStatus() {
                 return orderStatus;
             }
 
-            public void setOrderStatus(Integer orderStatus) {
+            public void setOrderStatus(String orderStatus) {
                 this.orderStatus = orderStatus;
             }
 
-            public Integer getOrderSource() {
+            public String getOrderSource() {
                 return orderSource;
             }
 
-            public void setOrderSource(Integer orderSource) {
+            public void setOrderSource(String orderSource) {
                 this.orderSource = orderSource;
             }
 
@@ -1500,19 +1500,19 @@ public class MyorderdetailOrderBean {
                 this.statusDescribe = statusDescribe;
             }
 
-            public Integer getCurrentPaymentAmount() {
+            public String getCurrentPaymentAmount() {
                 return currentPaymentAmount;
             }
 
-            public void setCurrentPaymentAmount(Integer currentPaymentAmount) {
+            public void setCurrentPaymentAmount(String currentPaymentAmount) {
                 this.currentPaymentAmount = currentPaymentAmount;
             }
 
-            public Integer getOrderType() {
+            public String getOrderType() {
                 return orderType;
             }
 
-            public void setOrderType(Integer orderType) {
+            public void setOrderType(String orderType) {
                 this.orderType = orderType;
             }
 
@@ -1556,11 +1556,11 @@ public class MyorderdetailOrderBean {
                 this.orderSourceCode = orderSourceCode;
             }
 
-            public Integer getOrderPaymentType() {
+            public String getOrderPaymentType() {
                 return orderPaymentType;
             }
 
-            public void setOrderPaymentType(Integer orderPaymentType) {
+            public void setOrderPaymentType(String orderPaymentType) {
                 this.orderPaymentType = orderPaymentType;
             }
         }
@@ -1616,9 +1616,9 @@ public class MyorderdetailOrderBean {
 
             private String parentOrderCode;
 
-            private Integer isLeaf;
+            private String isLeaf;
 
-            private Integer orderStatus;
+            private String orderStatus;
 
             private String orderStatusStr;
 
@@ -1630,9 +1630,9 @@ public class MyorderdetailOrderBean {
 
             private String orderDeliveryMethod;
 
-            private Integer orderDeliveryFee;
+            private String orderDeliveryFee;
 
-            private Integer orderBeforeDeliveryFee;
+            private String orderBeforeDeliveryFee;
 
             private Object serviceCode;
 
@@ -1662,19 +1662,19 @@ public class MyorderdetailOrderBean {
                 this.parentOrderCode = parentOrderCode;
             }
 
-            public Integer getIsLeaf() {
+            public String getIsLeaf() {
                 return isLeaf;
             }
 
-            public void setIsLeaf(Integer isLeaf) {
+            public void setIsLeaf(String isLeaf) {
                 this.isLeaf = isLeaf;
             }
 
-            public Integer getOrderStatus() {
+            public String getOrderStatus() {
                 return orderStatus;
             }
 
-            public void setOrderStatus(Integer orderStatus) {
+            public void setOrderStatus(String orderStatus) {
                 this.orderStatus = orderStatus;
             }
 
@@ -1718,19 +1718,19 @@ public class MyorderdetailOrderBean {
                 this.orderDeliveryMethod = orderDeliveryMethod;
             }
 
-            public Integer getOrderDeliveryFee() {
+            public String getOrderDeliveryFee() {
                 return orderDeliveryFee;
             }
 
-            public void setOrderDeliveryFee(Integer orderDeliveryFee) {
+            public void setOrderDeliveryFee(String orderDeliveryFee) {
                 this.orderDeliveryFee = orderDeliveryFee;
             }
 
-            public Integer getOrderBeforeDeliveryFee() {
+            public String getOrderBeforeDeliveryFee() {
                 return orderBeforeDeliveryFee;
             }
 
-            public void setOrderBeforeDeliveryFee(Integer orderBeforeDeliveryFee) {
+            public void setOrderBeforeDeliveryFee(String orderBeforeDeliveryFee) {
                 this.orderBeforeDeliveryFee = orderBeforeDeliveryFee;
             }
 
@@ -1830,7 +1830,7 @@ public class MyorderdetailOrderBean {
                     this.proportionDTOList = proportionDTOList;
                 }
 
-                private Integer itemStatus;
+                private String itemStatus;
 
                 private String itemStatusStr;
 
@@ -1840,7 +1840,7 @@ public class MyorderdetailOrderBean {
 
                 private Double productPriceOriginal;
 
-                private Double productPriceSale;
+                private String productPriceSale;
 
                 private Object productPricePoint;
 
@@ -1852,11 +1852,11 @@ public class MyorderdetailOrderBean {
 
                 private String unit;
 
-                private Integer type;
+                private String type;
 
-                private Integer buyType;
+                private String buyType;
 
-                private Integer productSaleType;
+                private String productSaleType;
 
                 public String productPicPath;
 
@@ -1911,11 +1911,11 @@ public class MyorderdetailOrderBean {
                     this.soItemId = soItemId;
                 }
 
-                public Integer getItemStatus() {
+                public String getItemStatus() {
                     return itemStatus;
                 }
 
-                public void setItemStatus(Integer itemStatus) {
+                public void setItemStatus(String itemStatus) {
                     this.itemStatus = itemStatus;
                 }
 
@@ -1951,11 +1951,11 @@ public class MyorderdetailOrderBean {
                     this.productPriceOriginal = productPriceOriginal;
                 }
 
-                public Double getProductPriceSale() {
+                public String getProductPriceSale() {
                     return productPriceSale;
                 }
 
-                public void setProductPriceSale(Double productPriceSale) {
+                public void setProductPriceSale(String productPriceSale) {
                     this.productPriceSale = productPriceSale;
                 }
 
@@ -1999,27 +1999,27 @@ public class MyorderdetailOrderBean {
                     this.unit = unit;
                 }
 
-                public Integer getType() {
+                public String getType() {
                     return type;
                 }
 
-                public void setType(Integer type) {
+                public void setType(String type) {
                     this.type = type;
                 }
 
-                public Integer getBuyType() {
+                public String getBuyType() {
                     return buyType;
                 }
 
-                public void setBuyType(Integer buyType) {
+                public void setBuyType(String buyType) {
                     this.buyType = buyType;
                 }
 
-                public Integer getProductSaleType() {
+                public String getProductSaleType() {
                     return productSaleType;
                 }
 
-                public void setProductSaleType(Integer productSaleType) {
+                public void setProductSaleType(String productSaleType) {
                     this.productSaleType = productSaleType;
                 }
 
@@ -2122,7 +2122,7 @@ public class MyorderdetailOrderBean {
 
                 public static class SupportedReturnTypesDTO {
 
-                    private Integer type;
+                    private String type;
 
                     private String name;
 
@@ -2140,7 +2140,7 @@ public class MyorderdetailOrderBean {
 
                     private String returnedReturnProductItemNum;
 
-                    private Integer returnedApplyReturnAmount;
+                    private String returnedApplyReturnAmount;
 
                     private String availableReturnProductItemNum;
 
@@ -2150,19 +2150,19 @@ public class MyorderdetailOrderBean {
 
                     private Object productGrossWeight;
 
-                    private Integer returnedGrossWeight;
+                    private String returnedGrossWeight;
 
                     private Object availableReturnGrossWeight;
 
-                    private Integer packagingFee;
+                    private String packagingFee;
 
-                    private Integer returnedPoints;
+                    private String returnedPoints;
 
-                    private Integer returnedPointMoney;
+                    private String returnedPointMoney;
 
-                    private Integer returnedCommission;
+                    private String returnedCommission;
 
-                    private Integer returnedGiftCard;
+                    private String returnedGiftCard;
 
                     private Double onePrice;
 
@@ -2170,11 +2170,11 @@ public class MyorderdetailOrderBean {
 
                     private Object itemReason;
 
-                    public Integer getType() {
+                    public String getType() {
                         return type;
                     }
 
-                    public void setType(Integer type) {
+                    public void setType(String type) {
                         this.type = type;
                     }
 
@@ -2242,11 +2242,11 @@ public class MyorderdetailOrderBean {
                         this.returnedReturnProductItemNum = returnedReturnProductItemNum;
                     }
 
-                    public Integer getReturnedApplyReturnAmount() {
+                    public String getReturnedApplyReturnAmount() {
                         return returnedApplyReturnAmount;
                     }
 
-                    public void setReturnedApplyReturnAmount(Integer returnedApplyReturnAmount) {
+                    public void setReturnedApplyReturnAmount(String returnedApplyReturnAmount) {
                         this.returnedApplyReturnAmount = returnedApplyReturnAmount;
                     }
 
@@ -2274,11 +2274,11 @@ public class MyorderdetailOrderBean {
                         this.productGrossWeight = productGrossWeight;
                     }
 
-                    public Integer getReturnedGrossWeight() {
+                    public String getReturnedGrossWeight() {
                         return returnedGrossWeight;
                     }
 
-                    public void setReturnedGrossWeight(Integer returnedGrossWeight) {
+                    public void setReturnedGrossWeight(String returnedGrossWeight) {
                         this.returnedGrossWeight = returnedGrossWeight;
                     }
 
@@ -2290,43 +2290,43 @@ public class MyorderdetailOrderBean {
                         this.availableReturnGrossWeight = availableReturnGrossWeight;
                     }
 
-                    public Integer getPackagingFee() {
+                    public String getPackagingFee() {
                         return packagingFee;
                     }
 
-                    public void setPackagingFee(Integer packagingFee) {
+                    public void setPackagingFee(String packagingFee) {
                         this.packagingFee = packagingFee;
                     }
 
-                    public Integer getReturnedPoints() {
+                    public String getReturnedPoints() {
                         return returnedPoints;
                     }
 
-                    public void setReturnedPoints(Integer returnedPoints) {
+                    public void setReturnedPoints(String returnedPoints) {
                         this.returnedPoints = returnedPoints;
                     }
 
-                    public Integer getReturnedPointMoney() {
+                    public String getReturnedPointMoney() {
                         return returnedPointMoney;
                     }
 
-                    public void setReturnedPointMoney(Integer returnedPointMoney) {
+                    public void setReturnedPointMoney(String returnedPointMoney) {
                         this.returnedPointMoney = returnedPointMoney;
                     }
 
-                    public Integer getReturnedCommission() {
+                    public String getReturnedCommission() {
                         return returnedCommission;
                     }
 
-                    public void setReturnedCommission(Integer returnedCommission) {
+                    public void setReturnedCommission(String returnedCommission) {
                         this.returnedCommission = returnedCommission;
                     }
 
-                    public Integer getReturnedGiftCard() {
+                    public String getReturnedGiftCard() {
                         return returnedGiftCard;
                     }
 
-                    public void setReturnedGiftCard(Integer returnedGiftCard) {
+                    public void setReturnedGiftCard(String returnedGiftCard) {
                         this.returnedGiftCard = returnedGiftCard;
                     }
 
