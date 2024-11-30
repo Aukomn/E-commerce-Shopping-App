@@ -1758,9 +1758,7 @@ public class UserCenterFragment extends BaseFragment {
                 }
             };
         }else {
-            /*mGoodsAdapter.setNewData(listObj);*/
-            mGoodsAdapter.addData(listObj);
-            mGoodsAdapter.notifyDataSetChanged();
+            mGoodsAdapter.setNewData(listObj);
         }
 
         recommendGoodsRV.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
