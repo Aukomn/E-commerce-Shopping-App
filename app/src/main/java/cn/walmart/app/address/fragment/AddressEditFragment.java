@@ -60,6 +60,7 @@ import cn.walmart.app.address.bean.AddressInfo;
 import cn.walmart.app.address.bean.AutoAddressBean;
 import cn.walmart.app.address.model.PoiInfo;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
+import cn.walmart.app.address.widget.ZpPhoneEditText;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
@@ -103,7 +104,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
     @BindView(R.id.consignee)
     EditText mNicknameET;
     @BindView(R.id.mobile)
-    EditText mMobileET;
+    ZpPhoneEditText mMobileET;
     @BindView(R.id.address)
     TextView mRegionTV;
     @BindView(R.id.address_location)
@@ -242,7 +243,18 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
             }
             break;
             case R.id.delete_btn:
-                deleteAddress();
+//                new PromptNewPopup(getContext())
+//                        .setTitle("提示")
+//                        .setContent("确认删除?")
+//                        .setLeftText("取消")
+//                        .setRightText("确认")
+//                        .withRightClick(new View.OnClickListener() {
+//                            @Override
+//                            public void onClick(View v) {
+                                deleteAddress();
+//                            }
+//                        })
+//                        .showPopupWindow();
                 break;
         }
     }
@@ -622,7 +634,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
      */
     private void verifyInput() {
         final String nickname = mNicknameET.getText().toString().trim();
-        final String phone = mMobileET.getText().toString().trim();
+        final String phone = mMobileET.getPhoneText();
         final String location = mRegionTV.getText().toString().trim();
         final String addressDetail = mAddressDetailET.getText().toString().trim();
 
@@ -651,7 +663,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 
     //检测地址信息
     private void checkAddress() {
-        final String phone = mMobileET.getText().toString().trim();
+        final String phone = mMobileET.getPhoneText();
         if (TextUtils.isEmpty(phone) || !StringUtil.isMoile(phone)) {
             showToast("请确认手机号是否输入正确");
             return;
@@ -688,7 +700,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         final AddressInfo info = new AddressInfo();
 
         info.userName = mNicknameET.getText().toString();
-        info.mobile = mMobileET.getText().toString();
+        info.mobile = mMobileET.getPhoneText();
         //如果重新选了定位
         if (poiInfo != null) {
             info.detailAddress = poiInfo.getArea() + poiInfo.getSnippet() + " " + poiInfo.poiItem.getTitle() + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
@@ -759,8 +771,8 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 //                        if (cb_item_choice.isChecked()) {
 //                            setDefaultSelectAddress(mAddressInfo.receiverId + "", mAddressInfo, true);
 //                        } else {
-                            hideLoading();
-                            popResult(mAddressInfo);
+                        hideLoading();
+                        popResult(mAddressInfo);
 //                        }
                     }, throwable -> {
                         hideLoading();
@@ -856,8 +868,8 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 //                    if (cb_item_choice.isChecked()) {
 //                        setDefaultSelectAddress(info.receiverId + "", info, false);
 //                    } else {
-                        hideLoading();
-                        setAddressLocation(info);
+                    hideLoading();
+                    setAddressLocation(info);
 //                    }
                 }, throwable -> {
                     hideLoading();

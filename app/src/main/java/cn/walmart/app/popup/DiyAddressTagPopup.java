@@ -92,7 +92,7 @@ public class DiyAddressTagPopup extends BasePopupWindow {
         confirm.setOnClickListener(onClickListener);
         et_content = findViewById(R.id.et_content);
         errorTv = findViewById(R.id.tv_error);
-        et_content.setFilters(new InputFilter[]{typeFilter, new InputFilter.LengthFilter(6)});
+        et_content.setFilters(new InputFilter[]{typeFilter, new InputFilter.LengthFilter(10)});
         et_content.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
