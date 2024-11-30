@@ -35,6 +35,7 @@ import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.platform.search.fragment.SearchAdapter;
 import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.helper.IGoodsCallback;
 import cn.walmart.app.platform.search.widget.FilterView;
@@ -55,16 +56,16 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         Bundle bundle = new Bundle();
 
         // 运费凑单
-        bundle.putString(EXTRA_TYPE, "11");
-        bundle.putString(EXTRA_STORE_LIST, "");
-        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
-        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
-        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
+//        bundle.putString(EXTRA_TYPE, "11");
+//        bundle.putString(EXTRA_STORE_LIST, "");
+//        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
+//        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
+//        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
 
         // 活动凑单
-//        bundle.putString(EXTRA_TYPE, "8");
-//        bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");
-//        bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
+        bundle.putString(EXTRA_TYPE, "8");
+        bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");
+        bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
 
         // 券凑单
 //        bundle.putString(EXTRA_TYPE, "8");
@@ -135,7 +136,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private SearchViewModel searchViewModel;
     private GoodsDetailsViewModel detailsViewModel;
     private CategoryProductReq params = new CategoryProductReq();
-    private CategoryProductAdapter mAdapter = new CategoryProductAdapter(new ArrayList<>());
+    private SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
     private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
     private Long addItemId;
     private String improveType;
@@ -148,7 +149,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         improveType = getArguments().getString(EXTRA_TYPE);
         title = getArguments().getString(EXTRA_TITLE);
         if (title == null || title.isEmpty()) {
-            title = "默认Title";
+            title = "满100减99";
         }
         switch (improveType) {
             case "11":
@@ -204,6 +205,10 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             } else {
                 if (mAdapter.getData().isEmpty()) {
                     noDataLayout.setVisibility(View.VISIBLE);
+                } else {
+                    CategoryProductEntity entity = new CategoryProductEntity();
+                    entity.categoryName = "NO_MORE_DATA";
+                    mAdapter.addData(entity);
                 }
                 refreshLayout.setEnableLoadMore(false);
             }
