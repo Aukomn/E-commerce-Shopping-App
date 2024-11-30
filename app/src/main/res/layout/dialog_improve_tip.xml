@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#FFFFFFFF"
+    android:background="@drawable/bg_policy_back"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -25,7 +25,7 @@
             android:gravity="center"
             android:text="Title"
             android:textColor="#FF111314"
-            android:textSize="16sp" />
+            android:textSize="18sp" />
 
         <ImageView
             android:id="@+id/policy_close"
@@ -42,6 +42,6 @@
         android:layout_marginBottom="50dp"
         android:text="弹窗内容弹窗内容弹窗内容弹窗内容，弹窗内容弹窗内容弹窗内容弹窗内容弹窗内容，弹窗内容弹窗内容弹窗内容弹窗内容弹窗内容。 弹窗内容弹窗内容弹窗内容弹窗内容，弹窗内容弹窗内容弹窗内容弹窗内容弹窗内容，弹窗内容弹窗内容弹窗内容弹窗内容弹窗内容。 弹窗内容弹窗内容弹窗内容弹窗内容，弹窗内容弹窗内容弹窗内容弹窗内容弹窗内容，弹窗内容弹窗内容弹窗内容弹窗内容弹窗内容。"
         android:textColor="#FF323638"
-        android:textSize="14sp" />
+        android:textSize="16sp" />
 
 </LinearLayout>
