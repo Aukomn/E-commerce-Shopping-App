@@ -29,6 +29,7 @@ import cn.walmart.app.group.widget.NoScrollViewPager2;
 import cn.walmart.app.order.fragment.CheckoutBaseFragment;
 import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
 import cn.walmart.app.order.platform.bean2.CheckoutBean;
+import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.order.platform.fragment.CouponListFragment;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
@@ -65,19 +66,19 @@ public class CouponListDialog extends DialogFragment {
     private CommonTabLayout mTabLy;
     private NoScrollViewPager2 viewPager;
 
-    private List<CheckoutBean.CouponListBean> couponsAvailable;
-    private List<CheckoutBean.CouponListBean> couponsNoAvailable;
+    private List<WalmartCheckoutBean.CouponList> couponsAvailable;
+    private List<WalmartCheckoutBean.CouponList> couponsNoAvailable;
 
     private QuickPagerAdapter pagerAdapter;
     private int height;
     private List<Fragment> fragments;
-    private CheckoutBean.AllCoupon allCoupon;
+    List<WalmartCheckoutBean.CouponList> couponList;
 
     public Map<String, Integer> couponsStatus;
     private double actualPayAmount;
 
-    public CouponListDialog(Context context, SupportFragment fragment, CheckoutBean.AllCoupon allCoupon) {
-        this.allCoupon = allCoupon;
+    public CouponListDialog(Context context, SupportFragment fragment, List<WalmartCheckoutBean.CouponList> couponList) {
+        this.couponList = couponList;
         couponsAvailable = new ArrayList<>();
         couponsNoAvailable = new ArrayList<>();
         couponsStatus = new HashMap<>();
@@ -102,9 +103,6 @@ public class CouponListDialog extends DialogFragment {
             @Override
             public void onClick(View view) {
                 dismiss();
-//                if (onKeyLister != null) {
-//                    onKeyLister.onCallBack();
-//                }
                 resetStatus();
             }
         });
@@ -129,9 +127,6 @@ public class CouponListDialog extends DialogFragment {
             public boolean onKey(DialogInterface dialog, int keyCode, KeyEvent event) {
                 if (keyCode == KeyEvent.KEYCODE_BACK) {
                     dismiss();
-//                    if (onKeyLister != null) {
-//                        onKeyLister.onCallBack();
-//                    }
                     resetStatus();
                     return true;
                 }
@@ -144,9 +139,9 @@ public class CouponListDialog extends DialogFragment {
     public void resetStatus() {
         if (couponsStatus.size() > 0) {
             for (Map.Entry<String, Integer> entry : couponsStatus.entrySet()) {
-                for (CheckoutBean.CouponListBean bean : couponsAvailable) {
+                for (WalmartCheckoutBean.CouponList bean : couponsAvailable) {
                     if (!TextUtils.isEmpty(entry.getKey()) && entry.getKey().equals(bean.getCouponCode())) {
-                        bean.setSelected(entry.getValue());
+                        bean.setChecked(entry.getValue());
                     }
                 }
             }
@@ -206,10 +201,10 @@ public class CouponListDialog extends DialogFragment {
      * 处理优惠卷数据
      */
     private void handlerCouponsData() {
-        if (allCoupon == null) {
+        if (couponList == null) {
             return;
         }
-        actualPayAmount = allCoupon.getActualPayAmount();
+        //actualPayAmount = allCoupon.getActualPayAmount();
         if (couponsAvailable.size() > 0) {
             couponsAvailable.clear();
         }
@@ -218,44 +213,20 @@ public class CouponListDialog extends DialogFragment {
         }
 
         //0不可使用 1可使用
-        if (allCoupon.getTempCoupons() != null && allCoupon.getTempCoupons().size() > 0) {
-            for (CheckoutBean.CouponListBean tempCoupon : allCoupon.getTempCoupons()) {
-                if (tempCoupon.getIsAvailable() == 0) {
-                    couponsNoAvailable.add(tempCoupon);
+        if (couponList != null && couponList.size() > 0) {
+            for (WalmartCheckoutBean.CouponList couponItem : couponList) {
+                if (couponItem.getIsAvailable() == 0) {
+                    couponsNoAvailable.add(couponItem);
                 } else {
-                    couponsAvailable.add(tempCoupon);
-                }
-            }
-        }
-
-        //0不可使用 1可使用
-        if (allCoupon.getOrderCoupons() != null && allCoupon.getOrderCoupons().size() > 0) {
-            for (CheckoutBean.CouponListBean orderCoupon : allCoupon.getOrderCoupons()) {
-                if (orderCoupon.getIsAvailable() == 0) {
-                    couponsNoAvailable.add(orderCoupon);
-                } else {
-                    couponsAvailable.add(orderCoupon);
-                }
-            }
-        }
-
-        //0不可使用 1可使用
-        //运费卷
-        if (allCoupon.getFreightCoupons() != null && allCoupon.getFreightCoupons().size() > 0) {
-            for (CheckoutBean.CouponListBean orderCoupon : allCoupon.getFreightCoupons()) {
-                orderCoupon.setNative_coupon_status("1");
-                if (orderCoupon.getIsAvailable() == 0) {
-                    couponsNoAvailable.add(orderCoupon);
-                } else {
-                    couponsAvailable.add(orderCoupon);
+                    couponsAvailable.add(couponItem);
                 }
             }
         }
 
         //记录第一次进入状态
         if (couponsAvailable.size() > 0) {
-            for (CheckoutBean.CouponListBean bean : couponsAvailable) {
-                couponsStatus.put(bean.getCouponCode(), bean.getSelected());
+            for (WalmartCheckoutBean.CouponList bean : couponsAvailable) {
+                couponsStatus.put(bean.getCouponCode(), bean.getChecked());
             }
         }
     }
@@ -264,7 +235,7 @@ public class CouponListDialog extends DialogFragment {
         final ArrayList<Fragment> fragments = new ArrayList<>();
         for (int i = 0; i < titles.size(); i++) {
             CouponListFragment fragment = CouponListFragment.newInstance(i);
-            //fragment.setCouponListVOS(i == 0 ? couponsAvailable : couponsNoAvailable);
+            fragment.setCouponListVOS(i == 0 ? couponsAvailable : couponsNoAvailable);
             fragments.add(fragment);
         }
         return fragments;
@@ -287,7 +258,7 @@ public class CouponListDialog extends DialogFragment {
     }
 
     public interface OnKeyLister {
-        void onCallBack();
+        void onCallBack(List<String> couponId);
     }
 
     private OnKeyLister onKeyLister;
@@ -295,4 +266,10 @@ public class CouponListDialog extends DialogFragment {
     public void setOnKeyLister(OnKeyLister onKeyLister) {
         this.onKeyLister = onKeyLister;
     }
+
+    public void updateCoupon(List<String> couponId) {
+        onKeyLister.onCallBack(couponId);
+        dismiss();
+    }
+
 }
