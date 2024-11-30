@@ -526,15 +526,11 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             return;
         setNoPermissionVisible(3);
         if (!locationAndGpsEnable()) {
-            if (isFirst && !hasAddressInfo()) {
-                showNoAddressLocationPopup(false);
-            }
             if (isFirst) {
                 setLocationFailVisible(2);
             }
         } else {
             if (isFirst && !hasAddressInfo()) {
-                showNoAddressLocationPopup(true);
                 startLocation(4);
             } else {
                 showLoading();
@@ -551,32 +547,6 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     //是否有地址
     private boolean hasAddressInfo() {
         return addressVOList != null && !addressVOList.isEmpty();
-    }
-
-    private void showNoAddressLocationPopup(boolean isOpenLocation) {
-        CommonPopup commonPopup = new CommonPopup(getContext());
-        commonPopup.setCloseListener(new CommonPopup.OnCloseListener() {
-            @Override
-            public void close() {
-                if (!isOpenLocation) {
-                    no_permission.setVisibility(View.VISIBLE);
-                }
-            }
-        });
-        commonPopup.setTitle("未找到您的收货地址");
-        commonPopup.setContent(isOpenLocation ? "建议您新增收货地址\n便于我们更准确地为您展示商品" : "建议您开启定位或新增收货地址\n便于我们更准确地为您展示商品");
-        View.OnClickListener onClickListener = v -> AccountHelper.getInstance().doLoginIfNeed(ShopAddressSelectFragment.this, (currentFragment) -> {
-            editAddress(null);
-        });
-        if (!isOpenLocation) {
-            commonPopup.setTopText("开启定位").withTopClick(v -> doApplyPermissions(getActivity()));
-            commonPopup.setBottomText("新增收货地址")
-                    .withBottomClick(onClickListener)
-                    .showPopupWindow();
-        } else {
-            commonPopup.setTopText("新增收货地址").withTopClick(onClickListener);
-        }
-
     }
 
     public void startLocation(int source) {

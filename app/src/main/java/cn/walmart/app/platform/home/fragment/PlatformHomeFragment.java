@@ -54,6 +54,7 @@ import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.constant.RefreshState;
 import com.scwang.smartrefresh.layout.listener.SimpleMultiPurposeListener;
+import com.sobot.chat.utils.SharedPreferencesUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
@@ -89,6 +90,7 @@ import cn.walmart.app.platform.home.bean.TabsBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.popup.CommonPopup;
 import cn.walmart.app.popup.HomeAdPopup;
 import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
@@ -297,14 +299,14 @@ public class PlatformHomeFragment extends BaseFragment {
     private AddressViewModel mAddressViewModel;
     private boolean mShouldScroll;
     private int mToPostion;
-    private List<ThreeColumnsTitle> mAllCateS = new ArrayList<>();;
+    private List<ThreeColumnsTitle> mAllCateS = new ArrayList<>();
 
     @SuppressLint("WrongConstant")
     @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
             R.id.ly_message, R.id.ly_message_style_A, R.id.tv_location_open,
             R.id.city_name, R.id.city_name_style_A, R.id.location_view_close,
             R.id.iv_location_icon_style_A, R.id.tvDeliveryTime,
-            R.id.tv_select_location, R.id.tv_open_positioning, R.id.rl_new_user_login,R.id.iv_tab_arrow})
+            R.id.tv_select_location, R.id.tv_open_positioning, R.id.rl_new_user_login, R.id.iv_tab_arrow})
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_scan:
@@ -532,7 +534,6 @@ public class PlatformHomeFragment extends BaseFragment {
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
-
         //doApplyPermissions();
         mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
         mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
@@ -540,8 +541,13 @@ public class PlatformHomeFragment extends BaseFragment {
             public void onChanged(Boolean success) {
                 hideLoading();
                 mLocationEnable = false;
-                if (success != null && !success) {
+                if (success == null) return;
+                if (!success) {
                     showToast("更换地址失败，请稍后再试");
+                    return;
+                }
+                if (!mAddressViewModel.hasAddress()) {
+                    showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
                 }
             }
         });
@@ -630,6 +636,35 @@ public class PlatformHomeFragment extends BaseFragment {
             listJoinTheme();
         }*/
 
+    }
+
+    private void showNoAddressLocationPopup(boolean isOpenLocation) {
+        //每天弹一次
+        String noAddressPopRecordKey = "noAddressPopRecord";
+        long noAddressPopRecordDate = SharedPreferencesUtil.getLongData(getContext(), noAddressPopRecordKey, 0);
+        if (DateUtil.isToday(noAddressPopRecordDate)) return;
+        SharedPreferencesUtil.saveLongData(getContext(), noAddressPopRecordKey, System.currentTimeMillis());
+        CommonPopup commonPopup = new CommonPopup(getContext());
+        commonPopup.setTitle("未找到您的收货地址");
+        commonPopup.setContent(isOpenLocation ? "建议您新增收货地址\n便于我们更准确地为您展示商品" : "建议您开启定位或新增收货地址\n便于我们更准确地为您展示商品");
+        commonPopup.setCloseListener(new CommonPopup.OnCloseListener() {
+            @Override
+            public void close() {
+
+            }
+        });
+        View.OnClickListener onClickListener = v -> AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+            city_name_style_A.performClick();
+        });
+        if (!isOpenLocation) {
+            commonPopup.setTopText("开启定位").withTopClick(v -> doApplyPermissions());
+            commonPopup.setBottomText("新增收货地址")
+                    .withBottomClick(onClickListener)
+                    .showPopupWindow();
+        } else {
+            commonPopup.setTopText("新增收货地址").withTopClick(onClickListener);
+        }
+        commonPopup.showPopupWindow();
     }
 
     private void getCheckCaptain() {
@@ -1044,11 +1079,11 @@ public class PlatformHomeFragment extends BaseFragment {
 
     private boolean isNeedShowADPop() {
         long latestTimeStamp = PreferenceUtil.getLong(getContext(), PreferenceUtil.KEY_AD_LATEST_SHOW, -1);
-        if(latestTimeStamp>0){
+        if (latestTimeStamp > 0) {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             String latestDate = sdf.format(new Date(latestTimeStamp));
             String todayDate = sdf.format(new Date());
-            if(latestDate!=null&&latestDate.equals(todayDate)){
+            if (latestDate != null && latestDate.equals(todayDate)) {
                 return false;
             }
         }
@@ -1848,7 +1883,7 @@ public class PlatformHomeFragment extends BaseFragment {
             int movePostion = postion - firstItem;
             if (movePostion >= 0 && movePostion < recyclerView.getChildCount()) {
                 int top = recyclerView.getChildAt(movePostion).getTop();
-                recyclerView.smoothScrollBy(0,top);
+                recyclerView.smoothScrollBy(0, top);
             }
         } else {
             recyclerView.smoothScrollToPosition(postion);
@@ -1867,10 +1902,10 @@ public class PlatformHomeFragment extends BaseFragment {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
-                if(mShouldScroll && RecyclerView.SCROLL_STATE_IDLE == newState){
-                    LogUtil.d("PlatformHome","onScrollStateChanged  SCROLL_STATE_IDLE and ShouldScroll");
+                if (mShouldScroll && RecyclerView.SCROLL_STATE_IDLE == newState) {
+                    LogUtil.d("PlatformHome", "onScrollStateChanged  SCROLL_STATE_IDLE and ShouldScroll");
                     mShouldScroll = false;
-                    smoothMoveToPosition(recyclerView,mToPostion);
+                    smoothMoveToPosition(recyclerView, mToPostion);
                 }
             }
 
@@ -1922,7 +1957,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
     public void showTab() {
         List<TabsBean> tabs = tabTVB.getTabs();
-        if(mAllCateS.isEmpty()){
+        if (mAllCateS.isEmpty()) {
             //默认选中的tab项
             int defaultTabItem = defaultTab == 0 ? tabTVB.getDefaultTab() : defaultTab;
             for (int i = 0; i < tabs.size(); i++) {
@@ -1968,10 +2003,10 @@ public class PlatformHomeFragment extends BaseFragment {
             String backgroundImg = tabTVB.getBackgroundImg();
             ImageView tabIcon = helper.getView(R.id.iv_tab_icon);
             TextView tvTitle = helper.getView(R.id.tv_category_title);
-            if(StringUtil.isEmpty(cate.getPic())){
+            if (StringUtil.isEmpty(cate.getPic())) {
                 tabIcon.setVisibility(View.GONE);
                 tvTitle.setVisibility(View.VISIBLE);
-            }else {
+            } else {
                 tabIcon.setVisibility(View.VISIBLE);
                 Glide.with(mContext).load(cate.getPic()).into(tabIcon);
                 tvTitle.setVisibility(View.GONE);
@@ -1998,11 +2033,11 @@ public class PlatformHomeFragment extends BaseFragment {
                 ly_cate.setGravity(Gravity.CENTER_VERTICAL);
                 ImageView ivSelectFire = helper.getView(R.id.iv_select_fire);
                 if (cate.getCheck()) {
-                    LogUtils.d(TAG,cate.getTitle()+" is checked");
+                    LogUtils.d(TAG, cate.getTitle() + " is checked");
                     tvTitle.setTextSize(16);
                     tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
                     ivSelectFire.setVisibility(View.VISIBLE);
-                    helper.setGone(R.id.view_select_indicates,true);
+                    helper.setGone(R.id.view_select_indicates, true);
                     /*if (!StringUtil.isEmpty(subActiveColorBean.getActiveSubBgColor())) {
                         CornerBorderDrawable.setDrawable(tv_category_name,
                                 SizeUtil.pxFormDip(10, mContext),
@@ -2012,11 +2047,11 @@ public class PlatformHomeFragment extends BaseFragment {
                         ly_cate.setBackgroundColor(Color.parseColor(activeColorBean.getActiveBgColor()));
                     }*/
                 } else {
-                    LogUtils.d(TAG,cate.getTitle()+" is unchecked");
+                    LogUtils.d(TAG, cate.getTitle() + " is unchecked");
                     ivSelectFire.setVisibility(View.INVISIBLE);
                     tvTitle.setTextSize(14);
                     tvTitle.setTypeface(Typeface.DEFAULT);
-                    helper.setGone(R.id.view_select_indicates,false);
+                    helper.setGone(R.id.view_select_indicates, false);
                     //CornerBorderDrawable.setDrawable(tv_category_name,
                     //     SizeUtil.pxFormDip(10, mContext),
                     //    Color.parseColor(StringUtil.isEmpty(subDefaultColorBean.getSubBgColor()) ? "#00000000" : subDefaultColorBean.getSubBgColor()));//没选中，子标题背景色设置为透明
@@ -2088,20 +2123,21 @@ public class PlatformHomeFragment extends BaseFragment {
 
     /**
      * 接收tab展开弹窗、切换tab等事件
+     *
      * @param event
      */
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onShowAllKindTabsWindow(TabSelectEvent event) {
-        if(event.getType() == TabSelectEvent.EVENT_SHOW_TAB_WINDOW){
+        if (event.getType() == TabSelectEvent.EVENT_SHOW_TAB_WINDOW) {
             showAllKindTabsWindow(event.getAllCates());
-        }else if(event.getType() == TabSelectEvent.EVENT_TYPE_CHANGED){
+        } else if (event.getType() == TabSelectEvent.EVENT_TYPE_CHANGED) {
             refreshThreeColumns(mAllCateS.get(event.getPos()));
         }
     }
 
-    private void showAllKindTabsWindow(List<ThreeColumnsTitle> allCates){
-        if(!AllkindTabsPopuWinsow.isShowing() && allCates!= null && !allCates.isEmpty()){
-            AllkindTabsPopuWinsow.createPopupWindow(getActivity(),allCates,getActivity().getWindow());
+    private void showAllKindTabsWindow(List<ThreeColumnsTitle> allCates) {
+        if (!AllkindTabsPopuWinsow.isShowing() && allCates != null && !allCates.isEmpty()) {
+            AllkindTabsPopuWinsow.createPopupWindow(getActivity(), allCates, getActivity().getWindow());
             AllkindTabsPopuWinsow.showPopupWindowAsDropDown(mSearchBarLy_style_A);
         }
     }
