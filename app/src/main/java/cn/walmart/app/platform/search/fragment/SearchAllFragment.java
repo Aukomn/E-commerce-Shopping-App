@@ -884,6 +884,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         mAdapter.setNewData(new ArrayList<>());
         viewModel.searchData.setValue(new ArrayList<>());
         viewModel.recommendedData.setValue(new ArrayList<>());
+        noDataLayout.setVisibility(View.GONE);
     }
 
     private void setRecommendMode() {

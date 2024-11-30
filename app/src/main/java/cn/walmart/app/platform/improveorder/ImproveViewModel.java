@@ -28,7 +28,7 @@ import timber.log.Timber;
 public class ImproveViewModel extends BaseViewModel {
 
     public final MutableLiveData<List<CategoryProductEntity>> improveItemList = new MutableLiveData<>();
-    public final MutableLiveData<Boolean> loadDataCompleted = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> loadDataHasMore = new MutableLiveData<>();
 
     public void getImproveData(BaseFragment context, CategoryProductReq params, boolean isLoading) {
         if (isLoading) {
@@ -63,7 +63,7 @@ public class ImproveViewModel extends BaseViewModel {
                             ToastUtil.alertCenter(context.requireContext(), "没搜到相关数据");
                         }
                         improveItemList.setValue(new ArrayList<>());
-                        loadDataCompleted.setValue(!hasMore);
+                        loadDataHasMore.setValue(hasMore);
                     }
 
                 }, throwable -> {
@@ -99,7 +99,7 @@ public class ImproveViewModel extends BaseViewModel {
                             }
                         }
                         improveItemList.setValue(list);
-                        loadDataCompleted.setValue(!hasMore);
+                        loadDataHasMore.setValue(hasMore);
                         return;
                     }
                     ToastUtil.alertCenter(context.requireContext(), "刷新价格失败！");
