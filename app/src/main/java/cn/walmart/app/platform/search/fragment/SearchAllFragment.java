@@ -493,6 +493,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             if (hasMore) {
                 refreshLayout.setEnableLoadMore(true);
             } else {
+                CategoryProductEntity entity = new CategoryProductEntity();
+                entity.categoryName = "NO_MORE_DATA";
+                mAdapter.addData(entity);
                 refreshLayout.setEnableLoadMore(false);
             }
         });
@@ -511,7 +514,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             if (!ObjectUtils.isEmpty(data)) {
                 if (params.getPageNum() == 1) {
                     CategoryProductEntity entity = new CategoryProductEntity();
-                    entity.categoryName = "猜你喜欢";
+                    entity.categoryName = "GUESS_LIKE";
                     mAdapter.addData(entity);
                 }
                 mAdapter.addData(data);

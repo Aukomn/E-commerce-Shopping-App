@@ -39,16 +39,16 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     public CategoryProductAdapter(List<CategoryProductEntity> data) {
         super(data);
-        initItemType();
-    }
-
-    protected void initItemType() {
         addItemType(0, R.layout.item_category_product2);
         addItemType(1, R.layout.item_category_product);
     }
 
     @Override
     protected void convert(@NonNull BaseViewHolder holder, CategoryProductEntity item) {
+        if (item.getItemType() < 0) {
+            //拓展功能 itemType<0 时，不set数据，直接展示initItemType的布局，
+            return;
+        }
         if (item.getItemType() == 0) {
             holder.setText(R.id.tv_title, item.categoryName);
             return;

@@ -75,6 +75,7 @@ public class FilterView extends LinearLayout {
             if (callback != null) {
                 callback.callback(type.get(), low, high);
             }
+            currentTab = "clear";
             clear();
         });
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
@@ -113,12 +114,14 @@ public class FilterView extends LinearLayout {
                 adapter.notifyItemChanged(i);
             }
             callback.callback(null, -1);
+            currentTab = "clear";
             clear();
         });
 
         TextView btnDone = findViewById(R.id.btn_done);
         btnDone.setOnClickListener(v -> {
             callback.callback(adapter.getItem(mPosition.get()), mPosition.get());
+            currentTab = "clear";
             clear();
         });
 
@@ -173,6 +176,7 @@ public class FilterView extends LinearLayout {
                 adapter.notifyItemChanged(i);
             }
             callback.callback("全部", null);
+            currentTab = "clear";
             clear();
         });
 
@@ -231,6 +235,7 @@ public class FilterView extends LinearLayout {
                     callback.callback(priceRange.name, priceRange.min + "," + priceRange.max);
                 }
             }
+            currentTab = "clear";
             clear();
         });
 
@@ -276,14 +281,17 @@ public class FilterView extends LinearLayout {
             switch (checkedId) {
                 case R.id.btn_sale_num:
                     callback.callback(textSale, FieldType.SALE_NUM, SortType.DEC);
+                    currentTab = "clear";
                     clear();
                     break;
                 case R.id.btn_price_low_to_high:
                     callback.callback(textPriceLowToHigh, FieldType.PRICE, SortType.ASC);
+                    currentTab = "clear";
                     clear();
                     break;
                 case R.id.btn_price_high_to_low:
                     callback.callback(textPriceHighToLow, FieldType.PRICE, SortType.DEC);
+                    currentTab = "clear";
                     clear();
                     break;
             }
@@ -350,6 +358,7 @@ public class FilterView extends LinearLayout {
                     deliverCode = filterList.get(0).deliveryCode;
             }
             callback.callback(deliveryName, deliverCode);
+            currentTab = "clear";
             clear();
         });
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
