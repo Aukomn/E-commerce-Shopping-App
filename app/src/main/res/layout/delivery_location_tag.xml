@@ -18,6 +18,9 @@
         android:layout_width="18dp"
         android:layout_height="18dp"
         android:layout_gravity="center_vertical"
+        android:paddingTop="2dp"
+        android:paddingRight="2dp"
+        android:paddingBottom="2dp"
         android:src="@mipmap/ic_location_tag_add"
         android:visibility="visible" />
 
