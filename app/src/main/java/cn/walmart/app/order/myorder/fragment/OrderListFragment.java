@@ -228,7 +228,7 @@ public class OrderListFragment extends BaseFragment {
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情
             String orderId = mAdapter.getItem(i).orderCode;
-//            start(NormalOrderDetailFragment.getInstance(orderId));
+         //  start(AfterSaleDetailsFragment.getInstance(orderId));
             ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
 
         });

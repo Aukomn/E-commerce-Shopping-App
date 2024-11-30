@@ -2562,10 +2562,7 @@ public interface ApiService2 {
     Observable<ShopMessageDataBean> getShopMessageData(@Query("storeId") String storeId);
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/evaluateTags")
-    Observable<ShopBiaoQianDataBean> getShopevaluateTags(@Body Map<String, Object> options);
-    //商品标签
-    @POST("social-web/frontapi/mycommentpublish/comment/add")
-    Observable<ResultCode> getcommentadd(@Body Map<String, Object> options);
+    Observable<ResultCode<List<ShopBiaoQianDataBean>>> getShopevaluateTags(@Body Map<String, Object> options);
     //获取物流和店铺标签-字典
     @POST("social-web/public/config/listMultiCode")
     Observable<ResultCode> getShoplistMultiCode(@Body Map<String, Object> options);
@@ -2990,4 +2987,8 @@ public interface ApiService2 {
     //选择优惠券
     @POST("/frontier-trade-web/frontapi/checkout/user/coupon/update")
     Observable<HttpResponse<WalmartCheckoutBean>> couponUpdate(@Body Map<String, Object> options);
+
+    //取消售后申请
+    @GET("/oms-api/frontapi/myreverseorderdetail/return/cancel/update")
+    Observable<ResponseBody> getMyorderdetailreturncancel(@Query("id")String id);
 }
