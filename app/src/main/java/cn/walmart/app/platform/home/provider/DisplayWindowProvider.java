@@ -32,6 +32,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
+import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -57,6 +58,7 @@ import io.reactivex.schedulers.Schedulers;
 public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
     private final BaseFragment mFragment;
     private int moduleType = 1;
+    //module对应的商品数据
     private HashMap<Integer, List<GoodModuleDataBean.ListObj>> windowGoodsMap = new HashMap<>();
     private HashMap<Banner, Integer> bannerMap = new HashMap<>();
 
@@ -178,7 +180,6 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                                 List<GoodModuleDataBean.ListObj> obj = windowGoodsMap.get(index);
                                 List<BannerData> child = new ArrayList<>();
                                 if (index == 0) {
-                                    List<GoodModuleDataBean.ListObj> child2 = new ArrayList<>();
                                     for (int i = 0; i < obj.size(); i++) {
                                         if (i % 2 == 0) {
                                             BannerData bd = new BannerData();
@@ -247,6 +248,12 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             tvSlogan.setTextColor(Color.parseColor(bean.getSubTitleNameColor()));
             Banner banner = v.findViewById(R.id.banner);
             banner.setScrollTime(400);
+            banner.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    LinkDataUtil.setLinkClick(mFragment,bean.getLink());
+                }
+            });
             banner.addOnPageChangeListener(new OnPageChangeListener() {
                 @Override
                 public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
@@ -333,6 +340,12 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             LinearLayout llValue = v.findViewById(R.id.llValue);
             Banner banner = v.findViewById(R.id.banner1);
             banner.setScrollTime(400);
+            banner.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    LinkDataUtil.setLinkClick(mFragment,bean.getLink());
+                }
+            });
             banner.addOnPageChangeListener(new OnPageChangeListener() {
                 @Override
                 public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {

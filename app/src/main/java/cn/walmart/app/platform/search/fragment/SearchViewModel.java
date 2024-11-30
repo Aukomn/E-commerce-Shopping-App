@@ -36,8 +36,8 @@ public class SearchViewModel extends BaseViewModel {
     public final MutableLiveData<List<CategoryProductEntity>> recommendedData = new MutableLiveData<>();
     public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
     public final MutableLiveData<Boolean> needRefreshAllData = new MutableLiveData<>();
-    public final MutableLiveData<Boolean> searchDataCompleted = new MutableLiveData<>();
-    public final MutableLiveData<Boolean> recommendDataCompleted = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> searchDataHasMore = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> recommendDataHasMore = new MutableLiveData<>();
 
 
     public void fuzzySearch(BaseFragment context, String key) {
@@ -80,8 +80,18 @@ public class SearchViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     if (result.isSuccess()) {
+                        if (result.getData().totalCount != null && result.getData().totalCount != 0) {
+                            // totalCount计算
+                            int showCount = params.getPageNum() * params.getPageSize();
+                            if (showCount >= result.getData().totalCount) {
+                                result.getData().hasMore = false;
+                            } else {
+                                result.getData().hasMore = true;
+                            }
+                        }
+                        boolean hasMore = result.getData().hasMore;
                         if (!ObjectUtils.isEmpty(result.getData().productList)) {
-                            refreshProductsPrice(context, params, result.getData().productList, isLoading, isRecommended, result.getData().hasMore);
+                            refreshProductsPrice(context, params, result.getData().productList, isLoading, isRecommended, hasMore);
                             return;
                         }
                         if (isLoading) {
@@ -95,12 +105,10 @@ public class SearchViewModel extends BaseViewModel {
                         } else {
                             searchData.setValue(new ArrayList<>());
                         }
-                        if (!result.getData().hasMore) {
-                            if (isRecommended) {
-                                recommendDataCompleted.setValue(true);
-                            } else {
-                                searchDataCompleted.setValue(true);
-                            }
+                        if (isRecommended) {
+                            recommendDataHasMore.setValue(hasMore);
+                        } else {
+                            searchDataHasMore.setValue(hasMore);
                         }
                     }
 
@@ -143,12 +151,10 @@ public class SearchViewModel extends BaseViewModel {
                         } else {
                             searchData.setValue(list);
                         }
-                        if (!hasMore) {
-                            if (isRecommended) {
-                                recommendDataCompleted.setValue(true);
-                            } else {
-                                searchDataCompleted.setValue(true);
-                            }
+                        if (isRecommended) {
+                            recommendDataHasMore.setValue(hasMore);
+                        } else {
+                            searchDataHasMore.setValue(hasMore);
                         }
                         refreshCartItemsTagCount(context, list);
                         return;

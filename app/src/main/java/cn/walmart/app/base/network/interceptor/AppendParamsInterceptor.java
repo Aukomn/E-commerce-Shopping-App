@@ -34,6 +34,7 @@ public class AppendParamsInterceptor implements Interceptor {
             final String token = AccountHelper.getInstance().getToken();
 //            builder.addQueryParameter("ut", "11ae1b5c7c7354878a4f788e2e3d5401e");
             builder.addQueryParameter("ut", token);
+            Log.v("--->token","token="+token);
         } else {
             final String sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
             builder.addQueryParameter("sessionId", sessionId);

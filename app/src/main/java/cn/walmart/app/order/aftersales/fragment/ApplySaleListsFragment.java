@@ -12,6 +12,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -45,8 +46,11 @@ import cn.walmart.app.utils.BigDecimalUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import kotlinx.coroutines.flow.Flow;
+import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
-//go_pay
+
+
+
 public class ApplySaleListsFragment extends BaseFragment {
     @BindView(R.id.rv_order_list)
     RecyclerView mOrderListRV;
@@ -57,23 +61,29 @@ public class ApplySaleListsFragment extends BaseFragment {
 
     @BindView(R.id.cb_item_choice)
     CheckBox cb_item_choice;
-
     @BindView(R.id.tv_select_all)
     TextView tv_select_all;
-    String orderCode="";
+
+    @BindView(R.id.ctl_enter)
+    ConstraintLayout ctl_enter;
+
+    String orderCode = "";
     ApplySaleListAdapter applySaleListAdapter;
     ApplySaleListFinshAdapter applySaleListFinshAdapter;
-   List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList;
+    List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList;
     @BindView(R.id.smartrefreshlayout)
     SmartRefreshLayout smartrefreshlayout;
     RecyclerView salefinshrecyclerview;
     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList;
+
     @Override
     protected int getLayoutId() {
         getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
         return R.layout.fragment_applysale_lists;
     }
+
     public static final String EXTRA_ORDER_CODE = "orderCode";
+
     public static ApplySaleListsFragment newInstance(String orderCode) {
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_ORDER_CODE, orderCode);
@@ -81,6 +91,7 @@ public class ApplySaleListsFragment extends BaseFragment {
         fragment.setArguments(bundle);
         return fragment;
     }
+
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
@@ -91,66 +102,67 @@ public class ApplySaleListsFragment extends BaseFragment {
                 .init();
     }
 
-    @SuppressLint({"CheckResult", "MissingInflatedId"})
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         orderCode = getArguments().getString(EXTRA_ORDER_CODE);
+        Log.v("--->orderCode", "orderCode=" + orderCode);
         iv_goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 pop();
             }
         });
-        itemsDTOList=new ArrayList<>();
-        applySaleListAdapter=new ApplySaleListAdapter();
+        itemsDTOList = new ArrayList<>();
+        applySaleListAdapter = new ApplySaleListAdapter();
         mOrderListRV.setLayoutManager(new LinearLayoutManager(getContext()));
         mOrderListRV.setAdapter(applySaleListAdapter);
-         View foot_applysalelists=LayoutInflater.from(requireContext()).inflate(R.layout.foot_applysalelists,null);
+        View foot_applysalelists = LayoutInflater.from(requireContext()).inflate(R.layout.foot_applysalelists, null);
         applySaleListAdapter.addFooterView(foot_applysalelists);
-        salefinshrecyclerview=foot_applysalelists.findViewById(R.id.salefinshrecyclerview);
+        salefinshrecyclerview = foot_applysalelists.findViewById(R.id.salefinshrecyclerview);
         salefinshrecyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        applySaleListFinshAdapter=new ApplySaleListFinshAdapter();
+        applySaleListFinshAdapter = new ApplySaleListFinshAdapter();
         salefinshrecyclerview.setAdapter(applySaleListFinshAdapter);
-        salefinshList=new ArrayList<>();
+        salefinshList = new ArrayList<>();
         applySaleListFinshAdapter.setNewData(salefinshList);
         getmyorderdetailOrderCode();
         setClickListener();
     }
+
     @SuppressLint("CheckResult")
-    public void  setClickListener(){
+    public void setClickListener() {
         applySaleListAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int position) {
-                if(view.getId()==R.id.iv_check){
-                    if(itemsDTOList.get(position).getChecked().equals("1")){
+                if (view.getId() == R.id.iv_check) {
+                    if (itemsDTOList.get(position).getChecked().equals("1")) {
                         itemsDTOList.get(position).setChecked("0");
-                    }else {
+                    } else {
                         itemsDTOList.get(position).setChecked("1");
                     }
                     applySaleListAdapter.notifyItemChanged(position);
-                   List<String>  selectList=new ArrayList<>();
-                  for(int index=0;index<itemsDTOList.size();index++){
-                           if(itemsDTOList.get(index).getChecked().equals("1")){
-                               selectList.add(itemsDTOList.get(index).getChecked());
-                         }
-                  }
-                    go_pay.setText("确定("+selectList.size()+")");
-                    if(itemsDTOList.size()==selectList.size()){
+                    List<String> selectList = new ArrayList<>();
+                    for (int index = 0; index < itemsDTOList.size(); index++) {
+                        if (itemsDTOList.get(index).getChecked().equals("1")) {
+                            selectList.add(itemsDTOList.get(index).getChecked());
+                        }
+                    }
+                    go_pay.setText("确定(" + selectList.size() + ")");
+                    if (itemsDTOList.size() == selectList.size()) {
                         cb_item_choice.setChecked(true);
-                    }else {
+                    } else {
                         cb_item_choice.setChecked(false);
                     }
                 }
-                if(view.getId()==R.id.iv_reduce){
-                     if(BigDecimalUtils.compareBig(itemsDTOList.get(position).getApplynum(),"0")){
-                         itemsDTOList.get(position).setApplynum(BigDecimalUtils.sub(itemsDTOList.get(position).getApplynum(),"1").toString());
-                     }
+                if (view.getId() == R.id.iv_reduce) {
+                    if (BigDecimalUtils.compareBig(itemsDTOList.get(position).getApplynum(), "0")) {
+                        itemsDTOList.get(position).setApplynum(BigDecimalUtils.sub(itemsDTOList.get(position).getApplynum(), "1").toString());
+                    }
                     applySaleListAdapter.notifyItemChanged(position);
                 }
 
-                if(view.getId()==R.id.iv_add){
-                    if(BigDecimalUtils.compareBig(itemsDTOList.get(position).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum(),itemsDTOList.get(position).getApplynum())){
-                        itemsDTOList.get(position).setApplynum(BigDecimalUtils.add(itemsDTOList.get(position).getApplynum(),"1").toString());
+                if (view.getId() == R.id.iv_add) {
+                    if (BigDecimalUtils.compareBig(itemsDTOList.get(position).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum(), itemsDTOList.get(position).getApplynum())) {
+                        itemsDTOList.get(position).setApplynum(BigDecimalUtils.add(itemsDTOList.get(position).getApplynum(), "1").toString());
                     }
                     applySaleListAdapter.notifyItemChanged(position);
                 }
@@ -160,58 +172,58 @@ public class ApplySaleListsFragment extends BaseFragment {
             @Override
             public void onClick(View view) {
                 cb_item_choice.setChecked(cb_item_choice.isChecked());
-                if(cb_item_choice.isChecked()){
-                    for(int index=0;index<itemsDTOList.size();index++){
-                        if(itemsDTOList.get(index).getChecked().equals("0")){
+                if (cb_item_choice.isChecked()) {
+                    for (int index = 0; index < itemsDTOList.size(); index++) {
+                        if (itemsDTOList.get(index).getChecked().equals("0")) {
                             itemsDTOList.get(index).setChecked("1");
                         }
                     }
-                }else {
-                    for(int index=0;index<itemsDTOList.size();index++){
-                        if(itemsDTOList.get(index).getChecked().equals("1")){
+                } else {
+                    for (int index = 0; index < itemsDTOList.size(); index++) {
+                        if (itemsDTOList.get(index).getChecked().equals("1")) {
                             itemsDTOList.get(index).setChecked("0");
                         }
                     }
                 }
                 applySaleListAdapter.notifyDataSetChanged();
-                List<String>  selectList=new ArrayList<>();
-                for(int index=0;index<itemsDTOList.size();index++){
-                    if(itemsDTOList.get(index).getChecked().equals("1")){
+                List<String> selectList = new ArrayList<>();
+                for (int index = 0; index < itemsDTOList.size(); index++) {
+                    if (itemsDTOList.get(index).getChecked().equals("1")) {
                         selectList.add(itemsDTOList.get(index).getChecked());
                     }
                 }
 
-                go_pay.setText("确定("+selectList.size()+")");
+                go_pay.setText("确定(" + selectList.size() + ")");
             }
         });
 
         tv_select_all.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Log.v("--->tv_select_all","onClick");
+                Log.v("--->tv_select_all", "onClick");
                 cb_item_choice.setChecked(!cb_item_choice.isChecked());
-                if(cb_item_choice.isChecked()){
-                    for(int index=0;index<itemsDTOList.size();index++){
-                        if(itemsDTOList.get(index).getChecked().equals("0")){
+                if (cb_item_choice.isChecked()) {
+                    for (int index = 0; index < itemsDTOList.size(); index++) {
+                        if (itemsDTOList.get(index).getChecked().equals("0")) {
                             itemsDTOList.get(index).setChecked("1");
                         }
                     }
-                }else {
-                    for(int index=0;index<itemsDTOList.size();index++){
-                        if(itemsDTOList.get(index).getChecked().equals("1")){
+                } else {
+                    for (int index = 0; index < itemsDTOList.size(); index++) {
+                        if (itemsDTOList.get(index).getChecked().equals("1")) {
                             itemsDTOList.get(index).setChecked("0");
                         }
                     }
                 }
                 applySaleListAdapter.notifyDataSetChanged();
-                List<String>  selectList=new ArrayList<>();
-                for(int index=0;index<itemsDTOList.size();index++){
-                    if(itemsDTOList.get(index).getChecked().equals("1")){
+                List<String> selectList = new ArrayList<>();
+                for (int index = 0; index < itemsDTOList.size(); index++) {
+                    if (itemsDTOList.get(index).getChecked().equals("1")) {
                         selectList.add(itemsDTOList.get(index).getChecked());
                     }
                 }
 
-                go_pay.setText("确定("+selectList.size()+")");
+                go_pay.setText("确定(" + selectList.size() + ")");
             }
         });
         smartrefreshlayout.setEnableLoadMore(false);
@@ -223,65 +235,71 @@ public class ApplySaleListsFragment extends BaseFragment {
                     public void run() {
                         smartrefreshlayout.finishRefresh();
                     }
-                },1000);
+                }, 1000);
 
             }
         });
         go_pay.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> selectlist=new ArrayList<>();
-                 for(int index=0;index<itemsDTOList.size();index++){
-                     if(itemsDTOList.get(index).checked.equals("1")){
-                         selectlist.add(itemsDTOList.get(index));
-                     }
-                 }
-                 if(selectlist.size()==0){
-                     ToastUtils.show("请至少选择一个");
-                     return;
-                 }
-                start(ChooseAfterSalesFragment.newInstance(orderCode,new Gson().toJson(selectlist)));
+                List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> selectlist = new ArrayList<>();
+                for (int index = 0; index < itemsDTOList.size(); index++) {
+                    if (itemsDTOList.get(index).checked.equals("1")) {
+                        selectlist.add(itemsDTOList.get(index));
+                    }
+                }
+                if (selectlist.size() == 0) {
+                    ToastUtils.show("请至少选择一个");
+                    return;
+                }
+                startWithPop(ChooseAfterSalesFragment.newInstance(orderCode, new Gson().toJson(selectlist)));
+
             }
         });
 
     }
+
     @SuppressLint("CheckResult")
-    public void getmyorderdetailOrderCode(){
-        Map<String,Object> hashMap=new HashMap<String,Object>();
-        hashMap.put("flag","fdpimcsro");
-        hashMap.put("orderCode",orderCode);
+    public void getmyorderdetailOrderCode() {
+
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getmyorderdetailOrderCode(hashMap)
+                .getmyorderdetailOrderCode(orderCode, "fdpimcsro")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     try {
-                        String  results=result.string();
-                        //   Log.v("--->getmyorderdetail",results);
-                        MyorderdetailOrderBean myorderdetailOrderBean=  GsonUtils.fromJson(new Gson(),results,MyorderdetailOrderBean.class);
-                        Log.v("--->getmyorderdetail","getOrders="+myorderdetailOrderBean.getData().getOrders().size()+",getItems="+myorderdetailOrderBean.getData().getOrders().get(0).getItems().size());
-//                        for(int index=0;index<myorderdetailOrderBean.getData().getOrders().get(0).getItems().size();index++){
-//                        }
-                        if(myorderdetailOrderBean.getData().getOrders().size()>0&&myorderdetailOrderBean.getData().getOrders().get(0).getItems().size()>0){
-                            itemsDTOList.addAll(myorderdetailOrderBean.getData().getOrders().get(0).getItems());
-                            for(int index=0;index<itemsDTOList.size();index++){
-                                BigDecimal bigDecimal = new BigDecimal(itemsDTOList.get(index).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum());
-                                itemsDTOList.get(index).getSupportedReturnTypes().get(0).setAvailableReturnProductItemNum(bigDecimal.setScale( 0, BigDecimal.ROUND_DOWN ).longValue()+"");
-                                itemsDTOList.get(index).setApplynum(bigDecimal.setScale( 0, BigDecimal.ROUND_DOWN ).longValue()+"");
+                        String results = result.string();
+                        MyorderdetailOrderBean myorderdetailOrderBean = GsonUtils.fromJson(new Gson(), results, MyorderdetailOrderBean.class);
+
+                        if (myorderdetailOrderBean.getCode().equals("0")) {
+                            if (myorderdetailOrderBean.getData().getOrders().size() > 0 && myorderdetailOrderBean.getData().getOrders().get(0).getItems().size() > 0 && !myorderdetailOrderBean.getData().getOrders().get(0).getItems().get(0).getSupportedReturnTypes().isEmpty() && myorderdetailOrderBean.getData().getOrders().get(0).getItems().get(0).getSupportedReturnTypes().size() > 0) {
+                                itemsDTOList.addAll(myorderdetailOrderBean.getData().getOrders().get(0).getItems());
+                                for (int index = 0; index < itemsDTOList.size(); index++) {
+                                    BigDecimal bigDecimal = new BigDecimal(itemsDTOList.get(index).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum());
+                                    itemsDTOList.get(index).getSupportedReturnTypes().get(0).setAvailableReturnProductItemNum(bigDecimal.setScale(0, BigDecimal.ROUND_DOWN).longValue() + "");
+                                    itemsDTOList.get(index).setApplynum(bigDecimal.setScale(0, BigDecimal.ROUND_DOWN).longValue() + "");
+                                }
+                                applySaleListAdapter.setNewData(itemsDTOList);
+                            } else {
+                                salefinshList.addAll(myorderdetailOrderBean.getData().getOrders().get(0).getItems());
+                                applySaleListFinshAdapter.setNewData(salefinshList);
                             }
-
                         }
-                        applySaleListAdapter.setNewData(itemsDTOList);
-                    }catch (Exception e){
+                        if (itemsDTOList.size() > 0) {
+                            ctl_enter.setVisibility(View.VISIBLE);
+                        } else {
+                            ctl_enter.setVisibility(View.GONE);
+                        }
+
+                    } catch (Exception e) {
                         e.printStackTrace();
+
                     }
-
-
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
-                    Log.v("--->getmyorderdetail","throwable="+throwable.getMessage());
+
                 });
     }
 }

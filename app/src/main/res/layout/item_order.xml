@@ -17,15 +17,56 @@
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/tv_order_state"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/color_111314"
-        android:textSize="@dimen/sp_13"
+        android:gravity="right|center_vertical"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:text="已完成" />
+        android:orientation="horizontal">
+        <cn.walmart.app.widget.timber.TimerWidget
+            android:id="@+id/tw_active_timer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/dp_1"
+            android:paddingBottom="@dimen/dp_1"
+            app:dayBgColor="@color/color_transparent"
+            app:dayUnit="天"
+            android:layout_marginRight="@dimen/dp_10"
+            app:isHideTimeBackground="true"
+            app:isShowDay="false"
+            android:visibility="gone"
+            app:isShowHour="true"
+            app:isShowMillisecond="false"
+            app:isShowMinute="true"
+            app:isShowSecond="true"
+            app:isShowTimeBgDivisionLine="false"
+            app:isShowUnit="true"
+            app:isSuffixTextBold="true"
+            app:isTimeTextBold="false"
+            app:suffixGravity="center"
+            app:suffixHour="时"
+            app:suffixMinute="分"
+            app:suffixSecond="秒"
+            app:suffixTextColor="@color/card_red_color"
+            app:suffixTextSize="12sp"
+            app:timeBgBorderRadius="4dp"
+            app:timeBgColor="#ffffff"
+            app:timeBgDivisionLineColor="@color/card_red_color"
+            app:timeBgDivisionLineSize="1dp"
+            app:timeBgRadius="4dp"
+            app:timeBgSize="20dp"
+            app:timeTextColor="@color/color_ed220b"
+            app:timeTextSize="13sp" />
+        <TextView
+            android:id="@+id/tv_order_state"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/color_111314"
+            android:textSize="@dimen/sp_13"
+            tools:text="已完成" />
+
+    </LinearLayout>
 
     <LinearLayout
         android:id="@+id/ll_action"
@@ -162,7 +203,15 @@
                 android:layout_height="1dp"
                 android:layout_gravity="center_horizontal"
                 android:background="#999999" />
-
+            <TextView
+                android:id="@+id/btn_LookFP"
+                android:layout_width="80dp"
+                android:layout_height="37dp"
+                android:gravity="center"
+                android:text="查看发票"
+                android:visibility="gone"
+                android:textColor="#111314"
+                android:textSize="@dimen/dp_12" />
             <TextView
                 android:id="@+id/tv_ZaiCiOpen"
                 android:layout_width="80dp"
@@ -230,6 +279,7 @@
             app:layout_constraintRight_toLeftOf="@id/btn_buy_again"
             app:layout_constraintTop_toTopOf="@id/btn_buy_again"
             tools:visibility="gone" />
+
 
         <TextView
             android:id="@+id/btn_evaluate"

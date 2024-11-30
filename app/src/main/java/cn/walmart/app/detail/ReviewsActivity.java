@@ -53,12 +53,12 @@ public class ReviewsActivity extends HyperBaseActivity {
     }
 
     private ArrayList<ReviewsData> getIntentData1() {
-        ArrayList<ReviewsData> reviews = getIntent().getParcelableArrayListExtra("reviews", ReviewsData.class);
+        ArrayList<ReviewsData> reviews = getIntent().getParcelableArrayListExtra("reviews");
         return (reviews != null && !reviews.isEmpty()) ? reviews : new ArrayList<>();
     }
 
     private ArrayList<EvaluateTag> getIntentData2() {
-        ArrayList<EvaluateTag> tags = getIntent().getParcelableArrayListExtra("tags", EvaluateTag.class);
+        ArrayList<EvaluateTag> tags = getIntent().getParcelableArrayListExtra("tags");
         return (tags != null && !tags.isEmpty()) ? tags : new ArrayList<>();
     }
 
@@ -71,7 +71,7 @@ public class ReviewsActivity extends HyperBaseActivity {
                         .size(getResources().getDimensionPixelSize(R.dimen.dp_12))
                         .build()
         );
-        binding.recycler.setAdapter(new BaseQuickAdapter<ReviewsData, BaseViewHolder>(R.layout.layout_reviews_item, getIntentData1()) {
+        binding.recycler.setAdapter(new BaseQuickAdapter<>(R.layout.layout_reviews_item, getIntentData1()) {
             @Override
             protected void convert(@NonNull BaseViewHolder baseViewHolder, ReviewsData reviewsData) {
                 ReviewsUtil.reviewMapping(LayoutReviewsItemBinding.bind(baseViewHolder.itemView), reviewsData);

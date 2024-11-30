@@ -385,7 +385,7 @@ public static class HermesBean implements Serializable {
         private double platformDiscountAmount;
         private double couponDiscountAmount;
         private double totalDiscountAmount;
-        private Object platformSummaryHermesList;
+        private List<PlatformSummaryHermesBean> platformSummaryHermesList;
         private Object storeSummaryHermesList;
         private double totalPaidDeposit;
         private double totalFreight;
@@ -448,18 +448,103 @@ public static class HermesBean implements Serializable {
             this.totalDiscountAmount = totalDiscountAmount;
         }
 
-        public Object getPlatformSummaryHermesList() {
+        public List<PlatformSummaryHermesBean> getPlatformSummaryHermesList() {
             return platformSummaryHermesList;
         }
 
-        public void setPlatformSummaryHermesList(Object platformSummaryHermesList) {
+        public void setPlatformSummaryHermesList(List<PlatformSummaryHermesBean> platformSummaryHermesList) {
             this.platformSummaryHermesList = platformSummaryHermesList;
         }
 
         public Object getStoreSummaryHermesList() {
             return storeSummaryHermesList;
         }
+public class PlatformSummaryHermesBean implements Serializable {
 
+    /**
+     * hermesId : 901011017910000
+     * type : 1000
+     * tagName : 满减
+     * tagDesc : 满111元减1元
+     * tips : 可立减1元
+     * totalNum : null
+     * discountAmount : 1
+     * productPicUrls : null
+     */
+
+    private long hermesId;
+    private int type;
+    private String tagName;
+    private String tagDesc;
+    private String tips;
+    private Object totalNum;
+    private int discountAmount;
+    private Object productPicUrls;
+
+    public long getHermesId() {
+        return hermesId;
+    }
+
+    public void setHermesId(long hermesId) {
+        this.hermesId = hermesId;
+    }
+
+    public int getType() {
+        return type;
+    }
+
+    public void setType(int type) {
+        this.type = type;
+    }
+
+    public String getTagName() {
+        return tagName;
+    }
+
+    public void setTagName(String tagName) {
+        this.tagName = tagName;
+    }
+
+    public String getTagDesc() {
+        return tagDesc;
+    }
+
+    public void setTagDesc(String tagDesc) {
+        this.tagDesc = tagDesc;
+    }
+
+    public String getTips() {
+        return tips;
+    }
+
+    public void setTips(String tips) {
+        this.tips = tips;
+    }
+
+    public Object getTotalNum() {
+        return totalNum;
+    }
+
+    public void setTotalNum(Object totalNum) {
+        this.totalNum = totalNum;
+    }
+
+    public int getDiscountAmount() {
+        return discountAmount;
+    }
+
+    public void setDiscountAmount(int discountAmount) {
+        this.discountAmount = discountAmount;
+    }
+
+    public Object getProductPicUrls() {
+        return productPicUrls;
+    }
+
+    public void setProductPicUrls(Object productPicUrls) {
+        this.productPicUrls = productPicUrls;
+    }
+}
         public void setStoreSummaryHermesList(Object storeSummaryHermesList) {
             this.storeSummaryHermesList = storeSummaryHermesList;
         }
@@ -652,7 +737,7 @@ public static class HermesBean implements Serializable {
         private Object liveId;
         private int deliveryType;
         private String deliveryDesc;
-        private int freight;
+        private double freight;
         private int   freightStatus;
         private String freightDesc;
         private Object freightCategoryList;
@@ -773,11 +858,11 @@ public static class HermesBean implements Serializable {
             this.deliveryDesc = deliveryDesc;
         }
 
-        public int getFreight() {
+        public double getFreight() {
             return freight;
         }
 
-        public void setFreight(int freight) {
+        public void setFreight(double freight) {
             this.freight = freight;
         }
 
@@ -899,14 +984,122 @@ public static class HermesBean implements Serializable {
             public List<HermesListBean> getHermesList() {
                 return hermesList;
             }
-            public static class HermesListBean {
-                private long hermesId;
-                private int type;
-                private String tagName;
-                private String tips;
-                private int totalNum;
-                private int discountAmount;
+            public static class HermesListBean implements Serializable {
 
+
+                /**
+                 * hermesId : 901011017910000
+                 * type : 1000
+                 * subType : 1003
+                 * tagName : 满减
+                 * tagDesc : 满111元减1元
+                 * satisfy : true
+                 * satisfyLimit : true
+                 * tips : 可立减1元
+                 * hasGift : 0
+                 * hasExchange : 0
+                 * storeMpIds : [2411130000014858,2411130000008557,2411130000008972,2411130000008882]
+                 */
+
+                public long hermesId;
+                public int type;
+                public int subType;
+                public String tagName;
+                public String tagDesc;
+                public boolean satisfy;
+                public boolean satisfyLimit;
+                public String tips;
+                public int hasGift;
+                public int hasExchange;
+                public List<Long> storeMpIds;
+
+                public long getHermesId() {
+                    return hermesId;
+                }
+
+                public void setHermesId(long hermesId) {
+                    this.hermesId = hermesId;
+                }
+
+                public int getType() {
+                    return type;
+                }
+
+                public void setType(int type) {
+                    this.type = type;
+                }
+
+                public int getSubType() {
+                    return subType;
+                }
+
+                public void setSubType(int subType) {
+                    this.subType = subType;
+                }
+
+                public String getTagName() {
+                    return tagName;
+                }
+
+                public void setTagName(String tagName) {
+                    this.tagName = tagName;
+                }
+
+                public String getTagDesc() {
+                    return tagDesc;
+                }
+
+                public void setTagDesc(String tagDesc) {
+                    this.tagDesc = tagDesc;
+                }
+
+                public boolean isSatisfy() {
+                    return satisfy;
+                }
+
+                public void setSatisfy(boolean satisfy) {
+                    this.satisfy = satisfy;
+                }
+
+                public boolean isSatisfyLimit() {
+                    return satisfyLimit;
+                }
+
+                public void setSatisfyLimit(boolean satisfyLimit) {
+                    this.satisfyLimit = satisfyLimit;
+                }
+
+                public String getTips() {
+                    return tips;
+                }
+
+                public void setTips(String tips) {
+                    this.tips = tips;
+                }
+
+                public int getHasGift() {
+                    return hasGift;
+                }
+
+                public void setHasGift(int hasGift) {
+                    this.hasGift = hasGift;
+                }
+
+                public int getHasExchange() {
+                    return hasExchange;
+                }
+
+                public void setHasExchange(int hasExchange) {
+                    this.hasExchange = hasExchange;
+                }
+
+                public List<Long> getStoreMpIds() {
+                    return storeMpIds;
+                }
+
+                public void setStoreMpIds(List<Long> storeMpIds) {
+                    this.storeMpIds = storeMpIds;
+                }
             }
             public void setHermesList(List<HermesListBean> hermesList) {
                 this.hermesList = hermesList;

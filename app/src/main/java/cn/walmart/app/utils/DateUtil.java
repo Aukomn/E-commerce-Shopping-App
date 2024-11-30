@@ -364,4 +364,23 @@ public class DateUtil {
         return formatDate(date, type);
     }
 
+    public static boolean isToday(Calendar date) {
+        Calendar today = Calendar.getInstance();
+        return date.get(Calendar.YEAR) == today.get(Calendar.YEAR)
+                && date.get(Calendar.MONTH) == today.get(Calendar.MONTH)
+                && date.get(Calendar.DAY_OF_MONTH) == today.get(Calendar.DAY_OF_MONTH);
+    }
+
+    /**
+     * 是否是当天
+     *
+     * @param timestamp
+     * @return
+     */
+    public static boolean isToday(long timestamp) {
+        Calendar date = Calendar.getInstance();
+        date.setTimeInMillis(timestamp);
+        return isToday(date);
+    }
+
 }

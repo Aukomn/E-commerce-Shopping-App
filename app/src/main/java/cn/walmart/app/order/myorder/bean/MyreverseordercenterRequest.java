@@ -19,6 +19,45 @@ public class MyreverseordercenterRequest {
 
     private List<ItemListDTO> itemList;
 
+    private String returnRemark;
+
+    public List<String> returnPicList;
+
+    private String returnReason;
+
+    private String returnReasonId;
+
+    public String getReturnReasonId() {
+        return returnReasonId;
+    }
+
+    public void setReturnReasonId(String returnReasonId) {
+        this.returnReasonId = returnReasonId;
+    }
+
+    public String getReturnReason() {
+        return returnReason;
+    }
+
+    public void setReturnReason(String returnReason) {
+        this.returnReason = returnReason;
+    }
+    public String getReturnRemark() {
+        return returnRemark;
+    }
+
+    public void setReturnRemark(String returnRemark) {
+        this.returnRemark = returnRemark;
+    }
+
+    public List<String> getReturnPicList() {
+        return returnPicList;
+    }
+
+    public void setReturnPicList(List<String> returnPicList) {
+        this.returnPicList = returnPicList;
+    }
+
     public String getType() {
         return type;
     }
@@ -90,10 +129,6 @@ public class MyreverseordercenterRequest {
 
         private Integer returnProductItemNum;
 
-        private String returnReason;
-
-        private String returnRemark;
-
         private Long soItemId;
 
         private Double unitPrice;
@@ -158,21 +193,6 @@ public class MyreverseordercenterRequest {
             this.returnProductItemNum = returnProductItemNum;
         }
 
-        public String getReturnReason() {
-            return returnReason;
-        }
-
-        public void setReturnReason(String returnReason) {
-            this.returnReason = returnReason;
-        }
-
-        public String getReturnRemark() {
-            return returnRemark;
-        }
-
-        public void setReturnRemark(String returnRemark) {
-            this.returnRemark = returnRemark;
-        }
 
         public Long getSoItemId() {
             return soItemId;

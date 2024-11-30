@@ -279,7 +279,7 @@ public class ServiceCheckoutFragment extends CheckoutBaseFragment {
             //gtlGoodsTotal.setGoodsTotalData(checkoutBean);
 
             //优惠券
-            clCoupons.setData(checkoutBean.getAllCoupon());
+            //clCoupons.setData(checkoutBean.getAllCoupon());
 
             //新人立减
             nclNewComers.setNewComersData(checkoutBean.getExpenseList());

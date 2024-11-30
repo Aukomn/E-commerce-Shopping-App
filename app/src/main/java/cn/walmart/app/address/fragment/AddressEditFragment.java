@@ -60,9 +60,11 @@ import cn.walmart.app.address.bean.AddressInfo;
 import cn.walmart.app.address.bean.AutoAddressBean;
 import cn.walmart.app.address.model.PoiInfo;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
+import cn.walmart.app.address.widget.ZpPhoneEditText;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.dialog.AskDialog;
 import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.order.o2ohome.model.LocationNameBean;
 import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
@@ -103,7 +105,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
     @BindView(R.id.consignee)
     EditText mNicknameET;
     @BindView(R.id.mobile)
-    EditText mMobileET;
+    ZpPhoneEditText mMobileET;
     @BindView(R.id.address)
     TextView mRegionTV;
     @BindView(R.id.address_location)
@@ -242,7 +244,12 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
             }
             break;
             case R.id.delete_btn:
-                deleteAddress();
+                new AskDialog(getActivity())
+                        .setDialogTitle("提示")
+                        .setContent("确认删除收货地址?")
+                        .setLeftText("取消")
+                        .setRightText("确认")
+                        .withRightClick(v -> deleteAddress()).show();
                 break;
         }
     }
@@ -622,7 +629,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
      */
     private void verifyInput() {
         final String nickname = mNicknameET.getText().toString().trim();
-        final String phone = mMobileET.getText().toString().trim();
+        final String phone = mMobileET.getPhoneText();
         final String location = mRegionTV.getText().toString().trim();
         final String addressDetail = mAddressDetailET.getText().toString().trim();
 
@@ -651,7 +658,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 
     //检测地址信息
     private void checkAddress() {
-        final String phone = mMobileET.getText().toString().trim();
+        final String phone = mMobileET.getPhoneText();
         if (TextUtils.isEmpty(phone) || !StringUtil.isMoile(phone)) {
             showToast("请确认手机号是否输入正确");
             return;
@@ -688,7 +695,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         final AddressInfo info = new AddressInfo();
 
         info.userName = mNicknameET.getText().toString();
-        info.mobile = mMobileET.getText().toString();
+        info.mobile = mMobileET.getPhoneText();
         //如果重新选了定位
         if (poiInfo != null) {
             info.detailAddress = poiInfo.getArea() + poiInfo.getSnippet() + " " + poiInfo.poiItem.getTitle() + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
@@ -759,8 +766,8 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 //                        if (cb_item_choice.isChecked()) {
 //                            setDefaultSelectAddress(mAddressInfo.receiverId + "", mAddressInfo, true);
 //                        } else {
-                            hideLoading();
-                            popResult(mAddressInfo);
+                        hideLoading();
+                        popResult(mAddressInfo);
 //                        }
                     }, throwable -> {
                         hideLoading();
@@ -856,8 +863,8 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
 //                    if (cb_item_choice.isChecked()) {
 //                        setDefaultSelectAddress(info.receiverId + "", info, false);
 //                    } else {
-                        hideLoading();
-                        setAddressLocation(info);
+                    hideLoading();
+                    setAddressLocation(info);
 //                    }
                 }, throwable -> {
                     hideLoading();
@@ -986,7 +993,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, LocationNameBean item) {
             helper.setText(R.id.tv_name, item.getName());
-            helper.setBackgroundRes(R.id.ll_location_tag, item.isSelect ? R.drawable.bg_cfe9ff_r34 : R.drawable.bg_f3f5f6_r34);
+            helper.setBackgroundRes(R.id.ll_location_tag, item.isSelect ? R.drawable.bg_e6f3fe_r34 : R.drawable.bg_f3f5f6_r34);
             helper.setTextColor(R.id.tv_name, item.isSelect ? Color.parseColor("#0787F3") : Color.parseColor("#111314"));
             helper.setGone(R.id.iv_close, item.isDiyTag());
             boolean isAddDiyTag = DIY_NAME.equals(item.getName());

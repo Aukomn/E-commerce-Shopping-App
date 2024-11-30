@@ -98,6 +98,9 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
     NoRecyclerView rv_location_list;
     @BindView(R.id.ll_nearby_addresses)
     LinearLayout ll_nearby_addresses;
+    /** 未开启定位页面 */
+    @BindView(R.id.no_permission)
+    LinearLayout no_permission;
 
     /** 附近地址adapter */
     LocationListItemAdapter locationListItemAdapter;
@@ -109,11 +112,14 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
         return R.layout.location_fragment;
     }
 
-    @OnClick({R.id.iv_goback, R.id.tv_load_location})
+    @OnClick({R.id.iv_goback, R.id.tv_load_location, R.id.tv_open_positioning,})
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.iv_goback:
                 pop();
+                break;
+            case R.id.tv_open_positioning:
+                doApplyPermissions(getActivity());
                 break;
             case R.id.tv_load_location:
                 if (!locationAndGpsEnable()) {
@@ -148,6 +154,7 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.color_white)
                 .init();
+        setNoPermissionVisible(4);
         if (mProxyApplyPermissions != null) {
             mProxyApplyPermissions.onSupportVisible();
         }
@@ -166,7 +173,7 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
         mSearchBar.setAddressSearchHandler(new AddressSearchFragment.AddressSearchHandler() {
             @Override
             public void onSelectAddress(PoiInfo info) {
-               selectPoiInfo(info);
+                selectPoiInfo(info);
             }
         });
         if (!StringUtil.isEmpty(ShareInfo.getInstance().getSelectCity())) {
@@ -189,7 +196,11 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
                 selectPoiInfo(info);
             }
         });
-        startLocation(1);
+        if (locationAndGpsEnable()) {
+            startLocation(1);
+        } else {
+            setNoPermissionVisible(2);
+        }
     }
 
     public void checkCity() {
@@ -207,7 +218,21 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
                 case REQUEST_CODE_SELECT_CITY:
                     ShareInfo info = ShareInfo.getInstance();
                     city_name.setText(info.getSelectCity());
+                    break;
+                case REQUEST_CODE_OPEN_GPS:
+                    startLocation(3);
+                    break;
             }
+        }
+    }
+
+    private void setNoPermissionVisible(int source) {
+        if (locationAndGpsEnable()) {
+            ll_nearby_addresses.setVisibility(View.VISIBLE);
+            no_permission.setVisibility(View.GONE);
+        } else {
+            ll_nearby_addresses.setVisibility(View.GONE);
+            no_permission.setVisibility(View.VISIBLE);
         }
     }
 
@@ -218,6 +243,7 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
 
     @Override
     public void applyPermissionSuccess() {
+        setNoPermissionVisible(1);
         showLoading();
         startLocation(5);
     }
@@ -254,6 +280,7 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
 
     public void startLocation(int source) {
         if (mLocating) return;
+        setNoPermissionVisible(3);
         LocationManager.getInstance().addLocationHandler(this);
         LocationManager.getInstance().startLocation(false, new LocationManager.LocationPermissionHandler() {
             @Override

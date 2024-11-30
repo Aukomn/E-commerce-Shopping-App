@@ -8,6 +8,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.ArrayList;
 import java.util.Locale;
 
 import cn.walmart.app.R;
@@ -62,6 +63,9 @@ public class ModuleReviews {
     private void initListener() {
         binding.tvReviewsAllTips.setOnClickListener(v -> {
             if (viewModel.reviewsList.getValue() != null && viewModel.reviewsList.getValue().isSuccess() && !viewModel.reviewsList.getValue().getData().isEmpty()) {
+                if (viewModel.statisticsList.getValue() == null || viewModel.statisticsList.getValue().isEmpty()) {
+                    viewModel.statisticsList.setValue(new ArrayList<>());
+                }
                 Intent intent = new Intent(activity, ReviewsActivity.class);
                 intent.putExtra("reviews", viewModel.reviewsList.getValue().getData());
                 intent.putExtra("tags", viewModel.statisticsList.getValue());

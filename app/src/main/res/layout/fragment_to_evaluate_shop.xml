@@ -48,6 +48,7 @@
             android:layout_height="match_parent"
             android:orientation="vertical">
             <LinearLayout
+                android:id="@+id/ll_PJView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/shape_bg_white_co_12"
@@ -65,7 +66,7 @@
                         android:gravity="center_vertical"
                         android:textColor="#111314"
                         android:paddingLeft="@dimen/dp_16"
-                        android:text="服务评价"/>
+                        android:text="商品评价"/>
                     <cn.walmart.app.widget.StateButton
                         android:id="@+id/btn_buy_again"
                         android:layout_width="wrap_content"

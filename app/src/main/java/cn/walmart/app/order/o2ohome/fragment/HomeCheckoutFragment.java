@@ -1178,6 +1178,12 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             if(hasNotSupportReturnPolicy == 1){
                 ll_exchange_goods_describe.setVisibility(View.VISIBLE);
             }
+            WalmartCheckoutBean.UserCoupon userCoupon = walmartCheckoutBean.getUserCoupon();
+            if(userCoupon != null){
+                discountAmount = userCoupon.getDiscountAmount();
+                //优惠券：
+                couponLayout.setData(discountAmount);
+            }
             llContainer.setVisibility(View.VISIBLE);
             emptyView.setVisibility(View.GONE);
             sessionId = walmartCheckoutBean.getSessionId();
@@ -2106,11 +2112,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         String od = paymentMessageJSON.getString("mweb_url");
                         String respReserved = paymentMessageJSON.getString("respReserved");
                         if (AppUtil.isUnionPayInstalled(getContext())) {
-                            //webView.loadUrl(od);
                             checkoutYSFOrderPay(respReserved);
                         } else {
-                            showToast("请先安装云闪付APP");
-                            //start(H5WebPaymentFragment.getInstance(od));
+                            showToast("未安装云闪付APP");
+                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean));
                         }
                     } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
                         JSONObject jsonObject = JSONObject.parseObject(result);
@@ -2460,7 +2465,62 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         //设置网络请求错误不提示toast
         httpObserver.setToastErro(false);
         RetrofitClient.getInstance().getNewApiService()
-                .specifylocationUpdate(options)
+                .remarkUpdate(options)
+                .compose(HttpSchedulers.applySchedulers())
+                .subscribe(httpObserver);
+    }
+
+    private double discountAmount;
+    private List<WalmartCheckoutBean.CouponList> couponList;
+    public void showCouponsListPopup() {
+        if (walmartCheckoutBean != null) {
+            couponList = walmartCheckoutBean.getUserCoupon().getCouponList();
+        }
+        couponListDialog = new CouponListDialog(getContext(), this, couponList);
+        couponListDialog.setOnKeyLister(new CouponListDialog.OnKeyLister() {
+            @Override
+            public void onCallBack(List<String> couponId) {
+                couponUpdate(couponId);
+            }
+        });
+        if (!couponListDialog.isVisible()) {
+            couponListDialog.showDialog(getChildFragmentManager());
+        }
+    }
+
+    private void couponUpdate(List<String> couponId) {
+        DialogUtil.showYJGLoadingDialog(getContext());
+        String positioner = ShareInfo.getInstance().getPositioner();
+        Map<String, Object> options = getOptions();
+        options.put("userCouponIdList", couponId);
+        options.put("positioner", positioner);
+        options.put("sessionId", sessionId);
+        options.put("activityPlatform", 1);
+        options.put("businessType", 1);//普通购物车结算
+
+        HttpObserver<WalmartCheckoutBean> httpObserver = new HttpObserver<WalmartCheckoutBean>(_mActivity) {
+            @Override
+            public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
+                DialogUtil.dismissYJGLoadingDialog();
+                Log.v("dsaassss","onSuccess==");
+                bindGoodsInfo(walmartCheckoutBean);
+            }
+
+            @Override
+            public void onFailure(String code, String message) {
+                super.onFailure(code, message);
+                DialogUtil.dismissYJGLoadingDialog();
+                Log.v("dsaassss","message=="+message);
+                llContainer.setVisibility(View.GONE);
+                //emptyView.setVisibility(View.VISIBLE);
+                confirmCancelCatDialog(code, message);
+                //llContainer.setVisibility(View.VISIBLE);
+            }
+        };
+        //设置网络请求错误不提示toast
+        httpObserver.setToastErro(false);
+        RetrofitClient.getInstance().getNewApiService()
+                .couponUpdate(options)
                 .compose(HttpSchedulers.applySchedulers())
                 .subscribe(httpObserver);
     }

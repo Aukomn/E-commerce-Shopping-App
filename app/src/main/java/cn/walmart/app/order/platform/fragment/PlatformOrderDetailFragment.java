@@ -108,9 +108,11 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.order.aftersales.bean.AfterSalesBean;
+import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyAfterSaleFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplySaleListsFragment;
+import cn.walmart.app.order.aftersales.fragment.ChooseAfterSalesFragment;
 import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragment;
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.comment.fragment.AddToCommentFragment;
@@ -162,6 +164,7 @@ import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
+import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import razerdp.util.SimpleAnimationUtils;
@@ -198,6 +201,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     TextView tv_order_time;
     @BindView(R.id.tv_pay_time)
     TextView tv_pay_time;
+    @BindView(R.id.ll_pay_time)
+    LinearLayout ll_pay_time;
     @BindView(R.id.tv_running_tab)
     TextView tv_running_tab;
     @BindView(R.id.tv_apple_peisong)
@@ -492,7 +497,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 checkRefundNum(orderCode);
                 break;
             case R.id.btn_apply_after_sales:
-                start(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
+                startWithPop(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
                 //申请售后
 //                if (isJdStore) {
 //                    getReturnDetailByOrderCode(false);
@@ -697,6 +702,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 start(InvoicingNewFragment.newInstance(orderId,"2"));
                 break;
             case R.id.btn_MoreOrBtn://更多
+                Log.v("--->btn_MoreOrBtn","btn_MoreOrBtn");
                 if(cardview_more.getVisibility()==View.GONE){
                     cardview_more.setVisibility(View.VISIBLE);
                 }else {
@@ -704,10 +710,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }
                 break;
             case R.id.btn_GouPingJBtn://去评价
-                start(ToEvaluateShopFragment.newInstance(orderId,"2"));
+                start(ToEvaluateShopFragment.newInstance(orderCode,""+detailInfo.getStoreId()));
 
                 break;
             case R.id.tv_shenqingshou://申请售后
+                 startWithPop(ApplySaleListsFragment.newInstance(orderId));
+//                startWithPop(AfterSaleDetailsFragment.newInstance(orderId));
                 break;
             case R.id.tv_shanchudingdan://删除订单
                 doDeleteOrder(detailInfo.getOrderCode());
@@ -1642,8 +1650,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //                    }
                     ordersList.clear();
                     ordersList.addAll(result.getOrders());
-                    bindData(result);
                     baseRVAdapter.notifyDataSetChanged();
+
+                    bindData(result);
 
 //                    if (result.getOrders().get(0).getSoCommunityGroupon() != null) {
 //                        if (!TextUtils.isEmpty(result.getOrders().get(0).getSoCommunityGroupon().getCaptainId())) {
@@ -2052,6 +2061,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         tv_order_code.setText(result.getOrderCode());
         tv_order_time.setText(result.getOrderCreateTimeStr());
         tv_pay_time.setText(result.getOrderPaymentTimeStr());
+        if(TextUtils.isEmpty(result.getOrderPaymentTimeStr())){
+            ll_pay_time.setVisibility(View.GONE);
+        }else {
+            ll_pay_time.setVisibility(View.VISIBLE);
+
+        }
 //        tv_running_tab.setText(result.geti);
 
         SpannableString span1 = StringUtil.changTVsize("￥" + ordersBean.getOrderDeliveryFee(), 0.83f);
