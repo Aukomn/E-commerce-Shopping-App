@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
@@ -113,19 +112,15 @@ public class ModuleProduct {
             }
         });
         viewModel.productVO.observe(activity, it -> {
-            binding.tvGoodsLinePrice.setVisibility(View.VISIBLE);
-            if (it.hermesPrice != null) {
-                AmountUtil.formatAmount(binding.tvGoodsPrice, Math.max(it.price, it.marketPrice));
-                binding.tvGoodsLinePrice.setText(String.format(Locale.getDefault(), "¥%2f", it.hermesPrice));
+
+            AmountUtil.formatAmount(binding.tvGoodsPrice, it.hermesPrice != null && it.hermesPrice > 0 ? it.hermesPrice : it.price);
+
+            Double secondPrice = getSecondPrice(it.price, it.marketPrice, it.hermesPrice);
+            binding.tvGoodsLinePrice.setVisibility(View.GONE);
+            if (secondPrice != null) {
+                binding.tvGoodsLinePrice.setVisibility(View.VISIBLE);
+                binding.tvGoodsLinePrice.setText(String.format(Locale.getDefault(), "¥%2f", secondPrice));
                 binding.tvGoodsLinePrice.setPaintFlags(binding.tvGoodsLinePrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-            } else {
-                if (it.marketPrice > it.price) {
-                    binding.tvGoodsLinePrice.setText(String.format(Locale.getDefault(), "¥%2f", it.marketPrice));
-                    binding.tvGoodsLinePrice.setPaintFlags(binding.tvGoodsLinePrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-                } else {
-                    binding.tvGoodsLinePrice.setVisibility(View.GONE);
-                }
-                AmountUtil.formatAmount(binding.tvGoodsPrice, it.price);
             }
 
             binding.tvGoodsDeliveryType.setVisibility(TextUtils.isEmpty(it.deliveryTypes) ? View.GONE : View.VISIBLE);
@@ -260,6 +255,19 @@ public class ModuleProduct {
                 binding.tvGoodsTimeTips.setVisibility(View.GONE);
             }
         });
+    }
+
+    private Double getSecondPrice(Double price, Double marketPrice, Double hermesPrice) {
+        if (hermesPrice != null && hermesPrice > 0) {
+            if (price != null && marketPrice != null) {
+                return price > marketPrice ? price : marketPrice;
+            } else if (price != null) {
+                return price;
+            } else return marketPrice;
+        } else if (price < marketPrice) {
+            return marketPrice;
+        }
+        return null;
     }
 
     private void startToImageActivity(ArrayList<GoodsBannerBean> list) {

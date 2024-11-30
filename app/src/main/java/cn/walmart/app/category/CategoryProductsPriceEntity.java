@@ -45,6 +45,10 @@ public class CategoryProductsPriceEntity implements Serializable {
 
     public String unit;
 
+    public Long getMpId() {
+        return mpId;
+    }
+
     public static class Tags {
         public List<TagItem> items;
     }

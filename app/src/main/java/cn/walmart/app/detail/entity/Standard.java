@@ -1,31 +1,82 @@
 package cn.walmart.app.detail.entity;
 
-import java.util.List;
-
 public class Standard {
 
-    private String standardName;
-    private List<StandardAttr> standardList;
+    private String image;
 
-    public Standard(String standardName, List<StandardAttr> standardList) {
-        this.standardName = standardName;
-        this.standardList = standardList;
+    private boolean enable = true;
+
+    private boolean check;
+    private boolean stockZero;
+
+    private String mainAttrValueId;
+    private String attrValueId;
+    private String attrValueName;
+
+    public Standard(String attrValueId, String attrValueName) {
+        this.attrValueId = attrValueId;
+        this.attrValueName = attrValueName;
     }
 
-    public List<StandardAttr> getStandardList() {
-        return standardList;
+    public Standard(String mainAttrValueId, String attrValueId, String attrValueName) {
+        this.mainAttrValueId = mainAttrValueId;
+        this.attrValueId = attrValueId;
+        this.attrValueName = attrValueName;
     }
 
-    public void setStandardList(List<StandardAttr> standardList) {
-        this.standardList = standardList;
+    public String getImage() {
+        return image;
     }
 
-    public String getStandardName() {
-        return standardName;
+    public void setImage(String image) {
+        this.image = image;
     }
 
-    public void setStandardName(String standardName) {
-        this.standardName = standardName;
+    public boolean isEnable() {
+        return enable;
     }
 
+    public void setEnable(boolean enable) {
+        this.enable = enable;
+    }
+
+    public boolean isCheck() {
+        return check;
+    }
+
+    public void setCheck(boolean check) {
+        this.check = check;
+    }
+
+    public boolean isStockZero() {
+        return stockZero;
+    }
+
+    public void setStockZero(boolean stockZero) {
+        this.stockZero = stockZero;
+    }
+
+    public String getMainAttrValueId() {
+        return mainAttrValueId;
+    }
+
+    public void setMainAttrValueId(String mainAttrValueId) {
+        this.mainAttrValueId = mainAttrValueId;
+    }
+
+    public String getAttrValueId() {
+        return attrValueId;
+    }
+
+    public void setAttrValueId(String attrValueId) {
+        this.attrValueId = attrValueId;
+    }
+
+    public String getAttrValueName() {
+        return attrValueName;
+    }
+
+    public void setAttrValueName(String attrValueName) {
+        this.attrValueName = attrValueName;
+    }
 }
