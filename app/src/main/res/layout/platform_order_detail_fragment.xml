@@ -178,6 +178,7 @@
                             android:visibility="gone" />
 
                         <include
+                            android:id="@+id/platform_order_detail_goods_list_new"
                             layout="@layout/platform_order_detail_goods_list_new"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content" />
