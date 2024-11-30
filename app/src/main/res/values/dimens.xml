@@ -56,6 +56,7 @@
     <dimen name="dp_250">250dp</dimen>
     <dimen name="dp_300">300dp</dimen>
     <dimen name="dp_350">350dp</dimen>
+    <dimen name="dp_730">730dp</dimen>
 
     <dimen name="sp_8">8sp</dimen>
     <dimen name="sp_9">9sp</dimen>

@@ -1,7 +1,7 @@
 package cn.walmart.app.detail.widget;
 
+import android.annotation.SuppressLint;
 import android.graphics.Color;
-import android.graphics.Paint;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -9,16 +9,12 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
-import androidx.core.view.ViewCompat;
-import androidx.core.widget.NestedScrollView;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
@@ -31,10 +27,7 @@ import com.google.android.flexbox.FlexboxLayoutManager;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
-import java.util.Locale;
 
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutStandardAttrItemBinding;
@@ -42,11 +35,10 @@ import cn.walmart.app.databinding.LayoutStandardBottomSheetBinding;
 import cn.walmart.app.databinding.LayoutStandardItemBinding;
 import cn.walmart.app.detail.GoodsDetailViewModel;
 import cn.walmart.app.detail.entity.Standard;
-import cn.walmart.app.detail.entity.StandardAttr;
+import cn.walmart.app.detail.entity.StandardUI;
+import cn.walmart.app.detail.entity.StandardView;
 import cn.walmart.app.detail.utils.AmountUtil;
-import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
 public class StandardBottomSheet extends BottomSheetDialogFragment {
 
@@ -68,54 +60,16 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        binding.tvStandard.setText("芋头粉");
+        if (getContext() == null) return;
 
-        viewModel.productVO.observe(this, it -> {
-            if (it.hermesPrice != null) {
-                AmountUtil.formatAmount(binding.tvPrice, Math.max(it.price, it.marketPrice));
-            } else {
-                AmountUtil.formatAmount(binding.tvPrice, it.price);
-            }
-        });
+        binding.ivClose.setOnClickListener(v -> dismiss());
 
-        viewModel.productInfoVO.observe(this, it -> {
-            binding.tvTitle.setText(it.chineseName);
-        });
+        viewModel.standardUI.observe(this, it -> {
+            if (it == null) return;
 
+            updateView(it);
 
-        viewModel.goodsSerial.observe(this, it -> {
-            if (it == null || it.isEmpty()) return;
-            MerchantProductBean.GoodsSerial goodsSerial = it.get(0);
-            Glide.with(this)
-                    .load(goodsSerial.merchantProdMedia.pictureUrl)
-                    .centerCrop()
-                    .apply(RequestOptions.bitmapTransform(new RoundedCorners((int) (8 * getResources().getDisplayMetrics().density))))
-                    .into(binding.ivImageView);
-
-            List<Standard> list = new ArrayList<>();
-
-            StandardAttr attr1 = new StandardAttr("https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg", "芋头粉");
-            StandardAttr attr2 = new StandardAttr("https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg", "蓝色");
-            StandardAttr attr3 = new StandardAttr("https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg", "绿色");
-            StandardAttr attr4 = new StandardAttr("https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg", "红色");
-            StandardAttr attr5 = new StandardAttr("https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg", "黑色");
-            Standard item1 = new Standard("颜色", Arrays.asList(
-                    attr1, attr2, attr3, attr4, attr5
-            ));
-            list.add(item1);
-
-
-            StandardAttr attr11 = new StandardAttr(null, "M");
-            StandardAttr attr21 = new StandardAttr(null, "S");
-            StandardAttr attr31 = new StandardAttr(null, "L");
-            StandardAttr attr41 = new StandardAttr(null, "XL");
-            StandardAttr attr51 = new StandardAttr(null, "XXL");
-            StandardAttr attr61 = new StandardAttr(null, "XXXL");
-            Standard item2 = new Standard("尺码", Arrays.asList(
-                    attr11, attr21, attr31, attr41, attr51, attr61
-            ));
-            list.add(item2);
-
+            binding.tvTitle.setText(it.name);
 
             binding.recycler.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
             binding.recycler.addItemDecoration(
@@ -124,35 +78,84 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
                             .size(getResources().getDimensionPixelSize(R.dimen.dp_12))
                             .build()
             );
-            binding.recycler.setAdapter(new BaseQuickAdapter<>(R.layout.layout_standard_item, list) {
+
+
+            binding.recycler.setAdapter(new BaseQuickAdapter<>(R.layout.layout_standard_item, Arrays.asList(it.main, it.secondary)) {
+                @SuppressLint("NotifyDataSetChanged")
                 @Override
-                protected void convert(@NonNull BaseViewHolder baseViewHolder, Standard standard) {
+                protected void convert(@NonNull BaseViewHolder baseViewHolder, StandardView view) {
                     LayoutStandardItemBinding itemBinding = LayoutStandardItemBinding.bind(baseViewHolder.itemView);
-                    itemBinding.tvStandardTitle.setText(standard.getStandardName());
-                    itemBinding.recyclerStandard.setLayoutManager(new FlexboxLayoutManager(getContext(), FlexDirection.ROW, FlexWrap.WRAP));
-                    itemBinding.recyclerStandard.addItemDecoration(
-                            new FlexboxItemDecoration(getResources().getDimensionPixelSize(R.dimen.dp_12),0xffffffff)
-                    );
-                    itemBinding.recyclerStandard.setAdapter(new BaseQuickAdapter<>(R.layout.layout_standard_attr_item, standard.getStandardList()) {
+                    itemBinding.tvStandardTitle.setText(view.getTitle());
+                    itemBinding.recyclerStandard.setLayoutManager(new FlexboxLayoutManager(itemBinding.getRoot().getContext(), FlexDirection.ROW, FlexWrap.WRAP));
+                    BaseQuickAdapter<Standard, BaseViewHolder> adapter = new BaseQuickAdapter<>(R.layout.layout_standard_attr_item, view.getList()) {
                         @Override
-                        protected void convert(@NonNull BaseViewHolder baseViewHolder, StandardAttr standardAttr) {
-                            LayoutStandardAttrItemBinding attrItemBinding = LayoutStandardAttrItemBinding.bind(baseViewHolder.itemView);
-                            attrItemBinding.ivStandard.setVisibility(TextUtils.isEmpty(standardAttr.getImage()) ? View.GONE : View.VISIBLE);
-                            if (!TextUtils.isEmpty(standardAttr.getImage())) {
+                        protected void convert(@NonNull BaseViewHolder baseAttrViewHolder, Standard item) {
+                            LayoutStandardAttrItemBinding attrItemBinding = LayoutStandardAttrItemBinding.bind(baseAttrViewHolder.itemView);
+                            attrItemBinding.ivStandard.setVisibility(TextUtils.isEmpty(item.getImage()) ? View.GONE : View.VISIBLE);
+                            if (!TextUtils.isEmpty(item.getImage())) {
                                 Glide.with(StandardBottomSheet.this)
-                                        .load(standardAttr.getImage())
+                                        .load(item.getImage())
                                         .centerCrop()
                                         .apply(RequestOptions.circleCropTransform())
                                         .into(attrItemBinding.ivStandard);
+                                attrItemBinding.clMainLayout.setPadding(
+                                        getResources().getDimensionPixelSize(R.dimen.dp_4),
+                                        getResources().getDimensionPixelSize(R.dimen.dp_4),
+                                        getResources().getDimensionPixelSize(R.dimen.dp_8),
+                                        getResources().getDimensionPixelSize(R.dimen.dp_4)
+                                );
+                            } else {
+                                attrItemBinding.clMainLayout.setPadding(
+                                        getResources().getDimensionPixelSize(R.dimen.dp_4),
+                                        getResources().getDimensionPixelSize(R.dimen.dp_4),
+                                        getResources().getDimensionPixelSize(R.dimen.dp_4),
+                                        getResources().getDimensionPixelSize(R.dimen.dp_4)
+                                );
                             }
-                            attrItemBinding.tvStandard.setText(standardAttr.getBody());
+                            attrItemBinding.ivZero.setVisibility(item.isStockZero() ? View.VISIBLE : View.INVISIBLE);
+                            attrItemBinding.tvStandard.setText(item.getAttrValueName());
+                            if (item.isStockZero() || !item.isEnable()) {
+                                attrItemBinding.tvStandard.setTextColor(0xff888e91);
+                                attrItemBinding.clMainLayout.setBackground(ContextCompat.getDrawable(attrItemBinding.getRoot().getContext(), R.drawable.shape_goods_detail_gray_99dp));
+                            } else if (item.isCheck()) {
+                                attrItemBinding.tvStandard.setTextColor(0xff0787f3);
+                                attrItemBinding.clMainLayout.setBackground(ContextCompat.getDrawable(attrItemBinding.getRoot().getContext(), R.drawable.shape_goods_detail_check_select));
+                            } else {
+                                attrItemBinding.tvStandard.setTextColor(0xff111314);
+                                attrItemBinding.clMainLayout.setBackground(ContextCompat.getDrawable(attrItemBinding.getRoot().getContext(), R.drawable.shape_goods_detail_gray_99dp));
+                            }
                         }
+                    };
+                    itemBinding.recyclerStandard.setAdapter(adapter);
+                    adapter.setOnItemClickListener((baseQuickAdapter, v, p) -> {
+                        Standard item = ((Standard) baseQuickAdapter.getData().get(p));
+                        if (item.isCheck()) return;
+                        if (item.isStockZero()) return;
+                        if (!item.isEnable()) return;
+                        it.setCheck(item);
+                        if (baseViewHolder.getBindingAdapter() != null) {
+                            baseViewHolder.getBindingAdapter().notifyDataSetChanged();
+                        }
+                        adapter.notifyDataSetChanged();
+                        updateView(it);
                     });
                 }
             });
 
         });
 
+    }
+
+    private void updateView(StandardUI it) {
+        Glide.with(this)
+                .load(it.getBindingImage())
+                .centerCrop()
+                .apply(RequestOptions.bitmapTransform(new RoundedCorners((int) (12 * getResources().getDisplayMetrics().density))))
+                .into(binding.ivImageView);
+
+        binding.tvStandard.setText(it.getStandardBuild());
+
+        AmountUtil.formatAmount(binding.tvPrice, it.hermesPrice != null && it.hermesPrice > 0 ? it.hermesPrice : it.price);
     }
 
     @Override
@@ -163,10 +166,11 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
             if (bottomSheet != null) {
                 CoordinatorLayout.LayoutParams params = (CoordinatorLayout.LayoutParams) bottomSheet.getLayoutParams();
                 params.width = FrameLayout.LayoutParams.MATCH_PARENT;
-                params.height = (int) (700 * getResources().getDisplayMetrics().density);
+                params.height = getResources().getDimensionPixelSize(R.dimen.dp_730);
                 bottomSheet.setLayoutParams(params);
                 BottomSheetBehavior<FrameLayout> bottomSheetBehavior = BottomSheetBehavior.from(bottomSheet);
-                bottomSheetBehavior.setPeekHeight((int) (700 * getResources().getDisplayMetrics().density));
+                bottomSheetBehavior.setPeekHeight(getResources().getDimensionPixelSize(R.dimen.dp_730));
+                bottomSheet.setBackgroundResource(R.drawable.bg_ffffff_top_r12);
             }
             if (getDialog().getWindow() != null) {
                 getDialog().getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
