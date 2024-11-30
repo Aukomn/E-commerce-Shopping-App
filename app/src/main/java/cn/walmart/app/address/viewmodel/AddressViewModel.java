@@ -98,6 +98,8 @@ public class AddressViewModel extends BaseViewModel {
                     LocationAddressInfo locationAddressInfo = LocationManager.getInstance().generateLocationAddressInfo();
                     if (addressInfos == null || addressInfos.isEmpty()) {
                         callAddressChange(fragment, locationAddressInfo, null);
+                    } else {
+                        locationFail(fragment, addressInfos);
                     }
                 } else {//定位失败,取最近一次的收货地址
                     locationFail(fragment, addressInfos);
