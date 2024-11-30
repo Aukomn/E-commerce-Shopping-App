@@ -49,18 +49,31 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     public static ImproveOrderFragment newInstanceTest() {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
+
+        // 运费凑单
 //        bundle.putString(EXTRA_TYPE, "11");
 //        bundle.putString(EXTRA_STORE_LIST, "");
 //        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
 //        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
 //        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
 
+        // 活动凑单
+//        bundle.putString(EXTRA_TYPE, "8");
+//        bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");
+//        bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
+//        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "");
+//        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
+//        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
+
+        // 满减，优惠凑单
         bundle.putString(EXTRA_TYPE, "8");
-        bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");//901018017900001 ,,,,,903021241112501,903002241112505,903002241112503
-        bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
+        bundle.putString(EXTRA_PROMOTION_ID, "903002241128012");
+        bundle.putString(EXTRA_PROMOTION_TYPE, "200"); //100 活动，200 商品券全场券
         bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "");
         bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
-        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
+        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "");
+
+
         fragment.setArguments(bundle);
         return fragment;
     }
