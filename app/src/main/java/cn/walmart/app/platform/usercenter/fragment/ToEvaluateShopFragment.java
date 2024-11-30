@@ -356,7 +356,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         getShopBiaoQian(orderlist.get(position).getStoreMpId()+"","1");
                         if(ll_pingjiaView.getVisibility()==View.GONE){
                             ll_pingjiaView.setVisibility(View.VISIBLE);
-                            Log.d("===高度==","=="+heightInPxLayout+"==="+pingjiaViewPX);
+                            //Log.d("===高度==","=="+heightInPxLayout+"==="+pingjiaViewPX);
 //                            if(heightInPxLayout!=0){
 //                                ll_PJView.getLayoutParams().height=ll_PJView.getHeight()+pingjiaViewPX;
 //                                ll_PJView.requestLayout();

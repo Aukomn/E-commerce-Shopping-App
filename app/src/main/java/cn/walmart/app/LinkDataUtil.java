@@ -59,6 +59,8 @@ public class LinkDataUtil {
                         .setIndex(MainFragment.TAB_INDEX_DISCOVER));
                 break;
             case "6"://营销页
+                String pageName = bean.getData();
+                ToastUtil.alert(mFragment.getContext(),"营销页"+pageName);
                 break;
             case "7"://任务组（不清楚是什么）
                 break;

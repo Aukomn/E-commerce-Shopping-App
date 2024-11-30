@@ -87,7 +87,8 @@
             <LinearLayout
                 android:layout_marginTop="@dimen/dp_8"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/dp_0"
+                android:layout_weight="1"
                 android:orientation="vertical"
                 android:layout_marginLeft="@dimen/dp_12"
                 android:layout_marginRight="@dimen/dp_12"
@@ -170,74 +171,155 @@
                 </RelativeLayout>
 
             </LinearLayout>
-            <RelativeLayout
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_marginTop="@dimen/dp_2"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/dp_10">
                 <ImageView
                     android:id="@+id/v1"
                     android:layout_marginTop="@dimen/dp_15"
-                    android:layout_marginLeft="@dimen/dp_25"
+                    android:layout_marginStart="@dimen/dp_25"
                     android:src="@mipmap/shengqian"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
-
+                    android:layout_height="wrap_content"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"/>
                 <TextView
-                    android:id="@+id/money_saving_card_login"
-                    android:layout_marginRight="@dimen/dp_25"
-                    android:layout_marginTop="@dimen/dp_13"
-                    android:layout_alignParentRight="true"
+                    android:id="@+id/tvCardStatus"
+                    android:layout_marginStart="@dimen/dp_1"
+                    app:layout_constraintStart_toEndOf="@id/v1"
                     android:textColor="@color/white"
                     android:textSize="12sp"
-android:gravity="center"
-                    android:text="注册即送超值省钱卡 每月可用12张券"
+                    android:gravity="center"
+                    tools:text="已过期"
+                    app:layout_constraintTop_toTopOf="@id/v1"
+                    app:layout_constraintBottom_toBottomOf="@id/v1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
-                <TextView
-                    android:id="@+id/v2"
-                    android:layout_marginTop="@dimen/dp_3"
-                    android:textColor="#FFFEBE9C"
-                    android:textSize="12sp"
-                    android:layout_marginLeft="@dimen/dp_28"
-                    android:text="APP专享福利"
-                    android:layout_below="@+id/v1"
+                <LinearLayout
+                    android:id="@+id/llDescRight"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
-                <TextView
-                    android:id="@+id/v3"
-                    android:layout_marginTop="@dimen/dp_1"
-                    android:textColor="#FFFEBE9C"
-                    android:textSize="12sp"
-                    android:layout_marginLeft="@dimen/dp_28"
-                    android:text="可叠加促销"
-                    android:layout_below="@+id/v2"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginEnd="@dimen/dp_25"
+                    app:layout_constraintTop_toTopOf="@id/v1"
+                    app:layout_constraintBottom_toBottomOf="@id/v1"
+                    app:layout_constraintEnd_toEndOf="parent">
+                    <TextView
+                        android:id="@+id/money_saving_card_login"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:gravity="center"
+                        android:text="注册即送超值省钱卡 每月可用12张券"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                    <ImageView
+                        android:id="@+id/ivRight"
+                        android:layout_width="@dimen/dp_8"
+                        android:layout_height="@dimen/dp_12"
+                        android:paddingStart="@dimen/dp_2"
+                        android:visibility="gone"
+                        android:src="@mipmap/icon_money_card_right"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/llCardDesc"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
-                <TextView
-                    android:id="@+id/v4"
-                    android:layout_marginTop="@dimen/dp_1"
-                    android:textColor="#FFFEBE9C"
-                    android:textSize="12sp"
-                    android:layout_marginLeft="@dimen/dp_28"
-                    android:text="有机会一单回本"
-                    android:layout_below="@+id/v3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="visible"
+                    android:layout_marginTop="@dimen/dp_18"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/v1"
+                    android:layout_marginStart="@dimen/dp_28">
+                    <TextView
+                        android:id="@+id/v2"
+                        android:layout_marginTop="@dimen/dp_3"
+                        android:textColor="#FFFEBE9C"
+                        android:textSize="12sp"
+                        android:text="APP专享福利"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                    <TextView
+                        android:id="@+id/v3"
+                        android:layout_marginTop="@dimen/dp_1"
+                        android:textColor="#FFFEBE9C"
+                        android:textSize="12sp"
+                        android:text="可叠加促销"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                    <TextView
+                        android:id="@+id/v4"
+                        android:layout_marginTop="@dimen/dp_1"
+                        android:textColor="#FFFEBE9C"
+                        android:textSize="12sp"
+                        android:text="有机会一单回本"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clCardNum"
+                    android:layout_width="@dimen/dp_0"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dp_20"
+                    android:visibility="gone"
+                    app:layout_constraintTop_toBottomOf="@id/v1"
+                    app:layout_constraintStart_toStartOf="@id/v1"
+                    app:layout_constraintEnd_toEndOf="@id/v1">
+                    <TextView
+                        android:id="@+id/tvCardNumTitle"
+                        android:textColor="#FFFEBE9C"
+                        android:textSize="14sp"
+                        android:text="当前可用"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/dp_17"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"/>
+                    <TextView
+                        android:id="@+id/tvCardNum"
+                        android:layout_marginTop="@dimen/dp_1"
+                        android:textColor="@color/white"
+                        android:textSize="26sp"
+                        android:text="8"
+                        android:textStyle="bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintHorizontal_chainStyle="packed"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/tvCardNumUnit"
+                        app:layout_constraintTop_toBottomOf="@id/tvCardNumTitle"/>
+                    <TextView
+                        android:id="@+id/tvCardNumUnit"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:text="张"
+                        android:layout_marginBottom="@dimen/dp_3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintStart_toEndOf="@id/tvCardNum"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintBottom_toBottomOf="@id/tvCardNum"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/ticket_recycler"
-                    android:layout_marginRight="@dimen/dp_16"
+                    android:layout_marginEnd="@dimen/dp_16"
                     android:layout_marginTop="@dimen/dp_12"
                     android:layout_marginBottom="@dimen/dp_10"
-                    android:layout_below="@+id/money_saving_card_login"
-                    android:layout_marginLeft="@dimen/dp_22"
-                    android:layout_toRightOf="@+id/v4"
-                    tools:itemCount="4"
+                    android:layout_marginStart="@dimen/dp_8"
+                    app:layout_constraintTop_toBottomOf="@id/llDescRight"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/v1"
+                    tools:itemCount="5"
                     android:orientation="horizontal"
                     tools:listitem="@layout/fragment_coupon_list_item"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    android:layout_width="match_parent"
+                    android:layout_width="@dimen/dp_0"
                     android:layout_height="wrap_content"/>
-            </RelativeLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
         </LinearLayout>
 

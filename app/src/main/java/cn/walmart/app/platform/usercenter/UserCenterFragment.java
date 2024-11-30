@@ -35,6 +35,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
@@ -114,11 +115,14 @@ import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.platform.usercenter.adapters.RecommendationItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserCeneterServiceNavItemAdapter;
 import cn.walmart.app.platform.usercenter.bean.BuyCouponBean;
+import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
+import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
 import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
 import cn.walmart.app.platform.usercenter.fragment.BirthdayBenefitsFragment;
 import cn.walmart.app.platform.usercenter.fragment.CardRechargeFragment;
 import cn.walmart.app.platform.usercenter.fragment.CommentCenterFragment;
 import cn.walmart.app.platform.usercenter.fragment.HelpCenterFragment;
+import cn.walmart.app.platform.usercenter.fragment.MoneyCardFragment;
 import cn.walmart.app.platform.usercenter.fragment.MyCollectionFragment;
 import cn.walmart.app.platform.usercenter.fragment.PrizeCenterFragment;
 import cn.walmart.app.platform.usercenter.fragment.VipInterestsFragment;
@@ -205,6 +209,20 @@ public class UserCenterFragment extends BaseFragment {
     TextView userName;
     @BindView(R.id.money_saving_card_login)
     TextView mTvMoneyCard;
+    @BindView(R.id.llCardDesc)
+    LinearLayout llCardDesc;
+    @BindView(R.id.clCardNum)
+    ConstraintLayout clCardNum;
+    @BindView(R.id.ivRight)
+    ImageView ivRight;
+    @BindView(R.id.tvCardNumTitle)
+    TextView tvCardNumTitle;
+    @BindView(R.id.tvCardNum)
+    TextView tvCardNum;
+    @BindView(R.id.tvCardNumUnit)
+    TextView tvCardNumUnit;
+    @BindView(R.id.tvCardStatus)
+    TextView tvCardStatus;
 
     //服务导航
     List<ServiceNavItem> serviceNavList = new ArrayList<>();
@@ -342,6 +360,7 @@ public class UserCenterFragment extends BaseFragment {
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
+        mFragment = this;
         if (!AccountHelper.getInstance().isLogin()) {
 //            isBirthday(false);
 //            setBuyCoupon(false);
@@ -360,9 +379,10 @@ public class UserCenterFragment extends BaseFragment {
         //loadMemberCashCoupon();
         //未读消息
         getMsgCount();
-
+        //省钱卡信息
         bindBuyCouponAction(null);
-        setMoneySaveCard(AccountHelper.getInstance().isLogin());
+        getMoneySaveCardInfo();
+
         if (AccountHelper.getInstance().isLogin()) {
             try {
                 final String headPicUrl = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.headPicUrl", "");
@@ -385,29 +405,10 @@ public class UserCenterFragment extends BaseFragment {
             mAvatarIV.setImageResource(R.mipmap.default_avatar_icon);
             mLoginWithRegisterTV.setText(getResources().getString(R.string.str_login_register));
         }
-        mFragment = this;
+
         initGoodsShoopingView(mCatList);
         getGoodsShoppingAction();
 
-    }
-
-    /**
-     * 刷新省钱卡状态
-     *
-     * @param loginStatus
-     */
-    void setMoneySaveCard(boolean loginStatus) {
-        if (loginStatus) {
-            //已登录
-            mTvMoneyCard.setText("立即开通");
-            mTvMoneyCard.setTextColor(getResources().getColor(R.color.color_683300));
-            mTvMoneyCard.setBackground(getResources().getDrawable(R.mipmap.icon_goto_open_card));
-        } else {
-            mTvMoneyCard.setTextColor(getResources().getColor(R.color.white));
-            mTvMoneyCard.setText("注册即送超值省钱卡 每月可用12张券");
-            mTvMoneyCard.setBackground(null);
-
-        }
     }
 
     private String getMipmapToUri(int resId) {
@@ -423,6 +424,16 @@ public class UserCenterFragment extends BaseFragment {
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         EventBus.getDefault().register(this);
+        mTvMoneyCard.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (mTvMoneyCard.getText().equals("立即开通") ||mTvMoneyCard.getText().equals("立即续费")){
+                    AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
+                        ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
+                    });
+                }
+            }
+        });
         //广告轮播图banner广告
         getWidgetsInfo();
 
@@ -809,32 +820,6 @@ public class UserCenterFragment extends BaseFragment {
 //        }
 //        rv_buy_coupon.setAdapter(couponItemAdapter);
     }*/
-
-    private void bindBuyCouponAction(List<BuyCouponBean.Data> data) {
-        data = new ArrayList<>();
-        BuyCouponBean.Data data1 = new BuyCouponBean.Data();
-        data1.setActivityCode("1元");
-        BuyCouponBean.Data data2 = new BuyCouponBean.Data();
-        data1.setActivityCode("2元");
-        BuyCouponBean.Data data3 = new BuyCouponBean.Data();
-        data1.setActivityCode("3元");
-        data.add(data1);
-        data.add(data2);
-        data.add(data3);
-        couponListAdapter = new CouponListAdapter((ArrayList<BuyCouponBean.Data>) data);
-        couponListAdapter.setOnItemChildClickListener((adapter, view, position) -> {
-            switch (view.getId()) {
-                case R.id.ll_coupon_item:
-                    Toast.makeText(getContext(), "暂时未开放", Toast.LENGTH_SHORT).show();
-                    break;
-            }
-        });
-        ticketRecycler.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
-        ticketRecycler.setAdapter(couponListAdapter);
-        couponListAdapter.setNewData(data);
-        couponListAdapter.notifyDataSetChanged();
-
-    }
 
     private void toBuyCashCoupon(BuyCouponBean.Data dataItem) {
         OpenVipPaymentPopup mPaymentPopup = new OpenVipPaymentPopup(getContext(), this, true);
@@ -1427,20 +1412,6 @@ public class UserCenterFragment extends BaseFragment {
                 });
     }
 
-    class CouponListAdapter extends BaseQuickAdapter<BuyCouponBean.Data, BaseViewHolder> {
-        public CouponListAdapter(@Nullable List<BuyCouponBean.Data> data) {
-            super(R.layout.fragment_coupon_list_item, data);
-        }
-
-        @Override
-        protected void convert(@NonNull BaseViewHolder helper, BuyCouponBean.Data item) {
-            helper.setVisible(R.id.rl_coupon_limit_time, true)
-                    .setText(R.id.tv_coupon_value, "8")
-                    .setText(R.id.tv_coupon_notice, "满100元可用")
-                    .addOnClickListener(R.id.ll_coupon_item);
-        }
-    }
-
     @Override
     public void onDestroy() {
         super.onDestroy();
@@ -1536,6 +1507,9 @@ public class UserCenterFragment extends BaseFragment {
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
+
+
+
 
     //获取价格
     @SuppressLint("CheckResult")
@@ -2127,26 +2101,161 @@ public class UserCenterFragment extends BaseFragment {
     }
 
     /**
-     * 省钱卡
+     * 获取省钱卡信息
      */
     @SuppressLint("CheckResult")
     private void getMoneySaveCardInfo() {
-        RetrofitClient.getInstance().getNewApiService()
-                .getMoneySaveCardList(ShareInfo.getInstance().getPositioner() == null ? "" : ShareInfo.getInstance().getPositioner())
-
-                .timeout(5, TimeUnit.SECONDS)
-                .compose(bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+        String positioner = ShareInfo.getInstance().getPositioner();
+        if (positioner == null){
+            positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
+            //positioner = "";
+        }
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getMoneySaveCardList(positioner)
+                .map(new ResultCodeTransformFunction<>())
+                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
+                    setMoneySaveCard(result);
+                }, throwable -> {
+                    Log.v("dsfdsdss", "==" + throwable.getMessage());
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+    /**
+     * 刷新省钱卡状态
+     *
+     */
+    void setMoneySaveCard(MoneySaveCardBean cardBean) {
+        ivRight.setVisibility(View.GONE);
+        llCardDesc.setVisibility(View.VISIBLE);
+        clCardNum.setVisibility(View.GONE);
+        tvCardStatus.setText("");
+        boolean isLogin = AccountHelper.getInstance().isLogin();
+        //开卡状态 0.未开过卡 1.未过期  2.即将过期（7天内） 3.已过期30天内  4.已过期30天以上
+        if (!isLogin) {
+            mTvMoneyCard.setTextColor(getResources().getColor(R.color.white));
+            mTvMoneyCard.setText("注册即送超值省钱卡 每月可用12张券");
+            mTvMoneyCard.setBackground(null);
+        } else {
+            int cardStatus = cardBean.getCardStatus();
+            int isSave = cardBean.getIsSave();//是否省钱 1.已省  0：未省
+            switch (cardStatus){
+                case 0:
+                    //已登录
+                    mTvMoneyCard.setText("立即开通");
+                    mTvMoneyCard.setTextColor(getResources().getColor(R.color.color_683300));
+                    mTvMoneyCard.setBackground(getResources().getDrawable(R.mipmap.icon_goto_open_card));
+                    break;
+                case 1:
+                    mTvMoneyCard.setTextColor(getResources().getColor(R.color.white));
+                    mTvMoneyCard.setText("每月可用12张券");
+                    mTvMoneyCard.setBackground(null);
+                    ivRight.setVisibility(View.VISIBLE);
+                    llCardDesc.setVisibility(View.GONE);
+                    clCardNum.setVisibility(View.VISIBLE);
+                    if (isSave == 1){
+                        tvCardNumTitle.setText("本月已省");
+                        tvCardNumTitle.setText(cardBean.getIsSave());
+                        tvCardNumTitle.setText("元");
+                    }else {
+                        tvCardNumTitle.setText("当前可用");
+                        tvCardNumTitle.setText(cardBean.getCanUsedCouponNum());
+                        tvCardNumTitle.setText("张");
+                    }
+                    break;
+                case 2:
+                case 3:
+                case 4:
+                    mTvMoneyCard.setTextColor(getResources().getColor(R.color.color_683300));
+                    mTvMoneyCard.setText("立即续费");
+                    mTvMoneyCard.setBackground(getResources().getDrawable(R.mipmap.icon_goto_open_card));
+                    if (cardStatus == 2){
+                        tvCardNumTitle.setText("本月已省");
+                        tvCardStatus.setText(cardBean.getExpirationDays()+"天后过期,请及时续费");
+                    }else {
+                        tvCardNumTitle.setText("上个月已省");
+                        tvCardStatus.setText("已过期");
+                    }
+                    if (isSave == 1){
+                        llCardDesc.setVisibility(View.GONE);
+                        clCardNum.setVisibility(View.VISIBLE);
+                        tvCardNumTitle.setText(cardBean.getIsSave());
+                        tvCardNumTitle.setText("元");
+                    }else {
+                        llCardDesc.setVisibility(View.VISIBLE);
+                        clCardNum.setVisibility(View.GONE);
+                    }
+                    break;
+            }
+        }
+        if (cardBean.getCurrentDetail()!= null && cardBean.getCurrentDetail().getInterests()!= null){
+            bindBuyCouponAction(cardBean.getCurrentDetail().getInterests());
+        }else if (cardBean.getToApplyDetail()!= null && cardBean.getToApplyDetail().getInterests()!= null){
+            bindBuyCouponAction(cardBean.getToApplyDetail().getInterests());
+        }else {
+            bindBuyCouponAction(null);
+        }
 
-                        },
-                        throwable -> {
-                            Timber.tag("MoneySaveCard").e(throwable);
-                            hideLoading();
-//                            termsLiveData.setValue(null);
-                        },
-                        () -> Timber.tag("MoneySaveCard").d("end")
-                );
+    }
+
+    /**
+     * 刷新省钱卡优惠券数据
+     * @param data
+     */
+    private void bindBuyCouponAction(List<MoneyCardItemBean> data) {
+        if (data == null){
+            data = new ArrayList<>();
+            MoneyCardItemBean data1 = new MoneyCardItemBean();
+            data1.setFaceValue("5");
+            data1.setUseLimit(69);
+            MoneyCardItemBean data2 = new MoneyCardItemBean();
+            data2.setFaceValue("7");
+            data2.setUseLimit(89);
+            MoneyCardItemBean data3 = new MoneyCardItemBean();
+            data3.setFaceValue("12");
+            data3.setUseLimit(119);
+            data.add(data1);
+            data.add(data2);
+            data.add(data3);
+        }
+        if (couponListAdapter == null){
+            couponListAdapter = new CouponListAdapter((ArrayList<MoneyCardItemBean>) data);
+            couponListAdapter.setOnItemChildClickListener((adapter, view, position) -> {
+                switch (view.getId()) {
+                    case R.id.ll_coupon_item:
+                        Toast.makeText(getContext(), "暂时未开放", Toast.LENGTH_SHORT).show();
+                        break;
+                }
+            });
+            ticketRecycler.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
+            ticketRecycler.setAdapter(couponListAdapter);
+        }
+        couponListAdapter.setNewData(data);
+        couponListAdapter.notifyDataSetChanged();
+
+    }
+    /**
+     * 省钱卡优惠券列表适配器
+     */
+    class CouponListAdapter extends BaseQuickAdapter<MoneyCardItemBean, BaseViewHolder> {
+        public CouponListAdapter(@Nullable List<MoneyCardItemBean> data) {
+            super(R.layout.fragment_coupon_list_item, data);
+        }
+
+        @Override
+        protected void convert(@NonNull BaseViewHolder helper, MoneyCardItemBean item) {
+            boolean isShow = false;
+            if (item.getTag()!= null && !item.getTag().isEmpty()){
+                isShow = true;
+            }
+            helper.setVisible(R.id.ivTag, isShow);
+            helper.setText(R.id.tv_coupon_value, item.getFaceValue());
+            helper.setText(R.id.tv_coupon_notice, "满"+item.getUseLimit()+"元可用");
+            helper.addOnClickListener(R.id.ll_coupon_item);
+
+        }
     }
 }
