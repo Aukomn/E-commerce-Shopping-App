@@ -221,7 +221,7 @@
                     android:hint="小区/写字楼/学校"
                     android:maxLength="50"
                     android:maxLines="2"
-                    android:textColor="#CC222222"
+                    android:textColor="@color/main_tv_color"
                     android:textColorHint="#AFB4B6"
                     android:textSize="14sp" />
 
@@ -260,9 +260,9 @@
                     android:hint="例: 8楼325"
                     android:maxLength="200"
                     android:maxLines="3"
-                    android:textColor="#CC222222"
-                    android:textColorHint="#4D222222"
-                    android:textSize="13sp"
+                    android:textColor="@color/main_tv_color"
+                    android:textColorHint="#AFB4B6"
+                    android:textSize="14sp"
                     app:clear_icon="@mipmap/clear_btn" />
 
             </LinearLayout>
@@ -305,7 +305,7 @@
                     android:maxLength="10"
                     android:maxLines="1"
                     android:singleLine="true"
-                    android:textColor="#CC222222"
+                    android:textColor="@color/main_tv_color"
                     android:textColorHint="#AFB4B6"
                     android:textSize="14sp"
                     app:clear_icon="@mipmap/clear_btn" />
@@ -383,10 +383,10 @@
                     android:maxLength="13"
                     android:maxLines="1"
                     android:singleLine="true"
-                    android:textColor="#CC222222"
-                    android:textColorHint="#4D222222"
-                    app:clear_icon="@mipmap/clear_btn"
-                    android:textSize="13sp" />
+                    android:textColor="@color/main_tv_color"
+                    android:textColorHint="#AFB4B6"
+                    android:textSize="14sp"
+                    app:clear_icon="@mipmap/clear_btn" />
 
                 <FrameLayout
                     android:id="@+id/contact"

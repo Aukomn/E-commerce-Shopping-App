@@ -64,6 +64,7 @@ import cn.walmart.app.address.widget.ZpPhoneEditText;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.dialog.AskDialog;
 import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.order.o2ohome.model.LocationNameBean;
 import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
@@ -243,18 +244,12 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
             }
             break;
             case R.id.delete_btn:
-//                new PromptNewPopup(getContext())
-//                        .setTitle("提示")
-//                        .setContent("确认删除?")
-//                        .setLeftText("取消")
-//                        .setRightText("确认")
-//                        .withRightClick(new View.OnClickListener() {
-//                            @Override
-//                            public void onClick(View v) {
-                                deleteAddress();
-//                            }
-//                        })
-//                        .showPopupWindow();
+                new AskDialog(getActivity())
+                        .setDialogTitle("提示")
+                        .setContent("确认删除收货地址?")
+                        .setLeftText("取消")
+                        .setRightText("确认")
+                        .withRightClick(v -> deleteAddress()).show();
                 break;
         }
     }
@@ -998,7 +993,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, LocationNameBean item) {
             helper.setText(R.id.tv_name, item.getName());
-            helper.setBackgroundRes(R.id.ll_location_tag, item.isSelect ? R.drawable.bg_cfe9ff_r34 : R.drawable.bg_f3f5f6_r34);
+            helper.setBackgroundRes(R.id.ll_location_tag, item.isSelect ? R.drawable.bg_e6f3fe_r34 : R.drawable.bg_f3f5f6_r34);
             helper.setTextColor(R.id.tv_name, item.isSelect ? Color.parseColor("#0787F3") : Color.parseColor("#111314"));
             helper.setGone(R.id.iv_close, item.isDiyTag());
             boolean isAddDiyTag = DIY_NAME.equals(item.getName());

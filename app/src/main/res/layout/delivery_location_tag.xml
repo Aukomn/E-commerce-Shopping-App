@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     android:layout_marginRight="12dp"
     android:layout_marginBottom="@dimen/dp_12"
-    android:background="@drawable/bg_ffebeb_fill_r100"
+    android:background="@drawable/bg_f3f5f6_r34"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingLeft="@dimen/dp_12"
