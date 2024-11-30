@@ -208,6 +208,8 @@
             android:background="@color/white"
             android:orientation="vertical">
 
+            <include layout="@layout/include_list_no_data" />
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"
                 android:layout_width="match_parent"

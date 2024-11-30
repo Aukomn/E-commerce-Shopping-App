@@ -2,6 +2,7 @@ package cn.walmart.app.platform.improveorder;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -122,6 +123,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     FilterView filterView;
     @BindView(R.id.tv_cart_badge)
     TextView tv_cart_badge;
+    @BindView(R.id.noDataLayout)
+    RelativeLayout noDataLayout;
 
     private ImproveViewModel improveViewModel;
     private SearchViewModel searchViewModel;
@@ -202,8 +205,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             if (hasMore) {
                 refreshLayout.setEnableLoadMore(true);
             } else {
-                // 无数据，展示空布局
-                // TODO noDataLayout.setVisibility(View.VISIBLE);
+                noDataLayout.setVisibility(View.VISIBLE);
                 refreshLayout.setEnableLoadMore(false);
             }
         });
@@ -349,6 +351,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
     private void resetAndGetImproveData() {
         mAdapter.setNewData(new ArrayList<>());
+        noDataLayout.setVisibility(View.GONE);
         improveViewModel.getImproveData(ImproveOrderFragment.this, params, true);
     }
 
