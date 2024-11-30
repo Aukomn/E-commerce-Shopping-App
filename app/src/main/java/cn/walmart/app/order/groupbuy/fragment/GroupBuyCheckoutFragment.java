@@ -604,7 +604,7 @@ public class GroupBuyCheckoutFragment extends CheckoutBaseFragment {
             fftlFreight.setFreightTotalData(checkoutBean);
 
             //优惠券
-            clCoupons.setData(checkoutBean.getAllCoupon());
+            //clCoupons.setData(checkoutBean.getAllCoupon());
 
             //优惠劵
             mShopListAdapter.setDeliveryModeList(checkoutBean.getMerchantDeliveryModeList());

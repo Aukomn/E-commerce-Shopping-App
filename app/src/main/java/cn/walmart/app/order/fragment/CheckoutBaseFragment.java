@@ -148,12 +148,12 @@ public abstract class CheckoutBaseFragment extends BaseFragment {
     protected Map<String, Object> getOptions() {
         Map<String, Object> options = new HashMap<>();
 
-        options.put("platformId", "3");
+        /*options.put("platformId", "3");
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng != null) {
             options.put("longitude", latLng.longitude);
             options.put("latitude", latLng.latitude);
-        }
+        }*/
         return options;
     }
 

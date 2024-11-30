@@ -28,11 +28,11 @@
         <androidx.cardview.widget.CardView
             android:id="@+id/card"
             android:layout_width="match_parent"
-            android:layout_height="100dp"
+            android:layout_height="wrap_content"
             android:clipChildren="false"
             android:layout_below="@id/ll_top_bg"
             app:cardBackgroundColor="@color/color_white"
-            app:cardCornerRadius="@dimen/dp_5"
+            app:cardCornerRadius="@dimen/dp_12"
             app:cardElevation="@dimen/dp_0"
             app:cardUseCompatPadding="false">
 

@@ -2973,4 +2973,8 @@ public interface ApiService2 {
     //售后详情
     @GET("/oms-api/frontapi/myreverseorderdetail/order/return/get")
     Observable<ResponseBody> getMyorderdetailreturnid(@Query("id")String id);
+
+    //选择优惠券
+    @POST("/frontier-trade-web/frontapi/checkout/user/coupon/update")
+    Observable<HttpResponse<WalmartCheckoutBean>> couponUpdate(@Body Map<String, Object> options);
 }

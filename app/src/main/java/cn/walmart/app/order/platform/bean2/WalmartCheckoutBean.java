@@ -1963,16 +1963,16 @@ public class WalmartCheckoutBean implements Parcelable {
 
     public static class UserCoupon {
 
-        private int discountAmount;
+        private double discountAmount;
         private int isAvailable;
         private int checkedNum;
         private int availableNum;
         private int inValidNum;
-        private List<String> couponList;
-        public void setDiscountAmount(int discountAmount) {
+        private List<CouponList> couponList;
+        public void setDiscountAmount(double discountAmount) {
             this.discountAmount = discountAmount;
         }
-        public int getDiscountAmount() {
+        public double getDiscountAmount() {
             return discountAmount;
         }
 
@@ -2004,10 +2004,10 @@ public class WalmartCheckoutBean implements Parcelable {
             return inValidNum;
         }
 
-        public void setCouponList(List<String> couponList) {
+        public void setCouponList(List<CouponList> couponList) {
             this.couponList = couponList;
         }
-        public List<String> getCouponList() {
+        public List<CouponList> getCouponList() {
             return couponList;
         }
 
@@ -3767,6 +3767,302 @@ public class WalmartCheckoutBean implements Parcelable {
         public int hasNotSupportReturnPolicy;
         public String orderWeight;
         public int num;
+    }
+
+    public static class CouponList {
+
+        private String id;
+        private long hermesId;
+        private int walmartSubType;
+        private String title;
+        private String couponId;
+        private String couponCode;
+        private int status;
+        private String startTime;
+        private String endTime;
+        private String bindUserId;
+        private int faceValue;
+        private int couponType;
+        private int scope;
+        private String couponTypeStr;
+        private int useLimit;
+        private int type;
+        private int subType;
+        private String maxCutPrice;
+        private String discountAmount;
+        private double productAmount;
+        private String lackAmount;
+        private List<Long> mpIdList;
+        private List<Long> storeMpIdList;
+        private List<Long> storeIdList;
+        private int checked;
+        private int isAvailable;
+        private int platformCostSharingRatio;
+        private int storeCostSharingRatio;
+        private int discountType;
+        private String usedStoreIds;
+        private List<String> channelNames;
+        private List<String> platformTypeNames;
+        private int channelAvailable;
+        private int platformTypeAvailable;
+        private int interestsCoupon;
+
+        private boolean appCanUse;
+        private boolean storeCanUse;
+
+        public boolean getAppCanUse() {
+            return getPlatformTypeNames().contains("App");
+        }
+
+        public boolean getStoreCanUse() {
+            return getPlatformTypeNames().contains("Store");
+        }
+
+        public void setId(String id) {
+            this.id = id;
+        }
+        public String getId() {
+            return id;
+        }
+
+        public void setHermesId(long hermesId) {
+            this.hermesId = hermesId;
+        }
+        public long getHermesId() {
+            return hermesId;
+        }
+
+        public void setWalmartSubType(int walmartSubType) {
+            this.walmartSubType = walmartSubType;
+        }
+        public int getWalmartSubType() {
+            return walmartSubType;
+        }
+
+        public void setTitle(String title) {
+            this.title = title;
+        }
+        public String getTitle() {
+            return title;
+        }
+
+        public void setCouponId(String couponId) {
+            this.couponId = couponId;
+        }
+        public String getCouponId() {
+            return couponId;
+        }
+
+        public void setCouponCode(String couponCode) {
+            this.couponCode = couponCode;
+        }
+        public String getCouponCode() {
+            return couponCode;
+        }
+
+        public void setStatus(int status) {
+            this.status = status;
+        }
+        public int getStatus() {
+            return status;
+        }
+
+        public void setStartTime(String startTime) {
+            this.startTime = startTime;
+        }
+        public String getStartTime() {
+            return startTime;
+        }
+
+        public void setEndTime(String endTime) {
+            this.endTime = endTime;
+        }
+        public String getEndTime() {
+            return endTime;
+        }
+
+        public void setBindUserId(String bindUserId) {
+            this.bindUserId = bindUserId;
+        }
+        public String getBindUserId() {
+            return bindUserId;
+        }
+
+        public void setFaceValue(int faceValue) {
+            this.faceValue = faceValue;
+        }
+        public int getFaceValue() {
+            return faceValue;
+        }
+
+        public void setCouponType(int couponType) {
+            this.couponType = couponType;
+        }
+        public int getCouponType() {
+            return couponType;
+        }
+
+        public void setScope(int scope) {
+            this.scope = scope;
+        }
+        public int getScope() {
+            return scope;
+        }
+
+        public void setCouponTypeStr(String couponTypeStr) {
+            this.couponTypeStr = couponTypeStr;
+        }
+        public String getCouponTypeStr() {
+            return couponTypeStr;
+        }
+
+        public void setUseLimit(int useLimit) {
+            this.useLimit = useLimit;
+        }
+        public int getUseLimit() {
+            return useLimit;
+        }
+
+        public void setType(int type) {
+            this.type = type;
+        }
+        public int getType() {
+            return type;
+        }
+
+        public void setSubType(int subType) {
+            this.subType = subType;
+        }
+        public int getSubType() {
+            return subType;
+        }
+
+        public void setMaxCutPrice(String maxCutPrice) {
+            this.maxCutPrice = maxCutPrice;
+        }
+        public String getMaxCutPrice() {
+            return maxCutPrice;
+        }
+
+        public void setDiscountAmount(String discountAmount) {
+            this.discountAmount = discountAmount;
+        }
+        public String getDiscountAmount() {
+            return discountAmount;
+        }
+
+        public void setProductAmount(double productAmount) {
+            this.productAmount = productAmount;
+        }
+        public double getProductAmount() {
+            return productAmount;
+        }
+
+        public void setLackAmount(String lackAmount) {
+            this.lackAmount = lackAmount;
+        }
+        public String getLackAmount() {
+            return lackAmount;
+        }
+
+        public void setMpIdList(List<Long> mpIdList) {
+            this.mpIdList = mpIdList;
+        }
+        public List<Long> getMpIdList() {
+            return mpIdList;
+        }
+
+        public void setStoreMpIdList(List<Long> storeMpIdList) {
+            this.storeMpIdList = storeMpIdList;
+        }
+        public List<Long> getStoreMpIdList() {
+            return storeMpIdList;
+        }
+
+        public void setStoreIdList(List<Long> storeIdList) {
+            this.storeIdList = storeIdList;
+        }
+        public List<Long> getStoreIdList() {
+            return storeIdList;
+        }
+
+        public void setChecked(int checked) {
+            this.checked = checked;
+        }
+        public int getChecked() {
+            return checked;
+        }
+
+        public void setIsAvailable(int isAvailable) {
+            this.isAvailable = isAvailable;
+        }
+        public int getIsAvailable() {
+            return isAvailable;
+        }
+
+        public void setPlatformCostSharingRatio(int platformCostSharingRatio) {
+            this.platformCostSharingRatio = platformCostSharingRatio;
+        }
+        public int getPlatformCostSharingRatio() {
+            return platformCostSharingRatio;
+        }
+
+        public void setStoreCostSharingRatio(int storeCostSharingRatio) {
+            this.storeCostSharingRatio = storeCostSharingRatio;
+        }
+        public int getStoreCostSharingRatio() {
+            return storeCostSharingRatio;
+        }
+
+        public void setDiscountType(int discountType) {
+            this.discountType = discountType;
+        }
+        public int getDiscountType() {
+            return discountType;
+        }
+
+        public void setUsedStoreIds(String usedStoreIds) {
+            this.usedStoreIds = usedStoreIds;
+        }
+        public String getUsedStoreIds() {
+            return usedStoreIds;
+        }
+
+        public void setChannelNames(List<String> channelNames) {
+            this.channelNames = channelNames;
+        }
+        public List<String> getChannelNames() {
+            return channelNames;
+        }
+
+        public void setPlatformTypeNames(List<String> platformTypeNames) {
+            this.platformTypeNames = platformTypeNames;
+        }
+        public List<String> getPlatformTypeNames() {
+            return platformTypeNames;
+        }
+
+        public void setChannelAvailable(int channelAvailable) {
+            this.channelAvailable = channelAvailable;
+        }
+        public int getChannelAvailable() {
+            return channelAvailable;
+        }
+
+        public void setPlatformTypeAvailable(int platformTypeAvailable) {
+            this.platformTypeAvailable = platformTypeAvailable;
+        }
+        public int getPlatformTypeAvailable() {
+            return platformTypeAvailable;
+        }
+
+        public void setInterestsCoupon(int interestsCoupon) {
+            this.interestsCoupon = interestsCoupon;
+        }
+        public int getInterestsCoupon() {
+            return interestsCoupon;
+        }
+
     }
 
 }
