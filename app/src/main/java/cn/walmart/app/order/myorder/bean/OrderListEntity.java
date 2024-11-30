@@ -36,6 +36,7 @@ public class OrderListEntity implements Serializable {
     public Integer pmUsedPoints;
     public Object delayReceiveDays;
     public Object soVerificationCodeList;
+    public String countDownEndTimeStr;
 
     public int getItemsTotalCount() {
         if (itemsTotalCount == null) {

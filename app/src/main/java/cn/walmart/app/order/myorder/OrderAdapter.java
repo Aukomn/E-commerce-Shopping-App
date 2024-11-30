@@ -1,6 +1,7 @@
 package cn.walmart.app.order.myorder;
 
 import android.content.Context;
+import android.os.Handler;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
@@ -24,8 +25,10 @@ import cn.walmart.app.R;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.order.myorder.bean.OrderListEntity;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
+import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.timber.TimerWidget;
 
 public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHolder> {
     boolean isshowMore=false;
@@ -41,6 +44,21 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         setOrderState(holder.getView(R.id.tv_order_state), item.orderStatus);
         TextView tv_order_state=holder.getView(R.id.tv_order_state);
         tv_order_state.setText(item.orderStatusStr);
+        TimerWidget tw_active_timer=holder.getView(R.id.tw_active_timer);
+        TextView btn_LookFP=holder.getView(R.id.btn_LookFP);
+
+        if(item.orderStatus==1010){
+            Log.d("====EndTimeStr=","=="+item.countDownEndTimeStr);
+            String endTime = item.countDownEndTimeStr+"";
+            if (!TextUtils.isEmpty(endTime)) {
+                long longEndTime = DateUtil.timestampFromTime(endTime, DateUtil.DateFormatYMdHms);
+                tw_active_timer.start(longEndTime - System.currentTimeMillis());
+                tw_active_timer.setVisibility(View.VISIBLE);
+
+            }
+        }else {
+            tw_active_timer.setVisibility(View.GONE);
+        }
         RecyclerView recyclerView = holder.getView(R.id.rv_picture);
 //        OrderImageAdapter imageAdapter = new OrderImageAdapter();
         LinearLayoutManager layoutManager = new LinearLayoutManager(mContext);
@@ -52,6 +70,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 //        recyclerView.setNestedScrollingEnabled(false);
 //        recyclerView.setAdapter(imageAdapter);
 //        imageAdapter.setNewData(item.allItems);
+
         TextView tv_yujiTime=holder.getView(R.id.tv_yujiTime);
         if(!TextUtils.isEmpty(item.expectArrivalEndTime)){
             tv_yujiTime.setText("预计 "+item.expectArrivalEndTime+" 送达");
@@ -103,6 +122,13 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         tvPrice.setMovementMethod(LinkMovementMethod.getInstance());
 
         holder.setText(R.id.tv_order_time, "下单时间：" +item.orderCreateTimeStr);
+        btn_LookFP.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                onActionListener.onLookInvoiceClick(item);
+
+            }
+        });
         //查看发票
         holder.getView(R.id.btn_lookInvoice).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -124,6 +150,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 onActionListener.buyAgain(item,holder.getLayoutPosition());
             }
         });
+
         //开发票
         holder.getView(R.id.btn_make_invoice).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -269,6 +296,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             holder.getView(R.id.btn_buy_again).setVisibility(View.GONE);
         }
         if(item.operations.canShowInvoice.display){
+
             holder.getView(R.id.btn_lookInvoice).setVisibility(View.VISIBLE);
         }else {
             holder.getView(R.id.btn_lookInvoice).setVisibility(View.GONE);
@@ -284,11 +312,17 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 //        }else {
 //            holder.getView(R.id.btn_zaicOpenInvoice).setVisibility(View.GONE);
 //        }
+        if(item.operations.canReorderInvoice.display){
+            holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
+        }else {
+            holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+        }
         if(item.operations.canAfterSale.display){//申请售后
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.VISIBLE);
         }else {
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
         }
+
         if(item.orderStatus==1999){
             holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
             holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
@@ -297,16 +331,19 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             }else {
                 holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.GONE);
             }
+            if(item.operations.canShowInvoice.display){
+                btn_LookFP.setVisibility(View.VISIBLE);
+                holder.getView(R.id.btn_lookInvoice).setVisibility(View.GONE);
+            }else {
+                btn_LookFP.setVisibility(View.GONE);
+            }
+
         }else if(item.orderStatus==1050){
             holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
 //            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
 //            holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
 //            holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
-//            if(item.operations.canReorderInvoice.display){
-//                holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.VISIBLE);
-//            }else {
-//                holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.GONE);
-//            }
+
 //            if(item.operations.canDelete.display){
 //                holder.getView(R.id.tv_shanchudingdan).setVisibility(View.VISIBLE);
 //            }else {
@@ -314,6 +351,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 //            }
 
         }else if(item.orderStatus==1060){
+
             holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
             if(item.operations.canReorderInvoice.display){
