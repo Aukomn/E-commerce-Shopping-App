@@ -36,8 +36,8 @@ public class SearchViewModel extends BaseViewModel {
     public final MutableLiveData<List<CategoryProductEntity>> recommendedData = new MutableLiveData<>();
     public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
     public final MutableLiveData<Boolean> needRefreshAllData = new MutableLiveData<>();
-    public final MutableLiveData<Boolean> searchDataCompleted = new MutableLiveData<>();
-    public final MutableLiveData<Boolean> recommendDataCompleted = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> searchDataHasMore = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> recommendDataHasMore = new MutableLiveData<>();
 
 
     public void fuzzySearch(BaseFragment context, String key) {
@@ -106,9 +106,9 @@ public class SearchViewModel extends BaseViewModel {
                             searchData.setValue(new ArrayList<>());
                         }
                         if (isRecommended) {
-                            recommendDataCompleted.setValue(!hasMore);
+                            recommendDataHasMore.setValue(hasMore);
                         } else {
-                            searchDataCompleted.setValue(!hasMore);
+                            searchDataHasMore.setValue(hasMore);
                         }
                     }
 
@@ -152,9 +152,9 @@ public class SearchViewModel extends BaseViewModel {
                             searchData.setValue(list);
                         }
                         if (isRecommended) {
-                            recommendDataCompleted.setValue(!hasMore);
+                            recommendDataHasMore.setValue(hasMore);
                         } else {
-                            searchDataCompleted.setValue(!hasMore);
+                            searchDataHasMore.setValue(hasMore);
                         }
                         refreshCartItemsTagCount(context, list);
                         return;
