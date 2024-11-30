@@ -30,7 +30,7 @@
                 android:layout_height="wrap_content"
 
                 android:layout_marginTop="@dimen/dp_6"
-                android:visibility="gone">
+                android:visibility="visible">
 
                 <TextView
                     android:id="@+id/tv_manjian"
@@ -46,6 +46,7 @@
                     android:textSize="11sp" />
 
                 <TextView
+                    android:id="@+id/tips"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
@@ -56,6 +57,7 @@
                     android:textSize="13sp" />
 
                 <TextView
+                    android:id="@+id/go_coudan"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentRight="true"

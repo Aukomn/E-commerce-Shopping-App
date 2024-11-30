@@ -41,6 +41,12 @@ public class AddressViewModel extends BaseViewModel {
     public final MutableLiveData<List<StoreIdTypeBean>> positionerLiveData = new MutableLiveData<>();
     public final MutableLiveData<String> positionerFailLiveData = new MutableLiveData<>();
     public final MutableLiveData<Boolean> callAddressChangeLiveData = new MutableLiveData<>();
+    private List<AddressListItem> addressInfos;
+
+    /** 是否有地址 */
+    public boolean hasAddress() {
+        return addressInfos != null && !addressInfos.isEmpty();
+    }
 
     /** 初始化地址 */
     @SuppressLint("CheckResult")
@@ -48,6 +54,7 @@ public class AddressViewModel extends BaseViewModel {
         //默认收货地址>实时地址>最近一次历史实物订单地址>最近一次地址薄登记地址>临时地址>平台兜底地址
         getAddressInfosObservable(fragment, null)
                 .subscribe(addressInfos -> {
+                    this.addressInfos = addressInfos;
                     if (addressInfos.isEmpty()) {//无收货地址
                         startLocation(fragment, isOpenLocation, addressInfos);
                         return;
@@ -89,7 +96,9 @@ public class AddressViewModel extends BaseViewModel {
                 int error = LocationManager.getInstance().getError();
                 if (error == LocationManager.ERROR_NOT) {//定位成功
                     LocationAddressInfo locationAddressInfo = LocationManager.getInstance().generateLocationAddressInfo();
-                    callAddressChange(fragment, locationAddressInfo, null);
+                    if (addressInfos == null || addressInfos.isEmpty()) {
+                        callAddressChange(fragment, locationAddressInfo, null);
+                    }
                 } else {//定位失败,取最近一次的收货地址
                     locationFail(fragment, addressInfos);
                 }

@@ -363,7 +363,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 TextView city_item_hint_tv = convertView.findViewById(R.id.city_item_hint_tv);
                 curCityNameTv = convertView.findViewById(R.id.cur_city_name_tv);
 
-                if (TextUtils.isEmpty(locationCity)) {
+                if (!LocationManager.getInstance().locationAndGpsEnable()) {
                     getLocationTv.setText("去开启");
                     city_item_hint_tv.setText("未授权定位服务");
                     curCityNameTv.setVisibility(View.GONE);
@@ -371,7 +371,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                         @Override
                         public void onClick(View v) {
                             //获取定位
-                            if (!locationEnable() || !isGpsOPen(SelectCityActivity.this)) {
+                            if (!LocationManager.getInstance().locationAndGpsEnable()) {
                                 doApplyPermissions();
                             }
                         }
@@ -379,6 +379,12 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 } else {
                     curCityNameTv.setVisibility(View.VISIBLE);
                     getLocationTv.setText("重新定位");
+                    getLocationTv.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            homePageLocation();
+                        }
+                    });
                     city_item_hint_tv.setText("当前定位");
                     curCityNameTv.setText(locationCity);
                     curCityNameTv.setOnClickListener(new View.OnClickListener() {
@@ -461,14 +467,14 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                     public void onPermissionsChecked(MultiplePermissionsReport report) {
                         super.onPermissionsChecked(report);
                         if (report.areAllPermissionsGranted()) {
-                            if (isGpsOPen(SelectCityActivity.this)) {
+                            if (LocationManager.getInstance().isGpsOPen(SelectCityActivity.this)) {
                                 homePageLocation();
                             } else {
                                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                                 startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
                             }
                         } else {
-                            if (!isGpsOPen(SelectCityActivity.this)) {
+                            if (!LocationManager.getInstance().isGpsOPen(SelectCityActivity.this)) {
                                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                                 startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
                             } else {
@@ -512,6 +518,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
             @Override
             public void onLocationManagerFinish() {
+                DialogUtil.dismissLoadingDialog();
                 if (LocationManager.getInstance().getError() == LocationManager.ERROR_NOT) {
                     ShareInfo info = ShareInfo.getInstance();
                     curCityNameTv.setText(info.getCity());
@@ -524,10 +531,6 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 }
             }
         };
-    }
-
-    public boolean locationEnable() {
-        return EasyPermissions.hasPermissions(this, necessaryPermissions());
     }
 
     //定位所需权限
@@ -544,24 +547,12 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 //        if (resultCode == Activity.RESULT_OK) {
         switch (requestCode) {
             case REQUEST_CODE_OPEN_GPS:
-                if (locationEnable() && isGpsOPen(this)) {
+                if (LocationManager.getInstance().locationAndGpsEnable()) {
                     homePageLocation();
                 }
                 break;
         }
 //        }
-    }
-
-    /**
-     * 判断GPS是否开启，GPS或者AGPS开启一个就认为是开启的
-     *
-     * @param context
-     * @return true 表示开启
-     */
-    public boolean isGpsOPen(Context context) {
-        android.location.LocationManager locationManager
-                = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
-        return locationManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER);
     }
 
 //    /**

@@ -2465,7 +2465,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         //设置网络请求错误不提示toast
         httpObserver.setToastErro(false);
         RetrofitClient.getInstance().getNewApiService()
-                .specifylocationUpdate(options)
+                .remarkUpdate(options)
                 .compose(HttpSchedulers.applySchedulers())
                 .subscribe(httpObserver);
     }

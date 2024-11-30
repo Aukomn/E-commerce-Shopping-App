@@ -1,6 +1,7 @@
 package cn.walmart.app.platform.usercenter.bean;
 
 import java.io.Serializable;
+import java.util.List;
 
 public class MoneySaveCardBean implements Serializable {
 
@@ -17,30 +18,30 @@ public class MoneySaveCardBean implements Serializable {
      * expirationDays : null
      */
 
-    public Object orderMoney;
-    public Object totalMoney;
+    public int orderMoney;
+    public int totalMoney;
     public Object totalPoint;
-    public Object currentDetail;
-    public ToApplyDetailBean toApplyDetail;
+    public MoneyCardInfoBean currentDetail;
+    public MoneyCardInfoBean toApplyDetail;
     public int cardStatus;
-    public Object isSave;
-    public Object canUsedCouponNum;
-    public Object couponTotalNum;
-    public Object expirationDays;
+    public int isSave;//是否省钱 1.已省  0：未省
+    public int canUsedCouponNum;
+    public int couponTotalNum;
+    public String expirationDays;
 
-    public Object getOrderMoney() {
+    public int getOrderMoney() {
         return orderMoney;
     }
 
-    public void setOrderMoney(Object orderMoney) {
+    public void setOrderMoney(int orderMoney) {
         this.orderMoney = orderMoney;
     }
 
-    public Object getTotalMoney() {
+    public int getTotalMoney() {
         return totalMoney;
     }
 
-    public void setTotalMoney(Object totalMoney) {
+    public void setTotalMoney(int totalMoney) {
         this.totalMoney = totalMoney;
     }
 
@@ -52,19 +53,19 @@ public class MoneySaveCardBean implements Serializable {
         this.totalPoint = totalPoint;
     }
 
-    public Object getCurrentDetail() {
+    public MoneyCardInfoBean getCurrentDetail() {
         return currentDetail;
     }
 
-    public void setCurrentDetail(Object currentDetail) {
+    public void setCurrentDetail(MoneyCardInfoBean currentDetail) {
         this.currentDetail = currentDetail;
     }
 
-    public ToApplyDetailBean getToApplyDetail() {
+    public MoneyCardInfoBean getToApplyDetail() {
         return toApplyDetail;
     }
 
-    public void setToApplyDetail(ToApplyDetailBean toApplyDetail) {
+    public void setToApplyDetail(MoneyCardInfoBean toApplyDetail) {
         this.toApplyDetail = toApplyDetail;
     }
 
@@ -76,39 +77,39 @@ public class MoneySaveCardBean implements Serializable {
         this.cardStatus = cardStatus;
     }
 
-    public Object getIsSave() {
+    public int getIsSave() {
         return isSave;
     }
 
-    public void setIsSave(Object isSave) {
+    public void setIsSave(int isSave) {
         this.isSave = isSave;
     }
 
-    public Object getCanUsedCouponNum() {
+    public int getCanUsedCouponNum() {
         return canUsedCouponNum;
     }
 
-    public void setCanUsedCouponNum(Object canUsedCouponNum) {
+    public void setCanUsedCouponNum(int canUsedCouponNum) {
         this.canUsedCouponNum = canUsedCouponNum;
     }
 
-    public Object getCouponTotalNum() {
+    public int getCouponTotalNum() {
         return couponTotalNum;
     }
 
-    public void setCouponTotalNum(Object couponTotalNum) {
+    public void setCouponTotalNum(int couponTotalNum) {
         this.couponTotalNum = couponTotalNum;
     }
 
-    public Object getExpirationDays() {
+    public String getExpirationDays() {
         return expirationDays;
     }
 
-    public void setExpirationDays(Object expirationDays) {
+    public void setExpirationDays(String expirationDays) {
         this.expirationDays = expirationDays;
     }
 
-    public static class ToApplyDetailBean implements Serializable {
+    public static class MoneyCardInfoBean implements Serializable {
         /**
          * id : 2411270000018878
          * no : IC24112715053200801
@@ -136,10 +137,19 @@ public class MoneySaveCardBean implements Serializable {
         public String name;
         public String backgroundUrl;
         public String unbuyBackgroundUrl;
-        public Object interests;
+        public List<MoneyCardItemBean> interests;
         public int expirationTime;
         public String receiveStartTime;
         public String receiveEndTime;
+        public String realExpirationTime;//有效期
+
+        public String getRealExpirationTime() {
+            return realExpirationTime;
+        }
+
+        public void setRealExpirationTime(String realExpirationTime) {
+            this.realExpirationTime = realExpirationTime;
+        }
 
         public long getId() {
             return id;
@@ -221,11 +231,11 @@ public class MoneySaveCardBean implements Serializable {
             this.unbuyBackgroundUrl = unbuyBackgroundUrl;
         }
 
-        public Object getInterests() {
+        public List<MoneyCardItemBean> getInterests() {
             return interests;
         }
 
-        public void setInterests(Object interests) {
+        public void setInterests(List<MoneyCardItemBean> interests) {
             this.interests = interests;
         }
 
@@ -253,4 +263,5 @@ public class MoneySaveCardBean implements Serializable {
             this.receiveEndTime = receiveEndTime;
         }
     }
+
 }

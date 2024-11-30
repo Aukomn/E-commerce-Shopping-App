@@ -558,7 +558,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             break;
                         case 1:
                         case 3:
-                            final List<PlatformPageMultiItem> multiItems = transformDataForProvider(tabs.get(i).getModules());
+//                            final List<PlatformPageMultiItem> multiItems = transformDataForProvider(tabs.get(i).getModules());
                             //if (multiItems != null) {
 //                            cmsTabHomeAdapter.setNewData(multiItems);
                             //}

@@ -242,6 +242,7 @@ import cn.walmart.app.platform.usercenter.bean.PartnersStatusBean;
 import cn.walmart.app.platform.usercenter.bean.PrizeListBean;
 import cn.walmart.app.platform.usercenter.bean.RechargeListBean;
 import cn.walmart.app.platform.usercenter.bean.SetPayPasswordBean;
+import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
 import cn.walmart.app.platform.usercenter.bean.VIPCouponBean;
 import cn.walmart.app.platform.usercenter.bean.VipInterestsBean;
@@ -1530,6 +1531,11 @@ public interface ApiService2 {
     Observable<ResultCode<OrderListBean.Data>> getOrderDetails(
             @QueryMap Map<String, Object> options);
 
+    //评价
+    @GET("social-web/frontapi/mycommentpublish/comment/add")
+    Observable<ResultCode> getOrderComment(
+            @QueryMap Map<String, Object> options);
+
 
     //多笔自提核销订单查询
     @POST("oms-api/order/so/queryUserPickupOrder")
@@ -2556,7 +2562,10 @@ public interface ApiService2 {
     Observable<ShopMessageDataBean> getShopMessageData(@Query("storeId") String storeId);
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/evaluateTags")
-    Observable<ResultCode> getShopevaluateTags(@Body Map<String, Object> options);
+    Observable<ShopBiaoQianDataBean> getShopevaluateTags(@Body Map<String, Object> options);
+    //商品标签
+    @POST("social-web/frontapi/mycommentpublish/comment/add")
+    Observable<ResultCode> getcommentadd(@Body Map<String, Object> options);
     //获取物流和店铺标签-字典
     @POST("social-web/public/config/listMultiCode")
     Observable<ResultCode> getShoplistMultiCode(@Body Map<String, Object> options);
@@ -2892,6 +2901,10 @@ public interface ApiService2 {
     //选择指定时间
     @POST("/frontier-trade-web/frontapi/checkout/user/specifylocation/update")
     Observable<HttpResponse<WalmartCheckoutBean>> specifylocationUpdate(@Body Map<String, Object> options);
+
+    //修改备注
+    @POST("/frontier-trade-web/frontapi/checkout/user/remark/update")
+    Observable<HttpResponse<WalmartCheckoutBean>> remarkUpdate(@Body Map<String, Object> options);
 
     //删除收货地址
     @POST("/crm-web/frontapi/myaddress/address/delete")

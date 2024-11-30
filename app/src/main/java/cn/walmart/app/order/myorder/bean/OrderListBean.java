@@ -78,6 +78,16 @@ public class OrderListBean {
 
     public static class Items {
 
+        private int viewHeight;
+
+        public int getViewHeight() {
+            return viewHeight;
+        }
+
+        public void setViewHeight(int viewHeight) {
+            this.viewHeight = viewHeight;
+        }
+
         private String productId;
         private long merchantId;
         private long mpId;
@@ -147,6 +157,15 @@ public class OrderListBean {
         private int multiple;//是否倍量：0-否，1-是
         private int minPurchaseQty;//起订量
         private int orderSource;
+        private String typePJ;
+
+        public String getTypePJ() {
+            return typePJ;
+        }
+
+        public void setTypePJ(String typePJ) {
+            this.typePJ = typePJ;
+        }
 
         public int getOrderSource() {
             return orderSource;
