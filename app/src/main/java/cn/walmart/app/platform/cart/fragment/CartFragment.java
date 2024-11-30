@@ -105,6 +105,7 @@ import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.MoneyTextUtils;
 import cn.walmart.app.utils.PriceTextUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SizeUtil;
@@ -261,8 +262,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         mGobackLy.setVisibility(showBack ? View.VISIBLE : View.GONE);
 //        firstItemAdapter = new FirstItemAdapter(mList);
         bindEmptyView();
-       rvListOne. setNestedScrollingEnabled(false);
-       rvListOne. setHasFixedSize(true);
+        rvListOne.setNestedScrollingEnabled(false);
+        rvListOne.setHasFixedSize(true);
 //      rvListOne.setNestedScrollView(scroll);
 //        mShopItemAdapter = new CartShopItemAdapter(null);
 //        mShopItemAdapter.setHeaderFooterEmpty(false, false);
@@ -1393,26 +1394,33 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         firstItemAdapter = new FirstItemAdapter(mList);
                         rvListOne.setAdapter(firstItemAdapter);
 
-//firstItemAdapter.notifyDataSetChanged();
-//                        firstItemAdapter.setNewData(mList);
                         if (result.getHermesList() != null && result.getHermesList().size() > 0) {
-                            ticket_type.setText(result.getHermesList().get(0).getTagName());
-                            tv_cart_coupon_title.setText(result.getHermesList().get(0).getTagDesc());
+                            NewCartBean.HermesBean hermesBean = result.getHermesList().get(0);
 
+                            if (hermesBean != null) {
+                                if (hermesBean.satisfy) {
+                                    buy_coupon_cart.setVisibility(View.GONE);
+                                } else {
+                                    buy_coupon_cart.setVisibility(View.VISIBLE);
+
+                                }
+                                ticket_rl.setVisibility(View.VISIBLE);
+
+                                ticket_type.setText(!TextUtils.isEmpty(hermesBean.getTagName()) ? hermesBean.getTagName() : "");
+                                tv_cart_coupon_title.setText(!TextUtils.isEmpty(hermesBean.getTagDesc()) ? hermesBean.getTagDesc() : "");
+                            } else {
+                                ticket_rl.setVisibility(View.GONE);
+                            }
+                        } else {
+                            ticket_rl.setVisibility(View.GONE);
                         }
                     } catch (NullPointerException |
                              ArrayIndexOutOfBoundsException e) {
+                        ticket_rl.setVisibility(View.GONE);
+
                         e.printStackTrace();
                     }
-                    if (result.getHermesList() != null && result.getHermesList().size() > 0) {
 
-
-                        ticket_rl.setVisibility(View.VISIBLE);
-                        ticket_type.setText(!TextUtils.isEmpty(result.getHermesList().get(0).getTagName()) ? result.getHermesList().get(0).getTagName() : "");
-                        tv_cart_coupon_title.setText(!TextUtils.isEmpty(result.getHermesList().get(0).getTips()) ? result.getHermesList().get(0).getTips() : "");
-//                     if (storeSummaryHermesBean.) }
-
-                    }
                     if (mList == null || mList.size() == 0) {
                         DialogUtil.dismissYJGLoadingDialog();
                         mRefreshLy.finishRefresh();
@@ -1420,14 +1428,14 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         goPay.setText("去结算(0)");
                         bottom_view.setVisibility(View.GONE);
                         EventBus.getDefault().post(new CartNumberEvent());
-                        discount_money.setText("已减¥" + "0");
+                        discount_money.setText("已减¥" + "0.00");
                         Log.e("购物车", "firstItemAdapter==null");
                         firstItemAdapter.replaceData(mList);
 //                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
                         totalPrice.setText(PriceTextUtil.changTVsize(result.getCartSummary().getTotalAmount() + ""));
-                        discount_money.setText("已减¥" + result.getCartSummary().getTotalDiscountAmount() + "");
+                        discount_money.setText("已减¥" + MoneyTextUtils.toMoney2(result.getCartSummary().getTotalDiscountAmount()));
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
                         EventBus.getDefault().post(new CartNumberEvent());
