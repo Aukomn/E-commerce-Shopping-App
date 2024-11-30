@@ -8,6 +8,9 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.gson.Gson;
+
+import java.math.BigDecimal;
+
 import cn.walmart.app.R;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.utils.GlideUtils;
@@ -28,8 +31,9 @@ public class ApplySaleListAdapter extends BaseQuickAdapter<MyorderdetailOrderBea
                   Glide.with(mContext).load(itemsDTO.productPicPath).apply(GlideUtils.circleCrop(8)).into(iv_food);
                   tv_food_introduce.setText(itemsDTO.productCname);
                   MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO supportedReturnTypesDTO=  itemsDTO.getSupportedReturnTypes().get(0);
-                  tv_price.setText(supportedReturnTypesDTO.getAvailableReturnProductAmount());
-                  tv_number.setText(supportedReturnTypesDTO.getAvailableReturnProductItemNum());
+                  tv_price.setText(itemsDTO.getProductPriceSale());
+
+                  tv_number.setText("×"+new BigDecimal(supportedReturnTypesDTO.getAvailableReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString());
                   tv_apply_num.setText(itemsDTO.getApplynum());
                   if(itemsDTO.checked!=null&&itemsDTO.getChecked().equals("1")){
                       iv_check.setBackgroundResource(R.mipmap.icon_check);
@@ -39,7 +43,7 @@ public class ApplySaleListAdapter extends BaseQuickAdapter<MyorderdetailOrderBea
                   baseViewHolder.addOnClickListener(R.id.iv_check);
                   baseViewHolder.addOnClickListener(R.id.iv_reduce);
                   baseViewHolder.addOnClickListener(R.id.iv_add);
-                  Log.v("--->ApplySaleList",new Gson().toJson(itemsDTO));
+
               }catch (Exception e){
                   e.printStackTrace();
               }

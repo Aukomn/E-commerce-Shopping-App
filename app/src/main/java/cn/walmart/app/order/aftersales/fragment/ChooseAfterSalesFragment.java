@@ -173,15 +173,20 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 list.add(proportionDTO1);
                 list.add(proportionDTO2);
                 list.add(proportionDTO3);
+
                 selectresultlist.get(index).setProportionDTOList(list);
                 for (int kkk = 0; kkk < selectresultlist.get(index).getProportionDTOList().size(); kkk++) {
+
                     if (selectresultlist.get(index).getProportionDTOList().get(kkk).getCheck().equals("1")) {
+
                         selectresultlist.get(index).setTotalAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getSupportedReturnTypes().get(0).getProductItemUnionAmount(), selectresultlist.get(index).getApplynum()).toString());
                         Log.v("--->getTotalAmount", "-->" + selectresultlist.get(index).getTotalAmount());
                     }
+
                 }
 
             }
+
             chooseAfterSalesAdapter.setNewData(selectresultlist);
             recyclerview.setAdapter(chooseAfterSalesAdapter);
 
@@ -203,6 +208,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
             });
         } catch (Exception e) {
             e.printStackTrace();
+            Log.v("--->selectlist","itemList="+e.getMessage());
         }
 
         View head_chooseaftersales = LayoutInflater.from(requireContext()).inflate(R.layout.head_chooseaftersales, null);
@@ -305,14 +311,16 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
                 for (int index = 0; index < selectresultlist.size(); index++) {
                     MyreverseordercenterRequest.ItemListDTO itemListDTO = new MyreverseordercenterRequest.ItemListDTO();
-                    itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getSupportedReturnTypes().get(0).getProductItemUnionAmount()).toString());
+                    itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString());
                     itemListDTO.setGoodsStatus(1);
                     itemListDTO.setReturnProductItemNum(Integer.parseInt(selectresultlist.get(index).getApplynum()));
 
                     itemListDTO.setSoItemId(selectresultlist.get(index).getSoItemId());
                     itemListDTOList.add(itemListDTO);
                 }
-                if (!TextUtils.isEmpty(et_reason.getText().toString())) {
+                if (TextUtils.isEmpty(et_reason.getText().toString())) {
+                    ToastUtils.show("请填写退款说明");
+                }else {
                     myreverseordercenterRequest.setReturnRemark(et_reason.getText().toString());
                 }
                    if(TextUtils.isEmpty(returnReason)){
@@ -327,6 +335,8 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 myreverseordercenterRequest.setGoodsReturnType(goodsReturnType);
                 myreverseordercenterRequest.setOrderCode(getArguments().getString(EXTRA_ORDER_CODE));
                 myreverseordercenterRequest.setReturnPicList(returnPicList);
+                Log.v("--->myreverseo","myreverseordercenterRequest="+new Gson().toJson(myreverseordercenterRequest));
+
                 RetrofitClient.getInstance()
                         .getNewApiService()
                         .postMyreverseordercenter(myreverseordercenterRequest)
@@ -335,10 +345,11 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                         .subscribe(result -> {
                             try {
                                 String results = result.string();
+                                Log.v("--->myreverseo","myreverseordercenterRequest="+results);
                                 if (!TextUtils.isEmpty(results)) {
                                    CommonResultBean commonResultBean= new Gson().fromJson(results, CommonResultBean.class);
                                    if(commonResultBean.getCode().equals("0")){
-                                       startWithPop(PlatformOrderDetailFragment.newInstance(getArguments().getString(EXTRA_ORDER_CODE), false));
+                                       startWithPop(AfterSaleDetailsFragment.newInstance(getArguments().getString(EXTRA_ORDER_CODE)));
                                        pop();
                                    }else {
                                        ToastUtils.show(commonResultBean.getMessage());

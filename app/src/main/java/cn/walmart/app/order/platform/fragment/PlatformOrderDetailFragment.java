@@ -714,8 +714,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 break;
             case R.id.tv_shenqingshou://申请售后
-                 startWithPop(ApplySaleListsFragment.newInstance(orderId));
-//                startWithPop(AfterSaleDetailsFragment.newInstance(orderId));
+                startWithPop(ApplySaleListsFragment.newInstance(orderId));
+
                 break;
             case R.id.tv_shanchudingdan://删除订单
                 doDeleteOrder(detailInfo.getOrderCode());
