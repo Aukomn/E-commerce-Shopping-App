@@ -38,6 +38,7 @@ import cn.walmart.app.detail.entity.Standard;
 import cn.walmart.app.detail.entity.StandardUI;
 import cn.walmart.app.detail.entity.StandardView;
 import cn.walmart.app.detail.utils.AmountUtil;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 public class StandardBottomSheet extends BottomSheetDialogFragment {
@@ -129,6 +130,10 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
                     itemBinding.recyclerStandard.setAdapter(adapter);
                     adapter.setOnItemClickListener((baseQuickAdapter, v, p) -> {
                         Standard item = ((Standard) baseQuickAdapter.getData().get(p));
+                        String errorToast = it.showErrorToast(item);
+                        if (errorToast != null) {
+                            ToastUtil.alertCenter(getActivity(), errorToast);
+                        }
                         if (item.isCheck()) return;
                         if (item.isStockZero()) return;
                         if (!item.isEnable()) return;

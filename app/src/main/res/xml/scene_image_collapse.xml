@@ -58,6 +58,7 @@
     </ConstraintSet>
 
     <Transition
+        app:clickAction="transitionToEnd"
         app:constraintSetEnd="@+id/end"
         app:constraintSetStart="@+id/start"
         app:duration="300"
