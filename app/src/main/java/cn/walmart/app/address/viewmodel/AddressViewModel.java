@@ -139,7 +139,7 @@ public class AddressViewModel extends BaseViewModel {
 
     /** 最近一次的添加地址 */
     private AddressListItem getRecentAddress(List<AddressListItem> addressInfos) {
-        if (addressInfos.isEmpty()) return null;
+        if (addressInfos == null || addressInfos.isEmpty()) return null;
         return addressInfos.get(addressInfos.size() - 1);
     }
 
