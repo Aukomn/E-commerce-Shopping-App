@@ -1,398 +1,409 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5"
-    android:fillViewport="true"
     android:overScrollMode="never"
-    android:scrollbars="none"
-    android:id="@+id/sv_view">
+    android:scrollbars="none">
 
-    <LinearLayout
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
-        
+        android:background="@null"
+        android:fadingEdge="none"
+        app:elevation="0dp">
 
-        <LinearLayout
-            android:id="@+id/ly_birthday_bar"
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
-            android:layout_height="250dp"
-            android:visibility="gone"
-            android:layout_marginBottom="@dimen/dp_12"
-            android:background="@mipmap/birthday_head_bg"
-            android:paddingRight="@dimen/dp_10"
-            android:orientation="horizontal"
-           >
+            android:layout_height="wrap_content"
+            android:background="#F5F5F5"
+            android:fillViewport="true"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            app:layout_scrollFlags="scroll">
 
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1">
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="100dp"
-                android:gravity="center_vertical"
-                android:paddingRight="@dimen/dp_10"
-                android:orientation="horizontal">
-
-            <RelativeLayout
-                android:layout_width="@dimen/dp_40"
-                android:layout_height="wrap_content">
-
-                <ImageView
-                    android:id="@+id/iv_message_a"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
-                    android:padding="@dimen/dp_8"
-                    android:src="@mipmap/iv_message_black" />
-
-                <cn.walmart.app.widget.BadgeValueTextView
-                    android:id="@+id/tv_message_badge_a"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentTop="true"
-                    android:layout_alignParentRight="true"
-                    android:layout_marginTop="@dimen/dp_4"
-                    android:layout_marginRight="@dimen/dp_4"
-                    android:background="@color/color_ff1621"
-                    android:textColor="@color/color_white"
-                    android:textSize="@dimen/sp_10"
-                    android:visibility="gone"
-                    tools:text="9"
-                    tools:visibility="visible" />
-
-            </RelativeLayout>
-
-            <ImageView
-                android:id="@+id/iv_settings_a"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:background="@null"
-                android:src="@mipmap/ic_setting_white" />
-        </LinearLayout>
-        </LinearLayout>
-        <LinearLayout
-            android:id="@+id/top_layout"
-            android:orientation="vertical"
-            android:background="@mipmap/me_bg"
-            android:layout_width="match_parent"
-            android:layout_height="230dp">
-            <LinearLayout
-                android:layout_marginTop="@dimen/dp_8"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/dp_0"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:layout_marginLeft="@dimen/dp_12"
-                android:layout_marginRight="@dimen/dp_12"
-                android:paddingLeft="@dimen/dp_10"
-                android:paddingRight="@dimen/dp_10"
-                android:paddingBottom="@dimen/dp_8">
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
-                <RelativeLayout
+
+                <LinearLayout
+                    android:id="@+id/ly_birthday_bar"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
+                    android:layout_height="250dp"
+                    android:visibility="gone"
+                    android:layout_marginBottom="@dimen/dp_12"
+                    android:background="@mipmap/birthday_head_bg"
+                    android:paddingRight="@dimen/dp_10"
                     android:orientation="horizontal"
-                    android:paddingLeft="@dimen/dp_4"
-                    android:paddingRight="@dimen/dp_4">
-                    <RelativeLayout
-                        android:layout_centerVertical="true"
-                        android:layout_alignParentRight="true"
-                        android:layout_width="@dimen/dp_40"
-                        android:layout_height="wrap_content">
+                    >
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1">
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="100dp"
+                        android:gravity="center_vertical"
+                        android:paddingRight="@dimen/dp_10"
+                        android:orientation="horizontal">
+
+                        <RelativeLayout
+                            android:layout_width="@dimen/dp_40"
+                            android:layout_height="wrap_content">
+
+                            <ImageView
+                                android:id="@+id/iv_message_a"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:padding="@dimen/dp_8"
+                                android:src="@mipmap/iv_message_black" />
+
+                            <cn.walmart.app.widget.BadgeValueTextView
+                                android:id="@+id/tv_message_badge_a"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentTop="true"
+                                android:layout_alignParentRight="true"
+                                android:layout_marginTop="@dimen/dp_4"
+                                android:layout_marginRight="@dimen/dp_4"
+                                android:background="@color/color_ff1621"
+                                android:textColor="@color/color_white"
+                                android:textSize="@dimen/sp_10"
+                                android:visibility="gone"
+                                tools:text="9"
+                                tools:visibility="visible" />
+
+                        </RelativeLayout>
 
                         <ImageView
-                            android:layout_centerVertical="true"
-                            android:id="@+id/iv_message"
+                            android:id="@+id/iv_settings_a"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
-                            android:src="@mipmap/iv_message_black" />
-
-                        <View
-                            android:visibility="gone"
-                            android:background="@drawable/shape_oval_message"
-                            android:layout_toRightOf="@+id/iv_message"
-                            android:id="@+id/badge_view"
-                            android:layout_width="8dp"
-                            android:layout_height="8dp"/>
-                    </RelativeLayout>
-                    <androidx.cardview.widget.CardView
-                        android:id="@+id/card"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:cardCornerRadius="@dimen/dp_36"
-                        app:cardElevation="@dimen/dp_0"
-                        android:layout_marginTop="@dimen/dp_32"
-                        android:layout_centerVertical="true">
-
-                        <ImageView
-                            android:id="@+id/iv_avatar"
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            android:src="@mipmap/default_avatar_icon" />
-                        <ImageView
-                            android:id="@+id/iv_avatar2"
-                            android:layout_width="54dp"
-                            android:layout_height="54dp"
-                            android:src="@mipmap/default_avatar_icon" />
-
-                    </androidx.cardview.widget.CardView>
-
-                    <TextView
-                        android:layout_centerVertical="true"
-                        android:layout_toRightOf="@+id/card"
-                        android:id="@+id/tv_login_or_register"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="@dimen/dp_12"
-                        android:text="@string/str_login_register"
-                        android:textColor="@color/main_tv_color"
-                        android:textSize="@dimen/sp_15"
-                        android:textStyle="bold" />
-                    <TextView
-                        android:visibility="gone"
-                        android:layout_marginLeft="@dimen/dp_12"
-                        android:layout_centerVertical="true"
-                        android:layout_toRightOf="@+id/card"
-                        android:id="@+id/user_name"
-                        android:textColor="@color/main_tv_color"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-
-                </RelativeLayout>
-
-            </LinearLayout>
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_marginTop="@dimen/dp_2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/dp_10">
-                <ImageView
-                    android:id="@+id/v1"
-                    android:layout_marginTop="@dimen/dp_15"
-                    android:layout_marginStart="@dimen/dp_25"
-                    android:src="@mipmap/shengqian"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"/>
-                <TextView
-                    android:id="@+id/tvCardStatus"
-                    android:layout_marginStart="@dimen/dp_1"
-                    app:layout_constraintStart_toEndOf="@id/v1"
-                    android:textColor="@color/white"
-                    android:textSize="12sp"
-                    android:gravity="center"
-                    tools:text="已过期"
-                    app:layout_constraintTop_toTopOf="@id/v1"
-                    app:layout_constraintBottom_toBottomOf="@id/v1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
-                <LinearLayout
-                    android:id="@+id/llDescRight"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginEnd="@dimen/dp_25"
-                    app:layout_constraintTop_toTopOf="@id/v1"
-                    app:layout_constraintBottom_toBottomOf="@id/v1"
-                    app:layout_constraintEnd_toEndOf="parent">
-                    <TextView
-                        android:id="@+id/money_saving_card_login"
-                        android:textColor="@color/white"
-                        android:textSize="12sp"
-                        android:gravity="center"
-                        android:text="注册即送超值省钱卡 每月可用12张券"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                    <ImageView
-                        android:id="@+id/ivRight"
-                        android:layout_width="@dimen/dp_8"
-                        android:layout_height="@dimen/dp_12"
-                        android:paddingStart="@dimen/dp_2"
-                        android:visibility="gone"
-                        android:src="@mipmap/icon_money_card_right"/>
+                            android:background="@null"
+                            android:src="@mipmap/ic_setting_white" />
+                    </LinearLayout>
                 </LinearLayout>
-
                 <LinearLayout
-                    android:id="@+id/llCardDesc"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:id="@+id/top_layout"
                     android:orientation="vertical"
-                    android:visibility="visible"
-                    android:layout_marginTop="@dimen/dp_18"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/v1"
-                    android:layout_marginStart="@dimen/dp_28">
-                    <TextView
-                        android:id="@+id/v2"
-                        android:layout_marginTop="@dimen/dp_3"
-                        android:textColor="#FFFEBE9C"
-                        android:textSize="12sp"
-                        android:text="APP专享福利"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                    <TextView
-                        android:id="@+id/v3"
-                        android:layout_marginTop="@dimen/dp_1"
-                        android:textColor="#FFFEBE9C"
-                        android:textSize="12sp"
-                        android:text="可叠加促销"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                    <TextView
-                        android:id="@+id/v4"
-                        android:layout_marginTop="@dimen/dp_1"
-                        android:textColor="#FFFEBE9C"
-                        android:textSize="12sp"
-                        android:text="有机会一单回本"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                </LinearLayout>
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/clCardNum"
-                    android:layout_width="@dimen/dp_0"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/dp_20"
-                    android:visibility="gone"
-                    app:layout_constraintTop_toBottomOf="@id/v1"
-                    app:layout_constraintStart_toStartOf="@id/v1"
-                    app:layout_constraintEnd_toEndOf="@id/v1">
-                    <TextView
-                        android:id="@+id/tvCardNumTitle"
-                        android:textColor="#FFFEBE9C"
-                        android:textSize="14sp"
-                        android:text="当前可用"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/dp_17"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"/>
-                    <TextView
-                        android:id="@+id/tvCardNum"
-                        android:layout_marginTop="@dimen/dp_1"
-                        android:textColor="@color/white"
-                        android:textSize="26sp"
-                        android:text="8"
-                        android:textStyle="bold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:layout_constraintHorizontal_chainStyle="packed"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintEnd_toStartOf="@id/tvCardNumUnit"
-                        app:layout_constraintTop_toBottomOf="@id/tvCardNumTitle"/>
-                    <TextView
-                        android:id="@+id/tvCardNumUnit"
-                        android:textColor="@color/white"
-                        android:textSize="12sp"
-                        android:text="张"
-                        android:layout_marginBottom="@dimen/dp_3"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:layout_constraintStart_toEndOf="@id/tvCardNum"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintBottom_toBottomOf="@id/tvCardNum"/>
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/ticket_recycler"
-                    android:layout_marginEnd="@dimen/dp_16"
-                    android:layout_marginTop="@dimen/dp_12"
-                    android:layout_marginBottom="@dimen/dp_10"
-                    android:layout_marginStart="@dimen/dp_8"
-                    app:layout_constraintTop_toBottomOf="@id/llDescRight"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/v1"
-                    tools:itemCount="5"
-                    android:orientation="horizontal"
-                    tools:listitem="@layout/fragment_coupon_list_item"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    android:layout_width="@dimen/dp_0"
-                    android:layout_height="wrap_content"/>
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-        </LinearLayout>
-
-
-        <LinearLayout
-            android:layout_marginTop="@dimen/dp_9"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/dp_12"
-            android:layout_marginRight="@dimen/dp_12"
-            android:clipChildren="false"
-            android:divider="@drawable/shape_space_vertical_8dp"
-            android:orientation="vertical"
-            android:showDividers="middle|end">
-
-
-
-            <include layout="@layout/user_center_buy_coupon_item"/>
-
-            <include layout="@layout/user_center_my_order" />
-            <include layout="@layout/user_center_about"/>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="好物推荐"
-                    android:textSize="@dimen/sp_14"
-                    android:textColor="#111314"
-                    android:gravity="center_vertical"
-                    android:drawableLeft="@mipmap/icon_user_center_goods_shopping"
-                    android:drawableRight="@mipmap/icon_user_center_goods_shopping"
-                    android:layout_marginTop="@dimen/dp_20"
-                    android:drawablePadding="@dimen/dp_3"
-                    android:layout_marginBottom="@dimen/dp_8">
-
-                </TextView>
-            </LinearLayout>
-            <include layout="@layout/user_center_goods_shopping"/>
-            <androidx.cardview.widget.CardView
-                android:id="@+id/fl_recommendation"
-                android:layout_width="match_parent"
-                android:layout_height="110dp"
-                android:visibility="gone"
-                app:cardBackgroundColor="@color/color_white"
-                app:cardCornerRadius="5dp"
-                app:cardElevation="0dp">
-
-                <com.youth.banner.Banner
-                    android:id="@+id/ly_banner"
+                    android:background="@mipmap/me_bg"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center_horizontal"
-                    android:background="@color/color_white"
-                    app:delay_time="3000"
-                    app:indicator_gravity="center"
-                    app:indicator_normal_color="#ffffff"
-                    app:indicator_normal_width="4dp"
-                    app:indicator_selected_color="#FF4050"
-                    app:indicator_selected_width="4dp"
-                    app:indicator_space="5dp"
-                    app:is_auto_loop="true" />
-            </androidx.cardview.widget.CardView>
+                    android:layout_height="230dp">
+                    <LinearLayout
+                        android:layout_marginTop="@dimen/dp_8"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/dp_0"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginLeft="@dimen/dp_12"
+                        android:layout_marginRight="@dimen/dp_12"
+                        android:paddingLeft="@dimen/dp_10"
+                        android:paddingRight="@dimen/dp_10"
+                        android:paddingBottom="@dimen/dp_8">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingLeft="@dimen/dp_4"
+                            android:paddingRight="@dimen/dp_4">
+                            <RelativeLayout
+                                android:layout_centerVertical="true"
+                                android:layout_alignParentRight="true"
+                                android:layout_width="@dimen/dp_40"
+                                android:layout_height="wrap_content">
+
+                                <ImageView
+                                    android:layout_centerVertical="true"
+                                    android:id="@+id/iv_message"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_vertical"
+                                    android:src="@mipmap/iv_message_black" />
+
+                                <View
+                                    android:visibility="gone"
+                                    android:background="@drawable/shape_oval_message"
+                                    android:layout_toRightOf="@+id/iv_message"
+                                    android:id="@+id/badge_view"
+                                    android:layout_width="8dp"
+                                    android:layout_height="8dp"/>
+                            </RelativeLayout>
+                            <androidx.cardview.widget.CardView
+                                android:id="@+id/card"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:cardCornerRadius="@dimen/dp_36"
+                                app:cardElevation="@dimen/dp_0"
+                                android:layout_marginTop="@dimen/dp_32"
+                                android:layout_centerVertical="true">
+
+                                <ImageView
+                                    android:id="@+id/iv_avatar"
+                                    android:layout_width="54dp"
+                                    android:layout_height="54dp"
+                                    android:src="@mipmap/default_avatar_icon" />
+                                <ImageView
+                                    android:id="@+id/iv_avatar2"
+                                    android:layout_width="54dp"
+                                    android:layout_height="54dp"
+                                    android:src="@mipmap/default_avatar_icon" />
+
+                            </androidx.cardview.widget.CardView>
+
+                            <TextView
+                                android:layout_centerVertical="true"
+                                android:layout_toRightOf="@+id/card"
+                                android:id="@+id/tv_login_or_register"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="@dimen/dp_12"
+                                android:text="@string/str_login_register"
+                                android:textColor="@color/main_tv_color"
+                                android:textSize="@dimen/sp_15"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:visibility="gone"
+                                android:layout_marginLeft="@dimen/dp_12"
+                                android:layout_centerVertical="true"
+                                android:layout_toRightOf="@+id/card"
+                                android:id="@+id/user_name"
+                                android:textColor="@color/main_tv_color"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+
+                        </RelativeLayout>
+
+                    </LinearLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_marginTop="@dimen/dp_2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/dp_10">
+                        <ImageView
+                            android:id="@+id/v1"
+                            android:layout_marginTop="@dimen/dp_15"
+                            android:layout_marginStart="@dimen/dp_25"
+                            android:src="@mipmap/shengqian"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"/>
+                        <TextView
+                            android:id="@+id/tvCardStatus"
+                            android:layout_marginStart="@dimen/dp_1"
+                            app:layout_constraintStart_toEndOf="@id/v1"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:gravity="center"
+                            tools:text="已过期"
+                            app:layout_constraintTop_toTopOf="@id/v1"
+                            app:layout_constraintBottom_toBottomOf="@id/v1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+                        <LinearLayout
+                            android:id="@+id/llDescRight"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginEnd="@dimen/dp_25"
+                            app:layout_constraintTop_toTopOf="@id/v1"
+                            app:layout_constraintBottom_toBottomOf="@id/v1"
+                            app:layout_constraintEnd_toEndOf="parent">
+                            <TextView
+                                android:id="@+id/money_saving_card_login"
+                                android:textColor="@color/white"
+                                android:textSize="12sp"
+                                android:gravity="center"
+                                android:text="注册即送超值省钱卡 每月可用12张券"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+                            <ImageView
+                                android:id="@+id/ivRight"
+                                android:layout_width="@dimen/dp_8"
+                                android:layout_height="@dimen/dp_12"
+                                android:paddingStart="@dimen/dp_2"
+                                android:visibility="gone"
+                                android:src="@mipmap/icon_money_card_right"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/llCardDesc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="visible"
+                            android:layout_marginTop="@dimen/dp_18"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/v1"
+                            android:layout_marginStart="@dimen/dp_28">
+                            <TextView
+                                android:id="@+id/v2"
+                                android:layout_marginTop="@dimen/dp_3"
+                                android:textColor="#FFFEBE9C"
+                                android:textSize="12sp"
+                                android:text="APP专享福利"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+                            <TextView
+                                android:id="@+id/v3"
+                                android:layout_marginTop="@dimen/dp_1"
+                                android:textColor="#FFFEBE9C"
+                                android:textSize="12sp"
+                                android:text="可叠加促销"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+                            <TextView
+                                android:id="@+id/v4"
+                                android:layout_marginTop="@dimen/dp_1"
+                                android:textColor="#FFFEBE9C"
+                                android:textSize="12sp"
+                                android:text="有机会一单回本"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+                        </LinearLayout>
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/clCardNum"
+                            android:layout_width="@dimen/dp_0"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_20"
+                            android:visibility="gone"
+                            app:layout_constraintTop_toBottomOf="@id/v1"
+                            app:layout_constraintStart_toStartOf="@id/v1"
+                            app:layout_constraintEnd_toEndOf="@id/v1">
+                            <TextView
+                                android:id="@+id/tvCardNumTitle"
+                                android:textColor="#FFFEBE9C"
+                                android:textSize="14sp"
+                                android:text="当前可用"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/dp_17"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"/>
+                            <TextView
+                                android:id="@+id/tvCardNum"
+                                android:layout_marginTop="@dimen/dp_1"
+                                android:textColor="@color/white"
+                                android:textSize="26sp"
+                                android:text="8"
+                                android:textStyle="bold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:layout_constraintHorizontal_chainStyle="packed"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toStartOf="@id/tvCardNumUnit"
+                                app:layout_constraintTop_toBottomOf="@id/tvCardNumTitle"/>
+                            <TextView
+                                android:id="@+id/tvCardNumUnit"
+                                android:textColor="@color/white"
+                                android:textSize="12sp"
+                                android:text="张"
+                                android:layout_marginBottom="@dimen/dp_3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:layout_constraintStart_toEndOf="@id/tvCardNum"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintBottom_toBottomOf="@id/tvCardNum"/>
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/ticket_recycler"
+                            android:layout_marginEnd="@dimen/dp_16"
+                            android:layout_marginTop="@dimen/dp_12"
+                            android:layout_marginBottom="@dimen/dp_10"
+                            android:layout_marginStart="@dimen/dp_8"
+                            app:layout_constraintTop_toBottomOf="@id/llDescRight"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@id/v1"
+                            tools:itemCount="5"
+                            android:orientation="horizontal"
+                            tools:listitem="@layout/fragment_coupon_list_item"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                            android:layout_width="@dimen/dp_0"
+                            android:layout_height="wrap_content"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </LinearLayout>
 
 
+                <LinearLayout
+                    android:layout_marginTop="@dimen/dp_9"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/dp_12"
+                    android:layout_marginRight="@dimen/dp_12"
+                    android:clipChildren="false"
+                    android:divider="@drawable/shape_space_vertical_8dp"
+                    android:orientation="vertical"
+                    android:showDividers="middle|end">
 
-        </LinearLayout>
+                    <include layout="@layout/user_center_buy_coupon_item"/>
 
-    </LinearLayout>
+                    <include layout="@layout/user_center_my_order" />
+                    <include layout="@layout/user_center_about"/>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center">
 
-</ScrollView>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="好物推荐"
+                            android:textSize="@dimen/sp_14"
+                            android:textColor="#111314"
+                            android:gravity="center_vertical"
+                            android:drawableLeft="@mipmap/icon_user_center_goods_shopping"
+                            android:drawableRight="@mipmap/icon_user_center_goods_shopping"
+                            android:layout_marginTop="@dimen/dp_20"
+                            android:drawablePadding="@dimen/dp_3"
+                            android:layout_marginBottom="@dimen/dp_8">
+
+                        </TextView>
+                    </LinearLayout>
+                    <include layout="@layout/user_center_goods_shopping"/>
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/fl_recommendation"
+                        android:layout_width="match_parent"
+                        android:layout_height="110dp"
+                        android:visibility="gone"
+                        app:cardBackgroundColor="@color/color_white"
+                        app:cardCornerRadius="5dp"
+                        app:cardElevation="0dp">
+
+                        <com.youth.banner.Banner
+                            android:id="@+id/ly_banner"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center_horizontal"
+                            android:background="@color/color_white"
+                            app:delay_time="3000"
+                            app:indicator_gravity="center"
+                            app:indicator_normal_color="#ffffff"
+                            app:indicator_normal_width="4dp"
+                            app:indicator_selected_color="#FF4050"
+                            app:indicator_selected_width="4dp"
+                            app:indicator_space="5dp"
+                            app:is_auto_loop="true" />
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+    </com.google.android.material.appbar.AppBarLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

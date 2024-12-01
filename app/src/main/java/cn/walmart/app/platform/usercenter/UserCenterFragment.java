@@ -248,7 +248,7 @@ public class UserCenterFragment extends BaseFragment {
     @BindView(R.id.ticket_recycler)
     RecyclerView ticketRecycler;
     @BindView(R.id.rv_recommendation_goods)
-    BaseUserCenterShoppingRecyclerView recommendGoodsRV;
+    RecyclerView recommendGoodsRV;
 
     private String czz;
     private String custType;
@@ -263,8 +263,7 @@ public class UserCenterFragment extends BaseFragment {
     private String TAG = "UserCenterFragment";
     private BaseFragment mFragment;
     private List<CategoryProductEntity> mCatList = new ArrayList<>(); //  商品列表
-    @BindView(R.id.sv_view)
-    ScrollView scrollView;
+
 
     @OnClick({R.id.iv_message, R.id.ly_birthday_bar,
             R.id.tv_check_orders, R.id.ly_pre_payment,
@@ -1728,7 +1727,7 @@ public class UserCenterFragment extends BaseFragment {
         }
         recommendGoodsRV.setAdapter(mGoodsAdapter);
         recommendGoodsRV.setHasFixedSize(true);
-        recommendGoodsRV.setNestedScrollingEnabled(false);
+        /*recommendGoodsRV.setNestedScrollingEnabled(false);*/
 
     }
 
