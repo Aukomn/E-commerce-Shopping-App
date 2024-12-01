@@ -243,8 +243,8 @@ public class CouponListDialog extends DialogFragment {
 
     private ArrayList<CustomTabEntity> getTabEntities() {
         final ArrayList<CustomTabEntity> tabEntities = new ArrayList<>();
-        tabEntities.add(new TabEntity("可用优惠券(0)"));
-        tabEntities.add(new TabEntity("不可用优惠券(0)"));
+        tabEntities.add(new TabEntity("可用优惠券(" + couponsAvailable.size() + ")"));
+        tabEntities.add(new TabEntity("不可用优惠券(" + couponsNoAvailable.size() + ")"));
         return tabEntities;
     }
 
