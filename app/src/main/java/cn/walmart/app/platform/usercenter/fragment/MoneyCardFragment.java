@@ -24,12 +24,12 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.alibaba.fastjson.JSONObject;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-
-import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -39,22 +39,20 @@ import java.util.Map;
 import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpObserver;
+import cn.walmart.app.base.network.HttpObserver2;
 import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.dialog.AskDialog;
-import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
-import cn.walmart.app.order.myorder.fragment.OrderListFragment;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
 import cn.walmart.app.popup.PaymentPopup;
-import cn.walmart.app.utils.DialogUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -93,6 +91,18 @@ public class MoneyCardFragment extends BaseFragment {
     TextView tvBuy;
     @BindView(R.id.clBottomBuy)
     ConstraintLayout clBottomBuy;
+    @BindView(R.id.clLogin)
+    ConstraintLayout clLogin;
+    @BindView(R.id.clLoginBottom)
+    ConstraintLayout clLoginBottom;
+    @BindView(R.id.llBottom)
+    LinearLayout llBottom;
+    @BindView(R.id.llLogin)
+    LinearLayout llLogin;
+    @BindView(R.id.tvLogin)
+    TextView tvLogin;
+    @BindView(R.id.tvLoginBottom)
+    TextView tvLoginBottom;
     @BindView(R.id.tvCardPriceRealBottom)
     TextView tvCardPriceRealBottom;
     @BindView(R.id.tvCardPriceBottom)
@@ -115,9 +125,9 @@ public class MoneyCardFragment extends BaseFragment {
     TextView tvTipBottom;
 
     private CouponListAdapter mAdapter;
-    private int status;
-    private String cardNo;
-    private String moneyCardRuleStr;
+    private int status;//省钱卡状态
+    private String cardNo;//省钱卡编号，用于购买和续费
+    private String moneyCardRuleStr;//省钱卡规则Html字符串
 
     @Override
     protected int getLayoutId() {
@@ -127,12 +137,6 @@ public class MoneyCardFragment extends BaseFragment {
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
-        /*ImmersionBar.with(this)
-                .titleBarMarginTop(R.id.llTitle)
-                .autoDarkModeEnable(true)
-                .statusBarColor(R.color.color_white)
-                .init();*/
-
     }
 
     @RequiresApi(api = Build.VERSION_CODES.M)
@@ -148,7 +152,9 @@ public class MoneyCardFragment extends BaseFragment {
             @Override
             public void onScrollChange(View v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
                 if (scrollY > 400){
-                    clBottomBuy.setVisibility(View.VISIBLE);
+                    if(status != 1){
+                        llBottom.setVisibility(View.VISIBLE);
+                    }
                     ImmersionBar.with(requireActivity())
                             .statusBarColor(R.color.white)
                             .statusBarDarkFont(true)
@@ -157,7 +163,7 @@ public class MoneyCardFragment extends BaseFragment {
                     tvTitle.setTextColor(Color.parseColor("#111314"));
                     setTint(ivBack, R.mipmap.back_icon, R.color.color_black);
                 }else {
-                    clBottomBuy.setVisibility(View.GONE);
+                    llBottom.setVisibility(View.GONE);
                     ImmersionBar.with(requireActivity())
                             .statusBarColor(R.color.transparent)
                             .statusBarDarkFont(false)
@@ -168,8 +174,14 @@ public class MoneyCardFragment extends BaseFragment {
                 }
             }
         });
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
         getMoneySaveCardInfo();
     }
+
     private void initAdapter(){
         GridLayoutManager lm = new GridLayoutManager(this.requireContext(),2,RecyclerView.HORIZONTAL,false);
         rvList.setLayoutManager(lm);
@@ -201,6 +213,18 @@ public class MoneyCardFragment extends BaseFragment {
         });
         tvBuyAgain.setOnClickListener(v -> {
             toBuyOrder();
+        });
+        tvLogin.setOnClickListener(v->{
+            if (!AccountHelper.getInstance().isLogin()) {
+                // 登录/注册
+                AccountHelper.getInstance().doLoginIfNeed(this, null);
+            }
+        });
+        tvLoginBottom.setOnClickListener(v->{
+            if (!AccountHelper.getInstance().isLogin()) {
+                // 登录/注册
+                AccountHelper.getInstance().doLoginIfNeed(this, null);
+            }
         });
     }
 
@@ -243,37 +267,53 @@ public class MoneyCardFragment extends BaseFragment {
             positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
             //positioner = "";
         }
-        Map<String, Object> options = new HashMap<>();
+        Map<String, String> options = new HashMap<>();
         options.put("positioner", positioner);
         options.put("businessType", "32");
         options.put("activityPlatform", "1");
-        Map<String, Object> mpList = new HashMap<>();
-        mpList.put("num","1");
-        mpList.put("interestCardNo",cardNo);
-        options.put("mpList", mpList);
-        HttpObserver<WalmartCheckoutBean> httpObserver = new HttpObserver<WalmartCheckoutBean>(_mActivity) {
+        ArrayList<Map<String, String>> mpList = new ArrayList();
+        Map<String, String> mp = new HashMap<>();
+        mp.put("num","1");
+        mp.put("interestCardNo",cardNo);
+        mpList.add(mp);
+        Gson gson = new Gson();
+        String listStr = gson.toJson(mpList).toString();
+        options.put("mpList", listStr);
+        HttpObserver2<String> HttpObserver2 = new HttpObserver2<String>(requireContext()) {
             @Override
-            public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
+            public void onSuccess(String result) {
                 hideLoading();
+                WalmartCheckoutBean bean = JSONObject.parseObject(result, WalmartCheckoutBean.class);
                 Log.v("dsaassss","MoneyCard message==成功");
+                String sessionId = bean.getSessionId();
                 //发起订单，
-                //submitOrder("");
+                submitOrder(sessionId);
             }
 
             @Override
-            public void onFailure(String code, String message) {
-                super.onFailure(code, message);
+            public void onFailure(String code, String message, String t) {
+                super.onFailure(code, message, t);
                 hideLoading();
-                Log.v("dsaassss","message=="+message);
-                //已有订单，展示弹窗
+                if (code.equals("130408")){
+                    //已有订单，展示弹窗
+                    JSONObject js = JSONObject.parseObject(t);
+                    if (js.containsKey("orderCode")){
+                        String orderCode = js.getString("orderCode");
+                        if (orderCode != null && !orderCode.isEmpty()){
+                            showErrorDialog(orderCode);
+                        }
+                    }
+                }
+                Log.v("dsaassss","code"+code+"message=="+message);
+
             }
         };
         //设置网络请求错误不提示toast
-        httpObserver.setToastErro(false);
+        HttpObserver2.setToastErro(false);
         RetrofitClient.getInstance().getNewApiService()
-                .initorder(options)
+                .initordernew(options)
                 .compose(HttpSchedulers.applySchedulers())
-                .subscribe(httpObserver);
+                .subscribe(HttpObserver2);
     }
 
     /**
@@ -296,6 +336,7 @@ public class MoneyCardFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
+                    hideLoading();
                     if(result != null && result.getData() != null){
                         String orderCode = result.getData().getOrderCode();
                         double orderAmount = result.getData().getOrderAmount();
@@ -372,6 +413,17 @@ public class MoneyCardFragment extends BaseFragment {
     private void setPageView(MoneySaveCardBean cardBean){
         status = cardBean.cardStatus;
         initAdapter();
+        if (!AccountHelper.getInstance().isLogin()) {
+            clBottomBuy.setVisibility(View.GONE);
+            clBuy.setVisibility(View.GONE);
+            clLogin.setVisibility(View.VISIBLE);
+            clLoginBottom.setVisibility(View.VISIBLE);
+        }else {
+            clBottomBuy.setVisibility(View.VISIBLE);
+            clBuy.setVisibility(View.VISIBLE);
+            clLogin.setVisibility(View.GONE);
+            clLoginBottom.setVisibility(View.GONE);
+        }
 
         if (status == 0){//未开卡
             ivBg.setImageResource(R.mipmap.bg_money_card_top_no);
@@ -407,13 +459,12 @@ public class MoneyCardFragment extends BaseFragment {
 
             //中间的购买按钮是否显示
             if (status == 1){
-                ivSale.setVisibility(View.GONE);
-                ivSaleBottom.setVisibility(View.GONE);
-                tvTip.setVisibility(View.GONE);
-                tvTipBottom.setVisibility(View.GONE);
-                clBuy.setVisibility(View.GONE);
+                llLogin.setVisibility(View.GONE);
+                llBottom.setVisibility(View.GONE);
             }else {
+                llLogin.setVisibility(View.VISIBLE);
                 clBuy.setVisibility(View.VISIBLE);
+                clBottomBuy.setVisibility(View.VISIBLE);
                 ivSale.setVisibility(View.GONE);
                 ivSaleBottom.setVisibility(View.GONE);
                 tvTip.setVisibility(View.VISIBLE);
