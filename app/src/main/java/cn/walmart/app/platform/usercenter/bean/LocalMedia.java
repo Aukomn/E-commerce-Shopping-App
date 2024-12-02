@@ -4,6 +4,15 @@ public class LocalMedia {
     private long id;
 
     private String path;
+    private String type;
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
 
     public long getId() {
         return id;

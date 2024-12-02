@@ -84,7 +84,7 @@
             android:stateListAnimator="@null"
             android:text="立即支付"
             android:textSize="@dimen/sp_16"
-            app:normalBackgroundColor="@color/color_ff101b"
+            app:normalBackgroundColor="@color/color_0787f3"
             app:normalTextColor="@color/color_white"
             app:pressedBackgroundColor="@color/color_b1b1b1"
             app:pressedTextColor="@color/color_white"
