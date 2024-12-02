@@ -145,6 +145,16 @@ public class MyreverseordercenterRequest {
 
         private List<?> videoList;
 
+        public String proportion;
+
+        public String getProportion() {
+            return proportion;
+        }
+
+        public void setProportion(String proportion) {
+            this.proportion = proportion;
+        }
+
         public String getApplyUnionReturnAmount() {
             return applyUnionReturnAmount;
         }

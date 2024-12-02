@@ -24,6 +24,7 @@ public class ChooseAfterSalesSonAdapter extends BaseQuickAdapter<MyorderdetailOr
     protected void convert(@NonNull BaseViewHolder baseViewHolder, MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionDTO proportionDTO) {
         try {
            TextView tv= baseViewHolder.getView(R.id.tv);
+
            if(proportionDTO.getProportion().equals("0.1")){
                tv.setText("退10%");
            }

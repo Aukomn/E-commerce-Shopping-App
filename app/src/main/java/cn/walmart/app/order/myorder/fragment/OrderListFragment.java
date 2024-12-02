@@ -54,6 +54,7 @@ import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.group.GroupFragment;
+import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesDetailFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyAfterSaleFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
@@ -227,9 +228,9 @@ public class OrderListFragment extends BaseFragment {
         });
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情
-            String orderId = mAdapter.getItem(i).orderCode;
-         //  start(AfterSaleDetailsFragment.getInstance(orderId));
-            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
+             String orderId = mAdapter.getItem(i).orderCode;
+         ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
+
 
         });
         mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
@@ -287,8 +288,9 @@ public class OrderListFragment extends BaseFragment {
             @Override
             public void onImageClick(int itempos) {
                 String orderId = mAdapter.getItem(itempos).orderCode;
-                ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
-
+              ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
+                  Log.v("--->onImageClick","orderId="+orderId);
+            //     ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance("2412020000048073"));
             }
 
             @Override

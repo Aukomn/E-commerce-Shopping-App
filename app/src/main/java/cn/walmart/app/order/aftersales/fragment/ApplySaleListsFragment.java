@@ -281,7 +281,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                 .subscribe(result -> {
                     try {
                         String results = result.string();
-                        FileWriteUtils.writeTxtToFile(results);
+                         FileWriteUtils.writeTxtToFile(results);
                         MyorderdetailOrderBean myorderdetailOrderBean = GsonUtils.fromJson(results, MyorderdetailOrderBean.class);
                         if (myorderdetailOrderBean.getCode().equals("0")) {
                             if (myorderdetailOrderBean.getData().getOperations().getCanAfterSale().isDisplay()) {
