@@ -228,26 +228,43 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                           Double marketPrice, Double salePriceWithTax, Double hermesPrice) {
         SpanUtils spanUtils = SpanUtils.with(textView)
                 .append(mContext.getString(R.string.price_unit))
-                .setFontSize(ConvertUtils.sp2px(12));
+                .setFontSize(ConvertUtils.sp2px(12))
+                .setForegroundColor(Color.parseColor("#ED220B"))
+                .setBold();
 
         String firstPrice = String.valueOf(hermesPrice != null && hermesPrice > 0 ? hermesPrice : salePriceWithTax);
         String[] prices = firstPrice.split("\\.");
-        spanUtils.append(prices[0]).setFontSize(ConvertUtils.sp2px(14));
+        spanUtils.append(prices[0])
+                .setFontSize(ConvertUtils.sp2px(14))
+                .setForegroundColor(Color.parseColor("#ED220B"))
+                .setBold();
+
         if (prices.length == 2) {
-            spanUtils.append(".");
-            spanUtils.append(prices[1]).setFontSize(ConvertUtils.sp2px(12));
+            spanUtils.append(".")
+                    .setFontSize(ConvertUtils.sp2px(12))
+                    .setForegroundColor(Color.parseColor("#ED220B"))
+                    .append(prices[1])
+                    .setFontSize(ConvertUtils.sp2px(12))
+                    .setForegroundColor(Color.parseColor("#ED220B"));
         }
 
-        spanUtils.setForegroundColor(Color.parseColor("#ED220B"));
-
         if (unit != null) {
-            spanUtils.append("/").append(unit).setFontSize(ConvertUtils.sp2px(12))
+            spanUtils.appendSpace(ConvertUtils.dp2px(2))
+                    .append("/")
+                    .setFontSize(ConvertUtils.sp2px(12))
+                    .setForegroundColor(Color.parseColor("#AFB4B6"))
+                    .appendSpace(ConvertUtils.dp2px(2))
+                    .append(unit)
+                    .setFontSize(ConvertUtils.sp2px(10))
                     .setForegroundColor(Color.parseColor("#AFB4B6"));
         }
 
         final Double secondPrice = getSecondPrice(marketPrice, salePriceWithTax, hermesPrice);
         if (secondPrice != null) {
-            spanUtils.append(String.valueOf(secondPrice)).setStrikethrough();
+            spanUtils.append(String.valueOf(secondPrice))
+                    .setFontSize(ConvertUtils.sp2px(12))
+                    .setForegroundColor(Color.parseColor("#AFB4B6"))
+                    .setStrikethrough();
         }
 
         spanUtils.create();
