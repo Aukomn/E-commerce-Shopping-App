@@ -38,7 +38,7 @@ public class UrlUtils {
             } catch (IOException e) {
                 Log.e("CheckUrlTypeTask", "Error checking URL type: " + e.getMessage());
             }
-            return "未知类型";
+            return "img";
         }
 
         @Override

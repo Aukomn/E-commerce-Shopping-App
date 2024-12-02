@@ -23,8 +23,6 @@ public class LocationAddressInfo {
 
     //当前区域名称
     public String areaName;
-
-    public String mCity;
     //当前省名称
     public String provinceName;
     //当前省code
@@ -46,7 +44,7 @@ public class LocationAddressInfo {
         locationAddressInfo.error = LocationManager.ERROR_NOT;
         locationAddressInfo.areaCode = "440304";
         locationAddressInfo.areaName = "福田区";
-        locationAddressInfo.mCity = "深圳市";
+        locationAddressInfo.cityName = "深圳市";
         locationAddressInfo.cityCode = "440300";
         locationAddressInfo.provinceCode = "440000";
         locationAddressInfo.provinceName = "广东省";

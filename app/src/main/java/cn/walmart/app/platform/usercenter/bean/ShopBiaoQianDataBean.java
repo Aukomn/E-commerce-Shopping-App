@@ -12,7 +12,7 @@ public class ShopBiaoQianDataBean {
     public Object message;
     public Object desc;
     public String trace;
-    public static class DataDTO {
+    public  class DataDTO {
         public long evaluateTagId;
         public List<evaluateTagNamesDTO> evaluateTagNames;
 

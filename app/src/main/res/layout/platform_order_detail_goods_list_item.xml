@@ -19,6 +19,7 @@
             android:layout_width="@dimen/dp_80"
             android:layout_height="@dimen/dp_80"
             android:scaleType="fitCenter"
+            android:src="@mipmap/shengqianka_image"
             app:riv_ratio="0"
             tools:src="@drawable/image_placeholder" />
 

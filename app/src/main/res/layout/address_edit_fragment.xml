@@ -47,68 +47,6 @@
         android:layout_below="@id/ly_title_bar"
         android:orientation="vertical">
 
-        <RelativeLayout
-            android:id="@+id/address_detailed"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_ffffff_r12"
-            android:visibility="gone">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginRight="90dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/address"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/dp_12"
-                    android:background="@null"
-                    android:drawablePadding="3dp"
-                    android:gravity="center_vertical"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="5dp"
-                    android:textColor="#222222"
-                    android:textSize="16sp"
-                    tools:text="浸谷国际青年旅舍" />
-
-                <TextView
-                    android:id="@+id/address_poi"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/dp_12"
-                    android:layout_marginBottom="@dimen/dp_8"
-                    android:ellipsize="end"
-                    android:gravity="center_vertical"
-                    android:lines="1"
-                    android:minHeight="18dp"
-                    android:textColor="#999999"
-                    android:textSize="11sp"
-                    tools:text="江西省九江市濂溪区大道联盛奥特莱斯旁（颐…" />
-            </LinearLayout>
-
-            <RelativeLayout
-                android:id="@+id/address_change"
-                android:layout_width="72dp"
-                android:layout_height="30dp"
-                android:layout_alignParentRight="true"
-                android:layout_centerVertical="true"
-                android:layout_marginRight="@dimen/dp_12"
-                android:background="@drawable/bg_ff4050_1dp_group_50dp_bg">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:layout_centerInParent="true"
-                    android:gravity="center"
-                    android:text="修改地址"
-                    android:textColor="#FF2942"
-                    android:textSize="12sp" />
-            </RelativeLayout>
-        </RelativeLayout>
-
         <TextView
             android:id="@+id/tv_delivery_tip"
             android:layout_width="match_parent"

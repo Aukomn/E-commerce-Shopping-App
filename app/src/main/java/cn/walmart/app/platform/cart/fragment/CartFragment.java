@@ -94,6 +94,7 @@ import cn.walmart.app.platform.cart.bean.PlusVipBean;
 import cn.walmart.app.platform.cart.model.CartListBean;
 import cn.walmart.app.platform.dialog.DiscountDetailsDialog;
 import cn.walmart.app.platform.dialog.SwitchYtaiDialog;
+import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.search.fragment.classify.PromotionGoodsFragment;
 import cn.walmart.app.platform.search.widget.CouponView;
 import cn.walmart.app.platform.usercenter.fragment.BuyCouponListFragment;
@@ -1398,19 +1399,25 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             NewCartBean.HermesBean hermesBean = result.getHermesList().get(0);
 
                             if (hermesBean != null) {
-                                if (hermesBean.satisfy) {
+                                if (hermesBean.isSatisfy()) {
                                     buy_coupon_cart.setVisibility(View.GONE);
                                 } else {
                                     buy_coupon_cart.setVisibility(View.VISIBLE);
 
                                 }
                                 ticket_rl.setVisibility(View.VISIBLE);
-
                                 ticket_type.setText(!TextUtils.isEmpty(hermesBean.getTagName()) ? hermesBean.getTagName() : "");
                                 tv_cart_coupon_title.setText(!TextUtils.isEmpty(hermesBean.getTagDesc()) ? hermesBean.getTagDesc() : "");
                             } else {
                                 ticket_rl.setVisibility(View.GONE);
                             }
+                            buy_coupon_cart.setOnClickListener(new View.OnClickListener() {
+                                @Override
+                                public void onClick(View v) {
+                                    start(ImproveOrderFragment.newInstancePromotion(
+                                            "" + hermesBean.getHermesId(), "200", hermesBean.getTagName(), hermesBean.getTagDesc()));
+                                }
+                            });
                         } else {
                             ticket_rl.setVisibility(View.GONE);
                         }
@@ -1420,6 +1427,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                         e.printStackTrace();
                     }
+
 
                     if (mList == null || mList.size() == 0) {
                         DialogUtil.dismissYJGLoadingDialog();
@@ -1945,9 +1953,15 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             tv_freightStatus.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-
-                    //活动传100,优惠券200
-//                            start(  ImproveOrderFragment.newInstanceDeliverFee(  cartStoreListBean.getFreightDesc(), "100", hermesListBean.getTagName(), hermesListBean.getTagDesc()));
+                    try {
+                        if (cartStoreListBean.getFreightStatus() != 0 && cartStoreListBean.getFreightCategoryList() != null) {
+                            //活动传100,优惠券200
+                            start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), "100",
+                                    cartStoreListBean.getFreightDesc(), cartStoreListBean.getFreightCategoryList()));
+                        }
+                    } catch (NullPointerException e) {
+                        e.printStackTrace();
+                    }
                 }
             });
 
@@ -2164,7 +2178,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         return;
                     }
                     //活动传100,优惠券200
-//                    start(ImproveOrderFragment.newInstancePromotion("" + hermesListBean.getHermesId(), "100", hermesListBean.getTagName(), hermesListBean.getTagDesc()));
+                    start(ImproveOrderFragment.newInstancePromotion("" + hermesListBean.getHermesId(), "100", hermesListBean.getTagName(), hermesListBean.getTagDesc()));
                 }
             });
 
@@ -2215,8 +2229,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             .withRightClick(new View.OnClickListener() {
                                 @Override
                                 public void onClick(View v) {
-                    deleteCart(itemListBean);
-                    swipeMenuLayout.smoothClose();
+                                    deleteCart(itemListBean);
+                                    swipeMenuLayout.smoothClose();
                                 }
                             }).withLeftClick(new View.OnClickListener() {
                                 @Override

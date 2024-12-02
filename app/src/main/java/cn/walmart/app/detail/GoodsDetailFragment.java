@@ -313,6 +313,26 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     }
 
     @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBar(binding.tabLayout)
+                .statusBarDarkFont(true)
+                .init();
+        if (player != null) {
+            player.onVideoResume();
+        }
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        if (player != null) {
+            player.onVideoPause();
+        }
+    }
+
+    @Override
     public void onPause() {
         super.onPause();
         if (player != null) {

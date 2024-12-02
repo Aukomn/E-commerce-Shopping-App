@@ -1185,7 +1185,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             WalmartCheckoutBean.UserCoupon userCoupon = walmartCheckoutBean.getUserCoupon();
             if(userCoupon != null){
                 couponList = walmartCheckoutBean.getUserCoupon().getCouponList();
-                if(bestCouponList.size() == 0){//说明已经请求过一次，couponList已经是最佳选择
+                if(bestCouponList.size() == 0){//说明第一次请求，couponList是最佳选择
                     if(couponList != null && couponList.size() > 0){
                         for(WalmartCheckoutBean.CouponList couponItem : couponList){
                             if(couponItem.getChecked() == 1){
@@ -1193,7 +1193,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                             }
                         }
                     }
-                    isBestCoupon = true;
+                    isBestCoupon = bestCouponList.size() > 0;
                 } else {
                     //当前选择的优惠组合
                     List<String> currentCouponList = new ArrayList<>();

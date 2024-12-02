@@ -13,15 +13,19 @@ public class Standard {
     private String attrValueId;
     private String attrValueName;
 
-    public Standard(String attrValueId, String attrValueName) {
+    private String mpId;
+
+    public Standard(String attrValueId, String attrValueName, String mpId) {
         this.attrValueId = attrValueId;
         this.attrValueName = attrValueName;
+        this.mpId = mpId;
     }
 
-    public Standard(String mainAttrValueId, String attrValueId, String attrValueName) {
+    public Standard(String mainAttrValueId, String attrValueId, String attrValueName, String mpId) {
         this.mainAttrValueId = mainAttrValueId;
         this.attrValueId = attrValueId;
         this.attrValueName = attrValueName;
+        this.mpId = mpId;
     }
 
     public String getImage() {
@@ -78,5 +82,13 @@ public class Standard {
 
     public void setAttrValueName(String attrValueName) {
         this.attrValueName = attrValueName;
+    }
+
+    public String getMpId() {
+        return mpId;
+    }
+
+    public void setMpId(String mpId) {
+        this.mpId = mpId;
     }
 }

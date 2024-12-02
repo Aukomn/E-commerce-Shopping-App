@@ -153,6 +153,7 @@ import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.ShareWXHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.RatioImageView;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -922,6 +923,16 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         inflateCard.findViewById(R.id.btn_submit_shop).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                int image=0;
+                for (int i=0;i<itemListDTOS.size();i++){
+                    if(itemListDTOS.get(i).isCheckBox) {
+                        image++;
+                    }
+                }
+                if(image==0){
+                    showToast("请选择加入购物车的商品");
+                    return;
+                }
                 addCart();
             }
         });
@@ -1378,11 +1389,18 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
             @Override
             public void onBind(BaseViewHolder holder, int position) {
+                LinearLayout ll_ShopView=holder.getView(R.id.ll_ShopView);
                 RecyclerView tv_goods_list_New=holder.getView(R.id.tv_goods_list_New);
                 NoScrollLayoutManager layoutManager2 = new NoScrollLayoutManager(getActivity());
                 layoutManager2.setOrientation(LinearLayoutManager.VERTICAL);
                 tv_goods_list_New.setLayoutManager(layoutManager2);
                 ImageView iv_delivery_type=holder.getImageView(R.id.iv_delivery_type);
+                if(detailInfo.getOrderSource()==19){
+                    ll_ShopView.setVisibility(View.GONE);
+                }else {
+                    ll_ShopView.setVisibility(View.VISIBLE);
+
+                }
                 switch (ordersList.get(position).getExtField1()){//1-极速达 2-半日达 3-全城配
                         case "1":
                             iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
@@ -1869,15 +1887,17 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         binding.actionBtns.btnConfirmOrder.setVisibility(View.GONE);
         binding.actionBtns.btnBuyAgain.setVisibility(View.GONE);
         binding.tvTips.setText(result.headerVO.statusDescribe+"");
-        if(result.getOrderStatus()==1050||result.getOrderStatus()==1060){
-            binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
-        }
+        Log.d("===","=getOrderSource="+result.getOrderSource());
+
+
+
 
         if(result.operations.canPay.display){//去支付
             binding.actionBtns.btnImmediatelyPayment.setVisibility(View.VISIBLE);
         }else {
             binding.actionBtns.btnImmediatelyPayment.setVisibility(View.GONE);
         }
+
         if(result.operations.canCancel.display){
             binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
         }else {
@@ -2004,11 +2024,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
             btn_MoreOrBtn.setVisibility(View.GONE);
         }
-        if(!TextUtils.isEmpty(result.getOrderReceiveDateStr())){
-            binding.viewOrderInfo.tvQRSHTime.setText(""+result.getOrderReceiveDateStr());
-        }else {
-            binding.viewOrderInfo.llQeshTime.setVisibility(View.GONE);
-        }
+
         if (!TextUtils.isEmpty(result.getExpectArrivalStartTime())) {
             binding.viewDelivery.tvDeliveryTime.setText("预计送达时间：" + result.getExpectArrivalStartTime());
         } else {
@@ -2161,6 +2177,22 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //            helper.setGone(R.id.ll_peisong, true);
 //        }
 
+        if(result.getOrderSource()==19){
+            if(result.getOrderStatus()==1010){
+                binding.actionBtns.btnImmediatelyPayment.setVisibility(View.VISIBLE);
+            }
+            binding.viewDelivery.rootLayout.setVisibility(View.GONE);
+            binding.viewAddress.llAddressView.setVisibility(View.GONE);
+            helper.setGone(R.id.ll_peisong,false);
+            helper.getView(R.id.ll_baozhuang).setVisibility(View.GONE);
+            binding.viewOrderInfo.llQeshTime.setVisibility(View.GONE);
+            binding.viewOrderInfo.lyRemarks.setVisibility(View.GONE);
+        }else {
+            if(result.getOrderStatus()==1050||result.getOrderStatus()==1060){
+                binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
+            }
+            helper.getView(R.id.ll_baozhuang).setVisibility(View.VISIBLE);
+        }
         if (result.getOrderPaidByCoupon() != 0) {
             SpannableString span5 = StringUtil.changTVsize("-￥" + result.getOrderPaidByCoupon(), 0.83f);
             helper.setText(R.id.tv_shop_coupons, span5);
@@ -2181,7 +2213,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //        if (ordersBean.getPackagingFee() != 0) {
             SpannableString span3 = StringUtil.changTVsize("￥" + ordersBean.getPackagingFee(), 0.83f);//包装费不显示负号
             helper.setText(R.id.tv_baozhuang, span3);
-            helper.getView(R.id.ll_baozhuang).setVisibility(View.VISIBLE);
 //        } else {
 //            helper.getView(R.id.ll_baozhuang).setVisibility(View.GONE);
 //        }
@@ -2893,9 +2924,14 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         protected void convert(@NonNull BaseViewHolderExt helper, OrderListBean.Items item) {
 
             SpannableString span7 = StringUtil.changTVsize("￥" + item.getProductPriceOriginal(), 0.73f);
+
+            RatioImageView iv_picture=helper.getView(R.id.iv_picture);
             helper.loadImage(R.id.iv_picture, getContext(), item.getProductPicPath(), 20)
                     .setText(R.id.tv_title, item.getProductCname())
                     .setText(R.id.tv_count, "x" + item.getProductItemNum());
+            if(detailInfo.getOrderSource()==19){
+                iv_picture.setImageResource(R.mipmap.shengqianka_image);
+            }
 
             helper.setText(R.id.tv_price, span7);
 

@@ -16,7 +16,7 @@ import cn.walmart.app.R;
 public class AskDialog extends BaseDialog {
 
     public AskDialog(@NonNull Activity activity) {
-        super(activity);
+        super(activity,R.style.DialogTheme_Common);
     }
 
     TextView tvTitle;
