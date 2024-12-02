@@ -52,7 +52,7 @@ import cn.walmart.app.category.FieldType;
 import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.category.SortType;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.login.AccountHelper;
@@ -432,7 +432,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             if (entity == null || entity.mpId == null) {
                 return;
             }
-            GoodsDetailActivity.startActivity(getContext(), String.valueOf(entity.mpId));
+            GoodsDetailFragment.startFragment(this, String.valueOf(entity.mpId));
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
             addItemId = item.mpId;
@@ -925,7 +925,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
         // TODO: 2021/6/27
 //        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+        GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
     }
 
     /**
@@ -956,12 +956,12 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                                 break;
                             default:
 //                                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                                GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+                                GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
                                 break;
                         }
                     } else {
 //                        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+                        GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
                     }
                 }
             }

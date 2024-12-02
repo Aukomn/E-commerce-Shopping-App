@@ -61,7 +61,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.globalshop.adapter.GlobalCouponsItemAdapter;
 import cn.walmart.app.group.fragment.GroupHomeFragment;
 import cn.walmart.app.login.AccountHelper;
@@ -1228,7 +1228,7 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
             case R.id.fl_root:
                 GoodsSearchBean.ProductList bean = (GoodsSearchBean.ProductList) v.getTag();
 //                start(GoodsDetailFragment.newInstance(bean.getMpId() + ""));
-                GoodsDetailActivity.startActivity(getContext(), String.valueOf(bean.getMpId()));
+                GoodsDetailFragment.startFragment(this, String.valueOf(bean.getMpId()));
                 break;
             case R.id.ll_coupon:
                 showCouponList(couponsBeans);

@@ -15,7 +15,6 @@ import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -67,7 +66,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.Result2;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.MainTabSelectEvent;
@@ -95,7 +94,6 @@ import cn.walmart.app.platform.cart.bean.PlusVipBean;
 import cn.walmart.app.platform.cart.model.CartListBean;
 import cn.walmart.app.platform.dialog.DiscountDetailsDialog;
 import cn.walmart.app.platform.dialog.SwitchYtaiDialog;
-import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.search.fragment.classify.PromotionGoodsFragment;
 import cn.walmart.app.platform.search.widget.CouponView;
 import cn.walmart.app.platform.usercenter.fragment.BuyCouponListFragment;
@@ -2189,7 +2187,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 public void onClick(View view) {
                     //查看商品详情
 //                    start(GoodsDetailFragment.newInstance("" + itemListBean.getStoreMpId()));
-                    GoodsDetailActivity.startActivity(getContext(), String.valueOf(itemListBean.getStoreMpId()));
+                    GoodsDetailFragment.startFragment(CartFragment.this, String.valueOf(itemListBean.getStoreMpId()));
                 }
             });
             baseViewHolder.getView(R.id.change_trans).setOnClickListener(new View.OnClickListener() {
@@ -3129,10 +3127,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         CartListBean.ProductList item = (CartListBean.ProductList) adapter.getItem(position);
                         if (showBack) {
 //                            start(GoodsDetailFragment.newInstance(String.valueOf(item.getSeriesParentId())));
-                            GoodsDetailActivity.startActivity(getContext(), String.valueOf(item.getSeriesParentId()));
+                            GoodsDetailFragment.startFragment(CartFragment.this, String.valueOf(item.getSeriesParentId()));
                         } else {
 //                            ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(item.getSeriesParentId())));
-                            GoodsDetailActivity.startActivity(getContext(), String.valueOf(item.getSeriesParentId()));
+                            GoodsDetailFragment.startFragment(CartFragment.this, String.valueOf(item.getSeriesParentId()));
                         }
                         break;
                 }

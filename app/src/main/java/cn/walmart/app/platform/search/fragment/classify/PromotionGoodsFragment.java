@@ -45,7 +45,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.login.AccountHelper;
@@ -805,7 +805,7 @@ public class PromotionGoodsFragment extends BaseFragment implements OnRefreshLis
     public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
         // TODO: 2021/6/27
 //        start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+        GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
     }
 
     /**
@@ -824,7 +824,7 @@ public class PromotionGoodsFragment extends BaseFragment implements OnRefreshLis
                 } else {
                     // 多规格则进入商品详情页
 //                    start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                    GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+                    GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
                 }
             }
         });

@@ -27,7 +27,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.adapter.HotSellingAdapter;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.platform.goods.bean.LimitNumBean;
@@ -114,7 +114,7 @@ public class HotSellingListFragment extends BaseFragment {
             public void onItemClick(GoodsSearchBean.ProductList bean) {
                 if (bean != null) {
 //                    ((SupportFragment)getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
-                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(bean.getMpId()));
+                    GoodsDetailFragment.startFragment(HotSellingListFragment.this,String.valueOf(bean.getMpId()));
                 }
             }
 

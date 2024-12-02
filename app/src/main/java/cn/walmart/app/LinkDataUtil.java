@@ -9,14 +9,13 @@ import java.util.List;
 
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.RefBean;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
@@ -42,7 +41,7 @@ public class LinkDataUtil {
                 long mpId = ref.get(0).getMpId();
                 //跳转
 //                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
-                GoodsDetailActivity.startActivity(mFragment.getContext(),String.valueOf(mpId));
+                GoodsDetailFragment.startFragment(mFragment,String.valueOf(mpId));
                 break;
             case "3"://搜索(关键字)
                 String key = bean.getData();
