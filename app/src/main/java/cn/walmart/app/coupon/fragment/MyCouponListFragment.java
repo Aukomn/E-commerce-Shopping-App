@@ -103,7 +103,7 @@ public class MyCouponListFragment extends BaseFragment {
         });
         couponsItemAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
-            ((SupportFragment) getParentFragment()).start(MyCouponDetail2Fragment.getInstance(GsonUtils.toJson(canUseCouponList), couponType));
+            ((SupportFragment) getParentFragment()).start(MyCouponDetail2Fragment.getInstance(canUseCouponList.getId(), canUseCouponList.getCouponId(), couponType));
         });
         couponsItemAdapter.setOnLoadMoreListener(() -> {
             getCouponListByType(false, true);

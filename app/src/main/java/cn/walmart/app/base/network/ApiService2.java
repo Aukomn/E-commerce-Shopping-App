@@ -28,6 +28,7 @@ import cn.walmart.app.coupon.bean.CouponDetailBean;
 import cn.walmart.app.coupon.bean.CouponUseRecordBean;
 import cn.walmart.app.coupon.bean.GetCouponListBean;
 import cn.walmart.app.coupon.bean.GetCouponNumBean;
+import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.coupon.bean.MyCouponDetailBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.coupon.bean.MyCouponListBean;
@@ -2560,9 +2561,11 @@ public interface ApiService2 {
     //门店信息
     @GET("ouser-web/frontapi/store/home/info/get")
     Observable<ShopMessageDataBean> getShopMessageData(@Query("storeId") String storeId);
+
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/evaluateTags")
     Observable<ResultCode<List<ShopBiaoQianDataBean>>> getShopevaluateTags(@Body Map<String, Object> options);
+
     //获取物流和店铺标签-字典
     @POST("social-web/public/config/listMultiCode")
     Observable<ResultCode> getShoplistMultiCode(@Body Map<String, Object> options);
@@ -2738,6 +2741,7 @@ public interface ApiService2 {
      */
     @GET("/search/frontapi/search/list")
     Observable<BaseReq<SearchEntity>> search(@QueryMap Map<String, Object> params);
+
     @GET("/search/frontapi/search/list")
     Observable<ResultCode<SearchEntity>> reviewSearch(
             @Query("pageNum") int pageNum,
@@ -2749,6 +2753,7 @@ public interface ApiService2 {
             @Query("preview") int preview,
             @Query("searchRequestType") int searchRequestType,
             @Query("positioner") String positioner);
+
     @GET("ouser-web/admin/getEncryption")
     Observable<EncryptionBean> getEncryption();
 
@@ -2878,6 +2883,7 @@ public interface ApiService2 {
     @Multipart
     @POST("api/fileUpload/putStringWithForm.do")
     Observable<ResultCode<GetUrlPicBean>> updatePersonAvatar1(@PartMap Map<String, String> map);
+
     /**
      * 获取预计送达时间
      *
@@ -2943,6 +2949,7 @@ public interface ApiService2 {
     //购物须知
     @GET("ouser-web/frontapi/common/entryTerms/get")
     Observable<ResultCode<ShuiFeiContent>> getEntryTermNew(@Query("entryType") String entryType);
+
     //省钱卡
     @GET("/crm-web/frontapi/myequitycardcenter/card/list")
     Observable<ResultCode<MoneySaveCardBean>> getMoneySaveCardList(@Query("positioner") String positioner);
@@ -2953,6 +2960,9 @@ public interface ApiService2 {
 
     @GET("hermes-web/frontapi/mycoupon/list")
     Observable<MyCouponItemBean> getMycouponList(@Query("page") int page, @Query("limit") int limit, @Query("couponScope") String couponScope);
+
+    @GET("hermes-web/frontapi/mycoupon/get")
+    Observable<BaseReq<String>> getMyCouponDetail(@Query("hermesId") String hermesId, @Query("couponId") String couponId);
 
     /**
      * 获取消息未读接口
@@ -2978,17 +2988,18 @@ public interface ApiService2 {
      */
     @GET("/social-web/frontapi/mynewscenter/msg/status/update")
     Observable<BaseReq<Object>> clearAllMsg();
+
     //申请售后
     @POST("/oms-api/frontapi/myreverseordercenter/order/return/add")
     Observable<ResponseBody> postMyreverseordercenter(@Body MyreverseordercenterRequest request);
 
     //订单详情
     @GET("/oms-api/frontapi/myorderdetail/order/info/get")
-    Observable<ResponseBody> getmyorderdetailOrderCode(@Query("orderCode")String orderCode,@Query("flag") String flag);
+    Observable<ResponseBody> getmyorderdetailOrderCode(@Query("orderCode") String orderCode, @Query("flag") String flag);
 
     //售后详情
     @GET("/oms-api/frontapi/myreverseorderdetail/order/return/get")
-    Observable<ResponseBody> getMyorderdetailreturnid(@Query("id")String id);
+    Observable<ResponseBody> getMyorderdetailreturnid(@Query("id") String id);
 
     //选择优惠券
     @POST("/frontier-trade-web/frontapi/checkout/user/coupon/update")
@@ -2996,5 +3007,5 @@ public interface ApiService2 {
 
     //取消售后申请
     @GET("/oms-api/frontapi/myreverseorderdetail/return/cancel/update")
-    Observable<ResponseBody> getMyorderdetailreturncancel(@Query("id")String id);
+    Observable<ResponseBody> getMyorderdetailreturncancel(@Query("id") String id);
 }
