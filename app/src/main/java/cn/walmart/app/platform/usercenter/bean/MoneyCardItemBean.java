@@ -17,6 +17,24 @@ public class MoneyCardItemBean {
     private Object isDirectionalCoupon;//是否定向券
     private Object isSupportIssueCoupon;//是否支持发券
     private int couponScope;//优惠券类型:(2-全场券,21-商品券)
+    private String couponCode;//沃尔玛优惠券id
+    private String couponStatus;//优惠券状态：用户券状态: 0-未使用，1-已使用 2-作废 4-已过期
+
+    public String getCouponCode() {
+        return couponCode;
+    }
+
+    public void setCouponCode(String couponCode) {
+        this.couponCode = couponCode;
+    }
+
+    public String getCouponStatus() {
+        return couponStatus;
+    }
+
+    public void setCouponStatus(String couponStatus) {
+        this.couponStatus = couponStatus;
+    }
 
     public long getId() {
         return id;

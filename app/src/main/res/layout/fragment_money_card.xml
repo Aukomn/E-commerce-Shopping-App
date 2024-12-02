@@ -15,46 +15,39 @@
         android:id="@+id/llTitle"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_48"
+        android:layout_marginTop="@dimen/dp_40"
+        android:orientation="horizontal"
         app:layout_constraintTop_toTopOf="parent">
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/clTitle"
-            android:layout_width="match_parent"
+        <ImageView
+            android:id="@+id/ivBack"
+            android:layout_width="@dimen/dp_48"
             android:layout_height="@dimen/dp_48"
-            app:layout_constraintTop_toTopOf="parent">
-            <ImageView
-                android:id="@+id/ivBack"
-                android:layout_width="@dimen/dp_48"
-                android:layout_height="@dimen/dp_48"
-                android:scaleType="centerInside"
-                android:src="@mipmap/back_icon"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="沃尔玛省钱卡"
-                android:textSize="@dimen/sp_18"
-                android:textColor="@color/white"
-                android:textStyle="bold"
-                android:maxLines="1"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                android:layout_marginHorizontal="@dimen/dp_100"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"/>
-            <TextView
-                android:id="@+id/tvRule"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="规则"
-                android:textSize="@dimen/sp_13"
-                android:textColor="#AFB4B6"
-                android:paddingHorizontal="@dimen/dp_5"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                android:layout_marginEnd="@dimen/dp_11"
-                app:layout_constraintEnd_toEndOf="parent"/>
-        </androidx.constraintlayout.widget.ConstraintLayout>
+            android:scaleType="centerInside"
+            android:src="@mipmap/back_icon"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="@dimen/dp_0"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="沃尔玛省钱卡"
+            android:textSize="@dimen/sp_18"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:gravity="center"/>
+        <TextView
+            android:id="@+id/tvRule"
+            android:layout_width="@dimen/dp_48"
+            android:layout_height="@dimen/dp_48"
+            android:text="规则"
+            android:textSize="@dimen/sp_13"
+            android:textColor="#AFB4B6"
+            android:gravity="center"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
     </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -75,7 +68,7 @@
                     android:id="@+id/ivNoBg"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:scaleType="centerCrop"
+                    android:scaleType="fitXY"
                     android:layout_marginHorizontal="@dimen/dp_20"
                     android:src="@mipmap/bg_money_card_card_no"
                     app:layout_constraintTop_toTopOf="parent"/>
@@ -167,9 +160,15 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="36dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="-36dp"
-                android:background="@color/white">
+                >
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scaleType="fitXY"
+                    android:src="@mipmap/bg_money_card_list"
+                    app:layout_constraintTop_toTopOf="parent"/>
                 <View
                     android:layout_width="@dimen/dp_48"
                     android:layout_height="1.5dp"
@@ -182,11 +181,13 @@
                     android:id="@+id/tvMoneyCardSlogan"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:gravity="bottom"
                     android:text="超值券包 多用多省"
                     android:textSize="@dimen/sp_14"
                     android:textColor="#014680"
                     android:paddingHorizontal="@dimen/dp_5"
-                    app:layout_constraintBottom_toBottomOf="parent"
+                    android:layout_marginTop="@dimen/dp_16"
+                    app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"/>
                 <View
@@ -197,16 +198,18 @@
                     app:layout_constraintStart_toEndOf="@id/tvMoneyCardSlogan"
                     app:layout_constraintTop_toTopOf="@id/tvMoneyCardSlogan"
                     app:layout_constraintBottom_toBottomOf="@id/tvMoneyCardSlogan"/>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/white"
+                    android:paddingTop="@dimen/dp_8"
+                    app:layout_constraintTop_toBottomOf="@id/tvMoneyCardSlogan"
+                    app:spanCount="2"
+                    android:orientation="horizontal"
+                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"/>
             </androidx.constraintlayout.widget.ConstraintLayout>
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvList"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/white"
-                android:paddingTop="@dimen/dp_8"
-                app:spanCount="2"
-                android:orientation="horizontal"
-                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"/>
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/clBuy"
                 android:layout_width="match_parent"
@@ -224,17 +227,44 @@
                     android:id="@+id/line"
                     android:layout_width="@dimen/dp_0"
                     android:layout_height="wrap_content"
-                    app:layout_constraintStart_toStartOf="@id/ivSale"
-                    app:layout_constraintTop_toTopOf="@id/ivSale"
-                    app:layout_constraintBottom_toBottomOf="@id/ivSale"/>
-                <ImageView
-                    android:id="@+id/ivSale"
-                    android:layout_width="wrap_content"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/clTip"
+                    app:layout_constraintBottom_toBottomOf="@id/clTip"/>
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/clTip"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:src="@mipmap/icon_sale_price"
-                    android:visibility="gone"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintEnd_toEndOf="@id/clCardValue"/>
+                    app:layout_constraintTop_toTopOf="parent">
+                    <View
+                        android:id="@+id/lineTip"
+                        android:layout_width="@dimen/dp_1"
+                        android:layout_height="@dimen/dp_1"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"/>
+                    <ImageView
+                        android:id="@+id/ivSale"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@mipmap/icon_sale_price"
+                        android:visibility="gone"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintEnd_toEndOf="@id/lineTip"/>
+                    <TextView
+                        android:id="@+id/tvTip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/shape_ed220b_r6_lb2"
+                        android:visibility="gone"
+                        android:text="您已过期，请及时续费"
+                        android:textSize="@dimen/sp_12"
+                        android:textColor="@color/white"
+                        android:paddingHorizontal="@dimen/dp_4"
+                        android:layout_marginStart="@dimen/dp_40"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="@id/lineTip"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/clCardValue"
                     android:layout_width="@dimen/dp_0"
@@ -340,6 +370,20 @@
             android:layout_marginTop="@dimen/dp_6"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toEndOf="@id/llCardValueBottom"/>
+        <TextView
+            android:id="@+id/tvTipBottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/shape_ed220b_r6_lb2"
+            android:text="您已过期，请及时续费"
+            android:textSize="@dimen/sp_12"
+            android:textColor="@color/white"
+            android:visibility="gone"
+            android:paddingHorizontal="@dimen/dp_4"
+            android:layout_marginStart="@dimen/dp_40"
+            android:layout_marginTop="@dimen/dp_6"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="@id/tvBuyAgain"/>
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/llCardValueBottom"
             android:layout_width="@dimen/dp_0"
