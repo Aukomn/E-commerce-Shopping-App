@@ -122,6 +122,7 @@ import cn.walmart.app.order.o2ohome.model.SubmitOrderBean;
 import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
 import cn.walmart.app.order.platform.bean.CancelReasonResp;
 import cn.walmart.app.order.platform.bean.CancellationBean;
+import cn.walmart.app.order.platform.bean.CouponInfo;
 import cn.walmart.app.order.platform.bean.DeliveryAddressBean;
 import cn.walmart.app.order.platform.bean.ExpressBean;
 import cn.walmart.app.order.platform.bean.ExpressDeliveryInfoBean;
@@ -3010,4 +3011,8 @@ public interface ApiService2 {
     //取消售后申请
     @GET("/oms-api/frontapi/myreverseorderdetail/return/cancel/update")
     Observable<ResponseBody> getMyorderdetailreturncancel(@Query("id") String id);
+
+    //获取首页优惠券列表
+    @POST("/cms-web/frontapi/common/module/coupon/get")
+    Observable<ResultCode<CouponInfo>> getCoupons(@Body Map<String, Object> options);
 }
