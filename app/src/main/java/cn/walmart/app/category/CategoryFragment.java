@@ -94,11 +94,10 @@ public class CategoryFragment extends BaseFragment {
         binding.btnCart.setOnClickListener(v -> {
             //进入购物车
         });
-        binding.etKey.setOnClickListener(v ->{
+        binding.etKey.setOnClickListener(v -> {
             ((SupportFragment) getParentFragment()).start(PlatformSearchFragment.newInstance("category"));
         });
 
-//                start(PlatformSearchFragment.newInstance()));
 
         setPrimary();
         setSecondary();
@@ -263,6 +262,7 @@ public class CategoryFragment extends BaseFragment {
             secondIndex = position;
             List<SecondaryCategoryEntity> children = secondaryCategoryAdapter.getItem(position).getChildren();
             if (ObjectUtils.isEmpty(children)) {
+                threeCategoryAdapter.setNewData(null);
                 long id = secondaryCategoryAdapter.getItem(position).getId();
                 params.setNavCategoryIds(id);
                 params.firstPage();
@@ -358,6 +358,7 @@ public class CategoryFragment extends BaseFragment {
                         threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
                         if (!threeCategoryAdapter.getData().isEmpty()) {
                             threeIndex = 0;
+                            threeCategoryAdapter.getData().get(threeIndex).setSelected(true);
                             loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
                             return;
                         }
@@ -402,7 +403,7 @@ public class CategoryFragment extends BaseFragment {
         // 下拉刷新时，加载前一个三级分类数据，如果没有三级分类或者三级分类已加载完，
         // 就加载二级分类前一个类的数据（此时三级分类默认加载第一个）
         //如果二级分类加载完就加载一级分类前一个分类的数据
-        if (!threeCategoryAdapter.getData().isEmpty()) {//第三级有数据的情况
+        if (!threeCategoryAdapter.getData().isEmpty()) {  //第三级有数据的情况
             if (threeIndex > 0) {
                 refreshThird();
                 return;
@@ -448,6 +449,9 @@ public class CategoryFragment extends BaseFragment {
                 updateFirstData();
                 params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
                 mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
+            } else {
+                //TODO
+                refreshLayout.finishRefresh();
             }
             return;
         }
