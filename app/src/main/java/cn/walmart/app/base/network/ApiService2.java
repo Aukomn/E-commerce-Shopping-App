@@ -28,7 +28,6 @@ import cn.walmart.app.coupon.bean.CouponDetailBean;
 import cn.walmart.app.coupon.bean.CouponUseRecordBean;
 import cn.walmart.app.coupon.bean.GetCouponListBean;
 import cn.walmart.app.coupon.bean.GetCouponNumBean;
-import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.coupon.bean.MyCouponDetailBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.coupon.bean.MyCouponListBean;
@@ -122,6 +121,7 @@ import cn.walmart.app.order.o2ohome.model.SubmitOrderBean;
 import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
 import cn.walmart.app.order.platform.bean.CancelReasonResp;
 import cn.walmart.app.order.platform.bean.CancellationBean;
+import cn.walmart.app.order.platform.bean.CouponInfo;
 import cn.walmart.app.order.platform.bean.DeliveryAddressBean;
 import cn.walmart.app.order.platform.bean.ExpressBean;
 import cn.walmart.app.order.platform.bean.ExpressDeliveryInfoBean;
@@ -2565,9 +2565,11 @@ public interface ApiService2 {
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/evaluateTags")
     Observable<ShopBiaoQianDataBean> getShopevaluateTags(@Body Map<String, Object> options);
+
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/add")
     Observable<ResultCode> getcommentadd(@Body Map<String, Object> options);
+
     //获取物流和店铺标签-字典
     @POST("social-web/public/config/listMultiCode")
     Observable<ResultCode> getShoplistMultiCode(@Body Map<String, Object> options);
@@ -3010,4 +3012,11 @@ public interface ApiService2 {
     //取消售后申请
     @GET("/oms-api/frontapi/myreverseorderdetail/return/cancel/update")
     Observable<ResponseBody> getMyorderdetailreturncancel(@Query("id") String id);
+
+    @GET("/social-web/frontapi/social/vl/device/bundleAlias?appType=1")
+    Observable<BaseReq<String>> bindPushId(@Query("deviceNo") String cid);
+
+    //获取首页优惠券列表
+    @POST("/cms-web/frontapi/common/module/coupon/get")
+    Observable<ResultCode<CouponInfo>> getCoupons(@Body Map<String, Object> options);
 }

@@ -22,6 +22,7 @@ import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.helipay.sdk.minipay.api.MNApi;
 import com.helipay.zsppay_lib.ZSPPayApi;
+import com.igexin.sdk.PushManager;
 import com.sobot.chat.SobotApi;
 import com.sobot.chat.SobotUIConfig;
 import com.sobot.chat.ZCSobotApi;
@@ -52,8 +53,8 @@ import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.OnClick;
-import cn.jiguang.api.utils.JCollectionAuth;
-import cn.jpush.android.api.JPushInterface;
+//import cn.jiguang.api.utils.JCollectionAuth;
+//import cn.jpush.android.api.JPushInterface;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -229,10 +230,12 @@ public class PrivacyPolicyFragment extends BaseFragment {
 
     //同意隐私后，再初始化第三方sdk
     public void initThirdPartySDK() {
-        JCollectionAuth.setAuth(App.getInstance(), true);
-        JCollectionAuth.enableAutoWakeup(App.getInstance(), false);
-        JPushInterface.init(App.getInstance());
-        JPushInterface.setDebugMode(BuildConfig.DEBUG);
+//        JCollectionAuth.setAuth(App.getInstance(), true);
+//        JCollectionAuth.enableAutoWakeup(App.getInstance(), false);
+//        JPushInterface.init(App.getInstance());
+//        JPushInterface.setDebugMode(BuildConfig.DEBUG);
+        PushManager.getInstance().preInit(App.getInstance());
+        PushManager.getInstance().initialize(App.getInstance());
         /**
          * OneLogin 初始化
          */

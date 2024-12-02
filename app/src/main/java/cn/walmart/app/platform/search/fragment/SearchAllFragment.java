@@ -289,7 +289,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 break;
             case R.id.ll_price:
                 //价格
-                filterView.showPriceView((type, low, high) -> {
+                filterView.showPriceView(params.getSortBy(),(type, low, high) -> {
                     cb_price.setSelected(false);
                     if (low != 0 || high != 0) {
                         params.setPriceRange(low + "," + high);
@@ -343,10 +343,10 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
         if (params.getDeliveryCode() == 0) {
             sort_screen.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-            sort_screen_drawable.setImageResource(R.mipmap.screen_unchecked_icon);
+            sort_screen_drawable.setImageResource(R.drawable.icon_filter_unchecked_icon);
         } else {
             sort_screen.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-            sort_screen_drawable.setImageResource(R.mipmap.screen_checked_icon);
+            sort_screen_drawable.setImageResource(R.drawable.icon_filter_checked_icon);
         }
 
         if (params.getField() == null) {

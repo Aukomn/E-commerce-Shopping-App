@@ -61,7 +61,7 @@ import cn.walmart.app.login.bean.LoginUTBean;
 import cn.walmart.app.login.bean.WXAccessTokenBean;
 import cn.walmart.app.login.bean.WXLoginResultBean;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.PushUtils;
+//import cn.walmart.app.utils.PushUtils;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
@@ -180,7 +180,7 @@ public class LoginActivity extends HyperBaseActivity {
                                 if (binding.groupRegister.getVisibility() == View.VISIBLE) {
                                     showToast("绑定成功");
                                 }
-                                PushUtils.setNoticeAndZD(this);
+//                                PushUtils.setNoticeAndZD(this);
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
                             } else {
                                 assert result != null;

@@ -13,7 +13,6 @@ public class StandardUI {
     private List<MerchantProductBean.GoodsSerial> database;
 
     public String mpId;
-    public String name;
 
     public Double price;
     public Double marketPrice;
@@ -118,8 +117,6 @@ public class StandardUI {
         } else {
             if (standard.isStockZero()) {
                 return String.format(Locale.getDefault(), "%s%s的%s正在补货中", main.getTitle(), getCheckItem4List(main).getAttrValueName(), standard.getAttrValueName());
-            } else if (!standard.isEnable()) {
-                return String.format(Locale.getDefault(), "%s%s没有%s规格", main.getTitle(), getCheckItem4List(main).getAttrValueName(), standard.getAttrValueName());
             }
         }
         return null;
@@ -144,6 +141,12 @@ public class StandardUI {
 
     private String getBindingImage(String mainAttrValueId, String secondaryAttrValueId) {
         return getDataBaseCheckItem(mainAttrValueId, secondaryAttrValueId).merchantProdMedia.pictureUrl;
+    }
+
+    public String getCheckItemMpId() {
+        return getDataBaseCheckItem(getCheckItem4List(main).getAttrValueId(),
+                getCheckItem4List(secondary).getAttrValueId()
+        ).mpid;
     }
 
     public String getStandardBuild() {

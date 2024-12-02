@@ -70,12 +70,17 @@ public class GoodsDetailActivity extends HyperBaseActivity {
     }
 
     private String getGoodsId() {
-        return getIntent().getStringExtra("goodsId");
+        if (viewModel != null && viewModel.standardUI.getValue() != null) {
+            return viewModel.standardUI.getValue().getCheckItemMpId();
+        } else {
+            return getIntent().getStringExtra("goodsId");
+        }
     }
 
     private void initViewModel() {
         viewModel = new ViewModelProvider(this).get(GoodsDetailViewModel.class);
         initBaseViewModel(viewModel);
+        viewModel.refresh.observe(this, it -> viewModel.fetchProductInfo(it));
         viewModel.cartCount.observe(this, it -> binding.viewCartIcon.setBadgeCount(it));
         viewModel.reviewsList.observe(this, it -> {
             binding.moduleReviews.getRoot().setVisibility(!it.getData().isEmpty() ? View.VISIBLE : View.GONE);
@@ -92,6 +97,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
                 binding.btnAddCart.setText("商品补货中");
             } else {
                 binding.btnAddCart.setEnabled(true);
+                binding.btnAddCart.setText("加入购物车");
             }
         });
         viewModel.fetchProductInfo(getGoodsId());

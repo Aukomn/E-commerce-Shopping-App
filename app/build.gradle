@@ -21,26 +21,37 @@ android {
             abiFilters 'armeabi-v7a', 'arm64-v8a'//, "x86", "x86_64"
         }
 
-        //极光推送
-        manifestPlaceholders = [
-                JPUSH_PKGNAME : applicationId,
-                JPUSH_APPKEY  : "14ff7bf73d6cfa21f144d546", //JPush上注册的包名对应的appkey.
-                JPUSH_CHANNEL : "developer-default", //暂时填写默认值即可.
+        productFlavors {
+            pro {
+                manifestPlaceholders.put("PUSH_APPID",'KPVMan6nBj6blcTmkEqwP9')
+                manifestPlaceholders.put("GETUI_APPID",'KPVMan6nBj6blcTmkEqwP9')
+            }
 
-                // 设置manifest.xml中的变量
-                XIAOMI_APPKEY : "MI-25651753314760", // 小米平台注册的appkey,注意不要将前缀去掉 MI-appkey
-                XIAOMI_APPID  : "MI-2882303761517533760", // 小米平台注册的appid，注意不要将前缀去掉 MI-appid
+            qa {
+                manifestPlaceholders.put("PUSH_APPID",'jnsDI0qJ8G7vBzDH3xMcn3')
+                manifestPlaceholders.put("GETUI_APPID",'jnsDI0qJ8G7vBzDH3xMcn3')
+            }
+        }
 
-
-                // 设置manifest.xml中的变量
-                OPPO_APPKEY   : "OP-2RiDR39dc1usc0gkwsC80o0oK", // OPPO平台注册的appkey
-                OPPO_APPID    : "OP-3603277", // OPPO平台注册的appid
-                OPPO_APPSECRET: "OP-c1aC8636ba1516c2deB34E103f3F4B29",//OPPO平台注册的appsecret
-
-                // 设置manifest.xml中的变量
-                VIVO_APPKEY   : "32781125386c911c8ba80e73094815ae", // VIVO平台注册的appkey
-                VIVO_APPID    : "100071654", // VIVO平台注册的appid
-        ]
+//        manifestPlaceholders = [
+////                JPUSH_PKGNAME : applicationId,
+////                JPUSH_APPKEY  : "14ff7bf73d6cfa21f144d546", //JPush上注册的包名对应的appkey.
+////                JPUSH_CHANNEL : "developer-default", //暂时填写默认值即可.
+////
+////                // 设置manifest.xml中的变量
+////                XIAOMI_APPKEY : "MI-25651753314760", // 小米平台注册的appkey,注意不要将前缀去掉 MI-appkey
+////                XIAOMI_APPID  : "MI-2882303761517533760", // 小米平台注册的appid，注意不要将前缀去掉 MI-appid
+////
+////
+////                // 设置manifest.xml中的变量
+////                OPPO_APPKEY   : "OP-2RiDR39dc1usc0gkwsC80o0oK", // OPPO平台注册的appkey
+////                OPPO_APPID    : "OP-3603277", // OPPO平台注册的appid
+////                OPPO_APPSECRET: "OP-c1aC8636ba1516c2deB34E103f3F4B29",//OPPO平台注册的appsecret
+////
+////                // 设置manifest.xml中的变量
+////                VIVO_APPKEY   : "32781125386c911c8ba80e73094815ae", // VIVO平台注册的appkey
+////                VIVO_APPID    : "100071654", // VIVO平台注册的appid
+//        ]
     }
 
     compileOptions {
@@ -64,25 +75,12 @@ android {
         }
     }
 
-//    applicationVariants.all { variant ->
-//        variant.outputs.all { output ->
-//            if (variant.buildType.name == 'release') {
-//                variant.packageApplicationProvider.get().outputDirectory = new File(project.rootDir.absolutePath + "/apk")
-//
-//                def appName = '沃尔玛'
-//                def appVersionName = getVersionName()
-//                def releaseTime = new Date().format("yyyy-MM-dd", TimeZone.getTimeZone("UTC"))
-//
-//                outputFileName = appName + "_" + appVersionName + "_" + releaseTime + "_" + variant.buildType.name + ".apk"
-//            }
-//        }
-//    }
-
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.releaseConfig
+
         }
         debug {
             signingConfig signingConfigs.releaseConfig
@@ -98,17 +96,14 @@ android {
     buildFeatures {
         viewBinding true
     }
-    repositories {
-        flatDir {
-            dirs 'libs'
+
+    configurations.all {
+        resolutionStrategy {
+            force 'androidx.core:core:1.6.0'
+            force 'androidx.fragment:fragment:1.1.0'
+            force 'androidx.appcompat:appcompat:1.2.0'
         }
     }
-//    configurations.all {
-//        resolutionStrategy {
-//            force 'androidx.core:core:1.6.0'
-//            force 'androidx.fragment:fragment:1.1.0'
-//        }
-//    }
 
 }
 dependencies {
@@ -224,18 +219,18 @@ dependencies {
     // 工行
     implementation project(path: ':icbcPaySDK')
 
-    // 极光推送
-    implementation 'cn.jiguang.sdk:jpush:5.0.3'  // 此处以JPush 4.3.0 版本为例。
+//    // 极光推送
+//    implementation 'cn.jiguang.sdk:jpush:5.0.3'  // 此处以JPush 4.3.0 版本为例。
     //华为推送
     implementation 'com.huawei.hms:push:6.7.0.300'
-    //引入极光-华为插件，如果采用此配置，无需拷贝jpush-android-plugin-huawei-v4.x.x.jar文件，也无需配置cn.jpush.android.service.PluginHuaweiPlatformsService组件
-    implementation 'cn.jiguang.sdk.plugin:huawei:5.0.3'
-    //xiaomi
-    implementation 'cn.jiguang.sdk.plugin:xiaomi:5.0.3'//版本号和对应的JPush版本号相同
-    //oppo
-    implementation 'cn.jiguang.sdk.plugin:oppo:5.0.3'
-    //vivo
-    implementation 'cn.jiguang.sdk.plugin:vivo:5.0.3'
+//    //引入极光-华为插件，如果采用此配置，无需拷贝jpush-android-plugin-huawei-v4.x.x.jar文件，也无需配置cn.jpush.android.service.PluginHuaweiPlatformsService组件
+//    implementation 'cn.jiguang.sdk.plugin:huawei:5.0.3'
+//    //xiaomi
+//    implementation 'cn.jiguang.sdk.plugin:xiaomi:5.0.3'//版本号和对应的JPush版本号相同
+//    //oppo
+//    implementation 'cn.jiguang.sdk.plugin:oppo:5.0.3'
+//    //vivo
+//    implementation 'cn.jiguang.sdk.plugin:vivo:5.0.3'
 
     // 侧滑删除
     implementation 'com.github.mcxtzhang:SwipeDelMenuLayout:V1.2.1'
@@ -301,4 +296,7 @@ dependencies {
     debugImplementation 'cn.walmart.app:flutter_debug:1.0'
 //    profileImplementation 'cn.walmart.app:flutter_profile:1.0'
     releaseImplementation 'cn.walmart.app:flutter_release:1.0'
+
+    implementation 'com.getui:gtsdk:3.3.8.0'
+    implementation 'com.getui:gtc:3.2.17.0'
 }

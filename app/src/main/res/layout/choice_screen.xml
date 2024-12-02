@@ -82,10 +82,10 @@
 
             <ImageView
                 android:id="@+id/sort_screen_drawable"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="4dp"
-                android:src="@mipmap/screen_unchecked_icon" />
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginTop="1dp"
+                android:src="@drawable/icon_filter_unchecked_icon" />
 
         </LinearLayout>
 

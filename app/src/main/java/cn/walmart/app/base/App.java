@@ -6,11 +6,13 @@ import android.content.Context;
 import android.content.IntentFilter;
 import android.content.res.Resources;
 import android.text.TextUtils;
+import android.util.Log;
 
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.helipay.sdk.minipay.api.MNApi;
 import com.helipay.zsppay_lib.ZSPPayApi;
+import com.igexin.sdk.PushManager;
 import com.kk.taurus.playerbase.config.PlayerConfig;
 import com.kk.taurus.playerbase.config.PlayerLibrary;
 import com.kk.taurus.playerbase.record.PlayRecordManager;
@@ -28,8 +30,6 @@ import com.sobot.chat.api.apiUtils.SobotBaseUrl;
 import com.sobot.chat.api.enumtype.SobotChatAvatarDisplayMode;
 import com.sobot.chat.api.enumtype.SobotChatTitleDisplayMode;
 
-import cn.jiguang.api.utils.JCollectionAuth;
-import cn.jpush.android.api.JPushInterface;
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
 import cn.walmart.app.location.LocationManager;
@@ -86,7 +86,7 @@ public class App extends Application {
     public void onCreate() {
         super.onCreate();
         sApp = this;
-        if(Constant.getHost2().startsWith("http://mb2c.lsyj.branch")) {
+        if (Constant.getHost2().startsWith("http://mb2c.lsyj.branch")) {
             //跨境购微信SDK默认交易环境为正式环境，如需使用测试环境调试
             //GnetePayConfig.builder().env(GneteEnv.TEST);//暂用正式环境
         }
@@ -104,14 +104,19 @@ public class App extends Application {
 
 
         if (CacheUtil.loadPrefsBoolean(this, Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
-            JCollectionAuth.setAuth(this,true);
+//            JCollectionAuth.setAuth(this,true);
             //智齿
             SobotBaseUrl.setApi_Host(Constant.SobotApi.API_HOST);
             initSobotApp();
             setSobotUIConfig();
-            JCollectionAuth.enableAutoWakeup(this, false);
-            JPushInterface.init(this);
-            JPushInterface.setDebugMode(BuildConfig.DEBUG);
+
+            if (BuildConfig.DEBUG) {
+                PushManager.getInstance().setDebugLogger(this, s -> Log.i("PUSH_LOG", s));
+            }
+
+//            JCollectionAuth.enableAutoWakeup(this, false);
+//            JPushInterface.init(this);
+//            JPushInterface.setDebugMode(BuildConfig.DEBUG);
             /**
              * OneLogin 初始化
              */
@@ -126,11 +131,10 @@ public class App extends Application {
 
             KeyboardVisibilityObserver.getInstance().init(this);
         } else {
-            JCollectionAuth.setAuth(this,false);
+//            JCollectionAuth.setAuth(this,false);
         }
 
         random16();
-
 
 
     }

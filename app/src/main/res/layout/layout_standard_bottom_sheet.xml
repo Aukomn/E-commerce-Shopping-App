@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/motion_layout"
     android:layout_width="match_parent"
-    android:layout_height="728dp"
+    android:layout_height="730dp"
     android:background="@drawable/bg_ffffff_top_r12"
     app:layoutDescription="@xml/scene_image_collapse">
 
@@ -83,6 +83,8 @@
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
         android:layout_marginBottom="12dp"
+        android:clickable="true"
+        android:focusable="true"
         android:paddingStart="16dp"
         android:paddingEnd="0dp"
         app:layout_constraintBottom_toTopOf="@id/constraint_layout_bottom"

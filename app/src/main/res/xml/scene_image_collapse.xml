@@ -58,14 +58,15 @@
     </ConstraintSet>
 
     <Transition
-        app:clickAction="transitionToEnd"
+        app:clickAction="toggle"
         app:constraintSetEnd="@+id/end"
         app:constraintSetStart="@+id/start"
         app:duration="300"
         app:motionInterpolator="linear">
         <OnSwipe
+            app:autoCompleteMode="spring"
             app:dragDirection="dragUp"
-            app:onTouchUp="stop"
+            app:onTouchUp="autoComplete"
             app:touchAnchorId="@+id/recycler"
             app:touchAnchorSide="top" />
     </Transition>

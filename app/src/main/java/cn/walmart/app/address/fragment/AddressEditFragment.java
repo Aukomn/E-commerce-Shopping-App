@@ -738,7 +738,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
             options.put("regionName", mAddressInfo.regionName);
             options.put("provinceName", mAddressInfo.provinceName);
             options.put("provinceCode", mAddressInfo.provinceCode);
-            options.put("mobile", RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
+//            options.put("mobile", RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
             mAddressInfo.latitude = info.latitude;
             options.put("latitude", mAddressInfo.latitude);
             mAddressInfo.longitude = info.longitude;
@@ -833,7 +833,7 @@ public class AddressEditFragment extends BaseFragment implements PoiSearch.OnPoi
         options.put("provinceName", info.provinceName);
         info.provinceCode = autoAddressBean.getProvinceCode();
         options.put("provinceCode", info.provinceCode);
-        options.put("mobile", RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
+//        options.put("mobile", RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
         options.put("latitude", info.latitude);
         options.put("longitude", info.longitude);
         info.isDefault = cb_item_choice.isChecked() ? 1 : 0;

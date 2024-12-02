@@ -7,7 +7,7 @@ import android.content.pm.ActivityInfo;
 import android.text.TextUtils;
 import android.util.Log;
 
-import cn.jpush.android.api.JPushInterface;
+//import cn.jpush.android.api.JPushInterface;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -251,38 +251,38 @@ public class AccountHelper {
     }
 
     public void unbundleAlias() {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .unbundleAlias(JPushInterface.getRegistrationID(App.getInstance().getApplicationContext()), 1)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(MmsCode -> {
-                    /*accountHelper = null;
-                    token = null;
-
-                    CacheUtil.removePrefs(App.getInstance(), "com.yijiago.user.token");
-                    CacheUtil.removePrefs(App.getInstance(), "com.yijiago.user.id");
-                    CacheUtil.removePrefs(App.getInstance(), Constants.TUAN_ZHANG_ID);
-                    CacheUtil.removePrefs(App.getInstance(), Constants.TUAN_ZHANG_ZITI_ID);
-
-                    *//**
-                     * OneLogin 初始化
-                     *//*
-                    OneLoginUtils.init(App.getInstance());*/
-                }, throwable -> {
-                    /*accountHelper = null;
-                    token = null;
-
-                    CacheUtil.removePrefs(App.getInstance(), "com.yijiago.user.token");
-                    CacheUtil.removePrefs(App.getInstance(), "com.yijiago.user.id");
-                    CacheUtil.removePrefs(App.getInstance(), Constants.TUAN_ZHANG_ID);
-                    CacheUtil.removePrefs(App.getInstance(), Constants.TUAN_ZHANG_ZITI_ID);
-
-                    *//**
-                     * OneLogin 初始化
-                     *//*
-                    OneLoginUtils.init(App.getInstance());*/
-                });
+//        RetrofitClient.getInstance()
+//                .getNewApiService()
+//                .unbundleAlias(JPushInterface.getRegistrationID(App.getInstance().getApplicationContext()), 1)
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(MmsCode -> {
+//                    /*accountHelper = null;
+//                    token = null;
+//
+//                    CacheUtil.removePrefs(App.getInstance(), "com.yijiago.user.token");
+//                    CacheUtil.removePrefs(App.getInstance(), "com.yijiago.user.id");
+//                    CacheUtil.removePrefs(App.getInstance(), Constants.TUAN_ZHANG_ID);
+//                    CacheUtil.removePrefs(App.getInstance(), Constants.TUAN_ZHANG_ZITI_ID);
+//
+//                    *//**
+//                     * OneLogin 初始化
+//                     *//*
+//                    OneLoginUtils.init(App.getInstance());*/
+//                }, throwable -> {
+//                    /*accountHelper = null;
+//                    token = null;
+//
+//                    CacheUtil.removePrefs(App.getInstance(), "com.yijiago.user.token");
+//                    CacheUtil.removePrefs(App.getInstance(), "com.yijiago.user.id");
+//                    CacheUtil.removePrefs(App.getInstance(), Constants.TUAN_ZHANG_ID);
+//                    CacheUtil.removePrefs(App.getInstance(), Constants.TUAN_ZHANG_ZITI_ID);
+//
+//                    *//**
+//                     * OneLogin 初始化
+//                     *//*
+//                    OneLoginUtils.init(App.getInstance());*/
+//                });
 
     }
 

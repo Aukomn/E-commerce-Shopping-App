@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?><!--优惠券-->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/ll_choice_coupons"
     android:layout_width="match_parent"
-    android:layout_height="40dp"
+    android:layout_height="50dp"
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
@@ -20,28 +20,30 @@
         android:id="@+id/tv_choice_coupons"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_vertical"
-        android:layout_marginLeft="@dimen/dp_8"
-        android:background="@drawable/shape_border_ff4050_r2"
-        android:paddingLeft="@dimen/dp_5"
-        android:paddingRight="@dimen/dp_5"
-        android:text="已选3张(含运费券)"
-        android:textColor="@color/card_red_color"
-        android:textSize="13sp"
+        android:layout_toLeftOf="@id/tv_coupons_price"
+        android:layout_marginRight="2dp"
+        android:layout_marginTop="1dp"
+        android:background="@drawable/bg_ffb025_r12"
+        android:paddingLeft="@dimen/dp_4"
+        android:paddingRight="@dimen/dp_4"
+        android:paddingTop="1dp"
+        android:paddingBottom="2dp"
+        android:text="已选最佳优惠"
+        android:textColor="#111314"
+        android:textSize="10sp"
         android:visibility="gone"
         tools:visibility="visible" />
-
-    <View style="@style/view_weight_horizontal" />
 
     <TextView
         android:id="@+id/tv_coupons_price"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="right|center_vertical"
+        android:layout_alignParentRight="true"
+        android:layout_marginRight="12dp"
         android:drawableRight="@mipmap/arrow_dark_big"
         android:drawablePadding="@dimen/dp_6"
         android:text="暂无可用"
         android:textColor="@color/color_999999"
-        android:textSize="15sp" />
+        android:textSize="14sp" />
 
-</LinearLayout>
+</RelativeLayout>

@@ -28,7 +28,6 @@
                 android:layout_height="wrap_content"
                 android:background="@color/transparent"
                 android:button="@null"
-                android:checked="true"
                 android:drawableEnd="@drawable/select_price_item_check"
                 android:paddingTop="@dimen/dp_10"
                 android:paddingBottom="@dimen/dp_10"

@@ -144,7 +144,7 @@ public class CategoryFragment extends BaseFragment {
 
         binding.btnPrice.setOnClickListener(v -> {
             binding.cbPrice.setChecked(true);
-            binding.filterView.showPriceView((type, low, high) -> {
+            binding.filterView.showPriceView(params.getSortBy(), (type, low, high) -> {
                 if (low != 0 || high != 0) {
                     params.setPriceRange(low + "," + high);
                 }
