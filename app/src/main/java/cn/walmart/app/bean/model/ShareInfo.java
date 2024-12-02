@@ -183,7 +183,7 @@ public class ShareInfo {
         if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
             return mAddressInfo.deliveryAddressInfo.provinceCode;
         } else if (mLocationAddressInfo != null) {
-            return mLocationAddressInfo.provinceCode;
+            return mLocationAddressInfo.getProvinceCode();
         }
         return null;
     }
@@ -193,7 +193,7 @@ public class ShareInfo {
         if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
             return mAddressInfo.deliveryAddressInfo.cityCode;
         } else if (mLocationAddressInfo != null) {
-            return mLocationAddressInfo.cityCode;
+            return mLocationAddressInfo.getCityCode();
         }
         return null;
     }

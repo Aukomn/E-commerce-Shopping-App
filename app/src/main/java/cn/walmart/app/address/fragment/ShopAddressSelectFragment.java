@@ -821,14 +821,12 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     private void generateLocationAddress(LatLng latLng, PoiInfo info, int source, boolean isPop) {
         LocationAddressInfo locationAddressInfo = new LocationAddressInfo(false);
         locationAddressInfo.provinceName = info.getProvinceName();
-        locationAddressInfo.provinceCode = info.getProvinceCode();
         locationAddressInfo.cityName = info.getCityName();
-        locationAddressInfo.cityCode = info.getCityCode();
         locationAddressInfo.areaName = info.getAdName();
+        locationAddressInfo.areaCode = info.getAdCode();
         locationAddressInfo.address = info.poiItem.getTitle();
         locationAddressInfo.latLng = latLng;
         locationAddressInfo.error = LocationManager.ERROR_NOT;
-        locationAddressInfo.areaCode = info.getAdCode();
 
         notifyPositioner(locationAddressInfo, null, isPop);
     }
