@@ -326,7 +326,6 @@ public class MoneyCardFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     hideLoading();
-
                     showToast("取消订单成功");
                 }, throwable -> {
                     hideLoading();
