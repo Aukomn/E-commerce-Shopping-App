@@ -260,17 +260,25 @@ public class CategoryFragment extends BaseFragment {
                 secondaryCategoryAdapter.notifyItemChanged(i);
             }
             secondIndex = position;
-            List<SecondaryCategoryEntity> children = secondaryCategoryAdapter.getItem(position).getChildren();
-            if (ObjectUtils.isEmpty(children)) {
-                threeCategoryAdapter.setNewData(null);
-                long id = secondaryCategoryAdapter.getItem(position).getId();
-                params.setNavCategoryIds(id);
-                params.firstPage();
-                params.setSecondFrontCateIds(String.valueOf(id));
-                getProducts();
-                return;
+            if (secondIndex == 0) {
+                binding.lilaThree.setVisibility(View.GONE);
+            } else {
+                List<SecondaryCategoryEntity> children = secondaryCategoryAdapter.getItem(position).getChildren();
+                if (ObjectUtils.isEmpty(children)) {
+                    binding.lilaThree.setVisibility(View.GONE);
+                    threeCategoryAdapter.setNewData(null);
+                    long id = secondaryCategoryAdapter.getItem(position).getId();
+                    params.setNavCategoryIds(id);
+                    params.firstPage();
+                    params.setSecondFrontCateIds(String.valueOf(id));
+                    getProducts();
+                    return;
+                } else {
+                    binding.lilaThree.setVisibility(View.VISIBLE);
+                }
+                setThreeCategoryData(children);
             }
-            setThreeCategoryData(children);
+
         });
     }
 
@@ -566,8 +574,11 @@ public class CategoryFragment extends BaseFragment {
             secondaryCategoryAdapter.setNewData(data.getChildren());
             params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
 
-//            List<SecondaryCategoryEntity> threeCategory = secondaryCategoryAdapter.getItem(1).getChildren();
-//            setThreeCategoryData(threeCategory);
+            if (secondIndex == 0) {
+                binding.lilaThree.setVisibility(View.GONE);
+            } else {
+                binding.lilaThree.setVisibility(View.VISIBLE);
+            }
         });
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
