@@ -151,8 +151,8 @@
                     <ImageView
                         android:id="@+id/iv_label_price"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/dp_5"
+                        android:layout_height="14dp"
+                        android:layout_gravity="center_vertical"
                         android:src="@mipmap/ic_instant_price"
                         android:visibility="gone"
                         tools:visibility="visible" />
@@ -161,7 +161,9 @@
                         android:id="@+id/tv_price"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
                         android:layout_marginStart="@dimen/dp_2"
+                        android:gravity="bottom"
                         tools:text="￥99.9" />
 
                     <TextView

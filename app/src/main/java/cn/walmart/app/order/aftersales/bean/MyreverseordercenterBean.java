@@ -2,21 +2,29 @@ package cn.walmart.app.order.aftersales.bean;
 
 import java.util.List;
 
-public class CommonResultBean {
+public class MyreverseordercenterBean {
+
+
     private String code;
+
     private String message;
+
     private Boolean success;
+
     private List<String> data;
 
     public String getCode() {
         return code;
     }
+
     public void setCode(String code) {
         this.code = code;
     }
+
     public String getMessage() {
         return message;
     }
+
     public void setMessage(String message) {
         this.message = message;
     }

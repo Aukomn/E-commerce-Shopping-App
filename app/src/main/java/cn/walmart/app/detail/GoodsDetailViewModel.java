@@ -126,6 +126,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                             serial.stockNum = priceEntity.stockNum;
                                         });
                                         StandardUI standardUI = new StandardUI();
+                                        standardUI.mpId = String.valueOf(it.getFirst().productVO.id);
                                         standardUI.init(it.getFirst().serialList);
                                         it.setSeventh(standardUI);
                                         return Observable.just(it);

@@ -57,6 +57,19 @@ import com.scwang.smartrefresh.layout.listener.SimpleMultiPurposeListener;
 import com.sobot.chat.utils.SharedPreferencesUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
@@ -75,7 +88,6 @@ import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
-import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
 import cn.walmart.app.order.o2ohome.model.MpListBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.ActivityCodeMessageBean;
@@ -114,20 +126,6 @@ import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.refresh.HomeRefreshHeader;
-
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
-
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -544,6 +542,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 if (success == null) return;
                 if (!success) {
                     showToast("更换地址失败，请稍后再试");
+                    city_name_style_A.setText("地址获取失败");
                     return;
                 }
                 if (!mAddressViewModel.hasAddress()) {
@@ -812,7 +811,7 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     public void homePageLocation(boolean reqAddress) {
-        city_name_style_A.setText(R.string.str_locating);
+        city_name_style_A.setText("获取地址中...");
         showLoading();
 //        DialogUtil.showYJGLoadingDialog(getContext());
 //        LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener());

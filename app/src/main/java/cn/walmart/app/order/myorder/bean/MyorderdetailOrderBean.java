@@ -1812,6 +1812,16 @@ public class MyorderdetailOrderBean {
                 private Long soItemId;
                 public String totalAmount;
 
+                public String proportion;
+
+                public String getProportion() {
+                    return proportion;
+                }
+
+                public void setProportion(String proportion) {
+                    this.proportion = proportion;
+                }
+
                 public String getTotalAmount() {
                     return totalAmount;
                 }
@@ -2169,6 +2179,9 @@ public class MyorderdetailOrderBean {
                     private String orderCode;
 
                     private Object itemReason;
+
+                    private String proportionMap;
+
 
                     public String getType() {
                         return type;

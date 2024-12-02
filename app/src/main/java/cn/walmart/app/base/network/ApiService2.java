@@ -245,6 +245,7 @@ import cn.walmart.app.platform.usercenter.bean.PartnersStatusBean;
 import cn.walmart.app.platform.usercenter.bean.PrizeListBean;
 import cn.walmart.app.platform.usercenter.bean.RechargeListBean;
 import cn.walmart.app.platform.usercenter.bean.SetPayPasswordBean;
+import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianBean;
 import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
 import cn.walmart.app.platform.usercenter.bean.VIPCouponBean;
@@ -2566,7 +2567,7 @@ public interface ApiService2 {
 
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/evaluateTags")
-    Observable<ShopBiaoQianDataBean> getShopevaluateTags(@Body Map<String, Object> options);
+    Observable<ShopBiaoQianBean> getShopevaluateTags(@Body Map<String, Object> options);
 
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/add")
@@ -2824,6 +2825,16 @@ public interface ApiService2 {
             @Body Map<String, String> options
     );
 
+    /**
+     * 省钱卡
+     * @param options
+     * @return
+     */
+    @POST("frontier-trade-web/frontapi/checkout/initorder/post")
+    Observable<HttpResponse<String>> initorderMoneyCard(
+            @Body Map<String, Object> options
+    );
+
     @POST("frontier-trade-web/frontapi/checkout/initorder/post")
     Observable<HttpResponse<WalmartCheckoutBean>> initorder(
             @Body Map<String, Object> options
@@ -2948,7 +2959,19 @@ public interface ApiService2 {
     @Headers({"Content-Type:application/json;charset=UTF-8", "Accept:application/json"})
 
     @POST("/ouser-web/frontapi/verifi/mobile/login/get")
-    Observable<ResultCode> unnulVerifiCode(@Body Map<String, Object> options);
+    Observable<BaseReq> unnulVerifiCode(@Body Map<String, Object> options);
+
+    /**
+     * 注销申请接口
+     */
+    @GET("/ouser-web/frontapi/logoff/add")
+    Observable<BaseReq> logOffAdd();
+
+    /**
+     * 会员注销接口
+     */
+    @GET("/ouser-web/frontapi/logoff/update")
+    Observable<BaseReq> logOffUpdate(  @Query("logoffReason") String logoffReason);
 
     /**
      * 获取首页广告弹窗列表

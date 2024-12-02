@@ -173,6 +173,7 @@ public class ModuleProduct {
                 for (RespCouponTag respCouponTag : it) {
                     if (respCouponTag.getCouponTagList() != null && !respCouponTag.getCouponTagList().isEmpty()) {
                         for (int i = 0; i < respCouponTag.getCouponTagList().size(); i++) {
+                            if (binding.flCouponLayout.getChildCount() > 1) break;
                             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                             params.setFlexShrink(0);
                             View view = fragment.getLayoutInflater().inflate(R.layout.coupon_tag_view, binding.flCouponLayout, false);
@@ -187,6 +188,7 @@ public class ModuleProduct {
                     }
                     if (respCouponTag.getOptionTagList() != null && !respCouponTag.getOptionTagList().isEmpty()) {
                         for (int i = 0; i < respCouponTag.getOptionTagList().size(); i++) {
+                            if (binding.flCouponLayout.getChildCount() > 1) break;
                             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                             params.setFlexShrink(0);
                             View view = fragment.getLayoutInflater().inflate(R.layout.promotions_tag_view, binding.flCouponLayout, false);

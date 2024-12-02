@@ -1,6 +1,7 @@
 package cn.walmart.app.category;
 
 import android.graphics.Color;
+import android.net.Uri;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
@@ -34,7 +35,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     static {
         mPriceTagMap.put("新人价", R.mipmap.ic_new_price);
         mPriceTagMap.put("秒杀价", R.mipmap.ic_instant_price);
-        mPriceTagMap.put("真香低价", R.mipmap.ic_bottom_price);
+//        mPriceTagMap.put("真香低价", R.mipmap.ic_bottom_price);
     }
 
     public CategoryProductAdapter(List<CategoryProductEntity> data) {
@@ -188,17 +189,22 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     }
 
     /**
-     * 价格标签，秒杀价/新人家，真香低价
+     * 价格标签，秒杀价/新人价格，真香低价
      */
-    private void setPriceLabel(ImageView imageView, List<CategoryProductsPriceEntity.TagItem> priceTags) {
-        for (CategoryProductsPriceEntity.TagItem tagItem : priceTags) {
-            if (!TextUtils.isEmpty(tagItem.tagName) && mPriceTagMap.containsKey(tagItem.tagName)) {
-                final Integer imageRes = mPriceTagMap.get(tagItem.tagName);
-                if (imageRes != null) {
-                    imageView.setVisibility(View.VISIBLE);
-                    imageView.setImageResource(imageRes);
-                    return;
-                }
+    private void setPriceLabel(ImageView imageView, CategoryProductEntity item) {
+        if (item.hermesPriceTag != null && mPriceTagMap.containsKey(item.hermesPriceTag)) {
+            final Integer imageRes = mPriceTagMap.get(item.hermesPriceTag);
+            if (imageRes != null) {
+                imageView.setVisibility(View.VISIBLE);
+                imageView.setImageResource(imageRes);
+                return;
+            }
+        } else {
+            CategoryProductEntity.ScriptsDTO tag = findTag(item.scripts, 4);
+            if (tag != null && tag.scriptIconUrl != null) {
+                Glide.with(mContext).load(tag.scriptIconUrl).centerInside().into(imageView);
+                imageView.setVisibility(View.VISIBLE);
+                return;
             }
         }
 
@@ -207,30 +213,25 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     private void setPriceViews(BaseViewHolder holder, CategoryProductEntity item) {
         // 价格标签
-        if (item.optionTagList != null && CollectionUtils.isNotEmpty(item.optionTagList.items)) {
-            setPriceLabel(holder.getView(R.id.iv_label_price), item.optionTagList.items);
-        } else {
-            holder.setGone(R.id.iv_label_price, false);
-        }
-
+        setPriceLabel(holder.getView(R.id.iv_label_price), item);
 
         // 售价和售卖单元
         TextView tvPrice = holder.getView(R.id.tv_price);
-        setPrice(tvPrice, item.unit, item.marketPrice, item.salePriceWithTax, item.hermesPrice);
+        setPrice(tvPrice, item);
     }
 
     /**
      * 价格
      */
-    private void setPrice(TextView textView, String unit,
-                          Double marketPrice, Double salePriceWithTax, Double hermesPrice) {
-        SpanUtils spanUtils = SpanUtils.with(textView)
-                .append(mContext.getString(R.string.price_unit))
+    private void setPrice(TextView textView, CategoryProductEntity item) {
+        SpanUtils spanUtils = SpanUtils.with(textView);
+
+        spanUtils.append(mContext.getString(R.string.price_unit))
                 .setFontSize(ConvertUtils.sp2px(12))
                 .setForegroundColor(Color.parseColor("#ED220B"))
                 .setBold();
 
-        String firstPrice = String.valueOf(hermesPrice != null && hermesPrice > 0 ? hermesPrice : salePriceWithTax);
+        String firstPrice = String.valueOf(item.hermesPrice != null && item.hermesPrice > 0 ? item.hermesPrice : item.salePriceWithTax);
         String[] prices = firstPrice.split("\\.");
         spanUtils.append(prices[0])
                 .setFontSize(ConvertUtils.sp2px(14))
@@ -246,18 +247,18 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                     .setForegroundColor(Color.parseColor("#ED220B"));
         }
 
-        if (unit != null) {
+        if (item.unit != null) {
             spanUtils.appendSpace(ConvertUtils.dp2px(2))
                     .append("/")
                     .setFontSize(ConvertUtils.sp2px(12))
                     .setForegroundColor(Color.parseColor("#AFB4B6"))
                     .appendSpace(ConvertUtils.dp2px(2))
-                    .append(unit)
+                    .append(item.unit)
                     .setFontSize(ConvertUtils.sp2px(10))
                     .setForegroundColor(Color.parseColor("#AFB4B6"));
         }
 
-        final Double secondPrice = getSecondPrice(marketPrice, salePriceWithTax, hermesPrice);
+        final Double secondPrice = getSecondPrice(item.marketPrice, item.salePriceWithTax, item.hermesPrice);
         if (secondPrice != null) {
             spanUtils.append(String.valueOf(secondPrice))
                     .setFontSize(ConvertUtils.sp2px(12))

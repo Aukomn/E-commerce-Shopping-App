@@ -46,6 +46,12 @@ public class ToastUtil {
 
     public static void alertCenter(Context context, CharSequence text) {
         alertCenter(context, text, 0, Gravity.CENTER);
+    }    public static void alertDefault(Context context, CharSequence text) {
+        close();
+        if(!TextUtils.isEmpty(text)){
+            currentToast = Toast.makeText(context, text, Toast.LENGTH_SHORT);
+            currentToast.show();
+        }
     }
 
     public static void alertCenter(Context context, CharSequence text, @DrawableRes int icon) {

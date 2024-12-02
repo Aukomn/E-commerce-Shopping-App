@@ -32,6 +32,7 @@ import org.greenrobot.eventbus.EventBus;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
@@ -52,6 +53,8 @@ import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.widget.dialog.NewBaseDialog;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import io.reactivex.Observable;
+import io.reactivex.Single;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -63,13 +66,14 @@ import timber.log.Timber;
 public class AnnulAccountDialog extends NewBaseDialog implements View.OnClickListener {
     private final String moblie;
     private TextView tv_code_error;
-    private  TextView dialog_phone;
-    private   Button bt_annul;
-    private  CountDownTimerButton countDownTimerButton;
+    private TextView dialog_phone;
+    private Button bt_annul;
+    private CountDownTimerButton countDownTimerButton;
 
     @BindView(R.id.ed_annul)
     SeaEditText ed_annul;
-Context context;
+    Context context;
+
     public AnnulAccountDialog(Context context, String moblie) {
         super(context);
         this.context = context;
@@ -83,15 +87,15 @@ Context context;
         parent.setBackgroundColor(Color.WHITE);
         View view = LayoutInflater.from(context).inflate(R.layout.dialog_annul_login, parent, false);
 
-        tv_code_error=view.findViewById(R.id.tv_code_error);
-        dialog_phone=view.findViewById(R.id.dialog_phone);
+        tv_code_error = view.findViewById(R.id.tv_code_error);
+        dialog_phone = view.findViewById(R.id.dialog_phone);
         if (!TextUtils.isEmpty(moblie)) {
-            dialog_phone.setText("发送短信验证码到手机\n"+moblie);
+            dialog_phone.setText("发送短信验证码到手机\n" + moblie);
 
         }
-        countDownTimerButton=view.findViewById(R.id.count_down_text);
-        ed_annul=view.findViewById(R.id.ed_annul);
-        bt_annul=view.findViewById(R.id.bt_annul);
+        countDownTimerButton = view.findViewById(R.id.count_down_text);
+        ed_annul = view.findViewById(R.id.ed_annul);
+        bt_annul = view.findViewById(R.id.bt_annul);
         view.findViewById(R.id.iv_close).setOnClickListener(view12 -> {
             AnnulAccountDialog.this.dismiss();
         });
@@ -124,7 +128,7 @@ Context context;
         window.setWindowAnimations(R.style.Theme_dialog_loading);
         //设置为全屏dialog
         WindowManager.LayoutParams params = window.getAttributes();
-        params.width = (int) (ScreenUtil.getDisplayWidth() *0.8);
+        params.width = (int) (ScreenUtil.getDisplayWidth() * 0.8);
         params.height = WindowManager.LayoutParams.WRAP_CONTENT;
     }
 
@@ -176,13 +180,13 @@ Context context;
                 .subscribe(result -> {
                     if (result.isSuccessful()) {
                     } else {
-                        ToastUtil.alert(context, result.getMsg());
+                        ToastUtil.alertDefault(context, result.getMsg());
                     }
                     Log.i("注销 获取验证码", result.isSuccessful() + "");
 
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
-                    ToastUtil.alert(context, throwable.getMessage());
+                    ToastUtil.alertDefault(context, throwable.getMessage());
                 });
 
     }
@@ -198,34 +202,56 @@ Context context;
                 .getNewApiService()
                 .unnulVerifiCode(options)
                 .subscribeOn(Schedulers.io())
-
+                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
+                .flatMap(registerResponse -> {
+                    if (registerResponse.getCode().equals("0")) {
+                        return RetrofitClient.getInstance().getNewApiService().logOffAdd().subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS);
+                    } else {
+                        DialogUtil.dismissYJGLoadingDialog();
+                        ToastUtil.alertDefault(context, !TextUtils.isEmpty(registerResponse.getMessage())?registerResponse.getMessage():"注销失败")    ;
+                        return Observable.empty();
+                    }
+                }).flatMap(logOffAddResponse -> {
+                    if (logOffAddResponse.getCode().equals("0")) {
+                        return RetrofitClient.getInstance().getNewApiService().logOffUpdate("默认注销原因").subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS);
+                    } else {
+                        // 返回一个空的 Observable 表示错误
+                        DialogUtil.dismissYJGLoadingDialog();
+                        ToastUtil.alertDefault(context, !TextUtils.isEmpty(logOffAddResponse.getMessage())?logOffAddResponse.getMessage():"注销失败")    ;
+
+                        return Observable.empty();
+                    }
+                })
+                .subscribe(finalResult -> {
                     DialogUtil.dismissYJGLoadingDialog();
-                    if (result.isSuccessful()) {
-                        ToastUtil.alert(context, "注销成功");
+                    if (finalResult.getCode().equals("0")) {
+                        ToastUtil.alertDefault(context, "注销成功");
                         tv_code_error.setVisibility(View.GONE);
                         AccountHelper.getInstance().emptyLoginData();
-                  new Handler().postDelayed(new Runnable() {
-                      @Override
-                      public void run() {
-                          dismiss();
-                          EventBus.getDefault().post(new GoHomeEvent());
-                      }
-                  },500);
+                        new Handler().postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                dismiss();
+                                EventBus.getDefault().post(new GoHomeEvent());
+                            }
+                        }, 500);
 
-//                        Intent intent = LoginBaseActivity.getIntentWithFragment(context, LoginFragment.class);
-//                        context.startActivity(intent);
+                        Intent intent = LoginBaseActivity.getIntentWithFragment(context, LoginFragment.class);
+                        context.startActivity(intent);
 
                     } else {
-                        ToastUtil.alert(context, result.getMsg());
+                        DialogUtil.dismissYJGLoadingDialog();
+                        ToastUtil.alertDefault(context, finalResult.getMessage());
                         tv_code_error.setVisibility(View.VISIBLE);
                     }
 
                 }, throwable -> {
                     DialogUtil.dismissYJGLoadingDialog();
                     Timber.e(throwable, throwable.getMessage());
-                    ToastUtil.alert(context, throwable.getMessage());
+                    ToastUtil.alertDefault(context, !TextUtils.isEmpty(throwable.getMessage())?throwable.getMessage():"注销失败")    ;
+
+//                    ToastUtil.alert(context, throwable.getMessage());
                 });
 
     }

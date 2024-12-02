@@ -740,7 +740,7 @@ public class PlatformSummaryHermesBean implements Serializable {
         private double freight;
         private int   freightStatus;
         private String freightDesc;
-        private Object freightCategoryList;
+        private int[] freightCategoryList;
         private double packageFee;
         private String warehouseCode;
         private String deliveryName;
@@ -882,11 +882,11 @@ public class PlatformSummaryHermesBean implements Serializable {
             this.freightDesc = freightDesc;
         }
 
-        public Object getFreightCategoryList() {
+        public int[] getFreightCategoryList() {
             return freightCategoryList;
         }
 
-        public void setFreightCategoryList(Object freightCategoryList) {
+        public void setFreightCategoryList(int[] freightCategoryList) {
             this.freightCategoryList = freightCategoryList;
         }
 

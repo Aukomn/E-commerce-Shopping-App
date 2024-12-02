@@ -34,20 +34,19 @@ public class StandardUI {
         main.setList(
                 this.database.stream()
                         .filter(distinctByKey(MerchantProductBean.GoodsSerial::getMainAttrValueId))
-                        .map(it -> new Standard(it.mainAttrValueId, it.mainAttrValueName))
+                        .map(it -> new Standard(it.mainAttrValueId, it.mainAttrValueName, it.mpid))
                         .collect(Collectors.toList())
         );
         secondary.setList(
                 this.database.stream()
                         .filter(distinctByKey(MerchantProductBean.GoodsSerial::getSecondaryAttrValueId))
-                        .map(it -> new Standard(it.mainAttrValueId, it.secondaryAttrValueId, it.secondaryAttrValueName))
+                        .map(it -> new Standard(it.mainAttrValueId, it.secondaryAttrValueId, it.secondaryAttrValueName, it.mpid))
                         .collect(Collectors.toList())
         );
-        updateMainView();
-        updateSecondaryView(main.getList().get(0));
+        firstInitView();
     }
 
-    public void updateMainView() {
+    public void firstInitView() {
         main.getList().forEach(it -> {
             it.setStockZero(
                     database.stream()
@@ -57,6 +56,21 @@ public class StandardUI {
             );
         });
         main.getList().stream()
+                .filter(it -> it.getMpId().equals(mpId))
+                .findFirst()
+                .get()
+                .setCheck(true);
+        revertSecondaryData(getCheckItem4List(main));
+        secondary.getList().stream()
+                .filter(it -> it.getMpId().equals(mpId))
+                .findFirst()
+                .get()
+                .setCheck(true);
+    }
+
+    public void updateSecondaryView(Standard standard) {
+        revertSecondaryData(standard);
+        secondary.getList().stream()
                 .filter(it -> !it.isStockZero())
                 .filter(Standard::isEnable)
                 .findFirst()
@@ -64,24 +78,7 @@ public class StandardUI {
                 .setCheck(true);
     }
 
-    public void setCheck(Standard standard) {
-        (standard.getMainAttrValueId() == null ? main : secondary).getList().stream()
-                .forEach(it -> {
-                    it.setCheck(false);
-                });
-        (standard.getMainAttrValueId() == null ? main : secondary)
-                .getList().stream()
-                .filter(it -> it.getAttrValueId().equals(standard.getAttrValueId()))
-                .findFirst()
-                .get()
-                .setCheck(true);
-        if (standard.getMainAttrValueId() == null) {
-            updateSecondaryView(standard);
-        }
-        updateViewPrice();
-    }
-
-    public void updateSecondaryView(Standard standard) {
+    private void revertSecondaryData(Standard standard) {
         secondary.getList().stream()
                 .map(it -> {
                     it.setEnable(false);
@@ -101,12 +98,23 @@ public class StandardUI {
                     if (collect.isEmpty()) it.setStockZero(true);
                     else it.setStockZero(collect.get(0).stockNum == 0);
                 });
-        secondary.getList().stream()
-                .filter(it -> !it.isStockZero())
-                .filter(Standard::isEnable)
+    }
+
+    public void setCheck(Standard standard) {
+        (standard.getMainAttrValueId() == null ? main : secondary).getList().stream()
+                .forEach(it -> {
+                    it.setCheck(false);
+                });
+        (standard.getMainAttrValueId() == null ? main : secondary)
+                .getList().stream()
+                .filter(it -> it.getAttrValueId().equals(standard.getAttrValueId()))
                 .findFirst()
                 .get()
                 .setCheck(true);
+        if (standard.getMainAttrValueId() == null) {
+            updateSecondaryView(standard);
+        }
+        updateViewPrice();
     }
 
     public String showErrorToast(Standard standard) {

@@ -1,6 +1,10 @@
 package cn.walmart.app.address.bean;
 
-public class AutoAddressBean {
+import android.text.TextUtils;
+
+import com.amap.api.maps2d.model.LatLng;
+
+public class AutoAddressBean implements PopTextBean {
     private String provinceCode;
     private String cityCode;
     private String adCode;
@@ -9,6 +13,7 @@ public class AutoAddressBean {
     private String adName;
     private String title;
     private String snippet;
+    private LatLng latLng;
 
     public String getProvinceCode() {
         return provinceCode;
@@ -72,5 +77,18 @@ public class AutoAddressBean {
 
     public void setSnippet(String snippet) {
         this.snippet = snippet;
+    }
+
+    public LatLng getLatLng() {
+        return latLng;
+    }
+
+    public void setLatLng(LatLng latLng) {
+        this.latLng = latLng;
+    }
+
+    @Override
+    public String getText() {
+        return TextUtils.isEmpty(title) ? "" : title;
     }
 }
