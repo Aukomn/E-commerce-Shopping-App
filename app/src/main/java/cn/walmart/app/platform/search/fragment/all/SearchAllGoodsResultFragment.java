@@ -58,7 +58,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
@@ -907,7 +907,7 @@ public class SearchAllGoodsResultFragment extends BaseFragment {
                         .setText(R.id.tv_share_new, "分享赚" + PriceUtils.zHuan2(item.getPlist().getCommissionAmount())+"元")*/
                         .setOnClickListener(R.id.rl_top_view, v -> {
 //                            start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
-                            GoodsDetailActivity.startActivity(getContext(), String.valueOf(item.getMpId()));
+                            GoodsDetailFragment.startFragment(SearchAllGoodsResultFragment.this, String.valueOf(item.getMpId()));
                         }).setOnClickListener(R.id.ly_store, v -> {
                     start(NewServiceShopDetailFragment.getInstance(String.valueOf(item.getStoreId())));
                 }).setOnClickListener(R.id.add, v -> {

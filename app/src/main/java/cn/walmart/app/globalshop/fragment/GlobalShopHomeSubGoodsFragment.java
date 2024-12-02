@@ -56,7 +56,7 @@ import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.RefreshCollectionGoodsInfo;
 import cn.walmart.app.event.RefreshCollectionInfo;
 import cn.walmart.app.globalshop.dialog.NewGlobalShopDetailDialog;
@@ -292,7 +292,7 @@ public class GlobalShopHomeSubGoodsFragment extends BaseFragment {
                 //进入详情页
                 if (data != null && mParentFragment != null) {
 //                    mParentFragment.start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getMpId()));
+                    GoodsDetailFragment.startFragment(GlobalShopHomeSubGoodsFragment.this,String.valueOf(data.getMpId()));
                 }
             }
 
@@ -313,7 +313,7 @@ public class GlobalShopHomeSubGoodsFragment extends BaseFragment {
                         } else {
                             // 多规格则进入商品详情页
 //                            mParentFragment.start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                            GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getMpId()));
+                            GoodsDetailFragment.startFragment(GlobalShopHomeSubGoodsFragment.this,String.valueOf(data.getMpId()));
                         }
                     }
                 });
@@ -344,7 +344,7 @@ public class GlobalShopHomeSubGoodsFragment extends BaseFragment {
                 //进入详情页
                 if (data != null && mParentFragment != null) {
 //                    mParentFragment.start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getMpId()));
+                    GoodsDetailFragment.startFragment(GlobalShopHomeSubGoodsFragment.this,String.valueOf(data.getMpId()));
                 }
             }
 
@@ -365,7 +365,7 @@ public class GlobalShopHomeSubGoodsFragment extends BaseFragment {
                         } else {
                             // 多规格则进入商品详情页
 //                            mParentFragment.start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                            GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getMpId()));
+                            GoodsDetailFragment.startFragment(GlobalShopHomeSubGoodsFragment.this,String.valueOf(data.getMpId()));
                         }
                     }
                 });

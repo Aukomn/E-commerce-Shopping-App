@@ -51,7 +51,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.group.adapter.GoodSearchAdapter;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ShareRequestItem;
@@ -342,7 +342,7 @@ public class PeriodAllGoodsOldFragment extends BaseFragment {
             public void onItemClick(GoodsSearchBean.ProductList bean) {
                 if (bean != null) {
 //                    PeriodAllGoodsOldFragment.this.start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
-                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(bean.getMpId()));
+                    GoodsDetailFragment.startFragment(PeriodAllGoodsOldFragment.this,String.valueOf(bean.getMpId()));
                 }
             }
 

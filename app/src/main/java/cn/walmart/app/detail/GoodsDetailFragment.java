@@ -1,12 +1,14 @@
 package cn.walmart.app.detail;
 
-import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.core.widget.NestedScrollView;
@@ -20,52 +22,60 @@ import com.shuyu.gsyvideoplayer.listener.GSYSampleCallBack;
 import com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer;
 import com.youth.banner.listener.OnPageChangeListener;
 
-import org.greenrobot.eventbus.EventBus;
-
 import java.util.Objects;
 
-import cn.walmart.app.base.activity.HyperBaseActivity;
-import cn.walmart.app.databinding.ActivityGoodsDetailBinding;
+import cn.walmart.app.base.fragment.HyperBaseFragment;
+import cn.walmart.app.databinding.FragmentGoodsDetailBinding;
 import cn.walmart.app.detail.adapter.BannerVideoHolder;
-import cn.walmart.app.event.CartEvent;
+import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
+import me.yokeyword.fragmentation.SupportFragment;
 
-public class GoodsDetailActivity extends HyperBaseActivity {
+public class GoodsDetailFragment extends HyperBaseFragment {
 
-    private ActivityGoodsDetailBinding binding;
+    private FragmentGoodsDetailBinding binding;
     private GoodsDetailViewModel viewModel;
 
     private StandardGSYVideoPlayer player;
+
+    private ModuleProduct moduleProduct;
+    private ModuleReviews moduleReviews;
+    private ModuleFeature moduleFeature;
 
     private int productTop, reviewsTop, featureTop;
     private int appBarHeight, dividerHeight;
     private int scrollPosition = 0;
     private int smoothScrollPosition = -1;
 
-    public static void startActivity(Context context, String goodsId) {
-        Intent intent = new Intent(context, GoodsDetailActivity.class);
-        intent.putExtra("goodsId", goodsId);
-        context.startActivity(intent);
+    public static void startFragment(SupportFragment supportFragment, String goodsId) {
+        GoodsDetailFragment fragment = new GoodsDetailFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString("goodsId", goodsId);
+        fragment.setArguments(bundle);
+        supportFragment.start(fragment);
+    }
+
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        binding = FragmentGoodsDetailBinding.inflate(inflater, container, false);
+        binding.appBarLayout.setBackgroundColor(Color.TRANSPARENT);
+        binding.appBarLayout.setOutlineProvider(null);
+        return binding.getRoot();
     }
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        binding = ActivityGoodsDetailBinding.inflate(LayoutInflater.from(this));
-        ImmersionBar.with(this)
-                .titleBar(binding.tabLayout)
-                .statusBarDarkFont(true)
-                .init();
-        setContentView(binding.getRoot());
-        initIntent();
+    protected void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+        initArguments();
         initViewModel();
         initView();
         initListener();
     }
 
-    private void initIntent() {
+    private void initArguments() {
         if (getGoodsId() == null) {
             showToast("缺少 goodsId 参数");
-            finish();
+            pop();
         }
     }
 
@@ -73,7 +83,8 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         if (viewModel != null && viewModel.standardUI.getValue() != null) {
             return viewModel.standardUI.getValue().getCheckItemMpId();
         } else {
-            return getIntent().getStringExtra("goodsId");
+            if (getArguments() == null) return null;
+            return getArguments().getString("goodsId");
         }
     }
 
@@ -89,6 +100,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         });
         viewModel.init.observe(this, it -> binding.nestedScrollView.setVisibility(it ? View.VISIBLE : View.INVISIBLE));
         viewModel.productVO.observe(this, it -> {
+            if (binding == null) return;
             if (it.canSale != null && it.canSale == 0) {
                 binding.btnAddCart.setEnabled(false);
                 binding.btnAddCart.setText("商品已下架");
@@ -105,15 +117,13 @@ public class GoodsDetailActivity extends HyperBaseActivity {
 
     private void initView() {
 
-        binding.appBarLayout.setOutlineProvider(null);
-
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("商品"));
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("评价"));
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("详情"));
 
-        new ModuleProduct(this, viewModel, binding.moduleProduct);
-        new ModuleReviews(this, viewModel, binding.moduleReviews);
-        new ModuleFeature(this, viewModel, binding.moduleFeature);
+        moduleProduct = new ModuleProduct(this, viewModel, binding.moduleProduct);
+        moduleReviews = new ModuleReviews(this, viewModel, binding.moduleReviews);
+        moduleFeature = new ModuleFeature(this, viewModel, binding.moduleFeature);
 
         LinearLayoutCompat linearLayoutCompat = (LinearLayoutCompat) binding.nestedScrollView.getChildAt(0);
         if (linearLayoutCompat != null) {
@@ -121,6 +131,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         }
 
         binding.getRoot().getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+            if (binding == null) return;
             appBarHeight = binding.appBarLayout.getHeight();
             productTop = binding.moduleProduct.getRoot().getTop();
             reviewsTop = binding.moduleReviews.getRoot().getTop() - dividerHeight;
@@ -129,12 +140,14 @@ public class GoodsDetailActivity extends HyperBaseActivity {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             binding.nestedScrollView.setOnScrollChangeListener((View.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
+                if (binding == null) return;
                 float alpha = Math.min(1, scrollY / (250 * getResources().getDisplayMetrics().density));
                 binding.tabLayout.setAlpha(alpha);
                 updateTabSelection(scrollY);
             });
         } else {
             binding.nestedScrollView.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
+                if (binding == null) return;
                 float alpha = Math.min(1, scrollY / (250 * getResources().getDisplayMetrics().density));
                 binding.tabLayout.setAlpha(alpha);
                 updateTabSelection(scrollY);
@@ -143,21 +156,24 @@ public class GoodsDetailActivity extends HyperBaseActivity {
     }
 
     private void initListener() {
-        binding.ivBack.setOnClickListener(v -> finish());
+        binding.ivBack.setOnClickListener(v -> pop());
         Objects.requireNonNull(binding.tabLayout.getTabAt(0))
                 .view.setOnClickListener(v -> {
+                    if (binding == null) return;
                     if (smoothScrollPosition == 0 || (scrollPosition == 2 && smoothScrollPosition == 1)) {
                         binding.nestedScrollView.smoothScrollTo(0, productTop);
                     }
                 });
         Objects.requireNonNull(binding.tabLayout.getTabAt(1))
                 .view.setOnClickListener(v -> {
+                    if (binding == null) return;
                     if (smoothScrollPosition == 1) {
                         binding.nestedScrollView.smoothScrollTo(0, reviewsTop);
                     }
                 });
         Objects.requireNonNull(binding.tabLayout.getTabAt(2))
                 .view.setOnClickListener(v -> {
+                    if (binding == null) return;
                     if (smoothScrollPosition == 2 || (scrollPosition == 0 && smoothScrollPosition == 1)) {
                         binding.nestedScrollView.smoothScrollTo(0, featureTop);
                     }
@@ -165,6 +181,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
         binding.tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
+                if (binding == null) return;
                 if (smoothScrollPosition == tab.getPosition()) return;
                 int scrollToY = productTop;
                 scrollPosition = -1;
@@ -203,6 +220,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
 
             @Override
             public void onPageSelected(int position) {
+                if (binding == null) return;
                 stopVideo(position);
                 binding.moduleProduct.banner.isAutoLoop(true);
                 binding.moduleProduct.banner.start();
@@ -213,12 +231,12 @@ public class GoodsDetailActivity extends HyperBaseActivity {
             }
         });
         binding.viewCartIcon.setOnClickListener(v -> {
-            EventBus.getDefault().post(new CartEvent());
-            finish();
+            start(CartContainerFragment.newInstance());
         });
     }
 
     private void updateTabSelection(int scrollY) {
+        if (binding == null) return;
         int targetScrollY = scrollY + appBarHeight;
         if (targetScrollY < reviewsTop) {
             if (scrollPosition != 0) {
@@ -245,6 +263,7 @@ public class GoodsDetailActivity extends HyperBaseActivity {
     }
 
     private void stopVideo(int position) {
+        if (binding == null) return;
         if (player == null) {
             RecyclerView.ViewHolder viewHolder = binding.moduleProduct.banner.getAdapter().getViewHolder();
             if (viewHolder instanceof BannerVideoHolder) {
@@ -267,13 +286,14 @@ public class GoodsDetailActivity extends HyperBaseActivity {
             @Override
             public void onClickStartIcon(String url, Object... objects) {
                 super.onClickStartIcon(url, objects);
+                if (binding == null) return;
                 binding.moduleProduct.banner.isAutoLoop(false);
                 binding.moduleProduct.banner.stop();
             }
         });
         player.getFullscreenButton().setOnClickListener(v -> {
             if (viewModel.bannerList.getValue() != null && !viewModel.bannerList.getValue().isEmpty()) {
-                Intent intent = new Intent(this, GoodsVideoActivity.class);
+                Intent intent = new Intent(getContext(), GoodsVideoActivity.class);
                 intent.putExtra("videoUrl", viewModel.bannerList.getValue().get(0).pictureUrl);
                 startActivity(intent);
             }
@@ -281,15 +301,19 @@ public class GoodsDetailActivity extends HyperBaseActivity {
     }
 
     @Override
-    protected void onResume() {
+    public void onResume() {
         super.onResume();
+        ImmersionBar.with(this)
+                .titleBar(binding.tabLayout)
+                .statusBarDarkFont(true)
+                .init();
         if (player != null) {
             player.onVideoResume();
         }
     }
 
     @Override
-    protected void onPause() {
+    public void onPause() {
         super.onPause();
         if (player != null) {
             player.onVideoPause();
@@ -297,8 +321,12 @@ public class GoodsDetailActivity extends HyperBaseActivity {
     }
 
     @Override
-    protected void onDestroy() {
-        super.onDestroy();
+    public void onDestroyView() {
+        super.onDestroyView();
+        moduleProduct.onDestroyView();
+        moduleReviews.onDestroyView();
+        moduleFeature.onDestroyView();
+        binding = null;
         GSYVideoManager.releaseAllVideos();
     }
 }

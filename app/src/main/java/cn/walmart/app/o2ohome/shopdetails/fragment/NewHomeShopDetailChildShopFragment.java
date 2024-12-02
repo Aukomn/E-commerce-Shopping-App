@@ -40,7 +40,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllHotWorkRecommendAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.HomeShopPosterAdapter;
@@ -740,7 +740,7 @@ public class NewHomeShopDetailChildShopFragment extends HomeShopBaseFragment {
                 public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                     if (shopDataAdapter.getItem(i).getItemType() == 0) {
 //                        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + ""));
-                        GoodsDetailActivity.startActivity(getContext(),((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + "");
+                        GoodsDetailFragment.startFragment(NewHomeShopDetailChildShopFragment.this,((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + "");
                     }
                 }
             });
