@@ -33,7 +33,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.adapter.HotWorkRecommendAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.ShopDataAdapter;
@@ -191,7 +191,7 @@ public class HomeShopDetailsSearchFragment extends HomeShopBaseFragment {
                 AccountHelper.getInstance().doLoginIfNeed(HomeShopDetailsSearchFragment.this, (currentFragment) -> {
                     GoodsSearchBean.ProductList productList1 = linearGoodsAdapter.getData().get(i);
 //                    start(GoodsDetailFragment.newInstance(String.valueOf(productList1.getMpId())));
-                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(productList1.getMpId()));
+                    GoodsDetailFragment.startFragment(HomeShopDetailsSearchFragment.this,String.valueOf(productList1.getMpId()));
                 });
             }
         });
@@ -199,7 +199,7 @@ public class HomeShopDetailsSearchFragment extends HomeShopBaseFragment {
             @Override
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
 //                start(GoodsDetailFragment.newInstance(linearGoodsAdapter.getItem(i).getMpId() + ""));
-                GoodsDetailActivity.startActivity(getContext(),String.valueOf(linearGoodsAdapter.getItem(i)));
+                GoodsDetailFragment.startFragment(HomeShopDetailsSearchFragment.this,String.valueOf(linearGoodsAdapter.getItem(i)));
             }
         });
 

@@ -29,7 +29,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.coupon.fragment.GetCouponFragment;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
@@ -42,7 +42,6 @@ import cn.walmart.app.o2ohome.shopdetails.fragment.NewHomeShopAllCateFragment;
 import cn.walmart.app.o2ohome.shopdetails.fragment.YunShopDetailsSearchFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cate.fragment.PlatformClassificationContainerFragment;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.bean.Link;
 import cn.walmart.app.platform.search.fragment.NewPlatformSearchResultFragment;
 import cn.walmart.app.platform.search.fragment.all.SearchAllGoodsResultFragment;
@@ -313,7 +312,7 @@ public class WidgetsSkipHelper {
             }
             String goodsId = appData.substring(appData.indexOf("itemId=") + 7, appData.length());
 //            mFragment.start(GoodsDetailFragment.newInstance(goodsId));
-            GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(goodsId));
+            GoodsDetailFragment.startFragment(mFragment, String.valueOf(goodsId));
 
         }
 

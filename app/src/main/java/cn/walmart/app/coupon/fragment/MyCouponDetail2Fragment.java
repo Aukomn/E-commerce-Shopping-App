@@ -176,10 +176,9 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.e("dddd", "dddd");
-                    Log.e("dddd", result.getData());
-//                    item = result.getData();
-//                    initData();
+                    Log.e("dddd", "dddd =  "+result.toString());
+                    item = result.getData();
+                    initData();
                 }, throwable -> {
                     Log.e("dddd", "eeeee");
                     hideLoading();
@@ -190,15 +189,15 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     private void initData() {
         String storeNames = "";
         if (item.getStoreList() != null && item.getStoreList().size() > 0 && !item.getStoreList().equals("[]")) {
-            for (MyCouponDetail2Bean.DataDTO.StoreListBean item1 : item.getStoreList()) {
+            for (MyCouponDetail2Bean.DataDTO.StoreListDTO item1 : item.getStoreList()) {
                 storeNames += item1.getName() + ";";
             }
         }
         tv_shiyongmendian_content.setText(storeNames);
         String deliveryFangshis = "";
         if (item.getDeliveryTypeList() != null && item.getDeliveryTypeList().size() > 0 && !item.getDeliveryTypeList().equals("[]")) {
-            for (MyCouponDetail2Bean.DataDTO.DeliveryTypeListBean item1 : item.getDeliveryTypeList()) {
-                deliveryFangshis += item1.getDescZh() + ";";
+            for (String item1 : item.getDeliveryTypeList()) {
+                deliveryFangshis += item1 + ";";
             }
         }
         tv_peisongfangshi_content.setText(deliveryFangshis);
@@ -208,7 +207,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
             tv_diejiashuoming_content.setText("");
         } else if (item.getCouponScope() == 21) {
             String stackingCouponType = "";
-            if (item.getStackingCouponTypeList() != null && item.getStackingCouponTypeList().length > 0 && !item.getStackingCouponTypeList().equals("[]")) {
+            if (item.getStackingCouponTypeList() != null && item.getStackingCouponTypeList().size() > 0 && !item.getStackingCouponTypeList().equals("[]")) {
                 for (int item1 : item.getStackingCouponTypeList()) {
                     if (item1 == 2) {
                         stackingCouponType = "可叠加全场券";
@@ -223,7 +222,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
 
 
         tv_shiyongxuzhi_content.setText(item.getDescZh());
-        if (item.getIsInterestCard() == 1) {
+        if (item.getIsInterestCard() == "1") {
             if (TextUtils.isEmpty(item.getInterestCardTag())) {
                 //创建SpannableString对象
                 SpannableString string = new SpannableString(item.getTitle());
@@ -359,7 +358,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                 tv_coupons_type2.setBackgroundResource(R.drawable.bg_coupon_type_one);
             }
             //省钱卡显示
-            if (item.getIsInterestCard() == 1) {
+            if (item.getIsInterestCard() == "1") {
                 RoundedCorners roundedCorners = new RoundedCorners(6);
                 RoundedCorners roundedCorners2 = new RoundedCorners(6);
                 RequestOptions options = RequestOptions.bitmapTransform(roundedCorners);

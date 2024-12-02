@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/motion_layout"
     android:layout_width="match_parent"
-    android:layout_height="728dp"
+    android:layout_height="730dp"
     android:background="@drawable/bg_ffffff_top_r12"
     app:layoutDescription="@xml/scene_image_collapse">
 

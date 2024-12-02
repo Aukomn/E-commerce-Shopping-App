@@ -42,7 +42,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.group.adapter.GoodSearchNewAdapter;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
@@ -210,7 +210,7 @@ public class PeriodAllSearchResultFragment extends BaseFragment implements OnRef
                 //进入详情页
                 if (bean != null) {
 //                    PeriodAllSearchResultFragment.this.start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
-                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(bean.getMpId()));
+                    GoodsDetailFragment.startFragment(PeriodAllSearchResultFragment.this,String.valueOf(bean.getMpId()));
                 }
             }
 

@@ -34,7 +34,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
@@ -137,7 +137,7 @@ public class HomeShopProjectActivitiesFragment extends BaseFragment implements O
             public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
                 // 进入 商品详情页
 //                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getMpId()));
+                GoodsDetailFragment.startFragment(HomeShopProjectActivitiesFragment.this,String.valueOf(data.getMpId()));
             }
 
             @Override
@@ -151,7 +151,7 @@ public class HomeShopProjectActivitiesFragment extends BaseFragment implements O
                         } else {
                             // 多规格则进入商品详情页
 //                            ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                            GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getMpId()));
+                            GoodsDetailFragment.startFragment(HomeShopProjectActivitiesFragment.this,String.valueOf(data.getMpId()));
                         }
                     }
                 });

@@ -438,12 +438,6 @@
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
 
         <activity
-            android:name=".detail.GoodsDetailActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
-
-        <activity
             android:name=".detail.GoodsVideoActivity"
             android:exported="false"
             android:screenOrientation="portrait"

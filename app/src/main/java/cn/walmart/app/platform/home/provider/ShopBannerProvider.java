@@ -41,12 +41,11 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
@@ -434,7 +433,7 @@ public class ShopBannerProvider extends BaseItemProvider<PlatformPageMultiItem, 
                         .setText(R.id.tv_recommend_goods_description, item.getMpName())
                         .setOnClickListener(R.id.ly_item, v -> {
 //                            mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
-                            GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
+                            GoodsDetailFragment.startFragment(mFragment, String.valueOf(item.getMpId()));
                         });
             } catch (Exception e) {
                 e.printStackTrace();

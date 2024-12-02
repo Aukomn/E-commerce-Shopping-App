@@ -45,7 +45,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
@@ -443,7 +443,7 @@ public class SearchClassificationFragment extends BaseFragment implements OnRefr
     public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
         if (data != null) {
 //            start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-            GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+            GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
         }
     }
 
@@ -460,7 +460,7 @@ public class SearchClassificationFragment extends BaseFragment implements OnRefr
                 } else {
                     // 多规格则进入商品详情页
 //                    start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                    GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+                    GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
                 }
             }
         });
@@ -517,7 +517,7 @@ public class SearchClassificationFragment extends BaseFragment implements OnRefr
                         ToastUtil.alertCenter(getContext(), "添加成功");
                         // 加入购物车后跳转商品详情
 //                        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(mapId)));
-                        GoodsDetailActivity.startActivity(getContext(), String.valueOf(mapId));
+                        GoodsDetailFragment.startFragment(this, String.valueOf(mapId));
                     } else {
                         ToastUtil.alertCenter(getContext(), result.getMessage());
                     }

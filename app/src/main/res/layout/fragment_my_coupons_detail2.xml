@@ -216,6 +216,7 @@
                     android:id="@+id/lila4"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/dp_127"
+                    android:visibility="gone"
                     android:background="@mipmap/bg_coupon_item2"
                     android:gravity="center_vertical">
 

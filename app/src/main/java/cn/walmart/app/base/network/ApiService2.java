@@ -2979,7 +2979,7 @@ public interface ApiService2 {
     Observable<MyCouponItemBean> getMycouponList(@Query("page") int page, @Query("limit") int limit, @Query("couponScope") String couponScope);
 
     @GET("hermes-web/frontapi/mycoupon/get")
-    Observable<BaseReq<String>> getMyCouponDetail(@Query("hermesId") String hermesId, @Query("couponId") String couponId);
+    Observable<MyCouponDetail2Bean> getMyCouponDetail(@Query("hermesId") String hermesId, @Query("couponId") String couponId);
 
     /**
      * 获取消息未读接口
@@ -3025,6 +3025,9 @@ public interface ApiService2 {
     //取消售后申请
     @GET("/oms-api/frontapi/myreverseorderdetail/return/cancel/update")
     Observable<ResponseBody> getMyorderdetailreturncancel(@Query("id") String id);
+
+    @GET("/social-web/frontapi/social/vl/device/bundleAlias?appType=1")
+    Observable<BaseReq<String>> bindPushId(@Query("deviceNo") String cid);
 
     //获取首页优惠券列表
     @POST("/cms-web/frontapi/common/module/coupon/get")

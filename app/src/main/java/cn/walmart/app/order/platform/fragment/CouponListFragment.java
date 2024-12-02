@@ -141,6 +141,24 @@ public class CouponListFragment extends BaseFragment {
             rl_user_coupon.setVisibility(View.GONE);
         }
 
+        tv_use_best.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(bestCouponList.size() > 0){
+                    for (WalmartCheckoutBean.CouponList couponListBean : itemAdapter.getData()) {
+                        couponListBean.setChecked(0);
+                    }
+                    for (WalmartCheckoutBean.CouponList couponListBean : itemAdapter.getData()) {
+                        if(bestCouponList.contains(couponListBean.getId())){
+                            couponListBean.setChecked(1);
+                        }
+                    }
+                    itemAdapter.notifyDataSetChanged();
+                    checkIsBest();
+                }
+            }
+        });
+
     }
 
     List<String> couponId = new ArrayList<>();
@@ -249,9 +267,11 @@ public class CouponListFragment extends BaseFragment {
         if(areEqual){
             tv_use_best.setText("已使用最佳优惠组合");
             tv_use_best.setTextColor(Color.parseColor("#FFC9C3"));
+            tv_use_best.setBackgroundResource(R.drawable.bg_ffc9c3_round);
         } else {
             tv_use_best.setText("使用最佳优惠组合");
             tv_use_best.setTextColor(Color.parseColor("#ffed220b"));
+            tv_use_best.setBackgroundResource(R.drawable.bg_ed220b_round);
         }
         if(currentCouponList.size() > 0){
             tv_select_coupon.setText("已选" + bestCouponList.size() + "张券，共优惠" + currentDiscountAmount + "元");

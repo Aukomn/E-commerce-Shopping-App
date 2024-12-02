@@ -28,6 +28,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import java.util.Arrays;
+import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutStandardAttrItemBinding;
@@ -111,7 +112,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
                     LayoutStandardItemBinding itemBinding = LayoutStandardItemBinding.bind(baseViewHolder.itemView);
                     itemBinding.tvStandardTitle.setText(view.getTitle());
                     itemBinding.recyclerStandard.setLayoutManager(new FlexboxLayoutManager(itemBinding.getRoot().getContext(), FlexDirection.ROW, FlexWrap.WRAP));
-                    BaseQuickAdapter<Standard, BaseViewHolder> adapter = new BaseQuickAdapter<>(R.layout.layout_standard_attr_item, view.getList()) {
+                    BaseQuickAdapter<Standard, BaseViewHolder> adapter = new BaseQuickAdapter<>(R.layout.layout_standard_attr_item, view.getList().stream().filter(Standard::isEnable).collect(Collectors.toList())) {
                         @Override
                         protected void convert(@NonNull BaseViewHolder baseAttrViewHolder, Standard item) {
                             LayoutStandardAttrItemBinding attrItemBinding = LayoutStandardAttrItemBinding.bind(baseAttrViewHolder.itemView);

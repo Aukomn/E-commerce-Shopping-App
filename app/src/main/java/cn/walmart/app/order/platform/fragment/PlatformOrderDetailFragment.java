@@ -69,8 +69,6 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
@@ -96,7 +94,7 @@ import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.PlatformOrderDetailFragmentBinding;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.OrderButtonEvent;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
@@ -108,11 +106,9 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.order.aftersales.bean.AfterSalesBean;
-import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyAfterSaleFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplySaleListsFragment;
-import cn.walmart.app.order.aftersales.fragment.ChooseAfterSalesFragment;
 import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragment;
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.comment.fragment.AddToCommentFragment;
@@ -120,7 +116,6 @@ import cn.walmart.app.order.map.DistributionFragment;
 import cn.walmart.app.order.myorder.NoScrollLayoutManager;
 import cn.walmart.app.order.myorder.bean.ExtFieldBean;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
-import cn.walmart.app.order.myorder.bean.OrderNewListBean;
 import cn.walmart.app.order.myorder.bean.SoVerificationCodeBean;
 import cn.walmart.app.order.o2ohome.model.JiJiBaoBean;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;
@@ -164,7 +159,6 @@ import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.timber.TimerWidget;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import razerdp.util.SimpleAnimationUtils;
@@ -1352,7 +1346,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }
             long mpid = orderDetailItemAdapter.getData().get(i).getSeriesParentId();
 //            start(GoodsDetailFragment.newInstance(String.valueOf(mpid)));
-            GoodsDetailActivity.startActivity(getContext(),String.valueOf(mpid));
+            GoodsDetailFragment.startFragment(this,String.valueOf(mpid));
         });
 
         mLogisticsStateAdapter = new LogisticsStateAdapter(null);
@@ -1414,7 +1408,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }
                     long mpid = orderDetailItemAdapter2.getData().get(i).getSeriesParentId();
 //                    start(GoodsDetailFragment.newInstance(String.valueOf(mpid)));
-                    GoodsDetailActivity.startActivity(getContext(),String.valueOf(mpid));
+                    GoodsDetailFragment.startFragment(PlatformOrderDetailFragment.this,String.valueOf(mpid));
                 });
                 tv_goods_list_New.setAdapter(orderDetailItemAdapter2);
                 TextView tv_shop_New=holder.getTextView(R.id.tv_shop_New);

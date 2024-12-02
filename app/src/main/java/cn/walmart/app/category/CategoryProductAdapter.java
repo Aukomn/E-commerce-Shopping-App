@@ -92,13 +92,15 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         List<CategoryProductEntity.ScriptsDTO> scripts = item.scripts;
         if (CollectionUtils.isEmpty(scripts)) {
-            holder.setGone(R.id.iv_top_right, false);
-            holder.setGone(R.id.iv_bottom_left, false);
+            holder.setGone(R.id.iv_tag_right, false);
+            holder.setGone(R.id.iv_tag_left, false);
 
         } else {
-            setProductImageTag(holder, scripts, R.id.iv_bottom_left, 1);
-            setProductImageTag(holder, scripts, R.id.iv_top_right, 2);
+            setProductImageTag(holder, scripts, R.id.iv_tag_left, 1);
+            setProductImageTag(holder, scripts, R.id.iv_tag_right, 2);
         }
+
+        holder.setGone(R.id.iv_multi_choice, item.spuFlag);
     }
 
     private void setProductImageTag(BaseViewHolder holder,
@@ -109,7 +111,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         if (leftTag != null && leftTag.scriptIconUrl != null) {
             imageView.setVisibility(View.VISIBLE);
 
-            Glide.with(mContext).load(leftTag.scriptIconUrl).into(imageView);
+            Glide.with(mContext).load(leftTag.scriptIconUrl).centerInside().into(imageView);
         } else {
             imageView.setVisibility(View.GONE);
         }
@@ -210,6 +212,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         } else {
             holder.setGone(R.id.iv_label_price, false);
         }
+
 
         // 售价和售卖单元
         TextView tvPrice = holder.getView(R.id.tv_price);

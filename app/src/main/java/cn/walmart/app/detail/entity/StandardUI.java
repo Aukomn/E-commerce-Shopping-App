@@ -117,8 +117,6 @@ public class StandardUI {
         } else {
             if (standard.isStockZero()) {
                 return String.format(Locale.getDefault(), "%s%s的%s正在补货中", main.getTitle(), getCheckItem4List(main).getAttrValueName(), standard.getAttrValueName());
-            } else if (!standard.isEnable()) {
-                return String.format(Locale.getDefault(), "%s%s没有%s规格", main.getTitle(), getCheckItem4List(main).getAttrValueName(), standard.getAttrValueName());
             }
         }
         return null;

@@ -44,7 +44,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryPopup;
 import cn.walmart.app.category.CategoryViewModel;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllHotWorkRecommendAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
@@ -1074,10 +1074,10 @@ public class NewHomeShopAllCateFragment extends HomeShopBaseFragment implements 
                     if (shopDataAdapter.getItem(i).getItemType() == 0) {
                         if (isNewUi && !hasTop) {
 //                            ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + ""));
-                            GoodsDetailActivity.startActivity(getContext(), ((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + "");
+                            GoodsDetailFragment.startFragment(NewHomeShopAllCateFragment.this, ((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + "");
                         } else {
 //                            start(GoodsDetailFragment.newInstance(((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + ""));
-                            GoodsDetailActivity.startActivity(getContext(),((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + "");
+                            GoodsDetailFragment.startFragment(NewHomeShopAllCateFragment.this,((GoodsSearchBean.ProductList) shopDataAdapter.getItem(i)).getMpId() + "");
                         }
                     }
                 }

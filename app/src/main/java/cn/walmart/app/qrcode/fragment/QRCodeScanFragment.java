@@ -41,7 +41,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.ScanFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.group.bean.ZiTiScanResult;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.usercenter.fragment.ZiTiMoreOrderDetailFragment;
@@ -447,7 +447,7 @@ public class QRCodeScanFragment extends ScanFragment implements View.OnClickList
             String[] split = result.split(",");
             if (split.length >= 2) {
 //                start(GoodsDetailFragment.newInstance(String.valueOf(split[1])));
-                GoodsDetailActivity.startActivity(getContext(), String.valueOf(split[1]));
+                GoodsDetailFragment.startFragment(this, String.valueOf(split[1]));
             }
         } else {
             Toast.makeText(getActivity(), "商品二维码有误", Toast.LENGTH_SHORT).show();

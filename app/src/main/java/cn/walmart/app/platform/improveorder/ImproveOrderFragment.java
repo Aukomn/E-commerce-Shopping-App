@@ -24,12 +24,11 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.category.CategoryProductAdapter;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.FieldType;
 import cn.walmart.app.category.FilterEntity;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.dialog.BottomDialog;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
@@ -292,7 +291,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             if (entity == null || entity.mpId == null) {
                 return;
             }
-            GoodsDetailActivity.startActivity(getContext(), String.valueOf(entity.mpId));
+            GoodsDetailFragment.startFragment(this, String.valueOf(entity.mpId));
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
             addItemId = item.mpId;
@@ -423,7 +422,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
     @Override
     public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
-        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+        GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
     }
 
     @Override

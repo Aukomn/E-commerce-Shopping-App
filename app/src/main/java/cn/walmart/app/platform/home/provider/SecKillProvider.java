@@ -28,8 +28,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.detail.GoodsDetailActivity;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.KillInfoBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
@@ -213,7 +212,7 @@ public class SecKillProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
                             .setOnClickListener(R.id.ly_item, v -> {
                                 // 到家商品不参与秒杀，直接跳到详情
 //                                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
-                                GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
+                                GoodsDetailFragment.startFragment(mFragment, String.valueOf(item.getMpId()));
                             });
                 } catch (Exception e) {
                     e.printStackTrace();
