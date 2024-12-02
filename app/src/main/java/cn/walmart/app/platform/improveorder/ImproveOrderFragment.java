@@ -86,12 +86,12 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     /**
      * 运费凑单
      */
-    public static ImproveOrderFragment newInstanceDeliverFee(String title, String firstCateIds, String thirdCateIds) {
+    public static ImproveOrderFragment newInstanceDeliverFee(String deliverName, String deliverDesc, String firstCateIds, String thirdCateIds) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "11");
-        bundle.putString(EXTRA_TAG_NAME, title);
-        bundle.putString(EXTRA_TAG_DESC, title);
+        bundle.putString(EXTRA_TAG_NAME, deliverName);
+        bundle.putString(EXTRA_TAG_DESC, deliverDesc);
         bundle.putString(EXTRA_STORE_LIST, "");
         bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, firstCateIds);
         bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
