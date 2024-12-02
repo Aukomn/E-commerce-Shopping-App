@@ -75,6 +75,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             splitOrderInformation.hasNotSupportReturnPolicy = item.getHasNotSupportReturnPolicy();
             splitOrderInformation.orderWeight = item.getOrderWeight();
             splitOrderInformation.num = item.getNum();
+            splitOrderInformation.isSplit = false;
             mpListSplitOrder.add(splitOrderInformation);
             item.setMpListSplitOrder(mpListSplitOrder);
         }
@@ -265,6 +266,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.SplitOrderInformation item) {
+            helper.setGone(R.id.tv_order_num, item.isSplit);
             helper.setText(R.id.tv_order_num, "配送单"+interestsIndex);
             interestsIndex++;
             handlerGoodsInfo(helper, item);

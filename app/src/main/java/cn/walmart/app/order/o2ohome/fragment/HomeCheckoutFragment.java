@@ -1225,6 +1225,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         splitOrderInformation.hasNotSupportReturnPolicy = checkoutItem.getHasNotSupportReturnPolicy();
                         splitOrderInformation.orderWeight = checkoutItem.getOrderWeight();
                         splitOrderInformation.num = checkoutItem.getNum();
+                        splitOrderInformation.isSplit = true;
                         mpListSplitOrder.add(splitOrderInformation);
                     }
                     walmartCheckoutBean.setMpListSplitOrder(mpListSplitOrder);
@@ -1245,6 +1246,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                                     splitOrderInformation.hasNotSupportReturnPolicy = checkoutItem.getHasNotSupportReturnPolicy();
                                     splitOrderInformation.orderWeight = checkoutItem.getOrderWeight();
                                     splitOrderInformation.num = checkoutItem.getNum();
+                                    splitOrderInformation.isSplit = true;
                                     mpListSplitOrder.add(splitOrderInformation);
                                 }
                                 checkoutItem.setMpListSplitOrder(mpListSplitOrder);
