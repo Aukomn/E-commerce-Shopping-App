@@ -1,11 +1,8 @@
 package cn.walmart.app.platform.search.widget;
 
 import android.content.Context;
-import android.text.Editable;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.EditText;
@@ -80,19 +77,14 @@ public class FilterView extends LinearLayout {
             currentTab = "clear";
             clear();
         });
-        Log.i("Alex", "==============");
-        Log.i("Alex", "sortBy = " + sortBy);
         switch (sortBy) {
             case SortType.DEFAULT:
-//                mRadioGroup.check(R.id.btn_default);
                 ((RadioButton) findViewById(R.id.btn_default)).setChecked(true);
                 break;
             case SortType.ASC:
-//                mRadioGroup.check(R.id.btn_low_to_high);
                 ((RadioButton) findViewById(R.id.btn_low_to_high)).setChecked(true);
                 break;
             case SortType.DEC:
-//                mRadioGroup.check(R.id.btn_high_to_low);
                 ((RadioButton) findViewById(R.id.btn_high_to_low)).setChecked(true);
                 break;
 

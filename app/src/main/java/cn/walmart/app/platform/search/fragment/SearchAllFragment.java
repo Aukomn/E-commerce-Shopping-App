@@ -289,10 +289,15 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 break;
             case R.id.ll_price:
                 //价格
-                filterView.showPriceView(params.getSortBy(),(type, low, high) -> {
+                int sortBy = params.getSortBy() != null ? params.getSortBy() : SortType.DEFAULT;
+                filterView.showPriceView(sortBy, (type, low, high) -> {
                     cb_price.setSelected(false);
                     if (low != 0 || high != 0) {
-                        params.setPriceRange(low + "," + high);
+                        if (high == 0) {
+                            params.setPriceRange(low + ",");
+                        } else {
+                            params.setPriceRange(low + "," + high);
+                        }
                     }
                     resetDataAndMode();
                     params.firstPage();
