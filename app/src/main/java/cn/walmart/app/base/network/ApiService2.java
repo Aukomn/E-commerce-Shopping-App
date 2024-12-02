@@ -2745,13 +2745,13 @@ public interface ApiService2 {
      * 查询促销凑单信息
      */
     @GET("/frontier-trade-web/frontapi/landing/hermes/subtotal/get")
-    Observable<BaseReq<ImproveEntity>> getImprovePromotionInfo(@QueryMap Map<String, Object> params);
+    Observable<BaseReq<String>> getImprovePromotionInfo(@QueryMap Map<String, Object> params);
 
     /**
      * 查询运费凑单信息
      */
     @GET("/frontier-trade-web/frontapi/landing/freight/subtotal/get")
-    Observable<BaseReq<ImproveEntity>> getImproveDeliverInfo(@QueryMap Map<String, Object> params);
+    Observable<BaseReq<String>> getImproveDeliverInfo(@QueryMap Map<String, Object> params);
 
     /**
      * 搜索商品

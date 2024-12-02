@@ -6,6 +6,8 @@ import android.util.ArrayMap;
 import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
+import com.helipay.sdk.minipay.fastjson.JSON;
+import com.helipay.sdk.minipay.fastjson.JSONObject;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.ArrayList;
@@ -78,7 +80,7 @@ public class ImproveViewModel extends BaseViewModel {
                 });
     }
 
-    public void getImproveEntity(BaseFragment context, String promotionId, String promotionType, boolean isLoading) {
+    public void getImproveEntityPromotion(BaseFragment context, String promotionId, String promotionType, boolean isLoading) {
         if (isLoading) {
             showLoading(context.requireContext());
         }
@@ -99,7 +101,12 @@ public class ImproveViewModel extends BaseViewModel {
                 .subscribe(result -> {
                     if (result.isSuccess()) {
                         if (result.getData() != null) {
-                            improveEntity.setValue(result.getData());
+                            JSONObject jsonObject = JSON.parseObject(result.getData());
+                            ImproveEntity entity = new ImproveEntity();
+                            entity.tag = jsonObject.getString("tag");
+                            entity.tagDesc = jsonObject.getString("tips");
+                            entity.dialogContent = jsonObject.getString("desc");
+                            improveEntity.setValue(entity);
                         }
                         if (isLoading) {
                             hideLoading();
@@ -134,7 +141,12 @@ public class ImproveViewModel extends BaseViewModel {
                 .subscribe(result -> {
                     if (result.isSuccess()) {
                         if (result.getData() != null) {
-                            improveEntity.setValue(result.getData());
+                            JSONObject jsonObject = JSON.parseObject(result.getData());
+                            ImproveEntity entity = new ImproveEntity();
+                            entity.tag = "运费";
+                            entity.tagDesc = jsonObject.getString("freightDesc");
+                            entity.dialogContent = jsonObject.getString("freightTips");
+                            improveEntity.setValue(entity);
                         }
                         if (isLoading) {
                             hideLoading();

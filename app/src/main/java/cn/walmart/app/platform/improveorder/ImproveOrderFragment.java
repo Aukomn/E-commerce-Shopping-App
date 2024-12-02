@@ -38,6 +38,8 @@ import cn.walmart.app.platform.search.fragment.SearchAdapter;
 import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.helper.IGoodsCallback;
 import cn.walmart.app.platform.search.widget.FilterView;
+import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.utils.ToastUtil;
 
 public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {
 
@@ -57,21 +59,21 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         Bundle bundle = new Bundle();
 
         // 运费凑单
-        bundle.putString(EXTRA_TYPE, "11");
-        bundle.putString(EXTRA_STORE_ID, "2410160000000308");
-        bundle.putString(EXTRA_STORE_LIST, "");
-        bundle.putString(EXTRA_TAG_NAME, "运费");
-        bundle.putString(EXTRA_TAG_DESC, "满99元免运费");
-        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
-        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
-        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
+//        bundle.putString(EXTRA_TYPE, "11");
+//        bundle.putString(EXTRA_STORE_ID, "2410160000000308");
+//        bundle.putString(EXTRA_STORE_LIST, "");
+//        bundle.putString(EXTRA_TAG_NAME, "运费");
+//        bundle.putString(EXTRA_TAG_DESC, "满99元免运费");
+//        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
+//        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
+//        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
 
         // 活动凑单
-//        bundle.putString(EXTRA_TYPE, "8");
-//        bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");
-//        bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
-//        bundle.putString(EXTRA_TAG_NAME, "满减");
-//        bundle.putString(EXTRA_TAG_DESC, "满99元减90元");
+        bundle.putString(EXTRA_TYPE, "8");
+        bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");
+        bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
+        bundle.putString(EXTRA_TAG_NAME, "满减");
+        bundle.putString(EXTRA_TAG_DESC, "满99元减90元");
 
         // 券凑单
 //        bundle.putString(EXTRA_TYPE, "8");
@@ -93,6 +95,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         if (cateIds != null || cateIds.length == 3) {
             firstCateIds = cateIds[0] + "";
             thirdCateIds = cateIds[2] + "";
+        } else {
+            LogUtils.e("Alex", "cateIds参数有误");
         }
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
@@ -158,6 +162,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private Long addItemId;
     private String tagName;
     private String tagDesc;
+    private String tagDialogContent;
     private String improveType;
     private String promotionId;
     private String promotionType;
@@ -232,6 +237,16 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 }
                 refreshLayout.setEnableLoadMore(false);
             }
+        });
+        improveViewModel.improveEntity.observe(getViewLifecycleOwner(), data -> {
+            if (data.tag == null || data.tag.isEmpty()) {
+                improve_type.setVisibility(View.GONE);
+            } else {
+                improve_type.setVisibility(View.VISIBLE);
+                improve_type.setText(data.tag);
+            }
+            improve_desc.setText(data.tagDesc);
+            tagDialogContent = data.dialogContent;
         });
 
         searchViewModel = new ViewModelProvider(this).get(SearchViewModel.class);
@@ -322,7 +337,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         searchViewModel.getFilter(this);
         detailsViewModel.getCartCount(this);
         if (improveType.equals("8")) {
-            improveViewModel.getImproveEntity(this, promotionId, promotionType, false);
+            improveViewModel.getImproveEntityPromotion(this, promotionId, promotionType, false);
         } else if (improveType.equals("11")) {
             improveViewModel.getImproveEntityDeliverFee(this, storeId, false);
         }
@@ -341,7 +356,9 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     protected View createContentView() {
                         View dialogView = LayoutInflater.from(getContext()).inflate(R.layout.dialog_improve_tip, null);
                         TextView title = dialogView.findViewById(R.id.policy_title);
+                        title.setText("说明");
                         TextView content = dialogView.findViewById(R.id.policy_content);
+                        content.setText(tagDialogContent);
                         dialogView.findViewById(R.id.policy_close).setOnClickListener(new View.OnClickListener() {
                             @Override
                             public void onClick(View v) {
@@ -351,7 +368,9 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                         return dialogView;
                     }
                 };
-                bottomDialog.show();
+                if (tagDialogContent != null && !tagDialogContent.isEmpty()) {
+                    bottomDialog.show();
+                }
                 break;
             case R.id.goto_cart_layout:
                 start(CartContainerFragment.newInstance());
