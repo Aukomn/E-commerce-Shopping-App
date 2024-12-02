@@ -34,6 +34,7 @@ import cn.walmart.app.databinding.ModuleProductBinding;
 import cn.walmart.app.detail.adapter.BannerMultipleTypesAdapter;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.utils.AmountUtil;
+import cn.walmart.app.detail.widget.CouponBottomSheet;
 import cn.walmart.app.detail.widget.ImageNumIndicator;
 import cn.walmart.app.detail.widget.StandardBottomSheet;
 import cn.walmart.app.detail.widget.VideoNumIndicator;
@@ -60,6 +61,10 @@ public class ModuleProduct {
         binding.tvGoodsStandardSelect.setOnClickListener(v -> {
             StandardBottomSheet bottomSheet = new StandardBottomSheet(viewModel);
             bottomSheet.show(activity.getSupportFragmentManager(), "bottom_sheet");
+        });
+        binding.tvGoodsLook.setOnClickListener(v -> {
+            CouponBottomSheet bottomSheet = new CouponBottomSheet(viewModel);
+            bottomSheet.show(activity.getSupportFragmentManager(), "coupon_sheet");
         });
     }
 
@@ -235,6 +240,8 @@ public class ModuleProduct {
                         ImageView view = baseViewHolder.getView(R.id.iv_image);
                         Glide.with(view)
                                 .load(s.merchantProdMedia.pictureUrl)
+                                .placeholder(R.drawable.ic_goods_detail_banner_dafault)
+                                .error(R.drawable.ic_goods_detail_banner_dafault)
                                 .centerCrop()
                                 .apply(RequestOptions.bitmapTransform(new RoundedCorners((int) (4 * view.getResources().getDisplayMetrics().density))))
                                 .into(view);

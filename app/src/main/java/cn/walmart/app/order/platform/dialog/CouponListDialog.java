@@ -73,12 +73,17 @@ public class CouponListDialog extends DialogFragment {
     private int height;
     private List<Fragment> fragments;
     List<WalmartCheckoutBean.CouponList> couponList;
+    //最佳优惠
+    List<String> bestCouponList = new ArrayList<>();
 
     public Map<String, Integer> couponsStatus;
-    private double actualPayAmount;
+    //优惠金额
+    private double discountAmount;
 
-    public CouponListDialog(Context context, SupportFragment fragment, List<WalmartCheckoutBean.CouponList> couponList) {
+    public CouponListDialog(Context context, SupportFragment fragment, List<WalmartCheckoutBean.CouponList> couponList, List<String> bestCouponList, double discountAmount) {
         this.couponList = couponList;
+        this.bestCouponList = bestCouponList;
+        this.discountAmount = discountAmount;
         couponsAvailable = new ArrayList<>();
         couponsNoAvailable = new ArrayList<>();
         couponsStatus = new HashMap<>();
@@ -204,7 +209,6 @@ public class CouponListDialog extends DialogFragment {
         if (couponList == null) {
             return;
         }
-        //actualPayAmount = allCoupon.getActualPayAmount();
         if (couponsAvailable.size() > 0) {
             couponsAvailable.clear();
         }
@@ -236,6 +240,8 @@ public class CouponListDialog extends DialogFragment {
         for (int i = 0; i < titles.size(); i++) {
             CouponListFragment fragment = CouponListFragment.newInstance(i);
             fragment.setCouponListVOS(i == 0 ? couponsAvailable : couponsNoAvailable);
+            fragment.setBestCouponList(bestCouponList);
+            fragment.setDiscountAmount(discountAmount);
             fragments.add(fragment);
         }
         return fragments;
@@ -253,8 +259,8 @@ public class CouponListDialog extends DialogFragment {
         mTabLy.getTitleView(1).setText(String.format("不可用优惠券（%s张）", resultBean.getNoavailable().getNumber()+""));
     }
 
-    public double getActualPayAmount(){
-        return actualPayAmount;
+    public double getDiscountAmount(){
+        return discountAmount;
     }
 
     public interface OnKeyLister {
