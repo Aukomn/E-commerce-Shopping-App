@@ -300,6 +300,7 @@ public class PlatformHomeFragment extends BaseFragment {
     private boolean mShouldScroll;
     private int mToPostion;
     private List<ThreeColumnsTitle> mAllCateS = new ArrayList<>();
+    private String TAG = "PlatformHomeFragment";
 
     @SuppressLint("WrongConstant")
     @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
@@ -1481,13 +1482,14 @@ public class PlatformHomeFragment extends BaseFragment {
         if (releasePageBean.getModuleList().size() != 0) {
             lastCmsType = releasePageBean.getModuleList().get(releasePageBean.getModuleList().size() - 1).getTemplateCode();
             long id = releasePageBean.getModuleList().get(releasePageBean.getModuleList().size() - 1).getId();
+            int i = 0;
             for (ReleasePageBean.ModuleListBean module : releasePageBean.getModuleList()) {
                 if (!StringUtil.isEmpty(bgColor)) {
                     module.setPageBgColor(bgColor);
                 }
                 itemIds.add(module.getId());
                 final String widgets_type = module.getTemplateCode();
-                Log.v("accv2", "widgets_type==" + widgets_type);
+                Log.v("accv2", "widgets_type==5" + widgets_type);
                 //功能导航(金刚区)img-text-nav, 橱窗组件 showcase, 商品推荐组件 goods-recommend, 商品模块组件 goods,
                 // 商品分栏组件 tabs, 热区图组件 img-map, 优惠券组件 coupon
                 if ("img-text-nav".equals(widgets_type)) {// 功能导航
@@ -1511,6 +1513,13 @@ public class PlatformHomeFragment extends BaseFragment {
                         platformPageMultiItem.setIsLastWidgets(false);
                     }
                     multiItems.add(platformPageMultiItem);
+                    if(!StringUtil.isEmpty(module.getDisplayTitle())){
+                        if("新人尝鲜价".equals(module.getDisplayTitle()) && "新人尝鲜价".contains(module.getDisplayTitle())){
+                            //新人尝鲜价
+                            multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY,module));
+                            Log.d(TAG,"新人尝鲜价");
+                        }
+                    }
                 } else if ("img-map".equals(widgets_type)) {//热区图组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
                 } else if ("showcase".equals(widgets_type)) {//橱窗组件
@@ -1520,7 +1529,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 } else if ("coupon".equals(widgets_type)) {//优惠券组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_COUPON, module));
                 }
-
+                i++;
                 /*else if ("slider".equals(widgets_type)) { // banner
                     if (module.getTemplateVariable().getPictureList() != null
                             && module.getTemplateVariable().getPictureList().size() != 0
@@ -1639,7 +1648,8 @@ public class PlatformHomeFragment extends BaseFragment {
             if (lastCmsTypeNum == CmsHomeAdapter.ITEM_GOODS_R1C3 || lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS
                     || lastCmsTypeNum == CmsHomeAdapter.RECTANGLE_SHOP || lastCmsTypeNum == CmsHomeAdapter.SHOP_LIST
                     || lastCmsTypeNum == CmsHomeAdapter.SINGLE_LARGE || lastCmsTypeNum == CmsHomeAdapter.SINGLE_SMALL
-                    || lastCmsTypeNum == CmsHomeAdapter.ITEM_GOODS_R1C2 || lastCmsTypeNum == CmsHomeAdapter.LIAN_SHENG_GROUP_PAGING) {
+                    || lastCmsTypeNum == CmsHomeAdapter.ITEM_GOODS_R1C2 || lastCmsTypeNum == CmsHomeAdapter.LIAN_SHENG_GROUP_PAGING
+                    || lastCmsTypeNum == CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY) {
 
             } else {
                 //当不是这些分页在最后一页，显示没有更多了。。

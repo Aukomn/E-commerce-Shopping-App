@@ -117,7 +117,7 @@ public class HomeShopDetailsWidgetFragment extends BaseFragment {
                     module.setPageBgColor(bgColor);
                 }
                 final String widgets_type = module.getTemplateCode();
-                Log.v("accv2", "widgets_type==" + widgets_type);
+                Log.v("accv2", "widgets_type==1" + widgets_type);
                 if ("slider".equals(widgets_type)) { // banner
                     if (module.getTemplateVariable().getPictureList() != null
                             && module.getTemplateVariable().getPictureList().size() != 0
