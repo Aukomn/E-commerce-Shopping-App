@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/color_F3F5F6"
     android:orientation="vertical">
 
@@ -86,8 +87,10 @@
                 android:layout_toStartOf="@id/btn_all"
                 android:overScrollMode="never"
                 android:scrollbars="none"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 tools:ignore="RtlSymmetry"
-                tools:itemCount="1"
+                tools:itemCount="10"
                 tools:listitem="@layout/item_primary_category" />
 
             <View
@@ -112,6 +115,7 @@
             android:layout_height="match_parent"
             android:background="@drawable/shape_bg_f3f5f6_top_left_12"
             android:overScrollMode="never"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:itemCount="10"
             tools:listitem="@layout/item_secondary_category" />
 
@@ -262,6 +266,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:overScrollMode="never"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+
                             tools:itemCount="2"
                             tools:listitem="@layout/item_category_product" />
 

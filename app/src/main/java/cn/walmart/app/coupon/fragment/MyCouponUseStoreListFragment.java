@@ -3,9 +3,11 @@ package cn.walmart.app.coupon.fragment;
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 
 import com.blankj.utilcode.util.GsonUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -16,6 +18,7 @@ import java.util.Map;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -36,6 +39,10 @@ import me.yokeyword.fragmentation.SupportFragment;
 
 public class MyCouponUseStoreListFragment extends BaseFragment {
 
+    @BindView(R.id.iv_goback)
+    ImageView ivGoback;
+
+
     private MyCouponItemBean.DataDTO item;
     public static MyCouponUseStoreListFragment getInstance(String data) {
         MyCouponUseStoreListFragment fragment = new MyCouponUseStoreListFragment();
@@ -45,11 +52,21 @@ public class MyCouponUseStoreListFragment extends BaseFragment {
         return fragment;
     }
 
-    @BindView(R.id.rv_coupons_list)
+    @BindView(R.id.rv_coupons_use_store_list)
     RecyclerView rv_coupons_list;
 
 
     MyCouponUseStoreListAdapter adapter;
+
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_title_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_white)
+                .init();
+    }
 
     @Override
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
@@ -60,9 +77,8 @@ public class MyCouponUseStoreListFragment extends BaseFragment {
         adapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER));
 
         rv_coupons_list.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
-                .sizeResId(R.dimen.dp_6)
-                .colorResId(R.color.color_transparent)
-                .showFirstDivider()
+                .sizeResId(R.dimen.dp_1_half)
+                .colorResId(R.color.color_e3e5e6)
                 .showLastDivider()
                 .build());
         rv_coupons_list.setAdapter(adapter);
@@ -70,9 +86,19 @@ public class MyCouponUseStoreListFragment extends BaseFragment {
 
 
 
+    @OnClick(R.id.iv_goback)
+    public void onViewClicked(View view) {
+        switch (view.getId()) {
+            case R.id.iv_goback:
+                pop();
+                break;
+        }
+    }
+
+
     @Override
     protected int getLayoutId() {
-        return R.layout.my_coupon_list;
+        return R.layout.my_coupon_use_store_list;
     }
 
 
