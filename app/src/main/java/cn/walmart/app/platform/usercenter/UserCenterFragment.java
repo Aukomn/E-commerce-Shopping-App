@@ -429,6 +429,7 @@ public class UserCenterFragment extends BaseFragment {
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
+        ImmersionBar.with(this).titleBar(R.id.top_layout).init();
         EventBus.getDefault().register(this);
         mTvMoneyCard.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -2235,11 +2236,14 @@ public class UserCenterFragment extends BaseFragment {
 
         @Override
         protected void convert(@NonNull BaseViewHolder helper, MoneyCardItemBean item) {
-            boolean isShow = false;
             if (item.getTag() != null && !item.getTag().isEmpty()) {
-                isShow = true;
+                helper.setVisible(R.id.ivTag, true);
+                helper.setText(R.id.tvTag, item.getTag());
+            }else {
+                helper.setGone(R.id.ivTag,false);
+                helper.setText(R.id.tvTag, "");
             }
-            helper.setVisible(R.id.ivTag, isShow);
+
             helper.setText(R.id.tv_coupon_value, item.getFaceValue());
             helper.setText(R.id.tv_coupon_notice, "满" + item.getUseLimit() + "元可用");
             helper.addOnClickListener(R.id.ll_coupon_item);
