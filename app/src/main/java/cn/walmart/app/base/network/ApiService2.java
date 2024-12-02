@@ -2825,6 +2825,16 @@ public interface ApiService2 {
             @Body Map<String, String> options
     );
 
+    /**
+     * 省钱卡
+     * @param options
+     * @return
+     */
+    @POST("frontier-trade-web/frontapi/checkout/initorder/post")
+    Observable<HttpResponse<String>> initorderMoneyCard(
+            @Body Map<String, Object> options
+    );
+
     @POST("frontier-trade-web/frontapi/checkout/initorder/post")
     Observable<HttpResponse<WalmartCheckoutBean>> initorder(
             @Body Map<String, Object> options
