@@ -99,6 +99,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             setProductImageTag(holder, scripts, R.id.iv_tag_left, 1);
             setProductImageTag(holder, scripts, R.id.iv_tag_right, 2);
         }
+
+        holder.setGone(R.id.iv_multi_choice, item.spuFlag);
     }
 
     private void setProductImageTag(BaseViewHolder holder,
@@ -210,6 +212,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         } else {
             holder.setGone(R.id.iv_label_price, false);
         }
+
 
         // 售价和售卖单元
         TextView tvPrice = holder.getView(R.id.tv_price);
