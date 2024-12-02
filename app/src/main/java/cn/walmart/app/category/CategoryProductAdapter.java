@@ -127,7 +127,6 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         } else {
             new ImageTextHelper(textView).insertNetworkImage(tag.scriptIconUrl, name);
-//            new NetworkImageSpanLoader(mContext).loadImageSpan(tag.scriptIconUrl, textView, name, null);
         }
     }
 
@@ -215,10 +214,6 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         // 售价和售卖单元
         TextView tvPrice = holder.getView(R.id.tv_price);
         setPrice(tvPrice, item.unit, item.marketPrice, item.salePriceWithTax, item.hermesPrice);
-
-//        // 划线价
-//        TextView tvCrossedPrice = holder.getView(R.id.tv_crossed_price);
-//        setCrossedPrice(tvCrossedPrice, item.hermesPrice);
     }
 
     /**
