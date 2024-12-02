@@ -453,10 +453,12 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                     showToast("没有适用门店");
                     break;
                 }
-                ((SupportFragment) getParentFragment()).start(MyCouponUseStoreListFragment.getInstance(GsonUtils.toJson(item.getStoreList())));
-
+                startCouponStoreListFragment();
                 break;
-
         }
+    }
+
+    private void startCouponStoreListFragment() {
+        start(MyCouponUseStoreListFragment.getInstance(GsonUtils.toJson(item)));
     }
 }

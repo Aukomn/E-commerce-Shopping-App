@@ -31,6 +31,7 @@ import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import butterknife.BindView;
@@ -101,7 +102,7 @@ public class MyCouponListFragment extends BaseFragment {
             }
         });
         couponsItemAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
-            MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO)baseQuickAdapter.getData().get(i);
+            MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
             ((SupportFragment) getParentFragment()).start(MyCouponDetail2Fragment.getInstance(GsonUtils.toJson(canUseCouponList), couponType));
         });
         couponsItemAdapter.setOnLoadMoreListener(() -> {
@@ -155,6 +156,7 @@ public class MyCouponListFragment extends BaseFragment {
 
     private void setPageData(MyCouponItemBean resultBean, boolean isLoadMore) {
         mRefreshLy.finishRefresh();
+
         if (mCurPageNum == 1) {
             couponsItemAdapter.setNewData(resultBean.getData());
         } else {

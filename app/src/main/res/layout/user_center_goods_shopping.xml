@@ -12,12 +12,9 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:overScrollMode="never"
-        android:paddingTop="@dimen/dp_8"
-        android:paddingBottom="@dimen/dp_8"
-        android:paddingLeft="@dimen/dp_8"
-        android:paddingRight="@dimen/dp_8"
+        android:nestedScrollingEnabled="false"
         app:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
-        tools:listitem="@layout/fragment_new_home_goods_two_columns_item2" />
+        tools:listitem="@layout/fragment_new_home_goods_two_columns_item3" />
 
 
 </LinearLayout>

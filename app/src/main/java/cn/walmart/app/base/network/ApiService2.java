@@ -2961,6 +2961,12 @@ public interface ApiService2 {
     Observable<BaseReq<List<UnreadMsg>>> getUnreadMsgList(@QueryName int status, @QueryName int reType);
 
     /**
+     * 获取消息未读总数量
+     */
+    @GET("/social-web/frontapi/mynewscenter/msg/summary/get?status=0&reType=0")
+    Observable<BaseReq<UnreadMsg>> getUnreadMsg();
+
+    /**
      * 获取消息列表
      */
     @GET("/social-web/frontapi/mynewscenter/msg/info/list")
