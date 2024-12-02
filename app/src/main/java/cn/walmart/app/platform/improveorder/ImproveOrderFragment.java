@@ -43,6 +43,7 @@ import cn.walmart.app.platform.search.widget.FilterView;
 public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {
 
     private static final String EXTRA_TYPE = "EXTRA_TYPE";//11运费推荐，8满减+优惠
+    private static final String EXTRA_STORE_ID = "EXTRA_STORE_ID";
     private static final String EXTRA_TAG_NAME = "EXTRA_TAG_NAME";
     private static final String EXTRA_TAG_DESC = "EXTRA_TAG_DESC";
     private static final String EXTRA_STORE_LIST = "EXTRA_STORE_LIST";//11必传
@@ -58,6 +59,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
         // 运费凑单
         bundle.putString(EXTRA_TYPE, "11");
+        bundle.putString(EXTRA_STORE_ID, "2410160000000308");
         bundle.putString(EXTRA_STORE_LIST, "");
         bundle.putString(EXTRA_TAG_NAME, "运费");
         bundle.putString(EXTRA_TAG_DESC, "满99元免运费");
@@ -86,10 +88,17 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     /**
      * 运费凑单
      */
-    public static ImproveOrderFragment newInstanceDeliverFee(String deliverName, String deliverDesc, String firstCateIds, String thirdCateIds) {
+    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, String deliverName, String deliverDesc, int[] cateIds) {
+        String firstCateIds = "";
+        String thirdCateIds = "";
+        if (cateIds != null || cateIds.length == 3) {
+            firstCateIds = cateIds[0] + "";
+            thirdCateIds = cateIds[2] + "";
+        }
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "11");
+        bundle.putString(EXTRA_STORE_ID, storeId);
         bundle.putString(EXTRA_TAG_NAME, deliverName);
         bundle.putString(EXTRA_TAG_DESC, deliverDesc);
         bundle.putString(EXTRA_STORE_LIST, "");
@@ -148,13 +157,16 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
     private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
     private Long addItemId;
-    private String improveType;
-    private String promotionType;
     private String tagName;
     private String tagDesc;
+    private String improveType;
+    private String promotionId;
+    private String promotionType;
+    private String storeId;
 
     @Override
-    public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
+    public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle
+                                 savedInstanceState) {
         super.onCreate(savedInstanceState);
         improveType = getArguments().getString(EXTRA_TYPE);
         tagName = getArguments().getString(EXTRA_TAG_NAME);
@@ -166,15 +178,16 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 String frontCate2Ids = getArguments().getString(EXTRA_SECOND_FRONT_CATE_IDS);
                 String frontCate3Ids = getArguments().getString(EXTRA_THIRD_FRONT_CATE_IDS);
                 params.setSearchRequestType(11);
+                storeId = getArguments().getString(EXTRA_STORE_ID);
                 params.setStoreList(storeList);
                 params.setFirstFrontCateIds(frontCate1Ids);
                 params.setSecondFrontCateIds(frontCate2Ids);
                 params.setThirdFrontCateIds(frontCate3Ids);
                 break;
             case "8":
-                String promotionId = getArguments().getString(EXTRA_PROMOTION_ID);
-                promotionType = getArguments().getString(EXTRA_PROMOTION_TYPE);
                 params.setSearchRequestType(8);
+                promotionId = getArguments().getString(EXTRA_PROMOTION_ID);
+                promotionType = getArguments().getString(EXTRA_PROMOTION_TYPE);
                 params.setPromotionId(promotionId);
                 params.setPromotionType(promotionType);
                 break;
@@ -309,6 +322,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         resetAndGetImproveData();
         searchViewModel.getFilter(this);
         detailsViewModel.getCartCount(this);
+        if (improveType.equals("8")) {
+            improveViewModel.getImproveEntity(this, promotionId, promotionType, false);
+        } else if (improveType.equals("11")) {
+            improveViewModel.getImproveEntityDeliverFee(this, storeId, false);
+        }
     }
 
     @OnClick({R.id.btn_back, R.id.improve_detail_icon, R.id.goto_cart_layout, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})

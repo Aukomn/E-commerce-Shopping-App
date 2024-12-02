@@ -185,6 +185,7 @@ import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
 import cn.walmart.app.platform.home.bean.StoreModuleDataBean;
+import cn.walmart.app.platform.improveorder.ImproveEntity;
 import cn.walmart.app.platform.membercode.bean.MemberBannerBean;
 import cn.walmart.app.platform.membercode.bean.NeedRealNameBean;
 import cn.walmart.app.platform.membercode.bean.QrCodeBean;
@@ -2566,9 +2567,11 @@ public interface ApiService2 {
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/evaluateTags")
     Observable<ShopBiaoQianDataBean> getShopevaluateTags(@Body Map<String, Object> options);
+
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/add")
     Observable<ResultCode> getcommentadd(@Body Map<String, Object> options);
+
     //获取物流和店铺标签-字典
     @POST("social-web/public/config/listMultiCode")
     Observable<ResultCode> getShoplistMultiCode(@Body Map<String, Object> options);
@@ -2738,6 +2741,17 @@ public interface ApiService2 {
     @GET("search/frontapi/search/filterCriteria")
     Observable<BaseReq<FilterEntity>> getFilterList();
 
+    /**
+     * 查询促销凑单信息
+     */
+    @GET("/frontier-trade-web/frontapi/landing/hermes/subtotal/get")
+    Observable<BaseReq<ImproveEntity>> getImprovePromotionInfo(@QueryMap Map<String, Object> params);
+
+    /**
+     * 查询运费凑单信息
+     */
+    @GET("/frontier-trade-web/frontapi/landing/freight/subtotal/get")
+    Observable<BaseReq<ImproveEntity>> getImproveDeliverInfo(@QueryMap Map<String, Object> params);
 
     /**
      * 搜索商品
