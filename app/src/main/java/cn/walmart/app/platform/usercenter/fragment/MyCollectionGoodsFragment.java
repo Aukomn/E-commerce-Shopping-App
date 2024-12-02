@@ -31,7 +31,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.platform.goods.bean.SaleStatus;
 import cn.walmart.app.platform.usercenter.bean.CollectionGoodBean;
@@ -90,7 +90,7 @@ public class MyCollectionGoodsFragment extends BaseFragment {
             //进入商品详情页
             if (goodsItemAdapter.getItem(i) != null) {
 //                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(goodsItemAdapter.getItem(i).getMpId())));
-                GoodsDetailActivity.startActivity(getContext(), String.valueOf(goodsItemAdapter.getItem(i).getMpId()));
+                GoodsDetailFragment.startFragment(this, String.valueOf(goodsItemAdapter.getItem(i).getMpId()));
             }
         });
         goodsItemAdapter.setOnLoadMoreListener(new BaseQuickAdapter.RequestLoadMoreListener() {

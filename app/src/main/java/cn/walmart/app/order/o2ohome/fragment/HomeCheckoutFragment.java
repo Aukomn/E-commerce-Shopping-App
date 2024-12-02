@@ -171,6 +171,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -445,6 +446,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
 
     //传过来的备注信息
     String reMake;
+    //最佳优惠
+    List<String> bestCouponList = new ArrayList<>();
+    boolean isBestCoupon;
 
     public static HomeCheckoutFragment newInstance(ArrayList<MpListBean> mpListInfo, String userAddressId) {
         Bundle bundle = new Bundle();
@@ -1180,9 +1184,32 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             }
             WalmartCheckoutBean.UserCoupon userCoupon = walmartCheckoutBean.getUserCoupon();
             if(userCoupon != null){
+                couponList = walmartCheckoutBean.getUserCoupon().getCouponList();
+                if(bestCouponList.size() == 0){//说明第一次请求，couponList是最佳选择
+                    if(couponList != null && couponList.size() > 0){
+                        for(WalmartCheckoutBean.CouponList couponItem : couponList){
+                            if(couponItem.getChecked() == 1){
+                                bestCouponList.add(couponItem.getId());
+                            }
+                        }
+                    }
+                    isBestCoupon = bestCouponList.size() > 0;
+                } else {
+                    //当前选择的优惠组合
+                    List<String> currentCouponList = new ArrayList<>();
+                    for(WalmartCheckoutBean.CouponList couponItem : couponList){
+                        if(couponItem.getChecked() == 1){
+                            currentCouponList.add(couponItem.getId());
+                        }
+                    }
+                    // 排序然后比较是否还是最佳优惠
+                    Collections.sort(currentCouponList);
+                    Collections.sort(bestCouponList);
+                    isBestCoupon = bestCouponList.equals(currentCouponList);
+                }
                 discountAmount = userCoupon.getDiscountAmount();
                 //优惠券：
-                couponLayout.setData(discountAmount);
+                couponLayout.setData(discountAmount, isBestCoupon);
             }
             llContainer.setVisibility(View.VISIBLE);
             emptyView.setVisibility(View.GONE);
@@ -1225,6 +1252,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         splitOrderInformation.hasNotSupportReturnPolicy = checkoutItem.getHasNotSupportReturnPolicy();
                         splitOrderInformation.orderWeight = checkoutItem.getOrderWeight();
                         splitOrderInformation.num = checkoutItem.getNum();
+                        splitOrderInformation.isSplit = true;
                         mpListSplitOrder.add(splitOrderInformation);
                     }
                     walmartCheckoutBean.setMpListSplitOrder(mpListSplitOrder);
@@ -1245,6 +1273,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                                     splitOrderInformation.hasNotSupportReturnPolicy = checkoutItem.getHasNotSupportReturnPolicy();
                                     splitOrderInformation.orderWeight = checkoutItem.getOrderWeight();
                                     splitOrderInformation.num = checkoutItem.getNum();
+                                    splitOrderInformation.isSplit = true;
                                     mpListSplitOrder.add(splitOrderInformation);
                                 }
                                 checkoutItem.setMpListSplitOrder(mpListSplitOrder);
@@ -2473,10 +2502,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     private double discountAmount;
     private List<WalmartCheckoutBean.CouponList> couponList;
     public void showCouponsListPopup() {
-        if (walmartCheckoutBean != null) {
-            couponList = walmartCheckoutBean.getUserCoupon().getCouponList();
-        }
-        couponListDialog = new CouponListDialog(getContext(), this, couponList);
+        couponListDialog = new CouponListDialog(getContext(), this, couponList, bestCouponList, discountAmount);
         couponListDialog.setOnKeyLister(new CouponListDialog.OnKeyLister() {
             @Override
             public void onCallBack(List<String> couponId) {

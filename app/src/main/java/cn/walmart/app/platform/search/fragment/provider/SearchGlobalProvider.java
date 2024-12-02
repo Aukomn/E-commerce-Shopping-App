@@ -46,10 +46,9 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.platform.search.adapter.CouponViewAdapter;
@@ -418,7 +417,7 @@ public class SearchGlobalProvider extends BaseItemProvider<SearchMultiItem, Base
                         .setText(R.id.tv_share_new, "分享赚" + PriceUtils.zHuan2(item.getPlist().getCommissionAmount())+"元")*/
                         .setOnClickListener(R.id.rl_top_view, v -> {
 //                            mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
-                            GoodsDetailActivity.startActivity(mContext, String.valueOf(item.getMpId()));
+                            GoodsDetailFragment.startFragment(mFragment, String.valueOf(item.getMpId()));
                         }).setOnClickListener(R.id.add, v -> {
 
 

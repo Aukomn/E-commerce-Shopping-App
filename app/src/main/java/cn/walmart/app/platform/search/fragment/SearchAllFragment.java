@@ -6,6 +6,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -51,7 +52,7 @@ import cn.walmart.app.category.FieldType;
 import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.category.SortType;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.login.AccountHelper;
@@ -117,6 +118,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     CheckBox cb_price;
     @BindView(R.id.sort_screen)
     TextView sort_screen;
+    @BindView(R.id.sort_screen_drawable)
+    ImageView sort_screen_drawable;
     @BindView(R.id.filterView)
     FilterView filterView;
 
@@ -286,7 +289,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 break;
             case R.id.ll_price:
                 //价格
-                filterView.showPriceView((type, low, high) -> {
+                filterView.showPriceView(params.getSortBy(),(type, low, high) -> {
                     cb_price.setSelected(false);
                     if (low != 0 || high != 0) {
                         params.setPriceRange(low + "," + high);
@@ -332,13 +335,20 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     }
 
     private void refreshTabStatus() {
-        switch (params.getDeliveryCode()) {
-            case 1:
-                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                break;
-            default:
-                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+        if (params.getDeliveryCode() == 1) {
+            tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+        } else {
+            tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
         }
+
+        if (params.getDeliveryCode() == 0) {
+            sort_screen.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+            sort_screen_drawable.setImageResource(R.drawable.icon_filter_unchecked_icon);
+        } else {
+            sort_screen.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+            sort_screen_drawable.setImageResource(R.drawable.icon_filter_checked_icon);
+        }
+
         if (params.getField() == null) {
             tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
             tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
@@ -422,7 +432,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             if (entity == null || entity.mpId == null) {
                 return;
             }
-            GoodsDetailActivity.startActivity(getContext(), String.valueOf(entity.mpId));
+            GoodsDetailFragment.startFragment(this, String.valueOf(entity.mpId));
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
             addItemId = item.mpId;
@@ -915,7 +925,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
         // TODO: 2021/6/27
 //        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+        GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
     }
 
     /**
@@ -946,12 +956,12 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                                 break;
                             default:
 //                                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                                GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+                                GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
                                 break;
                         }
                     } else {
 //                        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+                        GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
                     }
                 }
             }

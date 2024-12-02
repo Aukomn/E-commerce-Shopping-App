@@ -368,8 +368,6 @@
             android:id="@+id/ly_remarks"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
-            
-            
             android:gravity="center_vertical"
             android:orientation="horizontal">
 

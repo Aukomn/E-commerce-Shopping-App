@@ -25,12 +25,14 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.coupon.adapters.CouponListAdapter;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
+import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import butterknife.BindView;
@@ -97,12 +99,14 @@ public class MyCouponListFragment extends BaseFragment {
         couponsItemAdapter.setEnableLoadMore(false);
         couponsItemAdapter.setOnItemChildClickListener((baseQuickAdapter, view, i) -> {
             if (view.getId() == R.id.tv_shiyong || view.getId() == R.id.tv_shiyong2) {
-                showToast("跳转到优惠券凑单页");
+//                showToast("跳转到优惠券凑单页");
+                MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
+                ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(canUseCouponList.getHermesId() + "", canUseCouponList.getSubType() + "", "满减", "满" + canUseCouponList.getUseLimit() + "可用"));
             }
         });
         couponsItemAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
-            MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO)baseQuickAdapter.getData().get(i);
-            ((SupportFragment) getParentFragment()).start(MyCouponDetail2Fragment.getInstance(GsonUtils.toJson(canUseCouponList), couponType));
+            MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
+            ((SupportFragment) getParentFragment()).start(MyCouponDetail2Fragment.getInstance(canUseCouponList.getId(), canUseCouponList.getCouponId(), couponType));
         });
         couponsItemAdapter.setOnLoadMoreListener(() -> {
             getCouponListByType(false, true);
@@ -148,13 +152,13 @@ public class MyCouponListFragment extends BaseFragment {
                     hideLoading();
                     setPageData((MyCouponItemBean) result, isLoadMore);
                 }, throwable -> {
-                    Log.e("dddd", "eeeee");
                     hideLoading();
                 });
     }
 
     private void setPageData(MyCouponItemBean resultBean, boolean isLoadMore) {
         mRefreshLy.finishRefresh();
+
         if (mCurPageNum == 1) {
             couponsItemAdapter.setNewData(resultBean.getData());
         } else {

@@ -10,20 +10,15 @@ import org.json.JSONObject;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.category.CategoryFragment;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.coupon.fragment.GetCouponFragment;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.login.fragment.LoginFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.bean.ActivityLinkBean;
-import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.search.fragment.SearchAllFragment;
-import cn.walmart.app.seckill.fragment.SeckillFragment;
 import timber.log.Timber;
 
 public class LinkJumpHelper {
@@ -64,7 +59,7 @@ public class LinkJumpHelper {
                         String goodsId = jCommondity.getString("mpId");
                         if (!TextUtils.isEmpty(goodsId)) {
 //                            mFragment.start(GoodsDetailFragment.newInstance(goodsId));
-                            GoodsDetailActivity.startActivity(mFragment.getContext(), goodsId);
+                            GoodsDetailFragment.startFragment(mFragment, goodsId);
                         }
                     }
                 }

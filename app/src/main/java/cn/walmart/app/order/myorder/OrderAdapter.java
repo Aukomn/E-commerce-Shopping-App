@@ -21,8 +21,12 @@ import com.blankj.utilcode.util.SizeUtils;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+
+import org.greenrobot.eventbus.EventBus;
+
 import cn.walmart.app.R;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
+import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.order.myorder.bean.OrderListEntity;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.utils.DateUtil;
@@ -46,14 +50,32 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         tv_order_state.setText(item.orderStatusStr);
         TimerWidget tw_active_timer=holder.getView(R.id.tw_active_timer);
         TextView btn_LookFP=holder.getView(R.id.btn_LookFP);
+        TextView tv_OrderTime=holder.getView(R.id.tv_OrderTime);
+
 
         if(item.orderStatus==1010){
-            Log.d("====EndTimeStr=","=="+item.countDownEndTimeStr);
             String endTime = item.countDownEndTimeStr+"";
             if (!TextUtils.isEmpty(endTime)) {
                 long longEndTime = DateUtil.timestampFromTime(endTime, DateUtil.DateFormatYMdHms);
+                Log.d("====EndTimeStr=","=="+longEndTime);
+                if(longEndTime - System.currentTimeMillis()<=0){
+                    tw_active_timer.setVisibility(View.GONE);
+
+                }else {
+                    tw_active_timer.setVisibility(View.VISIBLE);
+
+                }
+
                 tw_active_timer.start(longEndTime - System.currentTimeMillis());
-                tw_active_timer.setVisibility(View.VISIBLE);
+
+                tw_active_timer.setOnCountdownEndListener(new TimerWidget.OnCountdownEndListener() {
+                    @Override
+                    public void onEnd(TimerWidget cv) {
+                        tw_active_timer.setVisibility(View.GONE);
+                        Log.d("====EndTimeStr=","=="+longEndTime);
+                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, item.orderCode));
+                    }
+                });
 
             }
         }else {
@@ -103,6 +125,9 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                         .load(item.allItems.get(position).productPicPath)
                         .apply(GlideUtils.circleCrop(8))
                         .into(imageView);
+                if(item.orderSource==19){
+                    imageView.setImageResource(R.mipmap.shengqianka_image);
+                }
                 imageView.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
@@ -276,9 +301,23 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 
         if(item.operations.canPay.display){
             holder.getView(R.id.btn_go_pay).setVisibility(View.VISIBLE);
-
         }else {
             holder.getView(R.id.btn_go_pay).setVisibility(View.GONE);
+        }
+        if(item.orderSource==19){
+            tv_OrderTime.setText(item.orderCreateTimeStr);
+            tv_OrderTime.setVisibility(View.VISIBLE);
+            deliveryLabel.setVisibility(View.INVISIBLE);
+            holder.getView(R.id.tv_order_time).setVisibility(View.GONE);
+            if(item.orderStatus==1010){
+                holder.getView(R.id.btn_go_pay).setVisibility(View.VISIBLE);
+            }
+
+        }else {
+            tv_OrderTime.setVisibility(View.GONE);
+            deliveryLabel.setVisibility(View.VISIBLE);
+            holder.getView(R.id.tv_order_time).setVisibility(View.VISIBLE);
+
         }
         if(item.operations.canCancel.display){
             holder.getView(R.id.btn_cancel).setVisibility(View.VISIBLE);
@@ -324,8 +363,10 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }
 
         if(item.orderStatus==1999){
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
             holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
             holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+            holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
             if(item.operations.canReorderInvoice.display){
                 holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.VISIBLE);
             }else {

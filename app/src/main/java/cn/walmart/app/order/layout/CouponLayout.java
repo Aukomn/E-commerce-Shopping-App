@@ -2,9 +2,11 @@ package cn.walmart.app.order.layout;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.graphics.Color;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -27,7 +29,7 @@ import java.util.List;
 public class CouponLayout extends LinearLayout {
     private TextView tvChoiceCoupons;
     private TextView tvCouponsPrice;
-    private LinearLayout llChoiceCoupons;
+    private RelativeLayout llChoiceCoupons;
     /**
      * true 表示选择了优惠券 false表示未选择
      */
@@ -65,11 +67,15 @@ public class CouponLayout extends LinearLayout {
      * 设置数据
      */
     @SuppressLint("SetTextI18n")
-    public void setData(double discountAmount) {
+    public void setData(double discountAmount, boolean isBestCoupon) {
         if (discountAmount <= 0) {
-            return;
+            tvCouponsPrice.setText("暂无可用");
+            tvCouponsPrice.setTextColor(Color.parseColor("#999999"));
+        } else {
+            tvCouponsPrice.setText("-￥" + discountAmount);
+            tvCouponsPrice.setTextColor(Color.parseColor("#FF4050"));
         }
-        tvCouponsPrice.setText("-￥" + discountAmount);
+        tvChoiceCoupons.setVisibility(isBestCoupon ? VISIBLE : GONE);
 
         /*if (!isSelectCoupon) {
             //未选择

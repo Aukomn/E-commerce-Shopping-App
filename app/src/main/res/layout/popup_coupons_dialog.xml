@@ -18,6 +18,7 @@
             android:layout_height="match_parent"
             android:text="使用说明"
             android:gravity="center_vertical"
+            android:visibility="gone"
             android:layout_marginLeft="@dimen/dp_10"
             android:textColor="#ff666666"
             android:textSize="13sp" />

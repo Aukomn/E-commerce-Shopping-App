@@ -8,10 +8,8 @@ import android.content.ContentResolver;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
@@ -21,22 +19,17 @@ import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
-import android.text.style.ImageSpan;
 import android.util.Log;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -51,14 +44,12 @@ import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import com.chad.library.adapter.base.BaseViewHolder;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
-import com.sobot.chat.utils.StringUtils;
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
@@ -78,12 +69,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
+import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -112,13 +103,13 @@ import cn.walmart.app.platform.about.dialog.ServiceDialog;
 import cn.walmart.app.platform.about.fragment.AboutFragment;
 import cn.walmart.app.platform.about.fragment.PersonalInfoFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.platform.usercenter.adapters.RecommendationItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserCeneterServiceNavItemAdapter;
+import cn.walmart.app.platform.usercenter.adapters.UserMoneyCardListAdapter;
 import cn.walmart.app.platform.usercenter.bean.BuyCouponBean;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
@@ -137,7 +128,6 @@ import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
 import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.BaseUserCenterShoppingRecyclerView;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DialogUtil;
@@ -150,11 +140,8 @@ import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetJumpHelper;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.CenteredImageSpan;
-import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
-import cn.walmart.app.widget.recyclerView.itemdecoration.StaggeredGridSpacingItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-import cn.walmart.app.widget.refresh.HomeRefreshHeader;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -258,7 +245,7 @@ public class UserCenterFragment extends BaseFragment {
 
     private String partnerId;
 
-    private CouponListAdapter couponListAdapter;
+    private UserMoneyCardListAdapter couponListAdapter;
     private BaseQuickAdapter<CategoryProductEntity, BaseViewHolderExt> mGoodsAdapter;
     private String TAG = "UserCenterFragment";
     private BaseFragment mFragment;
@@ -269,7 +256,7 @@ public class UserCenterFragment extends BaseFragment {
             R.id.tv_check_orders, R.id.ly_pre_payment,
             R.id.ly_pre_distribution, R.id.ly_distribution, R.id.ly_consumed_order, R.id.ly_refund_after_sales
             , R.id.tv_login_or_register, R.id.coupon_ly, R.id.iv_avatar, R.id.ly_about, R.id.ly_card, R.id.ly_pre_service,
-            R.id.iv_message_a})
+            R.id.iv_message_a, R.id.ly_receive_address})
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_message:
@@ -315,6 +302,9 @@ public class UserCenterFragment extends BaseFragment {
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
                     ((SupportFragment) getParentFragment()).start(new MyCouponFragment());
                 });
+                break;
+            case R.id.ly_receive_address:
+                ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(true));
                 break;
             case R.id.ly_about:
                 startAbout();
@@ -369,13 +359,6 @@ public class UserCenterFragment extends BaseFragment {
         super.onSupportVisible();
         mFragment = this;
         if (!AccountHelper.getInstance().isLogin()) {
-//            isBirthday(false);
-//            setBuyCoupon(false);
-            /*ImmersionBar.with(this)
-                    .titleBarMarginTop(R.id.ly_title_bar)
-                    .autoDarkModeEnable(true)
-                    .statusBarColor(R.color.color_f5f5f5)
-                    .init();*/
             ImmersionBar.with(this).titleBar(R.id.top_layout).init();
             mLoginWithRegisterTV.setClickable(true);
         }
@@ -386,9 +369,6 @@ public class UserCenterFragment extends BaseFragment {
         //loadMemberCashCoupon();
         //未读消息
         getMsgCount();
-        //省钱卡信息
-        bindBuyCouponAction(null);
-        getMoneySaveCardInfo();
 
         if (AccountHelper.getInstance().isLogin()) {
             try {
@@ -412,9 +392,8 @@ public class UserCenterFragment extends BaseFragment {
             mAvatarIV.setImageResource(R.mipmap.default_avatar_icon);
             mLoginWithRegisterTV.setText(getResources().getString(R.string.str_login_register));
         }
-        mFragment = this;
-
-
+        //省钱卡信息
+        getMoneySaveCardInfo();
     }
 
     private String getMipmapToUri(int resId) {
@@ -429,6 +408,10 @@ public class UserCenterFragment extends BaseFragment {
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
+        ImmersionBar.with(this)
+                .statusBarColor(R.color.transparent)
+                .statusBarDarkFont(false)
+                .init();
         EventBus.getDefault().register(this);
         mTvMoneyCard.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -447,6 +430,9 @@ public class UserCenterFragment extends BaseFragment {
         getQrCodeConfig();
         getGoodsShoppingAction();
         initGoodsShoopingView(null);
+        //省钱卡信息
+        bindBuyCouponAction(null);
+        getMoneySaveCardInfo();
         //需要登录后再次调用的接口
         //needLoginRequest();
     }
@@ -1369,37 +1355,6 @@ public class UserCenterFragment extends BaseFragment {
                 });
     }
 
-//    public void isBirthday(boolean isBirthday){
-//        if(ly_birthday_bar == null || ly_title_bar == null){
-//            return;
-//        }
-//        if(isBirthday){
-//            ly_birthday_bar.setVisibility(View.VISIBLE);
-//            ly_title_bar.setVisibility(View.GONE);
-//            ImmersionBar.with(this).titleBar(R.id.ly_title_bar).init();
-//        } else {
-//            ly_title_bar.setVisibility(View.VISIBLE);
-//            ly_birthday_bar.setVisibility(View.GONE);
-//            /*ImmersionBar.with(this)
-//                .titleBarMarginTop(R.id.ly_title_bar)
-//                .autoDarkModeEnable(true)
-//                .statusBarColor(R.color.color_f5f5f5)
-//                .init();*/
-//            ImmersionBar.with(this).titleBar(R.id.ly_title_bar).init();
-//        }
-//
-//    }
-
-//    public void setBuyCoupon(boolean isBuyCoupon){
-//        if(ll_buy_coupon_item == null){
-//            return;
-//        }
-//        if(isBuyCoupon){
-//            ll_buy_coupon_item.setVisibility(View.VISIBLE);
-//        } else {
-//            ll_buy_coupon_item.setVisibility(View.GONE);
-//        }
-//    }
 
     String activityCode = "0";
 
@@ -2116,7 +2071,7 @@ public class UserCenterFragment extends BaseFragment {
      * 刷新省钱卡状态
      *
      */
-    void setMoneySaveCard(MoneySaveCardBean cardBean) {
+    private void setMoneySaveCard(MoneySaveCardBean cardBean) {
         ivRight.setVisibility(View.GONE);
         llCardDesc.setVisibility(View.VISIBLE);
         clCardNum.setVisibility(View.GONE);
@@ -2210,11 +2165,11 @@ public class UserCenterFragment extends BaseFragment {
             data.add(data3);
         }
         if (couponListAdapter == null){
-            couponListAdapter = new CouponListAdapter((ArrayList<MoneyCardItemBean>) data);
+            couponListAdapter = new UserMoneyCardListAdapter((ArrayList<MoneyCardItemBean>) data);
             couponListAdapter.setOnItemChildClickListener((adapter, view, position) -> {
                 switch (view.getId()) {
                     case R.id.ll_coupon_item:
-                        Toast.makeText(getContext(), "暂时未开放", Toast.LENGTH_SHORT).show();
+                        ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
                         break;
                 }
             });
@@ -2225,25 +2180,5 @@ public class UserCenterFragment extends BaseFragment {
         couponListAdapter.notifyDataSetChanged();
 
     }
-    /**
-     * 省钱卡优惠券列表适配器
-     */
-    class CouponListAdapter extends BaseQuickAdapter<MoneyCardItemBean, BaseViewHolder> {
-        public CouponListAdapter(@Nullable List<MoneyCardItemBean> data) {
-            super(R.layout.fragment_coupon_list_item, data);
-        }
 
-        @Override
-        protected void convert(@NonNull BaseViewHolder helper, MoneyCardItemBean item) {
-            boolean isShow = false;
-            if (item.getTag() != null && !item.getTag().isEmpty()) {
-                isShow = true;
-            }
-            helper.setVisible(R.id.ivTag, isShow);
-            helper.setText(R.id.tv_coupon_value, item.getFaceValue());
-            helper.setText(R.id.tv_coupon_notice, "满" + item.getUseLimit() + "元可用");
-            helper.addOnClickListener(R.id.ll_coupon_item);
-
-        }
-    }
 }

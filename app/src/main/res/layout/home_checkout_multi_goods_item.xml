@@ -10,41 +10,18 @@
     android:visibility="gone"
     tools:visibility="visible">
 
-    <!--订单多个商品item-->
-    <com.makeramen.roundedimageview.RoundedImageView
-        android:id="@+id/iv_multi_cover_1"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginRight="10dp"
-        android:scaleType="fitXY"
-        android:src="@mipmap/app_icon"
-        app:riv_corner_radius="5dp"
-        app:riv_oval="false" />
-
-    <com.makeramen.roundedimageview.RoundedImageView
-        android:id="@+id/iv_multi_cover_2"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:layout_alignTop="@id/iv_multi_cover_1"
-        android:layout_marginRight="10dp"
-        android:layout_toRightOf="@id/iv_multi_cover_1"
-        android:scaleType="fitXY"
-        android:src="@mipmap/app_icon"
-        app:riv_corner_radius="5dp"
-        app:riv_oval="false"/>
-
-    <com.makeramen.roundedimageview.RoundedImageView
-        android:id="@+id/iv_multi_cover_3"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:layout_alignTop="@id/iv_multi_cover_2"
-        android:layout_marginRight="10dp"
-        android:layout_toRightOf="@id/iv_multi_cover_2"
-        android:scaleType="fitXY"
-        android:src="@mipmap/app_icon"
-        app:riv_corner_radius="5dp"
-        app:riv_oval="false"/>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_multi_goods_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginRight="86dp"
+        android:background="@color/color_f7f7f7"
+        android:orientation="horizontal"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:itemCount="1"
+        tools:listitem="@layout/home_checkout_multi_goods_item_item" />
 
     <TextView
         android:id="@+id/tv_multi_count"

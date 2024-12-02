@@ -1,5 +1,7 @@
 package cn.walmart.app.order.o2ohome.adapter;
 
+import android.util.Log;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -9,6 +11,7 @@ import androidx.annotation.Nullable;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+import com.google.gson.Gson;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -32,13 +35,21 @@ public class ApplySaleListFinshAdapter extends BaseQuickAdapter<MyorderdetailOrd
               TextView tv_food_introduce= baseViewHolder.getView(R.id.tv_food_introduce);
               tv_food_introduce.setText(itemsDTO.productCname);
               TextView tv_price= baseViewHolder.getView(R.id.tv_price);
+              TextView tv_sale_all= baseViewHolder.getView(R.id.tv_sale_all);
               TextView tv_number= baseViewHolder.getView(R.id.tv_number);
               tv_price.setText(itemsDTO.getProductPriceSale());
-              if(itemsDTO.getSupportedReturnTypes()==null){
+              Log.v("--->SaleListFinsh","SaleListFinsh="+new Gson().toJson(itemsDTO));
+              if(itemsDTO.getSupportedReturnTypes().isEmpty()){
+                  tv_sale_all.setVisibility(View.VISIBLE);
                   tv_number.setText("×"+new BigDecimal(itemsDTO.getProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString());
               }else {
                   for(int index=0;index<itemsDTO.getSupportedReturnTypes().size();index++){
                       if(itemsDTO.getSupportedReturnTypes().get(index).getType().equals("2")){
+                          if(itemsDTO.getSupportedReturnTypes().get(index).getAvailableReturnProductItemNum().equals("0")){
+                              tv_sale_all.setVisibility(View.VISIBLE);
+                          }else {
+                              tv_sale_all.setVisibility(View.GONE);
+                          }
                           tv_number.setText("×"+new BigDecimal(itemsDTO.getSupportedReturnTypes().get(index).getReturnedReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString());
                       }
 

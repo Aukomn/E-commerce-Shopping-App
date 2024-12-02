@@ -27,7 +27,7 @@ import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.LoginResult;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.PushUtils;
+//import cn.walmart.app.utils.PushUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 
@@ -206,7 +206,7 @@ public class BindPhoneCodeFragment extends LoginBaseFragment implements View.OnC
     public void setJiguang(Context context) {
         // 保存极光推送
         // 设置推送声音和震动
-        PushUtils.setNoticeAndZD(context);
+//        PushUtils.setNoticeAndZD(context);
     }
 
     /**

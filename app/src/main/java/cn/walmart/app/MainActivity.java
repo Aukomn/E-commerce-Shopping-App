@@ -16,7 +16,7 @@ import com.tencent.bugly.crashreport.CrashReport;
 
 import org.greenrobot.eventbus.EventBus;
 
-import cn.jpush.android.api.JPushInterface;
+//import cn.jpush.android.api.JPushInterface;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
@@ -59,7 +59,7 @@ public class MainActivity extends BaseActivity {
 //        loadRootFragment(R.id.ly_container, new LauncherFragment());
         /*String registrationID = JPushInterface.getRegistrationID(this);
         Log.d("极光推送registrationID", registrationID);*/
-        JPushInterface.setBadgeNumber(this, 0);
+//        JPushInterface.setBadgeNumber(this, 0);
         // 只有在测试环境才打开bugly
         if (BuildConfig.DEBUG) {
             CrashReport.initCrashReport(this, "2fcd91acd3", true);

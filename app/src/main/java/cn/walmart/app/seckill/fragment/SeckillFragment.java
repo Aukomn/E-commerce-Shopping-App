@@ -49,7 +49,7 @@ import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
@@ -263,7 +263,7 @@ public class SeckillFragment extends BaseFragment implements OnRefreshListener, 
                 //进入详情页
                 if (bean != null) {
 //                    SeckillFragment.this.start(GoodsDetailFragment.newInstance(String.valueOf(bean.getMpId())));
-                    GoodsDetailActivity.startActivity(getContext(), String.valueOf(bean.getMpId()));
+                    GoodsDetailFragment.startFragment(SeckillFragment.this, String.valueOf(bean.getMpId()));
                 }
             }
         });

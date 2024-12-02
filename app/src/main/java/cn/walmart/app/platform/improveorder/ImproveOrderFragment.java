@@ -24,12 +24,11 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.category.CategoryProductAdapter;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.FieldType;
 import cn.walmart.app.category.FilterEntity;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.dialog.BottomDialog;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
@@ -39,11 +38,15 @@ import cn.walmart.app.platform.search.fragment.SearchAdapter;
 import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.helper.IGoodsCallback;
 import cn.walmart.app.platform.search.widget.FilterView;
+import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.utils.ToastUtil;
 
 public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {
 
     private static final String EXTRA_TYPE = "EXTRA_TYPE";//11运费推荐，8满减+优惠
-    private static final String EXTRA_TITLE = "EXTRA_TITLE";//11运费推荐，8满减+优惠
+    private static final String EXTRA_STORE_ID = "EXTRA_STORE_ID";
+    private static final String EXTRA_TAG_NAME = "EXTRA_TAG_NAME";
+    private static final String EXTRA_TAG_DESC = "EXTRA_TAG_DESC";
     private static final String EXTRA_STORE_LIST = "EXTRA_STORE_LIST";//11必传
     private static final String EXTRA_FIRST_FRONT_CATE_IDS = "EXTRA_FIRST_FRONT_CATE_IDS";//11必传
     private static final String EXTRA_SECOND_FRONT_CATE_IDS = "EXTRA_SECOND_FRONT_CATE_IDS";//11必传
@@ -57,7 +60,10 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
         // 运费凑单
 //        bundle.putString(EXTRA_TYPE, "11");
+//        bundle.putString(EXTRA_STORE_ID, "2410160000000308");
 //        bundle.putString(EXTRA_STORE_LIST, "");
+//        bundle.putString(EXTRA_TAG_NAME, "运费");
+//        bundle.putString(EXTRA_TAG_DESC, "满99元免运费");
 //        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
 //        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
 //        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
@@ -66,11 +72,15 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         bundle.putString(EXTRA_TYPE, "8");
         bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");
         bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
+        bundle.putString(EXTRA_TAG_NAME, "满减");
+        bundle.putString(EXTRA_TAG_DESC, "满99元减90元");
 
         // 券凑单
 //        bundle.putString(EXTRA_TYPE, "8");
 //        bundle.putString(EXTRA_PROMOTION_ID, "903002241128012");
 //        bundle.putString(EXTRA_PROMOTION_TYPE, "200"); //100 活动，200 商品券全场券
+//        bundle.putString(EXTRA_TAG_NAME, "优惠");
+//        bundle.putString(EXTRA_TAG_DESC, "满100元优惠20元");
 
         fragment.setArguments(bundle);
         return fragment;
@@ -79,11 +89,21 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     /**
      * 运费凑单
      */
-    public static ImproveOrderFragment newInstanceDeliverFee(String title, String firstCateIds, String thirdCateIds) {
+    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, String deliverName, String deliverDesc, int[] cateIds) {
+        String firstCateIds = "";
+        String thirdCateIds = "";
+        if (cateIds != null || cateIds.length == 3) {
+            firstCateIds = cateIds[0] + "";
+            thirdCateIds = cateIds[2] + "";
+        } else {
+            LogUtils.e("Alex", "cateIds参数有误");
+        }
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "11");
-        bundle.putString(EXTRA_TITLE, title);
+        bundle.putString(EXTRA_STORE_ID, storeId);
+        bundle.putString(EXTRA_TAG_NAME, deliverName);
+        bundle.putString(EXTRA_TAG_DESC, deliverDesc);
         bundle.putString(EXTRA_STORE_LIST, "");
         bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, firstCateIds);
         bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
@@ -95,13 +115,14 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     /**
      * promotionType: 100 活动，200 券
      */
-    public static ImproveOrderFragment newInstancePromotion(String title, String promotionId, String promotionType) {
+    public static ImproveOrderFragment newInstancePromotion(String promotionId, String promotionType, String tagName, String tagDesc) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "8");
-        bundle.putString(EXTRA_TITLE, title);
         bundle.putString(EXTRA_PROMOTION_ID, promotionId);
         bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
+        bundle.putString(EXTRA_TAG_NAME, tagName);
+        bundle.putString(EXTRA_TAG_DESC, tagDesc);
         fragment.setArguments(bundle);
         return fragment;
     }
@@ -139,18 +160,21 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
     private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
     private Long addItemId;
+    private String tagName;
+    private String tagDesc;
+    private String tagDialogContent;
     private String improveType;
+    private String promotionId;
     private String promotionType;
-    private String title;
+    private String storeId;
 
     @Override
-    public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
+    public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle
+                                 savedInstanceState) {
         super.onCreate(savedInstanceState);
         improveType = getArguments().getString(EXTRA_TYPE);
-        title = getArguments().getString(EXTRA_TITLE);
-        if (title == null || title.isEmpty()) {
-            title = "满100减99";
-        }
+        tagName = getArguments().getString(EXTRA_TAG_NAME);
+        tagDesc = getArguments().getString(EXTRA_TAG_DESC);
         switch (improveType) {
             case "11":
                 String storeList = getArguments().getString(EXTRA_STORE_LIST);
@@ -158,15 +182,16 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 String frontCate2Ids = getArguments().getString(EXTRA_SECOND_FRONT_CATE_IDS);
                 String frontCate3Ids = getArguments().getString(EXTRA_THIRD_FRONT_CATE_IDS);
                 params.setSearchRequestType(11);
+                storeId = getArguments().getString(EXTRA_STORE_ID);
                 params.setStoreList(storeList);
                 params.setFirstFrontCateIds(frontCate1Ids);
                 params.setSecondFrontCateIds(frontCate2Ids);
                 params.setThirdFrontCateIds(frontCate3Ids);
                 break;
             case "8":
-                String promotionId = getArguments().getString(EXTRA_PROMOTION_ID);
-                promotionType = getArguments().getString(EXTRA_PROMOTION_TYPE);
                 params.setSearchRequestType(8);
+                promotionId = getArguments().getString(EXTRA_PROMOTION_ID);
+                promotionType = getArguments().getString(EXTRA_PROMOTION_TYPE);
                 params.setPromotionId(promotionId);
                 params.setPromotionType(promotionType);
                 break;
@@ -212,6 +237,16 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 }
                 refreshLayout.setEnableLoadMore(false);
             }
+        });
+        improveViewModel.improveEntity.observe(getViewLifecycleOwner(), data -> {
+            if (data.tag == null || data.tag.isEmpty()) {
+                improve_type.setVisibility(View.GONE);
+            } else {
+                improve_type.setVisibility(View.VISIBLE);
+                improve_type.setText(data.tag);
+            }
+            improve_desc.setText(data.tagDesc);
+            tagDialogContent = data.dialogContent;
         });
 
         searchViewModel = new ViewModelProvider(this).get(SearchViewModel.class);
@@ -271,7 +306,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             if (entity == null || entity.mpId == null) {
                 return;
             }
-            GoodsDetailActivity.startActivity(getContext(), String.valueOf(entity.mpId));
+            GoodsDetailFragment.startFragment(this, String.valueOf(entity.mpId));
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
             addItemId = item.mpId;
@@ -281,25 +316,31 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             detailsViewModel.addCart(ImproveOrderFragment.this, params);
         });
 
-        improve_desc.setText(title);
-        switch (improveType) {
-            case "11":
-                improve_type.setText("运费优惠");
-                break;
-            case "8":
-                switch (promotionType) {
-                    case "100":
-                        improve_type.setText("满减");
-                        break;
-                    case "200":
-                        improve_type.setText("优惠券");
-                        break;
-                }
-                break;
-        }
+        improve_type.setText(tagName);
+        improve_desc.setText(tagDesc);
+//        switch (improveType) {
+//            case "11":
+//                improve_type.setText("运费优惠");
+//                break;
+//            case "8":
+//                switch (promotionType) {
+//                    case "100":
+//                        improve_type.setText("满减");
+//                        break;
+//                    case "200":
+//                        improve_type.setText("优惠券");
+//                        break;
+//                }
+//                break;
+//        }
         resetAndGetImproveData();
         searchViewModel.getFilter(this);
         detailsViewModel.getCartCount(this);
+        if (improveType.equals("8")) {
+            improveViewModel.getImproveEntityPromotion(this, promotionId, promotionType, false);
+        } else if (improveType.equals("11")) {
+            improveViewModel.getImproveEntityDeliverFee(this, storeId, false);
+        }
     }
 
     @OnClick({R.id.btn_back, R.id.improve_detail_icon, R.id.goto_cart_layout, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})
@@ -315,7 +356,9 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     protected View createContentView() {
                         View dialogView = LayoutInflater.from(getContext()).inflate(R.layout.dialog_improve_tip, null);
                         TextView title = dialogView.findViewById(R.id.policy_title);
+                        title.setText("说明");
                         TextView content = dialogView.findViewById(R.id.policy_content);
+                        content.setText(tagDialogContent);
                         dialogView.findViewById(R.id.policy_close).setOnClickListener(new View.OnClickListener() {
                             @Override
                             public void onClick(View v) {
@@ -325,7 +368,9 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                         return dialogView;
                     }
                 };
-                bottomDialog.show();
+                if (tagDialogContent != null && !tagDialogContent.isEmpty()) {
+                    bottomDialog.show();
+                }
                 break;
             case R.id.goto_cart_layout:
                 start(CartContainerFragment.newInstance());
@@ -396,7 +441,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
     @Override
     public void goToGoodsDetail(GoodsSearchBean.ProductList data) {
-        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+        GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
     }
 
     @Override

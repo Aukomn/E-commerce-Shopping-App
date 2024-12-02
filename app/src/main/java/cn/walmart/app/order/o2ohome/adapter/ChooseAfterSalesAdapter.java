@@ -55,6 +55,7 @@ public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrder
                                           itemsDTO.getProportionDTOList().get(index).setCheck("0");
                                       }
                                       itemsDTO.getProportionDTOList().get(i).setCheck("1");
+                                      itemsDTO.setProportion(itemsDTO.getProportionDTOList().get(i).getProportion());
                                       itemsDTO.setTotalAmount(BigDecimalUtils.multiply1(itemsDTO.getProportionDTOList().get(i).getProportion(),supportedReturnTypesDTO.getProductItemUnionAmount()).toString());
                                       tv_amount.setText(itemsDTO.getTotalAmount());
                                       chooseAfterSalesSonAdapter.notifyDataSetChanged();

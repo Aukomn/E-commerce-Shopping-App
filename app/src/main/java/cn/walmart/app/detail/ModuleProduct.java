@@ -7,11 +7,9 @@ import android.graphics.Paint;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -21,18 +19,23 @@ import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+import com.google.android.flexbox.FlexboxLayout;
 import com.youth.banner.Banner;
 
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.ModuleProductBinding;
 import cn.walmart.app.detail.adapter.BannerMultipleTypesAdapter;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.utils.AmountUtil;
+import cn.walmart.app.detail.widget.CouponBottomSheet;
 import cn.walmart.app.detail.widget.ImageNumIndicator;
 import cn.walmart.app.detail.widget.StandardBottomSheet;
 import cn.walmart.app.detail.widget.VideoNumIndicator;
@@ -43,30 +46,39 @@ import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDeco
 
 public class ModuleProduct {
 
-    private final ModuleProductBinding binding;
-    private final AppCompatActivity activity;
+    private ModuleProductBinding binding;
+    private final HyperBaseFragment fragment;
     private final GoodsDetailViewModel viewModel;
 
-    public ModuleProduct(AppCompatActivity activity, GoodsDetailViewModel viewModel, ModuleProductBinding binding) {
+    public ModuleProduct(HyperBaseFragment fragment, GoodsDetailViewModel viewModel, ModuleProductBinding binding) {
         this.binding = binding;
-        this.activity = activity;
+        this.fragment = fragment;
         this.viewModel = viewModel;
+        initView();
         initViewModel();
         initListener();
+    }
+
+    private void initView() {
+        Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
+        banner.addBannerLifecycleObserver(fragment);
     }
 
     private void initListener() {
         binding.tvGoodsStandardSelect.setOnClickListener(v -> {
             StandardBottomSheet bottomSheet = new StandardBottomSheet(viewModel);
-            bottomSheet.show(activity.getSupportFragmentManager(), "bottom_sheet");
+            bottomSheet.show(fragment.getChildFragmentManager(), "bottom_sheet");
+        });
+        binding.tvGoodsLook.setOnClickListener(v -> {
+            CouponBottomSheet bottomSheet = new CouponBottomSheet(viewModel);
+            bottomSheet.show(fragment.getChildFragmentManager(), "coupon_sheet");
         });
     }
 
     public void initViewModel() {
-        viewModel.bannerList.observe(activity, list -> {
+        viewModel.bannerList.observe(fragment, list -> {
             Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
-            banner.addBannerLifecycleObserver(activity);
-            banner.setAdapter(new BannerMultipleTypesAdapter(activity, list));
+            banner.setAdapter(new BannerMultipleTypesAdapter(fragment.getContext(), list));
             boolean hasVideo = false;
             for (int i = 0; i < list.size(); i++) {
                 if (list.get(i).type == 7) {
@@ -74,25 +86,23 @@ public class ModuleProduct {
                     break;
                 }
             }
+            banner.removeIndicator();
             if (hasVideo) {
-                VideoNumIndicator videoNumIndicator = new VideoNumIndicator(activity);
+                VideoNumIndicator videoNumIndicator = new VideoNumIndicator(fragment.getContext());
                 videoNumIndicator.setList(viewModel.bannerList.getValue());
                 banner.setIndicator(videoNumIndicator);
                 banner.setOnBannerListener((data, position) -> {
-                    if (position != 0) {
-                        ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
-                        newList.remove(0);
-                        startToImageActivity(newList);
-                    }
+                    ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
+                    startToImageActivity(new ArrayList<>(newList.stream().filter(it -> it.type != 7).collect(Collectors.toList())));
                 });
             } else {
-                banner.setIndicator(new ImageNumIndicator(activity));
+                banner.setIndicator(new ImageNumIndicator(fragment.getContext()));
                 banner.setOnBannerListener((data, position) -> {
                     startToImageActivity(viewModel.bannerList.getValue());
                 });
             }
         });
-        viewModel.productInfoVO.observe(activity, it -> {
+        viewModel.productInfoVO.observe(fragment, it -> {
             binding.tvGoodsName.setText(it.chineseName);
             binding.tvGoodsDesc.setText(it.subtitle == null ? "" : it.subtitle);
             binding.tvGoodsDesc.setVisibility(it.subtitle == null ? View.GONE : View.VISIBLE);
@@ -111,7 +121,8 @@ public class ModuleProduct {
                 binding.groupSafe.setVisibility(View.GONE);
             }
         });
-        viewModel.productVO.observe(activity, it -> {
+
+        viewModel.productVO.observe(fragment, it -> {
 
             AmountUtil.formatAmount(binding.tvGoodsPrice, it.hermesPrice != null && it.hermesPrice > 0 ? it.hermesPrice : it.price);
 
@@ -123,62 +134,85 @@ public class ModuleProduct {
                 binding.tvGoodsLinePrice.setPaintFlags(binding.tvGoodsLinePrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
             }
 
+            if ("新人价".equals(it.hermesPriceTag)) {
+                binding.groupNewPrice.setVisibility(View.VISIBLE);
+            } else {
+                binding.groupNewPrice.setVisibility(View.GONE);
+            }
+
             binding.tvGoodsDeliveryType.setVisibility(TextUtils.isEmpty(it.deliveryTypes) ? View.GONE : View.VISIBLE);
             if (!TextUtils.isEmpty(it.deliveryTypes)) {
                 switch (it.deliveryTypes.split(",")[0]) {
                     case "1":
                         binding.tvGoodsDeliveryType.setText("极速达");
                         TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagFastDelivery);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f0071dc_r3));
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f0071dc_r3));
                         break;
                     case "2":
                         binding.tvGoodsDeliveryType.setText("全城配");
                         TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagCityWideDelivery);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f8e360d_r3));
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f8e360d_r3));
                         break;
                     case "3":
                         binding.tvGoodsDeliveryType.setText("准时达");
                         TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f54b92a_r3));
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f54b92a_r3));
                         break;
                     case "4":
                         binding.tvGoodsDeliveryType.setText("全球购");
                         TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagGlobalPurchasing);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(activity, R.drawable.bg_line_7f6a00b4_r3));
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f6a00b4_r3));
                         break;
                 }
             }
         });
-        viewModel.mpRestrictVO.observe(activity, it -> {
+        viewModel.mpRestrictVO.observe(fragment, it -> {
             binding.groupGoodsLimit.setVisibility(it == null || it.restrictType == null ? View.GONE : View.VISIBLE);
             if (it != null && it.restrictType != null && it.restrictType != 0) {
                 binding.tvGoodsLimit.setText(String.format(Locale.getDefault(), "限购%d件", it.restrictNum));
             }
         });
-        viewModel.couponTag.observe(activity, it -> {
-            binding.llCouponLayout.removeAllViews();
+        viewModel.couponTag.observe(fragment, it -> {
+            binding.flCouponLayout.removeAllViews();
             if (it != null && !it.isEmpty()) {
+                binding.groupGoodsCoupon.setVisibility(View.VISIBLE);
                 for (RespCouponTag respCouponTag : it) {
                     if (respCouponTag.getCouponTagList() != null && !respCouponTag.getCouponTagList().isEmpty()) {
                         for (int i = 0; i < respCouponTag.getCouponTagList().size(); i++) {
-                            if (binding.llCouponLayout.getChildCount() > 1) break;
-                            View view = activity.getLayoutInflater().inflate(R.layout.coupon_tag_view, binding.llCouponLayout, false);
+                            if (binding.flCouponLayout.getChildCount() > 1) break;
+                            FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
+                            params.setFlexShrink(0);
+                            View view = fragment.getLayoutInflater().inflate(R.layout.coupon_tag_view, binding.flCouponLayout, false);
                             TextView text = view.findViewById(R.id.coupon_text);
                             text.setText(respCouponTag.getCouponTagList().get(i).getTagDesc());
-                            if (binding.llCouponLayout.getChildCount() > 0) {
-                                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
-                                params.setMarginStart(dpToPx(activity));
-                                view.setLayoutParams(params);
+                            if (binding.flCouponLayout.getChildCount() > 0) {
+                                params.setMarginStart(dpToPx(Objects.requireNonNull(fragment.getContext())));
                             }
-                            binding.llCouponLayout.addView(view);
+                            view.setLayoutParams(params);
+                            binding.flCouponLayout.addView(view);
+                        }
+                    }
+                    if (respCouponTag.getOptionTagList() != null && !respCouponTag.getOptionTagList().isEmpty()) {
+                        for (int i = 0; i < respCouponTag.getOptionTagList().size(); i++) {
+                            if (binding.flCouponLayout.getChildCount() > 1) break;
+                            FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
+                            params.setFlexShrink(0);
+                            View view = fragment.getLayoutInflater().inflate(R.layout.promotions_tag_view, binding.flCouponLayout, false);
+                            TextView text = view.findViewById(R.id.promotions_text);
+                            text.setText(respCouponTag.getOptionTagList().get(i).getTagDesc());
+                            if (binding.flCouponLayout.getChildCount() > 0) {
+                                params.setMarginStart(dpToPx(Objects.requireNonNull(fragment.getContext())));
+                            }
+                            view.setLayoutParams(params);
+                            binding.flCouponLayout.addView(view);
                         }
                     }
                 }
             } else {
-                binding.llCouponLayout.setVisibility(View.GONE);
+                binding.groupGoodsCoupon.setVisibility(View.GONE);
             }
         });
-        viewModel.superscriptVO.observe(activity, it -> {
+        viewModel.superscriptVO.observe(fragment, it -> {
             if (it != null && !it.isEmpty()) {
                 for (MerchantProductBean.SuperscriptVO superscriptVO : it) {
                     if ("4".equals(superscriptVO.displayType)) {
@@ -196,23 +230,23 @@ public class ModuleProduct {
             }
         });
 
-        viewModel.goodsSerial.observe(activity, it -> {
+        viewModel.goodsSerial.observe(fragment, it -> {
             if (it != null && !it.isEmpty()) {
                 for (MerchantProductBean.GoodsSerial goodsSerial : it) {
                     if (goodsSerial.merchantProdMedia == null || TextUtils.isEmpty(goodsSerial.merchantProdMedia.pictureUrl)) {
                         goodsSerial.merchantProdMedia = new MerchantProductBean.SerialMerchantProdMedia();
-                        goodsSerial.merchantProdMedia.pictureUrl = "https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg";
+                        goodsSerial.merchantProdMedia.pictureUrl = "";
                     }
                 }
                 MerchantProductBean.GoodsSerial goodsSerial = it.get(0);
                 binding.tvGoodsStandard.setText(String.format(Locale.getDefault(), "%s / %s", goodsSerial.mainAttrValueName, goodsSerial.secondaryAttrValueName));
                 binding.tvGoodsStandardSelect.setText(String.format(Locale.getDefault(), "%d款可选", it.size()));
                 binding.groupStandard.setVisibility(View.VISIBLE);
-                binding.recycler.setLayoutManager(new LinearLayoutManager(activity, LinearLayoutManager.HORIZONTAL, false));
+                binding.recycler.setLayoutManager(new LinearLayoutManager(fragment.getContext(), LinearLayoutManager.HORIZONTAL, false));
                 binding.recycler.addItemDecoration(
-                        new VerticalDividerItemDecoration.Builder(activity)
+                        new VerticalDividerItemDecoration.Builder(fragment.getContext())
                                 .color(Color.parseColor("#ffffffff"))
-                                .size(activity.getResources().getDimensionPixelSize(R.dimen.dp_8))
+                                .size(fragment.getResources().getDimensionPixelSize(R.dimen.dp_8))
                                 .build()
                 );
                 binding.recycler.setAdapter(new BaseQuickAdapter<>(R.layout.layout_standard_image_item, it) {
@@ -221,6 +255,8 @@ public class ModuleProduct {
                         ImageView view = baseViewHolder.getView(R.id.iv_image);
                         Glide.with(view)
                                 .load(s.merchantProdMedia.pictureUrl)
+                                .placeholder(R.drawable.ic_goods_detail_banner_dafault)
+                                .error(R.drawable.ic_goods_detail_banner_dafault)
                                 .centerCrop()
                                 .apply(RequestOptions.bitmapTransform(new RoundedCorners((int) (4 * view.getResources().getDisplayMetrics().density))))
                                 .into(view);
@@ -230,7 +266,7 @@ public class ModuleProduct {
         });
 
         binding.tvGoodsAddress.setText(ShareInfo.getInstance().getAddress());
-        viewModel.goodsDelivery.observe(activity, it -> {
+        viewModel.goodsDelivery.observe(fragment, it -> {
             if (it != null && it.getDeliveryday() != null) {
                 if (it.getDeliveryday() == 0) {
                     binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 今天 %s 送达，具体以您在结算页选择的配送时间而定",
@@ -271,13 +307,17 @@ public class ModuleProduct {
     }
 
     private void startToImageActivity(ArrayList<GoodsBannerBean> list) {
-        Intent intent = new Intent(activity, GoodsImageActivity.class);
+        Intent intent = new Intent(fragment.getContext(), GoodsImageActivity.class);
         intent.putExtra("images", list);
-        activity.startActivity(intent);
+        fragment.startActivity(intent);
     }
 
     private int dpToPx(Context context) {
         return (int) (12 * context.getResources().getDisplayMetrics().density + 0.5f);
+    }
+
+    public void onDestroyView() {
+        binding = null;
     }
 
 }

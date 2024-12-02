@@ -63,7 +63,7 @@
                     android:gravity="center_vertical">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="0.3">
 
@@ -133,7 +133,7 @@
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="0.7"
                         android:paddingStart="@dimen/dp_10"
@@ -216,6 +216,7 @@
                     android:id="@+id/lila4"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/dp_127"
+                    android:visibility="gone"
                     android:background="@mipmap/bg_coupon_item2"
                     android:gravity="center_vertical">
 

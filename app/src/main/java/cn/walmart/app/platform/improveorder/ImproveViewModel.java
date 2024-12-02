@@ -1,14 +1,18 @@
 package cn.walmart.app.platform.improveorder;
 
 import android.annotation.SuppressLint;
+import android.util.ArrayMap;
 
 import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
+import com.helipay.sdk.minipay.fastjson.JSON;
+import com.helipay.sdk.minipay.fastjson.JSONObject;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import cn.walmart.app.base.BaseViewModel;
@@ -29,6 +33,7 @@ public class ImproveViewModel extends BaseViewModel {
 
     public final MutableLiveData<List<CategoryProductEntity>> improveItemList = new MutableLiveData<>();
     public final MutableLiveData<Boolean> loadDataHasMore = new MutableLiveData<>();
+    public final MutableLiveData<ImproveEntity> improveEntity = new MutableLiveData<>();
 
     public void getImproveData(BaseFragment context, CategoryProductReq params, boolean isLoading) {
         if (isLoading) {
@@ -72,6 +77,87 @@ public class ImproveViewModel extends BaseViewModel {
                         hideLoading();
                     }
                     params.lastPage();
+                });
+    }
+
+    public void getImproveEntityPromotion(BaseFragment context, String promotionId, String promotionType, boolean isLoading) {
+        if (isLoading) {
+            showLoading(context.requireContext());
+        }
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("businessType", 1);// 购物车类型 1-普通购物车，2-社区团购购物车，3-扫码购，4-零售pos，5-进店模式
+        params.put("activityPlatform", 1);
+        params.put("areaCode", ShareInfo.getInstance().getAreaCode());
+        params.put("positioner", ShareInfo.getInstance().getPositioner());
+        params.put("promotionId", promotionId);
+        params.put("promotionType", promotionType);
+
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getImprovePromotionInfo(params)
+                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    if (result.isSuccess()) {
+                        if (result.getData() != null) {
+                            JSONObject jsonObject = JSON.parseObject(result.getData());
+                            ImproveEntity entity = new ImproveEntity();
+                            entity.tag = jsonObject.getString("tag");
+                            entity.tagDesc = jsonObject.getString("tips");
+                            entity.dialogContent = jsonObject.getString("desc");
+                            improveEntity.setValue(entity);
+                        }
+                        if (isLoading) {
+                            hideLoading();
+                        }
+                    }
+
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                    if (isLoading) {
+                        hideLoading();
+                    }
+                });
+    }
+
+    public void getImproveEntityDeliverFee(BaseFragment context, String storeId, boolean isLoading) {
+        if (isLoading) {
+            showLoading(context.requireContext());
+        }
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("businessType", 1);// 购物车类型 1-普通购物车，2-社区团购购物车，3-扫码购，4-零售pos，5-进店模式
+        params.put("activityPlatform", 1);
+        params.put("areaCode", ShareInfo.getInstance().getAreaCode());
+        params.put("positioner", ShareInfo.getInstance().getPositioner());
+        params.put("storeId", storeId);
+
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getImproveDeliverInfo(params)
+                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    if (result.isSuccess()) {
+                        if (result.getData() != null) {
+                            JSONObject jsonObject = JSON.parseObject(result.getData());
+                            ImproveEntity entity = new ImproveEntity();
+                            entity.tag = "运费";
+                            entity.tagDesc = jsonObject.getString("freightDesc");
+                            entity.dialogContent = jsonObject.getString("freightTips");
+                            improveEntity.setValue(entity);
+                        }
+                        if (isLoading) {
+                            hideLoading();
+                        }
+                    }
+
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                    if (isLoading) {
+                        hideLoading();
+                    }
                 });
     }
 

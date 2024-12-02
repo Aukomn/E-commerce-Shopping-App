@@ -37,9 +37,12 @@ import timber.log.Timber;
 
 public class GoodsDetailViewModel extends HyperBaseViewModel {
 
-    public final MutableLiveData<StandardUI> standardUI = new MutableLiveData<>();
-
     public final MutableLiveData<Boolean> init = new MutableLiveData<>();
+    public final MutableLiveData<String> refresh = new MutableLiveData<>();
+
+    public final MutableLiveData<StandardUI> standardUI = new MutableLiveData<>();
+    public final MutableLiveData<String> standardTitle = new MutableLiveData<>();
+
     public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
     public final MutableLiveData<ArrayList<GoodsBannerBean>> bannerList = new MutableLiveData<>();
     public final MutableLiveData<MerchantProductBean.ProductVODTO> productVO = new MutableLiveData<>();
@@ -56,8 +59,9 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public void fetchProductInfo(String productId) {
         showLoading();
         Disposable subscribe = Observable
-                .zip(getProductDetails(productId), getProductsTagList(Long.parseLong(productId)), getCommonList(productId), getStatistics(productId), getCartCount(), (item1, item2, item3, item4, item5)
-                        -> new Tuple7<>(item1.getData(), item2.getData(), item3, item4.getData(), item5.getData(), null, null))
+                .zip(getProductDetails(productId), getCommonList(productId), getStatistics(productId), getCartCount(), (item1, item2, item3, item4)
+                        -> new Tuple7<MerchantProductBean, BaseReq<ArrayList<ReviewsData>>, ArrayList<EvaluateTag>, Integer, List<RespCouponTag>, GoodsDelivery, StandardUI>
+                        (item1.getData(), item2, item3.getData(), item4.getData(), null, null, null))
                 .flatMap(it -> getProductsPrice(String.valueOf(it.getFirst().productVO.id))
                         .flatMap(priceItem -> {
                             if (priceItem.isSuccess() && !ObjectUtils.isEmpty(priceItem.getData())) {
@@ -68,13 +72,33 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                         it.getFirst().productVO.marketPrice = priceEntity.marketPrice;
                                         it.getFirst().productVO.hermesPrice = priceEntity.hermesPrice;
                                         it.getFirst().productVO.stockNum = priceEntity.stockNum;
+                                        it.getFirst().productVO.hermesPriceTag = priceEntity.hermesPriceTag;
                                     }
                                 }
                                 return Observable.just(it);
                             }
                             return Observable.error(new RuntimeException(priceItem.getMessage()));
                         })
-                ).flatMap(it -> getDeliveryTime(String.valueOf(it.getFirst().productVO.storeId))
+                )
+                .flatMap(it -> {
+                    int deliveryTypes = 2;
+                    if (TextUtils.isEmpty(it.getFirst().productVO.deliveryTypes)) {
+                        try {
+                            deliveryTypes = Integer.parseInt(it.getFirst().productVO.deliveryTypes.split(",")[0]);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+                    return getProductsTagList(Long.parseLong(productId), deliveryTypes).flatMap(result -> {
+                        if (result != null && result.isSuccess()) {
+                            it.setFifth(result.getData());
+                            return Observable.just(it);
+                        } else {
+                            return Observable.error(new RuntimeException(result.getMessage()));
+                        }
+                    });
+                })
+                .flatMap(it -> getDeliveryTime(String.valueOf(it.getFirst().productVO.storeId))
                         .flatMap(result -> {
                             if (result.isSuccess()) {
                                 it.setSixth(result.getData());
@@ -103,8 +127,8 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                             serial.stockNum = priceEntity.stockNum;
                                         });
                                         StandardUI standardUI = new StandardUI();
+                                        standardUI.mpId = String.valueOf(it.getFirst().productVO.id);
                                         standardUI.init(it.getFirst().serialList);
-                                        standardUI.name = it.getFirst().productInfoVO.chineseName;
                                         it.setSeventh(standardUI);
                                         return Observable.just(it);
                                     }
@@ -116,20 +140,21 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .subscribe(
                         result -> {
                             if (result.getSeventh() != null) {
-                                standardUI.setValue((StandardUI) result.getSeventh());
+                                standardUI.setValue(result.getSeventh());
+                                standardTitle.setValue(result.getSeventh().getStandardBuild());
+                                goodsSerial.setValue(result.getFirst().serialList);
                             }
                             bannerList.setValue(mappingBanner(result.getFirst()));
                             productInfoVO.setValue(result.getFirst().productInfoVO);
                             productVO.setValue(result.getFirst().productVO);
-                            couponTag.setValue(result.getSecond());
+                            couponTag.setValue(result.getFifth());
                             superscriptVO.setValue(result.getFirst().superscriptVO);
-                            reviewsList.setValue(result.getThird());
-                            statisticsList.setValue(result.getFourth());
+                            reviewsList.setValue(result.getSecond());
+                            statisticsList.setValue(result.getThird());
                             mpRestrictVO.setValue(result.getFirst().mpRestrictVO);
                             goodsFeature.setValue(mappingFeature(result.getFirst()));
-                            goodsSerial.setValue(result.getFirst().serialList);
-                            goodsDelivery.setValue((GoodsDelivery) result.getSixth());
-                            cartCount.setValue(result.getFifth());
+                            goodsDelivery.setValue(result.getSixth());
+                            cartCount.setValue(result.getFourth());
                             init.setValue(true);
                             dismissLoading();
                         }, throwable -> {
@@ -157,10 +182,10 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 });
     }
 
-    private Observable<BaseReq<List<RespCouponTag>>> getProductsTagList(long id) {
+    private Observable<BaseReq<List<RespCouponTag>>> getProductsTagList(long id, int type) {
         Map<String, Object> params = new HashMap<>();
         params.put("ids", id);
-        params.put("applicableDeliveryType", 2);
+        params.put("applicableDeliveryType", type);
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductTagList(params)

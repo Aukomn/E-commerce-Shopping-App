@@ -115,14 +115,16 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 Iterator<Map.Entry<Banner, Integer>> iterator = bannerMap.entrySet().iterator();
                 for (int i = 0; i < list.size(); i++) {
                     List<BannerData> bannerData = list.get(i);
-                    Map.Entry<Banner, Integer> entry = iterator.next();
-                    Banner banner = entry.getKey();
-                    if (entry.getValue() == 1) {
-                        BannerItemAdapter bannerItemAdapter = new BannerItemAdapter(bannerData);
-                        banner.setAdapter(bannerItemAdapter);
-                    } else {
-                        BannerItem2Adapter bannerItemAdapter = new BannerItem2Adapter(bannerData);
-                        banner.setAdapter(bannerItemAdapter);
+                    if (iterator.hasNext()){
+                        Map.Entry<Banner, Integer> entry = iterator.next();
+                        Banner banner = entry.getKey();
+                        if (entry.getValue() == 1) {
+                            BannerItemAdapter bannerItemAdapter = new BannerItemAdapter(bannerData);
+                            banner.setAdapter(bannerItemAdapter);
+                        } else {
+                            BannerItem2Adapter bannerItemAdapter = new BannerItem2Adapter(bannerData);
+                            banner.setAdapter(bannerItemAdapter);
+                        }
                     }
                 }
             }

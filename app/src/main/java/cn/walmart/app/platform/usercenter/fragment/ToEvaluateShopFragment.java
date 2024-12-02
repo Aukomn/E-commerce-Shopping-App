@@ -49,6 +49,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
+import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.order.comment.bean.AddCommentGoodsBean;
 import cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView;
 import cn.walmart.app.order.myorder.NoScrollLayoutManager;
@@ -62,6 +63,8 @@ import cn.walmart.app.platform.usercenter.layoutmanage.FlowLayoutManager;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.utils.UrlUtils;
+import cn.walmart.app.widget.StateButton;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Function;
@@ -77,6 +80,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.greenrobot.eventbus.EventBus;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -124,6 +128,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
     RecyclerView reccy_SJMYDView;
     @BindView(R.id.ll_serviceView)
     LinearLayout ll_serviceView;
+    EditText et_pingjia;
     private static final int REQUEST_CODE_TAKE_PHOTO = 1;
     private static final int REQUEST_CODE_CHOICE_PHOTO = 2;
     Uri photoUri;
@@ -136,6 +141,10 @@ public class ToEvaluateShopFragment extends BaseFragment {
     private BaseRVAdapter baseRVAdapterQS;
     private BaseRVAdapter baseRVAdapterSJ;
     private int heightInPxLayout;
+    @BindView(R.id.btn_yijianHP)
+    StateButton btn_yijianHP;
+    private BaseRVAdapter  BaseRVAdapterSP;
+
     public static ToEvaluateShopFragment newInstance(String param1, String param2) {
         ToEvaluateShopFragment fragment = new ToEvaluateShopFragment();
         Bundle args = new Bundle();
@@ -228,8 +237,10 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         .load(orderlist.get(position).getProductPicPath())
                         .apply(GlideUtils.circleCrop(8))
                         .into(iv_picture);
-
-                EditText et_pingjia=holder.getView(R.id.et_pingjia);
+                if(detailInfo.getOrderSource()==19){
+                    iv_picture.setImageResource(R.mipmap.shengqianka_image);
+                }
+                 et_pingjia=holder.getView(R.id.et_pingjia);
                 TextView tv_wordText=holder.getTextView(R.id.tv_wordText);
                 et_pingjia.addTextChangedListener(new TextWatcher() {
                     @Override
@@ -246,13 +257,14 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 ToastUtil.showToast(getActivity(),"最多输入200字");
                                 return;
                             }
+                            orderlist.get(position).setContentPJ(et_pingjia.getText().toString());
                             tv_wordText.setText(""+money.length()+"/200");
                         }
                     }
                 });
                 recy_PJBQView.setLayoutManager(new FlowLayoutManager());
                 recy_PJBQView.setHasFixedSize(true);
-                BaseRVAdapter  BaseRVAdapterSP=new BaseRVAdapter(getActivity(),evaluateTagNamesDTOS) {
+                  BaseRVAdapterSP=new BaseRVAdapter(getActivity(),evaluateTagNamesDTOS) {
                     @Override
                     public int getLayoutId(int viewType) {
                         return R.layout.recy_shoppingjia_item_layout;
@@ -261,6 +273,15 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     public void onBind(BaseViewHolder holder2, int position2) {
                         TextView tv_shuxing=holder2.getTextView(R.id.tv_shuxing);
                         tv_shuxing.setText(evaluateTagNamesDTOS.get(position2).evaluateTagNames);
+//                        if(orderlist.get(position).getTypePJ().equals("0")){
+//                            if(position2<3){
+//                                evaluateTagNamesDTOS.get(position2).setSelect(true);
+//                            }
+//                            iv_pingjiaHP.setImageResource(R.mipmap.pingjia_haoping_icons);
+//                            iv_pingjiaCP.setImageResource(R.mipmap.chaping_icons);
+//                        }else if(orderlist.get(position).getTypePJ().equals("1")){
+//                            evaluateTagNamesDTOS.get(position2).setSelect(false);
+//                        }
                         if(evaluateTagNamesDTOS.get(position2).isSelect()){
                             tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
                             tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
@@ -336,7 +357,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     }else if(orderlist.get(position).getTypePJ().equals("1")){
                         iv_pingjiaCP.setImageResource(R.mipmap.pingjia_chaping_icons);
                         iv_pingjiaHP.setImageResource(R.mipmap.haoping_icons);
-
                     }
                     if(position==0){
                         ll_pingjiaView.setVisibility(View.VISIBLE);
@@ -351,21 +371,15 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 iv_pingjiaCP.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
+
                         orderlist.get(position).setTypePJ("1");
                         et_pingjia.setHint("我哪里做的不好，你一定要告诉我！");
-                        getShopBiaoQian(orderlist.get(position).getStoreMpId()+"","1");
-                        if(ll_pingjiaView.getVisibility()==View.GONE){
-                            ll_pingjiaView.setVisibility(View.VISIBLE);
-                            //Log.d("===高度==","=="+heightInPxLayout+"==="+pingjiaViewPX);
-//                            if(heightInPxLayout!=0){
-//                                ll_PJView.getLayoutParams().height=ll_PJView.getHeight()+pingjiaViewPX;
-//                                ll_PJView.requestLayout();
-//                            }else {
-//                                ll_PJView.getLayoutParams().height=heightInPxLayout+pingjiaViewPX;
-//                                ll_PJView.requestLayout();
-//                            }
+                        notifyDataSetChanged();
+                        if(position==0){
+                            getShopBiaoQian(orderlist.get(position).getStoreMpId()+"","1");
 
                         }
+
                     }
                 });
                 iv_pingjiaHP.setOnClickListener(new View.OnClickListener() {
@@ -373,18 +387,12 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     public void onClick(View view) {
                         orderlist.get(position).setTypePJ("0");
                         et_pingjia.setHint("尽情夸奖我吧！");
-                        getShopBiaoQian(orderlist.get(position).getStoreMpId()+"","0");
-                        if(ll_pingjiaView.getVisibility()==View.GONE){
-                            ll_pingjiaView.setVisibility(View.VISIBLE);
-//                            Log.d("===高度==","=="+heightInPxLayout+"==="+pingjiaViewPX);
-//                            if(heightInPxLayout!=0){
-//                                ll_PJView.getLayoutParams().height=ll_PJView.getHeight()+pingjiaViewPX;
-//                                ll_PJView.requestLayout();
-//                            }else {
-//                                ll_PJView.getLayoutParams().height=heightInPxLayout+pingjiaViewPX;
-//                                ll_PJView.requestLayout();
-//                            }
+                        notifyDataSetChanged();
+                        if(position==0){
+                            getShopBiaoQian(orderlist.get(position).getStoreMpId()+"","0");
                         }
+
+
                     }
                 });
 
@@ -474,8 +482,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
         getGoodList();
         getShopFWBiaoQian(1);
         getShopFWBiaoQian(2);
-        reccy_SJMYDView.setVisibility(View.GONE);
-        reccy_QSMYDView.setVisibility(View.GONE);
+
 
     }
     private List<OrderListBean.Items> orderlist=new ArrayList<>();
@@ -514,12 +521,27 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 });
     }
 
-    @OnClick({R.id.iv_goback,R.id.tv_NMPingJ,R.id.commit_btn})
+    @OnClick({R.id.iv_goback,R.id.tv_NMPingJ,R.id.commit_btn,R.id.btn_yijianHP})
     public void OnEvenView(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
                 pop();
 
+                break;
+            case R.id.btn_yijianHP:
+                shop_QSscore.setScore(5);
+                logistics_SJscore.setScore(5);
+                for (int i=0;i<orderlist.size();i++){
+                    orderlist.get(i).setTypePJ("0");
+                }
+                if(orderlist.size()>0){
+                    getShopBiaoQian(orderlist.get(0).getStoreMpId()+"","0");
+                }
+                tv_QSMYD.setVisibility(View.VISIBLE);
+                tv_SJMYD.setVisibility(View.VISIBLE);
+                reccy_QSMYDView.setVisibility(View.VISIBLE);
+                reccy_SJMYDView.setVisibility(View.VISIBLE);
+                baseRVAdapterAll.notifyDataSetChanged();
                 break;
             case R.id.tv_NMPingJ:
                 if(tv_NMPingJ.isSelected()){
@@ -529,6 +551,16 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }
                 break;
             case R.id.commit_btn:
+                for (int i=0;i<orderlist.size();i++){
+                    if(TextUtils.isEmpty(orderlist.get(i).getTypePJ())){
+                        showToast("请选择评价的商品");
+                        return;
+                    }
+                }
+                if(TextUtils.isEmpty(et_pingjia.getText().toString())){
+                    showToast("请输入评价内容");
+                    return;
+                }
                 commitPG();
                 break;
         }
@@ -547,49 +579,92 @@ public class ToEvaluateShopFragment extends BaseFragment {
         }
         commentAddBean.setLogisticsRate(logisticsRate);
         commentAddBean.setServiceRate(serviceRate);
+        riderCode="";
         for (int i=0;i<satisfactionDataBeanListQS.size();i++){
             if(satisfactionDataBeanListQS.get(i).isSelect()){
-                riderCode +=","+satisfactionDataBeanListQS.get(i).code;
+                if(TextUtils.isEmpty(riderCode)){
+                    riderCode=satisfactionDataBeanListQS.get(i).code;
+                }else {
+                    riderCode +=","+satisfactionDataBeanListQS.get(i).code;
+                }
             }
         }
         Log.d("===riderCode==","==="+riderCode);
         commentAddBean.setRiderCode(riderCode);
+        merchantCode="";
         for (int i=0;i<satisfactionDataBeanListSJ.size();i++){
             if(satisfactionDataBeanListSJ.get(i).isSelect()){
-                merchantCode +=","+satisfactionDataBeanListSJ.get(i).code;
+                if(TextUtils.isEmpty(merchantCode)){
+                    merchantCode=satisfactionDataBeanListSJ.get(i).code;
+                }else {
+                    merchantCode +=","+satisfactionDataBeanListSJ.get(i).code;
+                }
             }
         }
         commentAddBean.setMerchantCode(merchantCode);
 
         option.put("storeComment",commentAddBean);
-        CommentAddBean.CommentAddListBean commentAddListBean=new CommentAddBean.CommentAddListBean();
-        commentAddListBean.setType("");
-        commentAddListBean.setSoItemId("");
-        List<CommentAddBean.CommentAddListBean.mpcPicListBean> mpcPicListBeans=new ArrayList<>();
-        CommentAddBean.CommentAddListBean.mpcPicListBean mpcPicListBean=new CommentAddBean.CommentAddListBean.mpcPicListBean();
-        mpcPicListBean.setUrl("");
-        mpcPicListBean.setType("");
-        mpcPicListBeans.add(mpcPicListBean);
-       commentAddListBean.setMpcPicList(mpcPicListBeans);
-        option.put("userMPCommentList", commentAddListBean);
+        List<CommentAddBean.CommentAddListBean> commentAddList=new ArrayList<>();
+        for (int i=0;i<orderlist.size();i++){
+            CommentAddBean.CommentAddListBean commentAddListBean=new CommentAddBean.CommentAddListBean();
+            if(tv_NMPingJ.isSelected()){
+                commentAddListBean.setIsHideUserName("0");
+            }else {
+                commentAddListBean.setIsHideUserName("1");
+            }
+            commentAddListBean.setType(""+orderlist.get(i).getTypePJ());
+            commentAddListBean.setSoItemId(""+orderlist.get(i).getSoItemId());
+            commentAddListBean.setContent(orderlist.get(i).getContentPJ()+"");
+            commentAddListBean.setMainMpId(orderlist.get(i).getStoreMpId()+"");
+            List<CommentAddBean.CommentAddListBean.EvaluateItemsBean> stringList=new ArrayList<>();
+            for (int ii=0;ii<evaluateTagNamesDTOS.size();ii++){
+                if(evaluateTagNamesDTOS.get(ii).isSelect()){
+                    CommentAddBean.CommentAddListBean.EvaluateItemsBean evaluateItemsBean=new CommentAddBean.CommentAddListBean.EvaluateItemsBean();
+                    evaluateItemsBean.setEvaluateId(evaluateTagNamesDTOS.get(ii).evaluateTagId+"");
+                    evaluateItemsBean.setChooseTags(evaluateTagNamesDTOS.get(ii).evaluateTagNames);
+                    stringList.add(evaluateItemsBean);
+                }
+            }
+            commentAddListBean.setEvaluateItems(stringList);
+            commentAddListBean.setMainOrderCode(orderlist.get(i).getOrderCode());
+            if(i==0){
+                List<CommentAddBean.CommentAddListBean.MpcPicListBean> mpcPicListBeans=new ArrayList<>();
+                for (int img=0;img<selectList.size();img++){
+                    if(!TextUtils.isEmpty(selectList.get(img).getPath())){
+                        CommentAddBean.CommentAddListBean.MpcPicListBean mpcPicListBean=new CommentAddBean.CommentAddListBean.MpcPicListBean();
+                        mpcPicListBean.setUrl(selectList.get(img).getPath());
+                        mpcPicListBean.setType(selectList.get(img).getType());
+                        mpcPicListBeans.add(mpcPicListBean);
+                    }
+                }
+                commentAddListBean.setMpcPicList(mpcPicListBeans);
+            }
+
+            commentAddList.add(commentAddListBean);
+        }
+
+        option.put("userMPCommentList", commentAddList);
         option.put("storeId", ""+detailInfo.getStoreId());
 
-//        RetrofitClient.getInstance()
-//                .getNewApiService()
-//                .getcommentadd(option)
-//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-//                .observeOn(AndroidSchedulers.mainThread())
-//                .subscribeOn(Schedulers.io())
-//                .subscribe(result -> {
-//                    Log.d("=====result==","=="+result.getData());
-//                    hideLoading();
-//                    if (result != null && result.isSuccessful()) {
-//
-//                    }
-//                }, throwable -> {
-//                    hideLoading();
-//                    Timber.e(throwable, throwable.getMessage());
-//                });
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getcommentadd(option)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    Log.d("=====result==","=="+result.getData());
+                    hideLoading();
+                    if (result != null && result.isSuccessful()) {
+                        pop();
+                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, mParam1));
+                        showToast("提交成功，感谢您得评价！");
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
+                });
     }
     private List<ShopBiaoQianDataBean.evaluateTagNamesDTO> evaluateTagNamesDTOS=new ArrayList<>();
 
@@ -606,17 +681,20 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
+                    Log.d("===Tag=","===="+result.code);
+
                     if (result != null && result.code==0) {
                         evaluateTagNamesDTOS.clear();
                         for (int i=0;i<result.data.size();i++){
-                            for (int i2=0;i2<result.data.get(i).data.size();i2++){
+                            for (int i2=0;i2<result.data.get(i).evaluateTagNames.size();i2++){
                                 ShopBiaoQianDataBean.evaluateTagNamesDTO evaluateTagNamesDTO=new ShopBiaoQianDataBean.evaluateTagNamesDTO();
-                                evaluateTagNamesDTO.evaluateTagId=result.data.get(i).data.get(i2).evaluateTagId+"";
-                                evaluateTagNamesDTO.evaluateTagNames=result.data.get(i).data.get(i2).evaluateTagNames.get(i2)+"";
+                                evaluateTagNamesDTO.evaluateTagId=result.data.get(i).evaluateTagId+"";
+                                evaluateTagNamesDTO.evaluateTagNames=result.data.get(i).evaluateTagNames.get(i2)+"";
                                 evaluateTagNamesDTOS.add(evaluateTagNamesDTO);
 
                             }
                         }
+                        BaseRVAdapterSP.notifyDataSetChanged();
                         baseRVAdapterAll.notifyDataSetChanged();
                     }
                 }, throwable -> {
@@ -670,6 +748,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         }
                         baseRVAdapterSJ.notifyDataSetChanged();
                         baseRVAdapterQS.notifyDataSetChanged();
+                        reccy_SJMYDView.setVisibility(View.GONE);
+                        reccy_QSMYDView.setVisibility(View.GONE);
                     }
                 }, throwable -> {
                     hideLoading();
@@ -724,10 +804,17 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     final String uploadVOUrl = uploadVO.getUrl();
 //                    Log.d("===uploadVOUrl==","=="+uploadVOUrl);
                     LocalMedia localMedia=new  LocalMedia();
+                    UrlUtils.checkUrlType(photoUri+"", new UrlUtils.OnUrlTypeCheckedListener() {
+                        @Override
+                        public void onUrlTypeChecked(String type) {
+                            localMedia.setType(type);
+                        }
+                    });
                     localMedia.setPath(uploadVOUrl);
                     localList.add(localMedia);
                     for (int i = 0; i < selectList.size(); i++) {
                         LocalMedia localMedia2 = selectList.get(i);
+
                         localList.add(localMedia2);
                     }
                     selectList.clear();

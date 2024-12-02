@@ -63,7 +63,7 @@ import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ShareRequestItem;
@@ -395,7 +395,7 @@ public class ServiceOrderDetailFragment extends BaseFragment {
                 }
                 long mpid = detailInfo.getOrders().get(0).getItems().get(0).getMpId();
 //                start(GoodsDetailFragment.newInstance(String.valueOf(mpid)));
-                GoodsDetailActivity.startActivity(getContext(),String.valueOf(mpid));
+                GoodsDetailFragment.startFragment(this,String.valueOf(mpid));
                 break;
             case R.id.ll_right_sun:
             case R.id.btn_sun_order:

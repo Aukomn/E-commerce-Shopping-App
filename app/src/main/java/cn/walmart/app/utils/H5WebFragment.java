@@ -51,7 +51,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.JsRO;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
 import cn.walmart.app.pay.PaymentHelper;
@@ -213,7 +213,7 @@ public class H5WebFragment extends BaseFragment  {
                     case JsRO.TYPE_GO_DETAILS:
                         String mpId = result.getData().getString("mpId");
 //                        start(GoodsDetailFragment.newInstance(mpId));
-                        GoodsDetailActivity.startActivity(getContext(), String.valueOf(mpId));
+                        GoodsDetailFragment.startFragment(this, String.valueOf(mpId));
                         break;
                     case JsRO.TYPE_PHONE_INFO:
                         phoneInfoResult(result.getData().getString("callback"));

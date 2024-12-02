@@ -71,6 +71,7 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public List<String> deliveryTags;
 
     public List<ScriptsDTO> scripts;
+    public boolean spuFlag;
 
     public static class ScriptsDTO {
         // 显示类型0、无 1、主图左上 2、主图右上  3、商品名称前 4、价格区

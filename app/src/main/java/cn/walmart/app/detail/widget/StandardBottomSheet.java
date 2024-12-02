@@ -28,6 +28,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import java.util.Arrays;
+import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutStandardAttrItemBinding;
@@ -38,6 +39,7 @@ import cn.walmart.app.detail.entity.Standard;
 import cn.walmart.app.detail.entity.StandardUI;
 import cn.walmart.app.detail.entity.StandardView;
 import cn.walmart.app.detail.utils.AmountUtil;
+import cn.walmart.app.utils.ThreadUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
@@ -65,12 +67,34 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
 
         binding.ivClose.setOnClickListener(v -> dismiss());
 
+        viewModel.productInfoVO.observe(this, it -> {
+            binding.tvTitle.setText(it.chineseName);
+        });
+
+        binding.btnAddCart.setOnClickListener(v -> {
+            if (viewModel.standardUI.getValue() != null) {
+                dismiss();
+                viewModel.addCart(viewModel.standardUI.getValue().getCheckItemMpId(), 1);
+            }
+        });
+
+        viewModel.productVO.observe(this, it -> {
+            if (it.canSale != null && it.canSale == 0) {
+                binding.btnAddCart.setEnabled(false);
+                binding.btnAddCart.setText("商品已下架");
+            } else if (it.stockNum != null && it.stockNum == 0) {
+                binding.btnAddCart.setEnabled(false);
+                binding.btnAddCart.setText("商品补货中");
+            } else {
+                binding.btnAddCart.setEnabled(true);
+                binding.btnAddCart.setText("加入购物车");
+            }
+        });
+
         viewModel.standardUI.observe(this, it -> {
             if (it == null) return;
 
             updateView(it);
-
-            binding.tvTitle.setText(it.name);
 
             binding.recycler.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
             binding.recycler.addItemDecoration(
@@ -88,7 +112,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
                     LayoutStandardItemBinding itemBinding = LayoutStandardItemBinding.bind(baseViewHolder.itemView);
                     itemBinding.tvStandardTitle.setText(view.getTitle());
                     itemBinding.recyclerStandard.setLayoutManager(new FlexboxLayoutManager(itemBinding.getRoot().getContext(), FlexDirection.ROW, FlexWrap.WRAP));
-                    BaseQuickAdapter<Standard, BaseViewHolder> adapter = new BaseQuickAdapter<>(R.layout.layout_standard_attr_item, view.getList()) {
+                    BaseQuickAdapter<Standard, BaseViewHolder> adapter = new BaseQuickAdapter<>(R.layout.layout_standard_attr_item, view.getList().stream().filter(Standard::isEnable).collect(Collectors.toList())) {
                         @Override
                         protected void convert(@NonNull BaseViewHolder baseAttrViewHolder, Standard item) {
                             LayoutStandardAttrItemBinding attrItemBinding = LayoutStandardAttrItemBinding.bind(baseAttrViewHolder.itemView);
@@ -143,6 +167,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
                         }
                         adapter.notifyDataSetChanged();
                         updateView(it);
+                        ThreadUtil.getMainHandler().post(() -> viewModel.refresh.setValue(it.getCheckItemMpId()));
                     });
                 }
             });
@@ -159,6 +184,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
                 .into(binding.ivImageView);
 
         binding.tvStandard.setText(it.getStandardBuild());
+        viewModel.standardTitle.setValue(it.getStandardBuild());
 
         AmountUtil.formatAmount(binding.tvPrice, it.hermesPrice != null && it.hermesPrice > 0 ? it.hermesPrice : it.price);
     }
