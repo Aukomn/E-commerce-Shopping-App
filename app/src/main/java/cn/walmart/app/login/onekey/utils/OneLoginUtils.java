@@ -50,7 +50,7 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 
-import cn.jpush.android.api.JPushInterface;
+//import cn.jpush.android.api.JPushInterface;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 
@@ -530,22 +530,22 @@ public class OneLoginUtils {
     }
 
     public void bundleAlias() {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .bundleAlias(JPushInterface.getRegistrationID(mFragment.getActivity()), 1)
-                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(MmsCode -> {
-                    if (MmsCode.isSuccessful()) {
-                        JPushInterface.setAlias(mFragment.getActivity(), 1, MmsCode.getData());
-                    }
-                    EventBus.getDefault().unregister(this);
-                    OneLoginHelper.with().dismissAuthActivity();
-                }, throwable -> {
-                    EventBus.getDefault().unregister(this);
-                    OneLoginHelper.with().dismissAuthActivity();
-                });
+//        RetrofitClient.getInstance()
+//                .getNewApiService()
+//                .bundleAlias(JPushInterface.getRegistrationID(mFragment.getActivity()), 1)
+//                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY))
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(MmsCode -> {
+//                    if (MmsCode.isSuccessful()) {
+//                        JPushInterface.setAlias(mFragment.getActivity(), 1, MmsCode.getData());
+//                    }
+//                    EventBus.getDefault().unregister(this);
+//                    OneLoginHelper.with().dismissAuthActivity();
+//                }, throwable -> {
+//                    EventBus.getDefault().unregister(this);
+//                    OneLoginHelper.with().dismissAuthActivity();
+//                });
 
     }
 

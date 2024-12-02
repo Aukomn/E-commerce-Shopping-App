@@ -44,6 +44,7 @@ allprojects {
             allowInsecureProtocol = true
             url 'http://developer.huawei.com/repo/'
         }
+        maven { url "https://mvn.getui.com/nexus/content/repositories/releases/"}
         maven {
             url "$storageUrl/download.flutter.io"
         }
