@@ -93,9 +93,9 @@
             android:id="@+id/improve_detail_icon"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:padding="4dp"
+            android:padding="6dp"
             android:scaleType="centerInside"
-            android:src="@drawable/ic_walmart_logo_small" />
+            android:src="@drawable/icon_about" />
 
     </LinearLayout>
 
