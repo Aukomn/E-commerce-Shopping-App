@@ -128,6 +128,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
     RecyclerView reccy_SJMYDView;
     @BindView(R.id.ll_serviceView)
     LinearLayout ll_serviceView;
+    EditText et_pingjia;
     private static final int REQUEST_CODE_TAKE_PHOTO = 1;
     private static final int REQUEST_CODE_CHOICE_PHOTO = 2;
     Uri photoUri;
@@ -142,6 +143,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
     private int heightInPxLayout;
     @BindView(R.id.btn_yijianHP)
     StateButton btn_yijianHP;
+    private BaseRVAdapter  BaseRVAdapterSP;
+
     public static ToEvaluateShopFragment newInstance(String param1, String param2) {
         ToEvaluateShopFragment fragment = new ToEvaluateShopFragment();
         Bundle args = new Bundle();
@@ -234,8 +237,10 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         .load(orderlist.get(position).getProductPicPath())
                         .apply(GlideUtils.circleCrop(8))
                         .into(iv_picture);
-
-                EditText et_pingjia=holder.getView(R.id.et_pingjia);
+                if(detailInfo.getOrderSource()==19){
+                    iv_picture.setImageResource(R.mipmap.shengqianka_image);
+                }
+                 et_pingjia=holder.getView(R.id.et_pingjia);
                 TextView tv_wordText=holder.getTextView(R.id.tv_wordText);
                 et_pingjia.addTextChangedListener(new TextWatcher() {
                     @Override
@@ -259,7 +264,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 });
                 recy_PJBQView.setLayoutManager(new FlowLayoutManager());
                 recy_PJBQView.setHasFixedSize(true);
-                BaseRVAdapter  BaseRVAdapterSP=new BaseRVAdapter(getActivity(),evaluateTagNamesDTOS) {
+                  BaseRVAdapterSP=new BaseRVAdapter(getActivity(),evaluateTagNamesDTOS) {
                     @Override
                     public int getLayoutId(int viewType) {
                         return R.layout.recy_shoppingjia_item_layout;
@@ -268,15 +273,15 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     public void onBind(BaseViewHolder holder2, int position2) {
                         TextView tv_shuxing=holder2.getTextView(R.id.tv_shuxing);
                         tv_shuxing.setText(evaluateTagNamesDTOS.get(position2).evaluateTagNames);
-                        if(orderlist.get(position).getTypePJ().equals("0")){
-                            if(position<3){
-                                evaluateTagNamesDTOS.get(position2).setSelect(true);
-                            }
-                            iv_pingjiaHP.setImageResource(R.mipmap.pingjia_haoping_icons);
-                            iv_pingjiaCP.setImageResource(R.mipmap.chaping_icons);
-                        }else if(orderlist.get(position).getTypePJ().equals("1")){
-                            evaluateTagNamesDTOS.get(position2).setSelect(false);
-                        }
+//                        if(orderlist.get(position).getTypePJ().equals("0")){
+//                            if(position2<3){
+//                                evaluateTagNamesDTOS.get(position2).setSelect(true);
+//                            }
+//                            iv_pingjiaHP.setImageResource(R.mipmap.pingjia_haoping_icons);
+//                            iv_pingjiaCP.setImageResource(R.mipmap.chaping_icons);
+//                        }else if(orderlist.get(position).getTypePJ().equals("1")){
+//                            evaluateTagNamesDTOS.get(position2).setSelect(false);
+//                        }
                         if(evaluateTagNamesDTOS.get(position2).isSelect()){
                             tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
                             tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
@@ -352,7 +357,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     }else if(orderlist.get(position).getTypePJ().equals("1")){
                         iv_pingjiaCP.setImageResource(R.mipmap.pingjia_chaping_icons);
                         iv_pingjiaHP.setImageResource(R.mipmap.haoping_icons);
-
                     }
                     if(position==0){
                         ll_pingjiaView.setVisibility(View.VISIBLE);
@@ -370,9 +374,12 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
                         orderlist.get(position).setTypePJ("1");
                         et_pingjia.setHint("我哪里做的不好，你一定要告诉我！");
+                        notifyDataSetChanged();
                         if(position==0){
                             getShopBiaoQian(orderlist.get(position).getStoreMpId()+"","1");
+
                         }
+
                     }
                 });
                 iv_pingjiaHP.setOnClickListener(new View.OnClickListener() {
@@ -380,9 +387,11 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     public void onClick(View view) {
                         orderlist.get(position).setTypePJ("0");
                         et_pingjia.setHint("尽情夸奖我吧！");
+                        notifyDataSetChanged();
                         if(position==0){
                             getShopBiaoQian(orderlist.get(position).getStoreMpId()+"","0");
                         }
+
 
                     }
                 });
@@ -473,8 +482,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
         getGoodList();
         getShopFWBiaoQian(1);
         getShopFWBiaoQian(2);
-        reccy_SJMYDView.setVisibility(View.GONE);
-        reccy_QSMYDView.setVisibility(View.GONE);
+
 
     }
     private List<OrderListBean.Items> orderlist=new ArrayList<>();
@@ -525,8 +533,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 logistics_SJscore.setScore(5);
                 for (int i=0;i<orderlist.size();i++){
                     orderlist.get(i).setTypePJ("0");
-
-
                 }
                 if(orderlist.size()>0){
                     getShopBiaoQian(orderlist.get(0).getStoreMpId()+"","0");
@@ -545,6 +551,16 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }
                 break;
             case R.id.commit_btn:
+                for (int i=0;i<orderlist.size();i++){
+                    if(TextUtils.isEmpty(orderlist.get(i).getTypePJ())){
+                        showToast("请选择评价的商品");
+                        return;
+                    }
+                }
+                if(TextUtils.isEmpty(et_pingjia.getText().toString())){
+                    showToast("请输入评价内容");
+                    return;
+                }
                 commitPG();
                 break;
         }
@@ -665,6 +681,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
+                    Log.d("===Tag=","===="+result.code);
+
                     if (result != null && result.code==0) {
                         evaluateTagNamesDTOS.clear();
                         for (int i=0;i<result.data.size();i++){
@@ -676,6 +694,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
                             }
                         }
+                        BaseRVAdapterSP.notifyDataSetChanged();
                         baseRVAdapterAll.notifyDataSetChanged();
                     }
                 }, throwable -> {
@@ -729,6 +748,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         }
                         baseRVAdapterSJ.notifyDataSetChanged();
                         baseRVAdapterQS.notifyDataSetChanged();
+                        reccy_SJMYDView.setVisibility(View.GONE);
+                        reccy_QSMYDView.setVisibility(View.GONE);
                     }
                 }, throwable -> {
                     hideLoading();
