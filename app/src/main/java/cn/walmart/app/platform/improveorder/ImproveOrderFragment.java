@@ -59,6 +59,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         // 运费凑单
 //        bundle.putString(EXTRA_TYPE, "11");
 //        bundle.putString(EXTRA_STORE_LIST, "");
+        bundle.putString(EXTRA_TAG_NAME, "运费");
+        bundle.putString(EXTRA_TAG_DESC, "满99元免运费");
 //        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
 //        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
 //        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
@@ -67,11 +69,15 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         bundle.putString(EXTRA_TYPE, "8");
         bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");
         bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
+        bundle.putString(EXTRA_TAG_NAME, "满减");
+        bundle.putString(EXTRA_TAG_DESC, "满99元减90元");
 
         // 券凑单
 //        bundle.putString(EXTRA_TYPE, "8");
 //        bundle.putString(EXTRA_PROMOTION_ID, "903002241128012");
 //        bundle.putString(EXTRA_PROMOTION_TYPE, "200"); //100 活动，200 商品券全场券
+//        bundle.putString(EXTRA_TAG_NAME, "优惠");
+//        bundle.putString(EXTRA_TAG_DESC, "满100元优惠20元");
 
         fragment.setArguments(bundle);
         return fragment;
