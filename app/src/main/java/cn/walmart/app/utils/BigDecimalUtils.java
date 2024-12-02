@@ -59,7 +59,18 @@ public class BigDecimalUtils {
             return false;
         }
     }
+    public static boolean compareBig1(String v1, String v2) {
 
+            BigDecimal b1 = new BigDecimal(v1);
+            BigDecimal b2 = new BigDecimal(v2);
+            int bj = b1.compareTo(b2);
+            if(bj==1){
+                return true;
+            }
+
+      return  false;
+
+    }
     /**
      * 提供精确的加法运算
      *

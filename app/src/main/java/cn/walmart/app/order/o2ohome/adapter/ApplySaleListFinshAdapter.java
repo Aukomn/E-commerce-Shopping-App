@@ -34,7 +34,18 @@ public class ApplySaleListFinshAdapter extends BaseQuickAdapter<MyorderdetailOrd
               TextView tv_price= baseViewHolder.getView(R.id.tv_price);
               TextView tv_number= baseViewHolder.getView(R.id.tv_number);
               tv_price.setText(itemsDTO.getProductPriceSale());
-              tv_number.setText("×"+new BigDecimal(itemsDTO.getProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString());
+              if(itemsDTO.getSupportedReturnTypes()==null){
+                  tv_number.setText("×"+new BigDecimal(itemsDTO.getProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString());
+              }else {
+                  for(int index=0;index<itemsDTO.getSupportedReturnTypes().size();index++){
+                      if(itemsDTO.getSupportedReturnTypes().get(index).getType().equals("2")){
+                          tv_number.setText("×"+new BigDecimal(itemsDTO.getSupportedReturnTypes().get(index).getReturnedReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString());
+                      }
+
+                  }
+              }
+
+
           }catch (Exception e){
               e.printStackTrace();
           }

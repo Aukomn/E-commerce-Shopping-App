@@ -98,6 +98,8 @@ public class AddressViewModel extends BaseViewModel {
                     LocationAddressInfo locationAddressInfo = LocationManager.getInstance().generateLocationAddressInfo();
                     if (addressInfos == null || addressInfos.isEmpty()) {
                         callAddressChange(fragment, locationAddressInfo, null);
+                    } else {
+                        locationFail(fragment, addressInfos);
                     }
                 } else {//定位失败,取最近一次的收货地址
                     locationFail(fragment, addressInfos);
@@ -137,7 +139,7 @@ public class AddressViewModel extends BaseViewModel {
 
     /** 最近一次的添加地址 */
     private AddressListItem getRecentAddress(List<AddressListItem> addressInfos) {
-        if (addressInfos.isEmpty()) return null;
+        if (addressInfos == null || addressInfos.isEmpty()) return null;
         return addressInfos.get(addressInfos.size() - 1);
     }
 

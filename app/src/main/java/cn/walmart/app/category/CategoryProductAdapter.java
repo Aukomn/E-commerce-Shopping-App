@@ -39,16 +39,16 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     public CategoryProductAdapter(List<CategoryProductEntity> data) {
         super(data);
-        initItemType();
-    }
-
-    protected void initItemType() {
         addItemType(0, R.layout.item_category_product2);
         addItemType(1, R.layout.item_category_product);
     }
 
     @Override
     protected void convert(@NonNull BaseViewHolder holder, CategoryProductEntity item) {
+        if (item.getItemType() < 0) {
+            //拓展功能 itemType<0 时，不set数据，直接展示initItemType的布局，
+            return;
+        }
         if (item.getItemType() == 0) {
             holder.setText(R.id.tv_title, item.categoryName);
             return;
@@ -127,7 +127,6 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         } else {
             new ImageTextHelper(textView).insertNetworkImage(tag.scriptIconUrl, name);
-//            new NetworkImageSpanLoader(mContext).loadImageSpan(tag.scriptIconUrl, textView, name, null);
         }
     }
 
@@ -215,10 +214,6 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         // 售价和售卖单元
         TextView tvPrice = holder.getView(R.id.tv_price);
         setPrice(tvPrice, item.unit, item.marketPrice, item.salePriceWithTax, item.hermesPrice);
-
-//        // 划线价
-//        TextView tvCrossedPrice = holder.getView(R.id.tv_crossed_price);
-//        setCrossedPrice(tvCrossedPrice, item.hermesPrice);
     }
 
     /**
@@ -228,26 +223,43 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                           Double marketPrice, Double salePriceWithTax, Double hermesPrice) {
         SpanUtils spanUtils = SpanUtils.with(textView)
                 .append(mContext.getString(R.string.price_unit))
-                .setFontSize(ConvertUtils.sp2px(12));
+                .setFontSize(ConvertUtils.sp2px(12))
+                .setForegroundColor(Color.parseColor("#ED220B"))
+                .setBold();
 
         String firstPrice = String.valueOf(hermesPrice != null && hermesPrice > 0 ? hermesPrice : salePriceWithTax);
         String[] prices = firstPrice.split("\\.");
-        spanUtils.append(prices[0]).setFontSize(ConvertUtils.sp2px(14));
+        spanUtils.append(prices[0])
+                .setFontSize(ConvertUtils.sp2px(14))
+                .setForegroundColor(Color.parseColor("#ED220B"))
+                .setBold();
+
         if (prices.length == 2) {
-            spanUtils.append(".");
-            spanUtils.append(prices[1]).setFontSize(ConvertUtils.sp2px(12));
+            spanUtils.append(".")
+                    .setFontSize(ConvertUtils.sp2px(12))
+                    .setForegroundColor(Color.parseColor("#ED220B"))
+                    .append(prices[1])
+                    .setFontSize(ConvertUtils.sp2px(12))
+                    .setForegroundColor(Color.parseColor("#ED220B"));
         }
 
-        spanUtils.setForegroundColor(Color.parseColor("#ED220B"));
-
         if (unit != null) {
-            spanUtils.append("/").append(unit).setFontSize(ConvertUtils.sp2px(12))
+            spanUtils.appendSpace(ConvertUtils.dp2px(2))
+                    .append("/")
+                    .setFontSize(ConvertUtils.sp2px(12))
+                    .setForegroundColor(Color.parseColor("#AFB4B6"))
+                    .appendSpace(ConvertUtils.dp2px(2))
+                    .append(unit)
+                    .setFontSize(ConvertUtils.sp2px(10))
                     .setForegroundColor(Color.parseColor("#AFB4B6"));
         }
 
         final Double secondPrice = getSecondPrice(marketPrice, salePriceWithTax, hermesPrice);
         if (secondPrice != null) {
-            spanUtils.append(String.valueOf(secondPrice)).setStrikethrough();
+            spanUtils.append(String.valueOf(secondPrice))
+                    .setFontSize(ConvertUtils.sp2px(12))
+                    .setForegroundColor(Color.parseColor("#AFB4B6"))
+                    .setStrikethrough();
         }
 
         spanUtils.create();

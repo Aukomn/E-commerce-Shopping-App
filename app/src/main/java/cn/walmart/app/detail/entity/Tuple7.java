@@ -1,6 +1,6 @@
 package cn.walmart.app.detail.entity;
 
-public class Hexuple<A, B, C, D, E, F> {
+public class Tuple7<A, B, C, D, E, F, G> {
 
     private A first;
     private B second;
@@ -8,14 +8,16 @@ public class Hexuple<A, B, C, D, E, F> {
     private D fourth;
     private E fifth;
     private F sixth;
+    private G seventh;
 
-    public Hexuple(A first, B second, C third, D fourth, E fifth, F sixth) {
+    public Tuple7(A first, B second, C third, D fourth, E fifth, F sixth, G seventh) {
         this.first = first;
         this.second = second;
         this.third = third;
         this.fourth = fourth;
         this.fifth = fifth;
         this.sixth = sixth;
+        this.seventh = seventh;
     }
 
     public void setFirst(A first) {
@@ -42,6 +44,10 @@ public class Hexuple<A, B, C, D, E, F> {
         this.sixth = sixth;
     }
 
+    public void setSeventh(G seventh) {
+        this.seventh = seventh;
+    }
+
     public A getFirst() {
         return first;
     }
@@ -66,5 +72,7 @@ public class Hexuple<A, B, C, D, E, F> {
         return sixth;
     }
 
-
+    public G getSeventh() {
+        return seventh;
+    }
 }

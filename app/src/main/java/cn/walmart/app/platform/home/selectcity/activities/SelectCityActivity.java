@@ -1,7 +1,6 @@
 package cn.walmart.app.platform.home.selectcity.activities;
 
 import android.Manifest;
-import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -13,8 +12,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
 import android.provider.Settings;
+import android.text.Html;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -23,9 +22,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.AbsListView;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
-import android.widget.GridView;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -38,12 +35,18 @@ import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.home.selectcity.binding.Bind;
 import cn.walmart.app.platform.home.selectcity.binding.ViewBinder;
 import cn.walmart.app.platform.home.selectcity.model.CityEntity;
@@ -54,16 +57,6 @@ import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-
-import pub.devrel.easypermissions.EasyPermissions;
 
 /**
  * @author : LiChao
@@ -432,7 +425,12 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 CityEntity cityEntity = totalCityList.get(position);
                 holder.cityKeyTv.setVisibility(View.VISIBLE);
                 holder.cityKeyTv.setText(getAlpha(cityEntity.getKey()));
-                holder.cityNameTv.setText(cityEntity.getName());
+                String searchText = edit_text.getText().toString().trim();
+                String cityName = cityEntity.getName();
+                if (!TextUtils.isEmpty(searchText)) {
+                    cityName = cityName.replace(searchText, "<font color='#0787F3'>" + searchText + "</font>");
+                }
+                holder.cityNameTv.setText(Html.fromHtml(cityName));
 
                 if (position >= 1) {
                     CityEntity preCity = totalCityList.get(position - 1);
@@ -648,7 +646,12 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
             CityEntity cityEntity = cityEntities.get(position);
             holder.cityKeyTv.setVisibility(View.GONE);
-            holder.cityNameTv.setText(cityEntity.getName());
+            String searchText = edit_text.getText().toString().trim();
+            String cityName = cityEntity.getName();
+            if (!TextUtils.isEmpty(searchText)) {
+                cityName = cityName.replace(searchText, "<font color='#0787F3'>" + searchText + "</font>");
+            }
+            holder.cityNameTv.setText(Html.fromHtml(cityName));
 
             return convertView;
         }

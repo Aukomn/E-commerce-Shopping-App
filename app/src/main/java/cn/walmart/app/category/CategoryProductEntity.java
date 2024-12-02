@@ -10,8 +10,11 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
 
     @Override
     public int getItemType() {
-        if (categoryName.equals("猜你喜欢")) {
-            return 0;
+        if (categoryName.equals("GUESS_LIKE")) {
+            return -1;
+        }
+        if (categoryName.equals("NO_MORE_DATA")) {
+            return -2;
         }
         return StringUtils.isEmpty(mpName) && StringUtils.isEmpty(picUrl) ? 0 : 1;
     }

@@ -20,10 +20,9 @@
             app:layout_constraintEnd_toEndOf="@id/iv_image_view"
             app:layout_constraintStart_toStartOf="@id/iv_image_view" />
         <Constraint
-            android:id="@+id/constraint_layout"
+            android:id="@+id/constraint_layout_top"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_height="wrap_content"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/iv_image_view" />
@@ -34,7 +33,7 @@
             android:id="@+id/iv_image_view"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             app:layout_constraintDimensionRatio="w,1:1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHeight_percent="0.2"
@@ -49,17 +48,17 @@
             app:layout_constraintEnd_toEndOf="@id/iv_image_view"
             app:layout_constraintStart_toStartOf="@id/iv_image_view" />
         <Constraint
-            android:id="@+id/constraint_layout"
+            android:id="@+id/constraint_layout_top"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="12dp"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/iv_image_view" />
     </ConstraintSet>
 
     <Transition
+        app:clickAction="transitionToEnd"
         app:constraintSetEnd="@+id/end"
         app:constraintSetStart="@+id/start"
         app:duration="300"
@@ -67,7 +66,7 @@
         <OnSwipe
             app:dragDirection="dragUp"
             app:onTouchUp="stop"
-            app:touchAnchorId="@+id/constraint_layout"
+            app:touchAnchorId="@+id/recycler"
             app:touchAnchorSide="top" />
     </Transition>
 

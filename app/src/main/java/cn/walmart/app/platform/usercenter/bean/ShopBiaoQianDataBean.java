@@ -14,7 +14,23 @@ public class ShopBiaoQianDataBean {
     public String trace;
     public static class DataDTO {
         public long evaluateTagId;
-        public List<String> evaluateTagNames;
+        public List<evaluateTagNamesDTO> evaluateTagNames;
+
+        public List<evaluateTagNamesDTO> getEvaluateTagNames() {
+            return evaluateTagNames;
+        }
+
+        public void setEvaluateTagNames(List<evaluateTagNamesDTO> evaluateTagNames) {
+            this.evaluateTagNames = evaluateTagNames;
+        }
+
+        public long getEvaluateTagId() {
+            return evaluateTagId;
+        }
+
+        public void setEvaluateTagId(long evaluateTagId) {
+            this.evaluateTagId = evaluateTagId;
+        }
     }
     public static class evaluateTagNamesDTO {
         public String evaluateTagNames;

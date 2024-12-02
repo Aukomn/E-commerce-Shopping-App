@@ -609,10 +609,10 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     if (result != null && result.code==0) {
                         evaluateTagNamesDTOS.clear();
                         for (int i=0;i<result.data.size();i++){
-                            for (int i2=0;i2<result.data.get(i).evaluateTagNames.size();i2++){
+                            for (int i2=0;i2<result.data.get(i).data.size();i2++){
                                 ShopBiaoQianDataBean.evaluateTagNamesDTO evaluateTagNamesDTO=new ShopBiaoQianDataBean.evaluateTagNamesDTO();
-                                evaluateTagNamesDTO.evaluateTagId=result.data.get(i).evaluateTagId+"";
-                                evaluateTagNamesDTO.evaluateTagNames=result.data.get(i).evaluateTagNames.get(i2)+"";
+                                evaluateTagNamesDTO.evaluateTagId=result.data.get(i).data.get(i2).evaluateTagId+"";
+                                evaluateTagNamesDTO.evaluateTagNames=result.data.get(i).data.get(i2).evaluateTagNames.get(i2)+"";
                                 evaluateTagNamesDTOS.add(evaluateTagNamesDTO);
 
                             }
