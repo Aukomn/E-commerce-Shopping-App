@@ -408,7 +408,7 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
         addressInfo.error = getError();
         addressInfo.areaCode = getAreaCode();
         addressInfo.areaName = getAreaName();
-        addressInfo.mCity = getCity();
+        addressInfo.cityName = getCity();
 //        info.setLocationAddressInfo(addressInfo);
 //
 //        //首次进入首页时，需要当前城市信息
