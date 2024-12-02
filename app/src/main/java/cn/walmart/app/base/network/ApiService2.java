@@ -28,7 +28,6 @@ import cn.walmart.app.coupon.bean.CouponDetailBean;
 import cn.walmart.app.coupon.bean.CouponUseRecordBean;
 import cn.walmart.app.coupon.bean.GetCouponListBean;
 import cn.walmart.app.coupon.bean.GetCouponNumBean;
-import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.coupon.bean.MyCouponDetailBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.coupon.bean.MyCouponListBean;
@@ -2565,9 +2564,11 @@ public interface ApiService2 {
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/evaluateTags")
     Observable<ShopBiaoQianDataBean> getShopevaluateTags(@Body Map<String, Object> options);
+
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/add")
     Observable<ResultCode> getcommentadd(@Body Map<String, Object> options);
+
     //获取物流和店铺标签-字典
     @POST("social-web/public/config/listMultiCode")
     Observable<ResultCode> getShoplistMultiCode(@Body Map<String, Object> options);
@@ -3010,4 +3011,7 @@ public interface ApiService2 {
     //取消售后申请
     @GET("/oms-api/frontapi/myreverseorderdetail/return/cancel/update")
     Observable<ResponseBody> getMyorderdetailreturncancel(@Query("id") String id);
+
+    @GET("/social-web/frontapi/social/vl/device/bundleAlias?appType=1")
+    Observable<BaseReq<String>> bindPushId(@Query("deviceNo") String cid);
 }
