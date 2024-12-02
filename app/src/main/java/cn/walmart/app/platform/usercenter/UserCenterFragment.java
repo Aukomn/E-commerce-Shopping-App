@@ -74,6 +74,7 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
+import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -255,7 +256,7 @@ public class UserCenterFragment extends BaseFragment {
             R.id.tv_check_orders, R.id.ly_pre_payment,
             R.id.ly_pre_distribution, R.id.ly_distribution, R.id.ly_consumed_order, R.id.ly_refund_after_sales
             , R.id.tv_login_or_register, R.id.coupon_ly, R.id.iv_avatar, R.id.ly_about, R.id.ly_card, R.id.ly_pre_service,
-            R.id.iv_message_a})
+            R.id.iv_message_a, R.id.ly_receive_address})
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_message:
@@ -301,6 +302,9 @@ public class UserCenterFragment extends BaseFragment {
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
                     ((SupportFragment) getParentFragment()).start(new MyCouponFragment());
                 });
+                break;
+            case R.id.ly_receive_address:
+                ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(true));
                 break;
             case R.id.ly_about:
                 startAbout();
