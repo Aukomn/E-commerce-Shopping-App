@@ -2,6 +2,7 @@ package cn.walmart.app.order.layout;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.graphics.Color;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.widget.LinearLayout;
@@ -67,9 +68,12 @@ public class CouponLayout extends LinearLayout {
     @SuppressLint("SetTextI18n")
     public void setData(double discountAmount) {
         if (discountAmount <= 0) {
-            return;
+            tvCouponsPrice.setText("暂无可用");
+            tvCouponsPrice.setTextColor(Color.parseColor("#999999"));
+        } else {
+            tvCouponsPrice.setText("-￥" + discountAmount);
+            tvCouponsPrice.setTextColor(Color.parseColor("#FF4050"));
         }
-        tvCouponsPrice.setText("-￥" + discountAmount);
 
         /*if (!isSelectCoupon) {
             //未选择
