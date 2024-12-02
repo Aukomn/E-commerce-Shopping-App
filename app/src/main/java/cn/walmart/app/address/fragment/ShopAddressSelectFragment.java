@@ -195,14 +195,9 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 pop();
                 break;
             case R.id.address_bottom:
-//                String selectCity = ShareInfo.getInstance().getSelectCity();
-//                if (TextUtils.isEmpty(selectCity)) {
-//                    showToast("请先选择收货城市 ");
-//                } else {
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
                     editAddress(null);
                 });
-//                }
                 break;
             case R.id.rl_expand:
                 mAddressExpand = !mAddressExpand;
