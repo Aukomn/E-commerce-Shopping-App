@@ -3767,6 +3767,7 @@ public class WalmartCheckoutBean implements Parcelable {
         public int hasNotSupportReturnPolicy;
         public String orderWeight;
         public int num;
+        public boolean isSplit;//是否拆单
     }
 
     public static class CouponList {

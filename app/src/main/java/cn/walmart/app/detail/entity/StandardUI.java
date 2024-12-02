@@ -13,7 +13,6 @@ public class StandardUI {
     private List<MerchantProductBean.GoodsSerial> database;
 
     public String mpId;
-    public String name;
 
     public Double price;
     public Double marketPrice;
@@ -144,6 +143,12 @@ public class StandardUI {
 
     private String getBindingImage(String mainAttrValueId, String secondaryAttrValueId) {
         return getDataBaseCheckItem(mainAttrValueId, secondaryAttrValueId).merchantProdMedia.pictureUrl;
+    }
+
+    public String getCheckItemMpId() {
+        return getDataBaseCheckItem(getCheckItem4List(main).getAttrValueId(),
+                getCheckItem4List(secondary).getAttrValueId()
+        ).mpid;
     }
 
     public String getStandardBuild() {

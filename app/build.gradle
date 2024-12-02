@@ -75,20 +75,6 @@ android {
         }
     }
 
-//    applicationVariants.all { variant ->
-//        variant.outputs.all { output ->
-//            if (variant.buildType.name == 'release') {
-//                variant.packageApplicationProvider.get().outputDirectory = new File(project.rootDir.absolutePath + "/apk")
-//
-//                def appName = '沃尔玛'
-//                def appVersionName = getVersionName()
-//                def releaseTime = new Date().format("yyyy-MM-dd", TimeZone.getTimeZone("UTC"))
-//
-//                outputFileName = appName + "_" + appVersionName + "_" + releaseTime + "_" + variant.buildType.name + ".apk"
-//            }
-//        }
-//    }
-
     buildTypes {
         release {
             minifyEnabled false
@@ -110,17 +96,14 @@ android {
     buildFeatures {
         viewBinding true
     }
-    repositories {
-        flatDir {
-            dirs 'libs'
+
+    configurations.all {
+        resolutionStrategy {
+            force 'androidx.core:core:1.6.0'
+            force 'androidx.fragment:fragment:1.1.0'
+            force 'androidx.appcompat:appcompat:1.2.0'
         }
     }
-//    configurations.all {
-//        resolutionStrategy {
-//            force 'androidx.core:core:1.6.0'
-//            force 'androidx.fragment:fragment:1.1.0'
-//        }
-//    }
 
 }
 dependencies {

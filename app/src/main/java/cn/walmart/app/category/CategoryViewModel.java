@@ -34,7 +34,7 @@ public class CategoryViewModel extends BaseViewModel {
     public final MutableLiveData<Boolean> refreshOrLoadMore = new MutableLiveData<>();
     public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
 
-    public void getCateList(BaseFragment context) {
+    public void getCateList(BaseFragment context) { //获取分类列表
         showLoading(context.requireContext());
         Map<String, Object> params = new ArrayMap<>();
         params.put("type", 1);
@@ -59,7 +59,7 @@ public class CategoryViewModel extends BaseViewModel {
         params.put("preview", 1);
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getNextLevelCategoryList(params)
+                .getNextLevelCategoryList(params)//二级目录
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
@@ -178,7 +178,7 @@ public class CategoryViewModel extends BaseViewModel {
     }
 
 
-    public void getFilter(BaseFragment context) {
+    public void getFilter(BaseFragment context) {  //筛选列表
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getFilterList()

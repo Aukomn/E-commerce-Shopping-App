@@ -4,43 +4,10 @@
     android:layout_height="56dp"
     android:background="@color/color_F3F5F6"
     android:gravity="center"
-    android:orientation="horizontal"
-    android:paddingLeft="10dp"
-    android:paddingRight="10dp">
-
-    <View
-        android:layout_width="wrap_content"
-        android:layout_height="2dp"
-        android:layout_weight="1"
-        android:background="#DCE0E4" />
+    android:orientation="horizontal" >
 
     <ImageView
-        android:layout_width="16dp"
-        android:layout_height="16dp"
-        android:layout_marginLeft="8dp"
-        android:layout_marginRight="8dp"
-        android:src="@drawable/ic_walmart_logo_small" />
-
-    <TextView
-        android:id="@+id/tv_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="没有更多内容了"
-        android:textColor="#FFAFB4B6"
-        android:textSize="@dimen/sp_14"
-        android:visibility="visible" />
-
-    <ImageView
-        android:layout_width="16dp"
-        android:layout_height="16dp"
-        android:layout_marginLeft="8dp"
-        android:layout_marginRight="8dp"
-        android:src="@drawable/ic_walmart_logo_small" />
-
-    <View
-        android:layout_width="wrap_content"
-        android:layout_height="2dp"
-        android:layout_weight="1"
-        android:background="#DCE0E4" />
+        android:src="@drawable/bottom_no_more_data" />
 </LinearLayout>

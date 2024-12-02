@@ -94,13 +94,18 @@
             app:layout_constraintStart_toEndOf="@id/tv_goods_limit"
             app:layout_constraintTop_toTopOf="@id/tv_goods_limit" />
 
-        <LinearLayout
-            android:id="@+id/ll_coupon_layout"
-            android:layout_width="wrap_content"
+        <com.google.android.flexbox.FlexboxLayout
+            android:id="@+id/fl_coupon_layout"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="8dp"
-            android:orientation="horizontal"
+            android:layout_marginEnd="12dp"
+            android:clipChildren="true"
+            app:alignItems="stretch"
+            app:flexWrap="nowrap"
+            app:justifyContent="flex_start"
+            app:layout_constraintEnd_toStartOf="@id/tv_goods_look"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_goods_price" />
 
@@ -111,9 +116,9 @@
             android:text="去看看"
             android:textColor="#ED220B"
             android:textSize="13sp"
-            app:layout_constraintBottom_toBottomOf="@id/ll_coupon_layout"
+            app:layout_constraintBottom_toBottomOf="@id/fl_coupon_layout"
             app:layout_constraintEnd_toStartOf="@id/iv_goods_look"
-            app:layout_constraintTop_toTopOf="@id/ll_coupon_layout" />
+            app:layout_constraintTop_toTopOf="@id/fl_coupon_layout" />
 
         <ImageView
             android:id="@+id/iv_goods_look"
@@ -151,7 +156,7 @@
             app:layout_constraintBottom_toTopOf="@id/tv_goods_desc"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/tv_goods_name_flag"
-            app:layout_constraintTop_toBottomOf="@id/ll_coupon_layout"
+            app:layout_constraintTop_toBottomOf="@id/fl_coupon_layout"
             app:layout_goneMarginBottom="12dp"
             app:layout_goneMarginStart="12dp" />
 
@@ -175,6 +180,12 @@
             android:layout_height="wrap_content"
             android:visibility="gone"
             app:constraint_referenced_ids="tv_goods_limit,iv_goods_limit_flag" />
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/group_goods_coupon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="fl_coupon_layout,tv_goods_look,iv_goods_look" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

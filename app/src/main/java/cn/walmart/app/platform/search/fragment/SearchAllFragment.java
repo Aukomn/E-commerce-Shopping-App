@@ -6,6 +6,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -117,6 +118,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     CheckBox cb_price;
     @BindView(R.id.sort_screen)
     TextView sort_screen;
+    @BindView(R.id.sort_screen_drawable)
+    ImageView sort_screen_drawable;
     @BindView(R.id.filterView)
     FilterView filterView;
 
@@ -332,13 +335,20 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     }
 
     private void refreshTabStatus() {
-        switch (params.getDeliveryCode()) {
-            case 1:
-                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                break;
-            default:
-                tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+        if (params.getDeliveryCode() == 1) {
+            tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+        } else {
+            tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
         }
+
+        if (params.getDeliveryCode() == 0) {
+            sort_screen.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+            sort_screen_drawable.setImageResource(R.mipmap.screen_unchecked_icon);
+        } else {
+            sort_screen.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+            sort_screen_drawable.setImageResource(R.mipmap.screen_checked_icon);
+        }
+
         if (params.getField() == null) {
             tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
             tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));

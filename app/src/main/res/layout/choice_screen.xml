@@ -63,24 +63,31 @@
         </LinearLayout>
 
 
-        <FrameLayout
+        <LinearLayout
             android:id="@+id/screen_container"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/sort_screen"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:drawableRight="@mipmap/screen_unchecked_icon"
-                android:drawablePadding="4dp"
                 android:text="筛选"
                 android:textColor="@color/color_5c6163"
                 android:textSize="14sp" />
 
-        </FrameLayout>
+            <ImageView
+                android:id="@+id/sort_screen_drawable"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dp"
+                android:src="@mipmap/screen_unchecked_icon" />
+
+        </LinearLayout>
 
     </LinearLayout>
 

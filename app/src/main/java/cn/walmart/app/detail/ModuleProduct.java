@@ -7,7 +7,6 @@ import android.graphics.Paint;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -21,11 +20,13 @@ import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+import com.google.android.flexbox.FlexboxLayout;
 import com.youth.banner.Banner;
 
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.bean.model.ShareInfo;
@@ -74,16 +75,14 @@ public class ModuleProduct {
                     break;
                 }
             }
+            banner.removeIndicator();
             if (hasVideo) {
                 VideoNumIndicator videoNumIndicator = new VideoNumIndicator(activity);
                 videoNumIndicator.setList(viewModel.bannerList.getValue());
                 banner.setIndicator(videoNumIndicator);
                 banner.setOnBannerListener((data, position) -> {
-                    if (position != 0) {
-                        ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
-                        newList.remove(0);
-                        startToImageActivity(newList);
-                    }
+                    ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
+                    startToImageActivity(new ArrayList<>(newList.stream().filter(it -> it.type != 7).collect(Collectors.toList())));
                 });
             } else {
                 banner.setIndicator(new ImageNumIndicator(activity));
@@ -156,26 +155,41 @@ public class ModuleProduct {
             }
         });
         viewModel.couponTag.observe(activity, it -> {
-            binding.llCouponLayout.removeAllViews();
+            binding.flCouponLayout.removeAllViews();
             if (it != null && !it.isEmpty()) {
+                binding.groupGoodsCoupon.setVisibility(View.VISIBLE);
                 for (RespCouponTag respCouponTag : it) {
                     if (respCouponTag.getCouponTagList() != null && !respCouponTag.getCouponTagList().isEmpty()) {
                         for (int i = 0; i < respCouponTag.getCouponTagList().size(); i++) {
-                            if (binding.llCouponLayout.getChildCount() > 1) break;
-                            View view = activity.getLayoutInflater().inflate(R.layout.coupon_tag_view, binding.llCouponLayout, false);
+                            FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
+                            params.setFlexShrink(0);
+                            View view = activity.getLayoutInflater().inflate(R.layout.coupon_tag_view, binding.flCouponLayout, false);
                             TextView text = view.findViewById(R.id.coupon_text);
                             text.setText(respCouponTag.getCouponTagList().get(i).getTagDesc());
-                            if (binding.llCouponLayout.getChildCount() > 0) {
-                                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
+                            if (binding.flCouponLayout.getChildCount() > 0) {
                                 params.setMarginStart(dpToPx(activity));
-                                view.setLayoutParams(params);
                             }
-                            binding.llCouponLayout.addView(view);
+                            view.setLayoutParams(params);
+                            binding.flCouponLayout.addView(view);
+                        }
+                    }
+                    if (respCouponTag.getOptionTagList() != null && !respCouponTag.getOptionTagList().isEmpty()) {
+                        for (int i = 0; i < respCouponTag.getOptionTagList().size(); i++) {
+                            FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
+                            params.setFlexShrink(0);
+                            View view = activity.getLayoutInflater().inflate(R.layout.promotions_tag_view, binding.flCouponLayout, false);
+                            TextView text = view.findViewById(R.id.promotions_text);
+                            text.setText(respCouponTag.getOptionTagList().get(i).getTagDesc());
+                            if (binding.flCouponLayout.getChildCount() > 0) {
+                                params.setMarginStart(dpToPx(activity));
+                            }
+                            view.setLayoutParams(params);
+                            binding.flCouponLayout.addView(view);
                         }
                     }
                 }
             } else {
-                binding.llCouponLayout.setVisibility(View.GONE);
+                binding.groupGoodsCoupon.setVisibility(View.GONE);
             }
         });
         viewModel.superscriptVO.observe(activity, it -> {

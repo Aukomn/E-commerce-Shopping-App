@@ -21,8 +21,12 @@ import com.blankj.utilcode.util.SizeUtils;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+
+import org.greenrobot.eventbus.EventBus;
+
 import cn.walmart.app.R;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
+import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.order.myorder.bean.OrderListEntity;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
 import cn.walmart.app.utils.DateUtil;
@@ -52,7 +56,15 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             String endTime = item.countDownEndTimeStr+"";
             if (!TextUtils.isEmpty(endTime)) {
                 long longEndTime = DateUtil.timestampFromTime(endTime, DateUtil.DateFormatYMdHms);
+
                 tw_active_timer.start(longEndTime - System.currentTimeMillis());
+                tw_active_timer.setOnCountdownEndListener(new TimerWidget.OnCountdownEndListener() {
+                    @Override
+                    public void onEnd(TimerWidget cv) {
+                        Log.d("====EndTimeStr=","=="+longEndTime);
+                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, item.orderCode));
+                    }
+                });
                 tw_active_timer.setVisibility(View.VISIBLE);
 
             }
@@ -324,8 +336,10 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }
 
         if(item.orderStatus==1999){
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
             holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
             holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+            holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
             if(item.operations.canReorderInvoice.display){
                 holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.VISIBLE);
             }else {

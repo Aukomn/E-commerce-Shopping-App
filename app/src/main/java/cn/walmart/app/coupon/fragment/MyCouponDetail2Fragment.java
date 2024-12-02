@@ -1,5 +1,6 @@
 package cn.walmart.app.coupon.fragment;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -35,10 +36,12 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.CouponUseRecordBean;
+import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.coupon.bean.MyCouponDetailBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.platform.search.fragment.classify.CouponGoodsFragment;
 import cn.walmart.app.utils.DateUtil;
+import io.flutter.Log;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -114,13 +117,17 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     TextView tv_shiyongxuzhi_content;
 
 
-    private MyCouponItemBean.DataDTO item;
+    private String hermesId;
+    private String couponId;
     private String couponType;
 
-    public static MyCouponDetail2Fragment getInstance(String str, String couponType) {
+    private MyCouponDetail2Bean.DataDTO item;
+
+    public static MyCouponDetail2Fragment getInstance(String hermesId, String couponId, String couponType) {
         MyCouponDetail2Fragment detailFragment = new MyCouponDetail2Fragment();
         Bundle bundle = new Bundle();
-        bundle.putString("data", str);
+        bundle.putString("hermesId", hermesId);
+        bundle.putString("couponId", couponId);
         bundle.putString("type", couponType);
         detailFragment.setArguments(bundle);
         return detailFragment;
@@ -139,23 +146,59 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
-        item = GsonUtils.fromJson(getArguments().getString("data"), MyCouponItemBean.DataDTO.class);
+        hermesId = getArguments().getString("hermesId");
+        couponId = getArguments().getString("hermesId");
         couponType = getArguments().getString("type");
-        initData();
+        if (TextUtils.isEmpty(hermesId)) {
+            hermesId = "";
+        }
+        if (TextUtils.isEmpty(couponId)) {
+            couponId = "";
+        }
+        if (TextUtils.isEmpty(couponType)) {
+            couponType = "";
+        }
+
+        getCouponDetail();
     }
+
+    /**
+     * 获取优惠券详情
+     */
+    private void getCouponDetail() {
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+//                .getMycouponDetail(hermesId, couponId)
+                .getMyCouponDetail("903021241202004", "1863430829872635909")
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    hideLoading();
+                    Log.e("dddd", "dddd");
+                    Log.e("dddd", result.getData());
+//                    item = result.getData();
+//                    initData();
+                }, throwable -> {
+                    Log.e("dddd", "eeeee");
+                    hideLoading();
+                });
+    }
+
 
     private void initData() {
         String storeNames = "";
         if (item.getStoreList() != null && item.getStoreList().size() > 0 && !item.getStoreList().equals("[]")) {
-            for (MyCouponItemBean.DataDTO.StoreListBean item : item.getStoreList()) {
-                storeNames += item.getName() + ";";
+            for (MyCouponDetail2Bean.DataDTO.StoreListBean item1 : item.getStoreList()) {
+                storeNames += item1.getName() + ";";
             }
         }
         tv_shiyongmendian_content.setText(storeNames);
         String deliveryFangshis = "";
         if (item.getDeliveryTypeList() != null && item.getDeliveryTypeList().size() > 0 && !item.getDeliveryTypeList().equals("[]")) {
-            for (MyCouponItemBean.DataDTO.DeliveryTypeListBean item : item.getDeliveryTypeList()) {
-                deliveryFangshis += item.getDescZh() + ";";
+            for (MyCouponDetail2Bean.DataDTO.DeliveryTypeListBean item1 : item.getDeliveryTypeList()) {
+                deliveryFangshis += item1.getDescZh() + ";";
             }
         }
         tv_peisongfangshi_content.setText(deliveryFangshis);
@@ -166,11 +209,11 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         } else if (item.getCouponScope() == 21) {
             String stackingCouponType = "";
             if (item.getStackingCouponTypeList() != null && item.getStackingCouponTypeList().length > 0 && !item.getStackingCouponTypeList().equals("[]")) {
-                for (int item : item.getStackingCouponTypeList()) {
-                    if (item == 2) {
+                for (int item1 : item.getStackingCouponTypeList()) {
+                    if (item1 == 2) {
                         stackingCouponType = "可叠加全场券";
                     }
-                    if (item == 21) {
+                    if (item1 == 21) {
                         stackingCouponType = "";
                     }
                 }
@@ -414,7 +457,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
      * 小于等于48小时且大于24小时显示为“明天到期”；
      * 小于24小时显示为“仅剩hh:mm:ss”
      */
-    private String formatData(MyCouponItemBean.DataDTO item) {
+    private String formatData(MyCouponDetail2Bean.DataDTO item) {
         Calendar now = Calendar.getInstance();
         Calendar end = Calendar.getInstance();
         end.setTime(DateUtil.parseTime(item.getEndTime(), "yyyy-MM-dd HH:mm:ss"));
@@ -434,7 +477,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         return "仅剩" + DateUtil.hasFormatSeconds((int) diff);
     }
 
-    private boolean isEffective(MyCouponItemBean.DataDTO item) {
+    private boolean isEffective(MyCouponDetail2Bean.DataDTO item) {
         Calendar now = Calendar.getInstance();
         Calendar start = Calendar.getInstance();
         start.setTime(DateUtil.parseTime(item.getStartTime(), "yyyy-MM-dd HH:mm:ss"));
@@ -453,10 +496,12 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                     showToast("没有适用门店");
                     break;
                 }
-                ((SupportFragment) getParentFragment()).start(MyCouponUseStoreListFragment.getInstance(GsonUtils.toJson(item.getStoreList())));
-
+                startCouponStoreListFragment();
                 break;
-
         }
+    }
+
+    private void startCouponStoreListFragment() {
+        start(MyCouponUseStoreListFragment.getInstance(GsonUtils.toJson(item)));
     }
 }
