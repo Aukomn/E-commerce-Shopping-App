@@ -381,6 +381,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                         }
                     }
             }
+            if (params.getPriceRange() != null && !params.getPriceRange().isEmpty()) {
+                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+            }
         }
 
     }

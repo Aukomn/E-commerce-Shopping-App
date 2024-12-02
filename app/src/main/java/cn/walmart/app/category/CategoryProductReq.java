@@ -24,7 +24,7 @@ public class CategoryProductReq {
     private String field = null;
     private String sequenceId;
     private int pageNum = 1;
-    private int pageSize = 10;
+    private int pageSize = 20;
 
     private String storeList; //凑单参数
     private String promotionId;//凑单参数
@@ -68,6 +68,9 @@ public class CategoryProductReq {
         this.priceRange = priceRange;
     }
 
+    public String getPriceRange() {
+        return priceRange;
+    }
 
     public void setField(@FieldType String field) {
         this.field = field;
