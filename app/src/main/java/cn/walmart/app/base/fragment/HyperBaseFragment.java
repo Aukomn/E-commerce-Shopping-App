@@ -14,8 +14,6 @@ import com.trello.rxlifecycle3.RxLifecycle;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import com.trello.rxlifecycle3.android.RxLifecycleAndroid;
 
-import org.greenrobot.eventbus.EventBus;
-
 import cn.walmart.app.base.HyperBaseViewModel;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ToastUtil;
@@ -143,7 +141,6 @@ public abstract class HyperBaseFragment extends SupportFragment implements Lifec
         lifecycleSubject.onNext(FragmentEvent.DESTROY_VIEW);
         super.onDestroyView();
         hideSoftInput();
-        EventBus.getDefault().unregister(this);
     }
 
     @Override
