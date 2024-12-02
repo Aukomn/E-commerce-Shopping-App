@@ -263,6 +263,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     }
 
     private void stopVideo(int position) {
+        if (binding == null) return;
         if (player == null) {
             RecyclerView.ViewHolder viewHolder = binding.moduleProduct.banner.getAdapter().getViewHolder();
             if (viewHolder instanceof BannerVideoHolder) {
