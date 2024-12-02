@@ -2,8 +2,9 @@ package cn.walmart.app.address.bean;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.text.TextUtils;
 
-public class AddressListItem implements Parcelable {
+public class AddressListItem implements Parcelable, PopTextBean {
 
     //是否在服务范围内
     public boolean support;
@@ -456,4 +457,13 @@ public class AddressListItem implements Parcelable {
             return new AddressListItem[size];
         }
     };
+
+    @Override
+    public String getText() {
+        if (TextUtils.isEmpty(userName) || TextUtils.isEmpty(mobile)) return "";
+        if (userName.length() > 3) {
+            return userName.substring(0, 2) + "... " + mobile;
+        }
+        return userName + " " + mobile;
+    }
 }

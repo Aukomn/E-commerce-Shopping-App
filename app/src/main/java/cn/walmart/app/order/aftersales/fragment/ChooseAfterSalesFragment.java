@@ -1,8 +1,6 @@
 package cn.walmart.app.order.aftersales.fragment;
 
 import android.annotation.SuppressLint;
-import android.content.ContentResolver;
-import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -20,33 +18,22 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.alibaba.fastjson.JSON;
+import com.blankj.utilcode.util.NetworkUtils;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import com.gyf.immersionbar.ImmersionBar;
 
 import com.luck.picture.lib.basic.PictureSelector;
 import com.luck.picture.lib.config.PictureConfig;
-import com.luck.picture.lib.config.PictureMimeType;
 import com.luck.picture.lib.config.SelectMimeType;
-import com.luck.picture.lib.engine.CompressFileEngine;
 import com.luck.picture.lib.entity.LocalMedia;
-import com.luck.picture.lib.interfaces.OnKeyValueResultCallbackListener;
-import com.luck.picture.lib.interfaces.OnResultCallbackListener;
-import com.sobot.chat.api.apiUtils.GsonUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
-import org.json.JSONObject;
-import org.w3c.dom.Text;
-
-import java.io.ByteArrayOutputStream;
-import java.io.File;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -58,8 +45,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.order.aftersales.bean.CommonResultBean;
-import cn.walmart.app.order.comment.fragment.CommenShopBean;
+import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.order.o2ohome.adapter.ChooseAfterSalesAdapter;
@@ -67,20 +53,12 @@ import cn.walmart.app.order.o2ohome.adapter.SelectPicAdapter;
 import cn.walmart.app.order.o2ohome.model.GlideEngine;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;
 import cn.walmart.app.order.platform.dialog.ApplySaleOrderReasonDialog;
-import cn.walmart.app.order.platform.dialog.CancelOrderReasonDialog;
-import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.FileUtil;
-import cn.walmart.app.utils.GlideUtils;
-import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
-import okhttp3.ResponseBody;
 import timber.log.Timber;
-import top.zibin.luban.Luban;
-import top.zibin.luban.OnCompressListener;
 
 public class ChooseAfterSalesFragment extends BaseFragment {
     @BindView(R.id.recyclerview)
@@ -186,7 +164,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 }
 
             }
-
+            tv_apply.setText( "提交申请("+selectresultlist.size()+")");
             chooseAfterSalesAdapter.setNewData(selectresultlist);
             recyclerview.setAdapter(chooseAfterSalesAdapter);
 
@@ -237,7 +215,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
             @Override
             public void Click(int position) {
                 if (localMedialist.size() - 1 == position) {
-                    if (TextUtils.isEmpty(localMedialist.get(position).getRealPath())) {
+                    if (TextUtils.isEmpty(localMedialist.get(position).getPath())) {
                         choicePic();
                     }
                 }
@@ -246,9 +224,9 @@ public class ChooseAfterSalesFragment extends BaseFragment {
             @Override
             public void delete(int position) {
                 localMedialist.remove(position);
-                if (localMedialist.size() == 0 || localMedialist.size() == 6) {
-                    localMedialist.add(new LocalMedia());
-                }
+                 if(!TextUtils.isEmpty(localMedialist.get(localMedialist.size()-1).getPath())){
+                     localMedialist.add(new LocalMedia());
+                 }
                 selectPicAdapter.setList(localMedialist);
             }
         });
@@ -305,7 +283,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     ToastUtils.show("请选择退货方式");
                     return;
                 }
-                showLoading();
+
                 MyreverseordercenterRequest myreverseordercenterRequest = new MyreverseordercenterRequest();
                 List<MyreverseordercenterRequest.ItemListDTO> itemListDTOList = new ArrayList<>();
 
@@ -314,29 +292,30 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString());
                     itemListDTO.setGoodsStatus(1);
                     itemListDTO.setReturnProductItemNum(Integer.parseInt(selectresultlist.get(index).getApplynum()));
-
+                    itemListDTO.setProportion(selectresultlist.get(index).getProportion());
                     itemListDTO.setSoItemId(selectresultlist.get(index).getSoItemId());
                     itemListDTOList.add(itemListDTO);
                 }
                 if (TextUtils.isEmpty(et_reason.getText().toString())) {
                     ToastUtils.show("请填写退款说明");
+                    return;
                 }else {
                     myreverseordercenterRequest.setReturnRemark(et_reason.getText().toString());
                 }
-                   if(TextUtils.isEmpty(returnReason)){
-                       ToastUtils.show("请选择退款原因");
+                 if(TextUtils.isEmpty(returnReason)){
+                     ToastUtils.show("请选择退款原因");
+                     return;
                    }else {
                        myreverseordercenterRequest.setReturnReason(returnReason);
                        myreverseordercenterRequest.setReturnReasonId(returnReasonId);
                    }
-
                 myreverseordercenterRequest.setItemList(itemListDTOList);
                 myreverseordercenterRequest.setType(type);
                 myreverseordercenterRequest.setGoodsReturnType(goodsReturnType);
                 myreverseordercenterRequest.setOrderCode(getArguments().getString(EXTRA_ORDER_CODE));
                 myreverseordercenterRequest.setReturnPicList(returnPicList);
                 Log.v("--->myreverseo","myreverseordercenterRequest="+new Gson().toJson(myreverseordercenterRequest));
-
+                showLoading();
                 RetrofitClient.getInstance()
                         .getNewApiService()
                         .postMyreverseordercenter(myreverseordercenterRequest)
@@ -347,13 +326,13 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                                 String results = result.string();
                                 Log.v("--->myreverseo","myreverseordercenterRequest="+results);
                                 if (!TextUtils.isEmpty(results)) {
-                                   CommonResultBean commonResultBean= new Gson().fromJson(results, CommonResultBean.class);
+                                    MyreverseordercenterBean commonResultBean= new Gson().fromJson(results, MyreverseordercenterBean.class);
                                    if(commonResultBean.getCode().equals("0")){
-                                       startWithPop(AfterSaleDetailsFragment.newInstance(getArguments().getString(EXTRA_ORDER_CODE)));
-                                       pop();
+                                       startWithPop(AfterSaleDetailsFragment.newInstance(commonResultBean.getData().get(0)));
                                    }else {
                                        ToastUtils.show(commonResultBean.getMessage());
                                    }
+
                                 }
                                 hideLoading();
                             } catch (Exception e) {
@@ -439,6 +418,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     public void updatePersonAvatar(ArrayList<LocalMedia> urilist) throws Exception {
         localMedialist.clear();
         returnPicList.clear();
+        showLoading();
         for (int index = 0; index < urilist.size(); index++) {
             final InputStream inputStream = getContext().getContentResolver().openInputStream(Uri.parse(urilist.get(index).getPath()));
             final byte[] bytes = FileUtil.toByteArray(inputStream);
@@ -449,6 +429,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
             HashMap<String, String> map = new HashMap<>();
             map.put("file", str);
+
             RetrofitClient.getInstance().getNewApiService().updatePersonAvatar1(map)
                     .map(new ResultCodeTransformFunction<>())
                     .subscribeOn(Schedulers.io())
@@ -458,6 +439,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                             LocalMedia localMedia = new LocalMedia();
                             localMedia.setPath(result.getUrl());
                             localMedialist.add(localMedia);
+
                             returnPicList.add(result.getUrl());
                         }
                         if (urilist.size() == localMedialist.size()) {
@@ -467,12 +449,12 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                                 localMedialist.add(new LocalMedia());
                             }
                             selectPicAdapter.setList(localMedialist);
+                            hideLoading();
                             Log.v("--->returnPicList", "gson=" + new Gson().toJson(returnPicList));
                         }
 
                     }, throwable -> {
                         hideLoading();
-
                         Timber.e(throwable, throwable.getMessage());
                     });
         }
