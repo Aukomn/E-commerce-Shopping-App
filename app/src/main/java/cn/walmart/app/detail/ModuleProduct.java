@@ -134,6 +134,12 @@ public class ModuleProduct {
                 binding.tvGoodsLinePrice.setPaintFlags(binding.tvGoodsLinePrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
             }
 
+            if ("新人价".equals(it.hermesPriceTag)) {
+                binding.groupNewPrice.setVisibility(View.VISIBLE);
+            } else {
+                binding.groupNewPrice.setVisibility(View.GONE);
+            }
+
             binding.tvGoodsDeliveryType.setVisibility(TextUtils.isEmpty(it.deliveryTypes) ? View.GONE : View.VISIBLE);
             if (!TextUtils.isEmpty(it.deliveryTypes)) {
                 switch (it.deliveryTypes.split(",")[0]) {
@@ -229,7 +235,7 @@ public class ModuleProduct {
                 for (MerchantProductBean.GoodsSerial goodsSerial : it) {
                     if (goodsSerial.merchantProdMedia == null || TextUtils.isEmpty(goodsSerial.merchantProdMedia.pictureUrl)) {
                         goodsSerial.merchantProdMedia = new MerchantProductBean.SerialMerchantProdMedia();
-                        goodsSerial.merchantProdMedia.pictureUrl = "https://qa-hyper-app-1313306507.cos.ap-guangzhou.myqcloud.com/bktdev-mdsezhongtai-8487831373961052160.jpeg";
+                        goodsSerial.merchantProdMedia.pictureUrl = "";
                     }
                 }
                 MerchantProductBean.GoodsSerial goodsSerial = it.get(0);

@@ -89,6 +89,7 @@ public class MerchantProductBean {
         public Double price;
         public Double marketPrice;
         public Double hermesPrice;
+        public String hermesPriceTag;
         public Double minPrice;
         public Double stockNum;
         public Integer isWeighted;//是否称重产品0：否 1：是
