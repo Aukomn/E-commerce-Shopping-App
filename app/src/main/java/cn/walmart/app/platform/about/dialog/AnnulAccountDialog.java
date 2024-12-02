@@ -52,6 +52,8 @@ import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.widget.dialog.NewBaseDialog;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import io.reactivex.Observable;
+import io.reactivex.Single;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -63,13 +65,14 @@ import timber.log.Timber;
 public class AnnulAccountDialog extends NewBaseDialog implements View.OnClickListener {
     private final String moblie;
     private TextView tv_code_error;
-    private  TextView dialog_phone;
-    private   Button bt_annul;
-    private  CountDownTimerButton countDownTimerButton;
+    private TextView dialog_phone;
+    private Button bt_annul;
+    private CountDownTimerButton countDownTimerButton;
 
     @BindView(R.id.ed_annul)
     SeaEditText ed_annul;
-Context context;
+    Context context;
+
     public AnnulAccountDialog(Context context, String moblie) {
         super(context);
         this.context = context;
@@ -83,15 +86,15 @@ Context context;
         parent.setBackgroundColor(Color.WHITE);
         View view = LayoutInflater.from(context).inflate(R.layout.dialog_annul_login, parent, false);
 
-        tv_code_error=view.findViewById(R.id.tv_code_error);
-        dialog_phone=view.findViewById(R.id.dialog_phone);
+        tv_code_error = view.findViewById(R.id.tv_code_error);
+        dialog_phone = view.findViewById(R.id.dialog_phone);
         if (!TextUtils.isEmpty(moblie)) {
-            dialog_phone.setText("发送短信验证码到手机\n"+moblie);
+            dialog_phone.setText("发送短信验证码到手机\n" + moblie);
 
         }
-        countDownTimerButton=view.findViewById(R.id.count_down_text);
-        ed_annul=view.findViewById(R.id.ed_annul);
-        bt_annul=view.findViewById(R.id.bt_annul);
+        countDownTimerButton = view.findViewById(R.id.count_down_text);
+        ed_annul = view.findViewById(R.id.ed_annul);
+        bt_annul = view.findViewById(R.id.bt_annul);
         view.findViewById(R.id.iv_close).setOnClickListener(view12 -> {
             AnnulAccountDialog.this.dismiss();
         });
@@ -124,7 +127,7 @@ Context context;
         window.setWindowAnimations(R.style.Theme_dialog_loading);
         //设置为全屏dialog
         WindowManager.LayoutParams params = window.getAttributes();
-        params.width = (int) (ScreenUtil.getDisplayWidth() *0.8);
+        params.width = (int) (ScreenUtil.getDisplayWidth() * 0.8);
         params.height = WindowManager.LayoutParams.WRAP_CONTENT;
     }
 
@@ -200,25 +203,41 @@ Context context;
                 .subscribeOn(Schedulers.io())
 
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
+                .flatMap(registerResponse -> {
+                    if (registerResponse.isSuccessful()) {
+                        return RetrofitClient.getInstance().getNewApiService().logOffAdd().subscribeOn(Schedulers.io());
+                    } else {
+                        return Observable.empty();
+                    }
+                }).flatMap(logOffAddResponse -> {
+                    if (logOffAddResponse.isSuccessful()) {
+                        return RetrofitClient.getInstance().getNewApiService().logOffUpdate("默认注销原因").subscribeOn(Schedulers.io());
+                    } else {
+                        // 返回一个空的 Observable 表示错误
+                        DialogUtil.dismissYJGLoadingDialog();
+                        return Observable.empty();
+                    }
+                })
+                .subscribe(finalResult -> {
                     DialogUtil.dismissYJGLoadingDialog();
-                    if (result.isSuccessful()) {
+                    if (finalResult.isSuccessful()) {
                         ToastUtil.alert(context, "注销成功");
                         tv_code_error.setVisibility(View.GONE);
                         AccountHelper.getInstance().emptyLoginData();
-                  new Handler().postDelayed(new Runnable() {
-                      @Override
-                      public void run() {
-                          dismiss();
-                          EventBus.getDefault().post(new GoHomeEvent());
-                      }
-                  },500);
+                        new Handler().postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                dismiss();
+                                EventBus.getDefault().post(new GoHomeEvent());
+                            }
+                        }, 500);
 
-//                        Intent intent = LoginBaseActivity.getIntentWithFragment(context, LoginFragment.class);
-//                        context.startActivity(intent);
+                        Intent intent = LoginBaseActivity.getIntentWithFragment(context, LoginFragment.class);
+                        context.startActivity(intent);
 
                     } else {
-                        ToastUtil.alert(context, result.getMsg());
+                        DialogUtil.dismissYJGLoadingDialog();
+                        ToastUtil.alert(context, finalResult.getMsg());
                         tv_code_error.setVisibility(View.VISIBLE);
                     }
 
