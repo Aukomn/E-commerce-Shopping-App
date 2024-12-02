@@ -169,7 +169,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMycouponDetail(hermesId, couponId)
+                .getMyCouponDetail(hermesId, couponId)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
