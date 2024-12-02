@@ -365,9 +365,6 @@ public class UserCenterFragment extends BaseFragment {
         //loadMemberCashCoupon();
         //未读消息
         getMsgCount();
-        //省钱卡信息
-        bindBuyCouponAction(null);
-        getMoneySaveCardInfo();
 
         if (AccountHelper.getInstance().isLogin()) {
             try {
@@ -391,9 +388,8 @@ public class UserCenterFragment extends BaseFragment {
             mAvatarIV.setImageResource(R.mipmap.default_avatar_icon);
             mLoginWithRegisterTV.setText(getResources().getString(R.string.str_login_register));
         }
-        mFragment = this;
-
-
+        //省钱卡信息
+        getMoneySaveCardInfo();
     }
 
     private String getMipmapToUri(int resId) {
@@ -430,6 +426,9 @@ public class UserCenterFragment extends BaseFragment {
         getQrCodeConfig();
         getGoodsShoppingAction();
         initGoodsShoopingView(null);
+        //省钱卡信息
+        bindBuyCouponAction(null);
+        getMoneySaveCardInfo();
         //需要登录后再次调用的接口
         //needLoginRequest();
     }
@@ -2068,7 +2067,7 @@ public class UserCenterFragment extends BaseFragment {
      * 刷新省钱卡状态
      *
      */
-    void setMoneySaveCard(MoneySaveCardBean cardBean) {
+    private void setMoneySaveCard(MoneySaveCardBean cardBean) {
         ivRight.setVisibility(View.GONE);
         llCardDesc.setVisibility(View.VISIBLE);
         clCardNum.setVisibility(View.GONE);
