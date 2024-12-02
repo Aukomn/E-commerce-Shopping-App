@@ -2180,6 +2180,9 @@ public class MyorderdetailOrderBean {
 
                     private Object itemReason;
 
+                    private String proportionMap;
+
+
                     public String getType() {
                         return type;
                     }
