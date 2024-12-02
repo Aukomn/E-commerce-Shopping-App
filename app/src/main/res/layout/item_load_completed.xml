@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="2dp"
         android:layout_weight="1"
-        android:background="#DCE0E4" />
+        android:background="@drawable/shape_goods_detail_line_0" />
 
     <ImageView
         android:layout_width="16dp"
@@ -42,5 +42,5 @@
         android:layout_width="wrap_content"
         android:layout_height="2dp"
         android:layout_weight="1"
-        android:background="#DCE0E4" />
+        android:background="@drawable/shape_goods_detail_line_180" />
 </LinearLayout>
