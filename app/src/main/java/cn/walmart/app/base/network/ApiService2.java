@@ -245,6 +245,7 @@ import cn.walmart.app.platform.usercenter.bean.PartnersStatusBean;
 import cn.walmart.app.platform.usercenter.bean.PrizeListBean;
 import cn.walmart.app.platform.usercenter.bean.RechargeListBean;
 import cn.walmart.app.platform.usercenter.bean.SetPayPasswordBean;
+import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianBean;
 import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
 import cn.walmart.app.platform.usercenter.bean.VIPCouponBean;
@@ -2566,7 +2567,7 @@ public interface ApiService2 {
 
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/evaluateTags")
-    Observable<ShopBiaoQianDataBean> getShopevaluateTags(@Body Map<String, Object> options);
+    Observable<ShopBiaoQianBean> getShopevaluateTags(@Body Map<String, Object> options);
 
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/add")

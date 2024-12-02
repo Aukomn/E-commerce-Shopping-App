@@ -17,13 +17,21 @@
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <LinearLayout
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="right|center_vertical"
+        android:gravity="center_vertical"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         android:orientation="horizontal">
+        <TextView
+            android:id="@+id/tv_OrderTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="15dp"
+            android:layout_centerVertical="true"
+            tools:text="2022 22"
+            android:textColor="#111314"/>
         <cn.walmart.app.widget.timber.TimerWidget
             android:id="@+id/tw_active_timer"
             android:layout_width="wrap_content"
@@ -55,6 +63,8 @@
             app:timeBgDivisionLineColor="@color/card_red_color"
             app:timeBgDivisionLineSize="1dp"
             app:timeBgRadius="4dp"
+            android:layout_centerVertical="true"
+            android:layout_toLeftOf="@+id/tv_order_state"
             app:timeBgSize="20dp"
             app:timeTextColor="@color/color_ed220b"
             app:timeTextSize="13sp" />
@@ -62,11 +72,13 @@
             android:id="@+id/tv_order_state"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_alignParentRight="true"
             android:textColor="@color/color_111314"
             android:textSize="@dimen/sp_13"
             tools:text="已完成" />
 
-    </LinearLayout>
+    </RelativeLayout>
 
     <LinearLayout
         android:id="@+id/ll_action"
