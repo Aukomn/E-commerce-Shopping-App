@@ -158,6 +158,15 @@ public class OrderListBean {
         private int minPurchaseQty;//起订量
         private int orderSource;
         private String typePJ;
+        private String contentPJ;
+
+        public String getContentPJ() {
+            return contentPJ;
+        }
+
+        public void setContentPJ(String contentPJ) {
+            this.contentPJ = contentPJ;
+        }
 
         public String getTypePJ() {
             return typePJ;

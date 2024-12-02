@@ -9,6 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/shape_bg_white_bottom_co_16"
+        android:clickable="true"
         android:orientation="vertical"
         android:paddingLeft="@dimen/dp_16"
         android:paddingTop="@dimen/dp_6"

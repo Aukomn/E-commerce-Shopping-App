@@ -306,6 +306,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     TimerWidget tw_activeNew_timer;
     @BindView(R.id.map_Newview)
     MapView map_Newview;
+    @BindView(R.id.ll_pay_type)
+    LinearLayout ll_pay_type;
     private String shareCardUrl;//分享的卡片
 
     OrderDetailItemAdapter orderDetailItemAdapter;
@@ -736,7 +738,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         option.put("addAddress", params);
         option.put("businessType", "1");
         option.put("activityPlatform", "1");
-        option.put("positioner", ShareInfo.getInstance().getPositioner());
+        option.put("positioner", ShareInfo.getInstance().getPositioner()+"");
         option.put("areaCode", params.cityCode);
         showLoading();
 
@@ -1106,7 +1108,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .subscribe(result -> {
                     hideLoading();
                     if(result.isSuccess()){
-                        showToast("加入购物车成功");
+                        showToast("已有"+isxuanzheShop+"件商品加入购物车");
                         if(popupWindowCard!=null){
                             popupWindowCard.dismiss();
                         }
@@ -2118,6 +2120,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
         PaymentAmount=result.getPaymentAmount();
         tv_pay_type.setText(result.getPaymentChannelStr());
+        if(TextUtils.isEmpty(result.getPaymentChannelStr())){
+            ll_pay_type.setVisibility(View.GONE);
+        }else {
+            ll_pay_type.setVisibility(View.VISIBLE);
+        }
         tv_invoice.setText(ordersBean.getInvoiceTitleContent() + "\n" + ordersBean.getTaxpayerIdentificationCode());
 
         helper.setGone(R.id.ly_cuxiao, result.getOrderPromotionDiscount() != 0);

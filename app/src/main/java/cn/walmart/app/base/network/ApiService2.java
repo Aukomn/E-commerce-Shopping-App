@@ -2564,8 +2564,10 @@ public interface ApiService2 {
 
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/evaluateTags")
-    Observable<ResultCode<List<ShopBiaoQianDataBean>>> getShopevaluateTags(@Body Map<String, Object> options);
-
+    Observable<ShopBiaoQianDataBean> getShopevaluateTags(@Body Map<String, Object> options);
+    //商品标签
+    @POST("social-web/frontapi/mycommentpublish/comment/add")
+    Observable<ResultCode> getcommentadd(@Body Map<String, Object> options);
     //获取物流和店铺标签-字典
     @POST("social-web/public/config/listMultiCode")
     Observable<ResultCode> getShoplistMultiCode(@Body Map<String, Object> options);
