@@ -94,7 +94,7 @@ public class CategoryFragment extends BaseFragment {
         binding.btnCart.setOnClickListener(v -> {
             //进入购物车
         });
-        binding.etKey.setOnClickListener(v ->{
+        binding.etKey.setOnClickListener(v -> {
             ((SupportFragment) getParentFragment()).start(PlatformSearchFragment.newInstance("category"));
         });
 
@@ -145,7 +145,7 @@ public class CategoryFragment extends BaseFragment {
 
         binding.btnPrice.setOnClickListener(v -> {
             binding.cbPrice.setChecked(true);
-            binding.filterView.showPriceView((type, low, high) -> {
+            binding.filterView.showPriceView(params.getSortBy(), (type, low, high) -> {
                 if (low != 0 || high != 0) {
                     params.setPriceRange(low + "," + high);
                 }

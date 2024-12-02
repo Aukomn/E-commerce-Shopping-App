@@ -39,7 +39,7 @@ public class FilterView extends LinearLayout {
         super(context, attrs);
     }
 
-    public void showPriceView(CategoryPopup.PriceSortCallback callback) {
+    public void showPriceView(int sortBy, CategoryPopup.PriceSortCallback callback) {
         clear();
         if (currentTab.equals("showPriceView")) {
             currentTab = "clear";
@@ -49,12 +49,14 @@ public class FilterView extends LinearLayout {
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_price_sort, null);
         addView(view);
         RadioGroup mRadioGroup = findViewById(R.id.radioGroup);
-        AtomicInteger type = new AtomicInteger(SortType.DEFAULT);
+        AtomicInteger type = new AtomicInteger(sortBy);
         mRadioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
             if (checkedId == R.id.btn_high_to_low) {
                 type.set(SortType.DEC);
             } else if (checkedId == R.id.btn_low_to_high) {
                 type.set(SortType.ASC);
+            } else {
+                type.set(SortType.DEFAULT);
             }
         });
         EditText etLow = findViewById(R.id.et_low);
@@ -78,6 +80,23 @@ public class FilterView extends LinearLayout {
             currentTab = "clear";
             clear();
         });
+        Log.i("Alex", "==============");
+        Log.i("Alex", "sortBy = " + sortBy);
+        switch (sortBy) {
+            case SortType.DEFAULT:
+//                mRadioGroup.check(R.id.btn_default);
+                ((RadioButton) findViewById(R.id.btn_default)).setChecked(true);
+                break;
+            case SortType.ASC:
+//                mRadioGroup.check(R.id.btn_low_to_high);
+                ((RadioButton) findViewById(R.id.btn_low_to_high)).setChecked(true);
+                break;
+            case SortType.DEC:
+//                mRadioGroup.check(R.id.btn_high_to_low);
+                ((RadioButton) findViewById(R.id.btn_high_to_low)).setChecked(true);
+                break;
+
+        }
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
 
