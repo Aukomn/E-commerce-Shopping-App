@@ -28,6 +28,7 @@ import cn.walmart.app.coupon.adapters.CouponsItemAdapter;
 import cn.walmart.app.coupon.adapters.MyCouponUseStoreListAdapter;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.GetCouponListBean;
+import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
@@ -43,7 +44,7 @@ public class MyCouponUseStoreListFragment extends BaseFragment {
     ImageView ivGoback;
 
 
-    private MyCouponItemBean.DataDTO item;
+    private MyCouponDetail2Bean.DataDTO item;
     public static MyCouponUseStoreListFragment getInstance(String data) {
         MyCouponUseStoreListFragment fragment = new MyCouponUseStoreListFragment();
         Bundle bundle = new Bundle();
@@ -71,7 +72,7 @@ public class MyCouponUseStoreListFragment extends BaseFragment {
     @Override
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         super.onLazyInitViewExt(savedInstanceState);
-        item = GsonUtils.fromJson(getArguments().getString("data"), MyCouponItemBean.DataDTO.class);
+        item = GsonUtils.fromJson(getArguments().getString("data"), MyCouponDetail2Bean.DataDTO.class);
 
         adapter = new MyCouponUseStoreListAdapter(item.getStoreList());
         adapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER));

@@ -4,12 +4,9 @@ import java.util.List;
 
 public class MyCouponDetail2Bean {
 
-
     private String code;
     private String message;
     private DataDTO data;
-    private int total;
-    private int totalPages;
     private boolean success;
 
     public String getCode() {
@@ -36,22 +33,6 @@ public class MyCouponDetail2Bean {
         this.data = data;
     }
 
-    public int getTotal() {
-        return total;
-    }
-
-    public void setTotal(int total) {
-        this.total = total;
-    }
-
-    public int getTotalPages() {
-        return totalPages;
-    }
-
-    public void setTotalPages(int totalPages) {
-        this.totalPages = totalPages;
-    }
-
     public boolean isSuccess() {
         return success;
     }
@@ -66,9 +47,6 @@ public class MyCouponDetail2Bean {
         private String descZh;
         private long hermesId;
         private String couponId;
-        private int isInterestCard;//是否省钱卡：0否，1是
-
-        private String interestCardTag;//是否省钱卡标签
         private int couponScope;
         private int couponType;
         private int useLimit;
@@ -83,19 +61,11 @@ public class MyCouponDetail2Bean {
         private List<Integer> batchReceiveMethodList;
         private int appCanUse;
         private int storeCanUse;
-        private List<StoreListBean> storeList;
-        private List<DeliveryTypeListBean> deliveryTypeList;
-        private int[] stackingCouponTypeList;
-
-
-
-        public String getInterestCardTag() {
-            return interestCardTag;
-        }
-
-        public void setInterestCardTag(String interestCardTag) {
-            this.interestCardTag = interestCardTag;
-        }
+        private List<StoreListDTO> storeList;
+        private List<String> deliveryTypeList;
+        private List<Integer> stackingCouponTypeList;
+        private String isInterestCard;  //是否省钱卡：0否，1是
+        private String interestCardTag;  //是否省钱卡标签
 
         public String getId() {
             return id;
@@ -249,43 +219,50 @@ public class MyCouponDetail2Bean {
             this.storeCanUse = storeCanUse;
         }
 
-        public List<StoreListBean> getStoreList() {
+        public List<StoreListDTO> getStoreList() {
             return storeList;
         }
 
-        public void setStoreList(List<StoreListBean> storeList) {
+        public void setStoreList(List<StoreListDTO> storeList) {
             this.storeList = storeList;
         }
 
-        public List<DeliveryTypeListBean> getDeliveryTypeList() {
+        public List<String> getDeliveryTypeList() {
             return deliveryTypeList;
         }
 
-        public void setDeliveryTypeList(List<DeliveryTypeListBean> deliveryTypeList) {
+        public void setDeliveryTypeList(List<String> deliveryTypeList) {
             this.deliveryTypeList = deliveryTypeList;
         }
 
-        public int[] getStackingCouponTypeList() {
+        public List<Integer> getStackingCouponTypeList() {
             return stackingCouponTypeList;
         }
 
-        public void setStackingCouponTypeList(int[] stackingCouponTypeList) {
+        public void setStackingCouponTypeList(List<Integer> stackingCouponTypeList) {
             this.stackingCouponTypeList = stackingCouponTypeList;
         }
 
-        public int getIsInterestCard() {
+        public String getIsInterestCard() {
             return isInterestCard;
         }
 
-        public void setIsInterestCard(int isInterestCard) {
+        public void setIsInterestCard(String isInterestCard) {
             this.isInterestCard = isInterestCard;
         }
 
-        public static class StoreListBean {
-            private String address;
-            private String name;
-            private String storeNbr;
+        public String getInterestCardTag() {
+            return interestCardTag;
+        }
 
+        public void setInterestCardTag(String interestCardTag) {
+            this.interestCardTag = interestCardTag;
+        }
+
+        public static class StoreListDTO {
+            private String address;
+            private String storeNbr;
+            private String name;
 
             public String getAddress() {
                 return address;
@@ -295,14 +272,6 @@ public class MyCouponDetail2Bean {
                 this.address = address;
             }
 
-            public String getName() {
-                return name;
-            }
-
-            public void setName(String name) {
-                this.name = name;
-            }
-
             public String getStoreNbr() {
                 return storeNbr;
             }
@@ -310,53 +279,13 @@ public class MyCouponDetail2Bean {
             public void setStoreNbr(String storeNbr) {
                 this.storeNbr = storeNbr;
             }
-        }
 
-        public static class DeliveryTypeListBean {
-            private String descZh;
-            private String endTime;
-            private int faceValue;
-            private String hermesId;
-            private String id;
-
-            public String getDescZh() {
-                return descZh;
+            public String getName() {
+                return name;
             }
 
-            public void setDescZh(String descZh) {
-                this.descZh = descZh;
-            }
-
-            public String getEndTime() {
-                return endTime;
-            }
-
-            public void setEndTime(String endTime) {
-                this.endTime = endTime;
-            }
-
-            public int getFaceValue() {
-                return faceValue;
-            }
-
-            public void setFaceValue(int faceValue) {
-                this.faceValue = faceValue;
-            }
-
-            public String getHermesId() {
-                return hermesId;
-            }
-
-            public void setHermesId(String hermesId) {
-                this.hermesId = hermesId;
-            }
-
-            public String getId() {
-                return id;
-            }
-
-            public void setId(String id) {
-                this.id = id;
+            public void setName(String name) {
+                this.name = name;
             }
         }
     }

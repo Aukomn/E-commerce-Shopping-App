@@ -2966,7 +2966,7 @@ public interface ApiService2 {
     Observable<MyCouponItemBean> getMycouponList(@Query("page") int page, @Query("limit") int limit, @Query("couponScope") String couponScope);
 
     @GET("hermes-web/frontapi/mycoupon/get")
-    Observable<BaseReq<String>> getMyCouponDetail(@Query("hermesId") String hermesId, @Query("couponId") String couponId);
+    Observable<MyCouponDetail2Bean> getMyCouponDetail(@Query("hermesId") String hermesId, @Query("couponId") String couponId);
 
     /**
      * 获取消息未读接口
