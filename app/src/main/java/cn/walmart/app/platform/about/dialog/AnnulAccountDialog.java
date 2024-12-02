@@ -32,6 +32,7 @@ import org.greenrobot.eventbus.EventBus;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
@@ -179,13 +180,13 @@ public class AnnulAccountDialog extends NewBaseDialog implements View.OnClickLis
                 .subscribe(result -> {
                     if (result.isSuccessful()) {
                     } else {
-                        ToastUtil.alert(context, result.getMsg());
+                        ToastUtil.alertDefault(context, result.getMsg());
                     }
                     Log.i("注销 获取验证码", result.isSuccessful() + "");
 
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
-                    ToastUtil.alert(context, throwable.getMessage());
+                    ToastUtil.alertDefault(context, throwable.getMessage());
                 });
 
     }
@@ -201,27 +202,31 @@ public class AnnulAccountDialog extends NewBaseDialog implements View.OnClickLis
                 .getNewApiService()
                 .unnulVerifiCode(options)
                 .subscribeOn(Schedulers.io())
-
+                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .flatMap(registerResponse -> {
-                    if (registerResponse.isSuccessful()) {
-                        return RetrofitClient.getInstance().getNewApiService().logOffAdd().subscribeOn(Schedulers.io());
+                    if (registerResponse.getCode().equals("0")) {
+                        return RetrofitClient.getInstance().getNewApiService().logOffAdd().subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS);
                     } else {
+                        DialogUtil.dismissYJGLoadingDialog();
+                        ToastUtil.alertDefault(context, !TextUtils.isEmpty(registerResponse.getMessage())?registerResponse.getMessage():"注销失败")    ;
                         return Observable.empty();
                     }
                 }).flatMap(logOffAddResponse -> {
-                    if (logOffAddResponse.isSuccessful()) {
-                        return RetrofitClient.getInstance().getNewApiService().logOffUpdate("默认注销原因").subscribeOn(Schedulers.io());
+                    if (logOffAddResponse.getCode().equals("0")) {
+                        return RetrofitClient.getInstance().getNewApiService().logOffUpdate("默认注销原因").subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS);
                     } else {
                         // 返回一个空的 Observable 表示错误
                         DialogUtil.dismissYJGLoadingDialog();
+                        ToastUtil.alertDefault(context, !TextUtils.isEmpty(logOffAddResponse.getMessage())?logOffAddResponse.getMessage():"注销失败")    ;
+
                         return Observable.empty();
                     }
                 })
                 .subscribe(finalResult -> {
                     DialogUtil.dismissYJGLoadingDialog();
-                    if (finalResult.isSuccessful()) {
-                        ToastUtil.alert(context, "注销成功");
+                    if (finalResult.getCode().equals("0")) {
+                        ToastUtil.alertDefault(context, "注销成功");
                         tv_code_error.setVisibility(View.GONE);
                         AccountHelper.getInstance().emptyLoginData();
                         new Handler().postDelayed(new Runnable() {
@@ -237,14 +242,16 @@ public class AnnulAccountDialog extends NewBaseDialog implements View.OnClickLis
 
                     } else {
                         DialogUtil.dismissYJGLoadingDialog();
-                        ToastUtil.alert(context, finalResult.getMsg());
+                        ToastUtil.alertDefault(context, finalResult.getMessage());
                         tv_code_error.setVisibility(View.VISIBLE);
                     }
 
                 }, throwable -> {
                     DialogUtil.dismissYJGLoadingDialog();
                     Timber.e(throwable, throwable.getMessage());
-                    ToastUtil.alert(context, throwable.getMessage());
+                    ToastUtil.alertDefault(context, !TextUtils.isEmpty(throwable.getMessage())?throwable.getMessage():"注销失败")    ;
+
+//                    ToastUtil.alert(context, throwable.getMessage());
                 });
 
     }

@@ -2949,19 +2949,19 @@ public interface ApiService2 {
     @Headers({"Content-Type:application/json;charset=UTF-8", "Accept:application/json"})
 
     @POST("/ouser-web/frontapi/verifi/mobile/login/get")
-    Observable<ResultCode> unnulVerifiCode(@Body Map<String, Object> options);
+    Observable<BaseReq> unnulVerifiCode(@Body Map<String, Object> options);
 
     /**
      * 注销申请接口
      */
     @GET("/ouser-web/frontapi/logoff/add")
-    Observable<ResultCode> logOffAdd();
+    Observable<BaseReq> logOffAdd();
 
     /**
      * 会员注销接口
      */
     @GET("/ouser-web/frontapi/logoff/update")
-    Observable<ResultCode> logOffUpdate(  @Query("logoffReason") String logoffReason);
+    Observable<BaseReq> logOffUpdate(  @Query("logoffReason") String logoffReason);
 
     /**
      * 获取首页广告弹窗列表
