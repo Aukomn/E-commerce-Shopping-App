@@ -95,6 +95,7 @@ import cn.walmart.app.platform.cart.bean.PlusVipBean;
 import cn.walmart.app.platform.cart.model.CartListBean;
 import cn.walmart.app.platform.dialog.DiscountDetailsDialog;
 import cn.walmart.app.platform.dialog.SwitchYtaiDialog;
+import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.search.fragment.classify.PromotionGoodsFragment;
 import cn.walmart.app.platform.search.widget.CouponView;
 import cn.walmart.app.platform.usercenter.fragment.BuyCouponListFragment;
@@ -790,7 +791,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                        cartAdSourceList.add(cartAdSourceItemBean);
 //                    }
 //        bindEmptyView();
-        getShopcarInfo();
+
 //                    List<CartAdSourceBean.ShiliOldStreetPlus> ShiliOldStreetPlus = result.getData().getShiliOldStreetPlus();
 //                    if (ShiliOldStreetPlus != null && ShiliOldStreetPlus.size() > 0) {
 //                        if (isShowPlusView) {
@@ -1326,7 +1327,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     }
 
     private void getAdFirst() {
-        getAdSource();
+//        getAdSource();
+        getShopcarInfo();
     }
 
     FirstItemAdapter firstItemAdapter;
@@ -1942,25 +1944,30 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     tv_freightStatus.setVisibility(View.VISIBLE);
                 }
             }
-            if (!TextUtils.isEmpty(cartStoreListBean.getDeliveryName())) {
-                switch (cartStoreListBean.getDeliveryName()) {
-                    case "极速达":
-                        tv_deliveryName.setTextColor(Color.parseColor("#0787F3"));
+            tv_freightStatus.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
 
-                        break;
-                    case "全程配":
-                        tv_deliveryName.setTextColor(Color.parseColor("#8E360D"));
-
-                        break;
-                    case "全城配":
-                        tv_deliveryName.setTextColor(Color.parseColor("#8E360D"));
-
-                        break;
-                    case "半日达":
-                        tv_deliveryName.setTextColor(Color.parseColor("#54B92A"));
+                    //活动传100,优惠券200
+//                            start(  ImproveOrderFragment.newInstanceDeliverFee(  cartStoreListBean.getFreightDesc(), "100", hermesListBean.getTagName(), hermesListBean.getTagDesc()));
                 }
-                tv_deliveryName.setText(cartStoreListBean.getDeliveryName());
+            });
+
+
+//            if (!TextUtils.isEmpty(cartStoreListBean.getDeliveryType())) {
+            switch (cartStoreListBean.getDeliveryType()) {
+                case 1:
+                    tv_deliveryName.setTextColor(Color.parseColor("#0787F3"));
+                    break;
+                case 3:
+                    tv_deliveryName.setTextColor(Color.parseColor("#8E360D"));
+                    break;
+                case 2:
+                    tv_deliveryName.setTextColor(Color.parseColor("#54B92A"));
+                    break;
             }
+            tv_deliveryName.setText(cartStoreListBean.getDeliveryName());
+//            }
             if (!TextUtils.isEmpty(cartStoreListBean.getDeliveryDesc())) {
                 tv_deliveryDesc.setText(cartStoreListBean.getDeliveryDesc());
             }
@@ -2139,7 +2146,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             RelativeLayout rl_manjian = baseViewHolder.getView(R.id.rl_manjian);
             SwipeMenuLayout swipeMenuLayout = (SwipeMenuLayout) baseViewHolder.getView(R.id.root);
             swipeMenuLayout.setSwipeEnable(true);
-            if (hermesListBean != null) {
+            if (hermesListBean != null && hermesListBean.getHermesId() != 0) {
                 if (baseViewHolder.getAdapterPosition() == 0) {
                     rl_manjian.setVisibility(View.VISIBLE);
                     tips.setText(!TextUtils.isEmpty(hermesListBean.getTips()) ? hermesListBean.getTips() : "");
@@ -2152,6 +2159,16 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             } else {
                 rl_manjian.setVisibility(View.GONE);
             }
+            go_coudan.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if (hermesListBean == null) {
+                        return;
+                    }
+                    //活动传100,优惠券200
+//                    start(ImproveOrderFragment.newInstancePromotion("" + hermesListBean.getHermesId(), "100", hermesListBean.getTagName(), hermesListBean.getTagDesc()));
+                }
+            });
 
             if (itemListBean.getOptionalDeliveryTypeList() != null && itemListBean.getOptionalDeliveryTypeList()
                     .size() > 0) {
@@ -2193,23 +2210,23 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 @Override
                 public void onClick(View view) {
                     //删除单个商品
-//                    new PromptNewPopup(getContext())
-//                            .setContent("确定删除该商品？")
-//                            .setLeftText("取消")
-//                            .setRightText("删除")
-//                            .withRightClick(new View.OnClickListener() {
-//                                @Override
-//                                public void onClick(View v) {
+                    new PromptNewPopup(getContext())
+                            .setContent("确定删除该商品？")
+                            .setLeftText("取消")
+                            .setRightText("删除")
+                            .withRightClick(new View.OnClickListener() {
+                                @Override
+                                public void onClick(View v) {
                     deleteCart(itemListBean);
                     swipeMenuLayout.smoothClose();
-//                                }
-//                            }).withLeftClick(new View.OnClickListener() {
-//                                @Override
-//                                public void onClick(View view) {
-//                                    swipeMenuLayout.smoothClose();
-//                                }
-//                            })
-//                            .showPopupWindow();
+                                }
+                            }).withLeftClick(new View.OnClickListener() {
+                                @Override
+                                public void onClick(View view) {
+                                    swipeMenuLayout.smoothClose();
+                                }
+                            })
+                            .showPopupWindow();
 
                 }
             });
