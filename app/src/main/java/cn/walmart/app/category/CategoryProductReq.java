@@ -233,22 +233,10 @@ public class CategoryProductReq {
         params.put("historyType", 0);
         params.put("preview", 1);
         params.put("keyword", keyword);
-//        if (field != null) {
-//            params.put("field", field);
-//        }
-//        if (sortBy != null) {
-//            params.put("sortBy", sortBy);
-//        }
-
-//        String positioner = ShareInfo.getInstance().getPositioner();
-//        positioner = positioner + "-" + deliveryCode;
         if (!TextUtils.isEmpty(positioner)) {
             params.put("positioner", positioner);
-        } else { //test
+        } else {
             params.put("positioner", ShareInfo.getInstance().getPositioner());
-        }
-        if (!TextUtils.isEmpty(priceRange)) {
-            params.put("priceRange", priceRange);
         }
         if (!TextUtils.isEmpty(sequenceId)) {
             params.put("sequenceId", sequenceId);
