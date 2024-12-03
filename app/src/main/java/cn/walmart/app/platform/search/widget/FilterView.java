@@ -1,6 +1,7 @@
 package cn.walmart.app.platform.search.widget;
 
 import android.content.Context;
+import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
@@ -22,9 +23,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import cn.walmart.app.R;
-import cn.walmart.app.category.CategoryPopup;
 import cn.walmart.app.category.FieldType;
-import cn.walmart.app.category.FilterAdapter;
 import cn.walmart.app.category.FilterDeliverAdapter;
 import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.category.SortType;
@@ -356,22 +355,27 @@ public class FilterView extends LinearLayout {
         String textPriceHighToLow = getContext().getString(R.string.price_from_high_to_low);
         if (currentLabel == null) {
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
+            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         } else if (currentLabel.equals(textSale)) {
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
+            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         } else if (currentLabel.equals(textPriceLowToHigh)) {
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(true);
+            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setTypeface(null, Typeface.BOLD);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         } else if (currentLabel.equals(textPriceHighToLow)) {
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(true);
+            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setTypeface(null, Typeface.BOLD);
         } else {
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
+            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         }
@@ -425,6 +429,11 @@ public class FilterView extends LinearLayout {
             buttons[i].setText(deliveryDTO.deliveryName);
             buttons[i].setVisibility(VISIBLE);
             buttons[i].setChecked(deliveryDTO.isSelected);
+            if (deliveryDTO.isSelected) {
+                buttons[i].setTypeface(null, Typeface.BOLD);
+            } else {
+                buttons[i].setTypeface(null, Typeface.NORMAL);
+            }
         }
         mRadioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
             String deliveryName;

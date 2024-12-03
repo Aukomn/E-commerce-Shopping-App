@@ -465,13 +465,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
                     if (name.equals("全部")) {
                         name = "价格区间";
+                        filter_price_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                    } else {
+                        filter_price_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
                     }
                     filter_price_name.setText(name);
-                    if (priceRange != null) {
-                        filter_price_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                    } else {
-                        filter_price_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                    }
                     resetAndGetImproveData();
                 });
                 break;

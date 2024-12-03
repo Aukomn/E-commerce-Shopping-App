@@ -622,7 +622,6 @@ public class CategoryFragment extends BaseFragment {
         });
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
-            params.setPriceRange(null);
             if (data == null || data.isEmpty()) {
                 if (productAdapter.getData().isEmpty()) {
                     binding.llDefault.setVisibility(View.VISIBLE);

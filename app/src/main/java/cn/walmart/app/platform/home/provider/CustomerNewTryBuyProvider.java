@@ -120,26 +120,30 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             //  减去左右两边边距及itemDecepetion设置的间距
             int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
             ImageView imageView = holder.getView(R.id.iv_home_new_customer_shopping);
-            Glide.with(mFragment).asBitmap().load(item.picUrl).into(new SimpleTarget<Bitmap>() {
-                @Override
-                public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                    int width = resource.getWidth();
-                    int height = resource.getHeight();
-                    LinearLayout cardView = holder.getView(R.id.ll_new_customer_item);
-                    if (cardView != null) {
-                       /* ViewGroup.LayoutParams params = cardView.getLayoutParams();
-                        params.width = itemWidth;
-                        params.height = itemWidth * height / width;
-                        cardView.setLayoutParams(params);
-                        resource = zoomImg(resource, params.width, params.height);*/
-                        imageView.setImageBitmap(resource);
+            if(null != item.picUrl && !"null".equals(item.picUrl)){
+          /*      Glide.with(mFragment).asBitmap().load(item.picUrl).into(new SimpleTarget<Bitmap>() {
+                    @Override
+                    public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+                        int width = resource.getWidth();
+                        int height = resource.getHeight();
+                        CardView cardView = holder.getView(R.id.cv_new_customer_card);
+                        if (cardView != null) {
+                            ViewGroup.LayoutParams params = cardView.getLayoutParams();
+                            params.width = cardView.getWidth();
+                            params.height = cardView.getHeight();
+                            cardView.setLayoutParams(params);
+                            resource = zoomImg(resource, params.width, params.height);
+                            imageView.setImageBitmap(resource);
+                        }
                     }
-                }
-            });
+                })*/;
+                Glide.with(mFragment).asBitmap().load(item.picUrl).into(imageView);
+            }
+
             double realPrice = item.salePriceWithTax;
             holder .setText(R.id.tv_new_customer_go_shopping_real_price, getPrice("" + PriceUtils.zHuan2(realPrice)))
-                    .setGone(R.id.tv_home_new_customer_address, !StringUtil.isEmpty(item.subtitle))
-                    .setText(R.id.tv_home_new_customer_address, "           "+item.subtitle)
+                    .setGone(R.id.tv_home_new_customer_address, !StringUtil.isEmpty(item.mpName))
+                    .setText(R.id.tv_home_new_customer_address, "           "+item.mpName)
 //                    .setGone(R.id.tv_goods_unit, !StringUtil.isEmpty(item.unit))
 //                    .setText(R.id.tv_goods_unit, "/"+item.unit) //  销售单位
                     .setOnClickListener(R.id.ll_new_customer_item, v -> {
@@ -273,6 +277,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 if(entity.getMpId() == obj.mpId){
                     obj.stockNum = (double)entity.getStockNum();
                     obj.salePriceWithTax = entity.getSalePriceWithTax();
+                    obj.marketPrice = entity.getLivePrice();
                     obj.unit = entity.getUnit();
                     targetList.set(targetNum,obj);
                     Log.d(TAG,"stockNum:"+obj.stockNum+":price:"+obj.salePriceWithTax);
@@ -367,9 +372,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     && null != entityParam.merchantId
                     ?entityParam.merchantId+"":"");
 
-            listObj.setMpName(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
-                    ?entityParam.merchantName:"");
+            listObj.setMpName(!"null".equals(entityParam.mpName)
+                    && null != entityParam.mpName
+                    ?entityParam.mpName:"");
             listObj.setStoreName(!"null".equals(entityParam.merchantName)
                     && null != entityParam.merchantName
                     ?entityParam.merchantName:"");
