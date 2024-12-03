@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:layout_width="@dimen/dp_104"
-    android:layout_height="@dimen/dp_180"
+    android:layout_height="@dimen/dp_193"
     android:background="@drawable/bg_home_new_customer_adapter_view"
     android:id="@+id/ll_new_customer_item"
     android:layout_marginTop="@dimen/dp_5"
@@ -29,7 +29,7 @@
     </androidx.cardview.widget.CardView>
     <RelativeLayout
         android:layout_width="@dimen/dp_104"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/dp_30"
         android:orientation="horizontal"
         android:layout_marginTop="@dimen/dp_2"
         android:layout_marginHorizontal="@dimen/dp_6">
@@ -63,7 +63,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            >
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -93,7 +94,7 @@
                 android:text="¥62.9"
                 android:textSize="@dimen/sp_12"
                 android:textColor="#AFB4B6"
-                android:paddingBottom="@dimen/dp_5"/>
+                android:paddingBottom="@dimen/dp_8"/>
 
         </LinearLayout>
 
