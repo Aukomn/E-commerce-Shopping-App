@@ -228,7 +228,9 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
             @Override
             public void onPageScrollStateChanged(int state) {
+
             }
+
         });
         binding.viewCartIcon.setOnClickListener(v -> {
             start(CartContainerFragment.newInstance());

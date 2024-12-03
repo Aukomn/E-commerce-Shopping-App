@@ -70,7 +70,7 @@ public class ModuleProduct {
             bottomSheet.show(fragment.getChildFragmentManager(), "bottom_sheet");
         });
         binding.tvGoodsLook.setOnClickListener(v -> {
-            CouponBottomSheet bottomSheet = new CouponBottomSheet(viewModel);
+            CouponBottomSheet bottomSheet = new CouponBottomSheet(viewModel, fragment);
             bottomSheet.show(fragment.getChildFragmentManager(), "coupon_sheet");
         });
     }
@@ -78,9 +78,9 @@ public class ModuleProduct {
     public void initViewModel() {
         viewModel.bannerList.observe(fragment, list -> {
             Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
-            banner.setAdapter(new BannerMultipleTypesAdapter(fragment.getContext(), list));
+            banner.setAdapter(new BannerMultipleTypesAdapter(fragment.getContext(), list.stream().limit(8).collect(Collectors.toList())));
             boolean hasVideo = false;
-            for (int i = 0; i < list.size(); i++) {
+            for (int i = 0; i < list.stream().limit(8).collect(Collectors.toList()).size(); i++) {
                 if (list.get(i).type == 7) {
                     hasVideo = true;
                     break;
@@ -89,7 +89,7 @@ public class ModuleProduct {
             banner.removeIndicator();
             if (hasVideo) {
                 VideoNumIndicator videoNumIndicator = new VideoNumIndicator(fragment.getContext());
-                videoNumIndicator.setList(viewModel.bannerList.getValue());
+                videoNumIndicator.setList(new ArrayList<>(Objects.requireNonNull(viewModel.bannerList.getValue()).stream().limit(8).collect(Collectors.toList())));
                 banner.setIndicator(videoNumIndicator);
                 banner.setOnBannerListener((data, position) -> {
                     ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());

@@ -1,6 +1,7 @@
 package cn.walmart.app.messagecenter.adapter;
 
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
@@ -15,19 +16,34 @@ import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
  * @author j0d0pdy
  */
 public class MsgListAdapter extends BaseQuickAdapter<UnreadMsg, BaseViewHolder> {
-
     public MsgListAdapter() {
         super(R.layout.item_private_msg);
     }
 
     @Override
     protected void convert(@NonNull BaseViewHolder baseViewHolder, UnreadMsg unreadMsg) {
-        if (unreadMsg.iconUrl != null) {
-            ImageView iconView = baseViewHolder.getView(R.id.icon_iv);
-            Glide.with(mContext).load(unreadMsg).centerCrop().into(iconView);
+        ImageView iconView = baseViewHolder.getView(R.id.icon_iv);
+        TextView titleView = baseViewHolder.getView(R.id.title_tv);
+
+        if (unreadMsg.messageType == PrivateMsgType.ORDER.value) {
+            iconView.setImageResource(R.drawable.icon_msg_centre_order);
+            titleView.setText(R.string.msg_of_order);
+        } else if (unreadMsg.messageType == PrivateMsgType.ACCOUNT.value) {
+            iconView.setImageResource(R.drawable.icon_msg_centre_account);
+            titleView.setText(R.string.my_account);
+        } else if (unreadMsg.messageType == PrivateMsgType.MARKETING.value) {
+            iconView.setImageResource(R.drawable.icon_msg_centre_marketing);
+            titleView.setText(R.string.marketing_activity);
+        } else {
+            if (unreadMsg.iconUrl != null) {
+                Glide.with(mContext).load(unreadMsg).centerCrop().into(iconView);
+            }
+
+            if (unreadMsg.msgTitle != null) {
+                titleView.setText(unreadMsg.msgTitle);
+            }
         }
 
-        baseViewHolder.setText(R.id.title_tv, unreadMsg.msgTitle);
         baseViewHolder.setText(R.id.content_tv, unreadMsg.msgContent);
 
         if (unreadMsg.unReadMsgCount > 0) {

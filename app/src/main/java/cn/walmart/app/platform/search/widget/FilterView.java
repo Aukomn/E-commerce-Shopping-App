@@ -1,7 +1,9 @@
 package cn.walmart.app.platform.search.widget;
 
 import android.content.Context;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -185,7 +187,7 @@ public class FilterView extends LinearLayout {
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
 
-    public void showImprovePriceView(String currentLabel, CategoryPopup.ImprovePriceCallback callback) {
+    public void showImprovePriceView(String priceRange, FilterPriceCallback callback) {
         clear();
         if (currentTab.equals("showImprovePriceView")) {
             currentTab = "clear";
@@ -195,25 +197,42 @@ public class FilterView extends LinearLayout {
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_price_sort_improve, null);
         addView(view);
 
+        if (priceRange == null) {
+            priceRange = "0,";
+        }
+
         RecyclerView recyclerView = findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 3));
         recyclerView.setItemAnimator(null);
         PriceFilterAdapter adapter = new PriceFilterAdapter();
         recyclerView.setAdapter(adapter);
-        List<PriceFilterAdapter.PriceRange> list = adapter.getPriceFilterData();
+        List<PriceFilterAdapter.PriceRangeChoice> list = adapter.getPriceRangeChoiceData();
         adapter.addData(list);
 
+        boolean isMatched = false;
         for (int i = 0, len = list.size(); i < len; i++) {
-            PriceFilterAdapter.PriceRange priceRange = list.get(i);
-            if (priceRange.name.equals(currentLabel)) {
-                priceRange.isSelected = true;
+            PriceFilterAdapter.PriceRangeChoice priceRangeChoice = list.get(i);
+            if (priceRangeChoice.priceRange.equals(priceRange)) {
+                priceRangeChoice.isSelected = true;
                 adapter.notifyItemChanged(i);
+                isMatched = true;
                 break;
             }
         }
 
         EditText etLow = findViewById(R.id.et_low);
         EditText etHigh = findViewById(R.id.et_high);
+        if (!isMatched) {
+            resumePriceRange(priceRange, etLow, etHigh);
+            if (!etLow.getText().toString().isEmpty()) {
+                etLow.setTextColor(0xFF0787F3);
+                etLow.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
+            }
+            if (!etHigh.getText().toString().isEmpty()) {
+                etHigh.setTextColor(0xFF0787F3);
+                etHigh.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
+            }
+        }
 
         AtomicInteger mPosition = new AtomicInteger();
         adapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
@@ -226,13 +245,14 @@ public class FilterView extends LinearLayout {
             etHigh.clearFocus();
             KeyboardUtils.hideSoftInput(view);
         });
+
         TextView btnReset = findViewById(R.id.btn_reset);
         btnReset.setOnClickListener(v -> {
             for (int i = 0; i < adapter.getData().size(); i++) {
                 adapter.getData().get(i).isSelected = false;
                 adapter.notifyItemChanged(i);
             }
-            callback.callback("全部", null);
+            callback.callback("全部", "0,");
             currentTab = "clear";
             clear();
         });
@@ -246,9 +266,17 @@ public class FilterView extends LinearLayout {
                         adapter.notifyItemChanged(i);
                     }
                     mPosition.set(-1);
+                    etLow.setTextColor(0xFF111314);
+                    etLow.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
+                } else {
+                    if (!etLow.getText().toString().isEmpty()) {
+                        etLow.setTextColor(0xFF0787F3);
+                        etLow.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
+                    }
                 }
             }
         });
+
         etHigh.setOnFocusChangeListener(new OnFocusChangeListener() {
             @Override
             public void onFocusChange(View v, boolean hasFocus) {
@@ -258,6 +286,13 @@ public class FilterView extends LinearLayout {
                         adapter.notifyItemChanged(i);
                     }
                     mPosition.set(-1);
+                    etHigh.setTextColor(0xFF111314);
+                    etHigh.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
+                } else {
+                    if (!etHigh.getText().toString().isEmpty()) {
+                        etHigh.setTextColor(0xFF0787F3);
+                        etHigh.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
+                    }
                 }
             }
         });
@@ -265,32 +300,10 @@ public class FilterView extends LinearLayout {
         TextView btnDone = findViewById(R.id.btn_done);
         btnDone.setOnClickListener(v -> {
             if (mPosition.get() == -1) {
-                float low = 0;
-                float high = 0;
-                String lowStr = etLow.getText().toString().trim();
-                String highStr = etHigh.getText().toString().trim();
-                if (!TextUtils.isEmpty(lowStr)) {
-                    low = Float.parseFloat(lowStr);
-                }
-                if (!TextUtils.isEmpty(highStr)) {
-                    high = Float.parseFloat(highStr);
-                }
-                if (high == 0) {
-//                    callback.callback(low + "元以上", low + ",");
-                    callback.callback("自定义区间", low + ",");
-                } else {
-//                    callback.callback(low + "-" + high + "元", low + "," + high);
-                    callback.callback("自定义区间", low + "," + high);
-                }
+                callback.callback("自定义区间", getPriceRange(etLow, etHigh));
             } else {
-                PriceFilterAdapter.PriceRange priceRange = adapter.getItem(mPosition.get());
-                if (priceRange.min == 0 && priceRange.max == -1) {
-                    callback.callback("全部", null);
-                } else if (priceRange.max == -1) {
-                    callback.callback(priceRange.name, priceRange.min + ",");
-                } else {
-                    callback.callback(priceRange.name, priceRange.min + "," + priceRange.max);
-                }
+                PriceFilterAdapter.PriceRangeChoice priceRangeChoice = adapter.getItem(mPosition.get());
+                callback.callback(priceRangeChoice.name, priceRangeChoice.priceRange);
             }
             currentTab = "clear";
             clear();
@@ -299,7 +312,7 @@ public class FilterView extends LinearLayout {
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
 
-    public void showImproveSortView(String currentLabel, CategoryPopup.ImproveSortCallback callback) {
+    public void showImproveSortView(String currentLabel, FilterSortCallback callback) {
         clear();
         if (currentTab.equals("showImproveSortView")) {
             currentTab = "clear";
@@ -357,7 +370,7 @@ public class FilterView extends LinearLayout {
 
     }
 
-    public void showImproveDeliverView(List<FilterEntity.DeliveryDTO> filterList, CategoryPopup.ImproveDeliverCallback callback) {
+    public void showImproveDeliverView(List<FilterEntity.DeliveryDTO> filterList, FilterDeliverCallback callback) {
         clear();
         if (currentTab.equals("showImproveDeliverView")) {
             currentTab = "clear";
@@ -423,5 +436,71 @@ public class FilterView extends LinearLayout {
 
     public void clear() {
         removeAllViews();
+    }
+
+    public interface FilterDeliverCallback {
+        void callback(String name, int deliverCode);
+    }
+
+    public interface FilterSortCallback {
+        void callback(String name, String fieldType, int sortType);
+    }
+
+    public interface FilterPriceCallback {
+        void callback(String name, String priceRange);
+    }
+
+    private String getPriceRange(EditText min, EditText max) {
+        float low = 0;
+        float high = 0;
+        String lowStr = min.getText().toString().trim();
+        String highStr = max.getText().toString().trim();
+        if (!TextUtils.isEmpty(lowStr)) {
+            low = Float.parseFloat(lowStr);
+        }
+        if (!TextUtils.isEmpty(highStr)) {
+            high = Float.parseFloat(highStr);
+        }
+        if (high == 0) {
+            return low + ",";
+        } else {
+            return low + "," + high;
+        }
+
+    }
+
+    private void resumePriceRange(String priceRange, EditText min, EditText max) {
+        if (priceRange == null || !priceRange.contains(",")) {
+            min.setText("");
+            max.setText("");
+        } else {
+            String[] values = priceRange.split(",");
+            if (priceRange.startsWith(",")) {
+                min.setText("");
+                String priceMaxString = values[1].replace(".0", "");
+                if (priceMaxString.equals("0")) {
+                    priceMaxString = "";
+                }
+                max.setText(priceMaxString);
+            } else if (priceRange.endsWith(",")) {
+                String priceMinString = values[0].replace(".0", "");
+                if (priceMinString.equals("0")) {
+                    priceMinString = "";
+                }
+                min.setText(priceMinString);
+                max.setText("");
+            } else {
+                String priceMinString = values[0].replace(".0", "");
+                if (priceMinString.equals("0")) {
+                    priceMinString = "";
+                }
+                min.setText(priceMinString);
+                String priceMaxString = values[1].replace(".0", "");
+                if (priceMaxString.equals("0")) {
+                    priceMaxString = "";
+                }
+                max.setText(priceMaxString);
+            }
+        }
     }
 }

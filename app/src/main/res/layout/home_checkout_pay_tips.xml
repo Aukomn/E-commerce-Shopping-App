@@ -15,10 +15,12 @@
         android:textSize="14sp" />
 
     <ImageView
+        android:id="@+id/iv_pay_type_icon"
         android:layout_width="28dp"
         android:layout_height="28dp"
         android:layout_centerVertical="true"
         android:layout_toLeftOf="@id/tv_wechat_icon"
+        android:visibility="gone"
         android:src="@mipmap/wechat_pay_small_icon" />
 
     <TextView
@@ -30,7 +32,7 @@
         android:layout_marginRight="8dp"
         android:drawableRight="@mipmap/ic_shop_up"
         android:drawablePadding="@dimen/dp_4"
-        android:text="微信支付"
+        android:text="请选择支付方式"
         android:textColor="#ff111314"
         android:textSize="14sp" />
 

@@ -71,6 +71,11 @@ public class BigDecimalUtils {
       return  false;
 
     }
+    public static int compareBig2(String v1, String v2) {
+        BigDecimal b1 = new BigDecimal(v1);
+        BigDecimal b2 = new BigDecimal(v2);
+       return b1.compareTo(b2);
+    }
     /**
      * 提供精确的加法运算
      *

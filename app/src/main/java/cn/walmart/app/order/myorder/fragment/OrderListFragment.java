@@ -285,15 +285,13 @@ public class OrderListFragment extends BaseFragment {
                 Log.v("--->OrderListFragment","onSHOrder.position="+position);
                 ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(item.orderCode));
             }
-
             @Override
             public void onImageClick(int itempos) {
                 String orderId = mAdapter.getItem(itempos).orderCode;
-              ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
+                //   ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
                   Log.v("--->onImageClick","orderId="+orderId);
-            //     ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance("2412020000048073"));
+               ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance("2412020000048970"));
             }
-
             @Override
             public void onLookInvoiceClick(OrderListEntity item) {//查看开票
                 ((SupportFragment) getParentFragment()).start(LookInvoiceFragment.newInstance(item.orderCode, ""));
@@ -792,7 +790,6 @@ public class OrderListFragment extends BaseFragment {
         viewModel.getOrderList(OrderListFragment.this, params, loading);
 
     }
-    private List<OrderListBean.Orders> orderListBean=new ArrayList<>();
     private List<OrderListBean.Orders>  orderList1=new ArrayList<>();
     private List<OrderListBean.Orders>  orderList2=new ArrayList<>();
     private List<OrderListBean.Orders>  orderList3=new ArrayList<>();
@@ -815,8 +812,6 @@ public class OrderListFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     hideLoading();
-//                    orderListBean.clear();
-//                    orderListBean.addAll(result.getOrders());
                     orderList1.clear();
                     orderList2.clear();
                     orderList3.clear();
@@ -829,7 +824,6 @@ public class OrderListFragment extends BaseFragment {
                     if(result.getExtField1().equals("3")){
                         orderList3.addAll(result.getOrders());
                     }
-                    Log.d("===","=getExtField1="+orderListBean.size());
                     orderListShow(orderCode,result,isPayOrcancle);
 
                 }, throwable -> {
@@ -896,7 +890,6 @@ public class OrderListFragment extends BaseFragment {
         recyclerView_CDshop.setAdapter(setRecyaAdpter(orderList1));
         recyclerView_CDshop2.setAdapter(setRecyaAdpter(orderList2));
         recyclerView_CDshop3.setAdapter(setRecyaAdpter(orderList3));
-
         btn_cancle_shop.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -1025,10 +1018,13 @@ public class OrderListFragment extends BaseFragment {
     private void showPaymentPopup(String orderCode, double needPaymentAmount, boolean isRecharge) {
         mPaymentPopup = new PaymentPopup(getContext(), isRecharge, (BaseFragment) getParentFragment());
         mPaymentPopup.setOnPaymentListener(() -> {
+            Log.d("===支付==","===");
             //付款成功，刷新列表
             //mOrderItemAdapter.notifyDataSetChanged();
 //            page = 1;
-//            getOrderListByType(true, false);
+            params.firstPage();
+            params.setOrderStatus(orderTradeType);
+            getOrderList(true);
         });
         payOrder = orderCode;
         mPaymentPopup.setOrderNoWithPaymentAmount(orderCode, needPaymentAmount);

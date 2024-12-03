@@ -47,20 +47,19 @@ public class CancelOrderReasonDialog extends Dialog {
 //        binding.recyclerView.setLayoutManager(new LinearLayoutManager(context));
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
         mAdapter.setNewData(list);
-
-        binding.recyclerView.setAdapter(mAdapter);
-        mAdapter.setOnActionListener(new CancelOrderReasonAdapter.OnActionListener() {
+        binding.llJiangbenbtn.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void btCancle(int Position) {
-                for (int i = 0; i < mAdapter.getData().size(); i++) {
-                    mAdapter.getData().get(i).isCheck = i == Position;
-                    mAdapter.notifyItemChanged(i);
+            public void onClick(View view) {
+                if(binding.checkboxJC.isChecked()){
+                    binding.checkboxJC.setChecked(false);
+                }else {
+                    binding.checkboxJC.setChecked(true);
                 }
-                reason = mAdapter.getItem(Position);
-                binding.btnSubmit.setEnabled(true);
-                binding.btnSubmit.setAlpha(1);
             }
         });
+
+        binding.recyclerView.setAdapter(mAdapter);
+
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, position) -> {
             for (int i = 0; i < mAdapter.getData().size(); i++) {
                 mAdapter.getData().get(i).isCheck = i == position;

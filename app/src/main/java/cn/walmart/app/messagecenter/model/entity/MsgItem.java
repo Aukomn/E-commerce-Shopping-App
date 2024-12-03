@@ -15,4 +15,5 @@ public class MsgItem {
     public String sendTimeStr;
     public int isRead;
     public String sendTypeStr;
+    public String appUrl;
 }

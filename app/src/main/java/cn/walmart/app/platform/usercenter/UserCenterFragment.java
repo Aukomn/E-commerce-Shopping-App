@@ -334,7 +334,7 @@ public class UserCenterFragment extends BaseFragment {
                     }, 1000);
                 }*/
                 if (AccountHelper.getInstance().isLogin()) {
-                    start(new PersonalInfoFragment());
+                    ((SupportFragment) getParentFragment()).start(new PersonalInfoFragment());
                 } else {
                     AccountHelper.getInstance().doLoginIfNeed(this, null);
                 }
@@ -2050,8 +2050,8 @@ public class UserCenterFragment extends BaseFragment {
     private void getMoneySaveCardInfo() {
         String positioner = ShareInfo.getInstance().getPositioner();
         if (positioner == null){
-            positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
-            //positioner = "";
+            //positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
+            positioner = "";
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -2094,19 +2094,19 @@ public class UserCenterFragment extends BaseFragment {
                     break;
                 case 1:
                     mTvMoneyCard.setTextColor(getResources().getColor(R.color.white));
-                    mTvMoneyCard.setText("每月可用12张券");
+                    mTvMoneyCard.setText("每月可用" + cardBean.getCouponTotalNum() + "张券");
                     mTvMoneyCard.setBackground(null);
                     ivRight.setVisibility(View.VISIBLE);
                     llCardDesc.setVisibility(View.GONE);
                     clCardNum.setVisibility(View.VISIBLE);
                     if (isSave == 1){
                         tvCardNumTitle.setText("本月已省");
-                        tvCardNumTitle.setText(cardBean.getIsSave());
-                        tvCardNumTitle.setText("元");
+                        tvCardNum.setText(""+cardBean.getOrderMoney());
+                        tvCardNumUnit.setText("元");
                     }else {
                         tvCardNumTitle.setText("当前可用");
-                        tvCardNumTitle.setText(cardBean.getCanUsedCouponNum());
-                        tvCardNumTitle.setText("张");
+                        tvCardNum.setText(""+cardBean.getCanUsedCouponNum());
+                        tvCardNumUnit.setText("张");
                     }
                     break;
                 case 2:
@@ -2125,8 +2125,8 @@ public class UserCenterFragment extends BaseFragment {
                     if (isSave == 1){
                         llCardDesc.setVisibility(View.GONE);
                         clCardNum.setVisibility(View.VISIBLE);
-                        tvCardNumTitle.setText(cardBean.getIsSave());
-                        tvCardNumTitle.setText("元");
+                        tvCardNum.setText(""+cardBean.getOrderMoney());
+                        tvCardNumUnit.setText("元");
                     }else {
                         llCardDesc.setVisibility(View.VISIBLE);
                         clCardNum.setVisibility(View.GONE);

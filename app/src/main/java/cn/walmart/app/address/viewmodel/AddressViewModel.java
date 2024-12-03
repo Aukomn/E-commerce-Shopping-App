@@ -257,6 +257,14 @@ public class AddressViewModel extends BaseViewModel {
                         addressInfos = new ArrayList<>();
                     }
                     ShareInfo.getInstance().setDeliveryAddressList(addressInfos);
+                    if (addressInfos.size() > 0){
+                        CurrentAddressInfo currentAddressInfo = new CurrentAddressInfo();
+                        currentAddressInfo.deliveryAddressInfo.latitude = addressInfos.get(0).getLatitude();
+                        currentAddressInfo.deliveryAddressInfo.longitude = addressInfos.get(0).getLongitude();
+                        currentAddressInfo.deliveryAddressInfo.regionCode = addressInfos.get(0).getRegionCode();
+                        currentAddressInfo.deliveryAddressInfo.cityCode = addressInfos.get(0).getCityCode();
+                        callAddressChange(fragment,null,currentAddressInfo);
+                    }
                     return Observable.just(addressInfos);
                 });
     }

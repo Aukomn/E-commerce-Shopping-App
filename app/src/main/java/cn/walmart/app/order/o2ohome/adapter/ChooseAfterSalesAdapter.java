@@ -14,6 +14,9 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.utils.BigDecimalUtils;
@@ -47,22 +50,29 @@ public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrder
                               recyclerview.setLayoutManager(new GridLayoutManager(mContext, 4));
                               ChooseAfterSalesSonAdapter chooseAfterSalesSonAdapter=new ChooseAfterSalesSonAdapter();
                               recyclerview.setAdapter(chooseAfterSalesSonAdapter);
-                              chooseAfterSalesSonAdapter.setNewData(itemsDTO.getProportionDTOList());
-                              chooseAfterSalesSonAdapter.setOnItemClickListener(new OnItemClickListener() {
-                                  @Override
-                                  public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                                      for(int index=0;index<itemsDTO.getProportionDTOList().size();index++){
-                                          itemsDTO.getProportionDTOList().get(index).setCheck("0");
-                                      }
-                                      itemsDTO.getProportionDTOList().get(i).setCheck("1");
-                                      itemsDTO.setProportion(itemsDTO.getProportionDTOList().get(i).getProportion());
-                                      itemsDTO.setTotalAmount(BigDecimalUtils.multiply1(itemsDTO.getProportionDTOList().get(i).getProportion(),supportedReturnTypesDTO.getProductItemUnionAmount()).toString());
-                                      tv_amount.setText(itemsDTO.getTotalAmount());
-                                      chooseAfterSalesSonAdapter.notifyDataSetChanged();
-                                      choosepercent.selectResult();
-                                      Log.v("--->itemsDTO","setOnItemClickListener");
-                                  }
-                              });
+                               if(!itemsDTO.getProportionlist().isEmpty()&&itemsDTO.getProportionlist().size()>0){
+                                   chooseAfterSalesSonAdapter.setNewData(itemsDTO.getProportionlist());
+                                   recyclerview.setVisibility(View.VISIBLE);
+                                   chooseAfterSalesSonAdapter.setOnItemClickListener(new OnItemClickListener() {
+                                       @Override
+                                       public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+                                           for(int index=0;index<itemsDTO.getProportionlist().size();index++){
+                                               itemsDTO.getProportionlist().get(index).setCheck("0");
+                                           }
+                                           itemsDTO.getProportionlist().get(i).setCheck("1");
+                                           itemsDTO.setProportion(itemsDTO.getProportionlist().get(i).getDecimal());
+                                           itemsDTO.setTotalAmount(BigDecimalUtils.multiply1(itemsDTO.getProportionlist().get(i).getDecimal(),supportedReturnTypesDTO.getProductItemUnionAmount()).toString());
+                                           tv_amount.setText(itemsDTO.getTotalAmount());
+                                           chooseAfterSalesSonAdapter.notifyDataSetChanged();
+                                           choosepercent.selectResult();
+
+                                       }
+                                   });
+                               }else {
+                                   recyclerview.setVisibility(View.GONE);
+                               }
+
+
                           }catch (Exception e)
                           {e.printStackTrace();
             }

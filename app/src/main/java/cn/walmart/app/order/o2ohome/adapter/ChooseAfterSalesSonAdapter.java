@@ -15,29 +15,16 @@ import java.util.List;
 import cn.walmart.app.R;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 
-public class ChooseAfterSalesSonAdapter extends BaseQuickAdapter<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionDTO, BaseViewHolder> {
+public class ChooseAfterSalesSonAdapter extends BaseQuickAdapter<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean, BaseViewHolder> {
     public ChooseAfterSalesSonAdapter() {
         super(R.layout.item_chooseaftersalesson);
     }
 
     @Override
-    protected void convert(@NonNull BaseViewHolder baseViewHolder, MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionDTO proportionDTO) {
+    protected void convert(@NonNull BaseViewHolder baseViewHolder, MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean proportionDTO) {
         try {
            TextView tv= baseViewHolder.getView(R.id.tv);
-
-           if(proportionDTO.getProportion().equals("0.1")){
-               tv.setText("退10%");
-           }
-            if(proportionDTO.getProportion().equals("0.3")){
-                tv.setText("退30%");
-            }
-            if(proportionDTO.getProportion().equals("0.5")){
-                tv.setText("退50%");
-            }
-            if(proportionDTO.getProportion().equals("1")){
-                tv.setText("退全额");
-            }
-
+            tv.setText(proportionDTO.getProportion());
            if(proportionDTO.getCheck().equals("1")){
                tv.setBackgroundResource(R.drawable.shape_ffffff_0787f3_54);
                tv.setTextColor(Color.parseColor("#0787F3"));

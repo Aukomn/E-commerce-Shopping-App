@@ -32,6 +32,7 @@ import com.amap.api.services.core.PoiItem;
 import com.amap.api.services.poisearch.PoiResult;
 import com.amap.api.services.poisearch.PoiSearch;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 
 import org.greenrobot.eventbus.EventBus;
@@ -57,6 +58,7 @@ import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.order.aftersales.fragment.ChooseAfterSalesFragment;
 import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
 import cn.walmart.app.popup.CommonPopup;
@@ -345,8 +347,12 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         addressListItemAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+
                 AddressListItem info = (AddressListItem) addressListItemAdapter.getData().get(i);
                 AddressInfo addressInfo = AddressInfo.buildAddressInfo(info);
+                Intent intent=new Intent(ChooseAfterSalesFragment.ADDRESSINFO);
+                intent.putExtra(ChooseAfterSalesFragment.ADDRESSINFO,new Gson().toJson(addressInfo));
+                requireActivity().sendBroadcast(intent);
                 generateDeliveryAddress(addressInfo, true);
             }
         });

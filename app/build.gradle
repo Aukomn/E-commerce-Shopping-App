@@ -33,25 +33,6 @@ android {
             }
         }
 
-//        manifestPlaceholders = [
-////                JPUSH_PKGNAME : applicationId,
-////                JPUSH_APPKEY  : "14ff7bf73d6cfa21f144d546", //JPush上注册的包名对应的appkey.
-////                JPUSH_CHANNEL : "developer-default", //暂时填写默认值即可.
-////
-////                // 设置manifest.xml中的变量
-////                XIAOMI_APPKEY : "MI-25651753314760", // 小米平台注册的appkey,注意不要将前缀去掉 MI-appkey
-////                XIAOMI_APPID  : "MI-2882303761517533760", // 小米平台注册的appid，注意不要将前缀去掉 MI-appid
-////
-////
-////                // 设置manifest.xml中的变量
-////                OPPO_APPKEY   : "OP-2RiDR39dc1usc0gkwsC80o0oK", // OPPO平台注册的appkey
-////                OPPO_APPID    : "OP-3603277", // OPPO平台注册的appid
-////                OPPO_APPSECRET: "OP-c1aC8636ba1516c2deB34E103f3F4B29",//OPPO平台注册的appsecret
-////
-////                // 设置manifest.xml中的变量
-////                VIVO_APPKEY   : "32781125386c911c8ba80e73094815ae", // VIVO平台注册的appkey
-////                VIVO_APPID    : "100071654", // VIVO平台注册的appid
-//        ]
     }
 
     compileOptions {

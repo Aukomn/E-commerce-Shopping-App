@@ -1,10 +1,10 @@
 package cn.walmart.app.push;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.util.Log;
 
 import com.igexin.sdk.GTIntentService;
-import com.igexin.sdk.PushManager;
 import com.igexin.sdk.message.GTCmdMessage;
 import com.igexin.sdk.message.GTNotificationMessage;
 import com.igexin.sdk.message.GTTransmitMessage;
@@ -12,6 +12,7 @@ import com.igexin.sdk.message.GTTransmitMessage;
 /**
  * @author j0d0pdy
  */
+@SuppressLint("LogNotTimber")
 public class WalmartPushIntentService extends GTIntentService {
     @Override
     public void onReceiveServicePid(Context context, int pid) {
@@ -25,55 +26,41 @@ public class WalmartPushIntentService extends GTIntentService {
     public void onReceiveMessageData(Context context, GTTransmitMessage gtTransmitMessage) {
         byte[] payload = gtTransmitMessage.getPayload();
         String data = new String(payload);
-        Log.d(TAG, "receiver payload = " + data);//透传消息文本内容
+        //透传消息文本内容
+        Log.d(TAG, "PUSH MSG ====> receiver payload = " + data);
 
-        //taskid和messageid字段，是用于回执上报的必要参数。详情见下方文档“6.2 上报透传消息的展示和点击数据”
-        String taskid = gtTransmitMessage.getTaskId();
-        String messageid = gtTransmitMessage.getMessageId();
+        // 用于回执上报的必要参数。详情见下方文档“6.2 上报透传消息的展示和点击数据”
+        String taskId = gtTransmitMessage.getTaskId();
+        String messageId = gtTransmitMessage.getMessageId();
     }
 
     // 通知到达，只有个推通道下发的通知会回调此方法
     @Override
     public void onNotificationMessageArrived(Context context, GTNotificationMessage msg) {
-        Log.d(TAG, "onNotificationMessageArrived -> " + "msg = " + msg.getContent());
+        Log.d(TAG, "PUSH MSG ====> onNotificationMessageArrived -> " + "msg = " + msg.getContent());
     }
 
     // 接收 cid
     @Override
-    public void onReceiveClientId(Context context, String clientid) {
-        Log.e(TAG, "onReceiveClientId -> " + "clientid = " + clientid);
+    public void onReceiveClientId(Context context, String clientId) {
+        Log.i(TAG, "PUSH MSG ====> onReceiveClientId -> " + "clientId = " + clientId);
     }
 
     // cid 离线上线通知
     @Override
     public void onReceiveOnlineState(Context context, boolean online) {
+
     }
 
     // 各种事件处理回执
     @Override
     public void onReceiveCommandResult(Context context, GTCmdMessage cmdMessage) {
+
     }
 
     // 通知点击，只有个推通道下发的通知会回调此方法
     @Override
     public void onNotificationMessageClicked(Context context, GTNotificationMessage msg) {
-    }
 
-    /**
-     * 上报个推透传消息的展示回执。如果透传消息本地创建通知栏消息“展示”了，则调用此方法上报。
-     */
-    public boolean pushGtShow(Context context, String taskid, String messageid) {
-        int gtactionid = 60001;//gtactionid传入60001表示个推渠道消息展示了
-        boolean result = PushManager.getInstance().sendFeedbackMessage(context, taskid, messageid, gtactionid);
-        return result;
-    }
-
-    /**
-     * 上报个推透传消息的点击回执。如果透传消息本地创建通知栏消息被“点击”了，则调用此方法上报。
-     */
-    public boolean pushGtClick(Context context, String taskid, String messageid) {
-        int gtactionid = 60002;//gtactionid传入60002表示个推渠道消息点击了
-        boolean result = PushManager.getInstance().sendFeedbackMessage(context, taskid, messageid, gtactionid);
-        return result;
     }
 }

@@ -18,7 +18,9 @@ import java.util.Calendar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentMsgCentreBinding;
+import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.messagecenter.adapter.MsgListAdapter;
+import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
 import cn.walmart.app.messagecenter.utils.NotificationPermissionHelper;
 import cn.walmart.app.messagecenter.viewmodel.MsgCentreViewModel;
 import cn.walmart.app.utils.CacheUtil;
@@ -84,7 +86,20 @@ public class MsgCentreFragment extends BaseFragment {
 
         msgListAdapter = new MsgListAdapter();
         msgListAdapter.setOnItemClickListener((baseQuickAdapter, view1, i) -> {
+            UnreadMsg item = msgListAdapter.getItem(i);
+            if (item == null) {
+                return;
+            }
 
+            if (item.messageType == PrivateMsgType.ORDER.value) {
+                start(new OrderMsgFragment());
+
+            } else if (item.messageType == PrivateMsgType.ACCOUNT.value) {
+                start(new AccountMsgFragment());
+
+            } else if (item.messageType == PrivateMsgType.MARKETING.value) {
+                start(new MarketingMsgFragment());
+            }
         });
         mViewBinding.msgListRv.setLayoutManager(new LinearLayoutManager(getContext()));
         mViewBinding.msgListRv.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())

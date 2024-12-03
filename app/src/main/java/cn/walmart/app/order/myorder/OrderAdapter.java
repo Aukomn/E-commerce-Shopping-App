@@ -13,6 +13,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -73,6 +74,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                     public void onEnd(TimerWidget cv) {
                         tw_active_timer.setVisibility(View.GONE);
                         Log.d("====EndTimeStr=","=="+longEndTime);
+//                        onActionListener.onCancel(item,holder.getLayoutPosition());
                         EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, item.orderCode));
                     }
                 });
@@ -121,12 +123,14 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             @Override
             public void onBind(cn.walmart.app.baseadapter.BaseViewHolder holder2, int position) {
                 ImageView imageView = holder2.getView(R.id.imageView);
-                Glide.with(mContext)
-                        .load(item.allItems.get(position).productPicPath)
-                        .apply(GlideUtils.circleCrop(8))
-                        .into(imageView);
+
                 if(item.orderSource==19){
                     imageView.setImageResource(R.mipmap.shengqianka_image);
+                }else {
+                    Glide.with(mContext)
+                            .load(item.allItems.get(position).productPicPath)
+                            .apply(GlideUtils.circleCrop(8))
+                            .into(imageView);
                 }
                 imageView.setOnClickListener(new View.OnClickListener() {
                     @Override
@@ -206,14 +210,22 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 
             }
         });
+        CardView cardview_more=holder.getView(R.id.cardview_more);
+        if(item.isSelectMore()){
+            cardview_more.setVisibility(View.VISIBLE);
+        }else {
+            cardview_more.setVisibility(View.GONE);
+
+        }
         holder.getView(R.id.btn_more).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(holder.getView(R.id.cardview_more).getVisibility()==View.VISIBLE){
-                    holder.getView(R.id.cardview_more).setVisibility(View.GONE);
+                if(item.isSelectMore()){
+                    item.setSelectMore(false);
                 }else {
-                    holder.getView(R.id.cardview_more).setVisibility(View.VISIBLE);
+                    item.setSelectMore(true);
                 }
+                notifyItemChanged(holder.getLayoutPosition());
             }
         });
 

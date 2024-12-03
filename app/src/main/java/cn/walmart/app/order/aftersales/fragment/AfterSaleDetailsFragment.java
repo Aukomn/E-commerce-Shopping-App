@@ -137,7 +137,6 @@ public class AfterSaleDetailsFragment extends BaseFragment {
     @SuppressLint("CheckResult")
     public void getmyorderdetailOrderCode() {
         showLoading();
-
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getMyorderdetailreturnid(getArguments().getString(EXTRA_CODE))
@@ -146,9 +145,8 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 .subscribe(new Observer<ResponseBody>() {
                     @Override
                     public void onSubscribe(Disposable d) {
-
+                        Log.v("--->getMyorderdetail","onSubscribe");
                     }
-
                     @Override
                     public void onNext(ResponseBody responseBody) {
                         try {
@@ -195,6 +193,10 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                                     }
                                 }
+                                Log.v("--->storeId","storeId="+orderdetailreturnBean.getData().getStoreId());
+                                if(!orderdetailreturnBean.getData().getStoreId().isEmpty()){
+                                    storeInfo(orderdetailreturnBean.getData().getStoreId());
+                                }
                             } else {
                                 ToastUtils.showLong(orderdetailreturnBean.getMessage());
                             }
@@ -206,17 +208,49 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                     @Override
                     public void onError(Throwable e) {
-
+                        Log.v("--->getMyorderdetail","onError"+e.getMessage());
                     }
 
                     @Override
                     public void onComplete() {
+                        Log.v("--->getMyorderdetail","onComplete");
                         hideLoading();
                     }
                 });
 
     }
+   public void storeInfo(String storeId){
+       RetrofitClient.getInstance()
+               .getNewApiService()
+               .storeInfo(storeId)
+               .observeOn(AndroidSchedulers.mainThread())
+               .subscribeOn(Schedulers.io())
+               .subscribe(new Observer<ResponseBody>() {
+                   @Override
+                   public void onSubscribe(Disposable d) {
 
+                   }
+                   @Override
+                   public void onNext(ResponseBody responseBody) {
+                            try {
+                                String reuslt = responseBody.string();
+                                Log.v("--->storeInfo","reuslt="+reuslt);
+                            }catch (Exception e){
+                                e.printStackTrace();
+                            }
+                   }
+
+                   @Override
+                   public void onError(Throwable e) {
+
+                   }
+
+                   @Override
+                   public void onComplete() {
+
+                   }
+               });
+   }
     public void getMyorderdetailreturncancel() {
         showLoading();
         RetrofitClient.getInstance()
