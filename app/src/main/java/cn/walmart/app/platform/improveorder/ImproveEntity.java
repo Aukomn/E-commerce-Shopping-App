@@ -4,5 +4,5 @@ public class ImproveEntity {
 
     public String tag;
     public String tagDesc;
-    public String dialogContent;
+    public Double deliverAmount;
 }

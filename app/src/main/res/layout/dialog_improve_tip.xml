@@ -35,6 +35,16 @@
     </LinearLayout>
 
     <TextView
+        android:id="@+id/policy_bold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="弹窗内容弹窗内容弹窗内容弹窗内容 "
+        android:textColor="#FF323638"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
         android:id="@+id/policy_content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
