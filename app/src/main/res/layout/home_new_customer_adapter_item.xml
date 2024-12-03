@@ -5,7 +5,8 @@
     android:layout_height="@dimen/dp_200"
     android:background="@drawable/bg_home_new_customer_adapter_view"
     android:id="@+id/ll_new_customer_item"
-    android:layout_marginRight="@dimen/dp_2">
+    android:layout_marginTop="@dimen/dp_5"
+    android:layout_marginRight="@dimen/dp_5">
 
     <ImageView
         android:id="@+id/iv_home_new_customer_shopping"

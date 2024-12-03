@@ -5,9 +5,8 @@
     android:id="@+id/ll_shop_list_bg"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginLeft="@dimen/dp_12"
-    android:layout_marginRight="@dimen/dp_12"
     android:orientation="vertical"
+    android:background="#F16E0D"
     android:paddingBottom="@dimen/dp_20">
 
     <LinearLayout
@@ -17,7 +16,10 @@
         android:orientation="horizontal"
         android:paddingTop="@dimen/dp_8"
         android:paddingRight="@dimen/dp_12"
-        android:paddingBottom="@dimen/dp_8">
+        android:paddingBottom="@dimen/dp_8"
+        android:layout_marginLeft="@dimen/dp_12"
+        android:layout_marginRight="@dimen/dp_12"
+        >
 
         <ImageView
             android:id="@+id/iv_shop_logo"
@@ -48,8 +50,10 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:overScrollMode="never"
-        android:background="@color/color_f7f7f7"
+        android:background="#F16E0D"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:itemCount="4"
+        android:layout_marginLeft="@dimen/dp_12"
+        android:layout_marginRight="@dimen/dp_12"
         tools:listitem="@layout/home_new_customer_adapter_item" />
 </LinearLayout>

@@ -9,6 +9,7 @@ import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -118,25 +119,25 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             int screenWidth = ScreenUtils.getScreenWidthNew();
             //  减去左右两边边距及itemDecepetion设置的间距
             int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
-            ImageView imageView = helper.getView(R.id.iv_home_new_customer_shopping);
+            ImageView imageView = holder.getView(R.id.iv_home_new_customer_shopping);
             Glide.with(mFragment).asBitmap().load(item.picUrl).into(new SimpleTarget<Bitmap>() {
                 @Override
                 public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                     int width = resource.getWidth();
                     int height = resource.getHeight();
-                    CardView cardView = helper.getView(R.id.card);
+                    LinearLayout cardView = holder.getView(R.id.ll_new_customer_item);
                     if (cardView != null) {
-                        ViewGroup.LayoutParams params = cardView.getLayoutParams();
+                       /* ViewGroup.LayoutParams params = cardView.getLayoutParams();
                         params.width = itemWidth;
                         params.height = itemWidth * height / width;
                         cardView.setLayoutParams(params);
-                        resource = zoomImg(resource, params.width, params.height);
+                        resource = zoomImg(resource, params.width, params.height);*/
                         imageView.setImageBitmap(resource);
                     }
                 }
             });
             double realPrice = item.salePriceWithTax;
-            holder .setText(R.id.tv_new_customer_go_shopping_real_price, getPrice("¥" + PriceUtils.zHuan2(realPrice)))
+            holder .setText(R.id.tv_new_customer_go_shopping_real_price, getPrice("" + PriceUtils.zHuan2(realPrice)))
                     .setGone(R.id.tv_home_new_customer_address, !StringUtil.isEmpty(item.subtitle))
                     .setText(R.id.tv_home_new_customer_address, "           "+item.subtitle)
 //                    .setGone(R.id.tv_goods_unit, !StringUtil.isEmpty(item.unit))
@@ -150,7 +151,15 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             });
             TextView tvPrice2 = holder.getView(R.id.tv_new_customer_go_shopping_target_price);
             tvPrice2.setVisibility(View.VISIBLE);
-            holder.setTextFormatPriceStrickout2(R.id.tv_new_customer_go_shopping_target_price, PriceUtils.zHuan2(realPrice));
+            if(null != item.marketPrice){
+                if(!"null".equals(item.marketPrice)){
+                    holder.setTextFormatPriceStrickout2(R.id.tv_new_customer_go_shopping_target_price, PriceUtils.zHuan2(item.marketPrice));
+                }else{
+                    holder.getView(R.id.tv_new_customer_go_shopping_target_price).setVisibility(View.GONE);
+                }
+            }else{
+                holder.getView(R.id.tv_new_customer_go_shopping_target_price).setVisibility(View.GONE);
+            }
             tvPrice2.setPaintFlags(tvPrice2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         }
     }
