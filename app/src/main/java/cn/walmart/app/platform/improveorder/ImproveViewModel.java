@@ -105,7 +105,6 @@ public class ImproveViewModel extends BaseViewModel {
                             ImproveEntity entity = new ImproveEntity();
                             entity.tag = jsonObject.getString("tag");
                             entity.tagDesc = jsonObject.getString("tips");
-                            entity.dialogContent = jsonObject.getString("desc");
                             improveEntity.setValue(entity);
                         }
                         if (isLoading) {
@@ -145,7 +144,7 @@ public class ImproveViewModel extends BaseViewModel {
                             ImproveEntity entity = new ImproveEntity();
                             entity.tag = "运费";
                             entity.tagDesc = jsonObject.getString("freightDesc");
-                            entity.dialogContent = jsonObject.getString("freightTips");
+                            entity.deliverAmount = jsonObject.getDouble("freightAmount");
                             improveEntity.setValue(entity);
                         }
                         if (isLoading) {
