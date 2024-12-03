@@ -101,7 +101,7 @@ public class MyCouponListFragment extends BaseFragment {
             if (view.getId() == R.id.tv_shiyong || view.getId() == R.id.tv_shiyong2) {
 //                showToast("跳转到优惠券凑单页");
                 MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
-                ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(canUseCouponList.getHermesId() + "", canUseCouponList.getSubType() + "", "满减", "满" + canUseCouponList.getUseLimit() + "可用"));
+                ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(canUseCouponList.getHermesId() + "200",   "", "满减", "满" + canUseCouponList.getUseLimit() + "可用"));
             }
         });
         couponsItemAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {

@@ -56,7 +56,7 @@ import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 
-
+//售后列表
 public class ApplySaleListsFragment extends BaseFragment {
     @BindView(R.id.rv_order_list)
     RecyclerView mOrderListRV;
@@ -81,6 +81,7 @@ public class ApplySaleListsFragment extends BaseFragment {
     SmartRefreshLayout smartrefreshlayout;
     RecyclerView salefinshrecyclerview;
     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList;
+   String storeId="";
 
     @Override
     protected int getLayoutId() {
@@ -251,6 +252,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                 for (int index = 0; index < itemsDTOList.size(); index++) {
                     if (itemsDTOList.get(index).checked.equals("1")) {
                         for (int kkk = 0; kkk < itemsDTOList.get(index).getSupportedReturnTypes().size(); kkk++) {
+                            Log.v("--->SupportedReturn",""+new Gson().toJson(itemsDTOList.get(index).getSupportedReturnTypes().get(kkk)));
                            if(!itemsDTOList.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")){
                                itemsDTOList.get(index).getSupportedReturnTypes().remove(kkk);
                            }
@@ -262,8 +264,8 @@ public class ApplySaleListsFragment extends BaseFragment {
                     ToastUtils.show("请至少选择一个");
                     return;
                 }
-                Log.v("--->selectlist","selectlist="+new Gson().toJson(selectlist));
-                startWithPop(ChooseAfterSalesFragment.newInstance(orderCode, new Gson().toJson(selectlist)));
+
+                startWithPop(ChooseAfterSalesFragment.newInstance(orderCode, new Gson().toJson(selectlist),storeId));
 
             }
         });
@@ -282,9 +284,12 @@ public class ApplySaleListsFragment extends BaseFragment {
                 .subscribe(result -> {
                     try {
                         String results = result.string();
+
                          FileWriteUtils.writeTxtToFile(results);
                         MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
                         if (myorderdetailOrderBean.getCode().equals("0")) {
+                            storeId=myorderdetailOrderBean.getData().getStoreId();
+
                             if (myorderdetailOrderBean.getData().getOperations().getCanAfterSale().isDisplay()) {
                                 ctl_enter.setVisibility(View.VISIBLE);
                             } else {
@@ -302,7 +307,6 @@ public class ApplySaleListsFragment extends BaseFragment {
                                             if(BigDecimalUtils.compareBig1(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum(),"0")){
                                                 ordersDTOItems.get(index).setApplynum(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum());
                                                 salefinshList.add(ordersDTOItems.get(index));
-
                                             }
                                         }
                                     }

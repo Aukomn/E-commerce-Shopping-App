@@ -16,26 +16,10 @@ public class CancelOrderReasonAdapter extends BaseQuickAdapter<CancelOrderReason
     public CancelOrderReasonAdapter() {
         super(R.layout.item_cancel_order_reason);
     }
-
     @Override
     protected void convert(@NonNull BaseViewHolder holder, CancelOrderReason item) {
         holder.setText(R.id.tv_content, item.value);
         holder.setChecked(R.id.checkbox, item.isCheck);
-        holder.getView(R.id.checkbox).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                onActionListener.btCancle(holder.getLayoutPosition());
-            }
-        });
-
     }
-    private OnActionListener onActionListener;
 
-    public void setOnActionListener(OnActionListener onActionListener){
-        this.onActionListener = onActionListener;
-    }
-    public interface OnActionListener {
-        void btCancle(int Position);
-    }
 }

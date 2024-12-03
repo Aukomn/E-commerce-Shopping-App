@@ -1,0 +1,21 @@
+package cn.walmart.app.category;
+
+import androidx.annotation.NonNull;
+
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
+
+import cn.walmart.app.R;
+
+public class FilterDeliverAdapter extends BaseQuickAdapter<FilterEntity.DeliveryDTO, BaseViewHolder> {
+
+    public FilterDeliverAdapter() {
+        super(R.layout.item_filter_deliver_item);
+    }
+
+    @Override
+    protected void convert(@NonNull BaseViewHolder holder, FilterEntity.DeliveryDTO item) {
+        holder.setText(R.id.tv_content, item.deliveryName);
+        holder.setChecked(R.id.tv_content, item.isSelected);
+    }
+}

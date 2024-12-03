@@ -107,6 +107,11 @@ public class CategoryProductReq {
         this.thirdFrontCateIds.add(thirdFrontCateIds);
     }
 
+    public void setThirdFrontCateIdList(List<String> thirdFrontCateIds) {
+        this.thirdFrontCateIds.clear();
+        this.thirdFrontCateIds.addAll(thirdFrontCateIds);
+    }
+
     public void setPositioner(String positioner) {
         this.positioner = positioner;
     }

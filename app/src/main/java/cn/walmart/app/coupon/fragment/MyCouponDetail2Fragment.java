@@ -126,9 +126,9 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     public static MyCouponDetail2Fragment getInstance(String hermesId, String couponId, String couponType) {
         MyCouponDetail2Fragment detailFragment = new MyCouponDetail2Fragment();
         Bundle bundle = new Bundle();
-        bundle.putString("hermesId", hermesId);
-        bundle.putString("couponId", couponId);
-        bundle.putString("type", couponType);
+        bundle.putString("hermesId", hermesId);//优惠券活动ID
+        bundle.putString("couponId", couponId);//优惠券ID
+        bundle.putString("type", couponType);//过期券传 -1
         detailFragment.setArguments(bundle);
         return detailFragment;
     }
