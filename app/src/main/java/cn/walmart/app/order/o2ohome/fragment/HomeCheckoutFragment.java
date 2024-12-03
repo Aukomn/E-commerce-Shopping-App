@@ -343,6 +343,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     LinearLayout dfl_distribute_fee;
     @BindView(R.id.tv_distribute_fee)
     TextView tv_distribute_fee;
+    @BindView(R.id.iv_split_order_tips)
+    TextView iv_split_order_tips;
     private List<String> cartIds;
     private DeliveryTimeListDialog timeListDialog;
     /**
@@ -452,6 +454,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     //最佳优惠
     List<String> bestCouponList = new ArrayList<>();
     boolean isBestCoupon;
+    //是否拆单
+    boolean isSplitOrder;
 
     public static HomeCheckoutFragment newInstance(ArrayList<MpListBean> mpListInfo, String userAddressId) {
         Bundle bundle = new Bundle();
@@ -1253,6 +1257,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             List<WalmartCheckoutBean> children = walmartCheckoutBean.getChildren();
             ignoreChildrenOnSummary = walmartCheckoutBean.getIgnoreChildrenOnSummary();
             if(ignoreChildrenOnSummary){
+                isSplitOrder = true;
                 List<WalmartCheckoutBean.SplitOrderInformation> mpListSplitOrder = new ArrayList<>();
                 if(children != null && children.size() > 0){
                     for (WalmartCheckoutBean checkoutItem : children) {
@@ -1273,6 +1278,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     for (WalmartCheckoutBean checkoutItem : children) {
                         ignoreChildrenOnSummary = checkoutItem.getIgnoreChildrenOnSummary();
                         if(ignoreChildrenOnSummary){
+                            isSplitOrder = true;
                             List<WalmartCheckoutBean.SplitOrderInformation> mpListSplitOrder = new ArrayList<>();
                             List<WalmartCheckoutBean> childrenItemList = checkoutItem.getChildren();
                             if(childrenItemList != null && childrenItemList.size() > 0){
@@ -1294,6 +1300,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 } else {
                     checkoutBeanList.add(walmartCheckoutBean);
                 }
+            }
+            if(isSplitOrder){
+                iv_split_order_tips.setVisibility(View.VISIBLE);
             }
             if(checkoutBeanList.size() == 1){
                 //单业态时，显示预计时间

@@ -56,6 +56,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
 
     private BaseFragment fragment;
     private boolean isMultiFloor;//是否是多业态
+    private boolean isSplitOrder;//是否是拆单
 
     public MultiFloorOrdersAdapter(@Nullable List<WalmartCheckoutBean> data, BaseFragment fragment) {
         super(R.layout.home_checkout_multi_floor_item, data);
@@ -69,7 +70,9 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         int hasNotSupportReturnPolicy = item.getHasNotSupportReturnPolicy();
         String orderWeight = item.getOrderWeight();*/
         if(item.getMpListSplitOrder() != null && item.getMpListSplitOrder().size() > 0){
+            isSplitOrder = true;
         } else {
+            isSplitOrder = false;
             List<WalmartCheckoutBean.SplitOrderInformation> mpListSplitOrder = new ArrayList<>();
             List<WalmartCheckoutBean.MpList> mpList = item.getMpList();
             WalmartCheckoutBean.SplitOrderInformation splitOrderInformation = new WalmartCheckoutBean.SplitOrderInformation();
@@ -81,6 +84,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             mpListSplitOrder.add(splitOrderInformation);
             item.setMpListSplitOrder(mpListSplitOrder);
         }
+        helper.setGone(R.id.iv_jisu_split_order_tips, isSplitOrder);
         RecyclerView rv_order_goods_list = helper.getView(R.id.rv_order_goods_list);
         OrderGoodsItemAdapter orderGoodsItemAdapter = new OrderGoodsItemAdapter(item.getMpListSplitOrder());
         rv_order_goods_list.setAdapter(orderGoodsItemAdapter);
