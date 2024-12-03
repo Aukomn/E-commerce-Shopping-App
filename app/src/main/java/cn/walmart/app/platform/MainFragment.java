@@ -176,7 +176,7 @@ public class MainFragment extends BaseFragment {
             }
             RetrofitClient.getInstance()
                     .getNewApiService()
-                    .getPageWidget("zh_CN", "22", areaCode, latitude, longitude, positioner, null, null, null)
+                    .getPageWidget("zh_CN", "22", areaCode, "",latitude, longitude, positioner, null, null, null)
                     .map(new ResultCodeTransformFunction<>())
                     .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
