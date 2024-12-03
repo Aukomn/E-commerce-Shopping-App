@@ -118,7 +118,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     SingleSmallPagingProvider singleSmallPagingProvider;
     SingleLargePagingProvider singleLargePagingProvider;
     LianShengGroupPagingProvider lianShengGroupPagingProvider;
-
+    CustomerNewTryBuyProvider customerNewTryBuyProvider;
     CmsTabHomeAdapter cmsTabHomeAdapter;
 
     //页签挂件id
@@ -173,6 +173,11 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             case CmsHomeAdapter.SHOP_LIST:
                 if(shopListProvider != null){
                     shopListProvider.load();
+                }
+                break;
+            case CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY:
+                if(customerNewTryBuyProvider != null){
+                    customerNewTryBuyProvider.load();
                 }
                 break;
             case CmsHomeAdapter.NEAR_SHOPS:
@@ -1151,7 +1156,10 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 multiItems.add(platformPageMultiItem);
             } else if ("rich-text".equals(widgets_type)) {//富文本
                 multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.RICH_TEXT, module));
-            } /*else {
+            } else if("goods".equals(widgets_type)){//新人尝鲜价
+                multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY,module));
+            }
+            /*else {
                 //默认
                 multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DEFAULT_TYPE, module));
             }*/
@@ -1242,6 +1250,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             mProviderDelegate.registerProvider(singleSmallPagingProvider);
             //优惠劵
             mProviderDelegate.registerProvider(new CouponProvider(mFragment));
+            //新人尝鲜价
+            mProviderDelegate.registerProvider(new CustomerNewTryBuyProvider(mFragment));
             //联盛团
             mProviderDelegate.registerProvider(new LianShengGroupProvider(mFragment));
             //一行两列

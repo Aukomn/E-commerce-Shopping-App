@@ -74,6 +74,7 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
+import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -255,7 +256,7 @@ public class UserCenterFragment extends BaseFragment {
             R.id.tv_check_orders, R.id.ly_pre_payment,
             R.id.ly_pre_distribution, R.id.ly_distribution, R.id.ly_consumed_order, R.id.ly_refund_after_sales
             , R.id.tv_login_or_register, R.id.coupon_ly, R.id.iv_avatar, R.id.ly_about, R.id.ly_card, R.id.ly_pre_service,
-            R.id.iv_message_a})
+            R.id.iv_message_a, R.id.ly_receive_address})
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_message:
@@ -301,6 +302,9 @@ public class UserCenterFragment extends BaseFragment {
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
                     ((SupportFragment) getParentFragment()).start(new MyCouponFragment());
                 });
+                break;
+            case R.id.ly_receive_address:
+                ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(true));
                 break;
             case R.id.ly_about:
                 startAbout();
@@ -365,9 +369,6 @@ public class UserCenterFragment extends BaseFragment {
         //loadMemberCashCoupon();
         //未读消息
         getMsgCount();
-        //省钱卡信息
-        bindBuyCouponAction(null);
-        getMoneySaveCardInfo();
 
         if (AccountHelper.getInstance().isLogin()) {
             try {
@@ -391,9 +392,8 @@ public class UserCenterFragment extends BaseFragment {
             mAvatarIV.setImageResource(R.mipmap.default_avatar_icon);
             mLoginWithRegisterTV.setText(getResources().getString(R.string.str_login_register));
         }
-        mFragment = this;
-
-
+        //省钱卡信息
+        getMoneySaveCardInfo();
     }
 
     private String getMipmapToUri(int resId) {
@@ -430,6 +430,9 @@ public class UserCenterFragment extends BaseFragment {
         getQrCodeConfig();
         getGoodsShoppingAction();
         initGoodsShoopingView(null);
+        //省钱卡信息
+        bindBuyCouponAction(null);
+        getMoneySaveCardInfo();
         //需要登录后再次调用的接口
         //needLoginRequest();
     }
@@ -2068,7 +2071,7 @@ public class UserCenterFragment extends BaseFragment {
      * 刷新省钱卡状态
      *
      */
-    void setMoneySaveCard(MoneySaveCardBean cardBean) {
+    private void setMoneySaveCard(MoneySaveCardBean cardBean) {
         ivRight.setVisibility(View.GONE);
         llCardDesc.setVisibility(View.VISIBLE);
         clCardNum.setVisibility(View.GONE);

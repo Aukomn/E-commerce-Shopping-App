@@ -34,6 +34,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
+import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.search.bean.HotwordSearchBean;
 import cn.walmart.app.platform.search.bean.SearchHistoryEntity;
 import cn.walmart.app.platform.search.bean.ValuWordSearchBean;
@@ -114,6 +115,7 @@ public class PlatformSearchFragment extends BaseFragment {
     public static SupportFragment newInstance() {
         PlatformSearchFragment fragment = new PlatformSearchFragment();
         return fragment;
+//        return ImproveOrderFragment.newInstanceTest();
     }
 
     public static SupportFragment newInstance(String from) {
@@ -122,6 +124,7 @@ public class PlatformSearchFragment extends BaseFragment {
         bundle.putString(FROM, from);
         fragment.setArguments(bundle);
         return fragment;
+//        return ImproveOrderFragment.newInstanceTest();
     }
 
 
@@ -319,11 +322,9 @@ public class PlatformSearchFragment extends BaseFragment {
                 fuzzySearchAdapter.setNewData(new ArrayList<>());
                 return;
             }
-            if (!ObjectUtils.isEmpty(data)) {
-                mKeywordRecordRV.setVisibility(View.GONE);
-                mKeywordVagueRV.setVisibility(View.VISIBLE);
-                fuzzySearchAdapter.setNewData(data);
-            }
+            mKeywordRecordRV.setVisibility(View.GONE);
+            mKeywordVagueRV.setVisibility(View.VISIBLE);
+            fuzzySearchAdapter.setNewData(data);
         });
 
 //        mGoodsItemAdapter = new GoodsItemAdapter(null);
