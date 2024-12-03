@@ -62,8 +62,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         bundle.putString(EXTRA_TYPE, "11");
         bundle.putString(EXTRA_STORE_ID, "2410160000000308");
         bundle.putString(EXTRA_STORE_LIST, "");
-        bundle.putString(EXTRA_TAG_NAME, "运费");
-        bundle.putString(EXTRA_TAG_DESC, "满99元免运费");
+        bundle.putString(EXTRA_TAG_NAME, "运费凑单");
+        bundle.putString(EXTRA_TAG_DESC, "满多少元免运费好呢？");
         bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
         bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
         bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
@@ -336,20 +336,20 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         switch (improveType) {
             case "11":
                 tagDialogTitle = "运费优惠说明";
-                tagDialogBold = "运费" + 0 + "元，" + tagDesc;
-                tagDialogContent = "实际运费优惠，以订单结算页结果为准";
+                tagDialogBold = "运费，" + tagDesc;
+                tagDialogContent = "实际运费优惠，以订单结算页结果为准。";
                 break;
             case "8":
                 switch (promotionType) {
                     case "100":
                         tagDialogTitle = "通用促销优惠说明";
                         tagDialogBold = null;
-                        tagDialogContent = "按参加促销的所有商品计算优惠";
+                        tagDialogContent = "按参加促销的所有商品计算优惠。";
                         break;
                     case "200":
                         tagDialogTitle = "优惠券说明";
                         tagDialogBold = null;
-                        tagDialogContent = "实际是否满足优惠券使用条件，已结算页结果为准";
+                        tagDialogContent = "实际是否满足优惠券使用条件，以订单结算页结果为准。";
                         break;
                 }
                 break;

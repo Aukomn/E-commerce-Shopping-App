@@ -9,6 +9,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
         android:gravity="center"
         android:orientation="horizontal">
 
@@ -25,7 +26,8 @@
             android:gravity="center"
             android:text="Title"
             android:textColor="#FF111314"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/policy_close"
@@ -38,9 +40,9 @@
         android:id="@+id/policy_bold"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="弹窗内容弹窗内容弹窗内容弹窗内容 "
-        android:textColor="#FF323638"
+        android:layout_marginBottom="5dp"
+        android:text="弹窗内容弹窗内容弹窗内容弹窗内容"
+        android:textColor="#FF111314"
         android:textSize="16sp"
         android:textStyle="bold" />
 
@@ -48,10 +50,9 @@
         android:id="@+id/policy_content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="50dp"
+        android:layout_marginBottom="100dp"
         android:text="弹窗内容弹窗内容弹窗内容弹窗内容，弹窗内容弹窗内容弹窗内容弹窗内容弹窗内容，弹窗内容弹窗内容弹窗内容弹窗内容弹窗内容。 弹窗内容弹窗内容弹窗内容弹窗内容，弹窗内容弹窗内容弹窗内容弹窗内容弹窗内容，弹窗内容弹窗内容弹窗内容弹窗内容弹窗内容。 弹窗内容弹窗内容弹窗内容弹窗内容，弹窗内容弹窗内容弹窗内容弹窗内容弹窗内容，弹窗内容弹窗内容弹窗内容弹窗内容弹窗内容。"
-        android:textColor="#FF323638"
+        android:textColor="#FF5C6163"
         android:textSize="16sp" />
 
 </LinearLayout>
