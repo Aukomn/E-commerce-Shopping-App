@@ -90,7 +90,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
 import timber.log.Timber;
-
+//申请售后
 public class ChooseAfterSalesFragment extends BaseFragment {
     @BindView(R.id.recyclerview)
     RecyclerView recyclerview;
@@ -135,7 +135,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     String contactMobileNo = "";
     TextView tv_name_phone;
     TextView tv_address;
-    ConstraintLayout ctl_hint_address;
+
 
     @Override
     protected int getLayoutId() {
@@ -170,9 +170,6 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
     @SuppressLint({"CheckResult", "MissingInflatedId"})
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
-        if (!EventBus.getDefault().isRegistered(this)) {
-            EventBus.getDefault().register(this);
-        }
 
         iv_goback.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -185,7 +182,6 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         chooseAfterSalesAdapter = new ChooseAfterSalesAdapter();
         //添加默认的分割线
         try {
-
             selectresultlist = JSON.parseArray(getArguments().getString(ITEMLIST, ""), MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.class);
             Log.v("--->selectresultlist", new Gson().toJson(selectresultlist));
             for (int index = 0; index < selectresultlist.size(); index++) {
@@ -267,7 +263,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         tv_phone = foot_chooseaftersales.findViewById(R.id.tv_phone);
         tv_name_phone = foot_chooseaftersales.findViewById(R.id.tv_name_phone);
         tv_address = foot_chooseaftersales.findViewById(R.id.tv_address);
-        ctl_hint_address = foot_chooseaftersales.findViewById(R.id.ctl_hint_address);
+
         ctl_update_address.setVisibility(View.GONE);
         picry.setLayoutManager(new GridLayoutManager(requireContext(), 3));
         pictureSelector = PictureSelector.create(requireActivity());
@@ -295,26 +291,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 selectPicAdapter.setList(localMedialist);
             }
         });
-        //更换地址
-        ctl_hint_address.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                start(ShopAddressSelectFragment.newInstance(true));
-            }
-        });
-        ctl_update_address.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                start(ShopAddressSelectFragment.newInstance(true));
-            }
-        });
-        tv_select_reason.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                getCancelReason(getArguments().getString(EXTRA_ORDER_CODE));
 
-            }
-        });
         ctl_store_refund.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -436,9 +413,12 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 doContractService(contactMobileNo);
             }
         });
-        IntentFilter intentFilter = new IntentFilter();
-        intentFilter.addAction(ADDRESSINFO);
-        requireActivity().registerReceiver(broadcastReceiver, intentFilter);
+        tv_select_reason.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                getCancelReason(getArguments().getString(EXTRA_ORDER_CODE));
+            }
+        });
         storeInfo();
     }
 
@@ -622,20 +602,6 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 Gravity.CENTER, 0, 0);
     }
 
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    public void onLoginSuccess(AddressChangeSuccessEvent event) {
-        switch (event.getType()) {
-            case AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS:
-                //修改地址成功
-                Log.v("结算页", "修改地址成功");
-                ISupportFragment fragment = getTopFragment();
-                if (fragment instanceof ShopAddressSelectFragment) {
-                    CheckStore();
-                }
-                break;
-        }
-    }
-
     private void CheckStore() {
         DialogUtil.showYJGLoadingDialog(getContext());
         String positioner = ShareInfo.getInstance().getPositioner();
@@ -666,13 +632,6 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 .subscribe(httpObserver);
     }
 
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        if (EventBus.getDefault().isRegistered(this)) {
-            EventBus.getDefault().unregister(this);
-        }
-    }
 
     private void doContractService(String tel) {
         if (TextUtils.isEmpty(tel)) {
@@ -704,29 +663,4 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         promptPopup.showPopupWindow();
     }
 
-    BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            try {
-                if (intent.getAction().equals(ADDRESSINFO)) {
-                    AddressInfo addressInfo = JSON.parseObject(intent.getStringExtra(ADDRESSINFO), AddressInfo.class);
-                    Log.v("--->addressInfo", "addressInfo=" + intent.getStringExtra(ADDRESSINFO));
-                    tv_name_phone.setText(addressInfo.userName + " " + addressInfo.mobile);
-                    tv_address.setText(addressInfo.detailAddress);
-                    if (TextUtils.isEmpty(addressInfo.detailAddress)) {
-                        ctl_hint_address.setVisibility(View.VISIBLE);
-                        tv_name_phone.setVisibility(View.GONE);
-                        tv_address.setVisibility(View.GONE);
-                    } else {
-                        ctl_hint_address.setVisibility(View.GONE);
-                        tv_name_phone.setVisibility(View.VISIBLE);
-                        tv_address.setVisibility(View.VISIBLE);
-                    }
-                }
-            } catch (Exception e) {
-
-            }
-
-        }
-    };
 }

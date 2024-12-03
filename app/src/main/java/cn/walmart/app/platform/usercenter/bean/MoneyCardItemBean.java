@@ -19,6 +19,15 @@ public class MoneyCardItemBean {
     private int couponScope;//优惠券类型:(2-全场券,21-商品券)
     private String couponCode;//沃尔玛优惠券id
     private String couponStatus;//优惠券状态：用户券状态: 0-未使用，1-已使用 2-作废 4-已过期
+    private String hermesId;//
+
+    public String getHermesId() {
+        return hermesId;
+    }
+
+    public void setHermesId(String hermesId) {
+        this.hermesId = hermesId;
+    }
 
     public String getCouponCode() {
         return couponCode;

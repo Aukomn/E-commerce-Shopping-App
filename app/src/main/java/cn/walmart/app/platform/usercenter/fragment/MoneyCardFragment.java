@@ -61,6 +61,7 @@ import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
 import cn.walmart.app.popup.PaymentPopup;
@@ -146,6 +147,7 @@ public class MoneyCardFragment extends BaseFragment {
     private boolean isRegister = false;//是否注册成功
     private int round = 0;//轮询次数
     private MoneyCardDialog dialog;
+    private BaseFragment mFragment;
 
     @Override
     protected int getLayoutId() {
@@ -161,6 +163,7 @@ public class MoneyCardFragment extends BaseFragment {
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
+        mFragment = this;
         ImmersionBar.with(this)
                 .statusBarColor(R.color.transparent)
                 .statusBarDarkFont(false)
@@ -172,6 +175,7 @@ public class MoneyCardFragment extends BaseFragment {
         nestedScroll.setOnScrollChangeListener(new View.OnScrollChangeListener() {
             @Override
             public void onScrollChange(View v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
+                if (llBottom == null) return;
                 if (scrollY > 400) {
                     if (status != 1) {
                         llBottom.setVisibility(View.VISIBLE);
@@ -210,6 +214,16 @@ public class MoneyCardFragment extends BaseFragment {
             mAdapter = new CouponListAdapter(R.layout.item_money_card_list_no);
         } else {
             mAdapter = new CouponListAdapter(R.layout.item_money_card_list);
+            mAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
+                @Override
+                public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+                    //去使用，跳转到优惠券凑单页
+                    MoneyCardItemBean bean = mAdapter.getData().get(i);
+                    if (bean.getCouponStatus().equals("0")){
+                       mFragment.start(ImproveOrderFragment.newInstancePromotion(bean.getHermesId(),"200",bean.getTag(),"满" + bean.getUseLimit() + "元可用"));
+                    }
+                }
+            });
         }
         mAdapter.setStatus(status);
         rvList.setAdapter(mAdapter);
