@@ -55,6 +55,8 @@ import butterknife.BindView;
 public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBean, BaseViewHolderExt> {
 
     private BaseFragment fragment;
+    private boolean isMultiFloor;//是否是多业态
+    private boolean isSplitOrder;//是否是拆单
 
     public MultiFloorOrdersAdapter(@Nullable List<WalmartCheckoutBean> data, BaseFragment fragment) {
         super(R.layout.home_checkout_multi_floor_item, data);
@@ -63,11 +65,14 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
 
     @Override
     protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean item) {
+        isMultiFloor = getData().size() > 1;
         /*//判断是否是多个商品，展示UI不同
         int hasNotSupportReturnPolicy = item.getHasNotSupportReturnPolicy();
         String orderWeight = item.getOrderWeight();*/
         if(item.getMpListSplitOrder() != null && item.getMpListSplitOrder().size() > 0){
+            isSplitOrder = true;
         } else {
+            isSplitOrder = false;
             List<WalmartCheckoutBean.SplitOrderInformation> mpListSplitOrder = new ArrayList<>();
             List<WalmartCheckoutBean.MpList> mpList = item.getMpList();
             WalmartCheckoutBean.SplitOrderInformation splitOrderInformation = new WalmartCheckoutBean.SplitOrderInformation();
@@ -79,6 +84,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             mpListSplitOrder.add(splitOrderInformation);
             item.setMpListSplitOrder(mpListSplitOrder);
         }
+        helper.setGone(R.id.iv_jisu_split_order_tips, isSplitOrder);
         RecyclerView rv_order_goods_list = helper.getView(R.id.rv_order_goods_list);
         OrderGoodsItemAdapter orderGoodsItemAdapter = new OrderGoodsItemAdapter(item.getMpListSplitOrder());
         rv_order_goods_list.setAdapter(orderGoodsItemAdapter);
@@ -93,9 +99,12 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         LinearLayout ll_package_price_sub = helper.getView(R.id.ll_package_price_sub);
         double packageAmount = item.getPackageAmount();
         if(packageAmount > 0){
-            ll_package_price_sub.setVisibility(View.VISIBLE);
+            //ll_package_price_sub.setVisibility(View.VISIBLE);
             helper.setText(R.id.tv_package_price, "￥"+PriceUtils.zHuan22(packageAmount));
         }
+        Log.v("dsaaaa","isMultiFloor=="+isMultiFloor);
+        dflDistributeFee.setVisibility(isMultiFloor ? View.VISIBLE : View.GONE);
+        ll_package_price_sub.setVisibility(isMultiFloor ? View.VISIBLE : View.GONE);
         //订单类型 1极速达
         int deliveryType = item.getDeliveryType();
         helper.setGone(R.id.iv_reach_time_arrow, deliveryType == 1);

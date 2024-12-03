@@ -80,6 +80,8 @@
             android:layout_centerVertical="true"
             android:layout_marginStart="@dimen/dp_8"
             android:layout_toEndOf="@id/close_hint_btn"
+            android:ellipsize="marquee"
+            android:singleLine="true"
             android:text="@string/open_notification_hint"
             android:textColor="@color/color_111314"
             android:textSize="@dimen/sp_12" />

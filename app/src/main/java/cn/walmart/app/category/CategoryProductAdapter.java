@@ -1,7 +1,6 @@
 package cn.walmart.app.category;
 
 import android.graphics.Color;
-import android.net.Uri;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
@@ -20,6 +19,7 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -69,13 +69,24 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         TextView ivDelivery = holder.getView(R.id.iv_label_delivery);
         setDeliveryLabel(ivDelivery, item.deliveryTags);
 
+        //TODO 测试数据
+//        CategoryProductsPriceEntity.Tags tags = new CategoryProductsPriceEntity.Tags();
+//        tags.items = new ArrayList<>();
+//        CategoryProductsPriceEntity.TagItem tagItem1 = new CategoryProductsPriceEntity.TagItem();
+//        tagItem1.subType = 35678;
+//        tagItem1.tagName = "满50减100";
+//        tags.items.add(tagItem1);
+//        item.optionTagList = tags;
+
         if (item.optionTagList != null
                 && CollectionUtils.isNotEmpty(item.optionTagList.items)) {
 
             CategoryProductsPriceEntity.TagItem tagItem = item.optionTagList.items.get(0);
-            String subTypeStr = String.valueOf(tagItem.subType);
-            holder.setGone(R.id.tv_ticket, subTypeStr.startsWith("35") || subTypeStr.startsWith("46"));
+//            String subTypeStr = String.valueOf(tagItem.subType);
+            holder.setGone(R.id.tv_ticket, true);
+            holder.setGone(R.id.tv_coupon, true);
             holder.setText(R.id.tv_coupon, tagItem.tagName);
+
         } else {
             holder.setGone(R.id.tv_coupon, false);
             holder.setGone(R.id.tv_ticket, false);

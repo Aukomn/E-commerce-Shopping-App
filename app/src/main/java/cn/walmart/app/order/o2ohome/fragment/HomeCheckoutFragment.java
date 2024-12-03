@@ -278,6 +278,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     @BindView(R.id.cl_coupon)
     CouponLayout couponLayout;
 
+    @BindView(R.id.tv_coupon_price2)
+    TextView tv_coupon_price2;
+
     //新人立减
     @BindView(R.id.ncl_new_comers)
     NewComersLayout nclNewComers;
@@ -340,6 +343,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     LinearLayout dfl_distribute_fee;
     @BindView(R.id.tv_distribute_fee)
     TextView tv_distribute_fee;
+    @BindView(R.id.iv_split_order_tips)
+    TextView iv_split_order_tips;
     private List<String> cartIds;
     private DeliveryTimeListDialog timeListDialog;
     /**
@@ -449,6 +454,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     //最佳优惠
     List<String> bestCouponList = new ArrayList<>();
     boolean isBestCoupon;
+    //是否拆单
+    boolean isSplitOrder;
 
     public static HomeCheckoutFragment newInstance(ArrayList<MpListBean> mpListInfo, String userAddressId) {
         Bundle bundle = new Bundle();
@@ -1211,6 +1218,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 //优惠券：
                 couponLayout.setData(discountAmount, isBestCoupon);
             }
+            tv_coupon_price2.setText("-￥" + PriceUtils.zHuan22(discountAmount));
             llContainer.setVisibility(View.VISIBLE);
             emptyView.setVisibility(View.GONE);
             sessionId = walmartCheckoutBean.getSessionId();
@@ -1232,17 +1240,24 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             if(packageAmount > 0){
                 ll_package_price_sub.setVisibility(View.VISIBLE);
                 tv_package_price.setText("￥"+PriceUtils.zHuan22(packageAmount));
+            } else {
+                ll_package_price_sub.setVisibility(View.VISIBLE);
+                tv_package_price.setText("免包装费");
             }
             double freightAmount = walmartCheckoutBean.getFreightAmount();
             if(freightAmount > 0){
                 dfl_distribute_fee.setVisibility(View.VISIBLE);
                 tv_distribute_fee.setText("￥"+PriceUtils.zHuan22(freightAmount));
+            } else {
+                dfl_distribute_fee.setVisibility(View.VISIBLE);
+                tv_distribute_fee.setText("免配送费");
             }
             setPaymentChannelVOList(PayGatewayInfo.getInstance().getPayGatewayListNew(payGatewayList, false, false));
             List<WalmartCheckoutBean> checkoutBeanList = new ArrayList<>();
             List<WalmartCheckoutBean> children = walmartCheckoutBean.getChildren();
             ignoreChildrenOnSummary = walmartCheckoutBean.getIgnoreChildrenOnSummary();
             if(ignoreChildrenOnSummary){
+                isSplitOrder = true;
                 List<WalmartCheckoutBean.SplitOrderInformation> mpListSplitOrder = new ArrayList<>();
                 if(children != null && children.size() > 0){
                     for (WalmartCheckoutBean checkoutItem : children) {
@@ -1263,6 +1278,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     for (WalmartCheckoutBean checkoutItem : children) {
                         ignoreChildrenOnSummary = checkoutItem.getIgnoreChildrenOnSummary();
                         if(ignoreChildrenOnSummary){
+                            isSplitOrder = true;
                             List<WalmartCheckoutBean.SplitOrderInformation> mpListSplitOrder = new ArrayList<>();
                             List<WalmartCheckoutBean> childrenItemList = checkoutItem.getChildren();
                             if(childrenItemList != null && childrenItemList.size() > 0){
@@ -1284,6 +1300,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 } else {
                     checkoutBeanList.add(walmartCheckoutBean);
                 }
+            }
+            if(isSplitOrder){
+                iv_split_order_tips.setVisibility(View.VISIBLE);
             }
             if(checkoutBeanList.size() == 1){
                 //单业态时，显示预计时间

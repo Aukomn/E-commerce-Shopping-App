@@ -128,7 +128,7 @@ public class PaymentPopup extends BasePopupWindow {
                 if(time - mLastTouchTime < 2000){
                     return;
                 }
-                dismiss();
+//                dismiss();
                 mLastTouchTime = time;
 //                doPayment();
                 getItemCateData();
@@ -139,9 +139,10 @@ public class PaymentPopup extends BasePopupWindow {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPayEvent(PayEvent event) {
         final int eventType = event.getType();
+
+        dismiss();
         switch (eventType) {
             case PayEvent.TYPE_PAY_SUCCESS:
-                dismiss();
                 if (onPaymentListener != null) {
                     onPaymentListener.onPaymentSuccess();
                 }
@@ -157,7 +158,6 @@ public class PaymentPopup extends BasePopupWindow {
             case PayEvent.TYPE_PAY_CANCEL:
                 EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));
                 mFragment.startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false), MainFragment.class, false);
-
                 ToastUtil.alert(getContext(), "支付取消");
                 break;
         }
@@ -204,7 +204,7 @@ public class PaymentPopup extends BasePopupWindow {
     public void setOrderNoWithPaymentAmount(String orderNo, double paymentAmount) {
         amount = paymentAmount;
         orderCode = orderNo;
-        mPaymentAmountTV.setText(String.format("剩余支付金额：%s", PriceUtils.formatPrice(paymentAmount)));
+        mPaymentAmountTV.setText(String.format("%s", PriceUtils.formatPrice(paymentAmount,false)));
         getPayGatewayNew("0",orderNo,"1");
 //        getPayGatewayPromotion();
     }

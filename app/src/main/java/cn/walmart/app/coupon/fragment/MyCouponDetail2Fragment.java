@@ -147,7 +147,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         hermesId = getArguments().getString("hermesId");
-        couponId = getArguments().getString("hermesId");
+        couponId = getArguments().getString("couponId");
         couponType = getArguments().getString("type");
         if (TextUtils.isEmpty(hermesId)) {
             hermesId = "";
@@ -170,6 +170,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getMyCouponDetail(hermesId, couponId)
+//                .getMyCouponDetail("903021241202004", "1863430829872635909")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
@@ -179,7 +180,6 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                     item = result.getData();
                     initData();
                 }, throwable -> {
-                    Log.e("dddd", "eeeee");
                     hideLoading();
                 });
     }
