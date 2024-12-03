@@ -1,9 +1,7 @@
 package cn.walmart.app.platform.search.widget;
 
 import android.content.Context;
-import android.text.Editable;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -26,6 +24,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.category.CategoryPopup;
 import cn.walmart.app.category.FieldType;
 import cn.walmart.app.category.FilterAdapter;
+import cn.walmart.app.category.FilterDeliverAdapter;
 import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.category.SortType;
 import cn.walmart.app.platform.improveorder.PriceFilterAdapter;
@@ -38,7 +37,11 @@ public class FilterView extends LinearLayout {
         super(context, attrs);
     }
 
-    public void showPriceView(int sortBy, CategoryPopup.PriceSortCallback callback) {
+    public void clear() {
+        removeAllViews();
+    }
+
+    public void showPriceView(int priceSortBy, String priceRange, FilterSortAndPriceCallback callback) {
         clear();
         if (currentTab.equals("showPriceView")) {
             currentTab = "clear";
@@ -48,7 +51,7 @@ public class FilterView extends LinearLayout {
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_price_sort, null);
         addView(view);
         RadioGroup mRadioGroup = findViewById(R.id.radioGroup);
-        AtomicInteger type = new AtomicInteger(sortBy);
+        AtomicInteger type = new AtomicInteger(priceSortBy);
         mRadioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
             if (checkedId == R.id.btn_high_to_low) {
                 type.set(SortType.DEC);
@@ -63,23 +66,13 @@ public class FilterView extends LinearLayout {
         etLow.setOnFocusChangeListener((view12, b) -> KeyboardUtils.showSoftInput(view12));
         etHigh.setOnFocusChangeListener((view12, b) -> KeyboardUtils.showSoftInput(view12));
         findViewById(R.id.btn_done).setOnClickListener(view1 -> {
-            float low = 0;
-            float high = 0;
-            String lowStr = etLow.getText().toString().trim();
-            String highStr = etHigh.getText().toString().trim();
-            if (!TextUtils.isEmpty(lowStr)) {
-                low = Float.parseFloat(lowStr);
-            }
-            if (!TextUtils.isEmpty(highStr)) {
-                high = Float.parseFloat(highStr);
-            }
             if (callback != null) {
-                callback.callback(type.get(), low, high);
+                callback.callback(FieldType.PRICE, type.get(), getPriceRange(etLow, etHigh));
             }
             currentTab = "clear";
             clear();
         });
-        switch (sortBy) {
+        switch (priceSortBy) {
             case SortType.DEFAULT:
                 ((RadioButton) findViewById(R.id.btn_default)).setChecked(true);
                 break;
@@ -92,9 +85,49 @@ public class FilterView extends LinearLayout {
 
         }
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
+
+        resumePriceRange(priceRange, etLow, etHigh);
+        if (!etLow.getText().toString().isEmpty()) {
+            etLow.setTextColor(0xFF0787F3);
+            etLow.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
+        }
+        if (!etHigh.getText().toString().isEmpty()) {
+            etHigh.setTextColor(0xFF0787F3);
+            etHigh.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
+        }
+
+        etLow.setOnFocusChangeListener(new OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if (hasFocus) {
+                    etLow.setTextColor(0xFF111314);
+                    etLow.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
+                } else {
+                    if (!etLow.getText().toString().isEmpty()) {
+                        etLow.setTextColor(0xFF0787F3);
+                        etLow.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
+                    }
+                }
+            }
+        });
+
+        etHigh.setOnFocusChangeListener(new OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if (hasFocus) {
+                    etHigh.setTextColor(0xFF111314);
+                    etHigh.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
+                } else {
+                    if (!etHigh.getText().toString().isEmpty()) {
+                        etHigh.setTextColor(0xFF0787F3);
+                        etHigh.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
+                    }
+                }
+            }
+        });
     }
 
-    public void showFilterView(List<FilterEntity.DeliveryDTO> data, CategoryPopup.FilterCallback callback) {
+    public void showDeliverView(List<FilterEntity.DeliveryDTO> deliverList, FilterDeliverCallback callback) {
         clear();
         if (currentTab.equals("showFilterView")) {
             currentTab = "clear";
@@ -104,36 +137,34 @@ public class FilterView extends LinearLayout {
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_filter, null);
         addView(view);
 
+        if (!deliverList.isEmpty()) {
+            boolean hasSelected = false;
+            for (FilterEntity.DeliveryDTO deliveryDTO : deliverList) {
+                if (deliveryDTO.isSelected == true) {
+                    hasSelected = true;
+                    break;
+                }
+            }
+            if (!hasSelected) {
+                deliverList.get(0).isSelected = true;
+            }
+        }
+
         RecyclerView recyclerView = findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 3));
         recyclerView.setItemAnimator(null);
-        FilterAdapter adapter = new FilterAdapter();
+        FilterDeliverAdapter adapter = new FilterDeliverAdapter();
         recyclerView.setAdapter(adapter);
-        adapter.addData(data);
-        AtomicInteger mPosition = new AtomicInteger();
+        adapter.addData(deliverList);
         adapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
-            for (int i = 0; i < adapter.getData().size(); i++) {
-                adapter.getData().get(i).isSelected = i == position;
-                adapter.notifyItemChanged(i);
-            }
-            mPosition.set(position);
-
-
-        });
-        TextView btnReset = findViewById(R.id.btn_reset);
-        btnReset.setOnClickListener(v -> {
             for (int i = 0; i < adapter.getData().size(); i++) {
                 adapter.getData().get(i).isSelected = false;
                 adapter.notifyItemChanged(i);
             }
-            callback.callback(null, -1);
-            currentTab = "clear";
-            clear();
-        });
 
-        TextView btnDone = findViewById(R.id.btn_done);
-        btnDone.setOnClickListener(v -> {
-            callback.callback(adapter.getItem(mPosition.get()), mPosition.get());
+            FilterEntity.DeliveryDTO deliveryDTO = adapter.getItem(position);
+            deliveryDTO.isSelected = true;
+            callback.callback(deliveryDTO.deliveryName, deliveryDTO.deliveryCode);
             currentTab = "clear";
             clear();
         });
@@ -324,7 +355,7 @@ public class FilterView extends LinearLayout {
 
     }
 
-    public void showImproveDeliverView(List<FilterEntity.DeliveryDTO> filterList, FilterDeliverCallback callback) {
+    public void showImproveDeliverView(List<FilterEntity.DeliveryDTO> deliverList, FilterDeliverCallback callback) {
         clear();
         if (currentTab.equals("showImproveDeliverView")) {
             currentTab = "clear";
@@ -343,8 +374,8 @@ public class FilterView extends LinearLayout {
         buttons[3] = findViewById(R.id.btn_item3);
         buttons[4] = findViewById(R.id.btn_item4);
         buttons[5] = findViewById(R.id.btn_item5);
-        for (int i = 0; i < filterList.size() && i < 6; i++) {
-            FilterEntity.DeliveryDTO deliveryDTO = filterList.get(i);
+        for (int i = 0; i < deliverList.size() && i < 6; i++) {
+            FilterEntity.DeliveryDTO deliveryDTO = deliverList.get(i);
             buttons[i].setText(deliveryDTO.deliveryName);
             buttons[i].setVisibility(VISIBLE);
             buttons[i].setChecked(deliveryDTO.isSelected);
@@ -354,54 +385,38 @@ public class FilterView extends LinearLayout {
             int deliverCode;
             switch (checkedId) {
                 case R.id.btn_item0:
-                    deliveryName = filterList.get(0).deliveryName;
-                    deliverCode = filterList.get(0).deliveryCode;
+                    deliveryName = deliverList.get(0).deliveryName;
+                    deliverCode = deliverList.get(0).deliveryCode;
                     break;
                 case R.id.btn_item1:
-                    deliveryName = filterList.get(1).deliveryName;
-                    deliverCode = filterList.get(1).deliveryCode;
+                    deliveryName = deliverList.get(1).deliveryName;
+                    deliverCode = deliverList.get(1).deliveryCode;
                     break;
                 case R.id.btn_item2:
-                    deliveryName = filterList.get(2).deliveryName;
-                    deliverCode = filterList.get(2).deliveryCode;
+                    deliveryName = deliverList.get(2).deliveryName;
+                    deliverCode = deliverList.get(2).deliveryCode;
                     break;
                 case R.id.btn_item3:
-                    deliveryName = filterList.get(3).deliveryName;
-                    deliverCode = filterList.get(3).deliveryCode;
+                    deliveryName = deliverList.get(3).deliveryName;
+                    deliverCode = deliverList.get(3).deliveryCode;
                     break;
                 case R.id.btn_item4:
-                    deliveryName = filterList.get(4).deliveryName;
-                    deliverCode = filterList.get(4).deliveryCode;
+                    deliveryName = deliverList.get(4).deliveryName;
+                    deliverCode = deliverList.get(4).deliveryCode;
                     break;
                 case R.id.btn_item5:
-                    deliveryName = filterList.get(5).deliveryName;
-                    deliverCode = filterList.get(5).deliveryCode;
+                    deliveryName = deliverList.get(5).deliveryName;
+                    deliverCode = deliverList.get(5).deliveryCode;
                     break;
                 default:
-                    deliveryName = filterList.get(0).deliveryName;
-                    deliverCode = filterList.get(0).deliveryCode;
+                    deliveryName = deliverList.get(0).deliveryName;
+                    deliverCode = deliverList.get(0).deliveryCode;
             }
             callback.callback(deliveryName, deliverCode);
             currentTab = "clear";
             clear();
         });
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
-    }
-
-    public void clear() {
-        removeAllViews();
-    }
-
-    public interface FilterDeliverCallback {
-        void callback(String name, int deliverCode);
-    }
-
-    public interface FilterSortCallback {
-        void callback(String name, String fieldType, int sortType);
-    }
-
-    public interface FilterPriceCallback {
-        void callback(String name, String priceRange);
     }
 
     private String getPriceRange(EditText min, EditText max) {
@@ -457,4 +472,21 @@ public class FilterView extends LinearLayout {
             }
         }
     }
+
+    public interface FilterDeliverCallback {
+        void callback(String name, int deliverCode);
+    }
+
+    public interface FilterSortCallback {
+        void callback(String name, String fieldType, int sortType);
+    }
+
+    public interface FilterPriceCallback {
+        void callback(String name, String priceRange);
+    }
+
+    public interface FilterSortAndPriceCallback {
+        void callback(String fieldType, int sortType, String priceRange);
+    }
+
 }

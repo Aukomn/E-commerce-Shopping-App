@@ -16,7 +16,6 @@
         android:paddingRight="@dimen/dp_16"
         android:paddingBottom="@dimen/dp_16">
 
-
         <RadioGroup
             android:id="@+id/radioGroup"
             android:layout_width="match_parent"
@@ -87,15 +86,16 @@
                 android:id="@+id/et_low"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
+                android:layout_weight="1"
                 android:background="@drawable/shape_bg_f3f5f6_co_90"
                 android:gravity="center"
-                android:hint="最低价格"
+                android:hint="￥最低价格"
                 android:inputType="number"
                 android:textColor="@color/color_888E91"
                 android:textSize="@dimen/sp_12" />
 
             <ImageView
-                android:layout_width="@dimen/dp_10"
+                android:layout_width="@dimen/dp_20"
                 android:layout_height="wrap_content"
                 android:src="@drawable/ic_subtract" />
 
@@ -103,22 +103,20 @@
                 android:id="@+id/et_high"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
+                android:layout_weight="1"
                 android:background="@drawable/shape_bg_f3f5f6_co_90"
                 android:gravity="center"
-                android:hint="最高价格"
+                android:hint="￥最高价格"
                 android:inputType="number"
                 android:textColor="@color/color_888E91"
                 android:textSize="@dimen/sp_12" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1" />
 
             <TextView
                 android:id="@+id/btn_done"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
                 android:background="@drawable/shape_bg_0787f3_co_90"
                 android:gravity="center"
                 android:text="@string/done"

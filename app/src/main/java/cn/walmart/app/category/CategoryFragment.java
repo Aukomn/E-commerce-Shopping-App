@@ -2,7 +2,6 @@ package cn.walmart.app.category;
 
 import android.graphics.Color;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 
@@ -146,17 +145,14 @@ public class CategoryFragment extends BaseFragment {
         binding.btnPrice.setOnClickListener(v -> {
             binding.cbPrice.setChecked(true);
             int sortBy = params.getSortBy() != null ? params.getSortBy() : SortType.DEFAULT;
-            binding.filterView.showPriceView(sortBy, (type, low, high) -> {
-                if (low != 0 || high != 0) {
-                    if (high == 0) {
-                        params.setPriceRange(low + ",");
-                    } else {
-                        params.setPriceRange(low + "," + high);
-                    }
-                }
+            if (params.getField() == null || params.getField().equals(FieldType.SALE_NUM)) {
+                sortBy = SortType.DEFAULT;
+            }
+            binding.filterView.showPriceView(sortBy, params.getPriceRange(), (fieldType, sortType, priceRange) -> {
                 params.firstPage();
-                params.setSortBy(type);
                 params.setField(FieldType.PRICE);
+                params.setSortBy(sortType);
+                params.setPriceRange(priceRange);
                 getProducts();
             });
         });
@@ -165,20 +161,9 @@ public class CategoryFragment extends BaseFragment {
             if (filterList.isEmpty()) {
                 return;
             }
-            binding.filterView.showFilterView(filterList, (item, position) -> {
-                for (int i = 0; i < filterList.size(); i++) {
-                    if (position > 0) {
-                        filterList.get(i).isSelected = i == position;
-                    } else {
-                        filterList.get(i).isSelected = false;
-                    }
-                }
+            binding.filterView.showDeliverView(filterList, (name, deliverCode) -> {
                 params.firstPage();
-                if (position == -1) {
-                    params.setDeliveryCode(0);
-                } else {
-                    params.setDeliveryCode(filterList.get(position).deliveryCode);
-                }
+                params.setDeliveryCode(deliverCode);
                 getProducts();
             });
         });
