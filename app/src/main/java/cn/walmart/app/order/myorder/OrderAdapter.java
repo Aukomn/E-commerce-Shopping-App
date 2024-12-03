@@ -74,8 +74,8 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                     public void onEnd(TimerWidget cv) {
                         tw_active_timer.setVisibility(View.GONE);
                         Log.d("====EndTimeStr=","=="+longEndTime);
-                        onActionListener.onCancel(item,holder.getLayoutPosition());
-//                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, item.orderCode));
+//                        onActionListener.onCancel(item,holder.getLayoutPosition());
+                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, item.orderCode));
                     }
                 });
 
@@ -123,12 +123,14 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             @Override
             public void onBind(cn.walmart.app.baseadapter.BaseViewHolder holder2, int position) {
                 ImageView imageView = holder2.getView(R.id.imageView);
-                Glide.with(mContext)
-                        .load(item.allItems.get(position).productPicPath)
-                        .apply(GlideUtils.circleCrop(8))
-                        .into(imageView);
+
                 if(item.orderSource==19){
                     imageView.setImageResource(R.mipmap.shengqianka_image);
+                }else {
+                    Glide.with(mContext)
+                            .load(item.allItems.get(position).productPicPath)
+                            .apply(GlideUtils.circleCrop(8))
+                            .into(imageView);
                 }
                 imageView.setOnClickListener(new View.OnClickListener() {
                     @Override
