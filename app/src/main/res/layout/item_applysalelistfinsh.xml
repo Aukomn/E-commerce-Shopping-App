@@ -62,6 +62,7 @@
         android:text="已全部售后"
         android:id="@+id/tv_sale_all"
         android:layout_marginEnd="16dp"
+        android:visibility="gone"
         android:layout_marginTop="12dp"
         android:textColor="@color/color_5c6163"
         android:layout_width="wrap_content"

@@ -24,7 +24,7 @@ public class CategoryProductReq {
     private String field = null;
     private String sequenceId;
     private int pageNum = 1;
-    private int pageSize = 10;
+    private int pageSize = 20;
 
     private String storeList; //凑单参数
     private String promotionId;//凑单参数
@@ -68,6 +68,9 @@ public class CategoryProductReq {
         this.priceRange = priceRange;
     }
 
+    public String getPriceRange() {
+        return priceRange;
+    }
 
     public void setField(@FieldType String field) {
         this.field = field;
@@ -233,22 +236,10 @@ public class CategoryProductReq {
         params.put("historyType", 0);
         params.put("preview", 1);
         params.put("keyword", keyword);
-//        if (field != null) {
-//            params.put("field", field);
-//        }
-//        if (sortBy != null) {
-//            params.put("sortBy", sortBy);
-//        }
-
-//        String positioner = ShareInfo.getInstance().getPositioner();
-//        positioner = positioner + "-" + deliveryCode;
         if (!TextUtils.isEmpty(positioner)) {
             params.put("positioner", positioner);
-        } else { //test
+        } else {
             params.put("positioner", ShareInfo.getInstance().getPositioner());
-        }
-        if (!TextUtils.isEmpty(priceRange)) {
-            params.put("priceRange", priceRange);
         }
         if (!TextUtils.isEmpty(sequenceId)) {
             params.put("sequenceId", sequenceId);

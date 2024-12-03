@@ -63,6 +63,7 @@ import cn.walmart.app.platform.goods.event.RefreshCartInfo;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
+import cn.walmart.app.platform.home.provider.CustomerNewTryBuyProvider;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.PeriodCouponPop;
 import cn.walmart.app.popup.ShareNavPopup;
@@ -546,7 +547,7 @@ public class GlobalShopHomeWidgetFragment extends HomeShopBaseFragment {
                 }
                 module.setShowYun(isNewUi);
                 final String widgets_type = module.getTemplateCode();
-                Log.v("accv2", "widgets_type==" + widgets_type);
+                Log.v("accv2", "widgets_type==4" + widgets_type);
                 if ("slider".equals(widgets_type)) { // banner
                     if (module.getTemplateVariable().getPictureList() != null
                             && module.getTemplateVariable().getPictureList().size() != 0
@@ -662,7 +663,8 @@ public class GlobalShopHomeWidgetFragment extends HomeShopBaseFragment {
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.BLANK_SPACE, module));
                 } else if ("rich-text".equals(widgets_type)) {//富文本
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.RICH_TEXT, module));
-                } /*else {
+                }
+                /*else {
                     //默认
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DEFAULT_TYPE, module));
                 }*/
@@ -670,7 +672,7 @@ public class GlobalShopHomeWidgetFragment extends HomeShopBaseFragment {
             if(lastCmsTypeNum == CmsHomeAdapter.ITEM_GOODS_R1C3 || lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS
                     || lastCmsTypeNum == CmsHomeAdapter.RECTANGLE_SHOP || lastCmsTypeNum == CmsHomeAdapter.SHOP_LIST
                     || lastCmsTypeNum == CmsHomeAdapter.SINGLE_LARGE || lastCmsTypeNum == CmsHomeAdapter.SINGLE_SMALL
-                    || lastCmsTypeNum == CmsHomeAdapter.ITEM_GOODS_R1C2){
+                    || lastCmsTypeNum == CmsHomeAdapter.ITEM_GOODS_R1C2 || lastCmsTypeNum == CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY){
 
             }else {
                 //当不是这些分页在最后一页，显示没有更多了。。

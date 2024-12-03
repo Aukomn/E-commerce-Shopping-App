@@ -267,7 +267,7 @@ public class MoneyCardFragment extends BaseFragment {
             positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
             //positioner = "";
         }
-        Map<String, String> options = new HashMap<>();
+        Map<String, Object> options = new HashMap<>();
         options.put("positioner", positioner);
         options.put("businessType", "32");
         options.put("activityPlatform", "1");
@@ -276,9 +276,7 @@ public class MoneyCardFragment extends BaseFragment {
         mp.put("num","1");
         mp.put("interestCardNo",cardNo);
         mpList.add(mp);
-        Gson gson = new Gson();
-        String listStr = gson.toJson(mpList).toString();
-        options.put("mpList", listStr);
+        options.put("mpList", mpList);
         HttpObserver2<String> HttpObserver2 = new HttpObserver2<String>(requireContext()) {
             @Override
             public void onSuccess(String result) {
@@ -297,12 +295,15 @@ public class MoneyCardFragment extends BaseFragment {
                 if (code.equals("130408")){
                     //已有订单，展示弹窗
                     JSONObject js = JSONObject.parseObject(t);
+                    String orderCode = "";
                     if (js.containsKey("orderCode")){
-                        String orderCode = js.getString("orderCode");
-                        if (orderCode != null && !orderCode.isEmpty()){
-                            showErrorDialog(orderCode);
-                        }
+                        orderCode = js.getString("orderCode");
                     }
+                    Double orderAmount = 0.0;
+                    if (js.containsKey("orderAmount")){
+                        orderAmount = js.getDouble("orderAmount");
+                    }
+                    showErrorDialog(orderCode,orderAmount);
                 }
                 Log.v("dsaassss","code"+code+"message=="+message);
 
@@ -311,7 +312,7 @@ public class MoneyCardFragment extends BaseFragment {
         //设置网络请求错误不提示toast
         HttpObserver2.setToastErro(false);
         RetrofitClient.getInstance().getNewApiService()
-                .initordernew(options)
+                .initorderMoneyCard(options)
                 .compose(HttpSchedulers.applySchedulers())
                 .subscribe(HttpObserver2);
     }
@@ -378,7 +379,7 @@ public class MoneyCardFragment extends BaseFragment {
      * 存在未支付订单
      * @param orderNo
      */
-    private void showErrorDialog(String orderNo){
+    private void showErrorDialog(String orderNo,double amount){
         new AskDialog(getActivity())
                 .setDialogTitle("你有待支付的省钱卡\n" +
                         "若购买新订单，需取消原订单")
@@ -389,7 +390,7 @@ public class MoneyCardFragment extends BaseFragment {
                     cancelOrder(orderNo);
                 })
                 .withRightClick(v ->{
-                    showPaymentPopup(orderNo,0.0);
+                    showPaymentPopup(orderNo,amount);
                 }).show();
     }
     /**

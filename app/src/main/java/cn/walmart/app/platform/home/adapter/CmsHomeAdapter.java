@@ -28,6 +28,7 @@ import cn.walmart.app.platform.home.provider.Cdata8Provider;
 import cn.walmart.app.platform.home.provider.Cdata9Provider;
 import cn.walmart.app.platform.home.provider.CountDownProvider;
 import cn.walmart.app.platform.home.provider.CouponProvider;
+import cn.walmart.app.platform.home.provider.CustomerNewTryBuyProvider;
 import cn.walmart.app.platform.home.provider.DefaultProvider;
 import cn.walmart.app.platform.home.provider.DisplayWindowProvider;
 import cn.walmart.app.platform.home.provider.FuncBannerProvider;
@@ -74,6 +75,7 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     WidgetsTabsProvider widgetsTabsProvider;
     TwoColumnsPagingProvider twoColumnsPagingProvider;
     ShopListPagingProvider shopListPagingProvider;
+    CustomerNewTryBuyProvider customerNewTryBuyProvider;
     NearbyShopsPagingProvider nearbyShopsPagingProvider;
     RectangleShopPagingProvider rectangleShopPagingProvider;
     ThreeColumnsPagingProvider threeColumnsPagingProvider;
@@ -134,6 +136,8 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
 
     public static final int RECTANGLE_SHOP_FIX_NUM = 45;//矩形店铺
     public static final int SHOP_LIST_FIX_NUM = 46;//店铺列表
+    public static final int CUSTOMER_NEW_TRY_BUY = 48;//新人尝鲜价
+
 
     public CmsHomeAdapter(BaseFragment mFragment) {
         super(null);
@@ -188,6 +192,11 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
             case CmsHomeAdapter.SHOP_LIST:
                 if(shopListPagingProvider != null){
                     shopListPagingProvider.load();
+                }
+                break;
+            case CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY:
+                if(customerNewTryBuyProvider != null){
+                    customerNewTryBuyProvider.load();
                 }
                 break;
             case CmsHomeAdapter.ITEM_GOODS_R1C2:
@@ -260,6 +269,8 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         mProviderDelegate.registerProvider(threeColumnsPagingProvider);
         //优惠劵
         mProviderDelegate.registerProvider(new CouponProvider(mFragment));
+        //新人尝鲜价
+        /*mProviderDelegate.registerProvider(new CustomerNewTryBuyProvider(mFragment));*/
         //辅助空白
         mProviderDelegate.registerProvider(new BlankSpaceProvider(mFragment));
 

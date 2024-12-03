@@ -1267,7 +1267,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         if (notLocationDialog != null) {
                             notLocationDialog.dismiss();
                         }
-                        startForResult(AddressEditFragment.newInstance(null), 1001);
+//                        startForResult(AddressEditFragment.newInstance(null), 1001);
+                        ((SupportFragment) getParentFragment()).start(AddressEditFragment.newInstance(null));
 
 //                        getShopcarInfo();
                     }
