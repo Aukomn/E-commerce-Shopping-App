@@ -330,6 +330,7 @@ public class LoginActivity extends HyperBaseActivity {
                     Map<String, Object> options = new HashMap<>();
                     options.put("mobile", mobile);
                     options.put("captchas", phoneCode);
+                    options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
                     options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
                     return RetrofitClient.getInstance()
                             .getNewApiService()
@@ -419,6 +420,7 @@ public class LoginActivity extends HyperBaseActivity {
                             Objects.requireNonNull(binding.editPhoneNumber.getText()).toString()
                     ));
                     options.put("unionLoginId", unionLoginId);
+                    options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
                     options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
                     return RetrofitClient.getInstance()
                             .getNewApiService()
