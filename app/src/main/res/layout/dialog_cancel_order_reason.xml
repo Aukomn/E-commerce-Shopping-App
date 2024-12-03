@@ -47,11 +47,35 @@
         android:layout_marginTop="@dimen/dp_12"
         android:layout_marginRight="@dimen/dp_16"
         android:overScrollMode="never"
-        app:layout_constraintBottom_toTopOf="@id/btn_submit"
+        app:layout_constraintBottom_toTopOf="@id/ll_jiangbenbtn"
         app:layout_constraintTop_toBottomOf="@id/tv_subtitle"
         tools:itemCount="1"
         tools:listitem="@layout/item_cancel_order_reason" />
-
+    <LinearLayout
+        android:id="@+id/ll_jiangbenbtn"
+        android:layout_width="match_parent"
+        android:layout_height="38dp"
+        app:layout_constraintBottom_toTopOf="@id/btn_submit"
+        app:layout_constraintTop_toBottomOf="@id/recyclerView"
+        android:paddingLeft="@dimen/dp_16"
+        android:layout_marginBottom="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <CheckBox
+            android:id="@+id/checkboxJC"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/select_check_btn"
+            android:button="@null"
+            android:enabled="true" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/color_111314"
+            android:layout_marginLeft="@dimen/dp_6"
+            android:textSize="@dimen/sp_14"
+            android:text="将本单商品放回购物车" />
+    </LinearLayout>
     <Button
         android:id="@+id/btn_submit"
         android:layout_width="match_parent"
@@ -60,7 +84,6 @@
         android:layout_marginTop="@dimen/dp_12"
         android:layout_marginRight="@dimen/dp_18"
         android:layout_marginBottom="@dimen/dp_12"
-
         android:alpha="0.5"
         android:background="@drawable/shape_bg_0787f3_co_90"
         android:enabled="false"
