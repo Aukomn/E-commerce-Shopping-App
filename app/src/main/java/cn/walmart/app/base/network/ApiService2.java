@@ -349,6 +349,7 @@ public interface ApiService2 {
     Observable<ResultCode<ReleasePageBean>> getPageWidget(
             @Query("lang") String lang,
             @Query("type") String type,
+            @Query("cityCode") String cityCode,
             @Query("areaCode") String areaCode,
             @Query("longitude") double longitude,
             @Query("latitude") double latitude,

@@ -1418,6 +1418,10 @@ public class PlatformHomeFragment extends BaseFragment {
         double longitude = 114.0295;
         double latitude = 22.609875;
         String areaCode = "440309";
+        String cityCode = ShareInfo.getInstance().getCityCode();
+        if (cityCode == null){
+            cityCode = "";
+        }
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng != null) {
             longitude = latLng.longitude;
@@ -1426,12 +1430,13 @@ public class PlatformHomeFragment extends BaseFragment {
         if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
             areaCode = SysGlobal.getAreaCode();
         }
+
         String positioner = ShareInfo.getInstance().getPositioner();
         if (positioner == null || positioner.isEmpty()) {
             positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
         }
         RetrofitClient.getInstance().getNewApiService()
-                .getPageWidget("zh_CN", "1", areaCode, latitude, longitude, positioner, null, null, null)
+                .getPageWidget("zh_CN", "1", areaCode, cityCode,latitude, longitude, positioner, null, null, null)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
