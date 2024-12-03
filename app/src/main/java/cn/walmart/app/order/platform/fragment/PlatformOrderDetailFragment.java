@@ -3032,10 +3032,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         .setText(R.id.tv_ziti_num, " " + item.getVerifyNum() + "件");
             }
             String tmvalue = "";
-            if(item.getRefundedNum()>0){
-                tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getRefundingNum()+"件";
-                if(item.getRefundingNum()>0){
-                    tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getRefundingNum()+"件;"+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getRefundingNum()+"件";
+            if(item.getReturnSuccessItemNum()>0){
+                tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getReturnSuccessItemNum()+"件";
+                if(item.getReturnIngItemNum()>0){
+                    tmvalue = tmvalue+";"+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getRefundingNum()+"件";
+                }
+                if(item.getReturnIngItemNum()>0){
+                    tmvalue = tmvalue+";"+ "<font color='#ED220B'>"+"售后失败 " + item.getReturnFailItemNum() + "</font>"+item.getRefundingNum()+"件";
                 }
                 tv_ShouHouShop.setVisibility(View.VISIBLE);
             }else {

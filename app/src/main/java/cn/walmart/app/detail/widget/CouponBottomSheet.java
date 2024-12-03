@@ -11,6 +11,7 @@ import android.widget.FrameLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
@@ -18,18 +19,27 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.HyperBaseFragment;
+import cn.walmart.app.coupon.adapters.CouponListAdapter;
+import cn.walmart.app.coupon.bean.MyCouponItemBean;
+import cn.walmart.app.coupon.fragment.MyCouponDetail2Fragment;
 import cn.walmart.app.databinding.LayoutCouponBottomSheetBinding;
 import cn.walmart.app.detail.GoodsDetailViewModel;
 import cn.walmart.app.detail.entity.CouponTag;
 import cn.walmart.app.detail.entity.RespCouponTag;
+import cn.walmart.app.detail.utils.CouponUtil;
+import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
+import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 public class CouponBottomSheet extends BottomSheetDialogFragment {
 
     private LayoutCouponBottomSheetBinding binding;
     private final GoodsDetailViewModel viewModel;
+    private final HyperBaseFragment fragment;
 
-    public CouponBottomSheet(GoodsDetailViewModel viewModel) {
+    public CouponBottomSheet(GoodsDetailViewModel viewModel, HyperBaseFragment fragment) {
         this.viewModel = viewModel;
+        this.fragment = fragment;
     }
 
     @Nullable
@@ -44,6 +54,14 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
         super.onViewCreated(view, savedInstanceState);
 
         if (getContext() == null) return;
+
+        binding.recyclerview.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
+        binding.recyclerview.addItemDecoration(
+                new HorizontalDividerItemDecoration.Builder(getContext())
+                        .color(Color.parseColor("#00000000"))
+                        .size(getResources().getDimensionPixelSize(R.dimen.dp_12))
+                        .build()
+        );
 
         viewModel.couponTag.observe(this, it -> {
 
@@ -68,12 +86,29 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                 binding.groupPromotionsTag2.setVisibility(View.GONE);
             }
 
-            if(binding.groupPromotionsTag1.getVisibility()==View.GONE && binding.groupPromotionsTag2.getVisibility()==View.GONE){
+            if (binding.groupPromotionsTag1.getVisibility() == View.GONE && binding.groupPromotionsTag2.getVisibility() == View.GONE) {
                 binding.groupLayoutPromotions.setVisibility(View.GONE);
             }
 
+            if (respCouponTag.getCouponTagList() != null && !respCouponTag.getCouponTagList().isEmpty()) {
+                CouponListAdapter couponsItemAdapter = new CouponListAdapter(respCouponTag.getCouponTagList().stream().map(CouponUtil::mapping).collect(Collectors.toList()), "0");
+                binding.recyclerview.setAdapter(couponsItemAdapter);
 
+                couponsItemAdapter.setOnItemChildClickListener((baseQuickAdapter, v, i) -> {
+                    if (v.getId() == R.id.tv_shiyong || v.getId() == R.id.tv_shiyong2) {
+                        dismiss();
+                        MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
+                        fragment.start(ImproveOrderFragment.newInstancePromotion(canUseCouponList.getHermesId() + "", canUseCouponList.getSubType() + "", "满减", "满" + canUseCouponList.getUseLimit() + "可用"));
+                    }
+                });
 
+                couponsItemAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
+                    dismiss();
+                    MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
+                    fragment.start(MyCouponDetail2Fragment.getInstance(canUseCouponList.getHermesId() + "", canUseCouponList.getCouponId(), "0"));
+                });
+
+            }
 
         });
 

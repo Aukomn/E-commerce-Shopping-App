@@ -4,6 +4,7 @@ import android.content.Context;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -63,8 +64,53 @@ public class FilterView extends LinearLayout {
         });
         EditText etLow = findViewById(R.id.et_low);
         EditText etHigh = findViewById(R.id.et_high);
-        etLow.setOnFocusChangeListener((view12, b) -> KeyboardUtils.showSoftInput(view12));
-        etHigh.setOnFocusChangeListener((view12, b) -> KeyboardUtils.showSoftInput(view12));
+//        etLow.setOnFocusChangeListener((view11, b) -> KeyboardUtils.showSoftInput(view11));
+//        etHigh.setOnFocusChangeListener((view12, b) -> KeyboardUtils.showSoftInput(view12));
+        etLow.setOnFocusChangeListener(new OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View view, boolean b) {
+                if (b) {
+                    etHigh.setFocusable(false);
+                    etHigh.setFocusableInTouchMode(false);
+                }
+            }
+        });
+        etHigh.setOnFocusChangeListener(new OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View view, boolean b) {
+                if (b) {
+                    etLow.setFocusable(false);
+                    etLow.setFocusableInTouchMode(false);
+                }
+            }
+        });
+        etLow.setOnTouchListener(new OnTouchListener() {
+            @Override
+            public boolean onTouch(View view, MotionEvent event) {
+                if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                    etHigh.setFocusable(false);
+                    etHigh.setFocusableInTouchMode(false);
+                    etLow.requestFocus();
+                    etLow.setFocusable(true);
+                    etLow.setFocusableInTouchMode(true);
+                }
+                return false;
+            }
+        });
+        etHigh.setOnTouchListener(new OnTouchListener() {
+            @Override
+            public boolean onTouch(View view, MotionEvent event) {
+                if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                    etLow.setFocusable(false);
+                    etLow.setFocusableInTouchMode(false);
+                    etHigh.requestFocus();
+                    etHigh.setFocusable(true);
+                    etHigh.setFocusableInTouchMode(true);
+                }
+                return false;
+            }
+        });
+
         findViewById(R.id.btn_done).setOnClickListener(view1 -> {
             if (callback != null) {
                 callback.callback(FieldType.PRICE, type.get(), getPriceRange(etLow, etHigh));

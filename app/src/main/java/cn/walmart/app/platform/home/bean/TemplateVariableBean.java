@@ -124,6 +124,16 @@ public class TemplateVariableBean {
 
     private List<MagicCubesBean> magicCubes;
 
+    public String getTitleText() {
+        return titleText;
+    }
+
+    public void setTitleText(String titleText) {
+        this.titleText = titleText;
+    }
+
+    private String titleText;
+
     public List<MagicCubesBean> getMagicCubes() {
         return magicCubes;
     }

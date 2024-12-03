@@ -59,18 +59,7 @@ public class CancelOrderReasonDialog extends Dialog {
         });
 
         binding.recyclerView.setAdapter(mAdapter);
-        mAdapter.setOnActionListener(new CancelOrderReasonAdapter.OnActionListener() {
-            @Override
-            public void btCancle(int Position) {
-                for (int i = 0; i < mAdapter.getData().size(); i++) {
-                    mAdapter.getData().get(i).isCheck = i == Position;
-                    mAdapter.notifyItemChanged(i);
-                }
-                reason = mAdapter.getItem(Position);
-                binding.btnSubmit.setEnabled(true);
-                binding.btnSubmit.setAlpha(1);
-            }
-        });
+
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, position) -> {
             for (int i = 0; i < mAdapter.getData().size(); i++) {
                 mAdapter.getData().get(i).isCheck = i == position;

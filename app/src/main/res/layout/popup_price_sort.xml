@@ -105,6 +105,8 @@
                 android:layout_height="36dp"
                 android:layout_weight="1"
                 android:background="@drawable/shape_bg_f3f5f6_co_90"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
                 android:gravity="center"
                 android:hint="￥最高价格"
                 android:inputType="number"

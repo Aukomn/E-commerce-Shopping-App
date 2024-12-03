@@ -73,7 +73,7 @@ public class MyorderdetailOrderBean {
 
         private String storeName;
 
-        private Long storeId;
+        private String storeId;
 
         private Object orderPaymentType;
 
@@ -158,6 +158,8 @@ public class MyorderdetailOrderBean {
         private String extField1;
 
         private List<OrdersDTO> orders;
+
+
 
         public String getOrderCode() {
             return orderCode;
@@ -263,11 +265,11 @@ public class MyorderdetailOrderBean {
             this.storeName = storeName;
         }
 
-        public Long getStoreId() {
+        public String getStoreId() {
             return storeId;
         }
 
-        public void setStoreId(Long storeId) {
+        public void setStoreId(String storeId) {
             this.storeId = storeId;
         }
 
@@ -1624,7 +1626,7 @@ public class MyorderdetailOrderBean {
 
             private String storeName;
 
-            private Long storeId;
+            private String storeId;
 
             private String orderDeliveryMethodId;
 
@@ -1694,11 +1696,11 @@ public class MyorderdetailOrderBean {
                 this.storeName = storeName;
             }
 
-            public Long getStoreId() {
+            public String getStoreId() {
                 return storeId;
             }
 
-            public void setStoreId(Long storeId) {
+            public void setStoreId(String storeId) {
                 this.storeId = storeId;
             }
 
@@ -1784,31 +1786,7 @@ public class MyorderdetailOrderBean {
 
 
             public static class ItemsDTO {
-                public static class ProportionDTO {
-                      String proportion;
-                      String  check;
 
-                    public ProportionDTO(String proportion, String check) {
-                        this.proportion = proportion;
-                        this.check = check;
-                    }
-
-                    public String getProportion() {
-                        return proportion;
-                    }
-
-                    public void setProportion(String proportion) {
-                        this.proportion = proportion;
-                    }
-
-                    public String getCheck() {
-                        return check;
-                    }
-
-                    public void setCheck(String check) {
-                        this.check = check;
-                    }
-                }
                 private Long soItemId;
                 public String totalAmount;
 
@@ -1828,16 +1806,6 @@ public class MyorderdetailOrderBean {
 
                 public void setTotalAmount(String totalAmount) {
                     this.totalAmount = totalAmount;
-                }
-
-                private  List<ProportionDTO> proportionDTOList;
-
-                public List<ProportionDTO> getProportionDTOList() {
-                    return proportionDTOList;
-                }
-
-                public void setProportionDTOList(List<ProportionDTO> proportionDTOList) {
-                    this.proportionDTOList = proportionDTOList;
                 }
 
                 private String itemStatus;
@@ -1902,6 +1870,16 @@ public class MyorderdetailOrderBean {
 
 
                 private List<SupportedReturnTypesDTO> supportedReturnTypes;
+
+                public List<ProportionBean>  proportionlist;
+
+                public List<ProportionBean> getProportionlist() {
+                    return proportionlist;
+                }
+
+                public void setProportionlist(List<ProportionBean> proportionlist) {
+                    this.proportionlist = proportionlist;
+                }
 
                 private String applynum;
 
@@ -2129,6 +2107,44 @@ public class MyorderdetailOrderBean {
                     this.supportedReturnTypes = supportedReturnTypes;
                 }
 
+                public static class  ProportionBean{
+                    public String proportion;
+                    public String check;
+                   public String decimal;
+
+                    public ProportionBean(String proportion, String check, String decimal) {
+                        this.proportion = proportion;
+                        this.check = check;
+                        this.decimal = decimal;
+                    }
+
+                    public ProportionBean() {
+                    }
+
+                    public String getDecimal() {
+                        return decimal;
+                    }
+
+                    public void setDecimal(String decimal) {
+                        this.decimal = decimal;
+                    }
+
+                    public String getProportion() {
+                        return proportion;
+                    }
+
+                    public void setProportion(String proportion) {
+                        this.proportion = proportion;
+                    }
+
+                    public String getCheck() {
+                        return check;
+                    }
+
+                    public void setCheck(String check) {
+                        this.check = check;
+                    }
+                }
 
                 public static class SupportedReturnTypesDTO {
 
@@ -2182,6 +2198,13 @@ public class MyorderdetailOrderBean {
 
                     private String proportionMap;
 
+                    public String getProportionMap() {
+                        return proportionMap;
+                    }
+
+                    public void setProportionMap(String proportionMap) {
+                        this.proportionMap = proportionMap;
+                    }
 
                     public String getType() {
                         return type;
