@@ -343,6 +343,7 @@ public class CategoryFragment extends BaseFragment {
                         if (!threeCategoryAdapter.getData().isEmpty()) {
                             threeIndex = 0;
                             updateThreeData();
+                            binding.lilaThree.setVisibility(View.VISIBLE);
                             loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
                             return;
                         } else {
