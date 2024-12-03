@@ -290,19 +290,16 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             case R.id.ll_price:
                 //价格
                 int sortBy = params.getSortBy() != null ? params.getSortBy() : SortType.DEFAULT;
-                filterView.showPriceView(sortBy, (type, low, high) -> {
+                if (params.getField() == null || params.getField().equals(FieldType.SALE_NUM)) {
+                    sortBy = SortType.DEFAULT;
+                }
+                filterView.showPriceView(sortBy, params.getPriceRange(), (fieldType, sortType, priceRange) -> {
                     cb_price.setSelected(false);
-                    if (low != 0 || high != 0) {
-                        if (high == 0) {
-                            params.setPriceRange(low + ",");
-                        } else {
-                            params.setPriceRange(low + "," + high);
-                        }
-                    }
                     resetDataAndMode();
                     params.firstPage();
-                    params.setSortBy(type);
                     params.setField(FieldType.PRICE);
+                    params.setPriceRange(priceRange);
+                    params.setSortBy(sortType);
                     //  params.setSortType(type);
                     search(true);
                     refreshTabStatus();
@@ -310,21 +307,10 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 break;
             case R.id.screen_container:
                 //筛选
-                filterView.showFilterView(filterList, (item, position) -> {
-                    for (int i = 0; i < filterList.size(); i++) {
-                        if (position > 0) {
-                            filterList.get(i).isSelected = i == position;
-                        } else {
-                            filterList.get(i).isSelected = false;
-                        }
-                    }
+                filterView.showDeliverView(filterList, (name, deliverCode) -> {
                     resetDataAndMode();
                     params.firstPage();
-                    if (position == -1) {// reset按钮
-                        params.setDeliveryCode(0);
-                    } else {
-                        params.setDeliveryCode(filterList.get(position).deliveryCode);
-                    }
+                    params.setDeliveryCode(deliverCode);
                     search(true);
                     refreshTabStatus();
                 });

@@ -3032,23 +3032,38 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         .setText(R.id.tv_ziti_num, " " + item.getVerifyNum() + "件");
             }
             String tmvalue = "";
-            if(item.getReturnSuccessItemNum()>0){
-                tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getReturnSuccessItemNum()+"件";
-                if(item.getReturnIngItemNum()>0){
-                    tmvalue = tmvalue+";"+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getRefundingNum()+"件";
+            if(item.getSupportedReturnTypes().size()>0){
+                tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getSupportedReturnTypes().get(0).getReturnSuccessItemNum()+"件";
+
+                if(item.getSupportedReturnTypes().get(0).getReturnIngItemNum()>0){
+                    tmvalue = tmvalue+";"+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getSupportedReturnTypes().get(0).getReturnIngItemNum()+"件";
                 }
-                if(item.getReturnIngItemNum()>0){
-                    tmvalue = tmvalue+";"+ "<font color='#ED220B'>"+"售后失败 " + item.getReturnFailItemNum() + "</font>"+item.getRefundingNum()+"件";
+                if(item.getSupportedReturnTypes().get(0).getReturnFailItemNum()>0){
+                    tmvalue = tmvalue+";"+ "<font color='#ED220B'>"+"售后失败 " +  "</font>"+item.getSupportedReturnTypes().get(0).getReturnFailItemNum() +"件";
                 }
                 tv_ShouHouShop.setVisibility(View.VISIBLE);
             }else {
                 tv_ShouHouShop.setVisibility(View.GONE);
             }
+
             tv_ShouHouShop.setText(Html.fromHtml(tmvalue));
             tv_ShouHouShop.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    startWithPop(AfterSaleDetailsFragment.newInstance(item.getOrderCode()));
+                   String merchantCode="";
+                    for (int i=0;i<item.getSupportedReturnTypes().size();i++){
+                        if(item.getSupportedReturnTypes().get(i).getReturnIngItemNum()!=0){
+                            merchantCode=item.getSupportedReturnTypes().get(i).getReturnIngItemNum()+"";
+                        }else {
+                            merchantCode +=","+item.getSupportedReturnTypes().get(i).getReturnIngItemNum();
+                        }
+                    }
+                    if(item.getSupportedReturnTypes().size()>0){
+                        startWithPop(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
+                    }else {
+                        startWithPop(AfterSaleDetailsFragment.newInstance(item.getSupportedReturnTypes().get(helper.getLayoutPosition()).getReturnFailItemNum()+""));
+                    }
+
                 }
             });
 
