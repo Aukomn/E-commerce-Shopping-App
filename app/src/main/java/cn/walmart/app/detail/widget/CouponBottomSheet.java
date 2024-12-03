@@ -15,9 +15,13 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
+import java.util.stream.Collectors;
+
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutCouponBottomSheetBinding;
 import cn.walmart.app.detail.GoodsDetailViewModel;
+import cn.walmart.app.detail.entity.CouponTag;
+import cn.walmart.app.detail.entity.RespCouponTag;
 
 public class CouponBottomSheet extends BottomSheetDialogFragment {
 
@@ -40,6 +44,38 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
         super.onViewCreated(view, savedInstanceState);
 
         if (getContext() == null) return;
+
+        viewModel.couponTag.observe(this, it -> {
+
+            if (it == null || it.isEmpty()) return;
+
+            RespCouponTag respCouponTag = it.get(0);
+
+            if (respCouponTag.getSingleTagList() != null && !respCouponTag.getSingleTagList().isEmpty()) {
+                binding.groupPromotionsTag1.setVisibility(View.VISIBLE);
+                CouponTag couponTag = respCouponTag.getSingleTagList().get(0);
+                binding.tvGoodsCouponPromotionsTag1.setText(couponTag.getTagName());
+                binding.tvGoodsCouponPromotionsBody1.setText(couponTag.getTagDesc());
+            } else {
+                binding.groupPromotionsTag1.setVisibility(View.GONE);
+            }
+
+            if (respCouponTag.getOptionTagList() != null && !respCouponTag.getOptionTagList().isEmpty()) {
+                binding.groupPromotionsTag2.setVisibility(View.VISIBLE);
+                String bodyDesc = String.join(",", respCouponTag.getOptionTagList().stream().map(CouponTag::getTagDesc).collect(Collectors.toList()));
+                binding.tvGoodsCouponPromotionsBody2.setText(bodyDesc);
+            } else {
+                binding.groupPromotionsTag2.setVisibility(View.GONE);
+            }
+
+            if(binding.groupPromotionsTag1.getVisibility()==View.GONE && binding.groupPromotionsTag2.getVisibility()==View.GONE){
+                binding.groupLayoutPromotions.setVisibility(View.GONE);
+            }
+
+
+
+
+        });
 
     }
 

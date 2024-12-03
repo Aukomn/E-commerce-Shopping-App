@@ -4,7 +4,9 @@ import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -31,6 +33,7 @@ import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -67,6 +70,8 @@ public class InvoicingNewFragment extends BaseFragment {
     EditText SPREmail2;
     @BindView(R.id.commit_btn)
     Button commit_btn;
+    @BindView(R.id.et_SPRenphone)
+    EditText et_SPRenphone;
     private int invoiceTitleType=1;
 
     public static InvoicingNewFragment newInstance(String param1, String param2) {
@@ -105,6 +110,38 @@ public class InvoicingNewFragment extends BaseFragment {
         tv_enterprise_unit.setSelected(false);
         ll_personalView.setVisibility(View.VISIBLE);
         ll_enterpriseView.setVisibility(View.GONE);
+        OnSimpleTextWatcher onSimpleTextWatcher=  new OnSimpleTextWatcher(){
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                super.onTextChanged(s, start, before, count);
+                if (TextUtils.isEmpty(et_SPRenName.getText().toString()) || TextUtils.isEmpty(et_SPRenphone.getText().toString()) || TextUtils.isEmpty(et_SPREmail.getText().toString())) {
+                    commit_btn.setEnabled(false);
+                    return;
+                }
+                commit_btn.setEnabled(true);
+
+            }
+        };
+        et_SPRenName.addTextChangedListener(onSimpleTextWatcher);
+        et_SPRenphone.addTextChangedListener(onSimpleTextWatcher);
+        et_SPREmail.addTextChangedListener(onSimpleTextWatcher);
+
+        OnSimpleTextWatcher onSimpleTextWatcher1= new OnSimpleTextWatcher(){
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                super.onTextChanged(s, start, before, count);
+                if (TextUtils.isEmpty(et_QYName.getText().toString()) || TextUtils.isEmpty(et_NSRSbiehao.getText().toString()) || TextUtils.isEmpty(SPREmail2.getText().toString())) {
+                    commit_btn.setEnabled(false);
+                    return;
+                }
+                commit_btn.setEnabled(true);
+
+            }
+        };
+        et_QYName.addTextChangedListener(onSimpleTextWatcher1);
+        et_NSRSbiehao.addTextChangedListener(onSimpleTextWatcher1);
+        SPREmail2.addTextChangedListener(onSimpleTextWatcher1);
+
     }
     @OnClick({R.id.iv_goback,R.id.tv_personal,R.id.tv_enterprise_unit,R.id.commit_btn})
     public void OnEvenView(View view){
@@ -116,6 +153,8 @@ public class InvoicingNewFragment extends BaseFragment {
                 invoiceTitleType=1;
                 tv_personal.setSelected(true);
                 tv_enterprise_unit.setSelected(false);
+                commit_btn.setEnabled(false);
+
                 ll_personalView.setVisibility(View.VISIBLE);
                 ll_enterpriseView.setVisibility(View.GONE);
                 break;
@@ -123,6 +162,7 @@ public class InvoicingNewFragment extends BaseFragment {
                 invoiceTitleType=2;
                 tv_personal.setSelected(false);
                 tv_enterprise_unit.setSelected(true);
+                commit_btn.setEnabled(false);
                 ll_personalView.setVisibility(View.GONE);
                 ll_enterpriseView.setVisibility(View.VISIBLE);
                 break;
@@ -132,11 +172,15 @@ public class InvoicingNewFragment extends BaseFragment {
                         showToast("请填写收票人姓名");
                         return;
                     }
-
+                    if(TextUtils.isEmpty( et_SPRenphone.getText().toString())){
+                        showToast("请填写收票人手机");
+                        return;
+                    }
                     if (TextUtils.isEmpty(et_SPREmail.getText().toString()) || !StringUtil.isEmail(et_SPREmail.getText().toString())) {
                         showToast("请确认邮箱是否输入正确");
                         return;
                     }
+
 
                 }else {
                     if(TextUtils.isEmpty( et_QYName.getText().toString())){
@@ -168,6 +212,7 @@ public class InvoicingNewFragment extends BaseFragment {
         if(invoiceTitleType==1){
             option.put("invoiceTitleContent", et_SPRenName.getText().toString());
             option.put("email", et_SPREmail.getText().toString());
+            option.put("phone", et_SPRenphone.getText().toString());
 
         }else {
             option.put("invoiceTitleContent", et_QYName.getText().toString());

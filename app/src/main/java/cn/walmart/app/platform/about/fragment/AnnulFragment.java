@@ -84,9 +84,21 @@ public class AnnulFragment extends BaseFragment {
         }
         WebSettings webSettings = webView.getSettings();
         webSettings.setJavaScriptEnabled(true);
+        webSettings.setLoadWithOverviewMode(true);
+        webSettings.setUseWideViewPort(true);
         webSettings.setSupportZoom(false);
     }
 
+    /**
+     * 富文本适配
+     */
+    private String getHtmlData(String bodyHTML) {
+        String head = "<head>"
+                + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=no\"> "
+                + "<style>img{max-width: 100%; width:auto; height:auto;}</style>"
+                + "</head>";
+        return "<html>" + head + "<body style='text-align: justify;'>" + bodyHTML + "</body></html>";
+    }
 
     @SuppressLint("CheckResult")
     private void getenTryTermsList() {
@@ -101,10 +113,17 @@ public class AnnulFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(entryTerms -> {
                             hideLoading();
-                            StringBuilder builder = new StringBuilder("<head><style>img{max-width: 100%; width:auto; height: auto;}</style></head>");
-                            builder.append(entryTerms.get(0).getContent().replaceAll("<p>", "").replaceAll("</p>", ""));
-                            builder.append("<br/>");
-                            webView.loadDataWithBaseURL(null, builder.toString(), "text/html", "UTF-8", null);
+
+
+//                            String head = "<head>"
+//                                    + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=no\"> "
+//                                    + "<style>img{max-width: 100%; width:auto; height:auto;}</style>"
+//                                    + "</head>";
+//
+//                            StringBuilder builder = new StringBuilder(head);
+//                            builder.append(entryTerms.get(0).getContent().replaceAll("<p>", "").replaceAll("</p>", ""));
+//                            builder.append("<br/>");
+                            webView.loadDataWithBaseURL(null,  getHtmlData(entryTerms.get(0).getContent()), "text/html", "UTF-8", null);
 
 
 //                            termsLiveData.setValue(entryTerms);

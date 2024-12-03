@@ -83,4 +83,6 @@ public class CouponTag {
     public String getTagDesc() {
         return tagDesc;
     }
+
+
 }

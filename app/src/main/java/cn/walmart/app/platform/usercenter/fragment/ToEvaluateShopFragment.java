@@ -231,13 +231,13 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 TextView tv_ShopName=holder.getView(R.id.tv_ShopName);
                 tv_ShopName.setText(orderlist.get(position).getProductCname());
 
-
-                Glide.with(mContext)
-                        .load(orderlist.get(position).getProductPicPath())
-                        .apply(GlideUtils.circleCrop(8))
-                        .into(iv_picture);
                 if(detailInfo.getOrderSource()==19){
                     iv_picture.setImageResource(R.mipmap.shengqianka_image);
+                }else {
+                    Glide.with(mContext)
+                            .load(orderlist.get(position).getProductPicPath())
+                            .apply(GlideUtils.circleCrop(8))
+                            .into(iv_picture);
                 }
                 EditText et_pingjia=holder.getView(R.id.et_pingjia);
                 TextView tv_wordText=holder.getTextView(R.id.tv_wordText);
@@ -370,7 +370,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 iv_pingjiaCP.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-
                         orderlist.get(position).setTypePJ("1");
                         et_pingjia.setHint("我哪里做的不好，你一定要告诉我！");
                         notifyDataSetChanged();
