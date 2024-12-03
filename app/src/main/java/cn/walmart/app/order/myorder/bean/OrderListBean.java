@@ -159,6 +159,51 @@ public class OrderListBean {
         private int orderSource;
         private String typePJ;
         private String contentPJ;
+        private int returnSuccessItemNum;
+        private int returnIngItemNum;
+        private int returnFailItemNum;
+        private int returnOrderNum;
+        private List<String> returnIds;
+
+        public int getReturnSuccessItemNum() {
+            return returnSuccessItemNum;
+        }
+
+        public void setReturnSuccessItemNum(int returnSuccessItemNum) {
+            this.returnSuccessItemNum = returnSuccessItemNum;
+        }
+
+        public int getReturnIngItemNum() {
+            return returnIngItemNum;
+        }
+
+        public void setReturnIngItemNum(int returnIngItemNum) {
+            this.returnIngItemNum = returnIngItemNum;
+        }
+
+        public int getReturnFailItemNum() {
+            return returnFailItemNum;
+        }
+
+        public void setReturnFailItemNum(int returnFailItemNum) {
+            this.returnFailItemNum = returnFailItemNum;
+        }
+
+        public int getReturnOrderNum() {
+            return returnOrderNum;
+        }
+
+        public void setReturnOrderNum(int returnOrderNum) {
+            this.returnOrderNum = returnOrderNum;
+        }
+
+        public List<String> getReturnIds() {
+            return returnIds;
+        }
+
+        public void setReturnIds(List<String> returnIds) {
+            this.returnIds = returnIds;
+        }
 
         public String getContentPJ() {
             return contentPJ;
