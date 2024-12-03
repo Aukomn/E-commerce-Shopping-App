@@ -2,7 +2,6 @@ package cn.walmart.app.detail.entity;
 
 public class CouponTag {
 
-    private Integer subTypeSort;
     private Integer discountAmount;
     private Integer subType;
     private String startTime;
@@ -11,10 +10,12 @@ public class CouponTag {
     private String tagName;
     private Integer type;
     private String tagDesc;
+    private Integer appCanUse;
+    private Integer storeCanUse;
+    private Integer couponScope;
+    private Integer isInterestCard;
+    private String interestCardTag;
 
-    public void setSubTypeSort(Integer subTypeSort) {
-        this.subTypeSort = subTypeSort;
-    }
 
     public void setDiscountAmount(Integer discountAmount) {
         this.discountAmount = discountAmount;
@@ -46,10 +47,6 @@ public class CouponTag {
 
     public void setTagDesc(String tagDesc) {
         this.tagDesc = tagDesc;
-    }
-
-    public Integer getSubTypeSort() {
-        return subTypeSort;
     }
 
     public Integer getDiscountAmount() {
@@ -84,5 +81,43 @@ public class CouponTag {
         return tagDesc;
     }
 
+    public Integer getAppCanUse() {
+        return appCanUse;
+    }
 
+    public void setAppCanUse(Integer appCanUse) {
+        this.appCanUse = appCanUse;
+    }
+
+    public Integer getStoreCanUse() {
+        return storeCanUse;
+    }
+
+    public void setStoreCanUse(Integer storeCanUse) {
+        this.storeCanUse = storeCanUse;
+    }
+
+    public Integer getCouponScope() {
+        return couponScope;
+    }
+
+    public void setCouponScope(Integer couponScope) {
+        this.couponScope = couponScope;
+    }
+
+    public Integer getIsInterestCard() {
+        return isInterestCard;
+    }
+
+    public void setIsInterestCard(Integer isInterestCard) {
+        this.isInterestCard = isInterestCard;
+    }
+
+    public String getInterestCardTag() {
+        return interestCardTag;
+    }
+
+    public void setInterestCardTag(String interestCardTag) {
+        this.interestCardTag = interestCardTag;
+    }
 }

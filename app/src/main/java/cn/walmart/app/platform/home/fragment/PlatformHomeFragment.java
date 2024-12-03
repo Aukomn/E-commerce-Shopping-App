@@ -24,6 +24,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -1512,16 +1513,24 @@ public class PlatformHomeFragment extends BaseFragment {
                         platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2, module);
                         platformPageMultiItem.setIsLastWidgets(true);
                         lastCmsTypeNum = CmsHomeAdapter.ITEM_GOODS_R1C2;
-                    } else {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2_FIX_NUM, module);
-                        platformPageMultiItem.setIsLastWidgets(false);
+                        multiItems.add(platformPageMultiItem);
                     }
-                    multiItems.add(platformPageMultiItem);
-                    if(!StringUtil.isEmpty(module.getDisplayTitle())){
-                        if("新人尝鲜价".equals(module.getDisplayTitle()) && "新人尝鲜价".contains(module.getDisplayTitle())){
-                            //新人尝鲜价
-                            multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY,module));
-                            Log.d(TAG,"新人尝鲜价");
+/*                    else {
+//                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2_FIX_NUM, module);
+//                        platformPageMultiItem.setIsLastWidgets(false);
+                    }
+                    *//*multiItems.add(platformPageMultiItem);*/
+                    if(module.getTemplateVariable() != null){
+                        if(null != module.getTemplateVariable().getTitleText()) {
+                            if (!"".equals(module.getTemplateVariable().getTitleText())) {
+                                if ("新人尝鲜价".equals(module.getTemplateVariable().getTitleText())) {
+                                    //新人尝鲜价
+                                    platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
+                                    platformPageMultiItem.setIsLastWidgets(true);
+                                    lastCmsTypeNum = CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY;
+                                    multiItems.add(platformPageMultiItem);
+                                }
+                            }
                         }
                     }
                 } else if ("img-map".equals(widgets_type)) {//热区图组件
