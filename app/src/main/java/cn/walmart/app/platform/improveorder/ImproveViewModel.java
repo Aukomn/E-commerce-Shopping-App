@@ -142,16 +142,15 @@ public class ImproveViewModel extends BaseViewModel {
                         if (result.getData() != null) {
                             JSONObject jsonObject = JSON.parseObject(result.getData());
                             ImproveEntity entity = new ImproveEntity();
-                            entity.tag = "运费";
+                            entity.tag = "运费凑单";
                             entity.tagDesc = jsonObject.getString("freightDesc");
-                            entity.deliverAmount = jsonObject.getDouble("freightAmount");
+                            entity.deliverAmount = jsonObject.getDouble("freight");
                             improveEntity.setValue(entity);
                         }
                         if (isLoading) {
                             hideLoading();
                         }
                     }
-
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
                     if (isLoading) {

@@ -67,6 +67,7 @@
             android:layout_height="wrap_content"
             android:layout_alignBaseline="@+id/go_pay"
             android:layout_marginTop="@dimen/dp_8"
+            android:textStyle="bold"
             android:layout_marginRight="@dimen/dp_12"
             android:layout_toLeftOf="@+id/go_pay"
             android:textColor="@color/red"
