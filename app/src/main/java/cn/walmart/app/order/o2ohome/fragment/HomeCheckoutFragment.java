@@ -2255,6 +2255,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         orderCode = result.getData().getOrderCode();
                         orderAmount = result.getData().getOrderAmount();
                         getItemCateData();
+                    } else {
+                        showToast(result.getMessage());
+                        hideLoading();
                     }
 
                 }, throwable -> {
