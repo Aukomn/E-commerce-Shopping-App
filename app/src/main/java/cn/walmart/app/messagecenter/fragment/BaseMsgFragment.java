@@ -93,9 +93,15 @@ public abstract class BaseMsgFragment extends BaseFragment {
 
         mAdapter.setOnItemClickListener((baseQuickAdapter, view1, i) -> {
             OrderSectionEntity item = mAdapter.getItem(i);
-            if (item != null && !item.isHeader) {
-                onClickMsg(item);
+            if (item == null || item.isHeader) {
+                return;
             }
+
+            if (item.t.pageType == 18 || item.t.pageType == 19) {
+                return;
+            }
+
+            onClickMsg(item);
         });
 
         mAdapter.setUpFetchEnable(true);

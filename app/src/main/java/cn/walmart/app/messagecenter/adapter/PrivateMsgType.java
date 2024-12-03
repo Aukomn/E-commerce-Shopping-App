@@ -1,4 +1,4 @@
-package cn.walmart.app.messagecenter;
+package cn.walmart.app.messagecenter.adapter;
 
 /**
  * @author j0d0pdy

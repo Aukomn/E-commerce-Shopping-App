@@ -1,7 +1,8 @@
 package cn.walmart.app.messagecenter.fragment;
 
 import cn.walmart.app.R;
-import cn.walmart.app.messagecenter.PrivateMsgType;
+import cn.walmart.app.coupon.fragment.MyCouponFragment;
+import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
 
 /**
@@ -25,6 +26,9 @@ public class MarketingMsgFragment extends BaseMsgFragment {
 
     @Override
     protected void onClickMsg(OrderSectionEntity item) {
-
+        if (item.t.pageType == 20) {
+            // 去优惠券
+            start(new MyCouponFragment());
+        }
     }
 }
