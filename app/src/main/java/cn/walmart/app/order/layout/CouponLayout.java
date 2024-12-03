@@ -72,7 +72,7 @@ public class CouponLayout extends LinearLayout {
             tvCouponsPrice.setText("暂无可用");
             tvCouponsPrice.setTextColor(Color.parseColor("#999999"));
         } else {
-            tvCouponsPrice.setText("-￥" + discountAmount);
+            tvCouponsPrice.setText("-￥" + PriceUtils.zHuan22(discountAmount));
             tvCouponsPrice.setTextColor(Color.parseColor("#FF4050"));
         }
         tvChoiceCoupons.setVisibility(isBestCoupon ? VISIBLE : GONE);

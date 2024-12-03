@@ -278,6 +278,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     @BindView(R.id.cl_coupon)
     CouponLayout couponLayout;
 
+    @BindView(R.id.tv_coupon_price2)
+    TextView tv_coupon_price2;
+
     //新人立减
     @BindView(R.id.ncl_new_comers)
     NewComersLayout nclNewComers;
@@ -1211,6 +1214,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 //优惠券：
                 couponLayout.setData(discountAmount, isBestCoupon);
             }
+            tv_coupon_price2.setText("-￥" + PriceUtils.zHuan22(discountAmount));
             llContainer.setVisibility(View.VISIBLE);
             emptyView.setVisibility(View.GONE);
             sessionId = walmartCheckoutBean.getSessionId();
