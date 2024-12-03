@@ -29,6 +29,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.blankj.utilcode.util.GsonUtils;
 import com.blankj.utilcode.util.NetworkUtils;
 import com.blankj.utilcode.util.ObjectUtils;
@@ -44,6 +45,7 @@ import com.luck.picture.lib.basic.PictureSelector;
 import com.luck.picture.lib.config.PictureConfig;
 import com.luck.picture.lib.config.SelectMimeType;
 import com.luck.picture.lib.entity.LocalMedia;
+import com.sobot.chat.api.apiUtils.GsonUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -171,7 +173,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
         }
-        Log.v("--->orderCode", "orderCode=" + getArguments().getString(EXTRA_ORDER_CODE).toString());
+
         iv_goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -183,6 +185,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         chooseAfterSalesAdapter = new ChooseAfterSalesAdapter();
         //添加默认的分割线
         try {
+
             selectresultlist = JSON.parseArray(getArguments().getString(ITEMLIST, ""), MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.class);
             Log.v("--->selectresultlist", new Gson().toJson(selectresultlist));
             for (int index = 0; index < selectresultlist.size(); index++) {
@@ -190,9 +193,10 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean> proportionBeanList = new ArrayList<>();
                 for (int kkk = 0; kkk < supportedReturnTypes.size(); kkk++) {
                     if (supportedReturnTypes.get(kkk).getType().equals("2")) {
-                        Log.v("--->selectresultlist","proportionMap="+ supportedReturnTypes.get(kkk).getProportionMap().equals("{}"));
-                        if (supportedReturnTypes.get(kkk).getProportionMap().equals("{}")) {
-                            //就是没有比例分配的
+                        Map map = JSONObject.parseObject(supportedReturnTypes.get(kkk).getProportionMap(), Map.class);
+                        Log.v("--->selectresultlist","map.size()="+ map.size());
+                        if (map.size()==0) {
+
                         } else {
                             String[] splits = supportedReturnTypes.get(kkk).getProportionMap().split(",");
                             for (int iii = 0; iii < splits.length; iii++) {
@@ -211,23 +215,19 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     }
                 }
                 selectresultlist.get(index).setProportionlist(proportionBeanList);
-                for (int kkk = 0; kkk < selectresultlist.get(index).getProportionlist().size(); kkk++) {
-                    if (selectresultlist.get(index).getProportionlist().get(kkk).getCheck().equals("1") || selectresultlist.get(index).getProportionlist().get(kkk).getCheck().isEmpty()) {
+                for (int kkk = 0; kkk < selectresultlist.get(index).getSupportedReturnTypes().size(); kkk++) {
+                    if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
                         selectresultlist.get(index).setTotalAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getSupportedReturnTypes().get(0).getProductItemUnionAmount(), selectresultlist.get(index).getApplynum()).toString());
                     }
                 }
             }
             tv_apply.setText("提交申请(" + selectresultlist.size() + ")");
             chooseAfterSalesAdapter.setNewData(selectresultlist);
-
             recyclerview.setAdapter(chooseAfterSalesAdapter);
-
             for (int index = 0; index < selectresultlist.size(); index++) {
                 addresult = BigDecimalUtils.add1(addresult, selectresultlist.get(index).getTotalAmount()).toString();
             }
-
             tvPrice.setText("¥ " + addresult);
-
             chooseAfterSalesAdapter.setChoosepercent(new ChooseAfterSalesAdapter.Choosepercent() {
                 @Override
                 public void selectResult() {

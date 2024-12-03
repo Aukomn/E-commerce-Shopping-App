@@ -41,10 +41,12 @@ public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrder
                               Glide.with(mContext).load(itemsDTO.productPicPath).apply(GlideUtils.circleCrop(8)).into(iv_food);
                               TextView tv_food_introduce= baseViewHolder.getView(R.id.tv_food_introduce);
                               tv_food_introduce.setText(itemsDTO.productCname);
+                              TextView  tv_money= baseViewHolder.getView(R.id.tv_money);
                               TextView  tv_price= baseViewHolder.getView(R.id.tv_price);
                               MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO supportedReturnTypesDTO=  itemsDTO.getSupportedReturnTypes().get(0);
                               tv_price.setText(supportedReturnTypesDTO.getProductItemUnionAmount());
                               TextView  tv_number= baseViewHolder.getView(R.id.tv_number);
+                              TextView  tv_hint= baseViewHolder.getView(R.id.tv_hint);
                               tv_number.setText("x"+itemsDTO.getApplynum());
                               tv_amount.setText(itemsDTO.getTotalAmount());
                               recyclerview.setLayoutManager(new GridLayoutManager(mContext, 4));
@@ -53,6 +55,9 @@ public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrder
                                if(!itemsDTO.getProportionlist().isEmpty()&&itemsDTO.getProportionlist().size()>0){
                                    chooseAfterSalesSonAdapter.setNewData(itemsDTO.getProportionlist());
                                    recyclerview.setVisibility(View.VISIBLE);
+                                   tv_hint.setVisibility(View.VISIBLE);
+                                   tv_money.setVisibility(View.VISIBLE);
+                                   tv_amount.setVisibility(View.VISIBLE);
                                    chooseAfterSalesSonAdapter.setOnItemClickListener(new OnItemClickListener() {
                                        @Override
                                        public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
@@ -70,6 +75,9 @@ public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrder
                                    });
                                }else {
                                    recyclerview.setVisibility(View.GONE);
+                                   tv_hint.setVisibility(View.GONE);
+                                   tv_money.setVisibility(View.GONE);
+                                   tv_amount.setVisibility(View.GONE);
                                }
 
 
