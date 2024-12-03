@@ -350,9 +350,6 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
                 AddressListItem info = (AddressListItem) addressListItemAdapter.getData().get(i);
                 AddressInfo addressInfo = AddressInfo.buildAddressInfo(info);
-                Intent intent=new Intent(ChooseAfterSalesFragment.ADDRESSINFO);
-                intent.putExtra(ChooseAfterSalesFragment.ADDRESSINFO,new Gson().toJson(addressInfo));
-                requireActivity().sendBroadcast(intent);
                 generateDeliveryAddress(addressInfo, true);
             }
         });
