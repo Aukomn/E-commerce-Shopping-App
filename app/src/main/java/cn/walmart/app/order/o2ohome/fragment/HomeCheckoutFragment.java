@@ -1232,11 +1232,17 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             if(packageAmount > 0){
                 ll_package_price_sub.setVisibility(View.VISIBLE);
                 tv_package_price.setText("￥"+PriceUtils.zHuan22(packageAmount));
+            } else {
+                ll_package_price_sub.setVisibility(View.VISIBLE);
+                tv_package_price.setText("免包装费");
             }
             double freightAmount = walmartCheckoutBean.getFreightAmount();
             if(freightAmount > 0){
                 dfl_distribute_fee.setVisibility(View.VISIBLE);
                 tv_distribute_fee.setText("￥"+PriceUtils.zHuan22(freightAmount));
+            } else {
+                dfl_distribute_fee.setVisibility(View.VISIBLE);
+                tv_distribute_fee.setText("免配送费");
             }
             setPaymentChannelVOList(PayGatewayInfo.getInstance().getPayGatewayListNew(payGatewayList, false, false));
             List<WalmartCheckoutBean> checkoutBeanList = new ArrayList<>();
