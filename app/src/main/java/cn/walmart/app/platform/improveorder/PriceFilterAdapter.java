@@ -10,38 +10,36 @@ import java.util.List;
 
 import cn.walmart.app.R;
 
-public class PriceFilterAdapter extends BaseQuickAdapter<PriceFilterAdapter.PriceRange, BaseViewHolder> {
+public class PriceFilterAdapter extends BaseQuickAdapter<PriceFilterAdapter.PriceRangeChoice, BaseViewHolder> {
     public PriceFilterAdapter() {
         super(R.layout.item_three_category);
     }
 
     @Override
-    protected void convert(@NonNull BaseViewHolder holder, PriceRange item) {
+    protected void convert(@NonNull BaseViewHolder holder, PriceRangeChoice item) {
         holder.setText(R.id.tv_content, item.name);
         holder.setChecked(R.id.tv_content, item.isSelected);
     }
 
-    public static class PriceRange {
+    public static class PriceRangeChoice {
         public boolean isSelected;
         public String name;
-        public float min;
-        public float max;
+        public String priceRange;
 
-        public PriceRange(String name, float min, float max) {
+        public PriceRangeChoice(String name, String priceRange) {
             this.name = name;
-            this.min = min;
-            this.max = max;
+            this.priceRange = priceRange;
         }
     }
 
-    public List<PriceRange> getPriceFilterData() {
-        List<PriceRange> rangeList = new ArrayList<>();
-        rangeList.add(new PriceRange("全部", 0, -1));
-        rangeList.add(new PriceRange("0-10元", 0, 10));
-        rangeList.add(new PriceRange("10-20元", 10, 20));
-        rangeList.add(new PriceRange("20-50元", 20, 50));
-        rangeList.add(new PriceRange("50-100元", 50, 100));
-        rangeList.add(new PriceRange("100元以上", 100, -1));
+    public List<PriceRangeChoice> getPriceRangeChoiceData() {
+        List<PriceRangeChoice> rangeList = new ArrayList<>();
+        rangeList.add(new PriceRangeChoice("全部", "0,"));
+        rangeList.add(new PriceRangeChoice("0-10元", "0,10"));
+        rangeList.add(new PriceRangeChoice("10-20元", "10,20"));
+        rangeList.add(new PriceRangeChoice("20-50元", "20,50"));
+        rangeList.add(new PriceRangeChoice("50-100元", "50,100"));
+        rangeList.add(new PriceRangeChoice("100元以上", "100,"));
         return rangeList;
     }
 }

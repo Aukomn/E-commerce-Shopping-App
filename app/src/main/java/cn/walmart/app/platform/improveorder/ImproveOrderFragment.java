@@ -459,8 +459,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 });
                 break;
             case R.id.filter_price:
-                text = filter_price_name.getText().toString();
-                filterView.showImprovePriceView(text, (name, priceRange) -> {
+                filterView.showImprovePriceView(params.getPriceRange(), (name, priceRange) -> {
                     params.setPriceRange(priceRange);
                     params.firstPage();
 

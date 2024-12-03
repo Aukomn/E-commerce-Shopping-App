@@ -345,6 +345,7 @@ public class PaymentPopup extends BasePopupWindow {
                         JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
                         String payStatus = paymentMessageJSON.getString("payStatus");
                         String payResult = paymentMessageJSON.getString("payResult");
+                        dismiss();
                         if("PAY_SUCCESS".equals(payStatus)){
                             mFragment.showToast(payResult);
                             mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, amount+"", true, null));

@@ -892,7 +892,6 @@ public class OrderListFragment extends BaseFragment {
         recyclerView_CDshop.setAdapter(setRecyaAdpter(orderList1));
         recyclerView_CDshop2.setAdapter(setRecyaAdpter(orderList2));
         recyclerView_CDshop3.setAdapter(setRecyaAdpter(orderList3));
-
         btn_cancle_shop.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
