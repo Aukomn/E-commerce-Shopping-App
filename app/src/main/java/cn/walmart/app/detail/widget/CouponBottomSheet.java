@@ -95,7 +95,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                 binding.recyclerview.setAdapter(couponsItemAdapter);
 
                 couponsItemAdapter.setOnItemChildClickListener((baseQuickAdapter, v, i) -> {
-                    if (view.getId() == R.id.tv_shiyong || view.getId() == R.id.tv_shiyong2) {
+                    if (v.getId() == R.id.tv_shiyong || v.getId() == R.id.tv_shiyong2) {
                         dismiss();
                         MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
                         fragment.start(ImproveOrderFragment.newInstancePromotion(canUseCouponList.getHermesId() + "", canUseCouponList.getSubType() + "", "满减", "满" + canUseCouponList.getUseLimit() + "可用"));
