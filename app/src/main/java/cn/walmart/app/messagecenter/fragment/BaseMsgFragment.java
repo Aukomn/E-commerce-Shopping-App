@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -37,6 +38,8 @@ public abstract class BaseMsgFragment extends BaseFragment {
     protected abstract int getMsgType();
 
     protected abstract void onClickMsg(OrderSectionEntity item);
+
+    protected abstract String getTip();
 
     protected final BaseFragment getFragment() {
         return this;
@@ -72,6 +75,12 @@ public abstract class BaseMsgFragment extends BaseFragment {
         mViewBinding.titleTv.setText(getPageTitle());
 
         mAdapter = new CommonMsgAdapter();
+        View emptyView = LayoutInflater.from(requireContext())
+                .inflate(R.layout.view_msg_list_empty, mViewBinding.getRoot(), false);
+        TextView tipView = emptyView.findViewById(R.id.tip_tv);
+        tipView.setText(getTip());
+        mAdapter.setEmptyView(emptyView);
+
         mViewBinding.msgList.setAdapter(mAdapter);
         LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
         mViewBinding.msgList.setLayoutManager(layoutManager);
@@ -84,9 +93,15 @@ public abstract class BaseMsgFragment extends BaseFragment {
 
         mAdapter.setOnItemClickListener((baseQuickAdapter, view1, i) -> {
             OrderSectionEntity item = mAdapter.getItem(i);
-            if (item != null && !item.isHeader) {
-                onClickMsg(item);
+            if (item == null || item.isHeader) {
+                return;
             }
+
+            if (item.t.pageType == 18 || item.t.pageType == 19) {
+                return;
+            }
+
+            onClickMsg(item);
         });
 
         mAdapter.setUpFetchEnable(true);

@@ -66,7 +66,36 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
-        <!--促销优惠-->
+        <!--优惠券-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/txt_style_13_33"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:textColor="#111314"
+                android:textSize="@dimen/sp_14"
+                android:text="优惠券" />
+
+            <View style="@style/view_weight_horizontal" />
+
+            <TextView
+                android:id="@+id/tv_coupon_price2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="￥0.00"
+                android:textColor="#ED220B"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <!--满折满减优惠-->
         <cn.walmart.app.order.layout.PromotionLayout
             android:id="@+id/pl_layout"
             android:layout_width="match_parent"

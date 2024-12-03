@@ -59,21 +59,21 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         Bundle bundle = new Bundle();
 
         // 运费凑单
-//        bundle.putString(EXTRA_TYPE, "11");
-//        bundle.putString(EXTRA_STORE_ID, "2410160000000308");
-//        bundle.putString(EXTRA_STORE_LIST, "");
-//        bundle.putString(EXTRA_TAG_NAME, "运费");
-//        bundle.putString(EXTRA_TAG_DESC, "满99元免运费");
-//        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
-//        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
-//        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
+        bundle.putString(EXTRA_TYPE, "11");
+        bundle.putString(EXTRA_STORE_ID, "2410160000000308");
+        bundle.putString(EXTRA_STORE_LIST, "");
+        bundle.putString(EXTRA_TAG_NAME, "运费凑单");
+        bundle.putString(EXTRA_TAG_DESC, "满多少元免运费好呢？");
+        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
+        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
+        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
 
         // 活动凑单
-        bundle.putString(EXTRA_TYPE, "8");
-        bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");
-        bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
-        bundle.putString(EXTRA_TAG_NAME, "满减");
-        bundle.putString(EXTRA_TAG_DESC, "满99元减90元");
+//        bundle.putString(EXTRA_TYPE, "8");
+//        bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");
+//        bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
+//        bundle.putString(EXTRA_TAG_NAME, "满减");
+//        bundle.putString(EXTRA_TAG_DESC, "满99元减90元");
 
         // 券凑单
 //        bundle.putString(EXTRA_TYPE, "8");
@@ -97,6 +97,9 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             thirdCateIds = cateIds[2] + "";
         } else {
             LogUtils.e("Alex", "cateIds参数有误");
+        }
+        if (deliverName == null || deliverName.isEmpty()) {
+            deliverName = "运费凑单";
         }
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
@@ -160,9 +163,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
     private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
     private Long addItemId;
-    private String tagName;
-    private String tagDesc;
-    private String tagDialogContent;
     private String improveType;
     private String promotionId;
     private String promotionType;
@@ -173,8 +173,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                                  savedInstanceState) {
         super.onCreate(savedInstanceState);
         improveType = getArguments().getString(EXTRA_TYPE);
-        tagName = getArguments().getString(EXTRA_TAG_NAME);
-        tagDesc = getArguments().getString(EXTRA_TAG_DESC);
         switch (improveType) {
             case "11":
                 String storeList = getArguments().getString(EXTRA_STORE_LIST);
@@ -237,16 +235,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 }
                 refreshLayout.setEnableLoadMore(false);
             }
-        });
-        improveViewModel.improveEntity.observe(getViewLifecycleOwner(), data -> {
-            if (data.tag == null || data.tag.isEmpty()) {
-                improve_type.setVisibility(View.GONE);
-            } else {
-                improve_type.setVisibility(View.VISIBLE);
-                improve_type.setText(data.tag);
-            }
-            improve_desc.setText(data.tagDesc);
-            tagDialogContent = data.dialogContent;
         });
 
         searchViewModel = new ViewModelProvider(this).get(SearchViewModel.class);
@@ -315,9 +303,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             params.detail = req;
             detailsViewModel.addCart(ImproveOrderFragment.this, params);
         });
-
-        improve_type.setText(tagName);
-        improve_desc.setText(tagDesc);
+        refreshPageData();
 //        switch (improveType) {
 //            case "11":
 //                improve_type.setText("运费优惠");
@@ -336,8 +322,62 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         resetAndGetImproveData();
         searchViewModel.getFilter(this);
         detailsViewModel.getCartCount(this);
+    }
+
+    private String tagDialogTitle;
+    private String tagDialogBold;
+    private String tagDialogContent;
+
+    private void refreshPageData() {
+        String tagName = getArguments().getString(EXTRA_TAG_NAME);
+        String tagDesc = getArguments().getString(EXTRA_TAG_DESC);
+        improve_type.setText(tagName);
+        improve_desc.setText(tagDesc);
+        switch (improveType) {
+            case "11":
+                tagDialogTitle = "运费优惠说明";
+                tagDialogBold = "运费，" + tagDesc;
+                tagDialogContent = "实际运费优惠，以订单结算页结果为准。";
+                break;
+            case "8":
+                switch (promotionType) {
+                    case "100":
+                        tagDialogTitle = "通用促销优惠说明";
+                        tagDialogBold = null;
+                        tagDialogContent = "按参加促销的所有商品计算优惠。";
+                        break;
+                    case "200":
+                        tagDialogTitle = "优惠券说明";
+                        tagDialogBold = null;
+                        tagDialogContent = "实际是否满足优惠券使用条件，以订单结算页结果为准。";
+                        break;
+                }
+                break;
+        }
+        improveViewModel.improveEntity.observe(getViewLifecycleOwner(), data -> {
+            if (tagName == null || tagName.isEmpty()) {
+                if (data.tag == null || data.tag.isEmpty()) {
+                    improve_type.setVisibility(View.GONE);
+                } else {
+                    improve_type.setVisibility(View.VISIBLE);
+                    improve_type.setText(data.tag);
+                }
+            }
+            if (tagDesc == null || tagDesc.isEmpty()) {
+                if (data.tag == null) {
+                    improve_desc.setText("");
+                } else {
+                    improve_desc.setText(data.tagDesc);
+                }
+            }
+            if (improveType.equals("11")) {
+                tagDialogBold = "运费" + data.deliverAmount + "元，" + improve_desc.getText().toString();
+            }
+        });
         if (improveType.equals("8")) {
-            improveViewModel.getImproveEntityPromotion(this, promotionId, promotionType, false);
+            if (tagName == null || tagName.isEmpty()) {
+                improveViewModel.getImproveEntityPromotion(this, promotionId, promotionType, false);
+            }
         } else if (improveType.equals("11")) {
             improveViewModel.getImproveEntityDeliverFee(this, storeId, false);
         }
@@ -356,7 +396,13 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     protected View createContentView() {
                         View dialogView = LayoutInflater.from(getContext()).inflate(R.layout.dialog_improve_tip, null);
                         TextView title = dialogView.findViewById(R.id.policy_title);
-                        title.setText("说明");
+                        title.setText(tagDialogTitle);
+                        TextView bold = dialogView.findViewById(R.id.policy_bold);
+                        if (tagDialogBold == null || tagDialogBold.isEmpty()) {
+                            bold.setVisibility(View.GONE);
+                        } else {
+                            bold.setText(tagDialogBold);
+                        }
                         TextView content = dialogView.findViewById(R.id.policy_content);
                         content.setText(tagDialogContent);
                         dialogView.findViewById(R.id.policy_close).setOnClickListener(new View.OnClickListener() {

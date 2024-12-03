@@ -2152,6 +2152,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             TextView change_trans = baseViewHolder.getView(R.id.change_trans);
             TextView price = baseViewHolder.getView(R.id.price);
             TextView price_tip = baseViewHolder.getView(R.id.price_tip);
+            //限购
+            TextView max_price = baseViewHolder.getView(R.id.max_price);
             //满促凑单
             TextView tv_manjian = baseViewHolder.getView(R.id.tv_manjian);
             TextView go_coudan = baseViewHolder.getView(R.id.go_coudan);
@@ -2172,6 +2174,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             } else {
                 rl_manjian.setVisibility(View.GONE);
             }
+            max_price.setVisibility(TextUtils.isEmpty(itemListBean.getMax()) ? View.GONE : View.VISIBLE);
+            max_price.setText(!TextUtils.isEmpty(itemListBean.getMax()) ? "限购" + itemListBean.getMax() + "件" : "");
             go_coudan.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {

@@ -2,6 +2,7 @@ package cn.walmart.app.category;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 
@@ -144,9 +145,14 @@ public class CategoryFragment extends BaseFragment {
 
         binding.btnPrice.setOnClickListener(v -> {
             binding.cbPrice.setChecked(true);
-            binding.filterView.showPriceView(params.getSortBy(), (type, low, high) -> {
+            int sortBy = params.getSortBy() != null ? params.getSortBy() : SortType.DEFAULT;
+            binding.filterView.showPriceView(sortBy, (type, low, high) -> {
                 if (low != 0 || high != 0) {
-                    params.setPriceRange(low + "," + high);
+                    if (high == 0) {
+                        params.setPriceRange(low + ",");
+                    } else {
+                        params.setPriceRange(low + "," + high);
+                    }
                 }
                 params.firstPage();
                 params.setSortBy(type);

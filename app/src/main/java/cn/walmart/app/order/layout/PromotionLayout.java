@@ -59,7 +59,7 @@ public class PromotionLayout extends LinearLayout {
             this.setVisibility(VISIBLE);
             tvPromotionPrice.setText("-￥" + checkoutBean.getPromotionSavedAmount());
         } else {
-            tvPromotionPrice.setText("￥0.00");
+            tvPromotionPrice.setText("-￥0.00");
             this.setVisibility(GONE);
         }
     }
