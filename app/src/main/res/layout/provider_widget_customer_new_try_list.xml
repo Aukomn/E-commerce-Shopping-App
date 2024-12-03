@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_shop_list_bg"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="@dimen/dp_12"
+    android:layout_marginRight="@dimen/dp_12"
+    android:orientation="vertical"
+    android:paddingBottom="@dimen/dp_20">
+
+    <LinearLayout
+        android:id="@+id/ly_shop_floor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="@dimen/dp_8"
+        android:paddingRight="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_8">
+
+        <ImageView
+            android:id="@+id/iv_shop_logo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingVertical="@dimen/dp_4"
+            android:src="@mipmap/icon_customer_new_try_title" />
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/dp_7"
+            android:src="@mipmap/ic_customer_new_try_help"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="更多 >"
+            android:textColor="#FFFFFF"
+            android:gravity="right"
+            android:layout_gravity="center_horizontal"
+            android:textSize="@dimen/sp_15"/>
+
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_customer_new_try"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:overScrollMode="never"
+        android:background="@color/color_f7f7f7"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:itemCount="4"
+        tools:listitem="@layout/home_new_customer_adapter_item" />
+</LinearLayout>
