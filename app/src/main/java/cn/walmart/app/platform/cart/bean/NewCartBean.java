@@ -1176,6 +1176,7 @@ public class PlatformSummaryHermesBean implements Serializable {
                 private int type;
                 private long parentId;
                 private int num;
+                private String max;
                 private String chineseName;
                 private String picUrl;
                 private int distributionStatus;
@@ -1276,6 +1277,14 @@ public class PlatformSummaryHermesBean implements Serializable {
 
                 public void setNum(int num) {
                     this.num = num;
+                }
+
+                public String getMax() {
+                    return max;
+                }
+
+                public void setMax(String max) {
+                    this.max = max;
                 }
 
                 public String getChineseName() {
