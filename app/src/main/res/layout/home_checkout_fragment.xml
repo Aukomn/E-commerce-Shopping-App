@@ -26,6 +26,23 @@
             android:visibility="gone"
             tools:visibility="visible">
 
+            <TextView
+                android:id="@+id/iv_split_order_tips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/bg_ffe5d2_r6"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:layout_marginBottom="8dp"
+                android:text="将分多个配送单，因天气交通或运力等原因部配送可能延迟"
+                android:textColor="#ff111314"
+                android:textSize="13sp"
+                android:visibility="gone"
+                tools:visibility="visible"/>
+
             <!--            android:background="@mipmap/ps_to_home_right"-->
             <LinearLayout
                 android:id="@+id/ll_top_info"
@@ -53,6 +70,7 @@
             <include layout="@layout/home_checkout_goods" />
 
             <LinearLayout
+                android:id="@+id/ll_pay_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="8dp"
@@ -134,6 +152,18 @@
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <include layout="@layout/home_checkout_pay_tips"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_above="@id/bsl_submit"
+        />
+
+    <include layout="@layout/popup_payment_checkout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/bsl_submit"
+        />
 
     <cn.walmart.app.order.layout.BottomSubmitLayout
         android:id="@+id/bsl_submit"

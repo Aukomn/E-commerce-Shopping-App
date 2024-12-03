@@ -15,6 +15,47 @@ public class MerchantProductBean {
     public List<MerchantProdMediaListDTO> merchantProdMediaList;
     public List<MerchantProdSecurityListDTO> merchantProdSecurityList;//商品保障信息
     public List<SuperscriptVO> superscriptVO;//商品角标
+    public MpRestrictVO mpRestrictVO;
+    public ArrayList<GoodsSerial> serialList;
+
+    public static class GoodsSerial {
+        public String mpid;
+        public String chineseName;
+        public String canSale;
+        public String isMainSku;
+        public String mainSaleAttrId;
+        public String mainSaleAttrName;
+        public String mainAttrValueId;
+        public String mainAttrValueName;
+        public String secondarySaleAttrId;
+        public String secondarySaleAttrName;
+        public String secondaryAttrValueId;
+        public String secondaryAttrValueName;
+        public SerialMerchantProdMedia merchantProdMedia;
+        public Double price;
+        public Double marketPrice;
+        public Double hermesPrice;
+        public Double stockNum;
+
+        public String getMainAttrValueId() {
+            return mainAttrValueId;
+        }
+
+        public String getSecondaryAttrValueId() {
+            return secondaryAttrValueId;
+        }
+    }
+
+    public static class SerialMerchantProdMedia {
+        public String pictureUrl;
+    }
+
+    public static class MpRestrictVO {
+        public Integer restrictNum;
+        public Integer restrictType;
+        public Long expiryDate;
+        public Long effectiveDate;
+    }
 
     public static class ProductVODTO {
         public Long id;
@@ -47,6 +88,8 @@ public class MerchantProductBean {
         public Long categoryId;
         public Double price;
         public Double marketPrice;
+        public Double hermesPrice;
+        public String hermesPriceTag;
         public Double minPrice;
         public Double stockNum;
         public Integer isWeighted;//是否称重产品0：否 1：是

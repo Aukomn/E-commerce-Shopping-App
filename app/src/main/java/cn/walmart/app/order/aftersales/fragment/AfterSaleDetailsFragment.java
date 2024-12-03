@@ -1,0 +1,294 @@
+package cn.walmart.app.order.aftersales.fragment;
+
+import android.annotation.SuppressLint;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.blankj.utilcode.util.GsonUtils;
+import com.blankj.utilcode.util.ToastUtils;
+import com.google.gson.Gson;
+import com.gyf.immersionbar.ImmersionBar;
+import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import cn.walmart.app.R;
+import cn.walmart.app.base.FileWriteUtils;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
+import cn.walmart.app.order.aftersales.bean.OrderdetailreturnBean;
+import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
+import cn.walmart.app.order.o2ohome.adapter.AfterSaleDetailsAdapter;
+import cn.walmart.app.order.o2ohome.adapter.AfterSaleDetailsPicAdapter;
+import io.reactivex.Observer;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.disposables.Disposable;
+import io.reactivex.schedulers.Schedulers;
+import okhttp3.ResponseBody;
+import timber.log.Timber;
+
+//售后详情tv_apply
+public class AfterSaleDetailsFragment extends BaseFragment {
+    List<OrderdetailreturnBean.DataDTO.ReturnProductDTO> returnProductList;
+    @BindView(R.id.iv_goback)
+    ImageView iv_goback;
+    @BindView(R.id.tv_returnstatusstr)
+    TextView tv_returnstatusstr;
+    @BindView(R.id.tv_returnstatusnote)
+    TextView tv_returnstatusnote;
+
+    @BindView(R.id.recyclerview)
+    RecyclerView recyclerview;
+
+    @BindView(R.id.tv_apply)
+    TextView tv_apply;
+    RecyclerView pic_ry;
+    AfterSaleDetailsAdapter afterSaleDetailsAdapter;
+    TextView tv_ordercreatetime;
+    TextView tv_ordercode;
+    TextView tv_returncode;
+    TextView tv_returnreason;
+    TextView tv_storeid;
+    TextView tv_saleafter;
+    TextView tv_type;
+    TextView tv_returnremark;
+    TextView tv_arriveStoreStartTime;
+    AfterSaleDetailsPicAdapter afterSaleDetailsPicAdapter;
+    @Override
+    protected int getLayoutId() {
+        return R.layout.fragment_aftersaledetails;
+    }
+
+    public static final String EXTRA_CODE = "id";
+
+    public static AfterSaleDetailsFragment newInstance(String orderCode) {
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_CODE, orderCode);
+        AfterSaleDetailsFragment fragment = new AfterSaleDetailsFragment();
+        fragment.setArguments(bundle);
+        return fragment;
+    }
+
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_title_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_F3F5F6)
+                .init();
+    }
+
+    public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+        returnProductList = new ArrayList<>();
+        recyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
+        afterSaleDetailsAdapter = new AfterSaleDetailsAdapter();
+        recyclerview.setAdapter(afterSaleDetailsAdapter);
+        afterSaleDetailsAdapter.setNewData(returnProductList);
+        View foot_aftersaledetails = LayoutInflater.from(getContext()).inflate(R.layout.foot_aftersaledetails, null);
+        tv_ordercreatetime = foot_aftersaledetails.findViewById(R.id.tv_ordercreatetime);
+        tv_ordercode = foot_aftersaledetails.findViewById(R.id.tv_ordercode);
+        tv_returncode = foot_aftersaledetails.findViewById(R.id.tv_returncode);
+        tv_storeid = foot_aftersaledetails.findViewById(R.id.tv_storeid);
+        tv_type = foot_aftersaledetails.findViewById(R.id.tv_type);
+        tv_saleafter = foot_aftersaledetails.findViewById(R.id.tv_saleafter);
+        tv_returnremark = foot_aftersaledetails.findViewById(R.id.tv_returnremark);
+        tv_arriveStoreStartTime = foot_aftersaledetails.findViewById(R.id.tv_arriveStoreStartTime);
+        pic_ry = foot_aftersaledetails.findViewById(R.id.pic_ry);
+        tv_returnreason=foot_aftersaledetails.findViewById(R.id.tv_returnReason);
+        pic_ry.setLayoutManager(new GridLayoutManager(requireActivity(), 4));
+        afterSaleDetailsPicAdapter=new AfterSaleDetailsPicAdapter();
+        pic_ry.setAdapter(afterSaleDetailsPicAdapter);
+        afterSaleDetailsAdapter.addFooterView(foot_aftersaledetails);
+
+        iv_goback.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                pop();
+            }
+        });
+
+        tv_apply.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                getMyorderdetailreturncancel();
+            }
+        });
+        getmyorderdetailOrderCode();
+    }
+
+    @SuppressLint("CheckResult")
+    public void getmyorderdetailOrderCode() {
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getMyorderdetailreturnid(getArguments().getString(EXTRA_CODE))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(new Observer<ResponseBody>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
+                        Log.v("--->getMyorderdetail","onSubscribe");
+                    }
+                    @Override
+                    public void onNext(ResponseBody responseBody) {
+                        try {
+                            String results = responseBody.string();
+                            Log.v("--->getMyorderdetail","getMyorderdetail="+results);
+                            OrderdetailreturnBean orderdetailreturnBean = new Gson().fromJson(results, OrderdetailreturnBean.class);
+                            if (orderdetailreturnBean.getCode().equals("0")) {
+                                Log.v("--->getMyorderdetail","returnStatus="+orderdetailreturnBean.getData().getReturnStatus());
+                                tv_returnstatusstr.setText(orderdetailreturnBean.getData().getReturnStatusStr());
+                                tv_returnstatusnote.setText(orderdetailreturnBean.getData().getReturnStatusNote());
+                                if (!orderdetailreturnBean.getData().getReturnProduct().isEmpty() && orderdetailreturnBean.getData().getReturnProduct().size() > 0) {
+                                    returnProductList.addAll(orderdetailreturnBean.getData().getReturnProduct());
+                                }
+                                afterSaleDetailsAdapter.notifyDataSetChanged();
+                                tv_ordercreatetime.setText(orderdetailreturnBean.getData().getOrderCreateTime());
+                                tv_ordercode.setText(orderdetailreturnBean.getData().getOrderCode());
+                                tv_returncode.setText(orderdetailreturnBean.getData().getReturnCode());
+                                if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getConsigneeAddress())) {
+                                    tv_storeid.setText(orderdetailreturnBean.getData().getConsigneeAddress());
+                                }
+                                if (orderdetailreturnBean.getData().getType() == 1) {
+                                    tv_saleafter.setText("仅退款未发货");
+                                } else if (orderdetailreturnBean.getData().getType() == 2) {
+                                    tv_saleafter.setText("仅退款已发货");
+                                } else if (orderdetailreturnBean.getData().getType() == 3) {
+                                    tv_saleafter.setText("退款退货");
+                                }
+                                tv_returnremark.setText(orderdetailreturnBean.getData().getReturnRemark());
+                                tv_returnreason.setText(orderdetailreturnBean.getData().getReturnReason());
+                                tv_arriveStoreStartTime.setText(orderdetailreturnBean.getData().getFullGoodReceiverAddress());
+
+                                if(orderdetailreturnBean.getData().getPicUrlList().isEmpty()){
+                                 pic_ry.setVisibility(View.GONE);
+                                }else {
+                                    pic_ry.setVisibility(View.VISIBLE);
+                                    afterSaleDetailsPicAdapter.setNewData(orderdetailreturnBean.getData().getPicUrlList());
+                                }
+                                if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getReturnStatus())){
+                                    if(orderdetailreturnBean.getData().getReturnStatus().equals("1")){
+
+                                    }else if(orderdetailreturnBean.getData().getReturnStatus().equals("2")){
+
+                                    }else  if(orderdetailreturnBean.getData().getReturnStatus().equals("3")){
+
+                                    }
+                                }
+                                Log.v("--->storeId","storeId="+orderdetailreturnBean.getData().getStoreId());
+                                if(!orderdetailreturnBean.getData().getStoreId().isEmpty()){
+                                    storeInfo(orderdetailreturnBean.getData().getStoreId());
+                                }
+                            } else {
+                                ToastUtils.showLong(orderdetailreturnBean.getMessage());
+                            }
+                        } catch (Exception e) {
+                            e.printStackTrace();
+
+                        }
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        Log.v("--->getMyorderdetail","onError"+e.getMessage());
+                    }
+
+                    @Override
+                    public void onComplete() {
+                        Log.v("--->getMyorderdetail","onComplete");
+                        hideLoading();
+                    }
+                });
+
+    }
+   public void storeInfo(String storeId){
+       RetrofitClient.getInstance()
+               .getNewApiService()
+               .storeInfo(storeId)
+               .observeOn(AndroidSchedulers.mainThread())
+               .subscribeOn(Schedulers.io())
+               .subscribe(new Observer<ResponseBody>() {
+                   @Override
+                   public void onSubscribe(Disposable d) {
+
+                   }
+                   @Override
+                   public void onNext(ResponseBody responseBody) {
+                            try {
+                                String reuslt = responseBody.string();
+                                Log.v("--->storeInfo","reuslt="+reuslt);
+                            }catch (Exception e){
+                                e.printStackTrace();
+                            }
+                   }
+
+                   @Override
+                   public void onError(Throwable e) {
+
+                   }
+
+                   @Override
+                   public void onComplete() {
+
+                   }
+               });
+   }
+    public void getMyorderdetailreturncancel() {
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getMyorderdetailreturncancel(getArguments().getString(EXTRA_CODE))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(new Observer<ResponseBody>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
+
+                    }
+
+                    @Override
+                    public void onNext(ResponseBody responseBody) {
+                        try {
+                            String results = responseBody.string();
+                            Log.v("--->orderdetailcancel","results="+results);
+                            MyorderdetailreturncancelBean myorderdetailreturncancelBean = new Gson().fromJson(results, MyorderdetailreturncancelBean.class);
+                            if (myorderdetailreturncancelBean.getCode().equals("0")) {
+                                pop();
+                            }
+                            ToastUtils.showLong(myorderdetailreturncancelBean.getMessage());
+                        } catch (Exception e) {
+                            e.printStackTrace();
+
+                        }
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+
+                    }
+
+                    @Override
+                    public void onComplete() {
+                        hideLoading();
+                    }
+                });
+    }
+}

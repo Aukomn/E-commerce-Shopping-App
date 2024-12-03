@@ -2,7 +2,9 @@ package cn.walmart.app.order.o2ohome.adapter;
 
 
 import android.graphics.Paint;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
@@ -17,6 +19,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.makeramen.roundedimageview.RoundedImageView;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bundle.DataHolder;
@@ -29,10 +36,15 @@ import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.popup.MultiGoodsDetailPopup;
+import cn.walmart.app.popup.PlacementLocationTipsPopup;
 import cn.walmart.app.popup.ShopListPopup;
 import cn.walmart.app.popup.StoreInfoPopup;
 import cn.walmart.app.popup.TemporaryStoragePopup;
 import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.widget.keyboad.KeyboardVisibleEvent;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 import java.util.ArrayList;
@@ -43,6 +55,8 @@ import butterknife.BindView;
 public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBean, BaseViewHolderExt> {
 
     private BaseFragment fragment;
+    private boolean isMultiFloor;//是否是多业态
+    private boolean isSplitOrder;//是否是拆单
 
     public MultiFloorOrdersAdapter(@Nullable List<WalmartCheckoutBean> data, BaseFragment fragment) {
         super(R.layout.home_checkout_multi_floor_item, data);
@@ -51,15 +65,29 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
 
     @Override
     protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean item) {
-        //判断是否是多个商品，展示UI不同
+        isMultiFloor = getData().size() > 1;
+        /*//判断是否是多个商品，展示UI不同
+        int hasNotSupportReturnPolicy = item.getHasNotSupportReturnPolicy();
+        String orderWeight = item.getOrderWeight();*/
         if(item.getMpListSplitOrder() != null && item.getMpListSplitOrder().size() > 0){
-            RecyclerView rv_order_goods_list = helper.getView(R.id.rv_order_goods_list);
-            OrderGoodsItemAdapter orderGoodsItemAdapter = new OrderGoodsItemAdapter(item.getMpListSplitOrder());
-            rv_order_goods_list.setAdapter(orderGoodsItemAdapter);
+            isSplitOrder = true;
         } else {
+            isSplitOrder = false;
+            List<WalmartCheckoutBean.SplitOrderInformation> mpListSplitOrder = new ArrayList<>();
             List<WalmartCheckoutBean.MpList> mpList = item.getMpList();
-            handlerGoodsInfo(helper, mpList);
+            WalmartCheckoutBean.SplitOrderInformation splitOrderInformation = new WalmartCheckoutBean.SplitOrderInformation();
+            splitOrderInformation.mpList = mpList;
+            splitOrderInformation.hasNotSupportReturnPolicy = item.getHasNotSupportReturnPolicy();
+            splitOrderInformation.orderWeight = item.getOrderWeight();
+            splitOrderInformation.num = item.getNum();
+            splitOrderInformation.isSplit = false;
+            mpListSplitOrder.add(splitOrderInformation);
+            item.setMpListSplitOrder(mpListSplitOrder);
         }
+        helper.setGone(R.id.iv_jisu_split_order_tips, isSplitOrder);
+        RecyclerView rv_order_goods_list = helper.getView(R.id.rv_order_goods_list);
+        OrderGoodsItemAdapter orderGoodsItemAdapter = new OrderGoodsItemAdapter(item.getMpListSplitOrder());
+        rv_order_goods_list.setAdapter(orderGoodsItemAdapter);
         //预计送达时间
         WalmartCheckoutBean.DeliveryInfo deliveryInfo = item.getDeliveryInfo();
         String deliverDesc = deliveryInfo.getDeliveryDesc();
@@ -71,9 +99,12 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         LinearLayout ll_package_price_sub = helper.getView(R.id.ll_package_price_sub);
         double packageAmount = item.getPackageAmount();
         if(packageAmount > 0){
-            ll_package_price_sub.setVisibility(View.VISIBLE);
-            helper.setText(R.id.tv_package_price, "￥"+packageAmount+"");
+            //ll_package_price_sub.setVisibility(View.VISIBLE);
+            helper.setText(R.id.tv_package_price, "￥"+PriceUtils.zHuan22(packageAmount));
         }
+        Log.v("dsaaaa","isMultiFloor=="+isMultiFloor);
+        dflDistributeFee.setVisibility(isMultiFloor ? View.VISIBLE : View.GONE);
+        ll_package_price_sub.setVisibility(isMultiFloor ? View.VISIBLE : View.GONE);
         //订单类型 1极速达
         int deliveryType = item.getDeliveryType();
         helper.setGone(R.id.iv_reach_time_arrow, deliveryType == 1);
@@ -96,6 +127,23 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                 }
             }
         }
+        SeaEditText etRemark = helper.getView(R.id.et_remark);
+        etRemark.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                String reMake = etRemark.getText().toString();
+                callBackListener.onItemRemark(item, reMake);
+            }
+        });
         helper.setText(R.id.tv_shop_name, item.getStoreName())
                 .setOnClickListener(R.id.tv_location_index, v -> {
                     TemporaryStoragePopup temporaryStoragePopup = new TemporaryStoragePopup(fragment.getContext(), fragment, specifyLocation);
@@ -116,32 +164,34 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                     WalmartCheckoutBean.StoreInfo storeInfo = item.getStoreInfo();
                     StoreInfoPopup storeInfoPopup = new StoreInfoPopup(fragment.getContext(), storeInfo);
                     storeInfoPopup.showPopupWindow();
+                }).setOnClickListener(R.id.tv_placement_location_tips, v -> {
+                    PlacementLocationTipsPopup placementLocationTipsPopup = new PlacementLocationTipsPopup(fragment.getContext());
+                    placementLocationTipsPopup.showPopupWindow();
                 });
 
 
     }
 
+
     /**
      * 处理商品信息
      */
-    private void handlerGoodsInfo(BaseViewHolderExt helper,List<WalmartCheckoutBean.MpList> productList) {
+    private void handlerGoodsInfo(BaseViewHolderExt helper,WalmartCheckoutBean.SplitOrderInformation item) {
+        List<WalmartCheckoutBean.MpList> productList = item.mpList;
+        int hasNotSupportReturnPolicy = item.hasNotSupportReturnPolicy;
+        String orderWeight = item.orderWeight;
+        int num = item.num;
         RelativeLayout rlMultiGoodsItem = helper.getView(R.id.rl_multi_goods_item);
         RelativeLayout rlOnceShopInfo = helper.getView(R.id.rl_once_shop_info);
-        RoundedImageView ivMultiCover1 = helper.getView(R.id.iv_multi_cover_1);
-        RoundedImageView ivMultiCover2 = helper.getView(R.id.iv_multi_cover_2);
-        RoundedImageView ivMultiCover3 = helper.getView(R.id.iv_multi_cover_3);
+        RecyclerView rv_multi_goods_list = helper.getView(R.id.rv_multi_goods_list);
         TextView tv_multi_count = helper.getView(R.id.tv_multi_count);
-        List<RoundedImageView> ivMultiCovers = new ArrayList<>();
-        ivMultiCovers.add(ivMultiCover1);
-        ivMultiCovers.add(ivMultiCover2);
-        ivMultiCovers.add(ivMultiCover3);
         RoundedImageView ivGoodsCover = helper.getView(R.id.iv_goods_cover);
         TextView tvGoodsName = helper.getView(R.id.tv_goods_name);
         TextView tvGoodsPrice = helper.getView(R.id.tv_goods_price);
         TextView tvGoodsMarketPrice = helper.getView(R.id.tv_goods_market_price);
         TextView tvGoodsCount = helper.getView(R.id.tv_goods_count);
-        TextView tvGoodsSpecs = helper.getView(R.id.tv_goods_specs);
-        tv_multi_count.setText("共" + productList.size() + "件商品");
+        TextView tv_return_goods_type = helper.getView(R.id.tv_return_goods_type);
+        tv_multi_count.setText("共" + num + "件商品");
         if (productList != null && productList.size() > 1) {
             //多商品类表信息
             DataHolder.getInstance().setProductList(productList);
@@ -149,17 +199,14 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             //多个商品
             rlMultiGoodsItem.setVisibility(View.VISIBLE);
             rlOnceShopInfo.setVisibility(View.GONE);
-            for (ImageView multiCover : ivMultiCovers) {
-                multiCover.setVisibility(View.GONE);
-            }
-            for (int i = 0; i < productList.size(); i++) {
-                if (i >= 3) {
-                    break;
-                }
-                WalmartCheckoutBean.MpList productBen = productList.get(i);
-                ivMultiCovers.get(i).setVisibility(View.VISIBLE);
-                Glide.with(fragment.getContext()).load(productBen.getPicUrl()).fitCenter().into(ivMultiCovers.get(i));
-            }
+
+
+            MultiGoodsItemAdapter multiGoodsItemAdapter = new MultiGoodsItemAdapter(productList);
+            rv_multi_goods_list.setAdapter(multiGoodsItemAdapter);
+            helper.setOnClickListener(R.id.rl_multi_goods_item, v -> {
+                MultiGoodsDetailPopup multiGoodsDetailPopup = new MultiGoodsDetailPopup(fragment.getContext(), productList, orderWeight);
+                multiGoodsDetailPopup.showPopupWindow();
+            });
         } else if (productList != null && productList.size() > 0) {
             //单个商品信息
             rlMultiGoodsItem.setVisibility(View.GONE);
@@ -183,6 +230,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             }
             //商品数量
             tvGoodsCount.setText("x" + productBean.getNum());
+            tv_return_goods_type.setVisibility(hasNotSupportReturnPolicy == 1 ? View.VISIBLE : View.GONE);
         }
     }
 
@@ -215,20 +263,37 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         //item点击
         void onItemClick(WalmartCheckoutBean.EstimateTimeList data, WalmartCheckoutBean item);
         void onItemPosition(WalmartCheckoutBean item);
+        void onItemRemark(WalmartCheckoutBean item, String remark);
     }
 
-    public class OrderGoodsItemAdapter extends BaseQuickAdapter<List<WalmartCheckoutBean.MpList>, BaseViewHolderExt> {
+    public class OrderGoodsItemAdapter extends BaseQuickAdapter<WalmartCheckoutBean.SplitOrderInformation, BaseViewHolderExt> {
 
         int interestsIndex = 1;
-        public OrderGoodsItemAdapter(@Nullable List<List<WalmartCheckoutBean.MpList>> data) {
+        public OrderGoodsItemAdapter(@Nullable List<WalmartCheckoutBean.SplitOrderInformation> data) {
             super(R.layout.order_goods_list_item, data);
         }
 
         @Override
-        protected void convert(@NonNull BaseViewHolderExt helper, List<WalmartCheckoutBean.MpList> item) {
+        protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.SplitOrderInformation item) {
+            helper.setGone(R.id.tv_order_num, item.isSplit);
             helper.setText(R.id.tv_order_num, "配送单"+interestsIndex);
             interestsIndex++;
             handlerGoodsInfo(helper, item);
+        }
+
+    }
+
+    public class MultiGoodsItemAdapter extends BaseQuickAdapter<WalmartCheckoutBean.MpList, BaseViewHolderExt> {
+
+        int interestsIndex = 1;
+        public MultiGoodsItemAdapter(@Nullable List<WalmartCheckoutBean.MpList> data) {
+            super(R.layout.home_checkout_multi_goods_item_item, data);
+        }
+
+        @Override
+        protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.MpList item) {
+            RoundedImageView iv_multi_cover_1 = helper.getView(R.id.iv_multi_cover_1);
+            Glide.with(fragment.getContext()).load(item.getPicUrl()).fitCenter().into(iv_multi_cover_1);
         }
 
     }

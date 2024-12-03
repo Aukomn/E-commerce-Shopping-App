@@ -181,6 +181,16 @@ public class ReleasePageBean {
         private String pageBgColor;
         private boolean showChoice;
         private boolean showYun;
+        private String groupKeys;
+        private String displayTitle;
+
+        public String getGroupKeys() {
+            return groupKeys;
+        }
+
+        public void setGroupKeys(String groupKeys) {
+            this.groupKeys = groupKeys;
+        }
 
         public boolean getShowYun() {
             return showYun;
@@ -366,7 +376,13 @@ public class ReleasePageBean {
             return updateUsername;
         }
 
+        public String getDisplayTitle() {
+            return displayTitle;
+        }
 
+        public void setDisplayTitle(String displayTitle) {
+            this.displayTitle = displayTitle;
+        }
     }
 
 }

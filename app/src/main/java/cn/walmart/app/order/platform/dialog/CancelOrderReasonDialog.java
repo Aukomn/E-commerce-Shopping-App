@@ -8,13 +8,17 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.CheckBox;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.ScreenUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import cn.walmart.app.R;
+import cn.walmart.app.baseadapter.BaseRVAdapter;
+import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.databinding.DialogCancelOrderReasonBinding;
 import cn.walmart.app.order.platform.adapter.CancelOrderReasonAdapter;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;
@@ -43,9 +47,19 @@ public class CancelOrderReasonDialog extends Dialog {
 //        binding.recyclerView.setLayoutManager(new LinearLayoutManager(context));
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
         mAdapter.setNewData(list);
+        binding.llJiangbenbtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(binding.checkboxJC.isChecked()){
+                    binding.checkboxJC.setChecked(false);
+                }else {
+                    binding.checkboxJC.setChecked(true);
+                }
+            }
+        });
 
         binding.recyclerView.setAdapter(mAdapter);
-        mAdapter.notifyDataSetChanged();
+
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, position) -> {
             for (int i = 0; i < mAdapter.getData().size(); i++) {
                 mAdapter.getData().get(i).isCheck = i == position;

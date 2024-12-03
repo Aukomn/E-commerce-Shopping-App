@@ -52,15 +52,19 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
+import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.bean.DeductInfo;
 import cn.walmart.app.pay.bean.PayFailResult;
 import cn.walmart.app.pay.bean.PromotionMsgBean;
+import cn.walmart.app.pay.fragment.PaymentResultFragment;
 import cn.walmart.app.pay.model.PayGatewayInfo;
+import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DialogUtil;
@@ -124,6 +128,7 @@ public class PaymentPopup extends BasePopupWindow {
                 if(time - mLastTouchTime < 2000){
                     return;
                 }
+//                dismiss();
                 mLastTouchTime = time;
 //                doPayment();
                 getItemCateData();
@@ -134,21 +139,25 @@ public class PaymentPopup extends BasePopupWindow {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPayEvent(PayEvent event) {
         final int eventType = event.getType();
+
+        dismiss();
         switch (eventType) {
             case PayEvent.TYPE_PAY_SUCCESS:
-                dismiss();
                 if (onPaymentListener != null) {
                     onPaymentListener.onPaymentSuccess();
                 }
+                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, amount+"", true, null));
 
                 ToastUtil.alert(getContext(), "支付成功");
                 break;
             case PayEvent.TYPE_PAY_FAIL:
+                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, amount+"", false, null));
 
                 ToastUtil.alert(getContext(), "支付失败");
                 break;
             case PayEvent.TYPE_PAY_CANCEL:
-
+                EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));
+                mFragment.startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false), MainFragment.class, false);
                 ToastUtil.alert(getContext(), "支付取消");
                 break;
         }
@@ -195,7 +204,7 @@ public class PaymentPopup extends BasePopupWindow {
     public void setOrderNoWithPaymentAmount(String orderNo, double paymentAmount) {
         amount = paymentAmount;
         orderCode = orderNo;
-        mPaymentAmountTV.setText(String.format("剩余支付金额：%s", PriceUtils.formatPrice(paymentAmount)));
+        mPaymentAmountTV.setText(String.format("%s", PriceUtils.formatPrice(paymentAmount,false)));
         getPayGatewayNew("0",orderNo,"1");
 //        getPayGatewayPromotion();
     }
@@ -329,6 +338,20 @@ public class PaymentPopup extends BasePopupWindow {
                             mFragment.showToast("请先安装云闪付APP");
 
                             //start(H5WebPaymentFragment.getInstance(od));
+                        }
+                    }else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
+                        JSONObject jsonObject = JSONObject.parseObject(result);
+                        JSONObject dataJSON = jsonObject.getJSONObject("data");
+                        JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
+                        String payStatus = paymentMessageJSON.getString("payStatus");
+                        String payResult = paymentMessageJSON.getString("payResult");
+                        dismiss();
+                        if("PAY_SUCCESS".equals(payStatus)){
+                            mFragment.showToast(payResult);
+                            mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, amount+"", true, null));
+                        } else {
+                            mFragment.showToast(payResult);
+                            mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, amount+"", false, null, null));
                         }
                     }
                 }, throwable -> {

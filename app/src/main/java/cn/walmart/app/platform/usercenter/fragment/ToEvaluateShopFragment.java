@@ -1,0 +1,931 @@
+package cn.walmart.app.platform.usercenter.fragment;
+
+import android.Manifest;
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Bundle;
+
+import androidx.core.content.FileProvider;
+import androidx.fragment.app.Fragment;
+
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.util.Base64;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.LayoutInflater;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import com.bumptech.glide.Glide;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.gyf.immersionbar.ImmersionBar;
+import com.karumi.dexter.Dexter;
+import com.karumi.dexter.MultiplePermissionsReport;
+import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
+import com.sobot.chat.utils.ToastUtil;
+import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import butterknife.BindView;
+import butterknife.OnClick;
+import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.baseadapter.BaseRVAdapter;
+import cn.walmart.app.baseadapter.BaseViewHolder;
+import cn.walmart.app.event.OrderEvent;
+import cn.walmart.app.order.comment.bean.AddCommentGoodsBean;
+import cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView;
+import cn.walmart.app.order.myorder.NoScrollLayoutManager;
+import cn.walmart.app.order.myorder.bean.OrderListBean;
+import cn.walmart.app.platform.usercenter.bean.CommentAddBean;
+import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
+import cn.walmart.app.platform.usercenter.bean.LocalMedia;
+import cn.walmart.app.platform.usercenter.bean.SATISFACTIONDataBean;
+import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
+import cn.walmart.app.platform.usercenter.layoutmanage.FlowLayoutManager;
+import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.FileUtil;
+import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.utils.UrlUtils;
+import cn.walmart.app.widget.StateButton;
+import io.reactivex.Observable;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.functions.Function;
+import io.reactivex.schedulers.Schedulers;
+import razerdp.basepopup.QuickPopupBuilder;
+import razerdp.basepopup.QuickPopupConfig;
+import razerdp.util.SimpleAnimationUtils;
+import timber.log.Timber;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import org.greenrobot.eventbus.EventBus;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+/**
+ * A simple {@link Fragment} subclass.
+ * Use the {@link ToEvaluateShopFragment#newInstance} factory method to
+ * create an instance of this fragment.
+ */
+
+/**
+ * 评价
+ */
+public class ToEvaluateShopFragment extends BaseFragment {
+
+    private static final String ARG_PARAM1 = "param1";
+    private static final String ARG_PARAM2 = "param2";
+    private String mParam1;
+    private String mParam2;
+    @BindView(R.id.recyclerEvaluate)
+    RecyclerView recyclerEvaluate;
+    @BindView(R.id.ll_PJView)
+    LinearLayout ll_PJView;
+    @BindView(R.id.shop_QSscore)
+    GoodsCommentAddScoreView shop_QSscore;
+    @BindView(R.id.logistics_SJscore)
+    GoodsCommentAddScoreView logistics_SJscore;
+    @BindView(R.id.tv_QSMYD)
+    TextView tv_QSMYD;
+    @BindView(R.id.tv_SJMYD)
+    TextView tv_SJMYD;
+    @BindView(R.id.tv_NMPingJ)
+    TextView tv_NMPingJ;
+    @BindView(R.id.reccy_QSMYDView)
+    RecyclerView reccy_QSMYDView;
+    @BindView(R.id.reccy_SJMYDView)
+    RecyclerView reccy_SJMYDView;
+    @BindView(R.id.ll_serviceView)
+    LinearLayout ll_serviceView;
+    private static final int REQUEST_CODE_TAKE_PHOTO = 1;
+    private static final int REQUEST_CODE_CHOICE_PHOTO = 2;
+    Uri photoUri;
+    private List<LocalMedia> selectList = new ArrayList<>();
+    private BaseRVAdapter baseRVAdapterAll;
+    private String logisticsRate="0";//物流评分
+    private String serviceRate="0";//服务评分
+    private String riderCode;//骑手满意度标签字典code
+    private String merchantCode;//商家满意度满意度标签字典code
+    private BaseRVAdapter baseRVAdapterQS;
+    private BaseRVAdapter baseRVAdapterSJ;
+    private int heightInPxLayout;
+    @BindView(R.id.btn_yijianHP)
+    StateButton btn_yijianHP;
+    private BaseRVAdapter  BaseRVAdapterSP;
+
+    public static ToEvaluateShopFragment newInstance(String param1, String param2) {
+        ToEvaluateShopFragment fragment = new ToEvaluateShopFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_PARAM1, param1);
+        args.putString(ARG_PARAM2, param2);
+        fragment.setArguments(args);
+        return fragment;
+    }
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBarMarginTop(R.id.ly_title_bar)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_f5f5f5)
+                .init();
+    }
+    @Override
+    protected int getLayoutId() {
+        return R.layout.fragment_to_evaluate_shop;
+    }
+    public void onLazyInitView(@Nullable Bundle savedInstanceState){
+        if (getArguments() != null) {
+            mParam1 = getArguments().getString(ARG_PARAM1);
+            mParam2 = getArguments().getString(ARG_PARAM2);
+        }
+        initView();
+    }
+
+    private void initView() {
+        selectList.clear();
+        selectList.add(new LocalMedia());
+
+        shop_QSscore.setScoreHandler(new GoodsCommentAddScoreView.GoodsCommentAddScoreHandler() {
+            @Override
+            public void onScoreChange(int score) {
+                logisticsRate=score+"";
+                if(score==5){
+                    tv_QSMYD.setVisibility(View.VISIBLE);
+                }else {
+                    tv_QSMYD.setVisibility(View.GONE);
+                }
+                if(score>0){
+                    reccy_QSMYDView.setVisibility(View.VISIBLE);
+                }else {
+                    reccy_QSMYDView.setVisibility(View.GONE);
+                }
+
+            }
+        });
+        logistics_SJscore.setScoreHandler(new GoodsCommentAddScoreView.GoodsCommentAddScoreHandler() {
+            @Override
+            public void onScoreChange(int score) {
+                serviceRate=score+"";
+                if(score==5){
+                    tv_SJMYD.setVisibility(View.VISIBLE);
+                }else {
+                    tv_SJMYD.setVisibility(View.GONE);
+                }
+                if(score>0){
+                    reccy_SJMYDView.setVisibility(View.VISIBLE);
+                }else {
+                    reccy_SJMYDView.setVisibility(View.GONE);
+                }
+
+            }
+        });
+        NoScrollLayoutManager layoutManager = new NoScrollLayoutManager(getActivity());
+        layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+        recyclerEvaluate.setLayoutManager(layoutManager);
+        recyclerEvaluate.setHasFixedSize(true);
+        baseRVAdapterAll= new BaseRVAdapter(getActivity(),orderlist) {
+            @Override
+            public int getLayoutId(int viewType) {
+                return R.layout.recy_shoppinglist_item_layout;
+            }
+
+            @Override
+            public void onBind(BaseViewHolder holder, int position) {
+                ImageView iv_picture=holder.getImageView(R.id.iv_picture);
+                ImageView iv_pingjiaCP=holder.getImageView(R.id.iv_pingjiaCP);
+                ImageView iv_pingjiaHP=holder.getImageView(R.id.iv_pingjiaHP);
+                RecyclerView recy_PJBQView=holder.getView(R.id.recy_PJBQView);
+                LinearLayout ll_pingjiaView=holder.getView(R.id.ll_pingjiaView);
+                TextView tv_ShopName=holder.getView(R.id.tv_ShopName);
+                tv_ShopName.setText(orderlist.get(position).getProductCname());
+
+                if(detailInfo.getOrderSource()==19){
+                    iv_picture.setImageResource(R.mipmap.shengqianka_image);
+                }else {
+                    Glide.with(mContext)
+                            .load(orderlist.get(position).getProductPicPath())
+                            .apply(GlideUtils.circleCrop(8))
+                            .into(iv_picture);
+                }
+                EditText et_pingjia=holder.getView(R.id.et_pingjia);
+                TextView tv_wordText=holder.getTextView(R.id.tv_wordText);
+                et_pingjia.addTextChangedListener(new TextWatcher() {
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    }
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                        String money=s.toString().trim();
+                        if(money.length()>0){
+                            if(money.length()==200){
+                                ToastUtil.showToast(getActivity(),"最多输入200字");
+                                return;
+                            }
+                            orderlist.get(0).setContentPJ(et_pingjia.getText().toString());
+                            tv_wordText.setText(""+money.length()+"/200");
+                        }
+                    }
+                });
+                recy_PJBQView.setLayoutManager(new FlowLayoutManager());
+                recy_PJBQView.setHasFixedSize(true);
+                  BaseRVAdapterSP=new BaseRVAdapter(getActivity(),evaluateTagNamesDTOS) {
+                    @Override
+                    public int getLayoutId(int viewType) {
+                        return R.layout.recy_shoppingjia_item_layout;
+                    }
+                    @Override
+                    public void onBind(BaseViewHolder holder2, int position2) {
+                        TextView tv_shuxing=holder2.getTextView(R.id.tv_shuxing);
+                        tv_shuxing.setText(evaluateTagNamesDTOS.get(position2).evaluateTagNames);
+//                        if(orderlist.get(position).getTypePJ().equals("0")){
+//                            if(position2<3){
+//                                evaluateTagNamesDTOS.get(position2).setSelect(true);
+//                            }
+//                            iv_pingjiaHP.setImageResource(R.mipmap.pingjia_haoping_icons);
+//                            iv_pingjiaCP.setImageResource(R.mipmap.chaping_icons);
+//                        }else if(orderlist.get(position).getTypePJ().equals("1")){
+//                            evaluateTagNamesDTOS.get(position2).setSelect(false);
+//                        }
+                        if(evaluateTagNamesDTOS.get(position2).isSelect()){
+                            tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
+                            tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
+                        }else {
+                            tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_shuxing_item));
+                            tv_shuxing.setTextColor(Color.parseColor("#111314"));
+                        }
+                        tv_shuxing.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View view) {
+                                if(evaluateTagNamesDTOS.get(position2).isSelect()){
+                                    evaluateTagNamesDTOS.get(position2).setSelect(false);
+                                }else {
+                                    evaluateTagNamesDTOS.get(position2).setSelect(true);
+                                }
+                                notifyDataSetChanged();
+
+                            }
+                        });
+                    }
+
+                };
+                recy_PJBQView.setAdapter(BaseRVAdapterSP);
+                RecyclerView recy_imageView=holder.getView(R.id.recy_imageView);
+                recy_imageView.setLayoutManager(new GridLayoutManager(getActivity(),4,LinearLayoutManager.VERTICAL,false));
+                BaseRVAdapter  baseRVAdapterImage= new BaseRVAdapter(getActivity(),selectList) {
+                    @Override
+                    public int getLayoutId(int viewType) {
+                        return R.layout.recy_image_updata_layout;
+                    }
+
+                    @Override
+                    public void onBind(BaseViewHolder holder, int position) {
+                        ImageView iv_imageshow=holder.getImageView(R.id.iv_imageshow);
+                        TextView tv_Addimage=holder.getTextView(R.id.tv_Addimage);
+                        ImageView iv_remove=holder.getImageView(R.id.iv_remove);
+                        if(position==selectList.size()-1){
+                            iv_remove.setVisibility(View.GONE);
+                            tv_Addimage.setVisibility(View.VISIBLE);
+                            iv_imageshow.setVisibility(View.GONE);
+                        }else {
+                            iv_imageshow.setVisibility(View.VISIBLE);
+                            iv_remove.setVisibility(View.VISIBLE);
+                            Glide.with(mContext)
+                                    .load(selectList.get(position).getPath()+"")
+                                    .apply(GlideUtils.circleCrop(8))
+                                    .into(iv_imageshow);
+                            tv_Addimage.setVisibility(View.GONE);
+                        }
+                        iv_remove.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View view) {
+                                selectList.remove(position);
+                                notifyDataSetChanged();
+                            }
+                        });
+                        tv_Addimage.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View view) {
+                                addImage();
+                            }
+                        });
+
+                    }
+
+                };
+                recy_imageView.setAdapter(baseRVAdapterImage);
+                orderlist.get(position).setViewHeight(ll_pingjiaView.getHeight());
+                if(!TextUtils.isEmpty(orderlist.get(position).getTypePJ())){
+                    if(orderlist.get(position).getTypePJ().equals("0")){
+                        iv_pingjiaHP.setImageResource(R.mipmap.pingjia_haoping_icons);
+                        iv_pingjiaCP.setImageResource(R.mipmap.chaping_icons);
+                    }else if(orderlist.get(position).getTypePJ().equals("1")){
+                        iv_pingjiaCP.setImageResource(R.mipmap.pingjia_chaping_icons);
+                        iv_pingjiaHP.setImageResource(R.mipmap.haoping_icons);
+                    }
+                    if(position==0){
+                        ll_pingjiaView.setVisibility(View.VISIBLE);
+                    }else {
+                        ll_pingjiaView.setVisibility(View.GONE);
+                    }
+                }else {
+                    ll_pingjiaView.setVisibility(View.GONE);
+                }
+
+
+                iv_pingjiaCP.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        orderlist.get(position).setTypePJ("1");
+                        et_pingjia.setHint("我哪里做的不好，你一定要告诉我！");
+                        notifyDataSetChanged();
+                        if(position==0){
+                            getShopBiaoQian(orderlist.get(position).getStoreMpId()+"","1");
+
+                        }
+
+                    }
+                });
+                iv_pingjiaHP.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        orderlist.get(position).setTypePJ("0");
+                        et_pingjia.setHint("尽情夸奖我吧！");
+                        notifyDataSetChanged();
+                        if(position==0){
+                            getShopBiaoQian(orderlist.get(position).getStoreMpId()+"","0");
+                        }
+
+
+                    }
+                });
+
+            }
+
+        };
+        recyclerEvaluate.setAdapter(baseRVAdapterAll);
+
+        reccy_QSMYDView.setLayoutManager(new FlowLayoutManager());
+        reccy_QSMYDView.setHasFixedSize(true);
+        reccy_QSMYDView.setNestedScrollingEnabled(false);
+        baseRVAdapterQS=new BaseRVAdapter(getActivity(),satisfactionDataBeanListQS) {
+            @Override
+            public int getLayoutId(int viewType) {
+                return R.layout.recy_shoppingjia_item_layout;
+            }
+
+            @Override
+            public void onBind(BaseViewHolder holder, int position) {
+                TextView tv_shuxing=holder.getTextView(R.id.tv_shuxing);
+                tv_shuxing.setText(satisfactionDataBeanListQS.get(position).name);
+                if(satisfactionDataBeanListQS.get(position).isSelect()){
+                    tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
+                    tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
+                }else {
+                    tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_shuxing_item));
+                    tv_shuxing.setTextColor(Color.parseColor("#111314"));
+                }
+                tv_shuxing.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        if(satisfactionDataBeanListQS.get(position).isSelect()){
+                            satisfactionDataBeanListQS.get(position).setSelect(false);
+                        }else {
+                            satisfactionDataBeanListQS.get(position).setSelect(true);
+                        }
+                        notifyDataSetChanged();
+
+                    }
+                });
+            }
+
+
+        };
+        reccy_QSMYDView.setAdapter(baseRVAdapterQS);
+        reccy_SJMYDView.setLayoutManager(new FlowLayoutManager());
+        reccy_SJMYDView.setHasFixedSize(true);
+        reccy_SJMYDView.setNestedScrollingEnabled(false);
+        baseRVAdapterSJ=new BaseRVAdapter(getActivity(),satisfactionDataBeanListSJ) {
+            @Override
+            public int getLayoutId(int viewType) {
+                return R.layout.recy_shoppingjia_item_layout;
+            }
+
+            @Override
+            public void onBind(BaseViewHolder holder, int position) {
+                TextView tv_shuxing=holder.getTextView(R.id.tv_shuxing);
+                tv_shuxing.setText(satisfactionDataBeanListSJ.get(position).name);
+                if(satisfactionDataBeanListSJ.get(position).isSelect()){
+                    tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
+                    tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
+                }else {
+                    tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_shuxing_item));
+                    tv_shuxing.setTextColor(Color.parseColor("#111314"));
+                }
+                tv_shuxing.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        if(satisfactionDataBeanListSJ.get(position).isSelect()){
+                            satisfactionDataBeanListSJ.get(position).setSelect(false);
+                        }else {
+                            satisfactionDataBeanListSJ.get(position).setSelect(true);
+                        }
+                        notifyDataSetChanged();
+
+                    }
+                });
+            }
+
+
+        };
+        reccy_SJMYDView.setAdapter(baseRVAdapterSJ);
+        int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, ll_serviceView.getHeight(), getResources().getDisplayMetrics());
+        ll_serviceView.getLayoutParams().height = heightInPx+30;
+        ll_serviceView.requestLayout();
+
+        getGoodList();
+        getShopFWBiaoQian(1);
+        getShopFWBiaoQian(2);
+
+
+    }
+    private List<OrderListBean.Items> orderlist=new ArrayList<>();
+    OrderListBean.Data detailInfo;
+
+    private void getGoodList() {
+        Map<String, Object> options = new HashMap<>();
+//        options.put("flag", "fdpimcsr");
+//        options.put("orderCode", orderCode);
+//        options.put("platformId", 3);
+        options.put("flag", "fdpimcsro");
+        options.put("orderCode", mParam1);
+        options.put("platformId", 3);
+        showLoading();
+        RetrofitClient.getInstance().getNewApiService()
+                .getOrderDetails(options)
+                .map(new ResultCodeTransformFunction<>())
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    hideLoading();
+                    detailInfo=result;
+                    orderlist.clear();
+                    for (int i=0;i<result.getOrders().size();i++){
+                        orderlist.addAll(result.getOrders().get(i).getItems());
+                    }
+                    Log.d("===","=="+result.getOrders().size());
+                    baseRVAdapterAll.notifyDataSetChanged();
+                    heightInPxLayout=(int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, ll_PJView.getHeight(), getResources().getDisplayMetrics());
+
+                }, throwable -> {
+                    hideLoading();
+                    cn.walmart.app.utils.ToastUtil.alert(getContext(), "系统异常！");
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
+    @OnClick({R.id.iv_goback,R.id.tv_NMPingJ,R.id.commit_btn,R.id.btn_yijianHP})
+    public void OnEvenView(View view) {
+        switch (view.getId()) {
+            case R.id.iv_goback:
+                pop();
+
+                break;
+            case R.id.btn_yijianHP:
+                shop_QSscore.setScore(5);
+                logistics_SJscore.setScore(5);
+                for (int i=0;i<orderlist.size();i++){
+                    orderlist.get(i).setTypePJ("0");
+                }
+                if(orderlist.size()>0){
+                    getShopBiaoQian(orderlist.get(0).getStoreMpId()+"","0");
+                }
+                tv_QSMYD.setVisibility(View.VISIBLE);
+                tv_SJMYD.setVisibility(View.VISIBLE);
+                reccy_QSMYDView.setVisibility(View.VISIBLE);
+                reccy_SJMYDView.setVisibility(View.VISIBLE);
+                baseRVAdapterAll.notifyDataSetChanged();
+                break;
+            case R.id.tv_NMPingJ:
+                if(tv_NMPingJ.isSelected()){
+                    tv_NMPingJ.setSelected(false);
+                }else {
+                    tv_NMPingJ.setSelected(true);
+                }
+                break;
+            case R.id.commit_btn:
+                for (int i=0;i<orderlist.size();i++){
+                    if(TextUtils.isEmpty(orderlist.get(i).getTypePJ())){
+                        showToast("请选择评价的商品");
+                        return;
+                    }
+                }
+                if(orderlist.size()>0){
+                    if(TextUtils.isEmpty(orderlist.get(0).getContentPJ())){
+                        showToast("请输入评价内容");
+                        return;
+                    }
+                }
+
+                commitPG();
+                break;
+        }
+    }
+    private void commitPG(){
+        Map<String, Object> option = new HashMap<>();
+        option.put("orderCode", mParam1);
+        option.put("platformId", "0");
+        option.put("soItemId", mParam2);
+
+        CommentAddBean commentAddBean=new CommentAddBean();
+        if(tv_NMPingJ.isSelected()){
+            commentAddBean.setIsHideUserName("0");
+        }else {
+            commentAddBean.setIsHideUserName("1");
+        }
+        commentAddBean.setLogisticsRate(logisticsRate);
+        commentAddBean.setServiceRate(serviceRate);
+        riderCode="";
+        for (int i=0;i<satisfactionDataBeanListQS.size();i++){
+            if(satisfactionDataBeanListQS.get(i).isSelect()){
+                if(TextUtils.isEmpty(riderCode)){
+                    riderCode=satisfactionDataBeanListQS.get(i).code;
+                }else {
+                    riderCode +=","+satisfactionDataBeanListQS.get(i).code;
+                }
+            }
+        }
+        Log.d("===riderCode==","==="+riderCode);
+        commentAddBean.setRiderCode(riderCode);
+        merchantCode="";
+        for (int i=0;i<satisfactionDataBeanListSJ.size();i++){
+            if(satisfactionDataBeanListSJ.get(i).isSelect()){
+                if(TextUtils.isEmpty(merchantCode)){
+                    merchantCode=satisfactionDataBeanListSJ.get(i).code;
+                }else {
+                    merchantCode +=","+satisfactionDataBeanListSJ.get(i).code;
+                }
+            }
+        }
+        commentAddBean.setMerchantCode(merchantCode);
+
+        option.put("storeComment",commentAddBean);
+        List<CommentAddBean.CommentAddListBean> commentAddList=new ArrayList<>();
+        for (int i=0;i<orderlist.size();i++){
+            CommentAddBean.CommentAddListBean commentAddListBean=new CommentAddBean.CommentAddListBean();
+            if(tv_NMPingJ.isSelected()){
+                commentAddListBean.setIsHideUserName("0");
+            }else {
+                commentAddListBean.setIsHideUserName("1");
+            }
+            commentAddListBean.setType(""+orderlist.get(i).getTypePJ());
+            commentAddListBean.setSoItemId(""+orderlist.get(i).getSoItemId());
+            commentAddListBean.setContent(orderlist.get(i).getContentPJ()+"");
+            commentAddListBean.setMainMpId(orderlist.get(i).getStoreMpId()+"");
+            List<CommentAddBean.CommentAddListBean.EvaluateItemsBean> stringList=new ArrayList<>();
+            for (int ii=0;ii<evaluateTagNamesDTOS.size();ii++){
+                if(evaluateTagNamesDTOS.get(ii).isSelect()){
+                    CommentAddBean.CommentAddListBean.EvaluateItemsBean evaluateItemsBean=new CommentAddBean.CommentAddListBean.EvaluateItemsBean();
+                    evaluateItemsBean.setEvaluateId(evaluateTagNamesDTOS.get(ii).evaluateTagId+"");
+                    evaluateItemsBean.setChooseTags(evaluateTagNamesDTOS.get(ii).evaluateTagNames);
+                    stringList.add(evaluateItemsBean);
+                }
+            }
+            commentAddListBean.setEvaluateItems(stringList);
+            commentAddListBean.setMainOrderCode(orderlist.get(i).getOrderCode());
+            if(i==0){
+                List<CommentAddBean.CommentAddListBean.MpcPicListBean> mpcPicListBeans=new ArrayList<>();
+                for (int img=0;img<selectList.size();img++){
+                    if(!TextUtils.isEmpty(selectList.get(img).getPath())){
+                        CommentAddBean.CommentAddListBean.MpcPicListBean mpcPicListBean=new CommentAddBean.CommentAddListBean.MpcPicListBean();
+                        mpcPicListBean.setUrl(selectList.get(img).getPath());
+                        mpcPicListBean.setType(selectList.get(img).getType());
+                        mpcPicListBeans.add(mpcPicListBean);
+                    }
+                }
+                commentAddListBean.setMpcPicList(mpcPicListBeans);
+            }
+
+            commentAddList.add(commentAddListBean);
+        }
+
+        option.put("userMPCommentList", commentAddList);
+        option.put("storeId", ""+detailInfo.getStoreId());
+
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getcommentadd(option)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    Log.d("=====result==","=="+result.getData());
+                    hideLoading();
+                    if (result != null && result.isSuccessful()) {
+                        pop();
+                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, mParam1));
+                        showToast("提交成功，感谢您得评价！");
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+    private List<ShopBiaoQianDataBean.evaluateTagNamesDTO> evaluateTagNamesDTOS=new ArrayList<>();
+
+    private void getShopBiaoQian(String mpId,String tagFlag){
+        Map<String, Object> option = new HashMap<>();
+//        option.put("mpId", mpId);
+        option.put("mpId", "2410170000000173");
+        option.put("tagFlag", tagFlag);
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getShopevaluateTags(option)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    hideLoading();
+                    Log.d("===Tag=","===="+result.code);
+
+                    if (result != null && result.code==0) {
+                        evaluateTagNamesDTOS.clear();
+                        for (int i=0;i<result.data.size();i++){
+                            for (int i2=0;i2<result.data.get(i).evaluateTagNames.size();i2++){
+                                ShopBiaoQianDataBean.evaluateTagNamesDTO evaluateTagNamesDTO=new ShopBiaoQianDataBean.evaluateTagNamesDTO();
+                                evaluateTagNamesDTO.evaluateTagId=result.data.get(i).evaluateTagId+"";
+                                evaluateTagNamesDTO.evaluateTagNames=result.data.get(i).evaluateTagNames.get(i2)+"";
+                                evaluateTagNamesDTOS.add(evaluateTagNamesDTO);
+
+                            }
+                        }
+                        BaseRVAdapterSP.notifyDataSetChanged();
+                        baseRVAdapterAll.notifyDataSetChanged();
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+    private List<SATISFACTIONDataBean> satisfactionDataBeanListQS=new ArrayList<>();
+    private List<SATISFACTIONDataBean> satisfactionDataBeanListSJ=new ArrayList<>();
+
+    private void getShopFWBiaoQian(int type){
+        Map<String, Object> option = new HashMap<>();
+        if(type==1){
+            option.put("categories", "RIDER SATISFACTION");
+        }else {
+            option.put("categories", "MERCHANT SATISFACTION");
+        }
+        option.put("pool", "social");
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getShoplistMultiCode(option)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    hideLoading();
+                    if (result != null && result.isSuccessful()) {
+                        JSONObject jsonObject=new JSONObject(result.getData().toString());
+                        if(type==1){
+                            JSONArray jsonArray=jsonObject.optJSONArray("RIDER SATISFACTION");
+                            satisfactionDataBeanListQS.clear();
+                            for (int i=0;i<jsonArray.length();i++){
+                                SATISFACTIONDataBean satisfactionDataBean=new SATISFACTIONDataBean();
+                                JSONObject dataresult=jsonArray.getJSONObject(i);
+                                satisfactionDataBean.id=dataresult.optString("id");
+                                satisfactionDataBean.name=dataresult.optString("name");
+                                satisfactionDataBean.code=dataresult.optString("code");
+                                satisfactionDataBeanListQS.add(satisfactionDataBean);
+                            }
+                        }else {
+                            JSONArray jsonArray=jsonObject.optJSONArray("MERCHANT SATISFACTION");
+                            satisfactionDataBeanListSJ.clear();
+                            for (int i=0;i<jsonArray.length();i++){
+                                SATISFACTIONDataBean satisfactionDataBean=new SATISFACTIONDataBean();
+                                JSONObject dataresult=jsonArray.getJSONObject(i);
+                                satisfactionDataBean.id=dataresult.optString("id");
+                                satisfactionDataBean.name=dataresult.optString("name");
+                                satisfactionDataBean.code=dataresult.optString("code");
+                                satisfactionDataBeanListSJ.add(satisfactionDataBean);
+                            }
+                        }
+                        baseRVAdapterSJ.notifyDataSetChanged();
+                        baseRVAdapterQS.notifyDataSetChanged();
+                        reccy_SJMYDView.setVisibility(View.GONE);
+                        reccy_QSMYDView.setVisibility(View.GONE);
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode == Activity.RESULT_OK) {
+            switch (requestCode) {
+                case REQUEST_CODE_TAKE_PHOTO:
+                case REQUEST_CODE_CHOICE_PHOTO:
+                    if (data != null) {
+                        photoUri = data.getData();
+                    }
+                    doUploadPhoto(photoUri);
+                    break;
+            }
+        }
+    }
+    @SuppressLint("CheckResult")
+    private void doUploadPhoto(Uri photoUri) {
+        DialogUtil.showLoadingDialog(getContext());
+        Observable.just(photoUri)
+                .flatMap(new Function<Uri, Observable<GetUrlPicBean>>() {
+                    @Override
+                    public Observable<GetUrlPicBean> apply(Uri uri) throws Exception {
+
+                        final InputStream inputStream = getContext().getContentResolver().openInputStream(uri);
+                        final byte[] bytes = FileUtil.toByteArray(inputStream);
+                        final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
+
+                        StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
+                        String str = stringBuilder.toString();
+                        Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
+
+                        HashMap<String, String> map = new HashMap<>();
+                        map.put("file", str);
+
+                        Log.v("accv", "photoBase64==" + photoBase64);
+                        return RetrofitClient.getInstance().getNewApiService()
+                                .putStringWithForm(map)
+                                .map(new ResultCodeTransformFunction<>());
+                    }
+                })
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(uploadVO -> {
+                    DialogUtil.dismissLoadingDialog();
+                    List<LocalMedia> localList=new ArrayList<>();
+                    final String uploadVOUrl = uploadVO.getUrl();
+//                    Log.d("===uploadVOUrl==","=="+uploadVOUrl);
+                    LocalMedia localMedia=new  LocalMedia();
+                    UrlUtils.checkUrlType(photoUri+"", new UrlUtils.OnUrlTypeCheckedListener() {
+                        @Override
+                        public void onUrlTypeChecked(String type) {
+                            localMedia.setType(type);
+                        }
+                    });
+                    localMedia.setPath(uploadVOUrl);
+                    localList.add(localMedia);
+                    for (int i = 0; i < selectList.size(); i++) {
+                        LocalMedia localMedia2 = selectList.get(i);
+
+                        localList.add(localMedia2);
+                    }
+                    selectList.clear();
+                    selectList.addAll(localList);
+                    baseRVAdapterAll.notifyDataSetChanged();
+                }, throwable -> {
+                    DialogUtil.dismissLoadingDialog();
+                    cn.walmart.app.utils.ToastUtil.alert(getContext(), throwable.getMessage());
+
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
+    //添加图片
+    private void addImage() {
+        QuickPopupBuilder.with(getContext())
+                .contentView(R.layout.popup_choice_picture_source)
+                .config(new QuickPopupConfig()
+                        .gravity(Gravity.BOTTOM)
+                        .withShowAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(1f, 0f, 400))
+                        .withDismissAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(0, 1f, 400))
+                        .withClick(R.id.btn_cancel, null, true)
+                        .withClick(R.id.tv_take_photo, v -> {
+                            doTakePhotoWithVerifyPermissions();
+                        }, true)
+                        .withClick(R.id.tv_choice_photo, v -> {
+                            doChoicePhotoWithVerifyPermissions();
+                        }, true)
+                )
+                .show();
+    }
+
+    private void doTakePhotoWithVerifyPermissions() {
+        Dexter.withActivity(getActivity())
+                .withPermissions(
+                        Manifest.permission.CAMERA,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                        Manifest.permission.READ_EXTERNAL_STORAGE)
+                .withListener(new BaseMultiplePermissionsListener() {
+                    @Override
+                    public void onPermissionsChecked(MultiplePermissionsReport report) {
+                        super.onPermissionsChecked(report);
+                        if (report.areAllPermissionsGranted()) {
+                            doTakePhoto();
+                        }
+                    }
+                })
+                .check();
+    }
+
+    private void doTakePhoto() {
+        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        // Ensure that there's a camera activity to handle the intent
+        if (takePictureIntent.resolveActivity(getContext().getPackageManager()) != null) {
+            // Create the File where the photo should go
+            File photoFile = null;
+            try {
+                photoFile = createImageFile();
+            } catch (IOException ex) {
+                // Error occurred while creating the File
+            }
+            // Continue only if the File was successfully created
+            if (photoFile != null) {
+                final String packageName = getContext().getPackageName();
+                photoUri = FileProvider.getUriForFile(getContext(),
+                        packageName + ".fileprovider",
+                        photoFile);
+                takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
+                startActivityForResult(takePictureIntent, REQUEST_CODE_TAKE_PHOTO);
+            }
+        }
+    }
+
+    private File createImageFile() throws IOException {
+        // Create an image file name
+        String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+        String imageFileName = "JPEG_" + timeStamp + "_";
+        File storageDir = getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        File image = File.createTempFile(
+                imageFileName,  /* prefix */
+                ".jpg",         /* suffix */
+                storageDir      /* directory */
+        );
+
+        Timber.e("File: %s", image.getAbsolutePath());
+
+        return image;
+    }
+
+    private void doChoicePhotoWithVerifyPermissions() {
+        Dexter.withActivity(getActivity())
+                .withPermissions(
+                        Manifest.permission.CAMERA,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                        Manifest.permission.READ_EXTERNAL_STORAGE)
+                .withListener(new BaseMultiplePermissionsListener() {
+                    @Override
+                    public void onPermissionsChecked(MultiplePermissionsReport report) {
+                        super.onPermissionsChecked(report);
+                        if (report.areAllPermissionsGranted()) {
+                            doChoicePhoto();
+                        }
+                    }
+                })
+                .check();
+    }
+
+    private void doChoicePhoto() {
+        final Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        startActivityForResult(intent, REQUEST_CODE_CHOICE_PHOTO);
+    }
+
+}

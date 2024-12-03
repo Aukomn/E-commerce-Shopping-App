@@ -4,15 +4,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_marginLeft="@dimen/dp_12"
-    android:layout_marginRight="@dimen/dp_12"
-    android:background="#F6F7FB">
+    android:background="#F3F5F6">
 
     <!-- ImmersionBar 导致标题内容偏移，使用包裹 FrameLayout（原因待排查） -->
     <FrameLayout
         android:id="@+id/ly_title_bar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:background="@color/white">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -46,77 +45,33 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/ly_title_bar"
-        android:layout_marginTop="5dp"
         android:orientation="vertical">
 
-        <RelativeLayout
-            android:id="@+id/address_detailed"
+        <TextView
+            android:id="@+id/tv_delivery_tip"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_ffffff_r12"
-            android:visibility="gone"
-            tools:visibility="visible">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginRight="90dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/address"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/dp_12"
-                    android:background="@null"
-                    android:drawablePadding="3dp"
-                    android:gravity="center_vertical"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="5dp"
-                    android:textColor="#222222"
-                    android:textSize="16sp"
-                    tools:text="浸谷国际青年旅舍" />
-
-                <TextView
-                    android:id="@+id/address_poi"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="@dimen/dp_12"
-                    android:layout_marginBottom="@dimen/dp_8"
-                    android:ellipsize="end"
-                    android:gravity="center_vertical"
-                    android:lines="1"
-                    android:minHeight="18dp"
-                    android:textColor="#999999"
-                    android:textSize="11sp"
-                    tools:text="江西省九江市濂溪区大道联盛奥特莱斯旁（颐…" />
-            </LinearLayout>
-
-            <RelativeLayout
-                android:id="@+id/address_change"
-                android:layout_width="72dp"
-                android:layout_height="30dp"
-                android:layout_alignParentRight="true"
-                android:layout_centerVertical="true"
-                android:layout_marginRight="@dimen/dp_12"
-                android:background="@drawable/bg_ff4050_1dp_group_50dp_bg">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:layout_centerInParent="true"
-                    android:gravity="center"
-                    android:text="修改地址"
-                    android:textColor="#FF2942"
-                    android:textSize="12sp" />
-            </RelativeLayout>
-        </RelativeLayout>
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_e6f3fe_r12"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:paddingTop="13dp"
+            android:paddingEnd="12sp"
+            android:paddingBottom="13dp"
+            android:text="当前地址最快支持30分钟极速达配送上门"
+            android:textColor="#111314"
+            android:textSize="@dimen/sp_14"
+            android:visibility="gone" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/ly_title_bar"
-            android:layout_marginTop="12dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
             android:background="@drawable/bg_ffffff_r12"
             android:dividerPadding="@dimen/dp_1_half"
             android:orientation="vertical"
@@ -198,17 +153,23 @@
                     android:layout_marginRight="15dp"
                     android:layout_marginBottom="14dp"
                     android:background="@null"
+                    android:drawableEnd="@drawable/sobot_icon_right_arrow"
                     android:ellipsize="end"
                     android:focusable="false"
                     android:hint="小区/写字楼/学校"
                     android:maxLength="50"
                     android:maxLines="2"
-                    android:drawableEnd="@drawable/sobot_icon_right_arrow"
-                    android:textColor="#CC222222"
+                    android:textColor="@color/main_tv_color"
                     android:textColorHint="#AFB4B6"
                     android:textSize="14sp" />
 
             </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_marginStart="16dp"
+                android:background="#E3E5E6" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -224,7 +185,7 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
-                <EditText
+                <cn.walmart.app.widget.SeaEditText
                     android:id="@+id/number"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -235,13 +196,20 @@
                     android:background="@null"
                     android:ellipsize="end"
                     android:hint="例: 8楼325"
-                    android:maxLength="50"
+                    android:maxLength="200"
                     android:maxLines="3"
-                    android:textColor="#CC222222"
-                    android:textColorHint="#4D222222"
-                    android:textSize="13sp" />
+                    android:textColor="@color/main_tv_color"
+                    android:textColorHint="#AFB4B6"
+                    android:textSize="14sp"
+                    app:clear_icon="@mipmap/clear_btn" />
 
             </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_marginStart="16dp"
+                android:background="#E3E5E6" />
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -259,7 +227,7 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
-                <EditText
+                <cn.walmart.app.widget.SeaEditText
                     android:id="@+id/consignee"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -272,12 +240,13 @@
                     android:ellipsize="end"
                     android:gravity="center_vertical"
                     android:hint="收货人姓名"
-                    android:maxLength="25"
+                    android:maxLength="10"
                     android:maxLines="1"
                     android:singleLine="true"
-                    android:textColor="#CC222222"
+                    android:textColor="@color/main_tv_color"
                     android:textColorHint="#AFB4B6"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    app:clear_icon="@mipmap/clear_btn" />
 
                 <LinearLayout
                     android:id="@+id/ly_sex"
@@ -313,6 +282,12 @@
                 </LinearLayout>
             </RelativeLayout>
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_marginStart="16dp"
+                android:background="#E3E5E6" />
+
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -329,7 +304,7 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
-                <EditText
+                <cn.walmart.app.address.widget.ZpPhoneEditText
                     android:id="@+id/mobile"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -342,13 +317,14 @@
                     android:ellipsize="end"
                     android:gravity="center_vertical"
                     android:hint="配送员联系您的手机号"
-                    android:inputType="number"
-                    android:maxLength="11"
+                    android:inputType="phone"
+                    android:maxLength="13"
                     android:maxLines="1"
                     android:singleLine="true"
-                    android:textColor="#CC222222"
-                    android:textColorHint="#4D222222"
-                    android:textSize="13sp" />
+                    android:textColor="@color/main_tv_color"
+                    android:textColorHint="#AFB4B6"
+                    android:textSize="14sp"
+                    app:clear_icon="@mipmap/clear_btn" />
 
                 <FrameLayout
                     android:id="@+id/contact"
@@ -371,6 +347,12 @@
 
                 </FrameLayout>
             </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_marginStart="16dp"
+                android:background="#E3E5E6" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -403,6 +385,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="0.5dp"
+                android:layout_marginStart="16dp"
                 android:layout_marginTop="6dp"
                 android:background="#E3E5E6" />
 
@@ -425,10 +408,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="12dp"
                         android:gravity="center"
-                        android:textStyle="bold"
                         android:text="设置为默认地址"
                         android:textColor="#111314"
-                        android:textSize="14sp" />
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
 
                 </LinearLayout>
@@ -451,9 +434,9 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_below="@id/container"
-        android:layout_marginLeft="22.5dp"
-        android:layout_marginTop="30dp"
-        android:layout_marginRight="22.5dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginRight="16dp"
         android:enabled="false"
         android:minHeight="0dp"
         android:stateListAnimator="@null"
@@ -473,9 +456,9 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_below="@id/save_btn"
-        android:layout_marginLeft="22.5dp"
+        android:layout_marginLeft="16dp"
         android:layout_marginTop="16dp"
-        android:layout_marginRight="22.5dp"
+        android:layout_marginRight="16dp"
         android:stateListAnimator="@null"
         android:text="删除收货地址"
         android:textSize="18sp"

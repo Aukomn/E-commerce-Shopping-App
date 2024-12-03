@@ -11,9 +11,11 @@
         android:orientation="vertical">
 
         <LinearLayout
+            android:id="@+id/ll_ShopView"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
             android:gravity="center_vertical"
+
             android:orientation="horizontal"
             android:paddingLeft="@dimen/dp_12"
             android:paddingRight="@dimen/dp_12">
@@ -54,7 +56,14 @@
                 android:textSize="@dimen/sp_10"
                 android:visibility="gone"
                 tools:visibility="visible" />
-
+            <ImageView
+                android:id="@+id/iv_delivery_type"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/dp_5"
+                android:src="@drawable/ic_order_fast_access"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
             <TextView
                 android:id="@+id/tv_shop_New"
                 android:layout_width="wrap_content"

@@ -1,6 +1,7 @@
 package cn.walmart.app.base.network;
 
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -27,6 +28,7 @@ import cn.walmart.app.coupon.bean.CouponDetailBean;
 import cn.walmart.app.coupon.bean.CouponUseRecordBean;
 import cn.walmart.app.coupon.bean.GetCouponListBean;
 import cn.walmart.app.coupon.bean.GetCouponNumBean;
+import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.coupon.bean.MyCouponDetailBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.coupon.bean.MyCouponListBean;
@@ -34,6 +36,7 @@ import cn.walmart.app.depositcard.bean.DepositCardBillItemBean;
 import cn.walmart.app.depositcard.bean.DepositCardCodeBean;
 import cn.walmart.app.depositcard.bean.DepositCardItemBean;
 import cn.walmart.app.detail.entity.EvaluateTag;
+import cn.walmart.app.detail.entity.GoodsDelivery;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.group.bean.ApplyRefundBean;
@@ -76,6 +79,8 @@ import cn.walmart.app.login.bean.WXLoginResultBean;
 import cn.walmart.app.mall.MallVO;
 import cn.walmart.app.messagecenter.bean.MessageListBean;
 import cn.walmart.app.messagecenter.bean.MessageNotifyBean;
+import cn.walmart.app.messagecenter.model.entity.MsgPage;
+import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
@@ -102,9 +107,11 @@ import cn.walmart.app.order.groupbuy.bean.SearchSelfStationBean;
 import cn.walmart.app.order.map.DeliveryPSListtBean;
 import cn.walmart.app.order.map.DeliverySelectBean;
 import cn.walmart.app.order.map.DeliverySelectListtBean;
+import cn.walmart.app.order.map.LogisticInfoDataBean;
 import cn.walmart.app.order.map.TransportDataBean;
 import cn.walmart.app.order.map.TransportTypeBean;
 import cn.walmart.app.order.myorder.bean.JdReturnTypeBean;
+import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.myorder.bean.OrderListEntity;
 import cn.walmart.app.order.myorder.bean.TipsColorBean;
@@ -115,6 +122,7 @@ import cn.walmart.app.order.o2ohome.model.SubmitOrderBean;
 import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
 import cn.walmart.app.order.platform.bean.CancelReasonResp;
 import cn.walmart.app.order.platform.bean.CancellationBean;
+import cn.walmart.app.order.platform.bean.CouponInfo;
 import cn.walmart.app.order.platform.bean.DeliveryAddressBean;
 import cn.walmart.app.order.platform.bean.ExpressBean;
 import cn.walmart.app.order.platform.bean.ExpressDeliveryInfoBean;
@@ -177,6 +185,7 @@ import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
 import cn.walmart.app.platform.home.bean.StoreModuleDataBean;
+import cn.walmart.app.platform.improveorder.ImproveEntity;
 import cn.walmart.app.platform.membercode.bean.MemberBannerBean;
 import cn.walmart.app.platform.membercode.bean.NeedRealNameBean;
 import cn.walmart.app.platform.membercode.bean.QrCodeBean;
@@ -227,6 +236,7 @@ import cn.walmart.app.platform.usercenter.bean.JiuLongDetailsListBean;
 import cn.walmart.app.platform.usercenter.bean.JiuLongInterestsBean;
 import cn.walmart.app.platform.usercenter.bean.JiuLongSalonBean;
 import cn.walmart.app.platform.usercenter.bean.LookInvoiceData;
+import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
 import cn.walmart.app.platform.usercenter.bean.OrderStatusNumBean;
 import cn.walmart.app.platform.usercenter.bean.PartnerDataBean;
 import cn.walmart.app.platform.usercenter.bean.PartnerHeadListBean;
@@ -235,6 +245,8 @@ import cn.walmart.app.platform.usercenter.bean.PartnersStatusBean;
 import cn.walmart.app.platform.usercenter.bean.PrizeListBean;
 import cn.walmart.app.platform.usercenter.bean.RechargeListBean;
 import cn.walmart.app.platform.usercenter.bean.SetPayPasswordBean;
+import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianBean;
+import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
 import cn.walmart.app.platform.usercenter.bean.VIPCouponBean;
 import cn.walmart.app.platform.usercenter.bean.VipInterestsBean;
@@ -253,6 +265,7 @@ import cn.walmart.app.service.shopdetails.bean.StorePayCouponBean;
 import cn.walmart.app.widget.tabBar.TabEntityBean;
 import io.reactivex.Observable;
 import okhttp3.RequestBody;
+import okhttp3.ResponseBody;
 import retrofit2.http.Body;
 import retrofit2.http.Field;
 import retrofit2.http.FieldMap;
@@ -266,6 +279,7 @@ import retrofit2.http.PartMap;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 import retrofit2.http.QueryMap;
+import retrofit2.http.QueryName;
 import retrofit2.http.Url;
 
 /**
@@ -335,6 +349,7 @@ public interface ApiService2 {
     Observable<ResultCode<ReleasePageBean>> getPageWidget(
             @Query("lang") String lang,
             @Query("type") String type,
+            @Query("cityCode") String cityCode,
             @Query("areaCode") String areaCode,
             @Query("longitude") double longitude,
             @Query("latitude") double latitude,
@@ -1521,6 +1536,12 @@ public interface ApiService2 {
     Observable<ResultCode<OrderListBean.Data>> getOrderDetails(
             @QueryMap Map<String, Object> options);
 
+    //评价
+    @GET("social-web/frontapi/mycommentpublish/comment/add")
+    Observable<ResultCode> getOrderComment(
+            @QueryMap Map<String, Object> options);
+
+
     //多笔自提核销订单查询
     @POST("oms-api/order/so/queryUserPickupOrder")
     Observable<ZiTiOrderListBean> queryUserPickupOrder(
@@ -2036,6 +2057,10 @@ public interface ApiService2 {
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
     Observable<TransportDataBean> transportGetType(@QueryMap Map<String, Object> options);
 
+    //极速达、半日达物流轨迹详情
+    @GET("/oms-api/frontapi/myorderlogistics/order/logistics/get")
+    Observable<LogisticInfoDataBean> ordergetLogisticInfo(@QueryMap Map<String, Object> options);
+
     //物流查询
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
     Observable<DeliveryPSListtBean> deliveryNewSelectList(@QueryMap Map<String, Object> options);
@@ -2430,13 +2455,14 @@ public interface ApiService2 {
     //开票申请
     @POST("ouser-web/nuoNuo/requestBillingNew")
     Observable<LoginResult> requestBillingNew(@Body Map<String, Object> options);
+
     //开票申请
     @POST("oms-api/order/invoice/apply")
     Observable<LoginResult> requestBillingApplyNew(@Body Map<String, Object> options);
+
     //再次开票
     @POST("oms-api/order/invoice/reopen")
     Observable<LoginResult> requestInvoiceReopenNew(@Body Map<String, Object> options);
-
 
 
     //查看发票
@@ -2539,6 +2565,18 @@ public interface ApiService2 {
     //门店信息
     @GET("ouser-web/frontapi/store/home/info/get")
     Observable<ShopMessageDataBean> getShopMessageData(@Query("storeId") String storeId);
+
+    //商品标签
+    @POST("social-web/frontapi/mycommentpublish/comment/evaluateTags")
+    Observable<ShopBiaoQianBean> getShopevaluateTags(@Body Map<String, Object> options);
+
+    //商品标签
+    @POST("social-web/frontapi/mycommentpublish/comment/add")
+    Observable<ResultCode> getcommentadd(@Body Map<String, Object> options);
+
+    //获取物流和店铺标签-字典
+    @POST("social-web/public/config/listMultiCode")
+    Observable<ResultCode> getShoplistMultiCode(@Body Map<String, Object> options);
 
     //京东取消ouser-web/frontapi/store/home/info/get订单/申请售后原因列表
     @POST("oms-api/jd/order/getApplyReason")
@@ -2658,14 +2696,14 @@ public interface ApiService2 {
      * 获取评论
      */
     @GET("/social-web/frontapi/productcommentlist/product/comment/list")
-    Observable<BaseReq<List<ReviewsData>>> getCommonList(
+    Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(
             @QueryMap Map<String, Object> params);
 
     /**
      * 获取标签
      */
     @GET("/social-web/frontapi/productcommentlist/product/comment/evaluateTag/statistics")
-    Observable<BaseReq<List<EvaluateTag>>> getStatistics(
+    Observable<BaseReq<ArrayList<EvaluateTag>>> getStatistics(
             @QueryMap Map<String, Object> params
     );
 
@@ -2692,7 +2730,7 @@ public interface ApiService2 {
      * 获取购物车商品
      */
     @GET("/frontier-trade-web/frontapi/cart/product/count/get")
-    Observable<BaseReq<Map<String,Integer>>> getCartDetail(
+    Observable<BaseReq<Map<String, Integer>>> getCartDetail(
             @Query("businessType") int businessType,
             @Query("activityPlatform") int activityPlatform,
             @Query("positioner") String positioner,
@@ -2705,12 +2743,35 @@ public interface ApiService2 {
     @GET("search/frontapi/search/filterCriteria")
     Observable<BaseReq<FilterEntity>> getFilterList();
 
+    /**
+     * 查询促销凑单信息
+     */
+    @GET("/frontier-trade-web/frontapi/landing/hermes/subtotal/get")
+    Observable<BaseReq<String>> getImprovePromotionInfo(@QueryMap Map<String, Object> params);
+
+    /**
+     * 查询运费凑单信息
+     */
+    @GET("/frontier-trade-web/frontapi/landing/freight/subtotal/get")
+    Observable<BaseReq<String>> getImproveDeliverInfo(@QueryMap Map<String, Object> params);
 
     /**
      * 搜索商品
      */
     @GET("/search/frontapi/search/list")
     Observable<BaseReq<SearchEntity>> search(@QueryMap Map<String, Object> params);
+
+    @GET("/search/frontapi/search/list")
+    Observable<ResultCode<SearchEntity>> reviewSearch(
+            @Query("pageNum") int pageNum,
+            @Query("pageSize") int pageSize,
+            @Query("longitude") double longitude,
+            @Query("latitude") double latitude,
+            @Query("areaCode") String areaCode,
+            @Query("historyType") int historyType,
+            @Query("preview") int preview,
+            @Query("searchRequestType") int searchRequestType,
+            @Query("positioner") String positioner);
 
     @GET("ouser-web/admin/getEncryption")
     Observable<EncryptionBean> getEncryption();
@@ -2735,6 +2796,18 @@ public interface ApiService2 {
             @Query("itemsPerPage") int itemsPerPage
     );
 
+    /**
+     * 获取首页橱窗商品数据
+     */
+    @GET("cms-web/frontapi/common/module/product/get")
+    Observable<ResultCode<GoodModuleDataBean>> getProductDisplayWindow(
+            @Query("moduleId") long moduleId,
+            @Query("positioner") String positioner,
+            @Query("groupKeys") String groupKeys,
+            @Query("currentPage") int currentPage,
+            @Query("itemsPerPage") int itemsPerPage
+    );
+
     @GET("cms-web/frontapi/common/module/product/get")
     Observable<ResultCode<GoodModuleDataBean>> getProductHome(
             @Query("moduleId") String moduleId,
@@ -2751,6 +2824,16 @@ public interface ApiService2 {
     @POST("frontier-trade-web/frontapi/checkout/initorder/post")
     Observable<HttpResponse<String>> initordernew(
             @Body Map<String, String> options
+    );
+
+    /**
+     * 省钱卡
+     * @param options
+     * @return
+     */
+    @POST("frontier-trade-web/frontapi/checkout/initorder/post")
+    Observable<HttpResponse<String>> initorderMoneyCard(
+            @Body Map<String, Object> options
     );
 
     @POST("frontier-trade-web/frontapi/checkout/initorder/post")
@@ -2825,6 +2908,11 @@ public interface ApiService2 {
     @POST("/api/fileUpload/putStringWithForm.do")
     Observable<ResultCode<GetUrlPicBean>> updatePersonAvatar(@Body Map<String, Object> map);
 
+
+    @Multipart
+    @POST("api/fileUpload/putStringWithForm.do")
+    Observable<ResultCode<GetUrlPicBean>> updatePersonAvatar1(@PartMap Map<String, String> map);
+
     /**
      * 获取预计送达时间
      *
@@ -2835,6 +2923,9 @@ public interface ApiService2 {
     @GET("/ouser-web/frontapi/coverage/getDeliveryTime")
     Observable<ResultCode<GetDeliveryTimeBean>> getDeliveryTime(@Query("positioner") String positioner, @Query("storeId") String storeId);
 
+    @GET("/ouser-web/frontapi/coverage/getDeliveryTime")
+    Observable<BaseReq<GoodsDelivery>> getDeliveryTimeNew(@Query("positioner") String positioner, @Query("storeId") String storeId);
+
     //选择配送时间
     @POST("/frontier-trade-web/frontapi/checkout/user/delivery/update")
     Observable<HttpResponse<WalmartCheckoutBean>> deliveryUpdate(@Body Map<String, Object> options);
@@ -2843,9 +2934,45 @@ public interface ApiService2 {
     @POST("/frontier-trade-web/frontapi/checkout/user/specifylocation/update")
     Observable<HttpResponse<WalmartCheckoutBean>> specifylocationUpdate(@Body Map<String, Object> options);
 
+    //修改备注
+    @POST("/frontier-trade-web/frontapi/checkout/user/remark/update")
+    Observable<HttpResponse<WalmartCheckoutBean>> remarkUpdate(@Body Map<String, Object> options);
+
     //删除收货地址
     @POST("/crm-web/frontapi/myaddress/address/delete")
-    Observable<AddAddressFromBean> addressDelete(@Body Map<String, Object> options);
+    Observable<AddAddressFromBean> addressDelete(@Body Map<String, Object> options);    //删除收货地址
+
+    /**
+     * 根据当前登录用户校验验证码-注销时可用
+     *
+     * @param options scene
+     * @return
+     */
+    @POST("/ouser-web/frontapi/captchas/mobile/login/add")
+    Observable<ResultCode> unnulCode(@Body Map<String, Object> options);
+
+    /**
+     * 根据当前登录用户校验验证码-注销时可用
+     *
+     * @param options scene captchas
+     * @return
+     */
+    @Headers({"Content-Type:application/json;charset=UTF-8", "Accept:application/json"})
+
+    @POST("/ouser-web/frontapi/verifi/mobile/login/get")
+    Observable<BaseReq> unnulVerifiCode(@Body Map<String, Object> options);
+
+    /**
+     * 注销申请接口
+     */
+    @GET("/ouser-web/frontapi/logoff/add")
+    Observable<BaseReq> logOffAdd();
+
+    /**
+     * 会员注销接口
+     */
+    @GET("/ouser-web/frontapi/logoff/update")
+    Observable<BaseReq> logOffUpdate(  @Query("logoffReason") String logoffReason);
 
     /**
      * 获取首页广告弹窗列表
@@ -2855,8 +2982,7 @@ public interface ApiService2 {
             @Query("pageNo") int pageNo,
             @Query("pageSize") int pageSize,
             @Query("space") int space,
-            @Query("deliveryTypes") String deliveryTypes,
-            @Query("storeIds") String storeIds,
+            @Query("positioner") String positioner,
             @Query("companyId") String companyId
 
     );
@@ -2865,11 +2991,78 @@ public interface ApiService2 {
     @GET("ouser-web/frontapi/common/entryTerms/get")
     Observable<ResultCode<ShuiFeiContent>> getEntryTermNew(@Query("entryType") String entryType);
 
+    //省钱卡
+    @GET("/crm-web/frontapi/myequitycardcenter/card/list")
+    Observable<ResultCode<MoneySaveCardBean>> getMoneySaveCardList(@Query("positioner") String positioner);
+
     //缺货提醒
     @POST("frontier-trade-web/frontapi/checkout/user/leakGood/update")
     Observable<HttpResponse<WalmartCheckoutBean>> leakGoodUpdate(@Body Map<String, Object> options);
 
-    @GET("/hermes-web/frontapi/mycoupon/list")
-    Observable<ResultCode<List<MyCouponItemBean>>> getMycouponList(@Query("page") int page, @Query("limit") int limit, @Query("couponScope") String couponScope);
+    @GET("hermes-web/frontapi/mycoupon/list")
+    Observable<MyCouponItemBean> getMycouponList(@Query("page") int page, @Query("limit") int limit, @Query("couponScope") String couponScope);
+
+    @GET("hermes-web/frontapi/mycoupon/get")
+    Observable<MyCouponDetail2Bean> getMyCouponDetail(@Query("hermesId") String hermesId, @Query("couponId") String couponId);
+
+    /**
+     * 获取消息未读接口
+     */
+    @GET("/social-web/frontapi/mynewscenter/msg/summary/get")
+    Observable<BaseReq<List<UnreadMsg>>> getUnreadMsgList(@QueryName int status, @QueryName int reType);
+
+    /**
+     * 获取消息未读总数量
+     */
+    @GET("/social-web/frontapi/mynewscenter/msg/summary/get?status=0&reType=0")
+    Observable<BaseReq<UnreadMsg>> getUnreadMsg();
+
+    /**
+     * 获取消息列表
+     */
+    @GET("/social-web/frontapi/mynewscenter/msg/info/list")
+    Observable<BaseReq<MsgPage>> getMsgPage(@QueryName int pageNo, @QueryName int pageSize,
+                                            @QueryName int messageType, @QueryName boolean isUpdate);
+
+    /**
+     * 全部消息已读-清除未读消息
+     */
+    @GET("/social-web/frontapi/mynewscenter/msg/status/update")
+    Observable<BaseReq<Object>> clearAllMsg();
+
+    //申请售后
+    @POST("/oms-api/frontapi/myreverseordercenter/order/return/add")
+    Observable<ResponseBody> postMyreverseordercenter(@Body MyreverseordercenterRequest request);
+
+    //订单详情
+    @GET("/oms-api/frontapi/myorderdetail/order/info/get")
+    Observable<ResponseBody> getmyorderdetailOrderCode(@Query("orderCode") String orderCode, @Query("flag") String flag);
+
+    //售后详情
+    @GET("/oms-api/frontapi/myreverseorderdetail/order/return/get")
+    Observable<ResponseBody> getMyorderdetailreturnid(@Query("id") String id);
+
+    //选择优惠券
+    @POST("/frontier-trade-web/frontapi/checkout/user/coupon/update")
+    Observable<HttpResponse<WalmartCheckoutBean>> couponUpdate(@Body Map<String, Object> options);
+
+    //取消售后申请
+    @GET("/oms-api/frontapi/myreverseorderdetail/return/cancel/update")
+    Observable<ResponseBody> getMyorderdetailreturncancel(@Query("id") String id);
+
+    @GET("/social-web/frontapi/social/vl/device/bundleAlias?appType=1")
+    Observable<BaseReq<String>> bindPushId(@Query("deviceNo") String cid);
+
+    //获取首页优惠券列表
+    @POST("/cms-web/frontapi/common/module/coupon/get")
+    Observable<ResultCode<CouponInfo>> getCoupons(@Body Map<String, Object> options);
+
+       //门店详情
+    @GET("/ouser-web/frontapi/store/home/info/get")
+    Observable<ResponseBody> storeInfo(@Query("storeId") String storeId);
+
+    //售后单列表
+    @GET("/oms-api/frontapi/myreverseordercenter/query/list")
+    Observable<ResponseBody> myreverseordercenterquerylist(@Query("page") String page,@Query("limit") String limit);
 
 }

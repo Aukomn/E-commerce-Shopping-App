@@ -11,6 +11,7 @@ import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.helipay.sdk.minipay.api.MNApi;
 import com.helipay.zsppay_lib.ZSPPayApi;
+import com.igexin.sdk.PushManager;
 import com.sobot.chat.SobotApi;
 import com.sobot.chat.SobotUIConfig;
 import com.sobot.chat.ZCSobotApi;
@@ -18,8 +19,8 @@ import com.sobot.chat.api.apiUtils.SobotBaseUrl;
 import com.sobot.chat.api.enumtype.SobotChatAvatarDisplayMode;
 import com.sobot.chat.api.enumtype.SobotChatTitleDisplayMode;
 
-import cn.jiguang.api.utils.JCollectionAuth;
-import cn.jpush.android.api.JPushInterface;
+//import cn.jiguang.api.utils.JCollectionAuth;
+//import cn.jpush.android.api.JPushInterface;
 import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
@@ -52,7 +53,7 @@ public class PrivacyEmptyFragment extends BaseFragment {
         super.onViewCreated(view, savedInstanceState);
 
         PrivacyViewModel viewModel = new ViewModelProvider(this).get(PrivacyViewModel.class);
-        viewModel.termsLiveData.observe(this, entryTerms -> {
+        viewModel.termsLiveData.observe(getViewLifecycleOwner(), entryTerms -> {
             if (!LauncherFragment.isNeedShow(getContext(),entryTerms)) {
                 //TODO
                 initThirdPartySDK();
@@ -80,10 +81,12 @@ public class PrivacyEmptyFragment extends BaseFragment {
 
     //同意隐私后，再初始化第三方sdk
     public void initThirdPartySDK() {
-        JCollectionAuth.setAuth(App.getInstance(), true);
-        JCollectionAuth.enableAutoWakeup(App.getInstance(), false);
-        JPushInterface.init(App.getInstance());
-        JPushInterface.setDebugMode(BuildConfig.DEBUG);
+//        JCollectionAuth.setAuth(App.getInstance(), true);
+//        JCollectionAuth.enableAutoWakeup(App.getInstance(), false);
+//        JPushInterface.init(App.getInstance());
+//        JPushInterface.setDebugMode(BuildConfig.DEBUG);
+        PushManager.getInstance().preInit(App.getInstance());
+        PushManager.getInstance().initialize(App.getInstance());
         /**
          * OneLogin 初始化
          */

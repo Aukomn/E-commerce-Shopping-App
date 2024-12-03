@@ -74,6 +74,7 @@
     <color name="color_cccccc">#cccccc</color>
     <color name="color_f0f0f0">#f0f0f0</color>
     <color name="color_f2f2f2">#f2f2f2</color>
+    <color name="color_b3b3b3">#b3b3b3</color>
     <color name="color_99f2f2f2">#99f2f2f2</color>
     <color name="color_00ad82">#00ad82</color>
     <color name="color_22b38c">#22b38c</color>
@@ -89,6 +90,7 @@
     <color name="black">#000000</color>
     <color name="white">#ffffff</color>
     <color name="color_ff40500">#f40500</color>
+    <color name="color_683300">#683300</color>
     <color name="red">#ff0000</color>
     <color name="orange">#ffa500</color>
     <color name="yellow">#ffff00</color>
@@ -211,6 +213,8 @@
     <color name="color_7ff16e0d">#7FF16E0D</color>
     <color name="color_6a00b4">#6A00B4</color>
     <color name="color_7f6a00b4">#7F6A00B4</color>
+    <color name="color_15191d">#15191D</color>
+    <color name="color_e6f3fe">#e6f3fe</color>
 
 
     <!-- 主题色 默认绿色 -->

@@ -1,20 +1,28 @@
 package cn.walmart.app.utils;
 
+import android.content.Intent;
 import android.text.TextUtils;
 
+import org.greenrobot.eventbus.EventBus;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.category.CategoryFragment;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.detail.GoodsDetailActivity;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
+import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.fragment.LoginBaseActivity;
+import cn.walmart.app.login.fragment.LoginFragment;
+import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.home.bean.ActivityLinkBean;
 import cn.walmart.app.platform.search.fragment.SearchAllFragment;
 import timber.log.Timber;
 
 public class LinkJumpHelper {
+
 
     private BaseFragment mFragment;
 
@@ -51,7 +59,7 @@ public class LinkJumpHelper {
                         String goodsId = jCommondity.getString("mpId");
                         if (!TextUtils.isEmpty(goodsId)) {
 //                            mFragment.start(GoodsDetailFragment.newInstance(goodsId));
-                            GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(goodsId));
+                            GoodsDetailFragment.startFragment(mFragment, goodsId);
                         }
                     }
                 }
@@ -63,19 +71,70 @@ public class LinkJumpHelper {
                 }
                 mFragment.start(SearchAllFragment.newInstance(keyword));
             } else if (ActivityLinkBean.LINK_TYPE_ONSITE.equals(linkParam.getType())) {
-                switch (linkParam.getPageType()) {
-                    case ActivityLinkBean.LINK_PAGETYPE_PRIZE:
-                        //跳转抽奖页面
+                String pageName = linkParam.getData();
+                if (TextUtils.isEmpty(pageName)) {
+                    return;
+                }
+                switch (pageName) {
+                    case ActivityLinkBean.PAGE_TYPE_HOME:
+                        //首页
                         break;
+                    case ActivityLinkBean.PAGE_TYPE_MINE:
+                        //个人中心
+                        mFragment.popTo(MainFragment.class, false);
+                        EventBus.getDefault().post(new TabBarEvent()
+                                .setPageType(TabBarEvent.PAGE_HOME)
+                                .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                                .setIndex(MainFragment.TAB_INDEX_MINE));
+                        break;
+                    case ActivityLinkBean.PAGE_TYPE_CART:
+                        //购物车
+                        AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
+                            mFragment.start(CartContainerFragment.newInstance());
+                        });
+                        break;
+                    case ActivityLinkBean.PAGE_TYPE_CATEGORY:
+                        //分类
+                        mFragment.start(CategoryFragment.newInstance(true));
+                        break;
+                    case ActivityLinkBean.PAGE_TYPE_NOTIFY:
+                        //消息
+                        break;
+                    case ActivityLinkBean.PAGE_TYPE_LOGIN:
+                        //登录
+                        Intent intent = LoginBaseActivity.getIntentWithFragment(mFragment.getContext(), LoginFragment.class);
+                        mFragment.getContext().startActivity(intent);
+                        break;
+//                    case ActivityLinkBean.PAGE_TYPE_COUPON:
+//                        AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
+//                            mFragment.start(new GetCouponFragment());
+//                        });
+//                        break;
                     default:
                         break;
                 }
             } else if (ActivityLinkBean.LINK_TYPE_CATEGORY.equals(linkParam.getType())) {
                 //跳转分类页面
                 mFragment.start(CategoryFragment.newInstance(true));
-
             } else if (ActivityLinkBean.LINK_TYPE_CMSPAGE.equals(linkParam.getType())) {
-                mFragment.start(CmsFormatFragment.newInstance("2302070000563067"));
+                JSONArray refJarry = linkJsonObj.getJSONArray("ref");
+                if (refJarry != null && refJarry.length() > 0) {
+                    JSONObject refobj = refJarry.getJSONObject(0);
+                    if (refobj != null && refobj.has("pageRefList")) {
+                        JSONArray jPageRefList = refobj.getJSONArray ("pageRefList");
+                        if (jPageRefList != null && jPageRefList.length() > 0) {
+                            JSONObject pageRef = jPageRefList.getJSONObject(0);
+                            if(pageRef!=null&&pageRef.has("pageId")){
+                                String pageId =pageRef.getString("pageId");
+                                if (!TextUtils.isEmpty(pageId)) {
+                                    mFragment.start(CmsFormatFragment.newInstance(pageId, false));
+                                }
+                            }
+
+                        }
+
+                    }
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();

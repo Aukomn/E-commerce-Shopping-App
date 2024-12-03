@@ -84,11 +84,13 @@
         android:orientation="vertical"
         app:srlReboundDuration="600">
 
-        <LinearLayout
+        <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/white"
             android:orientation="vertical">
+
+            <include layout="@layout/include_list_no_data" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"
@@ -99,7 +101,13 @@
                 tools:itemCount="1"
                 tools:listitem="@layout/item_category_product" />
 
-        </LinearLayout>
+
+            <cn.walmart.app.platform.search.widget.FilterView
+                android:id="@+id/filterView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </RelativeLayout>
 
     </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 

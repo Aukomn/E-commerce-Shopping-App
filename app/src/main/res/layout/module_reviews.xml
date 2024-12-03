@@ -39,6 +39,19 @@
             app:layout_constraintBaseline_toBaselineOf="@id/tv_reviews_title"
             app:layout_constraintStart_toEndOf="@id/tv_reviews_title" />
 
+        <TextView
+            android:id="@+id/tv_reviews_all_tips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:text="全部"
+            android:textColor="#888E91"
+            android:textSize="13sp"
+            app:drawableEndCompat="@drawable/ic_goods_detail_arrow_gray_12"
+            app:layout_constraintBottom_toBottomOf="@id/tv_reviews_title"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tv_reviews_title" />
+
         <LinearLayout
             android:id="@+id/ll_reviews_layout"
             android:layout_width="0dp"

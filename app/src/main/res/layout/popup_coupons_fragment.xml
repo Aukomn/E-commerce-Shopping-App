@@ -6,6 +6,45 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
+    <View
+        android:background="#E3E5E6"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+
+    <RelativeLayout
+        android:id="@+id/rl_user_coupon"
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/tv_select_coupon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:text="请使用优惠券"
+            android:textColor="#ff111314"
+            android:textSize="14sp"
+            />
+
+        <TextView
+            android:id="@+id/tv_use_best"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:background="@drawable/bg_ed220b_round"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="3dp"
+            android:text="已使用最佳优惠组合"
+            android:layout_marginRight="12dp"
+            android:textColor="#FFC9C3"
+            android:textSize="12sp"
+            />
+
+    </RelativeLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_container"
         android:layout_width="match_parent"
@@ -21,12 +60,12 @@
     <TextView
         android:id="@+id/tv_confirm"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="@dimen/dp_22"
+        android:layout_height="48dp"
+        android:layout_marginLeft="@dimen/dp_16"
         android:layout_marginTop="@dimen/dp_8"
-        android:layout_marginRight="@dimen/dp_22"
+        android:layout_marginRight="@dimen/dp_16"
         android:layout_marginBottom="@dimen/dp_8"
-        android:background="@drawable/bg_ff4050_r20"
+        android:background="@drawable/bg_0787f3_r34"
         android:gravity="center"
         android:paddingTop="@dimen/dp_10"
         android:paddingBottom="@dimen/dp_10"

@@ -9,6 +9,8 @@ public class OrderListEntity implements Serializable {
     public Integer isLeaf;
     public Integer orderType;
     public String orderSourceCode;
+    public String expectArrivalEndTime;
+
     public Integer orderStatus;
     public String orderStatusStr;
     public String orderCreateTimeStr;
@@ -18,6 +20,8 @@ public class OrderListEntity implements Serializable {
     public String storeName;
     public Double paymentAmount;
     public OperationsDTO operations;
+    public HeaderVODTO headerVO;
+
     public Double remainPaymentAmount;
     public Object presell;
     public Object vCardType;
@@ -32,6 +36,16 @@ public class OrderListEntity implements Serializable {
     public Integer pmUsedPoints;
     public Object delayReceiveDays;
     public Object soVerificationCodeList;
+    public String countDownEndTimeStr;
+    public boolean isSelectMore;
+
+    public boolean isSelectMore() {
+        return isSelectMore;
+    }
+
+    public void setSelectMore(boolean selectMore) {
+        isSelectMore = selectMore;
+    }
 
     public int getItemsTotalCount() {
         if (itemsTotalCount == null) {
@@ -39,8 +53,23 @@ public class OrderListEntity implements Serializable {
         }
         return (int) itemsTotalCount.longValue();
     }
+    public static class HeaderVODTO {
+        public String orderCode;
+        public int orderStatus;
+        public int orderSource;
+        public String orderStatusStr;
+        public String statusDescribe;
+        public double currentPaymentAmount;
+        public int orderType;
+        public Object delivery;
+        public String countDownEndTimeStr;
+        public int countDownType;
+        public Object presell;
+        public Object orderSourceCode;
+        public int orderPaymentType;
 
-    public static class OperationsDTO {
+    }
+        public static class OperationsDTO {
         public OperationDTO canPay;
         public OperationDTO canPayRemaining;
         public OperationDTO canPayBooking;
@@ -79,6 +108,8 @@ public class OrderListEntity implements Serializable {
         public Integer orderStatus;
         public String orderStatusStr;
         public Object orderCommunityGroupon;
+        public String extField1;
+        public String extField2;
 
     }
 

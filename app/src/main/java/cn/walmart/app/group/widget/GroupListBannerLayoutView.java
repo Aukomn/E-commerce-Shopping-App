@@ -21,7 +21,7 @@ import com.youth.banner.listener.OnBannerListener;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
 import cn.walmart.app.utils.ToastUtil;
@@ -70,7 +70,7 @@ public class GroupListBannerLayoutView extends LinearLayout {
             @Override
             public void OnBannerClick(GroupGoodsListBean.ProductSubInfoVOSBean data, int position) {
 //                mFragment.start(GoodsDetailFragment.newInstance(data.getProductId()));
-                GoodsDetailActivity.startActivity(getContext(),String.valueOf(data.getProductId()));
+                GoodsDetailFragment.startFragment(mFragment,String.valueOf(data.getProductId()));
             }
         });
 

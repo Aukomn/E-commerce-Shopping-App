@@ -140,8 +140,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 }
                 for (int j = 0;j<jsonArray.size();j++) {
                     ListBean bean = JSON.parseObject(jsonArray.get(j).toString(), ListBean.class);
-                    //暂时放开不判断 bean.getOpen()
-                    if (bean != null && bean.getImg()!= null  && !bean.getImg().isEmpty()){
+                    if (bean != null && bean.getImg()!= null  && !bean.getImg().isEmpty() && bean.getOpen()){
                         MainNavAdapterBean b = new MainNavAdapterBean();
                         b.setName(bean.getName());
                         b.setIcon(bean.getImg());
@@ -177,7 +176,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                         rvBig.setLayoutManager(new GridLayoutManager(mContext,row,RecyclerView.HORIZONTAL,false));
                         bigAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav3);
 
-                        int c = (bigList.size()-1) / row +1;
+                        int c = (bigList.size()-1) / row +1;//列数
                         int start = -1;
                         // 进行转换并输出
                         ArrayList<List<MainNavAdapterBean>> bigListMap = new ArrayList();
@@ -197,9 +196,12 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                                 List<MainNavAdapterBean> rowList = bigListMap.get(m);
                                 int index = cl;
                                 if (cl > rowList.size()){
-                                    index = rowList.size();
+                                    index = rowList.size()-1;
                                 }
-                                bigList.add(rowList.get(index));
+                                if(rowList.size() > index){
+                                    bigList.add(rowList.get(index));
+                                }
+
                             }
                         }
                     }else{//均分

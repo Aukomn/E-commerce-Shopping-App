@@ -19,10 +19,13 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmenyIndivBinding;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.about.view.Switch;
 import cn.walmart.app.platform.about.viewmodel.IndividualViewModel;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.Constants;
+
 
 public class IndivFragment extends BaseFragment {
     private static final String KEY_CUSTOMIZE_SWITCH = "customizeSwitch";
@@ -36,7 +39,7 @@ public class IndivFragment extends BaseFragment {
 
     @Override
     protected int getLayoutId() {
-        Objects.requireNonNull(getActivity())
+        requireActivity()
                 .getWindow()
                 .setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
         return R.layout.fragmeny_indiv;
@@ -48,12 +51,17 @@ public class IndivFragment extends BaseFragment {
 
         mBinding = FragmenyIndivBinding.bind(view);
 
-        final boolean open = CacheUtil.loadPrefsBoolean(requireContext(), KEY_CUSTOMIZE_SWITCH, false);
-        if (open) {
-            mBinding.switchIndiv.open();
-        } else {
-            mBinding.switchIndiv.close();
-        }
+
+//        boolean open = false;
+//        if (AccountHelper.getInstance().isLogin()) {
+//            open = "1".equals(AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getExtField1());
+//        }
+//
+//        if (open) {
+//            mBinding.switchIndiv.open();
+//        } else {
+//            mBinding.switchIndiv.close();
+//        }
     }
 
     @Override
@@ -61,7 +69,22 @@ public class IndivFragment extends BaseFragment {
         super.onActivityCreated(savedInstanceState);
         mViewModel = new ViewModelProvider(this).get(IndividualViewModel.class);
 
-        mViewModel.updateLiveData.observe(this, s -> {
+        final boolean isFirst = CacheUtil.loadPrefsBoolean(requireContext(), Constants.INDIVIDUATION_SWITCH, false);
+        if (!isFirst) {
+            mViewModel.updateCustomizeStatus(IndivFragment.this, "1");
+            CacheUtil.savePrefs(App.getInstance(), Constants.INDIVIDUATION_SWITCH, true);
+            CacheUtil.savePrefs(App.getInstance(), KEY_CUSTOMIZE_SWITCH, true);
+            mBinding.switchIndiv.open();
+        } else {
+            final boolean open = CacheUtil.loadPrefsBoolean(requireContext(), KEY_CUSTOMIZE_SWITCH, false);
+            if (open) {
+                mBinding.switchIndiv.open();
+            } else {
+                mBinding.switchIndiv.close();
+            }
+        }
+
+        mViewModel.updateLiveData.observe(getViewLifecycleOwner(), s -> {
             if (s == null) {
                 return;
             }

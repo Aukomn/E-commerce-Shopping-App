@@ -13,6 +13,7 @@ import com.amap.api.services.core.LatLonPoint;
 import com.amap.api.services.core.PoiItem;
 import com.amap.api.services.poisearch.PoiResult;
 import com.amap.api.services.poisearch.PoiSearch;
+
 import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AutoAddressBean;
 import cn.walmart.app.address.model.PoiInfo;
@@ -138,22 +139,22 @@ public class AddressSearchFragment extends BaseFragment implements PoiSearch.OnP
         }
 //        LatLng latLng = LocationManager.getInstance().getHistoryLatLng();
 //        if (latLng != null) {
-            if (StringUtil.isEmpty(mSearchKey)) {
-                mAdapter.setLoadMoreEnable(false);
-                mAdapter.setShouldDisplayEmptyView(false);
-                mPoiInfos = null;
-                mAdapter.notifyDataSetChanged();
-            } else {
-                PoiSearch.Query query = new PoiSearch.Query(mSearchKey, "", ShareInfo.getInstance().getSelectCity());
-                query.setPageNum(mCurPage);
-                query.setPageSize(30);
-                query.setCityLimit(true);
+        if (StringUtil.isEmpty(mSearchKey)) {
+            mAdapter.setLoadMoreEnable(false);
+            mAdapter.setShouldDisplayEmptyView(false);
+            mPoiInfos = null;
+            mAdapter.notifyDataSetChanged();
+        } else {
+            PoiSearch.Query query = new PoiSearch.Query(mSearchKey, "", ShareInfo.getInstance().getSelectCity());
+            query.setPageNum(mCurPage);
+            query.setPageSize(30);
+            query.setCityLimit(true);
 //                query.setLocation(new LatLonPoint(latLng.latitude, latLng.longitude));
-                query.setDistanceSort(true);
-                mPoiSearch = new PoiSearch(mContext, query);
-                mPoiSearch.setOnPoiSearchListener(this);
-                mPoiSearch.searchPOIAsyn();
-            }
+            query.setDistanceSort(true);
+            mPoiSearch = new PoiSearch(mContext, query);
+            mPoiSearch.setOnPoiSearchListener(this);
+            mPoiSearch.searchPOIAsyn();
+        }
 //        } else {
 //            mAdapter.setLoadMoreEnable(false);
 //            mAdapter.setShouldDisplayEmptyView(true);
@@ -256,7 +257,7 @@ public class AddressSearchFragment extends BaseFragment implements PoiSearch.OnP
                 convertView = LayoutInflater.from(getContext()).inflate(R.layout.address_search_item, parent, false);
             }
             AddressSearchItem item = (AddressSearchItem) convertView;
-            item.setPoiInfo(mPoiInfos.get(indexInSection));
+            item.setPoiInfo(mSearchKey, mPoiInfos.get(indexInSection));
 
             return convertView;
         }
@@ -278,10 +279,9 @@ public class AddressSearchFragment extends BaseFragment implements PoiSearch.OnP
             if (mAddressSearchHandler != null) {
                 mAddressSearchHandler.onSelectAddress(info);
             }
-            if(info != null){
+            if (info != null) {
                 ShareInfo shareInfo = ShareInfo.getInstance();
                 AutoAddressBean autoAddressBean = new AutoAddressBean();
-                autoAddressBean = new AutoAddressBean();
                 autoAddressBean.setProvinceCode(info.getProvinceCode());
                 autoAddressBean.setCityCode(info.getAdCode().substring(0, 4) + "00");
                 autoAddressBean.setAdCode(info.getAdCode());

@@ -30,7 +30,7 @@
                 android:layout_height="wrap_content"
 
                 android:layout_marginTop="@dimen/dp_6"
-                android:visibility="gone">
+                android:visibility="visible">
 
                 <TextView
                     android:id="@+id/tv_manjian"
@@ -38,24 +38,27 @@
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginLeft="8dp"
-                    android:layout_marginTop="@dimen/dp_4"
                     android:background="@drawable/shape_3dp_manjian"
+                    android:gravity="center"
                     android:paddingHorizontal="@dimen/dp_4"
                     android:text="满减"
                     android:textColor="#FFED220B"
                     android:textSize="11sp" />
 
                 <TextView
+                    android:id="@+id/tips"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginLeft="6dp"
                     android:layout_toRightOf="@+id/tv_manjian"
+                    android:gravity="center"
                     android:text="每满2件减10元"
                     android:textColor="@color/main_tv_color"
                     android:textSize="13sp" />
 
                 <TextView
+                    android:id="@+id/go_coudan"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentRight="true"
@@ -98,13 +101,13 @@
                     android:layout_marginLeft="@dimen/dp_8"
                     android:layout_marginTop="@dimen/dp_11"
                     android:layout_marginRight="@dimen/dp_12"
-                    android:textStyle="bold"
                     android:layout_toRightOf="@+id/goods_img"
                     android:ellipsize="end"
                     android:maxLines="2"
                     android:text="娇兰 帝皇蜂姿黄金复原蜜 第三代 50ml 25年1月至月到期"
                     android:textColor="@color/main_tv_color"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/change_trans"
@@ -123,11 +126,28 @@
                     android:textColor="@color/main_tv_color"
                     android:textSize="10sp" />
 
+                <TextView
+                    android:id="@+id/max_price"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/change_trans"
+                    android:layout_marginLeft="@dimen/dp_8"
+                    android:layout_toRightOf="@+id/goods_img"
+                    android:background="@drawable/bg_afb4b6_0_5"
+                    android:lines="1"
+                    android:layout_marginTop="@dimen/dp_7"
+                    android:paddingLeft="2dp"
+                    android:layout_marginBottom="2dp"
+                    android:paddingRight="2dp"
+                    android:textColor="#ff888e91"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+
                 <LinearLayout
                     android:id="@+id/pri_lin1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/change_trans"
+                    android:layout_below="@+id/max_price"
                     android:layout_marginLeft="@dimen/dp_8"
                     android:layout_toRightOf="@+id/goods_img"
                     android:orientation="horizontal"
@@ -137,7 +157,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="¥"
-                        android:textColor="#000000"
+                        android:textStyle="bold"  android:textColor="#000000"
                         android:textSize="12sp" />
 
                     <TextView
@@ -145,7 +165,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="@dimen/dp_3"
-
+android:textStyle="bold"
                         android:text="223"
                         android:textColor="#000000"
                         android:textSize="18sp" />

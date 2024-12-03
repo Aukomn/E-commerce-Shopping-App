@@ -78,6 +78,16 @@ public class OrderListBean {
 
     public static class Items {
 
+        private int viewHeight;
+
+        public int getViewHeight() {
+            return viewHeight;
+        }
+
+        public void setViewHeight(int viewHeight) {
+            this.viewHeight = viewHeight;
+        }
+
         private String productId;
         private long merchantId;
         private long mpId;
@@ -147,6 +157,29 @@ public class OrderListBean {
         private int multiple;//是否倍量：0-否，1-是
         private int minPurchaseQty;//起订量
         private int orderSource;
+        private String typePJ;
+        private String contentPJ;
+
+
+
+
+
+
+        public String getContentPJ() {
+            return contentPJ;
+        }
+
+        public void setContentPJ(String contentPJ) {
+            this.contentPJ = contentPJ;
+        }
+
+        public String getTypePJ() {
+            return typePJ;
+        }
+
+        public void setTypePJ(String typePJ) {
+            this.typePJ = typePJ;
+        }
 
         public int getOrderSource() {
             return orderSource;
@@ -1879,6 +1912,51 @@ public class OrderListBean {
         private int returnedGrossWeight;
         private String availableReturnGrossWeight;
         private String packagingFee;
+        private int returnSuccessItemNum;
+        private int returnIngItemNum;
+        private int returnFailItemNum;
+        private int returnOrderNum;
+        private List<String> returnIds;
+
+        public int getReturnSuccessItemNum() {
+            return returnSuccessItemNum;
+        }
+
+        public void setReturnSuccessItemNum(int returnSuccessItemNum) {
+            this.returnSuccessItemNum = returnSuccessItemNum;
+        }
+
+        public int getReturnIngItemNum() {
+            return returnIngItemNum;
+        }
+
+        public void setReturnIngItemNum(int returnIngItemNum) {
+            this.returnIngItemNum = returnIngItemNum;
+        }
+
+        public int getReturnFailItemNum() {
+            return returnFailItemNum;
+        }
+
+        public void setReturnFailItemNum(int returnFailItemNum) {
+            this.returnFailItemNum = returnFailItemNum;
+        }
+
+        public int getReturnOrderNum() {
+            return returnOrderNum;
+        }
+
+        public void setReturnOrderNum(int returnOrderNum) {
+            this.returnOrderNum = returnOrderNum;
+        }
+
+        public List<String> getReturnIds() {
+            return returnIds;
+        }
+
+        public void setReturnIds(List<String> returnIds) {
+            this.returnIds = returnIds;
+        }
 
         public int getType() {
             return type;
@@ -2191,6 +2269,7 @@ public class OrderListBean {
         private String orderCancelDateStr;
 //        private Operations operations;
         public OrderListEntity.OperationsDTO operations;
+        public OrderListEntity.HeaderVODTO headerVO;
 
         private Switches switches;
         private String presell;
@@ -2227,6 +2306,8 @@ public class OrderListBean {
         private String extField3;
         private String extField4;
         private String extField5;
+        private String extField7;
+        private String extField8;
         private String salesmanName;
         private String salesmanId;
         private String mobile;
@@ -3150,6 +3231,22 @@ public class OrderListBean {
 
         public void setExtField5(String extField5) {
             this.extField5 = extField5;
+        }
+
+        public String getExtField7() {
+            return extField7;
+        }
+
+        public void setExtField7(String extField7) {
+            this.extField7 = extField7;
+        }
+
+        public String getExtField8() {
+            return extField8;
+        }
+
+        public void setExtField8(String extField8) {
+            this.extField8 = extField8;
         }
 
         public String getSalesmanName() {

@@ -51,8 +51,8 @@ public class YJGLoadingDialog extends Dialog {
         Glide.with(mContext).asGif().load(R.mipmap.gif_loading).into(imageView);
 
         setContentView(contentView);
-        setCancelable(false);
-        setCanceledOnTouchOutside(false);
+        setCancelable(true);
+        setCanceledOnTouchOutside(true);
 
         Window window = getWindow();
         if (window != null) {

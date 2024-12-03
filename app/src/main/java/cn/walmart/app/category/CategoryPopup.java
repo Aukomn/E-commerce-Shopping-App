@@ -139,19 +139,6 @@ public class CategoryPopup {
                 adapter.notifyItemChanged(i);
             }
             mPosition.set(position);
-
-
-        });
-        binding.btnReset.setOnClickListener(v -> {
-            for (int i = 0; i < adapter.getData().size(); i++) {
-                adapter.getData().get(i).isSelected = false;
-                adapter.notifyItemChanged(i);
-            }
-            callback.callback(null, -1);
-            popupWindow.dismiss();
-        });
-
-        binding.btnDone.setOnClickListener(v -> {
             callback.callback(adapter.getItem(mPosition.get()), mPosition.get());
             popupWindow.dismiss();
         });
@@ -172,6 +159,18 @@ public class CategoryPopup {
 
     public interface PriceSortCallback {
         void callback(int type, float low, float high);
+    }
+
+    public interface ImproveSortCallback {
+        void callback(String name, String fieldType, int sortType);
+    }
+
+    public interface ImprovePriceCallback {
+        void callback(String name, String priceRange);
+    }
+
+    public interface ImproveDeliverCallback {
+        void callback(String name, int deliverCode);
     }
 
     public interface FilterCallback {

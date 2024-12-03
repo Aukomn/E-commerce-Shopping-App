@@ -38,6 +38,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryFragment;
 import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.event.CartEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.MainTabSelectEvent;
 import cn.walmart.app.event.TabBarEvent;
@@ -46,6 +47,7 @@ import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.cart.fragment.CartFragment;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
@@ -155,7 +157,7 @@ public class MainFragment extends BaseFragment {
         //先设置默认导航栏
         mTabLayout.setTabData(getTabEntities(null));
         mTabLayout.setOnTabSelectListener(getTabSelectListener());
-        if (isNetTab){
+        if (isNetTab) {
             //默认深圳北站
             double longitude = 114.0295;
             double latitude = 22.609875;
@@ -174,7 +176,7 @@ public class MainFragment extends BaseFragment {
             }
             RetrofitClient.getInstance()
                     .getNewApiService()
-                    .getPageWidget("zh_CN", "22", areaCode, latitude, longitude, positioner, null, null, null)
+                    .getPageWidget("zh_CN", "22", areaCode, "",latitude, longitude, positioner, null, null, null)
                     .map(new ResultCodeTransformFunction<>())
                     .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
@@ -257,12 +259,13 @@ public class MainFragment extends BaseFragment {
 
     /**
      * 设置底部导航对应fragment
+     *
      * @return
      */
     private Map<Integer, SupportFragment> getFragments() {
         final LinkedHashMap<Integer, SupportFragment> map = new LinkedHashMap<>();
         map.put(TAB_INDEX_HOME, mHomeFragment = new PlatformHomeFragment());
-        map.put(TAB_INDEX_DISCOVER, CategoryFragment.newInstance(false));
+        map.put(TAB_INDEX_DISCOVER, new CategoryFragment());
         map.put(TAB_INDEX_MEMBER_CODE, new MemberCodeFragment());
         map.put(TAB_INDEX_CART, new CartFragment());
         map.put(TAB_INDEX_MINE, new UserCenterFragment());
@@ -271,6 +274,7 @@ public class MainFragment extends BaseFragment {
 
     /**
      * 底部导航栏的监听
+     *
      * @return
      */
     private TabLayout.OnSimpleTabSelectListener getTabSelectListener() {
@@ -280,7 +284,8 @@ public class MainFragment extends BaseFragment {
                 if (position == TAB_INDEX_MEMBER_CODE) {
                     if (AccountHelper.getInstance().isLogin()) {
                         startScanBuy(AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile(),
-                                AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getId());
+                                AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
+                                AccountHelper.getInstance().getToken());
                     } else {
                         ToastUtil.alertCenter(getContext(), "请先登录");
                     }
@@ -313,14 +318,14 @@ public class MainFragment extends BaseFragment {
     /**
      * 开始扫码购
      */
-    private void startScanBuy(String mobile, String giftCardId) {
+    private void startScanBuy(String mobile, String uid, String token) {
         FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_SGO);
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng == null) {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
         engine.getNavigationChannel().setInitialRoute(
-                "/sgo/main?uid=" + giftCardId + "&mobile=" + mobile + "&token=token&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude
+                "/sgo/main?uid=" + uid + "&mobile=" + mobile + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude
         );
         engine.getDartExecutor()
                 .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("main"));
@@ -341,6 +346,7 @@ public class MainFragment extends BaseFragment {
 
     /**
      * 设置底部导航栏数据
+     *
      * @param listTab
      * @return
      */
@@ -377,7 +383,7 @@ public class MainFragment extends BaseFragment {
                 if (i == 0) {
                     bigHomeIcon = tabVO.getSelectedIconPath();
                 }
-                if (i==2/*tabVO.getText().equals("扫码购")*/) {
+                if (i == 2/*tabVO.getText().equals("扫码购")*/) {
                     scangoIcon = tabVO.getSelectedIconPath();
                 }
                 tabEntity.setTitle(tabVO.getText());
@@ -512,7 +518,8 @@ public class MainFragment extends BaseFragment {
             params.put("businessType", 1);
             String positioner = ShareInfo.getInstance().getPositioner();
             if (positioner == null || positioner.isEmpty()) {
-                positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
+                //positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
+                positioner = "";
             }
             params.put("positioner", positioner);
             //params.put("positioner", "2410170000000004-1-0");
@@ -540,14 +547,16 @@ public class MainFragment extends BaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void updateTabBar(CartNumberEvent event) {
+        // 更新购物车数量
+        updateCartCount();
         int count = event.getNum();
-        if (count > -1){
+        /*if (count > 0){
             AccountHelper.getInstance().getShopcart().setCount(count);
             updateTabViewBadge(count);
         }else {
             // 更新购物车数量
             updateCartCount();
-        }
+        }*/
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -568,6 +577,11 @@ public class MainFragment extends BaseFragment {
                 updateTabViewHolder(event.getPosition());
             }
         }
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void goToCart(CartEvent event) {
+        start(CartContainerFragment.newInstance());
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)

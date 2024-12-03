@@ -9,12 +9,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/shape_bg_white_bottom_co_16"
+        android:clickable="true"
         android:orientation="vertical"
         android:paddingLeft="@dimen/dp_16"
         android:paddingTop="@dimen/dp_6"
         android:paddingRight="@dimen/dp_16"
         android:paddingBottom="@dimen/dp_16">
-
 
         <RadioGroup
             android:id="@+id/radioGroup"
@@ -27,7 +27,6 @@
                 android:layout_height="wrap_content"
                 android:background="@color/transparent"
                 android:button="@null"
-                android:checked="true"
                 android:drawableEnd="@drawable/select_price_item_check"
                 android:paddingTop="@dimen/dp_10"
                 android:paddingBottom="@dimen/dp_10"
@@ -87,15 +86,16 @@
                 android:id="@+id/et_low"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
+                android:layout_weight="1"
                 android:background="@drawable/shape_bg_f3f5f6_co_90"
                 android:gravity="center"
-                android:hint="最低价格"
+                android:hint="￥最低价格"
                 android:inputType="number"
                 android:textColor="@color/color_888E91"
                 android:textSize="@dimen/sp_12" />
 
             <ImageView
-                android:layout_width="@dimen/dp_10"
+                android:layout_width="@dimen/dp_20"
                 android:layout_height="wrap_content"
                 android:src="@drawable/ic_subtract" />
 
@@ -103,22 +103,22 @@
                 android:id="@+id/et_high"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
+                android:layout_weight="1"
                 android:background="@drawable/shape_bg_f3f5f6_co_90"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
                 android:gravity="center"
-                android:hint="最高价格"
+                android:hint="￥最高价格"
                 android:inputType="number"
                 android:textColor="@color/color_888E91"
                 android:textSize="@dimen/sp_12" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1" />
 
             <TextView
                 android:id="@+id/btn_done"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
                 android:background="@drawable/shape_bg_0787f3_co_90"
                 android:gravity="center"
                 android:text="@string/done"
@@ -129,6 +129,7 @@
     </LinearLayout>
 
     <View
+        android:id="@+id/gray_cover"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 

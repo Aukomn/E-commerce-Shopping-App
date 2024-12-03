@@ -142,5 +142,16 @@ public class SeaEditText extends AppCompatEditText implements TextWatcher, View.
 
         mHasFocus = hasFocus;
         showClearBtn();
+        if (onFocusChangeListener != null) {
+            onFocusChangeListener.onFocusChange(v, hasFocus);
+        }
     }
+
+    public OnFocusChangeListener onFocusChangeListener;
+
+    public void addOnFocusChangeListener(OnFocusChangeListener onFocusChangeListener) {
+        this.onFocusChangeListener = onFocusChangeListener;
+    }
+
+
 }

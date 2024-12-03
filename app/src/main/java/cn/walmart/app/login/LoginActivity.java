@@ -10,6 +10,7 @@ import android.text.Editable;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
+import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
 import android.view.LayoutInflater;
@@ -21,6 +22,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
 import com.tencent.mm.opensdk.modelmsg.SendAuth;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
@@ -44,18 +47,23 @@ import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ResultCode;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.ActivityLoginBinding;
 import cn.walmart.app.event.AuthEvent;
 import cn.walmart.app.event.LoginSuccessEvent;
+import cn.walmart.app.event.MoneyCardEvent;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
+import cn.walmart.app.launcher.bean.SignEntry;
+import cn.walmart.app.launcher.bean.SignEntryResponse;
 import cn.walmart.app.login.bean.EncryptionBean;
 import cn.walmart.app.login.bean.LoginResult;
 import cn.walmart.app.login.bean.LoginUTBean;
 import cn.walmart.app.login.bean.WXAccessTokenBean;
 import cn.walmart.app.login.bean.WXLoginResultBean;
-import cn.walmart.app.utils.PushUtils;
+import cn.walmart.app.utils.CacheUtil;
+//import cn.walmart.app.utils.PushUtils;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
@@ -66,7 +74,6 @@ import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
 
 public class LoginActivity extends HyperBaseActivity {
-
     private ActivityLoginBinding binding;
 
     private Disposable smsCodeDisposable;
@@ -159,28 +166,42 @@ public class LoginActivity extends HyperBaseActivity {
             return;
         }
         showLoading();
-        Disposable subscribe = (binding.groupRegister.getVisibility() == View.VISIBLE ? bindPhone() : gotoLogin()).subscribe(result -> {
-                    if (result != null && result.getSuccess()) {
-                        if (binding.groupRegister.getVisibility() == View.VISIBLE) {
-                            showToast("绑定成功");
-                        }
-                        PushUtils.setNoticeAndZD(this);
-                        EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
+        Disposable subscribe = (binding.groupRegister.getVisibility() == View.VISIBLE ? bindPhone() : gotoLogin())
+                .flatMap(it -> {
+                    final String json = CacheUtil.loadPrefsString(getApplicationContext(), "entry_protocol", null);
+                    final List<SignEntry> entries = new Gson().fromJson(json, new TypeToken<List<SignEntry>>() {
+                    }.getType());
+                    if (entries != null && it != null && it.getSuccess()) {
+                        return signEntry(entries).flatMap(result -> Observable.just(it));
                     } else {
-                        assert result != null;
-                        if (result.getCode().equals("010019")) {
-                            showToast("验证码输入错误，请重新输入");
-                        } else {
-                            showToast(result.getMessage());
-                        }
+                        return Observable.just(it);
                     }
-                    hideLoading();
-                }, throwable -> {
-                    Timber.e(throwable);
-                    showToast(throwable.getMessage());
-                    hideLoading();
-                }
-        );
+                })
+                .subscribe(result -> {
+                            if (result != null && result.getSuccess()) {
+                                if (binding.groupRegister.getVisibility() == View.VISIBLE) {
+                                    showToast("绑定成功");
+                                }
+                                if (result.getData().getIsNew()){
+                                    EventBus.getDefault().post(new MoneyCardEvent());
+                                }
+//                                PushUtils.setNoticeAndZD(this);
+                                EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
+                            } else {
+                                assert result != null;
+                                if (result.getCode().equals("010019")) {
+                                    showToast("验证码输入错误，请重新输入");
+                                } else {
+                                    showToast(result.getMessage());
+                                }
+                            }
+                            hideLoading();
+                        }, throwable -> {
+                            Timber.e(throwable);
+                            showToast(throwable.getMessage());
+                            hideLoading();
+                        }
+                );
     }
 
     private void fetchSmsCode(View view) {
@@ -235,6 +256,10 @@ public class LoginActivity extends HyperBaseActivity {
     public void onAuthEvent(AuthEvent event) {
         if (authing) {
             authing = false;
+            if (TextUtils.isEmpty(event.getCode())) {
+                showToast("已取消");
+                return;
+            }
             showLoading();
             Disposable subscribe = wxLogin(event.getCode())
                     .subscribe(
@@ -308,8 +333,14 @@ public class LoginActivity extends HyperBaseActivity {
                     );
                     String phoneCode = Objects.requireNonNull(binding.editPhoneSmsCode.getText()).toString();
                     Map<String, Object> options = new HashMap<>();
+                    String positioner = ShareInfo.getInstance().getPositioner();
+                    if (positioner == null){
+                        positioner= "";
+                    }
+                    options.put("positioner",positioner);
                     options.put("mobile", mobile);
                     options.put("captchas", phoneCode);
+                    options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
                     options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
                     return RetrofitClient.getInstance()
                             .getNewApiService()
@@ -339,6 +370,15 @@ public class LoginActivity extends HyperBaseActivity {
                 });
 
 
+    }
+
+    public Observable<SignEntryResponse> signEntry(List<SignEntry> signEntries) {
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .signEntryTerms(signEntries)
+                .compose(this.bindUntilEvent(ActivityEvent.DESTROY))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
     }
 
     private Observable<EncryptionBean> getEncryption() {
@@ -383,6 +423,11 @@ public class LoginActivity extends HyperBaseActivity {
         return getEncryption()
                 .flatMap(it -> {
                     Map<String, Object> options = new HashMap<>();
+                    String positioner = ShareInfo.getInstance().getPositioner();
+                    if (positioner == null){
+                        positioner= "";
+                    }
+                    options.put("positioner",positioner);
                     options.put("captchas", Objects.requireNonNull(binding.editPhoneSmsCode.getText()).toString());
                     options.put("mobile", RSAEncryption.getRSAEncryption(
                             it.getData().getVersion(),
@@ -390,6 +435,7 @@ public class LoginActivity extends HyperBaseActivity {
                             Objects.requireNonNull(binding.editPhoneNumber.getText()).toString()
                     ));
                     options.put("unionLoginId", unionLoginId);
+                    options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
                     options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
                     return RetrofitClient.getInstance()
                             .getNewApiService()

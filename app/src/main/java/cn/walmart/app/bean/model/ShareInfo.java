@@ -4,6 +4,7 @@ import android.text.TextUtils;
 
 import com.amap.api.maps2d.model.LatLng;
 
+import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.address.bean.AutoAddressBean;
 import cn.walmart.app.launcher.bean.ADInfoPhp;
 import cn.walmart.app.location.CurrentAddressInfo;
@@ -95,9 +96,9 @@ public class ShareInfo {
     public boolean shopAdDisplayEnable = true;
 
     private List<CategoryIdBean> categoryIdBeanList;
-
+    /** 店铺配送信息 */
     private List<StoreIdTypeBean> storeIdTypeList;
-
+    /** 店铺和配送拼接 */
     private String positioner;
 
     public void setPositioner(String positioner) {
@@ -115,6 +116,17 @@ public class ShareInfo {
 
     public void setStoreIdTypeList(List<StoreIdTypeBean> storeIdTypeList) {
         this.storeIdTypeList = storeIdTypeList;
+    }
+
+    /** 收货地址列表 */
+    private List<AddressListItem> deliveryAddressList;
+
+    public List<AddressListItem> getDeliveryAddressList() {
+        return deliveryAddressList;
+    }
+
+    public void setDeliveryAddressList(List<AddressListItem> deliveryAddressList) {
+        this.deliveryAddressList = deliveryAddressList;
     }
 
     //当前位置（涉及到传经纬度，优先用收货地址的经纬度，如果没有，选择当前定位经纬度）
@@ -171,7 +183,7 @@ public class ShareInfo {
         if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
             return mAddressInfo.deliveryAddressInfo.provinceCode;
         } else if (mLocationAddressInfo != null) {
-            return mLocationAddressInfo.provinceCode;
+            return mLocationAddressInfo.getProvinceCode();
         }
         return null;
     }
@@ -181,7 +193,7 @@ public class ShareInfo {
         if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
             return mAddressInfo.deliveryAddressInfo.cityCode;
         } else if (mLocationAddressInfo != null) {
-            return mLocationAddressInfo.cityCode;
+            return mLocationAddressInfo.getCityCode();
         }
         return null;
     }
@@ -235,7 +247,7 @@ public class ShareInfo {
 
     public String getDetailsAddress() {
         if (mLocationAddressInfo != null) {
-            return mLocationAddressInfo.mCity + "" + mLocationAddressInfo.areaName + "" + mLocationAddressInfo.address;
+            return mLocationAddressInfo.cityName + "" + mLocationAddressInfo.areaName + "" + mLocationAddressInfo.address;
         }
 
         return "九江市浔阳区";

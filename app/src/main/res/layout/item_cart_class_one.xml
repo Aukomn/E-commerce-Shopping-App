@@ -2,15 +2,17 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cart_root_rl"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <RelativeLayout
         android:id="@+id/bottom_view"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/dp_60"
         android:layout_alignParentBottom="true"
-        android:background="@drawable/shape_16dp_white">
+        android:background="@drawable/shape_16dp_white"
+        android:visibility="gone">
 
         <CheckBox
             android:id="@+id/cb_item_choice"
@@ -65,6 +67,7 @@
             android:layout_height="wrap_content"
             android:layout_alignBaseline="@+id/go_pay"
             android:layout_marginTop="@dimen/dp_8"
+            android:textStyle="bold"
             android:layout_marginRight="@dimen/dp_12"
             android:layout_toLeftOf="@+id/go_pay"
             android:textColor="@color/red"
@@ -112,59 +115,119 @@
             android:layout_alignBaseline="@+id/pay_detail"
             android:layout_marginRight="@dimen/dp_8"
             android:layout_toLeftOf="@+id/pay_detail"
-            android:text="已减¥0"
+            android:text="已减¥0.00"
             android:textColor="@color/main_tv_color"
             android:textSize="11sp"
             android:visibility="visible" />
     </RelativeLayout>
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_above="@+id/bottom_view"
+        android:layout_height="wrap_content"
+        android:fillViewport="true"
+        android:layout_above="@id/bottom_view"
+        android:layout_alignParentTop="true"
         android:layout_marginBottom="1dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:descendantFocusability="blocksDescendants"
+
             android:orientation="vertical">
 
             <cn.walmart.app.widget.recyclerView.NoRecyclerView
                 android:id="@+id/rv_list_one"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
 
+                android:layout_height="wrap_content"
                 android:overScrollMode="never"
                 android:scrollbars="none"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
             <RelativeLayout
+                android:id="@+id/empty_rl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <RelativeLayout
                 android:id="@+id/rl_invalid"
                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
                 android:layout_margin="@dimen/dp_8"
-                android:background="@drawable/shape_bg_white_co_9"
-                android:layout_height="wrap_content">
+                android:background="@drawable/shape_bg_white_co_9">
 
                 <TextView
                     android:id="@+id/tv_invalid"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="13dp"
                     android:layout_marginLeft="@dimen/dp_8"
+                    android:layout_marginTop="13dp"
                     android:layout_marginBottom="@dimen/dp_6"
+                    android:layout_toLeftOf="@id/btn_invalid_delete"
                     android:textColor="#000000"
                     android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/btn_invalid_delete"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginLeft="@dimen/dp_8"
+                    android:layout_marginTop="13dp"
+                    android:layout_marginBottom="@dimen/dp_6"
+                    android:paddingRight="@dimen/dp_10"
+                    android:text="清空"
+                    android:textColor="#0787F3"
+                    android:textSize="12sp" />
 
                 <cn.walmart.app.widget.recyclerView.NoRecyclerView
                     android:id="@+id/rv_list_invalid_product"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:layout_below="@id/tv_invalid"
-
                     android:overScrollMode="never"
                     android:scrollbars="none"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
             </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="2dp"
+                android:visibility="gone"
+                android:layout_marginBottom="10dp"
+                android:id="@+id/ll_cart_no_more"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+
+                    android:layout_gravity="center"
+                    android:src="@mipmap/icon_cart_no_more_left" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="16dp"
+                    android:layout_marginRight="16dp"
+                    android:text="没有更多内容了"
+                    android:textColor="#ffafb4b6"
+                    android:textSize="12sp" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:src="@mipmap/icon_cart_no_more_right" />
+            </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </RelativeLayout>

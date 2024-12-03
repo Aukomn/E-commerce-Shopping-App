@@ -14,15 +14,15 @@
         android:background="@drawable/category_indicator" />
 
     <View
-        android:layout_width="7dp"
+        android:layout_width="4dp"
         android:layout_height="match_parent" />
 
     <ImageView
         android:id="@+id/iv_recommend"
         android:layout_width="@dimen/dp_14"
         android:layout_height="@dimen/dp_14"
-        android:layout_marginLeft="@dimen/dp_6"
         android:layout_marginRight="@dimen/dp_2"
+        android:visibility="gone"
         android:src="@mipmap/ic_recommend" />
 
     <TextView
@@ -30,7 +30,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginRight="@dimen/dp_6"
         android:gravity="center"
         android:textColor="@color/color_323638"
         android:textSize="@dimen/sp_13"

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_global_empty"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="700dp"
+    android:background="@drawable/bg_ffffff_r8"
+    android:gravity="center"
+    android:layout_marginTop="@dimen/dp_8"
+    android:layout_marginBottom="@dimen/dp_8"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/iv_empty_image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/dp_16"
+        android:src="@mipmap/img_empty_not_found" />
+
+    <TextView
+        android:layout_marginTop="@dimen/dp_8"
+        android:id="@+id/tv_regret"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="很抱歉"
+        android:textColor="@color/main_tv_color"
+        android:textSize="@dimen/sp_16"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/tv_empty_description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/dp_4"
+        android:text="没有发现内容呀"
+        android:textColor="#888E91"
+        android:textSize="@dimen/sp_14" />
+
+    <cn.walmart.app.widget.StateButton
+        android:id="@+id/btn_empty_action"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/dp_16"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingStart="@dimen/dp_32"
+        android:paddingTop="@dimen/dp_9"
+        android:paddingEnd="@dimen/dp_32"
+        android:paddingBottom="@dimen/dp_9"
+        android:textSize="@dimen/sp_16"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:normalBackgroundColor="@color/color_ff101b"
+        app:normalStrokeColor="@color/color_ff101b"
+        app:normalStrokeWidth="@dimen/dp_1"
+        app:normalTextColor="@color/color_white"
+        app:radius="999dp"
+        tools:text="切换地址"
+        tools:visibility="visible" />
+
+</LinearLayout>

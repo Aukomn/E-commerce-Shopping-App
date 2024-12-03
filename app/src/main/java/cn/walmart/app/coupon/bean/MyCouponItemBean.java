@@ -1,185 +1,363 @@
 package cn.walmart.app.coupon.bean;
 
+import java.util.List;
+
 public class MyCouponItemBean {
-    private int appCanUse;
-    private int storeCanUse;
-    private int couponScope;
-    private String channelNames;
-    private String couponCode;
-    private int couponId;
-    private int couponType;
-    private String descZh;
-    private String endTime;
-    private String faceValue;
-    private int hermesId;
 
-    public int getCouponScope() {
-        return couponScope;
+
+    private String code;
+    private String message;
+    private List<DataDTO> data;
+    private int total;
+    private int totalPages;
+    private boolean success;
+
+    public String getCode() {
+        return code;
     }
 
-    public void setCouponScope(int couponScope) {
-        this.couponScope = couponScope;
+    public void setCode(String code) {
+        this.code = code;
     }
 
-    private int id;
-    private int isSupportGive;
-    private String platformTypeNames;
-    private int receiveStatus;
-    private int scope;
-    private String startTime;
-    private int subType;
-    private String title;
-    private int useLimit;
-
-    public String getChannelNames() {
-        return channelNames;
+    public String getMessage() {
+        return message;
     }
 
-    public void setChannelNames(String channelNames) {
-        this.channelNames = channelNames;
+    public void setMessage(String message) {
+        this.message = message;
     }
 
-    public String getCouponCode() {
-        return couponCode;
+    public List<DataDTO> getData() {
+        return data;
     }
 
-    public void setCouponCode(String couponCode) {
-        this.couponCode = couponCode;
+    public void setData(List<DataDTO> data) {
+        this.data = data;
     }
 
-    public int getCouponId() {
-        return couponId;
+    public int getTotal() {
+        return total;
     }
 
-    public void setCouponId(int couponId) {
-        this.couponId = couponId;
+    public void setTotal(int total) {
+        this.total = total;
     }
 
-    public int getCouponType() {
-        return couponType;
+    public int getTotalPages() {
+        return totalPages;
     }
 
-    public void setCouponType(int couponType) {
-        this.couponType = couponType;
+    public void setTotalPages(int totalPages) {
+        this.totalPages = totalPages;
     }
 
-    public String getDescZh() {
-        return descZh;
+    public boolean isSuccess() {
+        return success;
     }
 
-    public void setDescZh(String descZh) {
-        this.descZh = descZh;
+    public void setSuccess(boolean success) {
+        this.success = success;
     }
 
-    public String getEndTime() {
-        return endTime;
-    }
+    public static class DataDTO {
+        private String id;
+        private String title;
+        private String descZh;
+        private long hermesId;
+        private String couponId;
+        private int isInterestCard;//是否省钱卡：0否，1是
 
-    public void setEndTime(String endTime) {
-        this.endTime = endTime;
-    }
+        private String interestCardTag;//是否省钱卡标签
+        private int couponScope;
+        private int couponType;
+        private int useLimit;
+        private int subType;
+        private int type;
+        private int faceValue;
+        private String startTime;
+        private String endTime;
+        private String unusableReasons;
+        private String bindTime;
+        private int couponUsageStatus;
+        private List<Integer> batchReceiveMethodList;
+        private int appCanUse;
+        private int storeCanUse;
+        private List<StoreListBean> storeList;
+        private List<DeliveryTypeListBean> deliveryTypeList;
+        private int[] stackingCouponTypeList;
 
-    public String getFaceValue() {
-        return faceValue;
-    }
 
-    public void setFaceValue(String faceValue) {
-        this.faceValue = faceValue;
-    }
 
-    public int getHermesId() {
-        return hermesId;
-    }
+        public String getInterestCardTag() {
+            return interestCardTag;
+        }
 
-    public void setHermesId(int hermesId) {
-        this.hermesId = hermesId;
-    }
+        public void setInterestCardTag(String interestCardTag) {
+            this.interestCardTag = interestCardTag;
+        }
 
-    public int getId() {
-        return id;
-    }
+        public String getId() {
+            return id;
+        }
 
-    public void setId(int id) {
-        this.id = id;
-    }
+        public void setId(String id) {
+            this.id = id;
+        }
 
-    public int getIsSupportGive() {
-        return isSupportGive;
-    }
+        public String getTitle() {
+            return title;
+        }
 
-    public void setIsSupportGive(int isSupportGive) {
-        this.isSupportGive = isSupportGive;
-    }
+        public void setTitle(String title) {
+            this.title = title;
+        }
 
-    public String getPlatformTypeNames() {
-        return platformTypeNames;
-    }
+        public String getDescZh() {
+            return descZh;
+        }
 
-    public void setPlatformTypeNames(String platformTypeNames) {
-        this.platformTypeNames = platformTypeNames;
-    }
+        public void setDescZh(String descZh) {
+            this.descZh = descZh;
+        }
 
-    public int getReceiveStatus() {
-        return receiveStatus;
-    }
+        public long getHermesId() {
+            return hermesId;
+        }
 
-    public void setReceiveStatus(int receiveStatus) {
-        this.receiveStatus = receiveStatus;
-    }
+        public void setHermesId(long hermesId) {
+            this.hermesId = hermesId;
+        }
 
-    public int getScope() {
-        return scope;
-    }
+        public String getCouponId() {
+            return couponId;
+        }
 
-    public void setScope(int scope) {
-        this.scope = scope;
-    }
+        public void setCouponId(String couponId) {
+            this.couponId = couponId;
+        }
 
-    public String getStartTime() {
-        return startTime;
-    }
+        public int getCouponScope() {
+            return couponScope;
+        }
 
-    public void setStartTime(String startTime) {
-        this.startTime = startTime;
-    }
+        public void setCouponScope(int couponScope) {
+            this.couponScope = couponScope;
+        }
 
-    public int getSubType() {
-        return subType;
-    }
+        public int getCouponType() {
+            return couponType;
+        }
 
-    public void setSubType(int subType) {
-        this.subType = subType;
-    }
+        public void setCouponType(int couponType) {
+            this.couponType = couponType;
+        }
 
-    public String getTitle() {
-        return title;
-    }
+        public int getUseLimit() {
+            return useLimit;
+        }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+        public void setUseLimit(int useLimit) {
+            this.useLimit = useLimit;
+        }
 
-    public int getUseLimit() {
-        return useLimit;
-    }
+        public int getSubType() {
+            return subType;
+        }
 
-    public void setUseLimit(int useLimit) {
-        this.useLimit = useLimit;
-    }
+        public void setSubType(int subType) {
+            this.subType = subType;
+        }
 
-    public int getAppCanUse() {
-        return appCanUse;
-    }
+        public int getType() {
+            return type;
+        }
 
-    public void setAppCanUse(int appCanUse) {
-        this.appCanUse = appCanUse;
-    }
+        public void setType(int type) {
+            this.type = type;
+        }
 
-    public int getStoreCanUse() {
-        return storeCanUse;
-    }
+        public int getFaceValue() {
+            return faceValue;
+        }
 
-    public void setStoreCanUse(int storeCanUse) {
-        this.storeCanUse = storeCanUse;
+        public void setFaceValue(int faceValue) {
+            this.faceValue = faceValue;
+        }
+
+        public String getStartTime() {
+            return startTime;
+        }
+
+        public void setStartTime(String startTime) {
+            this.startTime = startTime;
+        }
+
+        public String getEndTime() {
+            return endTime;
+        }
+
+        public void setEndTime(String endTime) {
+            this.endTime = endTime;
+        }
+
+        public String getUnusableReasons() {
+            return unusableReasons;
+        }
+
+        public void setUnusableReasons(String unusableReasons) {
+            this.unusableReasons = unusableReasons;
+        }
+
+        public String getBindTime() {
+            return bindTime;
+        }
+
+        public void setBindTime(String bindTime) {
+            this.bindTime = bindTime;
+        }
+
+        public int getCouponUsageStatus() {
+            return couponUsageStatus;
+        }
+
+        public void setCouponUsageStatus(int couponUsageStatus) {
+            this.couponUsageStatus = couponUsageStatus;
+        }
+
+        public List<Integer> getBatchReceiveMethodList() {
+            return batchReceiveMethodList;
+        }
+
+        public void setBatchReceiveMethodList(List<Integer> batchReceiveMethodList) {
+            this.batchReceiveMethodList = batchReceiveMethodList;
+        }
+
+        public int getAppCanUse() {
+            return appCanUse;
+        }
+
+        public void setAppCanUse(int appCanUse) {
+            this.appCanUse = appCanUse;
+        }
+
+        public int getStoreCanUse() {
+            return storeCanUse;
+        }
+
+        public void setStoreCanUse(int storeCanUse) {
+            this.storeCanUse = storeCanUse;
+        }
+
+        public List<StoreListBean> getStoreList() {
+            return storeList;
+        }
+
+        public void setStoreList(List<StoreListBean> storeList) {
+            this.storeList = storeList;
+        }
+
+        public List<DeliveryTypeListBean> getDeliveryTypeList() {
+            return deliveryTypeList;
+        }
+
+        public void setDeliveryTypeList(List<DeliveryTypeListBean> deliveryTypeList) {
+            this.deliveryTypeList = deliveryTypeList;
+        }
+
+        public int[] getStackingCouponTypeList() {
+            return stackingCouponTypeList;
+        }
+
+        public void setStackingCouponTypeList(int[] stackingCouponTypeList) {
+            this.stackingCouponTypeList = stackingCouponTypeList;
+        }
+
+        public int getIsInterestCard() {
+            return isInterestCard;
+        }
+
+        public void setIsInterestCard(int isInterestCard) {
+            this.isInterestCard = isInterestCard;
+        }
+
+        public static class StoreListBean {
+            private String address;
+            private String name;
+            private String storeNbr;
+
+
+            public String getAddress() {
+                return address;
+            }
+
+            public void setAddress(String address) {
+                this.address = address;
+            }
+
+            public String getName() {
+                return name;
+            }
+
+            public void setName(String name) {
+                this.name = name;
+            }
+
+            public String getStoreNbr() {
+                return storeNbr;
+            }
+
+            public void setStoreNbr(String storeNbr) {
+                this.storeNbr = storeNbr;
+            }
+        }
+
+        public static class DeliveryTypeListBean {
+            private String descZh;
+            private String endTime;
+            private int faceValue;
+            private String hermesId;
+            private String id;
+
+            public String getDescZh() {
+                return descZh;
+            }
+
+            public void setDescZh(String descZh) {
+                this.descZh = descZh;
+            }
+
+            public String getEndTime() {
+                return endTime;
+            }
+
+            public void setEndTime(String endTime) {
+                this.endTime = endTime;
+            }
+
+            public int getFaceValue() {
+                return faceValue;
+            }
+
+            public void setFaceValue(int faceValue) {
+                this.faceValue = faceValue;
+            }
+
+            public String getHermesId() {
+                return hermesId;
+            }
+
+            public void setHermesId(String hermesId) {
+                this.hermesId = hermesId;
+            }
+
+            public String getId() {
+                return id;
+            }
+
+            public void setId(String id) {
+                this.id = id;
+            }
+        }
     }
 }

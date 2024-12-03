@@ -201,6 +201,52 @@
                             android:layout_height="wrap_content"
                             android:layout_marginLeft="12dp"
                             android:gravity="center"
+                            android:text="收票人手机"
+                            android:textColor="#222222"
+                            android:textSize="14dp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="*"
+                            android:textColor="#ED220B"
+                            android:textSize="14dp" />
+                    </LinearLayout>
+                    <EditText
+                        android:id="@+id/et_SPRenphone"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="40dp"
+                        android:paddingRight="18dp"
+                        android:background="@null"
+                        android:ellipsize="end"
+                        android:gravity="right|center_vertical"
+                        android:hint="请填写收票人手机"
+                        android:maxLength="50"
+                        android:maxLines="3"
+                        android:textColor="#222222"
+                        android:textColorHint="#4D222222"
+                        android:textSize="13sp" />
+                </LinearLayout>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginLeft="12dp"
+                    android:layout_marginRight="@dimen/dp_12"
+                    android:background="#F3F5F6"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="12dp"
+                            android:gravity="center"
                             android:text="收票人邮箱"
                             android:textColor="#222222"
                             android:textSize="14dp" />
@@ -378,7 +424,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:enabled="true"
+                android:enabled="false"
                 android:text="确定"
                 android:textSize="18dp"
                 app:normalBackgroundColor="@color/color_0787f3"

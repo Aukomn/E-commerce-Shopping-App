@@ -1,19 +1,24 @@
 package cn.walmart.app.platform.home.fragment;
 
+import static cn.walmart.app.qrcode.fragment.QRCodeScanFragment.TYPE_UNKNOWN;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -24,6 +29,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.appcompat.widget.AppCompatImageView;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -49,8 +55,22 @@ import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.constant.RefreshState;
 import com.scwang.smartrefresh.layout.listener.SimpleMultiPurposeListener;
+import com.sobot.chat.utils.SharedPreferencesUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import butterknife.BindView;
+import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
@@ -63,11 +83,12 @@ import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.event.TabSelectEvent;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
-import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
+import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
 import cn.walmart.app.order.o2ohome.model.MpListBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.ActivityCodeMessageBean;
@@ -82,41 +103,30 @@ import cn.walmart.app.platform.home.bean.TabsBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.popup.CommonPopup;
 import cn.walmart.app.popup.HomeAdPopup;
 import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
 import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.BaseTopSmoothScroller;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.LinkJumpHelper;
+import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PreferenceUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetPopupHelper;
+import cn.walmart.app.widget.AllkindTabsPopuWinsow;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.refresh.HomeRefreshHeader;
-
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
-
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -236,6 +246,12 @@ public class PlatformHomeFragment extends BaseFragment {
     @BindView(R.id.tv_category_name)
     TextView tvCategoryName;
 
+    @BindView(R.id.layout_category_filter)
+    View layoutCategoryFilter;
+
+    @BindView(R.id.iv_tab_arrow)
+    AppCompatImageView ivTabArrow;
+
     QuickPopup mFullScreenPlayerPopup;
 
     CmsHomeAdapter mCmsHomeAdapter;
@@ -280,17 +296,22 @@ public class PlatformHomeFragment extends BaseFragment {
     boolean manualCloseLocationTip = false;
 
     private AddressViewModel mAddressViewModel;
+    private boolean mShouldScroll;
+    private int mToPostion;
+    private List<ThreeColumnsTitle> mAllCateS = new ArrayList<>();
+    private String TAG = "PlatformHomeFragment";
 
+    @SuppressLint("WrongConstant")
     @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
             R.id.ly_message, R.id.ly_message_style_A, R.id.tv_location_open,
             R.id.city_name, R.id.city_name_style_A, R.id.location_view_close,
             R.id.iv_location_icon_style_A, R.id.tvDeliveryTime,
-            R.id.tv_select_location, R.id.tv_open_positioning, R.id.rl_new_user_login})
+            R.id.tv_select_location, R.id.tv_open_positioning, R.id.rl_new_user_login, R.id.iv_tab_arrow})
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_scan:
             case R.id.iv_scan_style_A:
-                ((SupportFragment) getParentFragment()).start(QRCodeScanFragment.newInstance(QRCodeScanFragment.TYPE_UNKNOWN).setBaseFragment(this));
+                ((SupportFragment) getParentFragment()).start(QRCodeScanFragment.newInstance(TYPE_UNKNOWN).setBaseFragment(this));
                 break;
             case R.id.ly_search:
             case R.id.ly_search_style_A:
@@ -308,12 +329,16 @@ public class PlatformHomeFragment extends BaseFragment {
                 mpListBean2.setStoreMpId("2411130000008963");
                 mpListBean2.setNum(1);
                 mpListBeans.add(mpListBean2);*/
-                MpListBean mpListBean3 = new MpListBean();
-                mpListBean3.setStoreMpId("2411130000008590");
-                mpListBean3.setNum(1);
-                mpListBeans.add(mpListBean3);
-                String userAddressId = "2411130000024320";
-                ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(mpListBeans, userAddressId));
+//                MpListBean mpListBean3 = new MpListBean();
+//                mpListBean3.setStoreMpId("2411130000008590");
+//                mpListBean3.setNum(1);
+//                mpListBeans.add(mpListBean3);
+//                String userAddressId = "2411130000024320";
+//                ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(mpListBeans, userAddressId));
+                //跳转到消息中心
+                AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+                    ((SupportFragment) getParentFragment()).start(new MsgCentreFragment());
+                });
                 break;
             /*case R.id.city_name:
             case R.id.city_name_style_A:
@@ -375,6 +400,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     rl_new_location.setVisibility(View.GONE);
                     manualCloseLocationTip = true;
                 }
+                break;
+            case R.id.iv_tab_arrow:
+                showAllKindTabsWindow(mAllCateS);
                 break;
         }
     }
@@ -506,7 +534,6 @@ public class PlatformHomeFragment extends BaseFragment {
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
-
         //doApplyPermissions();
         mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
         mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
@@ -514,8 +541,14 @@ public class PlatformHomeFragment extends BaseFragment {
             public void onChanged(Boolean success) {
                 hideLoading();
                 mLocationEnable = false;
-                if (success != null && !success) {
+                if (success == null) return;
+                if (!success) {
                     showToast("更换地址失败，请稍后再试");
+                    city_name_style_A.setText("地址获取失败");
+                    return;
+                }
+                if (!mAddressViewModel.hasAddress()) {
+                    showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
                 }
             }
         });
@@ -587,7 +620,15 @@ public class PlatformHomeFragment extends BaseFragment {
 
         EventBus.getDefault().register(this);
 
-        getWidgetsInfo();
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+               if(isNeedShowADPop()){
+                   getAdPopWidgetsInfo();
+               }
+            }
+        },3000);
+
 
         if (AccountHelper.getInstance().isLogin()) {
             hoverWindow();
@@ -596,6 +637,35 @@ public class PlatformHomeFragment extends BaseFragment {
             listJoinTheme();
         }*/
 
+    }
+
+    private void showNoAddressLocationPopup(boolean isOpenLocation) {
+        //每天弹一次
+        String noAddressPopRecordKey = "noAddressPopRecord";
+        long noAddressPopRecordDate = SharedPreferencesUtil.getLongData(getContext(), noAddressPopRecordKey, 0);
+        if (DateUtil.isToday(noAddressPopRecordDate)) return;
+        SharedPreferencesUtil.saveLongData(getContext(), noAddressPopRecordKey, System.currentTimeMillis());
+        CommonPopup commonPopup = new CommonPopup(getContext());
+        commonPopup.setTitle("未找到您的收货地址");
+        commonPopup.setContent(isOpenLocation ? "建议您新增收货地址\n便于我们更准确地为您展示商品" : "建议您开启定位或新增收货地址\n便于我们更准确地为您展示商品");
+        commonPopup.setCloseListener(new CommonPopup.OnCloseListener() {
+            @Override
+            public void close() {
+
+            }
+        });
+        View.OnClickListener onClickListener = v -> AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+            city_name_style_A.performClick();
+        });
+        if (!isOpenLocation) {
+            commonPopup.setTopText("开启定位").withTopClick(v -> doApplyPermissions());
+            commonPopup.setBottomText("新增收货地址")
+                    .withBottomClick(onClickListener)
+                    .showPopupWindow();
+        } else {
+            commonPopup.setTopText("新增收货地址").withTopClick(onClickListener);
+        }
+        commonPopup.showPopupWindow();
     }
 
     private void getCheckCaptain() {
@@ -743,7 +813,7 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     public void homePageLocation(boolean reqAddress) {
-        city_name_style_A.setText(R.string.str_locating);
+        city_name_style_A.setText("获取地址中...");
         showLoading();
 //        DialogUtil.showYJGLoadingDialog(getContext());
 //        LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener());
@@ -921,37 +991,43 @@ public class PlatformHomeFragment extends BaseFragment {
 
     //首页广告
     @SuppressLint("CheckResult")
-    private void getWidgetsInfo() {
+    private void getAdPopWidgetsInfo() {
         String storeIds = null;
         String deliveryTypes = "1,2,3";
-        List<String> storeList = new ArrayList<>();
-        List<String> deliveryTypesList = new ArrayList<>();
-        List<StoreIdTypeBean> storeIdTypeList = ShareInfo.getInstance().getStoreIdTypeList();
-        if (storeIdTypeList != null && storeIdTypeList.size() > 0) {
-            for (int i = 0; i < storeIdTypeList.size(); i++) {
-                StoreIdTypeBean storeIdTypeBean = storeIdTypeList.get(i);
-                String tempDeliveryType = storeIdTypeBean.getDeliveryType() + "";
-                String tmpStoreId = storeIdTypeBean.getStoreId() + "";
-                if (!storeList.contains(tmpStoreId)) {
-                    storeList.add(tmpStoreId);
-                }
-                if (!storeList.contains(tempDeliveryType)) {
-                    storeList.add(tempDeliveryType);
-                }
-            }
+//        List<String> storeList = new ArrayList<>();
+//        List<String> deliveryTypesList = new ArrayList<>();
+//        List<StoreIdTypeBean> storeIdTypeList = ShareInfo.getInstance().getStoreIdTypeList();
+//        if (storeIdTypeList != null && storeIdTypeList.size() > 0) {
+//            for (int i = 0; i < storeIdTypeList.size(); i++) {
+//                StoreIdTypeBean storeIdTypeBean = storeIdTypeList.get(i);
+//                String tempDeliveryType = storeIdTypeBean.getDeliveryType() + "";
+//                String tmpStoreId = storeIdTypeBean.getStoreId() + "";
+//                if (!storeList.contains(tmpStoreId)) {
+//                    storeList.add(tmpStoreId);
+//                }
+//                if (!storeList.contains(tempDeliveryType)) {
+//                    storeList.add(tempDeliveryType);
+//                }
+//            }
+//
+//        }
+//        if (storeList != null && storeList.size() > 0) {
+//            storeIds = String.join(",", storeList);
+//        }
 
-        }
-        if (storeList != null && storeList.size() > 0) {
-            storeIds = String.join(",", storeList);
-        }
-
-        if (deliveryTypesList != null && deliveryTypesList.size() > 0) {
-            deliveryTypes = String.join(",", deliveryTypesList);
-        }
-
+//        if (deliveryTypesList != null && deliveryTypesList.size() > 0) {
+//            positioner = String.join(",", deliveryTypesList);
+//        }
+        String positioner = ShareInfo.getInstance().getPositioner();
+//        if(!TextUtils.isEmpty(positioner)){
+//                int lastIndex = positioner.lastIndexOf("-");
+//                if (lastIndex != -1) {
+//                    positioner=positioner.substring(0, lastIndex);
+//                }
+//        }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getHomePopupADList(1, 1, 204, deliveryTypes, storeIds, "3000")
+                .getHomePopupADList(1, 1, 204, positioner, "3000")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -993,27 +1069,25 @@ public class PlatformHomeFragment extends BaseFragment {
                             }
                         }
                     });
-                    String prefKey = "latest_" + adMaterial.getId();
-                    if (isNeedShowADPop(prefKey) && !homeAdPopup.isShowing()) {
+                    if (!homeAdPopup.isShowing()) {
                         homeAdPopup.showPopupWindow();
-                        PreferenceUtil.putLong(getContext(), prefKey, Calendar.getInstance().getTimeInMillis());
+                        PreferenceUtil.putLong(getContext(), PreferenceUtil.KEY_AD_LATEST_SHOW, System.currentTimeMillis());
                     }
                 }, throwable -> {
                     Timber.e(throwable.getMessage());
                 });
     }
 
-    private boolean isNeedShowADPop(String prefKey) {
-        long lastShown = PreferenceUtil.getLong(getContext(), prefKey, -1);
-        Calendar calendar = Calendar.getInstance();
-        long currentTime = calendar.getTimeInMillis();
-        if (lastShown > 0) {
-            // 判断是否已经过了24小时
-            if (currentTime - lastShown <= 24 * 60 * 60 * 1000) {
+    private boolean isNeedShowADPop() {
+        long latestTimeStamp = PreferenceUtil.getLong(getContext(), PreferenceUtil.KEY_AD_LATEST_SHOW, -1);
+        if (latestTimeStamp > 0) {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+            String latestDate = sdf.format(new Date(latestTimeStamp));
+            String todayDate = sdf.format(new Date());
+            if (latestDate != null && latestDate.equals(todayDate)) {
                 return false;
             }
         }
-        PreferenceUtil.clearStartWithSpecificKey(getContext(), "latest_");
         return true;
     }
 
@@ -1345,6 +1419,10 @@ public class PlatformHomeFragment extends BaseFragment {
         double longitude = 114.0295;
         double latitude = 22.609875;
         String areaCode = "440309";
+        String cityCode = ShareInfo.getInstance().getCityCode();
+        if (cityCode == null){
+            cityCode = "";
+        }
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng != null) {
             longitude = latLng.longitude;
@@ -1353,12 +1431,13 @@ public class PlatformHomeFragment extends BaseFragment {
         if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
             areaCode = SysGlobal.getAreaCode();
         }
+
         String positioner = ShareInfo.getInstance().getPositioner();
         if (positioner == null || positioner.isEmpty()) {
             positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
         }
         RetrofitClient.getInstance().getNewApiService()
-                .getPageWidget("zh_CN", "1", areaCode, latitude, longitude, positioner, null, null, null)
+                .getPageWidget("zh_CN", "1", areaCode, cityCode,latitude, longitude, positioner, null, null, null)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -1408,13 +1487,14 @@ public class PlatformHomeFragment extends BaseFragment {
         if (releasePageBean.getModuleList().size() != 0) {
             lastCmsType = releasePageBean.getModuleList().get(releasePageBean.getModuleList().size() - 1).getTemplateCode();
             long id = releasePageBean.getModuleList().get(releasePageBean.getModuleList().size() - 1).getId();
+            int i = 0;
             for (ReleasePageBean.ModuleListBean module : releasePageBean.getModuleList()) {
                 if (!StringUtil.isEmpty(bgColor)) {
                     module.setPageBgColor(bgColor);
                 }
                 itemIds.add(module.getId());
                 final String widgets_type = module.getTemplateCode();
-                Log.v("accv2", "widgets_type==" + widgets_type);
+                Log.v("accv2", "widgets_type==5" + widgets_type);
                 //功能导航(金刚区)img-text-nav, 橱窗组件 showcase, 商品推荐组件 goods-recommend, 商品模块组件 goods,
                 // 商品分栏组件 tabs, 热区图组件 img-map, 优惠券组件 coupon
                 if ("img-text-nav".equals(widgets_type)) {// 功能导航
@@ -1433,23 +1513,36 @@ public class PlatformHomeFragment extends BaseFragment {
                         platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2, module);
                         platformPageMultiItem.setIsLastWidgets(true);
                         lastCmsTypeNum = CmsHomeAdapter.ITEM_GOODS_R1C2;
-                    } else {
-                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2_FIX_NUM, module);
-                        platformPageMultiItem.setIsLastWidgets(false);
+                        multiItems.add(platformPageMultiItem);
                     }
-                    multiItems.add(platformPageMultiItem);
+/*                    else {
+//                        platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2_FIX_NUM, module);
+//                        platformPageMultiItem.setIsLastWidgets(false);
+                    }
+                    *//*multiItems.add(platformPageMultiItem);*/
+                    if(module.getTemplateVariable() != null){
+                        if(null != module.getTemplateVariable().getTitleText()) {
+                            if (!"".equals(module.getTemplateVariable().getTitleText())) {
+                                if ("新人尝鲜价".equals(module.getTemplateVariable().getTitleText())) {
+                                    //新人尝鲜价
+                                    platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
+                                    platformPageMultiItem.setIsLastWidgets(true);
+                                    lastCmsTypeNum = CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY;
+                                    multiItems.add(platformPageMultiItem);
+                                }
+                            }
+                        }
+                    }
                 } else if ("img-map".equals(widgets_type)) {//热区图组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
                 } else if ("showcase".equals(widgets_type)) {//橱窗组件
-                    final int type = module.getTemplateVariable().getLayout();
-                    Log.v("acc22", "type==" + type);
-                    //multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
+                    multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
                 } else if ("goods-recommend".equals(widgets_type)) {//商品推荐组件
 
                 } else if ("coupon".equals(widgets_type)) {//优惠券组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_COUPON, module));
                 }
-
+                i++;
                 /*else if ("slider".equals(widgets_type)) { // banner
                     if (module.getTemplateVariable().getPictureList() != null
                             && module.getTemplateVariable().getPictureList().size() != 0
@@ -1568,7 +1661,8 @@ public class PlatformHomeFragment extends BaseFragment {
             if (lastCmsTypeNum == CmsHomeAdapter.ITEM_GOODS_R1C3 || lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS
                     || lastCmsTypeNum == CmsHomeAdapter.RECTANGLE_SHOP || lastCmsTypeNum == CmsHomeAdapter.SHOP_LIST
                     || lastCmsTypeNum == CmsHomeAdapter.SINGLE_LARGE || lastCmsTypeNum == CmsHomeAdapter.SINGLE_SMALL
-                    || lastCmsTypeNum == CmsHomeAdapter.ITEM_GOODS_R1C2 || lastCmsTypeNum == CmsHomeAdapter.LIAN_SHENG_GROUP_PAGING) {
+                    || lastCmsTypeNum == CmsHomeAdapter.ITEM_GOODS_R1C2 || lastCmsTypeNum == CmsHomeAdapter.LIAN_SHENG_GROUP_PAGING
+                    || lastCmsTypeNum == CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY) {
 
             } else {
                 //当不是这些分页在最后一页，显示没有更多了。。
@@ -1804,18 +1898,20 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     private void smoothMoveToPosition(RecyclerView recyclerView, int postion) {
-        int firstItem = recyclerView.getChildAdapterPosition(recyclerView.getChildAt(0));
-        int lastItem = recyclerView.getChildAdapterPosition(recyclerView.getChildAt(recyclerView.getChildCount() - 1));
+        int firstItem = recyclerView.getChildLayoutPosition(recyclerView.getChildAt(0));
+        int lastItem = recyclerView.getChildLayoutPosition(recyclerView.getChildAt(recyclerView.getChildCount() - 1));
         if (postion < firstItem) {
             recyclerView.smoothScrollToPosition(postion);
         } else if (postion <= lastItem) {
             int movePostion = postion - firstItem;
             if (movePostion >= 0 && movePostion < recyclerView.getChildCount()) {
                 int top = recyclerView.getChildAt(movePostion).getTop();
-                recyclerView.smoothScrollToPosition(top);
+                recyclerView.smoothScrollBy(0, top);
             }
         } else {
             recyclerView.smoothScrollToPosition(postion);
+            mShouldScroll = true;
+            mToPostion = postion;
         }
     }
 
@@ -1829,9 +1925,10 @@ public class PlatformHomeFragment extends BaseFragment {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
-                //第二种方法实现置顶
-                if (RecyclerView.SCROLL_STATE_IDLE == newState) {
-                    smoothMoveToPosition(recyclerView, newState);
+                if (mShouldScroll && RecyclerView.SCROLL_STATE_IDLE == newState) {
+                    LogUtil.d("PlatformHome", "onScrollStateChanged  SCROLL_STATE_IDLE and ShouldScroll");
+                    mShouldScroll = false;
+                    smoothMoveToPosition(recyclerView, mToPostion);
                 }
             }
 
@@ -1869,12 +1966,12 @@ public class PlatformHomeFragment extends BaseFragment {
                 final LinearLayoutManager linearLayoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
                 final int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();
                 if (firstVisibleItemPosition == recyclerView.getLayoutManager().getItemCount() - 1 && lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS) {
-                    if (rv_category_filter != null) {
+                    if (layoutCategoryFilter != null) {
                         showTab();
-                        rv_category_filter.setVisibility(View.VISIBLE);
+                        layoutCategoryFilter.setVisibility(View.VISIBLE);
                     }
                 } else {
-                    if (rv_category_filter != null) rv_category_filter.setVisibility(View.GONE);
+                    if (layoutCategoryFilter != null) layoutCategoryFilter.setVisibility(View.GONE);
                 }
 
             }
@@ -1883,31 +1980,35 @@ public class PlatformHomeFragment extends BaseFragment {
 
     public void showTab() {
         List<TabsBean> tabs = tabTVB.getTabs();
-        //默认选中的tab项
-        int defaultTabItem = defaultTab == 0 ? tabTVB.getDefaultTab() : defaultTab;
-        List<ThreeColumnsTitle> allCate = new ArrayList<>();
-        for (int i = 0; i < tabs.size(); i++) {
-            allCate.add(new ThreeColumnsTitle(tabs.get(i).getTitle(), tabs.get(i).getSubtitle(), i == defaultTabItem));
+        if (mAllCateS.isEmpty()) {
+            //默认选中的tab项
+            int defaultTabItem = defaultTab == 0 ? tabTVB.getDefaultTab() : defaultTab;
+            for (int i = 0; i < tabs.size(); i++) {
+                mAllCateS.add(new ThreeColumnsTitle(tabs.get(i).getTitle(), tabs.get(i).getSubtitle(), i == defaultTabItem));
+            }
         }
-        mTabAdapter = new TabAdapterStyle2(allCate);
+
+        mTabAdapter = new TabAdapterStyle2(mAllCateS);
         if (rv_category_filter.getItemDecorationCount() == 0) {
             rv_category_filter.addItemDecoration(new VerticalDividerItemDecoration.Builder(getContext())
                     .colorResId(R.color.color_transparent)
-                    .sizeResId(R.dimen.dp_16)
+                    .sizeResId(R.dimen.dp_3)
                     .build());
         }
-        if (!StringUtil.isEmpty(pageBgColor)) {
-            rv_category_filter.setBackgroundColor(Color.parseColor(pageBgColor));
+        String tabBackColor = tabTVB.getBackgroundColor();
+        if (StringUtil.isEmpty(tabBackColor)) {
+            tabBackColor = "#ffffffff";
         }
+        rv_category_filter.setBackgroundColor(Color.parseColor(tabBackColor));
         rv_category_filter.setAdapter(mTabAdapter);
     }
 
     public class TabAdapterStyle2 extends BaseQuickAdapter<ThreeColumnsTitle, BaseViewHolderExt> {
-        List<ThreeColumnsTitle> allCate = new ArrayList<>();
+//        List<ThreeColumnsTitle> allCate = new ArrayList<>();
 
         public TabAdapterStyle2(@Nullable List<ThreeColumnsTitle> data) {
             super(R.layout.fragment_new_home_goods_two_columns_item, data);
-            allCate = data;
+//            allCate = data;
         }
 
         @Override
@@ -1923,6 +2024,16 @@ public class PlatformHomeFragment extends BaseFragment {
             SubActiveColorBean subActiveColorBean = tabTVB.getSubActiveColor();*/
             //背景图
             String backgroundImg = tabTVB.getBackgroundImg();
+            ImageView tabIcon = helper.getView(R.id.iv_tab_icon);
+            TextView tvTitle = helper.getView(R.id.tv_category_title);
+            if (StringUtil.isEmpty(cate.getPic())) {
+                tabIcon.setVisibility(View.GONE);
+                tvTitle.setVisibility(View.VISIBLE);
+            } else {
+                tabIcon.setVisibility(View.VISIBLE);
+                Glide.with(mContext).load(cate.getPic()).into(tabIcon);
+                tvTitle.setVisibility(View.GONE);
+            }
             try {
                 helper.setText(R.id.tv_category_title, cate.getTitle())
                         .setText(R.id.tv_category_name, cate.getName())
@@ -1934,14 +2045,22 @@ public class PlatformHomeFragment extends BaseFragment {
                                 Color.parseColor(activeColorBean.getActiveFontColor())
                                 : *//*Color.parseColor(defaultColorBean.getFontColor()))*/
                         .setOnClickListener(R.id.ly_cate, v -> {
-                            refreshThreeColumns(cate, allCate);
-                            mCmsHomeAdapter.checkItem(cate);
+                            refreshThreeColumns(cate);
+                            mCmsHomeAdapter.checkItem(cate);  //  通知下面tab 刷新最新选中效果
                         });
 
 
                 TextView tv_category_name = helper.getView(R.id.tv_category_name);
-                LinearLayout ly_cate = helper.getView(R.id.ly_cate);
+                RelativeLayout ly_cate = helper.getView(R.id.ly_cate);
+                ly_cate.setBackgroundColor(getResources().getColor(R.color.white));
+                ly_cate.setGravity(Gravity.CENTER_VERTICAL);
+                ImageView ivSelectFire = helper.getView(R.id.iv_select_fire);
                 if (cate.getCheck()) {
+                    LogUtils.d(TAG, cate.getTitle() + " is checked");
+                    tvTitle.setTextSize(16);
+                    tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
+                    ivSelectFire.setVisibility(View.VISIBLE);
+                    helper.setGone(R.id.view_select_indicates, true);
                     /*if (!StringUtil.isEmpty(subActiveColorBean.getActiveSubBgColor())) {
                         CornerBorderDrawable.setDrawable(tv_category_name,
                                 SizeUtil.pxFormDip(10, mContext),
@@ -1951,10 +2070,15 @@ public class PlatformHomeFragment extends BaseFragment {
                         ly_cate.setBackgroundColor(Color.parseColor(activeColorBean.getActiveBgColor()));
                     }*/
                 } else {
+                    LogUtils.d(TAG, cate.getTitle() + " is unchecked");
+                    ivSelectFire.setVisibility(View.INVISIBLE);
+                    tvTitle.setTextSize(14);
+                    tvTitle.setTypeface(Typeface.DEFAULT);
+                    helper.setGone(R.id.view_select_indicates, false);
                     //CornerBorderDrawable.setDrawable(tv_category_name,
                     //     SizeUtil.pxFormDip(10, mContext),
                     //    Color.parseColor(StringUtil.isEmpty(subDefaultColorBean.getSubBgColor()) ? "#00000000" : subDefaultColorBean.getSubBgColor()));//没选中，子标题背景色设置为透明
-                    ly_cate.setBackgroundColor(Color.parseColor("#00000000"));
+//                    ly_cate.setBackgroundColor(Color.parseColor("#00000000"));
                 }
 
             } catch (Exception e) {
@@ -1977,16 +2101,12 @@ public class PlatformHomeFragment extends BaseFragment {
         }
     }
 
-    public void refreshThreeColumns(ThreeColumnsTitle cate, List<ThreeColumnsTitle> allCate) {
-        if (allCate != null && allCate.size() > 0) {
-            for (int i = 0; i < allCate.size(); i++) {
-                final ThreeColumnsTitle cateInfo = allCate.get(i);
+    public void refreshThreeColumns(ThreeColumnsTitle cate) {
+        if (mAllCateS != null && !mAllCateS.isEmpty()) {
+            for (int i = 0; i < mAllCateS.size(); i++) {
+                final ThreeColumnsTitle cateInfo = mAllCateS.get(i);
                 String title = cateInfo.getTitle();
-                if (cate.getTitle().equals(title)) {
-                    cateInfo.setCheck(true);
-                } else {
-                    cateInfo.setCheck(false);
-                }
+                cateInfo.setCheck(cate.getTitle().equals(title));
             }
             mTabAdapter.notifyDataSetChanged();
         }
@@ -2021,6 +2141,27 @@ public class PlatformHomeFragment extends BaseFragment {
     public void onLogoutSuccess(UserEvent userEvent) {
         if (locationEnable() && isGpsOPen(getContext())) {
             getWidgetsInfo(true);
+        }
+    }
+
+    /**
+     * 接收tab展开弹窗、切换tab等事件
+     *
+     * @param event
+     */
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onShowAllKindTabsWindow(TabSelectEvent event) {
+        if (event.getType() == TabSelectEvent.EVENT_SHOW_TAB_WINDOW) {
+            showAllKindTabsWindow(event.getAllCates());
+        } else if (event.getType() == TabSelectEvent.EVENT_TYPE_CHANGED) {
+            refreshThreeColumns(mAllCateS.get(event.getPos()));
+        }
+    }
+
+    private void showAllKindTabsWindow(List<ThreeColumnsTitle> allCates) {
+        if (!AllkindTabsPopuWinsow.isShowing() && allCates != null && !allCates.isEmpty()) {
+            AllkindTabsPopuWinsow.createPopupWindow(getActivity(), allCates, getActivity().getWindow());
+            AllkindTabsPopuWinsow.showPopupWindowAsDropDown(mSearchBarLy_style_A);
         }
     }
 

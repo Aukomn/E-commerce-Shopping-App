@@ -1,16 +1,31 @@
 package cn.walmart.app.platform.about.fragment;
 
+import android.content.Intent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
 import com.gyf.immersionbar.ImmersionBar;
+import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.launcher.ProtocolDetailActivity;
+import cn.walmart.app.launcher.bean.EntryTerm;
+import io.reactivex.Observable;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.disposables.Disposable;
+import io.reactivex.schedulers.Schedulers;
+import timber.log.Timber;
 
 public class AboutFragment extends BaseFragment {
     @BindView(R.id.iv_goback)
@@ -53,6 +68,7 @@ public class AboutFragment extends BaseFragment {
             case R.id.rel1:
                 break;
             case R.id.rel2:
+                bumpProtocolPage(1005);
                 break;
             case R.id.rel_privacy:
                 start(new PrivacyFragment());
@@ -62,14 +78,48 @@ public class AboutFragment extends BaseFragment {
 //                });
                 break;
             case R.id.rel4:
+                bumpProtocolPage(1003);
                 break;
             case R.id.rel5:
+                bumpProtocolPage(1004);
                 break;
             case R.id.rel6:
+                bumpProtocolPage(1004);
                 break;
             case R.id.rel7:
+                bumpProtocolPage(1002);
                 break;
         }
     }
 
+    private void bumpProtocolPage(int protocolId) {
+        showLoading();
+        Disposable subscribe = fetchProtocol(protocolId)
+                .subscribe(
+                        result -> {
+                            hideLoading();
+                            if (result == null || result.isEmpty()) {
+                                showToast("获取协议内容失败");
+                                return;
+                            }
+                            Intent intent = new Intent(getActivity(), ProtocolDetailActivity.class);
+                            intent.putExtra("detail", result.get(0));
+                            startActivity(intent);
+                        }, throwable -> {
+                            Timber.e(throwable);
+                            showToast(throwable.getMessage());
+                            hideLoading();
+                        }
+                );
+    }
+
+    private Observable<List<EntryTerm>> fetchProtocol(int protocolId) {
+        return RetrofitClient.getInstance().getNewApiService()
+                .getEntryTermsList(1, 1, new int[]{protocolId})
+                .map(new ResultCodeTransformFunction<>())
+                .timeout(5, TimeUnit.SECONDS)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
+    }
 }

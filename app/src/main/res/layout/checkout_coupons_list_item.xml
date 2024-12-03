@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/fl_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@mipmap/bg_coupon_item"
+    android:gravity="center_vertical"
+    android:layout_marginStart="@dimen/dp_10"
+    android:layout_marginEnd="@dimen/dp_10"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:id="@+id/lila1"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_102"
+        android:background="@mipmap/bg_coupon_item"
+        android:gravity="center_vertical">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.3">
+
+            <ImageView
+                android:id="@+id/iv_coupons_over"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_margin="@dimen/dp_4"
+                android:scaleType="centerCrop"
+                android:background="@mipmap/bg_coupon_def"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_coupons_type"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_coupon_type_one"
+                android:paddingLeft="@dimen/dp_6"
+                android:paddingRight="@dimen/dp_6"
+                android:textSize="@dimen/sp_11"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="全场券" />
+
+            <LinearLayout
+                android:id="@+id/con_coupons_face"
+                android:layout_width="0dp"
+                android:gravity="center_horizontal"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/tv_coupons_face_pre"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="￥"
+                    android:textSize="@dimen/sp_18" />
+
+                <TextView
+                    android:id="@+id/tv_coupons_face"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/sp_32"
+                    tools:text="3" />
+
+            </LinearLayout>
+
+
+            <TextView
+                android:id="@+id/tv_coupons_rule"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/sp_12"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/con_coupons_face"
+                tools:text="满200可用" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.7"
+            android:paddingStart="@dimen/dp_10"
+            android:paddingTop="@dimen/dp_10"
+            android:paddingBottom="@dimen/dp_10">
+
+
+            <TextView
+                android:id="@+id/tv_coupons_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/dp_12"
+                android:layout_marginBottom="@dimen/dp_1"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_14"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/tv_shiyong"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="全场28元全场28元全场28元全场28元" />
+
+            <TextView
+                android:id="@+id/tv_coupons_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/color_888E91"
+                android:textFontWeight="@integer/material_motion_duration_medium_1"
+                android:textSize="@dimen/sp_12"
+                app:layout_constraintStart_toStartOf="@id/tv_coupons_title"
+                app:layout_constraintTop_toBottomOf="@id/tv_coupons_title"
+                tools:text="2024.0809 - 2026.09.09" />
+
+
+            <TextView
+                android:id="@+id/tv_coupons_use"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/dp_16"
+                android:layout_marginRight="12dp"
+                android:layout_weight="1"
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_12"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="@id/tv_coupons_title"
+                tools:text="APP可用 | 门店可用" />
+
+            <LinearLayout
+                android:id="@+id/lila_guize"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/dp_12"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tv_coupons_use">
+
+                <TextView
+                    android:id="@+id/tv_guize"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:text="规则 "
+                    android:textColor="@color/color_5c6163"
+                    android:textSize="@dimen/sp_12" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dp_1"
+                    android:src="@mipmap/ic_arrow_right" />
+
+            </LinearLayout>
+
+
+            <TextView
+                android:id="@+id/tv_shiyong"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/dp_12"
+                android:background="@drawable/shape_border_red_co_34"
+                android:gravity="center"
+                android:textColor="@color/color_ed220b"
+                app:layout_constraintBottom_toTopOf="@id/lila_guize"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="去使用" />
+
+            <ImageView
+                android:id="@+id/iv_stat"
+                android:layout_width="@dimen/dp_58"
+                android:layout_height="@dimen/dp_62"
+                android:layout_marginRight="@dimen/dp_12"
+                android:scaleType="centerCrop"
+                android:src="@mipmap/coupon_guoqi_logo"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <CheckBox
+                android:id="@+id/cb_item_choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:button="@drawable/pay_tick_selector"
+                android:layout_marginRight="@dimen/dp_12"
+                android:gravity="center"
+                app:layout_constraintBottom_toTopOf="@id/lila_guize"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </LinearLayout>
+
+</LinearLayout>

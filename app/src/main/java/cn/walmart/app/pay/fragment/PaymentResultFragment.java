@@ -5,7 +5,9 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.text.Html;
+import android.text.SpannableString;
 import android.text.TextUtils;
+import android.text.style.AbsoluteSizeSpan;
 import android.util.Base64;
 import android.util.Log;
 import android.view.View;
@@ -55,6 +57,7 @@ import cn.walmart.app.popup.TurntablePopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.ShareWXHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
@@ -285,7 +288,7 @@ public class PaymentResultFragment extends BaseFragment {
             paySuccess = getArguments().getBoolean(EXTRA_PAY_SUCCESS);
             Log.v("dsassss","www=="+orderAmount);
             //String amount = "<font color=\"#757575\">订单金额： </font><font color=\"#FF2832\">" + orderAmount + "</font>";
-            mPayAmountMoneyTV.setText(Html.fromHtml(orderAmount));
+            mPayAmountMoneyTV.setText(getPrice("¥" + PriceUtils.zHuan2String2(orderAmount)));
             mPayAmountMoneyTV.setVisibility(View.VISIBLE);
             deliveryDesc = getArguments().getString(EXTRA_DELIVERY_DESC);
             checkoutInfo = getArguments().getParcelable(EXTRA_CHECKOUT_BEAN);
@@ -302,9 +305,9 @@ public class PaymentResultFragment extends BaseFragment {
             tv_delivery_desc.setVisibility(View.VISIBLE);
             tv_delivery_desc.setText(deliveryDesc);
         }
-        getGoodList();
-        getShowPopup();
-        lotteryThemeWrite();
+        //getGoodList();
+        //getShowPopup();
+        //lotteryThemeWrite();
         if(mMerchantList != null){
             int operateType = mMerchantList.getOperateType();
             if(operateType == 0){
@@ -818,6 +821,16 @@ public class PaymentResultFragment extends BaseFragment {
         DecimalFormat format = new DecimalFormat("0.##");
         String a = format.format(new BigDecimal(f));
         return a;
+    }
+
+    private SpannableString getPrice(String price) {
+        SpannableString spanColor = new SpannableString(price);
+        if(!StringUtil.isEmpty(price) && price.contains(".")){
+            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.indexOf("."), 0);
+        }else {
+            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.length(), 0);
+        }
+        return spanColor;
     }
 
 

@@ -51,7 +51,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.location.LocationManager;
@@ -1242,7 +1242,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
         // TODO: 2021/6/27
         ToastUtil.alert(getContext(), "进入详情页");
 //        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+        GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
     }
 
     /**
@@ -1273,12 +1273,12 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
                                 break;
                             default:
 //                                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                                GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+                                GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
                                 break;
                         }
                     } else {
 //                        ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(data.getMpId())));
-                        GoodsDetailActivity.startActivity(getContext(), String.valueOf(data.getMpId()));
+                        GoodsDetailFragment.startFragment(this, String.valueOf(data.getMpId()));
                     }
                 }
             }

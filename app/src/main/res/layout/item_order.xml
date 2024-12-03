@@ -17,15 +17,68 @@
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/tv_order_state"
-        android:layout_width="wrap_content"
+    <RelativeLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/color_111314"
-        android:textSize="@dimen/sp_13"
+        android:gravity="center_vertical"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:text="已完成" />
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/tv_OrderTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="15dp"
+            android:layout_centerVertical="true"
+            tools:text="2022 22"
+            android:textColor="#111314"/>
+        <cn.walmart.app.widget.timber.TimerWidget
+            android:id="@+id/tw_active_timer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/dp_1"
+            android:paddingBottom="@dimen/dp_1"
+            app:dayBgColor="@color/color_transparent"
+            app:dayUnit="天"
+            android:layout_marginRight="@dimen/dp_10"
+            app:isHideTimeBackground="true"
+            app:isShowDay="false"
+            android:visibility="gone"
+            app:isShowHour="true"
+            app:isShowMillisecond="false"
+            app:isShowMinute="true"
+            app:isShowSecond="true"
+            app:isShowTimeBgDivisionLine="false"
+            app:isShowUnit="true"
+            app:isSuffixTextBold="true"
+            app:isTimeTextBold="false"
+            app:suffixGravity="center"
+            app:suffixHour="时"
+            app:suffixMinute="分"
+            app:suffixSecond="秒"
+            app:suffixTextColor="@color/card_red_color"
+            app:suffixTextSize="12sp"
+            app:timeBgBorderRadius="4dp"
+            app:timeBgColor="#ffffff"
+            app:timeBgDivisionLineColor="@color/card_red_color"
+            app:timeBgDivisionLineSize="1dp"
+            app:timeBgRadius="4dp"
+            android:layout_centerVertical="true"
+            android:layout_toLeftOf="@+id/tv_order_state"
+            app:timeBgSize="20dp"
+            app:timeTextColor="@color/color_ed220b"
+            app:timeTextSize="13sp" />
+        <TextView
+            android:id="@+id/tv_order_state"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_alignParentRight="true"
+            android:textColor="@color/color_111314"
+            android:textSize="@dimen/sp_13"
+            tools:text="已完成" />
+
+    </RelativeLayout>
 
     <LinearLayout
         android:id="@+id/ll_action"
@@ -33,6 +86,7 @@
         android:layout_height="wrap_content"
         android:layout_marginRight="@dimen/dp_80"
         app:layout_constraintLeft_toLeftOf="parent"
+        android:orientation="horizontal"
         android:layout_marginTop="@dimen/dp_8"
         app:layout_constraintTop_toBottomOf="@id/iv_delivery_type">
         <androidx.recyclerview.widget.RecyclerView
@@ -41,6 +95,13 @@
             android:layout_height="wrap_content"
             tools:itemCount="1"
             tools:listitem="@layout/item_order_image" />
+        <TextView
+            android:id="@+id/tv_ShopNameText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="15dp"
+            tools:text="维达 山茶花家庭装湿纸巾80片6包"
+            android:textColor="#111314"/>
 
     </LinearLayout>
 
@@ -86,7 +147,21 @@
         android:layout_height="wrap_content"
         app:barrierDirection="start"
         app:constraint_referenced_ids="tv_count,tv_price" />
-
+    <TextView
+        android:id="@+id/tv_yujiTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/order_yujisongda_bg"
+        android:layout_marginTop="@dimen/dp_8"
+        android:paddingTop="@dimen/dp_4"
+        android:paddingBottom="@dimen/dp_4"
+        android:visibility="gone"
+        android:textColor="@color/color_888E91"
+        android:textSize="13sp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        android:paddingLeft="6dp"
+        app:layout_constraintTop_toBottomOf="@id/ll_action"
+        tools:text="预计送达时间：2024-10-12" />
     <TextView
         android:id="@+id/tv_order_time"
         android:layout_width="wrap_content"
@@ -95,7 +170,7 @@
         android:textColor="@color/color_888E91"
         android:textSize="13sp"
         app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ll_action"
+        app:layout_constraintTop_toBottomOf="@id/tv_yujiTime"
         tools:text="下单时间：2024-10-12" />
 
     <androidx.cardview.widget.CardView
@@ -140,7 +215,15 @@
                 android:layout_height="1dp"
                 android:layout_gravity="center_horizontal"
                 android:background="#999999" />
-
+            <TextView
+                android:id="@+id/btn_LookFP"
+                android:layout_width="80dp"
+                android:layout_height="37dp"
+                android:gravity="center"
+                android:text="查看发票"
+                android:visibility="gone"
+                android:textColor="#111314"
+                android:textSize="@dimen/dp_12" />
             <TextView
                 android:id="@+id/tv_ZaiCiOpen"
                 android:layout_width="80dp"
@@ -208,6 +291,7 @@
             app:layout_constraintRight_toLeftOf="@id/btn_buy_again"
             app:layout_constraintTop_toTopOf="@id/btn_buy_again"
             tools:visibility="gone" />
+
 
         <TextView
             android:id="@+id/btn_evaluate"

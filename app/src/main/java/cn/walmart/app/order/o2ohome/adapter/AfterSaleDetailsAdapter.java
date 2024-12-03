@@ -1,0 +1,49 @@
+package cn.walmart.app.order.o2ohome.adapter;
+
+import android.text.TextUtils;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.bumptech.glide.Glide;
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
+
+import java.util.List;
+
+import cn.walmart.app.R;
+import cn.walmart.app.order.aftersales.bean.OrderdetailreturnBean;
+import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
+import cn.walmart.app.utils.BigDecimalUtils;
+import cn.walmart.app.utils.GlideUtils;
+
+public class AfterSaleDetailsAdapter extends BaseQuickAdapter<OrderdetailreturnBean.DataDTO.ReturnProductDTO, BaseViewHolder> {
+
+    public AfterSaleDetailsAdapter() {
+        super(R.layout.item_aftersaledetails);
+    }
+//tv_number
+    @Override
+    protected void convert(@NonNull BaseViewHolder baseViewHolder,OrderdetailreturnBean.DataDTO.ReturnProductDTO itemsDTO) {
+         try {
+             ImageView iv_food= baseViewHolder.getView(R.id.iv_food);
+             Glide.with(mContext).load(itemsDTO.getPicUrl()).apply(GlideUtils.circleCrop(8)).into(iv_food);
+             TextView tv_food_introduce= baseViewHolder.getView(R.id.tv_food_introduce);
+             tv_food_introduce.setText(itemsDTO.getName());
+             TextView tv_price= baseViewHolder.getView(R.id.tv_price);
+             tv_price.setText(itemsDTO.getProductPriceSale()+"");
+             TextView tv_number= baseViewHolder.getView(R.id.tv_number);
+             tv_number.setText("×"+itemsDTO.getNum());
+             TextView tv_proportion= baseViewHolder.getView(R.id.tv_proportion);
+             if(TextUtils.isEmpty(itemsDTO.getProportion())){
+                 tv_proportion.setText("退款比例:100%");
+             }else {
+                 tv_proportion.setText("退款比例:"+BigDecimalUtils.multiply1(itemsDTO.getProportion(),"100")+"%");
+             }
+         }catch (Exception e){
+             e.printStackTrace();
+         }
+    }
+}

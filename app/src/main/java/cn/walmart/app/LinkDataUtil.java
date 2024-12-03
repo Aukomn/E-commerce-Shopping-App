@@ -9,20 +9,23 @@ import java.util.List;
 
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
+import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
+import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.RefBean;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.platform.search.fragment.SearchAllFragment;
+import cn.walmart.app.platform.usercenter.fragment.MoneyCardFragment;
 import cn.walmart.app.utils.H5WebFragment;
 import cn.walmart.app.utils.ToastUtil;
+import me.yokeyword.fragmentation.SupportFragment;
 
 /**
  * link跳转动作处理(全局通用)
@@ -42,7 +45,7 @@ public class LinkDataUtil {
                 long mpId = ref.get(0).getMpId();
                 //跳转
 //                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
-                GoodsDetailActivity.startActivity(mFragment.getContext(),String.valueOf(mpId));
+                GoodsDetailFragment.startFragment(mFragment,String.valueOf(mpId));
                 break;
             case "3"://搜索(关键字)
                 String key = bean.getData();
@@ -59,6 +62,8 @@ public class LinkDataUtil {
                         .setIndex(MainFragment.TAB_INDEX_DISCOVER));
                 break;
             case "6"://营销页
+                String pageName = bean.getData();
+                ToastUtil.alert(mFragment.getContext(),"营销页"+pageName);
                 break;
             case "7"://任务组（不清楚是什么）
                 break;
@@ -111,7 +116,9 @@ public class LinkDataUtil {
                         .setIndex(MainFragment.TAB_INDEX_MINE));
                 break;
             case "消息":
-
+                AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
+                    mFragment.start(new MsgCentreFragment());
+                });
                 break;
             case "登录":
                 // 暂时使用 Activity 跳转（Fragment）
@@ -135,10 +142,10 @@ public class LinkDataUtil {
 
                 break;
             case "我的订单":
-
+                mFragment.start(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false, false));
                 break;
             case "我的钱包":
-
+                mFragment.start(new MoneyCardFragment());
                 break;
         }
     }

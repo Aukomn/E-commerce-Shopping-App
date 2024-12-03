@@ -45,15 +45,13 @@
             android:layout_height="wrap_content"/>
 
         <TextView
-            android:id="@+id/trans_money"
+            android:id="@+id/tv_freightStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
             android:layout_marginLeft="6dp"
             android:gravity="center"
             android:layout_centerVertical="true"
-            android:drawablePadding="@dimen/dp_2"
-            android:drawableLeft="@mipmap/icon_cart_tip"
             android:layout_marginRight="@dimen/dp_8"
             android:text="已包邮"
             android:textColor="#FF5C6163"
@@ -70,9 +68,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>
 
-    <androidx.recyclerview.widget.RecyclerView
+    <cn.walmart.app.widget.recyclerView.NoRecyclerView
         android:id="@+id/rv_list_one"
-
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/rl_store_type"

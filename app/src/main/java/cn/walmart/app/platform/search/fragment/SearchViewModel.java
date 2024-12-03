@@ -2,15 +2,12 @@ package cn.walmart.app.platform.search.fragment;
 
 import android.annotation.SuppressLint;
 import android.util.ArrayMap;
-import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
-import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
-import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -24,12 +21,10 @@ import cn.walmart.app.platform.search.bean.FuzzySearchEntity;
 import cn.walmart.app.utils.ToastUtil;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -40,6 +35,9 @@ public class SearchViewModel extends BaseViewModel {
     public final MutableLiveData<List<CategoryProductEntity>> searchData = new MutableLiveData<>();
     public final MutableLiveData<List<CategoryProductEntity>> recommendedData = new MutableLiveData<>();
     public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> needRefreshAllData = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> searchDataHasMore = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> recommendDataHasMore = new MutableLiveData<>();
 
 
     public void fuzzySearch(BaseFragment context, String key) {
@@ -82,18 +80,35 @@ public class SearchViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     if (result.isSuccess()) {
+                        if (result.getData().totalCount != null && result.getData().totalCount != 0) {
+                            // totalCount计算
+                            int showCount = params.getPageNum() * params.getPageSize();
+                            if (showCount >= result.getData().totalCount) {
+                                result.getData().hasMore = false;
+                            } else {
+                                result.getData().hasMore = true;
+                            }
+                        }
+                        boolean hasMore = result.getData().hasMore;
                         if (!ObjectUtils.isEmpty(result.getData().productList)) {
-                            refreshProductsPrice(context, result.getData().productList, isLoading, isRecommended);
+                            refreshProductsPrice(context, params, result.getData().productList, isLoading, isRecommended, hasMore);
                             return;
+                        }
+                        if (isLoading) {
+                            hideLoading();
                         }
                         if (params.getPageNum() == 1 && !isRecommended) {
                             ToastUtil.alertCenter(context.requireContext(), "没搜到相关数据");
                         }
-                        if (!isRecommended) {
+                        if (isRecommended) {
+                            recommendedData.setValue(new ArrayList<>());
+                        } else {
                             searchData.setValue(new ArrayList<>());
                         }
-                        if (isLoading) {
-                            hideLoading();
+                        if (isRecommended) {
+                            recommendDataHasMore.setValue(hasMore);
+                        } else {
+                            searchDataHasMore.setValue(hasMore);
                         }
                     }
 
@@ -102,13 +117,11 @@ public class SearchViewModel extends BaseViewModel {
                     if (isLoading) {
                         hideLoading();
                     }
-                    if (!isRecommended) {
-                        searchData.setValue(new ArrayList<>());
-                    }
+                    params.lastPage();
                 });
     }
 
-    private void refreshProductsPrice(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
+    private void refreshProductsPrice(BaseFragment context, CategoryProductReq params, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended, boolean hasMore) {
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(), ShareInfo.getInstance().getPositioner())
@@ -116,43 +129,57 @@ public class SearchViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
+                    if (isLoading) {
+                        hideLoading();
+                    }
+
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
                         List<CategoryProductsPriceEntity> productsPrice = result.getData();
                         for (CategoryProductEntity item : list) {
                             for (CategoryProductsPriceEntity priceEntity : productsPrice) {
                                 if (Objects.equals(item.mpId, priceEntity.mpId)) {
-                                    item.price = priceEntity.salePriceWithTax;
+                                    item.salePriceWithTax = priceEntity.salePriceWithTax;
                                     item.marketPrice = priceEntity.marketPrice;
-                                    item.minPrice = priceEntity.livePrice;
+//                                    item.minPrice = priceEntity.livePrice;
                                     item.stockNum = priceEntity.stockNum;
                                 }
                             }
                         }
-                        refreshCartItemsTagCount(context, list, isLoading, isRecommended);
+
+                        if (isRecommended) {
+                            recommendedData.setValue(list);
+                        } else {
+                            searchData.setValue(list);
+                        }
+                        if (isRecommended) {
+                            recommendDataHasMore.setValue(hasMore);
+                        } else {
+                            searchDataHasMore.setValue(hasMore);
+                        }
+                        refreshCartItemsTagCount(context, list);
                         return;
                     }
-                    refreshCartItemsTagCount(context, list, isLoading, isRecommended);
+                    ToastUtil.alertCenter(context.requireContext(), "价格更新失败");
+                    params.lastPage();
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
-                    refreshCartItemsTagCount(context, list, isLoading, isRecommended);
+                    if (isLoading) {
+                        hideLoading();
+                    }
+                    params.lastPage();
                 });
     }
 
-    private void refreshCartItemsTagCount(BaseFragment context, List<CategoryProductEntity> list, boolean isLoading, boolean isRecommended) {
-        if (isRecommended || !AccountHelper.getInstance().isLogin()) {
-            if (isRecommended) {
-                recommendedData.setValue(list);
-            } else {
-                searchData.setValue(list);
-            }
-            if (isLoading) {
-                hideLoading();
-            }
+    public void refreshCartItemsTagCount(BaseFragment context, List<CategoryProductEntity> list) {
+        if (!AccountHelper.getInstance().isLogin()) {
             return;
         }
         StringBuilder ids = new StringBuilder();
         for (int i = 0, len = list.size(); i < len; i++) {
             CategoryProductEntity entity = list.get(i);
+            if (entity.mpId == null) {
+                continue;
+            }
             if (i != 0) {
                 ids.append(",");
             }
@@ -166,27 +193,21 @@ public class SearchViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    if (isLoading) {
-                        hideLoading();
-                    }
                     Map<String, Integer> cartCountMap = result.getData();
-                    if (result.isSuccess() && !cartCountMap.isEmpty()) {
-                        for (CategoryProductEntity entity : list) {
-                            String key = entity.mpId.toString();
-                            if (cartCountMap.containsKey(key)) {
-                                entity.quantityInCart = cartCountMap.get(key);
-                            }
+                    for (CategoryProductEntity entity : list) {
+                        if (entity.mpId == null) {
+                            continue;
                         }
-                        searchData.setValue(list);
-                        return;
+                        String key = entity.mpId.toString();
+                        if (cartCountMap.containsKey(key)) {
+                            entity.quantityInCart = cartCountMap.get(key);
+                        } else {
+                            entity.quantityInCart = 0;
+                        }
                     }
-                    searchData.setValue(list);
+                    needRefreshAllData.setValue(true);
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
-                    if (isLoading) {
-                        hideLoading();
-                    }
-                    searchData.setValue(list);
                 });
     }
 

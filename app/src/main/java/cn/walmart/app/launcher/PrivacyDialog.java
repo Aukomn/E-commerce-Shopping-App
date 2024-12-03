@@ -54,6 +54,9 @@ public class PrivacyDialog extends DialogFragment {
     private Map<Integer, EntryTerm> mContent;
 
     public static PrivacyDialog instance(String title, List<EntryTerm> content) {
+        if(null==content){
+            content = new ArrayList<>();
+        }
         Bundle arguments = new Bundle();
         arguments.putString(KEY_TITLE, title);
         arguments.putParcelableArrayList(KEY_CONTENT, new ArrayList<>(content));
@@ -141,6 +144,9 @@ public class PrivacyDialog extends DialogFragment {
 
     private Map<Integer, EntryTerm> convert() {
         List<EntryTerm> list = Objects.requireNonNull(getArguments()).getParcelableArrayList(KEY_CONTENT);
+        if(null==list||list.size()==0){
+            ToastUtil.alertCenter(getContext(), "获取用户协议失败");
+        }
         Map<Integer, EntryTerm> result = new LinkedHashMap<>();
 
         for (EntryTerm term : list) {

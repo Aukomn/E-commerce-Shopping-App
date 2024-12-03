@@ -6,6 +6,7 @@ import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
@@ -33,6 +34,11 @@ import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -41,6 +47,7 @@ import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ResultCode;
+import cn.walmart.app.event.PictureEntityEvent;
 import cn.walmart.app.group.bean.GroupBannerBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
@@ -150,6 +157,7 @@ public class PersonalInfoFragment extends BaseFragment {
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
+        EventBus.getDefault().register(this);
         initInfo();
     }
 
@@ -171,12 +179,12 @@ public class PersonalInfoFragment extends BaseFragment {
         switch (view.getId()) {
             case R.id.iv_goback:
                 pop();
-
                 break;
             case R.id.avatar:
 //                Toast.makeText(_mActivity, "点击了头像", Toast.LENGTH_SHORT).show();
-                updateAvatar();
-
+//                updateAvatar();
+                //头像icon选择
+                choiceUseHeadIconAction();
                 break;
             case R.id.annul_layout:
                 start(new AnnulFragment());
@@ -189,6 +197,10 @@ public class PersonalInfoFragment extends BaseFragment {
 
     private void updateAvatar() {
         showChoicePictureSourcePopup();
+    }
+
+    private void choiceUseHeadIconAction(){
+        start(new ChoiceUseHeadIconFragment());
     }
 
     /**
@@ -361,6 +373,8 @@ public class PersonalInfoFragment extends BaseFragment {
                         photoUri = data.getData();
                     }
                     doUploadPhoto(photoUri);
+                    //获取本地图片更新到头像上
+                    EventBus.getDefault().post(new PictureEntityEvent(this,1,photoUri));
                     break;
             }
         }
@@ -509,4 +523,30 @@ public class PersonalInfoFragment extends BaseFragment {
 //                });
 
 //    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        EventBus.getDefault().unregister(this);
+    }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onPayEvent(PictureEntityEvent event) throws FileNotFoundException {
+        switch (event.getType()){
+            case 1:
+                Glide.with(_mActivity).load(event.getPictureUrl()).apply(GlideUtils.circleCrop(4)).into(avatar);
+                avatar.setImageBitmap(BitmapFactory.decodeStream(this.getContext().getContentResolver().openInputStream(event.getPictureUrl())));
+                break;
+            case 2:
+                Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(avatar);
+                break;
+            case 3:
+                Glide.with(_mActivity).load(R.mipmap.boy_avatar).apply(GlideUtils.circleCrop(4)).into(avatar);
+
+                break;
+            case 4:
+                Glide.with(_mActivity).load(R.mipmap.girl_avatar).apply(GlideUtils.circleCrop(4)).into(avatar);
+                break;
+        }
+
+    }
 }

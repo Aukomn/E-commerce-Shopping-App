@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -86,8 +87,10 @@
                 android:layout_toStartOf="@id/btn_all"
                 android:overScrollMode="never"
                 android:scrollbars="none"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 tools:ignore="RtlSymmetry"
-                tools:itemCount="1"
+                tools:itemCount="10"
                 tools:listitem="@layout/item_primary_category" />
 
             <View
@@ -112,6 +115,7 @@
             android:layout_height="match_parent"
             android:background="@drawable/shape_bg_f3f5f6_top_left_12"
             android:overScrollMode="never"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:itemCount="10"
             tools:listitem="@layout/item_secondary_category" />
 
@@ -126,6 +130,7 @@
                 android:layout_height="0.3dp" />
 
             <LinearLayout
+                android:id="@+id/lila_three"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_35"
                 android:gravity="center_vertical"
@@ -137,8 +142,10 @@
                     android:layout_height="match_parent"
                     android:layout_marginStart="@dimen/dp_12"
                     android:layout_weight="1"
+                    android:orientation="horizontal"
                     android:overScrollMode="never"
-                    tools:itemCount="1"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:itemCount="8"
                     tools:listitem="@layout/item_three_category" />
 
                 <ImageView
@@ -253,13 +260,26 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent">
 
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rv_product"
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:overScrollMode="never"
-                        tools:itemCount="2"
-                        tools:listitem="@layout/item_category_product" />
+                        android:layout_height="match_parent">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rv_product"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:overScrollMode="never"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                            tools:itemCount="2"
+                            tools:listitem="@layout/item_category_product" />
+
+                        <cn.walmart.app.platform.search.widget.FilterView
+                            android:id="@+id/filterView"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
+                    </FrameLayout>
+
                 </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 
                 <LinearLayout

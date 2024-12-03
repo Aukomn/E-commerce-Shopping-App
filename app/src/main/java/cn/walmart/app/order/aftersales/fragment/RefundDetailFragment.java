@@ -46,7 +46,7 @@ import cn.walmart.app.arrivalshop.fragment.ArrivalShopCmsFragment;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
@@ -162,7 +162,7 @@ public class RefundDetailFragment extends BaseFragment {
             }
             long mpid = refundDetailItemAdapter.getData().get(i).getMpId();
 //            start(GoodsDetailFragment.newInstance(String.valueOf(mpid)));
-            GoodsDetailActivity.startActivity(getContext(),String.valueOf(mpid));
+            GoodsDetailFragment.startFragment(this,String.valueOf(mpid));
         });
 
         getGoodList();

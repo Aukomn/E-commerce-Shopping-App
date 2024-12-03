@@ -93,7 +93,7 @@ public class DialogUtil {
 
     //  ---------------易佳购gif样式
     public static void showYJGLoadingDialog(Context context) {
-        showLoadingDialog(context, false, null);
+        showLoadingDialog(context, true, null);
     }
 
     public static boolean isYJGShowing() {
@@ -106,7 +106,7 @@ public class DialogUtil {
             return;
         sYJGLoadingDialog = new YJGLoadingDialog(context);
         sYJGLoadingDialog.setCancelable(cancelable);
-        sYJGLoadingDialog.setCanceledOnTouchOutside(false);
+        sYJGLoadingDialog.setCanceledOnTouchOutside(true);
         sYJGLoadingDialog.setOnCancelListener(onCancelListener);
         sYJGLoadingDialog.show();
     }

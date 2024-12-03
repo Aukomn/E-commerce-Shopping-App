@@ -1,6 +1,7 @@
 package cn.walmart.app.address.viewmodel;
 
 import android.annotation.SuppressLint;
+import android.util.Log;
 
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.MutableLiveData;
@@ -40,6 +41,13 @@ public class AddressViewModel extends BaseViewModel {
     public final MutableLiveData<List<StoreIdTypeBean>> positionerLiveData = new MutableLiveData<>();
     public final MutableLiveData<String> positionerFailLiveData = new MutableLiveData<>();
     public final MutableLiveData<Boolean> callAddressChangeLiveData = new MutableLiveData<>();
+
+
+    /** 是否有地址 */
+    public boolean hasAddress() {
+        List<AddressListItem> deliveryAddressList = ShareInfo.getInstance().getDeliveryAddressList();
+        return deliveryAddressList != null && !deliveryAddressList.isEmpty();
+    }
 
     /** 初始化地址 */
     @SuppressLint("CheckResult")
@@ -88,7 +96,11 @@ public class AddressViewModel extends BaseViewModel {
                 int error = LocationManager.getInstance().getError();
                 if (error == LocationManager.ERROR_NOT) {//定位成功
                     LocationAddressInfo locationAddressInfo = LocationManager.getInstance().generateLocationAddressInfo();
-                    callAddressChange(fragment, locationAddressInfo, null);
+                    if (addressInfos == null || addressInfos.isEmpty()) {
+                        callAddressChange(fragment, locationAddressInfo, null);
+                    } else {
+                        locationFail(fragment, addressInfos);
+                    }
                 } else {//定位失败,取最近一次的收货地址
                     locationFail(fragment, addressInfos);
                 }
@@ -127,8 +139,8 @@ public class AddressViewModel extends BaseViewModel {
 
     /** 最近一次的添加地址 */
     private AddressListItem getRecentAddress(List<AddressListItem> addressInfos) {
-        if (addressInfos.isEmpty()) return null;
-        return addressInfos.get(addressInfos.size() - 1);
+        if (addressInfos == null || addressInfos.isEmpty()) return null;
+        return addressInfos.get(0);
     }
 
     /** 请求地址列表 */
@@ -207,12 +219,16 @@ public class AddressViewModel extends BaseViewModel {
                     ShareInfo info = ShareInfo.getInstance();
                     info.setPositioner(positioner);
                     info.setStoreIdTypeList(storeIdTypeList);
-                    if (locationAddressInfo != null) {
-                        ShareInfo.getInstance().setLocationAddressInfo(locationAddressInfo);
-                        LocationManager.getInstance().callAddressChange();
-                    } else if (currentAddressInfo != null) {
-                        ShareInfo.getInstance().setCurrentAddressInfo(currentAddressInfo);
-                        LocationManager.getInstance().callAddressChange();
+                    try {
+                        if (locationAddressInfo != null) {
+                            ShareInfo.getInstance().setLocationAddressInfo(locationAddressInfo);
+                            LocationManager.getInstance().callAddressChange();
+                        } else if (currentAddressInfo != null) {
+                            ShareInfo.getInstance().setCurrentAddressInfo(currentAddressInfo);
+                            LocationManager.getInstance().callAddressChange();
+                        }
+                    } catch (Exception e) {
+                        Log.e("callAddressChange", e.getMessage());
                     }
                     EventBus.getDefault().post(new AddressChangeSuccessEvent(this, AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS));
                     callAddressChangeLiveData.setValue(true);
@@ -239,6 +255,15 @@ public class AddressViewModel extends BaseViewModel {
                     List<AddressListItem> addressInfos = result.getData();
                     if (addressInfos == null) {
                         addressInfos = new ArrayList<>();
+                    }
+                    ShareInfo.getInstance().setDeliveryAddressList(addressInfos);
+                    if (addressInfos.size() > 0){
+                        CurrentAddressInfo currentAddressInfo = new CurrentAddressInfo();
+                        currentAddressInfo.deliveryAddressInfo.latitude = addressInfos.get(0).getLatitude();
+                        currentAddressInfo.deliveryAddressInfo.longitude = addressInfos.get(0).getLongitude();
+                        currentAddressInfo.deliveryAddressInfo.regionCode = addressInfos.get(0).getRegionCode();
+                        currentAddressInfo.deliveryAddressInfo.cityCode = addressInfos.get(0).getCityCode();
+                        callAddressChange(fragment,null,currentAddressInfo);
                     }
                     return Observable.just(addressInfos);
                 });

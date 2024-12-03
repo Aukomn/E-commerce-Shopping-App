@@ -210,6 +210,15 @@ public class GoodModuleDataBean {
 
         private int quantityInCart; //  已加车个数
 
+        private String index;//首页橱窗栏目
+
+        public String getIndex() {
+            return index;
+        }
+
+        public void setIndex(String index) {
+            this.index = index;
+        }
 
         private List<ScriptBean> scripts;  // 角标
 
@@ -854,6 +863,9 @@ public class GoodModuleDataBean {
 
         public void setDeliveryType(int deliveryType) {
             this.deliveryType = deliveryType;
+        }
+
+        public void setProductOperateType(String s) {
         }
 
         public static class ScriptBean{

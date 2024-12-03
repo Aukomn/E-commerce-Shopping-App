@@ -19,14 +19,14 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.utils.PushUtils;
+//import cn.walmart.app.utils.PushUtils;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import butterknife.BindView;
-import cn.jpush.android.api.JPushInterface;
+//import cn.jpush.android.api.JPushInterface;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 
@@ -115,23 +115,23 @@ public class OneKeyLoginFragment extends LoginBaseFragment implements View.OnCli
 
 
     public void bundleAlias() {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .bundleAlias(JPushInterface.getRegistrationID(this.getActivity()), 1)
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(MmsCode -> {
-                    if (MmsCode.isSuccessful()) {
-                        JPushInterface.setAlias(this.getActivity(), 1, MmsCode.getData());
-                        setJiguang(getContext());
-                        EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGIN));
-                        finishAllActivities(Activity.RESULT_OK);
-                    }
-                }, throwable -> {
-                    EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGIN));
-                    finishAllActivities(Activity.RESULT_OK);
-                });
+//        RetrofitClient.getInstance()
+//                .getNewApiService()
+//                .bundleAlias(JPushInterface.getRegistrationID(this.getActivity()), 1)
+//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY))
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(MmsCode -> {
+//                    if (MmsCode.isSuccessful()) {
+//                        JPushInterface.setAlias(this.getActivity(), 1, MmsCode.getData());
+//                        setJiguang(getContext());
+//                        EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGIN));
+//                        finishAllActivities(Activity.RESULT_OK);
+//                    }
+//                }, throwable -> {
+//                    EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGIN));
+//                    finishAllActivities(Activity.RESULT_OK);
+//                });
 
     }
 
@@ -139,7 +139,7 @@ public class OneKeyLoginFragment extends LoginBaseFragment implements View.OnCli
         // 保存极光推送
         saveRejId(context);
         // 设置推送声音和震动
-        PushUtils.setNoticeAndZD(context);
+//        PushUtils.setNoticeAndZD(context);
     }
 
     private void saveRejId(final Context context) {

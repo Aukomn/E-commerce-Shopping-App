@@ -1,7 +1,6 @@
 package cn.walmart.app.platform.home.selectcity.activities;
 
 import android.Manifest;
-import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -13,8 +12,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
 import android.provider.Settings;
+import android.text.Html;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -23,9 +22,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.AbsListView;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
-import android.widget.GridView;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -38,12 +35,18 @@ import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
 import cn.walmart.app.R;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.LocationManager;
-import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.home.selectcity.binding.Bind;
 import cn.walmart.app.platform.home.selectcity.binding.ViewBinder;
 import cn.walmart.app.platform.home.selectcity.model.CityEntity;
@@ -54,16 +57,6 @@ import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-
-import pub.devrel.easypermissions.EasyPermissions;
 
 /**
  * @author : LiChao
@@ -363,7 +356,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 TextView city_item_hint_tv = convertView.findViewById(R.id.city_item_hint_tv);
                 curCityNameTv = convertView.findViewById(R.id.cur_city_name_tv);
 
-                if (TextUtils.isEmpty(locationCity)) {
+                if (!LocationManager.getInstance().locationAndGpsEnable()) {
                     getLocationTv.setText("去开启");
                     city_item_hint_tv.setText("未授权定位服务");
                     curCityNameTv.setVisibility(View.GONE);
@@ -371,7 +364,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                         @Override
                         public void onClick(View v) {
                             //获取定位
-                            if (!locationEnable() || !isGpsOPen(SelectCityActivity.this)) {
+                            if (!LocationManager.getInstance().locationAndGpsEnable()) {
                                 doApplyPermissions();
                             }
                         }
@@ -379,6 +372,12 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 } else {
                     curCityNameTv.setVisibility(View.VISIBLE);
                     getLocationTv.setText("重新定位");
+                    getLocationTv.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            homePageLocation();
+                        }
+                    });
                     city_item_hint_tv.setText("当前定位");
                     curCityNameTv.setText(locationCity);
                     curCityNameTv.setOnClickListener(new View.OnClickListener() {
@@ -426,7 +425,12 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 CityEntity cityEntity = totalCityList.get(position);
                 holder.cityKeyTv.setVisibility(View.VISIBLE);
                 holder.cityKeyTv.setText(getAlpha(cityEntity.getKey()));
-                holder.cityNameTv.setText(cityEntity.getName());
+                String searchText = edit_text.getText().toString().trim();
+                String cityName = cityEntity.getName();
+                if (!TextUtils.isEmpty(searchText)) {
+                    cityName = cityName.replace(searchText, "<font color='#0787F3'>" + searchText + "</font>");
+                }
+                holder.cityNameTv.setText(Html.fromHtml(cityName));
 
                 if (position >= 1) {
                     CityEntity preCity = totalCityList.get(position - 1);
@@ -461,14 +465,14 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                     public void onPermissionsChecked(MultiplePermissionsReport report) {
                         super.onPermissionsChecked(report);
                         if (report.areAllPermissionsGranted()) {
-                            if (isGpsOPen(SelectCityActivity.this)) {
+                            if (LocationManager.getInstance().isGpsOPen(SelectCityActivity.this)) {
                                 homePageLocation();
                             } else {
                                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                                 startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
                             }
                         } else {
-                            if (!isGpsOPen(SelectCityActivity.this)) {
+                            if (!LocationManager.getInstance().isGpsOPen(SelectCityActivity.this)) {
                                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                                 startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
                             } else {
@@ -512,6 +516,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
             @Override
             public void onLocationManagerFinish() {
+                DialogUtil.dismissLoadingDialog();
                 if (LocationManager.getInstance().getError() == LocationManager.ERROR_NOT) {
                     ShareInfo info = ShareInfo.getInstance();
                     curCityNameTv.setText(info.getCity());
@@ -524,10 +529,6 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 }
             }
         };
-    }
-
-    public boolean locationEnable() {
-        return EasyPermissions.hasPermissions(this, necessaryPermissions());
     }
 
     //定位所需权限
@@ -544,24 +545,12 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 //        if (resultCode == Activity.RESULT_OK) {
         switch (requestCode) {
             case REQUEST_CODE_OPEN_GPS:
-                if (locationEnable() && isGpsOPen(this)) {
+                if (LocationManager.getInstance().locationAndGpsEnable()) {
                     homePageLocation();
                 }
                 break;
         }
 //        }
-    }
-
-    /**
-     * 判断GPS是否开启，GPS或者AGPS开启一个就认为是开启的
-     *
-     * @param context
-     * @return true 表示开启
-     */
-    public boolean isGpsOPen(Context context) {
-        android.location.LocationManager locationManager
-                = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
-        return locationManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER);
     }
 
 //    /**
@@ -657,7 +646,12 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
             CityEntity cityEntity = cityEntities.get(position);
             holder.cityKeyTv.setVisibility(View.GONE);
-            holder.cityNameTv.setText(cityEntity.getName());
+            String searchText = edit_text.getText().toString().trim();
+            String cityName = cityEntity.getName();
+            if (!TextUtils.isEmpty(searchText)) {
+                cityName = cityName.replace(searchText, "<font color='#0787F3'>" + searchText + "</font>");
+            }
+            holder.cityNameTv.setText(Html.fromHtml(cityName));
 
             return convertView;
         }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android" android:enterFadeDuration="200" android:exitFadeDuration="200">
+    <item android:state_pressed="true">
+        <shape android:shape="oval">
+            <stroke android:width="@dimen/dp_1" android:color="@color/color_a1a1a1" />
+            <solid android:color="#71B8F4" />
+            <corners android:bottomLeftRadius="@dimen/dp_2" android:topLeftRadius="@dimen/dp_2" />
+        </shape>
+    </item>
+    <item android:state_pressed="false">
+        <shape android:shape="oval">
+            <stroke android:width="@dimen/dp_1" android:color="@color/color_a1a1a1" />
+            <corners android:bottomLeftRadius="@dimen/dp_2" android:topLeftRadius="@dimen/dp_2" />
+        </shape>
+    </item>
+</selector>

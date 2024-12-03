@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="46dp"
+    android:id="@+id/ll_itemOnclick"
     android:gravity="center"
     android:orientation="horizontal">
 
@@ -18,9 +19,10 @@
     <CheckBox
         android:id="@+id/checkbox"
         android:layout_width="wrap_content"
+        android:clickable="false"
         android:layout_height="wrap_content"
         android:background="@drawable/select_check_btn"
         android:button="@null"
-        android:enabled="false" />
+        android:enabled="true" />
 
 </LinearLayout>

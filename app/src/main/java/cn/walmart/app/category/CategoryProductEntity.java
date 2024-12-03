@@ -10,8 +10,11 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
 
     @Override
     public int getItemType() {
-        if (categoryName.equals("猜你喜欢")) {
-            return 0;
+        if (categoryName.equals("GUESS_LIKE")) {
+            return -1;
+        }
+        if (categoryName.equals("NO_MORE_DATA")) {
+            return -2;
         }
         return StringUtils.isEmpty(mpName) && StringUtils.isEmpty(picUrl) ? 0 : 1;
     }
@@ -20,6 +23,7 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public String code;
     public String mpName;
     public String subtitle;
+    public String picUrl;
     public Integer type;
     public Long brandId;
     public String brandName;
@@ -36,17 +40,23 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public String storeName;
 
     public List<String> storeTags;
-    public Double price;
     public Object distance;
 
-    public Double minPrice;
-
+    public Double salePriceWithTax;
+    public Double salePriceWithoutTax;
+    // 市场价
     public Double marketPrice;
+    // 促销价
+    public Double hermesPrice;
+    // 会员价
+    public Double memberPrice;
+
     public Double stockNum;
-    public String picUrl;
 
     public CategoryProductsPriceEntity.Tags optionTagList;
     public String hermesPriceTag;
+
+    public String unit;
 
     public String url60x60;
     public String url100x100;
@@ -61,18 +71,12 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public List<String> deliveryTags;
 
     public List<ScriptsDTO> scripts;
+    public boolean spuFlag;
 
     public static class ScriptsDTO {
         // 显示类型0、无 1、主图左上 2、主图右上  3、商品名称前 4、价格区
         public Integer displayType;
         public String scriptName;
         public String scriptIconUrl;
-    }
-
-    public double getPrice() {
-        if (price == null) {
-            return 0;
-        }
-        return price;
     }
 }

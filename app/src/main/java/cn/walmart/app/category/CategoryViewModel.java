@@ -34,12 +34,12 @@ public class CategoryViewModel extends BaseViewModel {
     public final MutableLiveData<Boolean> refreshOrLoadMore = new MutableLiveData<>();
     public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
 
-    public void getCateList(BaseFragment context) {
+    public void getCateList(BaseFragment context) { //获取分类列表
         showLoading(context.requireContext());
         Map<String, Object> params = new ArrayMap<>();
         params.put("type", 1);
         params.put("pageType", 1);
-        params.put("deliveryType", 1); //1: 极速达 2: 半日达 3: 全城配 4: 全球购
+//        params.put("deliveryType", Arrays.asList(1,2,3,4)); //1: 极速达 2: 半日达 3: 全城配 4: 全球购
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getCategoryList(params)
@@ -56,10 +56,10 @@ public class CategoryViewModel extends BaseViewModel {
     public void getNextLevelCateList(BaseFragment context, Long cateId) {
         Map<String, Object> params = new ArrayMap<>();
         params.put("navCategoryIds", cateId);
-        params.put("preview", 0);
+        params.put("preview", 1);
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getNextLevelCategoryList(params)
+                .getNextLevelCategoryList(params)//二级目录
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
@@ -70,6 +70,16 @@ public class CategoryViewModel extends BaseViewModel {
 
                         String str = result.getData().get(String.valueOf(cateId));
                         SecondaryCategoryEntity entity = GsonUtils.fromJson(str, SecondaryCategoryEntity.class);
+                        for (SecondaryCategoryEntity child : entity.getChildren()) {
+                            child.setSelected(false);
+                        }
+
+                        SecondaryCategoryEntity recommend = new SecondaryCategoryEntity();
+                        recommend.setSelected(true);
+                        recommend.setName("为您推荐");
+
+                        entity.getChildren().add(0, recommend);
+
                         secondaryCategory.postValue(entity);
                     } else {
                         secondaryCategory.postValue(null);
@@ -126,9 +136,13 @@ public class CategoryViewModel extends BaseViewModel {
                         for (CategoryProductEntity item : list) {
                             for (CategoryProductsPriceEntity priceEntity : productsPrice) {
                                 if (Objects.equals(item.mpId, priceEntity.mpId)) {
-                                    item.price = priceEntity.salePriceWithTax;
+                                    item.salePriceWithoutTax = priceEntity.salePriceWithoutTax;
+                                    item.salePriceWithTax = priceEntity.salePriceWithTax;
                                     item.marketPrice = priceEntity.marketPrice;
-                                    item.minPrice = priceEntity.livePrice;
+                                    item.hermesPrice = priceEntity.hermesPrice;
+                                    item.memberPrice = priceEntity.memberPrice;
+                                    item.unit = priceEntity.unit;
+
                                     item.stockNum = priceEntity.stockNum;
                                     item.hermesPriceTag = priceEntity.hermesPriceTag;
                                     item.optionTagList = priceEntity.optionTagList;
@@ -164,7 +178,7 @@ public class CategoryViewModel extends BaseViewModel {
     }
 
 
-    public void getFilter(BaseFragment context) {
+    public void getFilter(BaseFragment context) {  //筛选列表
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getFilterList()

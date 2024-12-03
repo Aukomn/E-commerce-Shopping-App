@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:paddingLeft="@dimen/dp_16"
+    android:paddingRight="@dimen/dp_16"
+    android:orientation="vertical">
+    <LinearLayout
+        android:id="@+id/ll_itemViewbtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_12"
+        android:orientation="horizontal">
+        <cn.walmart.app.widget.RatioImageView
+            android:id="@+id/iv_picture"
+            android:layout_width="@dimen/dp_60"
+            android:layout_height="@dimen/dp_60"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_placeholder"
+            app:riv_ratio="0"
+            tools:src="@drawable/image_placeholder" />
+        <TextView
+            android:id="@+id/tv_ShopName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:layout_weight="1"
+            android:layout_marginTop="@dimen/dp_5"
+            android:textSize="@dimen/dp_14"
+            android:textColor="#111314"
+            android:text="奥利奥 超薄脆0糖0卡黑巧味夹心饼干 760g"/>
+        <ImageView
+            android:id="@+id/iv_pingjiaCP"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/dp_5"
+            android:src="@mipmap/chaping_icons"/>
+        <ImageView
+            android:id="@+id/iv_pingjiaHP"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/dp_5"
+            android:src="@mipmap/haoping_icons"/>
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/ll_pingjiaView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/dp_12"
+        android:orientation="vertical"
+        tools:visibility="visible">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recy_PJBQView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:itemCount="2"
+            tools:listitem="@layout/recy_shoppingjia_item_layout" >
+        </androidx.recyclerview.widget.RecyclerView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/shop_image_pingjia_bg">
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="100dp">
+                <EditText
+                    android:id="@+id/et_pingjia"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:hint="可以从包装、体验等多个角度进行描述哦！"
+                    android:textSize="13dp"
+                    android:gravity="top"
+                    android:padding="8dp"
+                    android:textColorHint="#AFB4B6"
+                    android:textColor="#111314"
+                    android:background="@null"/>
+
+            </RelativeLayout>
+            <TextView
+                android:id="@+id/tv_wordText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/dp_13"
+                android:layout_gravity="right"
+                android:layout_marginBottom="5dp"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="@dimen/dp_12"
+                android:layout_alignParentBottom="true"
+                android:textColor="#AFB4B6"
+                android:hint="0/200"/>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recy_imageView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingLeft="@dimen/dp_8"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:layout_marginTop="12dp"
+        android:background="#E3E5E6"/>
+
+</LinearLayout>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical">
+    <RelativeLayout
+        android:background="@color/color_F3F5F6"
+        android:id="@+id/ly_title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_48">
+
+        <ImageView
+            android:id="@+id/iv_goback"
+            android:layout_width="@dimen/dp_48"
+            android:layout_height="@dimen/dp_48"
+            android:scaleType="centerInside"
+            android:src="@mipmap/back_icon"
+            app:tint="@color/color_333333" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="选择退货商品"
+            android:textColor="@color/color_333333"
+            android:textSize="@dimen/sp_18" />
+
+    </RelativeLayout>
+
+ <com.scwang.smartrefresh.layout.SmartRefreshLayout
+     android:id="@+id/smartrefreshlayout"
+     android:layout_width="match_parent"
+     android:layout_height="0dp"
+     android:layout_weight="1">
+     <androidx.recyclerview.widget.RecyclerView
+         android:id="@+id/rv_order_list"
+         android:layout_width="match_parent"
+         android:layout_height="match_parent"
+         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+ </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+
+     <androidx.constraintlayout.widget.ConstraintLayout
+         android:id="@+id/ctl_enter"
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content">
+
+         <RelativeLayout
+             app:layout_constraintRight_toRightOf="parent"
+             app:layout_constraintTop_toTopOf="parent"
+             app:layout_constraintBottom_toBottomOf="parent"
+              app:layout_constraintLeft_toLeftOf="parent"
+             android:id="@+id/bottom_view"
+             android:layout_width="match_parent"
+             android:layout_height="match_parent"
+             android:layout_alignParentBottom="true"
+             android:layout_marginBottom="8dp"
+             android:background="@drawable/shape_16dp_white">
+             <CheckBox
+                 android:id="@+id/cb_item_choice"
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:layout_centerVertical="true"
+                 android:layout_gravity="center_vertical"
+                 android:layout_marginLeft="@dimen/dp_12"
+                 android:checked="false"
+                 android:button="@drawable/sel_default_address_choice"
+                 android:layout_marginRight="@dimen/dp_4"
+                 android:drawablePadding="@dimen/dp_3" />
+             <TextView
+                 android:id="@+id/tv_select_all"
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:layout_centerVertical="true"
+                 android:layout_toRightOf="@+id/cb_item_choice"
+                 android:text="全选"
+                 android:textColor="#FF5C6163"
+                 android:textSize="12sp" />
+             <TextView
+                 android:id="@+id/go_pay"
+                 android:layout_width="245dp"
+                 android:layout_height="40dp"
+                 android:layout_alignParentRight="true"
+                 android:layout_centerVertical="true"
+                 android:layout_marginVertical="9dp"
+                 android:layout_marginRight="@dimen/dp_12"
+                 android:background="@drawable/shape_34dp_delete"
+                 android:gravity="center"
+                 android:text="确定(0)"
+                 android:textColor="@color/white" />
+         </RelativeLayout>
+     </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.appcompat.widget.LinearLayoutCompat>

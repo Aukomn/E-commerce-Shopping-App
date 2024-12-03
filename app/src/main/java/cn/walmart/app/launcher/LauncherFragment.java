@@ -13,6 +13,7 @@ import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.helipay.sdk.minipay.api.MNApi;
 import com.helipay.zsppay_lib.ZSPPayApi;
+import com.igexin.sdk.PushManager;
 import com.sobot.chat.SobotApi;
 import com.sobot.chat.SobotUIConfig;
 import com.sobot.chat.ZCSobotApi;
@@ -20,16 +21,12 @@ import com.sobot.chat.api.apiUtils.SobotBaseUrl;
 import com.sobot.chat.api.enumtype.SobotChatAvatarDisplayMode;
 import com.sobot.chat.api.enumtype.SobotChatTitleDisplayMode;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-import com.unionpay.mobile.android.utils.PreferenceUtils;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import cn.jiguang.api.utils.JCollectionAuth;
-import cn.jpush.android.api.JPushInterface;
-import cn.walmart.app.BuildConfig;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
@@ -176,10 +173,12 @@ public class LauncherFragment extends BaseFragment {
 
     //同意隐私后，再初始化第三方sdk
     public void initThirdPartySDK() {
-        JCollectionAuth.setAuth(App.getInstance(), true);
-        JCollectionAuth.enableAutoWakeup(App.getInstance(), false);
-        JPushInterface.init(App.getInstance());
-        JPushInterface.setDebugMode(BuildConfig.DEBUG);
+//        JCollectionAuth.setAuth(App.getInstance(), true);
+//        JCollectionAuth.enableAutoWakeup(App.getInstance(), false);
+//        JPushInterface.init(App.getInstance());
+//        JPushInterface.setDebugMode(BuildConfig.DEBUG);
+        PushManager.getInstance().preInit(App.getInstance());
+        PushManager.getInstance().initialize(App.getInstance());
         /**
          * OneLogin 初始化
          */
@@ -430,6 +429,7 @@ public class LauncherFragment extends BaseFragment {
             ShareInfo.getInstance().welcomeAdInfo = null;
             startWithPop(new SplashFragment());
         } else {
+            initThirdPartySDK();
             startWelcomeADPageIfExistADInfo();
         }
     }
@@ -454,13 +454,13 @@ public class LauncherFragment extends BaseFragment {
                 return;
             }
 
-            final boolean needUpdate = isNeedShow(getContext(),entryTerms);
+            final boolean needUpdate = isNeedShow(getContext(), entryTerms);
             if (needUpdate) {
                 PrivacyDialog dialog = PrivacyDialog.instance(getString(R.string.privacy_policy_update), entryTerms);
                 dialog.setOnConfirmListener(agree -> {
                     if (agree) {
                         CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_PRIVACY_AGREEMENT, true);
-                        savePrivacyVersion(getContext(),entryTerms);
+                        savePrivacyVersion(getContext(), entryTerms);
                         startMainPageIfNotNeedGuide();
                     } else {
                         System.exit(0);
@@ -477,15 +477,15 @@ public class LauncherFragment extends BaseFragment {
     }
 
     public static boolean isNeedShow(Context context, List<EntryTerm> serverTerms) {
-        if(null==serverTerms||serverTerms.size()<=0){
+        if (null == serverTerms || serverTerms.size() <= 0) {
             return true;
         }
         for (EntryTerm entryTerm : serverTerms) {
-            if (entryTerm!=null) {
-                String versionKey = "privacy_"+entryTerm.getEntryTermsId();
-                int cacheVersion = PreferenceUtil.getInt(context,versionKey,-1);
-                if(entryTerm.getVersionNo()!=cacheVersion){
-                    PreferenceUtil.clearStartWithSpecificKey(context,"privacy_");
+            if (entryTerm != null) {
+                String versionKey = "privacy_" + entryTerm.getEntryTermsId();
+                int cacheVersion = PreferenceUtil.getInt(context, versionKey, -1);
+                if (entryTerm.getVersionNo() != cacheVersion) {
+                    PreferenceUtil.clearStartWithSpecificKey(context, "privacy_");
                     return true;
                 }
             }
@@ -493,11 +493,11 @@ public class LauncherFragment extends BaseFragment {
         return false;
     }
 
-    public static void savePrivacyVersion(Context context ,List<EntryTerm> serverTerms) {
+    public static void savePrivacyVersion(Context context, List<EntryTerm> serverTerms) {
         for (EntryTerm entryTerm : serverTerms) {
-            if (entryTerm!=null) {
-                String versionKey = "privacy_"+entryTerm.getEntryTermsId();
-                PreferenceUtil.putInt(context ,versionKey,entryTerm.getVersionNo());
+            if (entryTerm != null) {
+                String versionKey = "privacy_" + entryTerm.getEntryTermsId();
+                PreferenceUtil.putInt(context, versionKey, entryTerm.getVersionNo());
             }
         }
     }

@@ -37,7 +37,7 @@ import cn.walmart.app.login.fragment.PrivacyAgreementText;
 import cn.walmart.app.login.fragment.WXLoginItem;
 import cn.walmart.app.platform.shopdetails.fragment.PlatformShopSearchResultFragment;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.PushUtils;
+//import cn.walmart.app.utils.PushUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 

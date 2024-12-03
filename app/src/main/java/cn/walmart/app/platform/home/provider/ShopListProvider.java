@@ -46,14 +46,13 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.detail.GoodsDetailActivity;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.login.onekey.utils.DensityUtils;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailFragment;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
@@ -631,7 +630,7 @@ public class ShopListProvider extends BaseItemProvider<PlatformPageMultiItem, Ba
                                 mFragment.start(HomeShopDetailsFragment.getInstance(String.valueOf(item.getStoreId())));
                             } else {
 //                                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
-                                GoodsDetailActivity.startActivity(mFragment.getContext(), String.valueOf(item.getMpId()));
+                                GoodsDetailFragment.startFragment(mFragment, String.valueOf(item.getMpId()));
                             }
                         });
             } catch (Exception e) {

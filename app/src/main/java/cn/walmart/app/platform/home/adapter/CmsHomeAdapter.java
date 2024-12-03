@@ -28,6 +28,7 @@ import cn.walmart.app.platform.home.provider.Cdata8Provider;
 import cn.walmart.app.platform.home.provider.Cdata9Provider;
 import cn.walmart.app.platform.home.provider.CountDownProvider;
 import cn.walmart.app.platform.home.provider.CouponProvider;
+import cn.walmart.app.platform.home.provider.CustomerNewTryBuyProvider;
 import cn.walmart.app.platform.home.provider.DefaultProvider;
 import cn.walmart.app.platform.home.provider.DisplayWindowProvider;
 import cn.walmart.app.platform.home.provider.FuncBannerProvider;
@@ -74,6 +75,7 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     WidgetsTabsProvider widgetsTabsProvider;
     TwoColumnsPagingProvider twoColumnsPagingProvider;
     ShopListPagingProvider shopListPagingProvider;
+    CustomerNewTryBuyProvider customerNewTryBuyProvider;
     NearbyShopsPagingProvider nearbyShopsPagingProvider;
     RectangleShopPagingProvider rectangleShopPagingProvider;
     ThreeColumnsPagingProvider threeColumnsPagingProvider;
@@ -87,7 +89,7 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     public static final int ITEM_HEAT_MAP = 19;//热图区
     public static final int ITEM_TABS = 21;//页签
     public static final int ITEM_COUPON = 29;//优惠券
-    public static final int DISPLAY_WINDOW = 47;//橱窗
+    public static final int DISPLAY_WINDOW = 48;//橱窗
     public static final int ITEM_GOODS_R1C2 = 31;//一行两列
     //未分页的情况，单独处理下(固定数量)
     public static final int ITEM_GOODS_R1C2_FIX_NUM = 41;//一行两列
@@ -134,6 +136,8 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
 
     public static final int RECTANGLE_SHOP_FIX_NUM = 45;//矩形店铺
     public static final int SHOP_LIST_FIX_NUM = 46;//店铺列表
+    public static final int CUSTOMER_NEW_TRY_BUY = 0;//新人尝鲜价
+
 
     public CmsHomeAdapter(BaseFragment mFragment) {
         super(null);
@@ -190,6 +194,11 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
                     shopListPagingProvider.load();
                 }
                 break;
+            /*case CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY:
+                if(customerNewTryBuyProvider != null){
+                    customerNewTryBuyProvider.load();
+                }*/
+                /*break;*/
             case CmsHomeAdapter.ITEM_GOODS_R1C2:
                 if(twoColumnsPagingProvider != null){
                     twoColumnsPagingProvider.load();
@@ -251,7 +260,7 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         widgetsTabsProvider = new WidgetsTabsProvider(mFragment,this);
         mProviderDelegate.registerProvider(widgetsTabsProvider);
         //橱窗
-        //mProviderDelegate.registerProvider(new DisplayWindowProvider(mFragment));
+        mProviderDelegate.registerProvider(new DisplayWindowProvider(mFragment));
         //一行两列
         twoColumnsPagingProvider = new TwoColumnsPagingProvider(mFragment);
         mProviderDelegate.registerProvider(twoColumnsPagingProvider);
@@ -260,6 +269,8 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         mProviderDelegate.registerProvider(threeColumnsPagingProvider);
         //优惠劵
         mProviderDelegate.registerProvider(new CouponProvider(mFragment));
+        //新人尝鲜价
+        mProviderDelegate.registerProvider(new CustomerNewTryBuyProvider(mFragment));
         //辅助空白
         mProviderDelegate.registerProvider(new BlankSpaceProvider(mFragment));
 
