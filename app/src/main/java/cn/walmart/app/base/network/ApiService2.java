@@ -3055,4 +3055,8 @@ public interface ApiService2 {
     //获取首页优惠券列表
     @POST("/cms-web/frontapi/common/module/coupon/get")
     Observable<ResultCode<CouponInfo>> getCoupons(@Body Map<String, Object> options);
+
+       //门店详情
+    @GET("/ouser-web/frontapi/store/home/info/get")
+    Observable<ResponseBody> storeInfo(@Query("storeId") String storeId);
 }
