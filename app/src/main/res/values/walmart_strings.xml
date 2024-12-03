@@ -30,6 +30,10 @@
     <string name="msg_of_order">订单信息</string>
     <string name="my_account">我的账户</string>
     <string name="marketing_activity">营销活动</string>
+    <string name="good_news_will_always_come">好消息总会来的</string>
+    <string name="no_order_msg">暂无订单消息</string>
+    <string name="no_discount">暂无优惠</string>
+    <string name="no_sales">暂无营销活动</string>
 
     <string name="brand_intro">品牌介绍</string>
     <string name="brand_intro_content">沃尔玛APP为顾客提供丰富的商品选择,将门店在售的万余种高品质商品"搬到"线上,主打鲜食、母婴、粮油、零食酒水、个护日化、家居清洁和服装等品类一站式满足繁忙家庭日常所需。</string>

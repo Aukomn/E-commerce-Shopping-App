@@ -1,6 +1,7 @@
 package cn.walmart.app.messagecenter.fragment;
 
 import cn.walmart.app.R;
+import cn.walmart.app.messagecenter.PrivateMsgType;
 import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
 
 /**
@@ -15,7 +16,12 @@ public class AccountMsgFragment extends BaseMsgFragment {
 
     @Override
     protected int getMsgType() {
-        return 2;
+        return PrivateMsgType.ACCOUNT.value;
+    }
+
+    @Override
+    protected String getTip() {
+        return getString(R.string.no_discount);
     }
 
     @Override
