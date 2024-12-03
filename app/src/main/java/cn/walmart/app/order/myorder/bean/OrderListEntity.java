@@ -37,6 +37,15 @@ public class OrderListEntity implements Serializable {
     public Object delayReceiveDays;
     public Object soVerificationCodeList;
     public String countDownEndTimeStr;
+    public boolean isSelectMore;
+
+    public boolean isSelectMore() {
+        return isSelectMore;
+    }
+
+    public void setSelectMore(boolean selectMore) {
+        isSelectMore = selectMore;
+    }
 
     public int getItemsTotalCount() {
         if (itemsTotalCount == null) {

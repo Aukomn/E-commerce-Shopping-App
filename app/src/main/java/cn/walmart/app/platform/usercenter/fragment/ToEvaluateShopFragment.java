@@ -128,7 +128,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
     RecyclerView reccy_SJMYDView;
     @BindView(R.id.ll_serviceView)
     LinearLayout ll_serviceView;
-    EditText et_pingjia;
     private static final int REQUEST_CODE_TAKE_PHOTO = 1;
     private static final int REQUEST_CODE_CHOICE_PHOTO = 2;
     Uri photoUri;
@@ -240,7 +239,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 if(detailInfo.getOrderSource()==19){
                     iv_picture.setImageResource(R.mipmap.shengqianka_image);
                 }
-                 et_pingjia=holder.getView(R.id.et_pingjia);
+                EditText et_pingjia=holder.getView(R.id.et_pingjia);
                 TextView tv_wordText=holder.getTextView(R.id.tv_wordText);
                 et_pingjia.addTextChangedListener(new TextWatcher() {
                     @Override
@@ -257,7 +256,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 ToastUtil.showToast(getActivity(),"最多输入200字");
                                 return;
                             }
-                            orderlist.get(position).setContentPJ(et_pingjia.getText().toString());
+                            orderlist.get(0).setContentPJ(et_pingjia.getText().toString());
                             tv_wordText.setText(""+money.length()+"/200");
                         }
                     }
@@ -557,10 +556,13 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         return;
                     }
                 }
-                if(TextUtils.isEmpty(et_pingjia.getText().toString())){
-                    showToast("请输入评价内容");
-                    return;
+                if(orderlist.size()>0){
+                    if(TextUtils.isEmpty(orderlist.get(0).getContentPJ())){
+                        showToast("请输入评价内容");
+                        return;
+                    }
                 }
+
                 commitPG();
                 break;
         }

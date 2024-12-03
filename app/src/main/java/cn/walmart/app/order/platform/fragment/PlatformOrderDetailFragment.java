@@ -2115,7 +2115,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     helper.setText(R.id.time_remaining, "完成时间：" + result.getOrderCompleteDateStr());
                 }else if (result.getOrderStatusStr().contains("待配送")) {
                     if (!TextUtils.isEmpty(result.getExpectArrivalStartTime())) {
-//                        long zitiTime = DateUtil.timestampFromTime(result.getExpectArrivalStartTime(), DateUtil.DateFormatYMdHms);
                         helper.setText(R.id.tv_delivery_time, "预计送达时间："+result.getExpectArrivalStartTime());
                     }
                 }
@@ -2413,8 +2412,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
             }
 
-//            long zitiTime = DateUtil.timestampFromTime(result.getExpectArrivalStartTime(), DateUtil.DateFormatYMdHms);
-
             helper.setText(R.id.tv_ziti_time, result.getExpectArrivalStartTime());
 
         } else {
@@ -2452,7 +2449,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 mPaymentTimeoutLy.setOnCountdownEndListener(cv -> new Handler().postDelayed(() -> {
                     cancelOrder(detailInfo.getOrderCode(), false);
                 }, 2000));
-                tw_activeNew_timer.setVisibility(View.VISIBLE);
+                if(longEndTime - System.currentTimeMillis()<=0){
+                    tw_activeNew_timer.setVisibility(View.GONE);
+                }else {
+                    tw_activeNew_timer.setVisibility(View.VISIBLE);
+                }
                 tw_activeNew_timer.start(longEndTime - System.currentTimeMillis());
                 tw_activeNew_timer.setOnCountdownEndListener(cv -> new Handler().postDelayed(() -> {
                     cancelOrder(detailInfo.getOrderCode(), false);
@@ -2464,7 +2465,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 mPaymentTimeoutLy.stop();
                 mPaymentTimeoutLy.allShowZero();
             }
-
 
             helper.setGone(R.id.tw_active_timer, true);
         } else {
