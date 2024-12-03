@@ -1,5 +1,7 @@
 package cn.walmart.app.detail.entity;
 
+import android.text.TextUtils;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -34,7 +36,13 @@ public class StandardUI {
         main.setList(
                 this.database.stream()
                         .filter(distinctByKey(MerchantProductBean.GoodsSerial::getMainAttrValueId))
-                        .map(it -> new Standard(it.mainAttrValueId, it.mainAttrValueName, it.mpid))
+                        .map(it -> {
+                            Standard standard = new Standard(it.mainAttrValueId, it.mainAttrValueName, it.mpid);
+                            if (it.merchantProdMedia != null && !TextUtils.isEmpty(it.merchantProdMedia.pictureUrl)) {
+                                standard.setImage(it.merchantProdMedia.pictureUrl);
+                            }
+                            return standard;
+                        })
                         .collect(Collectors.toList())
         );
         secondary.setList(
