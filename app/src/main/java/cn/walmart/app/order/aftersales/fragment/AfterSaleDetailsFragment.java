@@ -145,7 +145,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 .subscribe(new Observer<ResponseBody>() {
                     @Override
                     public void onSubscribe(Disposable d) {
-                        Log.v("--->getMyorderdetail","onSubscribe");
+                        Log.v("--->getMyorderdetail","onSubscribe"+getArguments().getString(EXTRA_CODE));
                     }
                     @Override
                     public void onNext(ResponseBody responseBody) {
@@ -197,6 +197,12 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 if(!orderdetailreturnBean.getData().getStoreId().isEmpty()){
                                     storeInfo(orderdetailreturnBean.getData().getStoreId());
                                 }
+                                if(orderdetailreturnBean.getData().getReturnStatus().equals("4020")||orderdetailreturnBean.getData().getReturnStatus().equals("4041")||orderdetailreturnBean.getData().getReturnStatus().equals("9000")){
+                                    tv_apply.setText("取消申请");
+                                }
+                                if(orderdetailreturnBean.getData().getReturnStatus().equals("4000")){
+                                    tv_apply.setText("重新申请");
+                                }
                             } else {
                                 ToastUtils.showLong(orderdetailreturnBean.getMessage());
                             }
@@ -208,6 +214,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                     @Override
                     public void onError(Throwable e) {
+                        hideLoading();
                         Log.v("--->getMyorderdetail","onError"+e.getMessage());
                     }
 
@@ -282,7 +289,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                     @Override
                     public void onError(Throwable e) {
-
+                        Log.v("--->orderdetailcancel","results="+e.getMessage());
                     }
 
                     @Override
