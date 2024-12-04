@@ -98,7 +98,10 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             Objects.requireNonNull(binding.tabLayout.getTabAt(1))
                     .view.setVisibility(!it.getData().isEmpty() ? View.VISIBLE : View.INVISIBLE);
         });
-        viewModel.init.observe(this, it -> binding.nestedScrollView.setVisibility(it ? View.VISIBLE : View.INVISIBLE));
+        viewModel.init.observe(this, it -> {
+            binding.nestedScrollView.setVisibility(it ? View.VISIBLE : View.INVISIBLE);
+            binding.clBottomLayout.setVisibility(it ? View.VISIBLE : View.INVISIBLE);
+        });
         viewModel.productVO.observe(this, it -> {
             if (binding == null) return;
             if (it.canSale != null && it.canSale == 0) {

@@ -53,7 +53,6 @@
             android:id="@+id/tv_count"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="21dp"
             android:textColor="@color/color_111314"
             android:textSize="@dimen/sp_12"
             app:layout_constraintRight_toRightOf="parent"

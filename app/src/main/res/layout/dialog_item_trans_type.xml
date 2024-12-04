@@ -11,7 +11,7 @@ android:layout_marginBottom="@dimen/dp_12"
         <TextView
             android:id="@+id/type_name"
             android:textStyle="bold"
-            android:text="半日达"
+            android:text="准时达"
             android:textColor="@color/main_tv_color"
             android:textSize="20sp"
             android:layout_marginTop="@dimen/dp_24"

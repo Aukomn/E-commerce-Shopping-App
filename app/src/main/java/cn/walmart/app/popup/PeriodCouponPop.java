@@ -349,7 +349,7 @@ public class PeriodCouponPop extends BasePopupWindow implements View.OnClickList
     @SuppressLint("CheckResult")
     private void getCouponsDetail(CouponBean item) {
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("eventId", "");
         options.put("limitFlag", 0);
         options.put("couponThemeId", item.getCouponThemeId());

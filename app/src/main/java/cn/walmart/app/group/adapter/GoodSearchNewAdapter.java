@@ -465,7 +465,7 @@ public class GoodSearchNewAdapter extends BaseQuickAdapter<GoodsSearchBean.Produ
      * "mpId": 2107250000015536,
      * "platformId": 3,
      * "areaCode": "110114",
-     * "companyId": 2100001
+     * "companyId": 3000
      * }
      */
     @SuppressLint("CheckResult")
@@ -698,7 +698,7 @@ public class GoodSearchNewAdapter extends BaseQuickAdapter<GoodsSearchBean.Produ
     private void getGuiGeMapId(GoodsSearchBean.ProductList productList) {
         this.productList = productList;
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", 2100001);
+        options.put("companyId", 3000);
         options.put("storeId", productList.getStoreId());
         options.put("platformId", "1");
         options.put("mpId", productList.getMpId());
@@ -774,7 +774,7 @@ public class GoodSearchNewAdapter extends BaseQuickAdapter<GoodsSearchBean.Produ
         String itemIdsString = TextUtils.join(",", currentMpIdList);
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPriceStockList2(itemIdsString, "2100001", SysGlobal.getAreaCode())
+                .getPriceStockList2(itemIdsString, "3000", SysGlobal.getAreaCode())
                 .map(new ResultCodeTransformFunction<>())
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())

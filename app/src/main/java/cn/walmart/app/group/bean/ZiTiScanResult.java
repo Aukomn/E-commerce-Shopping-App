@@ -12,7 +12,7 @@ public class ZiTiScanResult {
     /**
      * code : 0
      * message : 成功
-     * data : [{"id":2108220000021840,"createUserid":null,"createTime":"2021-08-22 11:41:01","updateUserid":null,"updateTime":null,"createUsername":null,"updateUsername":null,"companyId":2100001,"isDeleted":0,"verificationCode":"919464593036820100","businessType":"1","orderCode":"210822290742997037","packageCode":null,"businessId":2108220000021707,"productItemNum":1,"canVerifyNum":1,"verifiedNum":0,"refundingNum":0,"refundedNum":0,"expiryTime":null,"isAvailable":1,"productName":null,"soItemId":null,"productPicPath":null},{"id":2108060000012333,"createUserid":null,"createTime":"2021-08-06 11:18:01","updateUserid":null,"updateTime":null,"createUsername":null,"updateUsername":null,"companyId":2100001,"isDeleted":0,"verificationCode":"940449195904477060","businessType":"1","orderCode":"210806307800536046","packageCode":null,"businessId":2108060000012142,"productItemNum":1,"canVerifyNum":1,"verifiedNum":0,"refundingNum":0,"refundedNum":0,"expiryTime":null,"isAvailable":1,"productName":null,"soItemId":null,"productPicPath":null}]
+     * data : [{"id":2108220000021840,"createUserid":null,"createTime":"2021-08-22 11:41:01","updateUserid":null,"updateTime":null,"createUsername":null,"updateUsername":null,"companyId":3000,"isDeleted":0,"verificationCode":"919464593036820100","businessType":"1","orderCode":"210822290742997037","packageCode":null,"businessId":2108220000021707,"productItemNum":1,"canVerifyNum":1,"verifiedNum":0,"refundingNum":0,"refundedNum":0,"expiryTime":null,"isAvailable":1,"productName":null,"soItemId":null,"productPicPath":null},{"id":2108060000012333,"createUserid":null,"createTime":"2021-08-06 11:18:01","updateUserid":null,"updateTime":null,"createUsername":null,"updateUsername":null,"companyId":3000,"isDeleted":0,"verificationCode":"940449195904477060","businessType":"1","orderCode":"210806307800536046","packageCode":null,"businessId":2108060000012142,"productItemNum":1,"canVerifyNum":1,"verifiedNum":0,"refundingNum":0,"refundedNum":0,"expiryTime":null,"isAvailable":1,"productName":null,"soItemId":null,"productPicPath":null}]
      * success : true
      */
 
@@ -62,7 +62,7 @@ public class ZiTiScanResult {
          * updateTime : null
          * createUsername : null
          * updateUsername : null
-         * companyId : 2100001
+         * companyId : 3000
          * isDeleted : 0
          * verificationCode : 919464593036820100
          * businessType : 1

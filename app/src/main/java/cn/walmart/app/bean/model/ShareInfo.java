@@ -358,4 +358,13 @@ public class ShareInfo {
         this.isClickMemberPopup = isClickMemberPopup;
     }
 
+    /**
+     * 重置配送地址信息
+     */
+    public void reset() {
+        setCurrentAddressInfo(null);
+        setPositioner("");
+        setDeliveryAddressList(new ArrayList<>());
+        setStoreIdTypeList(new ArrayList<>());
+    }
 }

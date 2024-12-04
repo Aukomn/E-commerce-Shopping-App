@@ -779,10 +779,10 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
     }
 
     private void getDistance() {
-//        storeId=2107120000008913&longitude=116.00146&latitude=29.70548&companyId=2100001
+//        storeId=2107120000008913&longitude=116.00146&latitude=29.70548&companyId=3000
         Map<String, Object> options = new HashMap<>();
         options.put("storeId", storeId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng != null) {
             options.put("longitude", latLng.longitude);
@@ -869,7 +869,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
 
         Map<String, Object> options = new HashMap<>();
         options.put("mpId", goodsId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
 
         RetrofitClient.getInstance().getNewApiService().getMerchant(options)
                 .map(new ResultCodeTransformFunction<>())
@@ -899,7 +899,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
     private void getActionInfo(String goodsId, MerchantProductBean result) {
         Map<String, Object> options = new HashMap<>();
         options.put("mpIds", goodsId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("platformId", "0");
         RetrofitClient.getInstance().getNewApiService()
                 .getAction(options)
@@ -1015,7 +1015,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
 
         options.put("type", "52");
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("guid", userId);
         //if (LIANSHEN_TYPE.equals(type)) {
         options.put("bizValue", mMobile);
@@ -1474,8 +1474,8 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
 //        codeList.add(codes);
 //        options.put("hermesId", promotionId);
 //        options.put("codes", codeList);
-//        options.put("companyId", "2100001");
-////        {"hermesId":"2107060000007359","codes":["tpnhsgdlyq","2106200000003682","dkhfsr","2106200000003820","2021061503"],"companyId":2100001}
+//        options.put("companyId", "3000");
+////        {"hermesId":"2107060000007359","codes":["tpnhsgdlyq","2106200000003682","dkhfsr","2106200000003820","2021061503"],"companyId":3000}
 //
 //        RetrofitClient.getInstance().getNewApiService()
 //                .getShareMoney(options)
@@ -1507,7 +1507,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
         final String userId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.id", "");
         Map<String, Object> options = new HashMap<>();
         options.put("mpIds", goodsId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("platformId", "3");
         options.put("userId", userId);
         options.put("merchantIdList", merchantId);
@@ -1535,7 +1535,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
         if (TextUtils.isEmpty(goodsId)) return;
         Map<String, Object> options = new HashMap<>();
         options.put("mpIds", goodsId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("platformId", "3");
         RetrofitClient.getInstance().getNewApiService().canSale(options).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(action -> {
 
@@ -1556,7 +1556,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
     private void getAreaSale(String goodsId) {
         Map<String, Object> options = new HashMap<>();
         options.put("mpIds", goodsId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("platformId", "3");
         ShareInfo info = ShareInfo.getInstance();
         options.put("areaCode", info.getAreaCode());
@@ -1602,7 +1602,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      * @param goodsId
      */
     private void getPrice(String goodsId) {
-        RetrofitClient.getInstance().getNewApiService().getPriceStockList2(goodsId, "2100001", SysGlobal.getAreaCode()).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
+        RetrofitClient.getInstance().getNewApiService().getPriceStockList2(goodsId, "3000", SysGlobal.getAreaCode()).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
             if (result.getPlist() != null && result.getPlist().size() > 0) {
                 DetailPriceNewBean.PlistBean plist = result.getPlist().get(0);
                 price = plist.getAvailablePrice();
@@ -1647,7 +1647,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
         } else {
             areaCode = SysGlobal.getAreaCode();
         }
-        RetrofitClient.getInstance().getNewApiService().getPriceStockListDetail(goodsId, "2100001", areaCode).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
+        RetrofitClient.getInstance().getNewApiService().getPriceStockListDetail(goodsId, "3000", areaCode).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
             if (result.getPlist() != null && result.getPlist().size() > 0) {
                 DetailPriceNewBean.PlistBean plist = result.getPlist().get(0);
                 price = plist.getAvailablePrice();
@@ -1713,7 +1713,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
 
         StringBuilder sb = new StringBuilder("{");
         sb.append("\"mpIds\"").append(":").append("[\"" + goodsId + "\"]").append(",");
-        sb.append("\"companyId\"").append(":").append("2100001").append(",");
+        sb.append("\"companyId\"").append(":").append("3000").append(",");
         sb.append("\"platformId\"").append(":").append("3").append(",");
         sb.append("\"type\"").append(":").append("0");
         sb.append("}");
@@ -1751,7 +1751,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
 
         StringBuilder sb = new StringBuilder("{");
         sb.append("\"mpIds\"").append(":").append("[\"" + goodsId + "\"]").append(",");
-        sb.append("\"companyId\"").append(":").append("2100001").append(",");
+        sb.append("\"companyId\"").append(":").append("3000").append(",");
         sb.append("\"platformId\"").append(":").append("3").append(",");
         sb.append("\"type\"").append(":").append("1");
         sb.append("}");
@@ -1784,7 +1784,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
     private void getCollectedState() {
         final String userId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.id", "");
 
-        RetrofitClient.getInstance().getNewApiService().queryShopFavorite(goodsId, "1", "3", "2100001", userId).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
+        RetrofitClient.getInstance().getNewApiService().queryShopFavorite(goodsId, "1", "3", "3000", userId).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
             hideLoading();
             isFav = result.getData().getIsFavorite() == 1;
             iv_black_fav.setImageResource(isFav ? R.mipmap.ic_is_fav_new_new : R.mipmap.ic_no_fav_new_new);
@@ -1815,7 +1815,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     private void getShopInfo(long storeId) {
         Map<String, Object> map = new HashMap<>();
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("channelCode", "-1");
         map.put("pageSize", "10");
         map.put("pageNum", 1);
@@ -1897,7 +1897,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
         options.put("storeId", storeId);
         options.put("modeType", "1");
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         List<String> goodslist = new ArrayList<>();
         goodslist.add(goodsId);
         options.put("mpIds", goodslist);
@@ -1918,7 +1918,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
     public void getComment(String goodsId) {
         final String userId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.id", "");
         ShareInfo instance = ShareInfo.getInstance();
-        RetrofitClient.getInstance().getNewApiService().getGoodsComment(instance.getAreaCode(), "2100001", "1", "10", "0", "zh_CH", "0", "0", userId, "0", goodsId, "1").compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
+        RetrofitClient.getInstance().getNewApiService().getGoodsComment(instance.getAreaCode(), "3000", "1", "10", "0", "zh_CH", "0", "0", userId, "0", goodsId, "1").compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
             goodsType.setComment(result.getData().getMpcList().getListObj(), result.getData().getRatingUserCount());
         }, throwable -> {
             Timber.e(throwable, throwable.getMessage());
@@ -1966,7 +1966,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     private void getGuiGeMapId() {
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", 2100001);
+        options.put("companyId", 3000);
         options.put("storeId", storeId);
         options.put("platformId", "1");
         options.put("mpId", goodsId);
@@ -2033,7 +2033,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     private void getGuiGeMapDaoJiaId() {
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", 2100001);
+        options.put("companyId", 3000);
         options.put("storeId", storeId);
         options.put("platformId", "1");
         options.put("mpId", goodsId);
@@ -2115,7 +2115,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
     private void getPriceList() {
         if (mpIdList.isEmpty()) return;
         String itemIdsString = TextUtils.join(",", mpIdList);
-        RetrofitClient.getInstance().getNewApiService().getPriceStockList2(itemIdsString, "2100001", SysGlobal.getAreaCode()).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
+        RetrofitClient.getInstance().getNewApiService().getPriceStockList2(itemIdsString, "3000", SysGlobal.getAreaCode()).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
             for (DetailPriceNewBean.PlistBean price : result.getPlist()) {
                 mpIdMap.put(String.valueOf(price.getMpId()), new GuiGePriceBean(price.getAvailablePrice(), price.getOriginalPrice(), price.getStockNum()));
             }
@@ -2147,7 +2147,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
             isMoreThan50 = false;
         }
         String itemIdsString = TextUtils.join(",", currentMpIdList);
-        RetrofitClient.getInstance().getNewApiService().getPriceStockList2(itemIdsString, "2100001", SysGlobal.getAreaCode()).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
+        RetrofitClient.getInstance().getNewApiService().getPriceStockList2(itemIdsString, "3000", SysGlobal.getAreaCode()).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
             if (mpIdCanSaleMap != null && mpIdCanSaleMap.size() > 0) {
                 for (DetailPriceNewBean.PlistBean price : result.getPlist()) {
                     for (long mpId : mpIdCanSaleMap.keySet()) {
@@ -2395,7 +2395,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
         Map<String, Object> options = getOptions();
         options.put("itemIds", cartIdsList);
         options.put("businessType", 7);
-        options.put("companyId", 2100001);
+        options.put("companyId", 3000);
 
         //详情页立即购买
         if (!TextUtils.isEmpty(mSkusVlaue)) {
@@ -2437,7 +2437,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
     private void lianShenPay(ArrayList<String> cartIdsList, String skus, long id) {
         showLoading();
         Map<String, Object> options = getOptions();
-        options.put("companyId", 2100001);
+        options.put("companyId", 3000);
         options.put("itemIds", cartIdsList);
         //立即购买的标识
         options.put("businessType", 7);
@@ -2511,7 +2511,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     @SuppressLint("CheckResult")
     private void getAddressListInfo() {
-        RetrofitClient.getInstance().getNewApiService().getAllAddressForm3("2100001").compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
+        RetrofitClient.getInstance().getNewApiService().getAllAddressForm3("3000").compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
             if (result != null && !result.getData().isEmpty()) {
                 List<AddressListItem> addressVOList = result.getData();
                 for (AddressListItem item : addressVOList) {
@@ -3373,7 +3373,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     private void addFav() {
         showLoading();
-        RetrofitClient.getInstance().getNewApiService().addShopFavorite(goodsId, "1", "3", "2100001").compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
+        RetrofitClient.getInstance().getNewApiService().addShopFavorite(goodsId, "1", "3", "3000").compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
             getCollectedState();
         }, throwable -> {
             hideLoading();
@@ -3386,7 +3386,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
      */
     private void cancelFav() {
         showLoading();
-        RetrofitClient.getInstance().getNewApiService().deleteShopFavorite(goodsId, "1", "3", "2100001").compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
+        RetrofitClient.getInstance().getNewApiService().deleteShopFavorite(goodsId, "1", "3", "3000").compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
             getCollectedState();
         }, throwable -> {
             hideLoading();

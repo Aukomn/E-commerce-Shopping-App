@@ -29,6 +29,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.widget.AppCompatImageView;
+import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -70,6 +71,7 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
@@ -95,6 +97,7 @@ import cn.walmart.app.platform.home.bean.ActivityCodeMessageBean;
 import cn.walmart.app.platform.home.bean.BackgroundBean;
 import cn.walmart.app.platform.home.bean.HomePopupADListBean;
 import cn.walmart.app.platform.home.bean.HoverWindowBean;
+import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.RightIcon;
@@ -262,7 +265,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
     LinearLayoutManager linearLayoutManager;
 
-    LocationManager.LocationHandler mLocationHandler;
+//    LocationManager.LocationHandler mLocationHandler;
 
     //记录挂件id,tab锚点时跳转
     List<Long> itemIds = new ArrayList<>();
@@ -500,7 +503,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
         if (!mLocationEnable && goToLocation && locationEnable()) {
             goToLocation = false;
-            homePageLocation();
+            startLocationByEnable();
 //            getPositioner();
         }
         setRlNewLocationVisible();
@@ -559,8 +562,10 @@ public class PlatformHomeFragment extends BaseFragment {
                     city_name_style_A.setText("地址获取失败");
                     return;
                 }
-                if (!mAddressViewModel.hasAddress()) {
-                    showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
+                if (AccountHelper.getInstance().isLogin()) {
+                    if (!mAddressViewModel.hasAddress()) {
+                        showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
+                    }
                 }
             }
         });
@@ -655,9 +660,9 @@ public class PlatformHomeFragment extends BaseFragment {
     private void showNoAddressLocationPopup(boolean isOpenLocation) {
         //每天弹一次
         String noAddressPopRecordKey = "noAddressPopRecord";
-        long noAddressPopRecordDate = SharedPreferencesUtil.getLongData(getContext(), noAddressPopRecordKey, 0);
+        long noAddressPopRecordDate = PreferenceUtil.getLong(getContext(), noAddressPopRecordKey, 0);
         if (DateUtil.isToday(noAddressPopRecordDate)) return;
-        SharedPreferencesUtil.saveLongData(getContext(), noAddressPopRecordKey, System.currentTimeMillis());
+        PreferenceUtil.putLong(getContext(), noAddressPopRecordKey, System.currentTimeMillis());
         CommonPopup commonPopup = new CommonPopup(getContext());
         commonPopup.setTitle("未找到您的收货地址");
         commonPopup.setContent(isOpenLocation ? "建议您新增收货地址\n便于我们更准确地为您展示商品" : "建议您开启定位或新增收货地址\n便于我们更准确地为您展示商品");
@@ -821,7 +826,18 @@ public class PlatformHomeFragment extends BaseFragment {
 //        selectAddressPopup.showPopupWindow();
 //    }
 
-    public void homePageLocation() {
+    public void startLocationByEnable() {
+        //定位权限开启后,重新获取地址
+        if (ShareInfo.getInstance().hasAddress() && !ShareInfo.getInstance().isDefaultLocation()) {
+            //有非默认地址
+            LocationManager.getInstance().startLocation(false, new LocationManager.LocationPermissionHandler() {
+                @Override
+                public Fragment getFragment() {
+                    return null;
+                }
+            });
+            return;
+        }
         homePageLocation(false);
     }
 
@@ -859,7 +875,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         }
                         if (report.areAllPermissionsGranted()) {
                             if (isGpsOPen(getContext())) {
-                                homePageLocation();
+                                startLocationByEnable();
                                 positioning_failed.setVisibility(View.GONE);
                                 ly_positioning_instructions.setVisibility(View.GONE);
                             } else {
@@ -979,7 +995,7 @@ public class PlatformHomeFragment extends BaseFragment {
     @Override
     public void onDestroy() {
         super.onDestroy();
-        LocationManager.getInstance().removeHandler(mLocationHandler);
+//        LocationManager.getInstance().removeHandler(mLocationHandler);
         EventBus.getDefault().unregister(this);
     }
 
@@ -1009,39 +1025,7 @@ public class PlatformHomeFragment extends BaseFragment {
     //首页广告
     @SuppressLint("CheckResult")
     private void getAdPopWidgetsInfo() {
-        String storeIds = null;
-        String deliveryTypes = "1,2,3";
-//        List<String> storeList = new ArrayList<>();
-//        List<String> deliveryTypesList = new ArrayList<>();
-//        List<StoreIdTypeBean> storeIdTypeList = ShareInfo.getInstance().getStoreIdTypeList();
-//        if (storeIdTypeList != null && storeIdTypeList.size() > 0) {
-//            for (int i = 0; i < storeIdTypeList.size(); i++) {
-//                StoreIdTypeBean storeIdTypeBean = storeIdTypeList.get(i);
-//                String tempDeliveryType = storeIdTypeBean.getDeliveryType() + "";
-//                String tmpStoreId = storeIdTypeBean.getStoreId() + "";
-//                if (!storeList.contains(tmpStoreId)) {
-//                    storeList.add(tmpStoreId);
-//                }
-//                if (!storeList.contains(tempDeliveryType)) {
-//                    storeList.add(tempDeliveryType);
-//                }
-//            }
-//
-//        }
-//        if (storeList != null && storeList.size() > 0) {
-//            storeIds = String.join(",", storeList);
-//        }
-
-//        if (deliveryTypesList != null && deliveryTypesList.size() > 0) {
-//            positioner = String.join(",", deliveryTypesList);
-//        }
         String positioner = ShareInfo.getInstance().getPositioner();
-//        if(!TextUtils.isEmpty(positioner)){
-//                int lastIndex = positioner.lastIndexOf("-");
-//                if (lastIndex != -1) {
-//                    positioner=positioner.substring(0, lastIndex);
-//                }
-//        }
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getHomePopupADList(1, 1, 204, positioner, "3000")
@@ -1065,24 +1049,22 @@ public class PlatformHomeFragment extends BaseFragment {
                             picture = adMaterial.getMaterialContent().getPicture();
                         }
                     }
-                    if (null == picture || TextUtils.isEmpty(picture.getImg())) {
+                    if (null == picture || TextUtils.isEmpty(picture.getImg())||
+                            !picture.getImg().startsWith("http")) {
                         return;
                     }
 
                     final String imageUrl = picture.getImg();
-                    String linkUrl = picture.getLinkUrl();
+                    LinkBean linkBean = picture.getLink();
 
                     HomeAdPopup homeAdPopup = new HomeAdPopup(getContext(), materialContent.getButtonPosition());
                     homeAdPopup.setPopupFadeEnable(true);
                     homeAdPopup.setBackgroundColor(Color.parseColor("#af000000"));
                     homeAdPopup.setImg(imageUrl, v -> {
                         if (v.getId() == R.id.iv_image) {
-                            LinkJumpHelper linkJumpHelper = new LinkJumpHelper((BaseFragment) getParentFragment());
-                            if (!TextUtils.isEmpty(linkUrl)) {
-                                linkJumpHelper.linkJump(linkUrl);
-                                if (homeAdPopup != null) {
-                                    homeAdPopup.dismiss();
-                                }
+                            LinkDataUtil.setLinkClick(PlatformHomeFragment.this,linkBean);
+                            if (homeAdPopup != null) {
+                                homeAdPopup.dismiss();
                             }
                         }
                     });
@@ -1195,7 +1177,7 @@ public class PlatformHomeFragment extends BaseFragment {
         }
 
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
 
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -1363,7 +1345,7 @@ public class PlatformHomeFragment extends BaseFragment {
         }
 
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
 
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -2152,8 +2134,15 @@ public class PlatformHomeFragment extends BaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLogoutSuccess(UserEvent userEvent) {
-        if (locationEnable() && isGpsOPen(getContext())) {
-            getWidgetsInfo(true);
+//        if (locationEnable() && isGpsOPen(getContext())) {
+//            getWidgetsInfo(true);
+//        }
+        if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {//登出
+            //退出登录,清除当前配送地址,
+            ShareInfo.getInstance().reset();
+            if (mAddressViewModel != null) {
+                mAddressViewModel.initAddress(this, LocationManager.getInstance().locationAndGpsEnable());
+            }
         }
     }
 
@@ -2227,7 +2216,7 @@ public class PlatformHomeFragment extends BaseFragment {
     public void getDeliveryTime() {
         String positioner = ShareInfo.getInstance().getPositioner();
         List<StoreIdTypeBean> storeType = ShareInfo.getInstance().getStoreIdTypeList();
-        if (storeType== null || storeType.size()==0){//没有店铺不显示预计时间
+        if (storeType == null || storeType.size() == 0) {//没有店铺不显示预计时间
             tvDeliveryTime.setVisibility(View.GONE);
             return;
         }
@@ -2242,19 +2231,19 @@ public class PlatformHomeFragment extends BaseFragment {
                     int day = GetDeliveryTimeBean.getDeliveryday();//0：当天 1：明天 2：后天
                     int type = GetDeliveryTimeBean.getDeliveryType();//1: 极速达 2: 半日达 3: 全城配 4: 全球购
                     StringBuilder sb = new StringBuilder();
-                    if (type == 4){
+                    if (type == 4) {
                         sb.append("24小时内发货");
-                    }else {
+                    } else {
                         sb.append("最快");
-                        if (type == 2 || type == 3){
+                        if (type == 2 || type == 3) {
                             if (day == 0) {
                                 sb.append("今天");
-                            } else if (type == 1) {
+                            } else if (day == 1) {
                                 sb.append("明天");
-                            } else if(type == 2){
+                            } else if (day == 2) {
                                 sb.append("后天天");
-                            }else {
-                                String date = DateUtil.getAfterTime(type, "MM月dd日");
+                            } else {
+                                String date = DateUtil.getAfterTime(day, "MM月dd日");
                                 sb.append(date);
                             }
                         }

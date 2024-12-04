@@ -535,7 +535,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                                         content1 = "单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg";
 //                                                        stringBuffer.append(groupListBean.get(i).getGroup()
 //                                                                + "单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
-                                                    } else if (groupListBean.get(i).getGroup().equals("半日达")) {
+                                                    } else if (groupListBean.get(i).getGroup().equals("准时达")) {
                                                         name2 = groupListBean.get(i).getGroup();
                                                         content2 = "单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg";
 //                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
@@ -634,7 +634,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                                                for (int i = 0; i < groupListBean.size(); i++) {
 //                                                    if (groupListBean.get(i).getGroup().equals("极速达")) {
 //                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
-//                                                    } else if (groupListBean.get(i).getGroup().equals("半日达")) {
+//                                                    } else if (groupListBean.get(i).getGroup().equals("准时达")) {
 //                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
 //                                                    } else {
 //                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送冷藏/冷冻重量：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");

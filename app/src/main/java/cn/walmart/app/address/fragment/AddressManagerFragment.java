@@ -248,9 +248,9 @@ public class AddressManagerFragment extends BaseFragment {
         showLoading();
         Observable<AddressListBean> observable;
         if (!TextUtils.isEmpty(storeId)) {
-            observable = RetrofitClient.getInstance().getNewApiService().getAllAddressForm(storeId, "1", "2100001");
+            observable = RetrofitClient.getInstance().getNewApiService().getAllAddressForm(storeId, "1", "3000");
         } else {
-            observable = RetrofitClient.getInstance().getNewApiService().getAllAddressForm3("2100001");
+            observable = RetrofitClient.getInstance().getNewApiService().getAllAddressForm3("3000");
         }
         observable.compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())

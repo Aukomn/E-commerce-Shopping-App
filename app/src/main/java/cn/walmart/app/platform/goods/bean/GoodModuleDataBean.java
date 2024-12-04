@@ -203,7 +203,7 @@ public class GoodModuleDataBean {
         private int addCartFlag;//0是不可加购，1是可加购
 
         // 1:极速达
-        //2:半日达
+        //2:准时达
         //3:全城配
         //4:全球购
         private int deliveryType;

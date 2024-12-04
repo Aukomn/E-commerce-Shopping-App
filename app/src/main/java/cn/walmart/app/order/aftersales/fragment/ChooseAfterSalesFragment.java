@@ -19,6 +19,7 @@ import android.view.WindowManager;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
@@ -90,6 +91,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
 import timber.log.Timber;
+
 //申请售后
 public class ChooseAfterSalesFragment extends BaseFragment {
     @BindView(R.id.recyclerview)
@@ -105,6 +107,8 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
     ConstraintLayout ctl_return;
 
+
+    LinearLayout ly_bottom;
     TextView tv_select_reason;
     CheckBox cb_refund;
     CheckBox cb_refund_return;
@@ -129,7 +133,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     List<String> returnPicList;
     ConstraintLayout ctl_store_address;
     ConstraintLayout ctl_update_address;
-    TextView tv_update_address;
+
     TextView tv_store_address;
     TextView tv_phone;
     String contactMobileNo = "";
@@ -190,8 +194,8 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 for (int kkk = 0; kkk < supportedReturnTypes.size(); kkk++) {
                     if (supportedReturnTypes.get(kkk).getType().equals("2")) {
                         Map map = JSONObject.parseObject(supportedReturnTypes.get(kkk).getProportionMap(), Map.class);
-                        Log.v("--->selectresultlist","map.size()="+ map.size());
-                        if (map.size()==0) {
+                        Log.v("--->selectresultlist", "map.size()=" + map.size());
+                        if (map.size() == 0) {
 
                         } else {
                             String[] splits = supportedReturnTypes.get(kkk).getProportionMap().split(",");
@@ -213,7 +217,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 selectresultlist.get(index).setProportionlist(proportionBeanList);
                 for (int kkk = 0; kkk < selectresultlist.get(index).getSupportedReturnTypes().size(); kkk++) {
                     if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
-                        selectresultlist.get(index).setTotalAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getSupportedReturnTypes().get(0).getProductItemUnionAmount(), selectresultlist.get(index).getApplynum()).toString());
+                        selectresultlist.get(index).setTotalAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice(), selectresultlist.get(index).getApplynum()).toString());
                     }
                 }
             }
@@ -258,7 +262,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         ctl_store_address = foot_chooseaftersales.findViewById(R.id.ctl_store_address);
         ctl_store_address.setVisibility(View.GONE);
         ctl_update_address = foot_chooseaftersales.findViewById(R.id.ctl_update_address);
-        tv_update_address = foot_chooseaftersales.findViewById(R.id.tv_update_address);
+        ly_bottom= foot_chooseaftersales.findViewById(R.id.ly_bottom);
         tv_store_address = foot_chooseaftersales.findViewById(R.id.tv_store_address);
         tv_phone = foot_chooseaftersales.findViewById(R.id.tv_phone);
         tv_name_phone = foot_chooseaftersales.findViewById(R.id.tv_name_phone);
@@ -320,6 +324,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         ctl_refund.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                ly_bottom.setVisibility(View.GONE);
                 type = "2";
                 cb_refund.setChecked(true);
                 cb_refund_return.setChecked(false);
@@ -329,6 +334,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         ctl_return.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                ly_bottom.setVisibility(View.VISIBLE);
                 type = "3";
                 cb_refund.setChecked(false);
                 cb_refund_return.setChecked(true);
@@ -342,20 +348,29 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     ToastUtils.show("请选择退款方式");
                     return;
                 }
-                if (goodsReturnType.isEmpty()) {
+                if (type.equals("3")&&goodsReturnType.isEmpty()) {
                     ToastUtils.show("请选择退货方式");
                     return;
                 }
 
                 MyreverseordercenterRequest myreverseordercenterRequest = new MyreverseordercenterRequest();
                 List<MyreverseordercenterRequest.ItemListDTO> itemListDTOList = new ArrayList<>();
-
+                myreverseordercenterRequest.setGoodsStatus(1);
                 for (int index = 0; index < selectresultlist.size(); index++) {
                     MyreverseordercenterRequest.ItemListDTO itemListDTO = new MyreverseordercenterRequest.ItemListDTO();
-                    itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString());
-                    itemListDTO.setGoodsStatus(1);
+                    for (int kkk = 0; kkk < selectresultlist.get(index).getSupportedReturnTypes().size(); kkk++) {
+                        if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
+                            itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice()).toString());
+                        }
+                    }
+
                     itemListDTO.setReturnProductItemNum(Integer.parseInt(selectresultlist.get(index).getApplynum()));
-                    itemListDTO.setProportion(selectresultlist.get(index).getProportion());
+                    if(TextUtils.isEmpty(selectresultlist.get(index).getProportion())){
+                        itemListDTO.setProportion("1");
+                    }else {
+                       itemListDTO.setProportion(selectresultlist.get(index).getProportion());
+                    }
+
                     itemListDTO.setSoItemId(selectresultlist.get(index).getSoItemId());
                     itemListDTOList.add(itemListDTO);
                 }
@@ -369,8 +384,8 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     ToastUtils.show("请选择退款原因");
                     return;
                 } else {
-                    myreverseordercenterRequest.setReturnReason(returnReason);
-                    myreverseordercenterRequest.setReturnReasonId(returnReasonId);
+                    myreverseordercenterRequest.setReturnReason(returnReasonId);
+                    myreverseordercenterRequest.setReturnReasonId(returnReason);
                 }
                 myreverseordercenterRequest.setItemList(itemListDTOList);
                 myreverseordercenterRequest.setType(type);
@@ -378,7 +393,8 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 myreverseordercenterRequest.setOrderCode(getArguments().getString(EXTRA_ORDER_CODE));
                 myreverseordercenterRequest.setReturnPicList(returnPicList);
                 Log.v("--->myreverseo", "myreverseordercenterRequest=" + new Gson().toJson(myreverseordercenterRequest));
-                showLoading();
+           //     showLoading();
+
                 RetrofitClient.getInstance()
                         .getNewApiService()
                         .postMyreverseordercenter(myreverseordercenterRequest)
@@ -424,24 +440,25 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
     private void getCancelReason(String orderNo) {
         List<String> list = new ArrayList<>();
-        list.add("ORDER_CANCEL_REASON_NEW");
+        list.add("RETURN_REASON_NEW");
         Map<String, Object> params = new ArrayMap<>();
         params.put("categorys", list);
         params.put("platformId", 3);
         showLoading();
         RetrofitClient.getInstance().getNewApiService()
-                .getCancelReason(params)
+                .getCancelReason1(params)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
+                    Log.v("--->getCancelReason",""+new Gson().toJson(result));
                     hideLoading();
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
                         showCancelDialog(orderNo, result.getData().getCancelReasonList());
                     }
                 }, throwable -> {
                     hideLoading();
-
+                    Log.v("--->getCancelReason",""+ throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -547,7 +564,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    Log.d("=====result==", "==" + result.data);
+                    Log.d("=====STOREID==", "==" + new Gson().toJson(result.data));
                     hideLoading();
                     if (result != null && result.code.equals("0")) {
 

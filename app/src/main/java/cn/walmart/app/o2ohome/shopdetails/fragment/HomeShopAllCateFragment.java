@@ -163,7 +163,7 @@ public class HomeShopAllCateFragment/* extends HomeShopBaseFragment*/ {
     public void queryStorePromotionTags() {
         Map<String, Object> options = new HashMap<>();
         options.put("storeId", mShopId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .queryStorePromotionTags(options)
@@ -233,7 +233,7 @@ public class HomeShopAllCateFragment/* extends HomeShopBaseFragment*/ {
         options.put("parentId", id);
         options.put("platformId", "3");
         options.put("treeHigh", "1");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .get2CategoryWithNologin(options)
@@ -326,7 +326,7 @@ public class HomeShopAllCateFragment/* extends HomeShopBaseFragment*/ {
         this.showCuXiao = showCuXiao;
         Map<String, Object> map = new HashMap<>();
         map.put("storeId", mShopId);
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("coverProvinceIds", "");
         map.put("filterType", "");
         map.put("priceRange", "");

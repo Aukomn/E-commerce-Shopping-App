@@ -122,6 +122,8 @@ public class TemplateVariableBean {
     private String marginTop;
     private int bgStyle;// 背景样式 1是背景色 2是背景图
 
+    private int rowCouponNum;  // 每行券个数
+
     private List<MagicCubesBean> magicCubes;
 
     public String getTitleText() {
@@ -937,4 +939,11 @@ public class TemplateVariableBean {
         return positionIcon;
     }
 
+    public int getRowCouponNum() {
+        return rowCouponNum;
+    }
+
+    public void setRowCouponNum(int rowCouponNum) {
+        this.rowCouponNum = rowCouponNum;
+    }
 }

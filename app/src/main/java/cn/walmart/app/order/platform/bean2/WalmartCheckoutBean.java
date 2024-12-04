@@ -3736,7 +3736,7 @@ public class WalmartCheckoutBean implements Parcelable {
     public static class PackageFeeSummary {
         public JidasuDa 极速达;
         public JidasuDa 全城配;
-        public JidasuDa 半日达;
+        public JidasuDa 准时达;
 
         // 内部类，用于表示"极速达"的数据
         public static class JidasuDa {
@@ -3754,7 +3754,7 @@ public class WalmartCheckoutBean implements Parcelable {
     public static class FrightSummary {
         public FrightDa 极速达;
         public FrightDa 全城配;
-        public FrightDa 半日达;
+        public FrightDa 准时达;
         // 内部类，用于表示"极速达"的数据
         public static class FrightDa {
             public String frightName;

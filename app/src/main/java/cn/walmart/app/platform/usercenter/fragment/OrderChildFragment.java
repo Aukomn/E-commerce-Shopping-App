@@ -304,7 +304,7 @@ public class OrderChildFragment extends BaseFragment {
         Map<String, Object> option = new HashMap<>();
         option.put("pageNum", mPageNum);
         option.put("pageSize", 10);
-        option.put("companyId", "2100001");
+        option.put("companyId", "3000");
         switch (mOrderType) {
             case TYPE_COMMISSION_MANAGER://佣金管理页面
                 String currentTime = DateUtil.getCurrentTime(DateFormatYMd);
@@ -591,7 +591,7 @@ public class OrderChildFragment extends BaseFragment {
      */
     private void noticeDelivery(ArrayList<GroupOrderBean.DataBean> selectData) {
         Map<String, Object> option = new HashMap<>();
-        option.put("companyId", "2100001");
+        option.put("companyId", "3000");
         ArrayList<String> orders = new ArrayList<>();
         for (GroupOrderBean.DataBean dataBean : selectData) {
             orders.add(dataBean.getOrderCode());

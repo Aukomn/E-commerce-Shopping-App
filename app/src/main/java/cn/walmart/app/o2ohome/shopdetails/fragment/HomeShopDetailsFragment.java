@@ -443,7 +443,7 @@ public class HomeShopDetailsFragment extends HomeShopBaseFragment implements Loc
     private void queryStorePromotionTags() {
         Map<String, Object> options = new HashMap<>();
         options.put("storeId", mShopId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .queryStorePromotionTags(options)
@@ -492,14 +492,14 @@ public class HomeShopDetailsFragment extends HomeShopBaseFragment implements Loc
     private void getCouponsList() {
         Map<String, Object> options = new HashMap<>();
         options.put("storeId", mShopId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("limitFlag", "1");
         options.put("platformId", "3");
         options.put("pageNo", "1");
         options.put("pageSize", "99");
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getCouponThemeList(mShopId, "2100001", "t1628407521280")
+                .getCouponThemeList(mShopId, "3000", "t1628407521280")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
@@ -533,7 +533,7 @@ public class HomeShopDetailsFragment extends HomeShopBaseFragment implements Loc
         map.put("ignoreDelivery", 1);
         map.put("channelCode", -1);
         map.put("storeId", mShopId);
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getSearchShopList(map)
@@ -713,7 +713,7 @@ public class HomeShopDetailsFragment extends HomeShopBaseFragment implements Loc
      */
     private void getCollectedState() {
         RetrofitClient.getInstance().getNewApiService()
-                .queryShopFavorite(mShopId, "3", "3", "2100001", "")
+                .queryShopFavorite(mShopId, "3", "3", "3000", "")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -953,7 +953,7 @@ public class HomeShopDetailsFragment extends HomeShopBaseFragment implements Loc
     private void changeCollectionState() {
         if (mIsCollectShop == 0) {//未收藏
             RetrofitClient.getInstance().getNewApiService()
-                    .addShopFavorite(mShopId, "3", "3", "2100001")
+                    .addShopFavorite(mShopId, "3", "3", "3000")
                     .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
@@ -964,7 +964,7 @@ public class HomeShopDetailsFragment extends HomeShopBaseFragment implements Loc
                     });
         } else {
             RetrofitClient.getInstance().getNewApiService()
-                    .deleteShopFavorite(mShopId, "3", "3", "2100001")
+                    .deleteShopFavorite(mShopId, "3", "3", "3000")
                     .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())

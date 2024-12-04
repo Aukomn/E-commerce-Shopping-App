@@ -210,7 +210,7 @@ public class WithdrawCashFragment extends BaseFragment {
         Map<String, Object> options = new HashMap<>();
         options.put("cashAmount", cash_amount.getText().toString());
         options.put("openId", "owPSa5ds7Up63cEfcqMvS0iF37Ag");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         /*//手续费
         options.put("poundage","1");
         //商家ID

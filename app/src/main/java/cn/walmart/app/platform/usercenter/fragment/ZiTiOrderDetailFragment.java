@@ -439,7 +439,7 @@ public class ZiTiOrderDetailFragment extends BaseFragment {
         options.put("flag", "fprsckh");
         options.put("orderCode", mOrderCode);
         options.put("platformId", 3);
-        options.put("companyId", 2100001);
+        options.put("companyId", 3000);
         RetrofitClient.getInstance().getNewApiService()
                 .getOrderDetails(options)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
@@ -525,7 +525,7 @@ public class ZiTiOrderDetailFragment extends BaseFragment {
         options.put("orderCode", mOrderData.getOrderCode());
         options.put("verificationCodeList", list);
         options.put("platformId", 3);
-        options.put("companyId", 2100001);
+        options.put("companyId", 3000);
         RetrofitClient.getInstance().getNewApiService()
                 .verifyOrder(options)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))

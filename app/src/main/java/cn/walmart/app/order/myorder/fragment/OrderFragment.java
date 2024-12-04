@@ -164,8 +164,7 @@ public class OrderFragment extends BaseFragment {
 
     private void startToShopOrder(String mobile, String uid, String token) {
         FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_ORDER);
-        engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=" + uid + "&mobile="
-                + mobile + "&token=" + token);
+        engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=" + uid + "&mobile=0" + "&token=" + token);
         engine.getDartExecutor()
                 .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("order"));
         Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_ORDER)

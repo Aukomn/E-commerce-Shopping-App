@@ -121,6 +121,7 @@ import cn.walmart.app.order.o2ohome.model.JiJiBaoBean;
 import cn.walmart.app.order.o2ohome.model.SubmitOrderBean;
 import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
 import cn.walmart.app.order.platform.bean.CancelReasonResp;
+import cn.walmart.app.order.platform.bean.CancelReasonResp1;
 import cn.walmart.app.order.platform.bean.CancellationBean;
 import cn.walmart.app.order.platform.bean.CouponInfo;
 import cn.walmart.app.order.platform.bean.DeliveryAddressBean;
@@ -1614,6 +1615,9 @@ public interface ApiService2 {
     @POST("/oms-api/public/config/listMulti")
     Observable<BaseReq<CancelReasonResp>> getCancelReason(@Body Map<String, Object> params);
 
+    @POST("/oms-api/public/config/listMulti")
+    Observable<BaseReq<CancelReasonResp1>> getCancelReason1(@Body Map<String, Object> params);
+
     //取消订单
     @POST("/oms-api/frontapi/myorder/order/cancel/update")
     Observable<AfterSalesResultBean> cancelOrder(@Body Map<String, Object> options);
@@ -1973,7 +1977,7 @@ public interface ApiService2 {
     @POST("ouser-web/api/poster/getPosterList.do")
     Observable<PosterListBean> getPosterList(@Body Map<String, Object> options);
 
-    //报存发票信息 {"areaCode":"310115","invoiceMode":2,"invoiceTitleContent":"联盛易佳电子商务有限公司","invoiceTitleType":2,"invoiceType":1,"isNeedDetails":1,"platformId":3,"taxpayerIdentificationCode":"91360403314613600C","companyId":2100001}
+    //报存发票信息 {"areaCode":"310115","invoiceMode":2,"invoiceTitleContent":"联盛易佳电子商务有限公司","invoiceTitleType":2,"invoiceType":1,"isNeedDetails":1,"platformId":3,"taxpayerIdentificationCode":"91360403314613600C","companyId":3000}
     @POST("api/checkout/saveOrderInvoice")
     Observable<ResultCode<Result2>> saveInvoiceInfo(@Body Map<String, Object> options);
 
@@ -2057,8 +2061,8 @@ public interface ApiService2 {
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
     Observable<TransportDataBean> transportGetType(@QueryMap Map<String, Object> options);
 
-    //极速达、半日达物流轨迹详情
-    @GET("/oms-api/frontapi/myorderlogistics/order/logistics/get")
+    //极速达、准时达物流轨迹详情
+    @GET("oms-api/frontapi/myorderlogistics/order/logistics/get")
     Observable<LogisticInfoDataBean> ordergetLogisticInfo(@QueryMap Map<String, Object> options);
 
     //物流查询
@@ -2851,6 +2855,19 @@ public interface ApiService2 {
             @Query("pricingMethod") String pricingMethod
     );
 
+    @GET("social-web/frontapi/searchresult/mp/pricestock/list")
+    Observable<PriceNewBean> pricestockNew(
+            @Query("ids") String ids,
+            @Query("areaCode") String areaCode,
+            @Query("activityPlatform") String activityPlatform,
+            @Query("priceType") String priceType,
+            @Query("stockType") String stockType,
+            @Query("pricingMethod") String pricingMethod,
+            @Query("queryHermesTag") String queryHermesTag,
+            @Query("positioner") String positioner
+
+    );
+
     @GET("/frontier-trade-web/frontapi/cashier/pay/gateway/get")
     Observable<ResultCode<PayGatewayListBean>> getPayGatewayWalmart(
             @Query("isOverseas") String isOverseas,
@@ -3054,8 +3071,16 @@ public interface ApiService2 {
     Observable<BaseReq<String>> bindPushId(@Query("deviceNo") String cid);
 
     //获取首页优惠券列表
-    @POST("/cms-web/frontapi/common/module/coupon/get")
-    Observable<ResultCode<CouponInfo>> getCoupons(@Body Map<String, Object> options);
+    @GET("/cms-web/frontapi/common/module/coupon/get")
+    Observable<ResultCode<CouponInfo>> getHomePageCoupons(@Query("moduleId") String moduleId,
+                                                          @Query("positioner") String positioner,
+                                                          @Query("currentPage") int currentPage,
+                                                          @Query("itemsPerPage") int itemsPerPage,
+                                                          @Query("preview") int preview);
+
+    //领取优惠券
+    @POST("/hermes-web/frontapi/common/user/coupon/receive")
+    Observable<ResultCode> receiveCouponById(@Body Map<String, Object> options);
 
        //门店详情
     @GET("/ouser-web/frontapi/store/home/info/get")

@@ -18,6 +18,7 @@ public class TransportDataBean {
         public String deliveryId;
         public Object arrivalTimeStr;
         public Object arrivalTime;
+        public int distince;
         public String courierPhone;
         public String logisticsStatus;
         public Object riderDistanceStr;

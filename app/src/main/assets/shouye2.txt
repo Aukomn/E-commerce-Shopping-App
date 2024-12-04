@@ -75,7 +75,7 @@
         "updateUsername": null
       }
     ],
-    "companyId": 2100001,
+    "companyId": 3000,
     "coverImage": null,
     "createTime": 1620106970000,
     "createUserid": null,
@@ -158,7 +158,7 @@
     "langStr": "中文",
     "moduleList": [
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620106980000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -206,7 +206,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620107157000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -301,7 +301,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620107287000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -358,7 +358,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620107359000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -391,7 +391,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620107400000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -487,7 +487,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620107719000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -525,7 +525,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620107734000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -561,7 +561,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620107750000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -600,7 +600,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620107782000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -664,7 +664,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620107808000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -703,7 +703,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620107860000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -742,7 +742,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620107918000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -781,7 +781,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620107935000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -837,7 +837,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620391263000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -889,7 +889,7 @@
                   "pageId": 2105040000000139,
                   "templateVariableStr": "{\"use\": [\"2021-05-07 14:46:39\", \"2022-05-07 14:46:39\"], \"link\": \"\", \"bgUrl\": \"\", \"iconUrl\": \"\", \"titleFont\": \"\", \"customName\": \"团购挂件-1\", \"dataChange\": 55, \"goodsNumber\": 6, \"grouponType\": true, \"floorAddress\": \"查看更多\", \"getCommission\": true, \"ownGrouponSet\": {\"Font\": \"#FF404D\"}, \"deliveryGrouponSet\": {\"Font\": \"#F5B754\"}, \"displayOriginPrice\": true}",
                   "sortValue": 18,
-                  "companyId": 2100001,
+                  "companyId": 3000,
                   "createUsername": "superadmin",
                   "isDeleted": 0,
                   "createTime": 1620370000000,
@@ -937,7 +937,7 @@
                   "pageId": 2105040000000139,
                   "templateVariableStr": "{\"use\": [\"2021-05-07 14:46:22\", \"2022-05-07 14:46:22\"], \"link\": \"\", \"bgUrl\": \"\", \"iconUrl\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620369991284_92.25067425265954_8b138a59-7365-4b45-a808-3d5f7d2beb79.png\", \"playColor\": {\"Bg\": \"#FF9040\", \"Font\": \"#409EFF\"}, \"titleName\": \"九江\", \"customName\": \"秒杀挂件-1\", \"dataChange\": 0, \"displayType\": 1, \"goodsNumber\": 5, \"floorAddress\": \"查看更多\", \"downTimeColor\": {\"Font\": \"#409EFF\"}, \"displayDownTime\": true, \"customTitleColor\": {\"Bg\": \"#FFFFFF\", \"Font\": \"#409EFF\"}, \"downTimeFontColor\": {\"Font\": \"#409EFF\"}, \"displayMarketPrice\": true}",
                   "sortValue": 17,
-                  "companyId": 2100001,
+                  "companyId": 3000,
                   "createUsername": "superadmin",
                   "isDeleted": 0,
                   "createTime": 1620369983000,
@@ -993,7 +993,7 @@
                   "pageId": 2105040000000139,
                   "templateVariableStr": "{\"use\": [\"2021-05-07 14:08:09\", \"2022-05-07 14:08:09\"], \"distance\": true, \"marketTag\": true, \"customName\": \"单列小图-3\", \"dataChange\": 37, \"startPrice\": true, \"marketTagColor\": {\"Bg\": \"#FF9040\", \"Font\": \"#409EFF\"}, \"managementState\": true, \"marketTagDisplayNum\": 3}",
                   "sortValue": 21,
-                  "companyId": 2100001,
+                  "companyId": 3000,
                   "createUsername": "superadmin",
                   "isDeleted": 0,
                   "createTime": 1620367689000,
@@ -1052,7 +1052,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620369983000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -1104,7 +1104,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620370000000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -1148,7 +1148,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620367689000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -1186,7 +1186,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620391161000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -1238,7 +1238,7 @@
                   "pageId": 2105040000000139,
                   "templateVariableStr": "{\"use\": [\"2021-05-07 20:40:00\", \"2022-05-07 20:40:00\"], \"goodsType\": 0, \"customName\": \"一行两列-2\", \"dataChange\": 1, \"displayNav\": true, \"displayNum\": 100, \"dataSortRole\": 0, \"displayBuyBtn\": true, \"displayEvaluate\": true}",
                   "sortValue": 20,
-                  "companyId": 2100001,
+                  "companyId": 3000,
                   "createUsername": "superadmin",
                   "isDeleted": 0,
                   "createTime": 1620391200000,
@@ -1277,7 +1277,7 @@
                   "pageId": 2105040000000139,
                   "templateVariableStr": "{\"use\": [\"2021-05-07 20:39:46\", \"2022-05-07 20:39:46\"], \"goodsType\": 0, \"customName\": \"一行两列-1\", \"dataChange\": 1, \"displayNav\": true, \"displayNum\": 100, \"dataSortRole\": 0, \"displayBuyBtn\": true, \"displayEvaluate\": true}",
                   "sortValue": 19,
-                  "companyId": 2100001,
+                  "companyId": 3000,
                   "createUsername": "superadmin",
                   "isDeleted": 0,
                   "createTime": 1620391186000,
@@ -1316,7 +1316,7 @@
                   "pageId": 2105040000000139,
                   "templateVariableStr": "{\"use\": [\"2021-05-04 13:59:22\", \"2022-05-04 13:59:22\"], \"goodsType\": 0, \"customName\": \"一行三列-1\", \"dataChange\": 1, \"displayNav\": true, \"displayNum\": 100, \"dataSortRole\": 0, \"displayBuyBtn\": false, \"displayEvaluate\": false}",
                   "sortValue": 16,
-                  "companyId": 2100001,
+                  "companyId": 3000,
                   "createUsername": "superadmin",
                   "isDeleted": 0,
                   "createTime": 1620107962000,
@@ -1355,7 +1355,7 @@
                   "pageId": 2105040000000139,
                   "templateVariableStr": "{\"use\": [\"2021-05-04 13:57:05\", \"2022-05-04 13:57:05\"], \"images\": [{\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107837314_34.49685014617526_e6e896f3-5dde-4788-bd68-8c21d418a1fd.png\", \"desc\": \"\", \"link\": {}, \"oriWidth\": 718, \"oriHeight\": 308}, {\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107841137_81.2341425356788_2486e2ad-03b3-4cf6-81b5-e6bf172fe84c.png\", \"desc\": \"\", \"link\": {}, \"oriWidth\": 718, \"oriHeight\": 308}], \"margin\": 1, \"customName\": \"单列多图-2\"}",
                   "sortValue": 10,
-                  "companyId": 2100001,
+                  "companyId": 3000,
                   "createUsername": "superadmin",
                   "isDeleted": 0,
                   "createTime": 1620107825000,
@@ -1396,7 +1396,7 @@
                   "pageId": 2105040000000139,
                   "templateVariableStr": "{\"use\": [\"2021-05-04 13:58:05\", \"2022-05-04 13:58:05\"], \"items\": [{\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107891793_43.88893058749323_3f5e3e21-7d40-408a-ba14-14f75bbb717c.png\", \"desc\": \"\", \"link\": {}}, {\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107895441_59.22573051932667_209fa717-2cea-4a19-ac4f-ea99dfa76cc7.png\", \"desc\": \"\", \"link\": {}}, {\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107898808_51.38452196264653_ad636eef-31d8-4d57-b48a-03dd3e7e0899.png\", \"desc\": \"\", \"link\": {}}, {\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107901537_95.72595395402568_a6b738c0-7a35-4d4a-a072-7ca3136b1f56.png\", \"desc\": \"\", \"link\": {}}, {\"src\": \"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1620107905860_29.719672533094222_b5740050-fb60-49eb-84ff-8cd317ce2c8a.png\", \"desc\": \"\", \"link\": {}}], \"imgWidth\": 25, \"customName\": \"单行多图-1\"}",
                   "sortValue": 12,
-                  "companyId": 2100001,
+                  "companyId": 3000,
                   "createUsername": "superadmin",
                   "isDeleted": 0,
                   "createTime": 1620107885000,
@@ -1456,7 +1456,7 @@
                   "pageId": 2105040000000139,
                   "templateVariableStr": "{\"use\": [\"2021-05-11 09:58:57\", \"2022-05-11 09:58:57\"], \"marketTag\": true, \"customName\": \"一行两列-1\", \"dataChange\": 11, \"shopFloorIcon\": \"\", \"shopDisplayNum\": 100, \"shopFloorTitle\": \"店铺矩阵推荐挂件\", \"shopFloorBgColor\": \"#FFB279\", \"shopFloorTitleColor\": \"#FFFFFF\"}",
                   "sortValue": 23,
-                  "companyId": 2100001,
+                  "companyId": 3000,
                   "createUsername": "superadmin",
                   "isDeleted": 0,
                   "createTime": 1620698336000,
@@ -1487,7 +1487,7 @@
                   "pageId": 2105040000000139,
                   "templateVariableStr": "{\"use\": [\"2021-05-11 09:59:14\", \"2022-05-11 09:59:14\"], \"marketTag\": true, \"customName\": \"单行滚动-1\", \"dataChange\": 11, \"shopFloorIcon\": \"\", \"shopDisplayNum\": 100, \"shopFloorTitle\": \"\", \"shopFloorBgColor\": \"#FF5F6C\", \"shopFloorTitleColor\": \"#FFFFFF\"}",
                   "sortValue": 24,
-                  "companyId": 2100001,
+                  "companyId": 3000,
                   "createUsername": "superadmin",
                   "isDeleted": 0,
                   "createTime": 1620698352000,
@@ -1518,7 +1518,7 @@
                   "pageId": 2105040000000139,
                   "templateVariableStr": "{\"use\": [\"2021-05-11 09:21:11\", \"2022-05-11 09:21:11\"], \"distance\": true, \"marketTag\": true, \"customName\": \"单列小图-4\", \"dataChange\": 8, \"monthSales\": true, \"startPrice\": true, \"deliveryPrice\": true, \"shopFloorIcon\": \"\", \"shopDisplayNum\": 100, \"shopFloorTitle\": \"店铺单行滚动挂件\", \"goodsDisplayNum\": 100, \"shopFloorBgColor\": \"#FFB279\", \"shopFloorTitleColor\": \"#FFFFFF\"}",
                   "sortValue": 22,
-                  "companyId": 2100001,
+                  "companyId": 3000,
                   "createUsername": "superadmin",
                   "isDeleted": 0,
                   "createTime": 1620696069000,
@@ -1579,7 +1579,7 @@
         "updateUsername": null
       },
       {
-        "companyId": 2100001,
+        "companyId": 3000,
         "createTime": 1620872507000,
         "createUserid": null,
         "createUsername": "superadmin",
@@ -1609,7 +1609,7 @@
         "updateUsername": null
       },
       {
-              "companyId": 2100001,
+              "companyId": 3000,
               "createTime": 1620107400000,
               "createUserid": null,
               "createUsername": "superadmin",

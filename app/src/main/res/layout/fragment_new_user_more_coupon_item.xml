@@ -10,10 +10,16 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:layout_marginTop="@dimen/dp_2"
+        android:layout_marginLeft="@dimen/dp_2"
+        android:layout_marginBottom="@dimen/dp_2"
         android:background="@drawable/bg_new_user_more_coupon_fix_item_money">
         <TextView
+            android:id="@+id/tv_coupon_tag"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:maxLength="6"
+            android:singleLine="true"
+            android:ellipsize="end"
             android:text="优惠券标签"
             android:textSize="@dimen/sp_10"
             android:textColor="#ED220B"
@@ -32,16 +38,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom"
+                android:visibility="gone"
                 android:text="¥"
                 android:textColor="@color/coupon_red"
                 android:textSize="@dimen/sp_10"
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tv_coupons_amount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom"
-                android:layout_marginLeft="@dimen/dp_3"
                 android:text="25"
                 android:textColor="@color/coupon_red"
                 android:textSize="18sp"
@@ -62,24 +69,32 @@
             android:orientation="vertical"
             android:layout_weight="8">
             <TextView
+                android:id="@+id/tv_coupon_limit"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:maxLength="6"
+                android:singleLine="true"
+                android:ellipsize="end"
                 android:text="满99元可用"
                 android:textColor="#111314"
                 android:textStyle="bold"
                 android:textSize="@dimen/sp_13"/>
 
             <TextView
+                android:id="@+id/tv_sub_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:maxLength="8"
+                android:singleLine="true"
+                android:ellipsize="end"
                 android:text="自定义副文案8字"
                 android:textColor="#888E91"
                 android:textSize="@dimen/sp_11"
                 android:textStyle="normal" />
-
-
         </LinearLayout>
+
         <TextView
+            android:id="@+id/tv_coupon_receive"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="立即领取"
@@ -89,8 +104,7 @@
             android:paddingTop="@dimen/dp_3"
             android:paddingBottom="@dimen/dp_3"
             android:textSize="@dimen/sp_11"
-            android:gravity="center_horizontal"
-            android:layout_gravity="center"
+            android:gravity="center"
             android:layout_weight="2"
             android:layout_marginTop="@dimen/dp_7"
             android:background="@drawable/bg_new_user_single_coupon_item_get"/>

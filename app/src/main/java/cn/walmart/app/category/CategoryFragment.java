@@ -35,6 +35,7 @@ public class CategoryFragment extends BaseFragment {
     private CategoryViewModel mViewModel;
 
     private boolean showBack = false;
+    private boolean isFirst = true;
     private final CategoryProductReq params = new CategoryProductReq();
 
     private final PrimaryCategoryAdapter primaryCategoryAdapter = new PrimaryCategoryAdapter();
@@ -176,6 +177,7 @@ public class CategoryFragment extends BaseFragment {
                 }));
 
         binding.btnReload.setOnClickListener(v -> refresh(binding.refreshLayout));
+
     }
 
     private String getPositioner(String positioner, int type) {
@@ -532,14 +534,19 @@ public class CategoryFragment extends BaseFragment {
     }
 
     @Override
-    public void onSupportInvisible() {
-        super.onSupportInvisible();
+    public void onSupportVisible() {
+        super.onSupportVisible();
         ImmersionBar.with(this)
                 .fitsSystemWindows(true)
                 .titleBar(R.id.ll_top)
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.color_white)
                 .init();
+
+        if (isFirst) {
+            mViewModel.getCateList(this);
+            isFirst = false;
+        }
     }
 
     private void getProducts() {
@@ -653,9 +660,8 @@ public class CategoryFragment extends BaseFragment {
         });
 
         mViewModel.filterData.observe(getViewLifecycleOwner(), data -> this.filterList = data);
-
-        mViewModel.getCateList(this);
         mViewModel.getFilter(this);
+
     }
 
     private void setThreeCategoryData(List<SecondaryCategoryEntity> data) {

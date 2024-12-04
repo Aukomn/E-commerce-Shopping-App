@@ -347,7 +347,7 @@ public class YunShopDetailsSearchFragment extends HomeShopBaseFragment {
     private void queryStorePromotionTags() {
         Map<String, Object> options = new HashMap<>();
         options.put("storeId", mShopId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .queryStorePromotionTags(options)
@@ -471,7 +471,7 @@ public class YunShopDetailsSearchFragment extends HomeShopBaseFragment {
             }
         }
         map.put("storeId", mShopId);
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("coverProvinceIds", "");
         map.put("areaCode", ShareInfo.getInstance().getAreaCode());
         map.put("priceRange", "");

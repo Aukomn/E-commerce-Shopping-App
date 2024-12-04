@@ -329,7 +329,7 @@ public class AddToCommentFragment extends BaseFragment {
         Log.e("TAG","sjson  " + sjson );
 
         RetrofitClient.getInstance().getNewApiService()
-                .addComment(sjson,"2100001","3")
+                .addComment(sjson,"3000","3")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())

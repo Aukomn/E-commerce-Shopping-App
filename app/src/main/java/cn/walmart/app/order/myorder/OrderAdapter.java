@@ -52,8 +52,14 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         TimerWidget tw_active_timer=holder.getView(R.id.tw_active_timer);
         TextView btn_LookFP=holder.getView(R.id.btn_LookFP);
         TextView tv_OrderTime=holder.getView(R.id.tv_OrderTime);
+        TextView tv_peisongText=holder.getView(R.id.tv_peisongText);
+        if(item.orders.size()>0&&!TextUtils.isEmpty(item.orders.get(0).extField2)){
+            tv_peisongText.setText("配送单"+item.orders.get(0).extField2);
+            tv_peisongText.setVisibility(View.VISIBLE);
 
-
+        }else {
+            tv_peisongText.setVisibility(View.GONE);
+        }
         if(item.orderStatus==1010){
             String endTime = item.countDownEndTimeStr+"";
             if (!TextUtils.isEmpty(endTime)) {
@@ -384,16 +390,44 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             }else {
                 holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.GONE);
             }
+
             if(item.operations.canShowInvoice.display){
-                btn_LookFP.setVisibility(View.VISIBLE);
-                holder.getView(R.id.btn_lookInvoice).setVisibility(View.GONE);
+                btn_LookFP.setVisibility(View.GONE);
+                holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+                holder.getView(R.id.btn_lookInvoice).setVisibility(View.VISIBLE);
             }else {
                 btn_LookFP.setVisibility(View.GONE);
+            }
+            if(item.orderSource==19){
+                holder.getView(R.id.btn_more).setVisibility(View.GONE);
+                if(item.operations.canDelete.display){
+                    holder.getView(R.id.btn_remove_order).setVisibility(View.VISIBLE);
+                }else {
+                    holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+                }
+                if(item.operations.canReorderInvoice.display){
+                    holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
+                }else {
+                    holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+                }
+                if(item.operations.canAfterSale.display){//申请售后
+                    holder.getView(R.id.btn_ShenQSH).setVisibility(View.VISIBLE);
+                }else {
+                    holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+                }
+                if(item.operations.canShowInvoice.display){
+                    holder.getView(R.id.btn_lookInvoice).setVisibility(View.VISIBLE);
+                }else {
+                    holder.getView(R.id.btn_lookInvoice).setVisibility(View.GONE);
+                }
+
             }
 
         }else if(item.orderStatus==1050){
             holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
-//            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+            holder.getView(R.id.btn_buy_again).setVisibility(View.VISIBLE);
+
 //            holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
 //            holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
 
@@ -404,8 +438,8 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 //            }
 
         }else if(item.orderStatus==1060){
-
-            holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
+            holder.getView(R.id.btn_buy_again).setVisibility(View.GONE);
+            holder.getView(R.id.btn_more).setVisibility(View.GONE);
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
             if(item.operations.canReorderInvoice.display){
                 holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.VISIBLE);
@@ -420,7 +454,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 
     private void setDeliveryLabel(ImageView imageView, String type) {
 
-        switch (type) {//1-极速达 2-半日达 3-全城配
+        switch (type) {//1-极速达 2-准时达 3-全城配
             case "1":
                 imageView.setImageResource(R.drawable.ic_order_fast_access);
                 break;

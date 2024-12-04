@@ -13,16 +13,12 @@ public class LocationAddressInfo {
 
     ///当前位置
     public LatLng latLng;
-
     //当前地址
     public String address;
-
     //当前错误
     public int error;
-
     //当前区号
     public String areaCode;
-
     //当前区域名称
     public String areaName;
     //当前省名称
@@ -33,6 +29,8 @@ public class LocationAddressInfo {
     public boolean autoLocation;
     //默认1059店定位
     public boolean isDefault;
+    /** 临时缓存时间 */
+    public long cacheTime;
 
     public static LocationAddressInfo buildDefault() {
         //默认1059店定位

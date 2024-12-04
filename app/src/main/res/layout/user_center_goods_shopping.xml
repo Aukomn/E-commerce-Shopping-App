@@ -6,15 +6,21 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_recommendation_goods"
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout
+        android:id="@+id/ly_user_center_goods_shopping_pull_refresh"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:overScrollMode="never"
-        android:nestedScrollingEnabled="false"
-        app:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
-        tools:listitem="@layout/fragment_new_home_goods_two_columns_item3" />
+        android:layout_height="match_parent"
+        android:background="@color/color_f7f7f7"
+        app:srlReboundDuration="600">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_recommendation_goods"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:overScrollMode="never"
+            android:nestedScrollingEnabled="false"
+            app:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
+            tools:listitem="@layout/fragment_new_home_goods_two_columns_item3" />
 
-
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 </LinearLayout>

@@ -182,7 +182,8 @@ public class ModuleProduct {
                             if (binding.flCouponLayout.getChildCount() > 1) break;
                             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                             params.setFlexShrink(0);
-                            View view = fragment.getLayoutInflater().inflate(R.layout.coupon_tag_view, binding.flCouponLayout, false);
+                            boolean isCard = respCouponTag.getCouponTagList().get(i).getIsInterestCard() != null && respCouponTag.getCouponTagList().get(i).getIsInterestCard() == 1;
+                            View view = fragment.getLayoutInflater().inflate(isCard ? R.layout.coupon_card_view : R.layout.coupon_tag_view, binding.flCouponLayout, false);
                             TextView text = view.findViewById(R.id.coupon_text);
                             text.setText(respCouponTag.getCouponTagList().get(i).getTagDesc());
                             if (binding.flCouponLayout.getChildCount() > 0) {

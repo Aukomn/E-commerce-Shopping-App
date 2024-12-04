@@ -277,7 +277,7 @@ public class NewServiceShopPaymentFragment extends BaseFragment implements NewSt
         showLoading();
         Map<String, Object> option = new HashMap<>();
         option.put("orderMoney", num);
-        option.put("companyId", "2100001");
+        option.put("companyId", "3000");
         option.put("storeId", shopId);
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -367,7 +367,7 @@ public class NewServiceShopPaymentFragment extends BaseFragment implements NewSt
         options.put("modeType", 0);
         options.put("pageNo", 1);
         options.put("pageSize", 15);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("merchantId", "2107110000017220");
         options.put("productTotalAmount", mOriginPayMoney);
         options.put("storeId", shopId);
@@ -398,7 +398,7 @@ public class NewServiceShopPaymentFragment extends BaseFragment implements NewSt
         options.put("modeType", 0);
         options.put("pageNo", 1);
         options.put("pageSize", 15);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("merchantId", "2107110000017220");
         options.put("productTotalAmount", mOriginPayMoney);
         options.put("storeId", shopId);
@@ -475,7 +475,7 @@ public class NewServiceShopPaymentFragment extends BaseFragment implements NewSt
         }
         showLoading();
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", 2100001);
+        options.put("companyId", 3000);
         options.put("orderSysSource", 110001);
         options.put("channel", 2);
         double couponsAmount = 0.0d;

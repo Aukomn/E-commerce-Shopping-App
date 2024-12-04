@@ -103,7 +103,7 @@ public class MerchantProductBean {
         public String mainUnitName; //主计量单位名称
         public String mainUnitCode; //主计量单位code
         public String mainPictureUrl;
-        public String deliveryTypes; //配送类型 1:极速达 2:半日达 3:次日达 4:全球购  (用英文逗号隔开)
+        public String deliveryTypes; //配送类型 1:极速达 2:准时达 3:次日达 4:全球购  (用英文逗号隔开)
 
     }
 

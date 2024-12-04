@@ -84,7 +84,7 @@ public class GroupReciverChildFragment extends BaseFragment {
         Map<String, Object> option = new HashMap<>();
         option.put("page", mCurPage);
         option.put("limit", 99);
-        option.put("companyId", "2100001");
+        option.put("companyId", "3000");
         Map<String, Object> map = new HashMap<>();
         switch (mZiTiType) {
             case 0:

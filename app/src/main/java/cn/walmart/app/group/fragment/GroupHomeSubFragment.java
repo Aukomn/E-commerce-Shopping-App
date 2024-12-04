@@ -415,7 +415,7 @@ public class GroupHomeSubFragment extends BaseFragment {
      * "commodityDesc": "活动时间：2021年08月14日-08月31日",
      * "oldPrice": 0.01,
      * "price": 0.01,
-     * "companyId": 2100001
+     * "companyId": 3000
      * }
      */
     /*@SuppressLint("CheckResult")
