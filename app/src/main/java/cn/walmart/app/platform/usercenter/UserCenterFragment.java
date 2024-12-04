@@ -30,13 +30,16 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.amap.api.maps2d.model.LatLng;
+import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.CircleCrop;
 import com.bumptech.glide.request.RequestOptions;
@@ -50,6 +53,10 @@ import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
+import com.scwang.smartrefresh.layout.SmartRefreshLayout;
+import com.scwang.smartrefresh.layout.api.RefreshLayout;
+import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
+import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.modelmsg.WXMiniProgramObject;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
@@ -61,6 +68,7 @@ import com.youth.banner.indicator.CircleIndicator;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.FileNotFoundException;
 import java.text.DecimalFormat;
@@ -89,6 +97,7 @@ import cn.walmart.app.coupon.fragment.GetCouponFragment;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.dialog.CornerRound;
 import cn.walmart.app.event.PictureEntityEvent;
+import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.group.fragment.PartnerHomePageFragment;
 import cn.walmart.app.group.fragment.PartnerHomePageNewFragment;
 import cn.walmart.app.login.AccountHelper;
@@ -103,10 +112,12 @@ import cn.walmart.app.platform.about.dialog.ServiceDialog;
 import cn.walmart.app.platform.about.fragment.AboutFragment;
 import cn.walmart.app.platform.about.fragment.PersonalInfoFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
+import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
+import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.usercenter.adapters.RecommendationItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserCeneterServiceNavItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserMoneyCardListAdapter;
@@ -140,8 +151,10 @@ import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetJumpHelper;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.CenteredImageSpan;
+import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
+import cn.walmart.app.widget.refresh.DefaultRefreshFooter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -153,7 +166,7 @@ import timber.log.Timber;
  * @date : 2021/7/9 0:07
  * @description : 主页 - 个人中心
  */
-public class UserCenterFragment extends BaseFragment {
+public class UserCenterFragment extends BaseFragment implements OnRefreshListener, OnLoadMoreListener {
 
     @BindView(R.id.tv_login_or_register)
     TextView mLoginWithRegisterTV;
@@ -236,6 +249,10 @@ public class UserCenterFragment extends BaseFragment {
     RecyclerView ticketRecycler;
     @BindView(R.id.rv_recommendation_goods)
     RecyclerView recommendGoodsRV;
+    @BindView(R.id.ly_user_center_goods_shopping_pull_refresh)
+    SmartRefreshLayout refreshLayout;
+   /* @BindView(R.id.nsl_user_center)
+    RecyclerView nsl_user_center;*/
 
     private String czz;
     private String custType;
@@ -250,7 +267,9 @@ public class UserCenterFragment extends BaseFragment {
     private String TAG = "UserCenterFragment";
     private BaseFragment mFragment;
     private List<CategoryProductEntity> mCatList = new ArrayList<>(); //  商品列表
-
+    private int page = 1;
+    private boolean mShouldScroll;
+    private int mToPostion;
 
     @OnClick({R.id.iv_message, R.id.ly_birthday_bar,
             R.id.tv_check_orders, R.id.ly_pre_payment,
@@ -408,6 +427,9 @@ public class UserCenterFragment extends BaseFragment {
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
+        refreshLayout.setOnLoadMoreListener(this);
+        refreshLayout.setOnRefreshListener(this);
+        refreshLayout.setRefreshFooter(new DefaultRefreshFooter(getContext()));
         ImmersionBar.with(this)
                 .statusBarColor(R.color.transparent)
                 .statusBarDarkFont(false)
@@ -428,7 +450,7 @@ public class UserCenterFragment extends BaseFragment {
         getWidgetsInfo();
 
         getQrCodeConfig();
-        getGoodsShoppingAction();
+        getGoodsShoppingAction(true,false);
         initGoodsShoopingView(null);
         //省钱卡信息
         bindBuyCouponAction(null);
@@ -1406,7 +1428,15 @@ public class UserCenterFragment extends BaseFragment {
      * 获取好物推荐信息
      */
     @SuppressLint("CheckResult")
-    private void getGoodsShoppingAction() {
+    private void getGoodsShoppingAction(boolean isShowLoading,boolean isLoadMore) {
+        if (isShowLoading) {
+            showLoading();
+        }
+        if (isLoadMore) {
+            page++;
+        } else {
+            page = 1;
+        }
         //默认深圳北站
         double longitude = 114.0295;
         double latitude = 22.609875;
@@ -1429,7 +1459,7 @@ public class UserCenterFragment extends BaseFragment {
         positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
 
         RetrofitClient.getInstance().getNewApiService()
-                .reviewSearch(1, 10, longitude, latitude, areaCode,0, 1, 10, positioner)
+                .reviewSearch(page, 10, longitude, latitude, areaCode,0, 1, 10, positioner)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -1687,11 +1717,91 @@ public class UserCenterFragment extends BaseFragment {
                     .build());
         }
         recommendGoodsRV.setAdapter(mGoodsAdapter);
-        recommendGoodsRV.setHasFixedSize(true);
+        /*nsl_user_center.addOnScrollListener(getOnScrollChangeListener());*/
+        recommendGoodsRV.setItemViewCacheSize(20);
+        /*recommendGoodsRV.setHasFixedSize(true);*/
         /*recommendGoodsRV.setNestedScrollingEnabled(false);*/
 
     }
+    private void smoothMoveToPosition(RecyclerView recyclerView, int postion) {
+        int firstItem = recyclerView.getChildLayoutPosition(recyclerView.getChildAt(0));
+        int lastItem = recyclerView.getChildLayoutPosition(recyclerView.getChildAt(recyclerView.getChildCount() - 1));
+        if (postion < firstItem) {
+            recyclerView.smoothScrollToPosition(postion);
+        } else if (postion <= lastItem) {
+            int movePostion = postion - firstItem;
+            if (movePostion >= 0 && movePostion < recyclerView.getChildCount()) {
+                int top = recyclerView.getChildAt(movePostion).getTop();
+                recyclerView.smoothScrollBy(0, top);
+            }
+        } else {
+            recyclerView.smoothScrollToPosition(postion);
+            mShouldScroll = true;
+            mToPostion = postion;
+        }
+    }
+    private RecyclerView.OnScrollListener getOnScrollChangeListener() {
+        return new RecyclerView.OnScrollListener() {
 
+            final int bannerHeight = ScreenUtil.dp2px(240);
+            final int screenHeight = ScreenUtil.getDisplayHeight();
+            int totalDy = 0;
+
+            @Override
+            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+                if (mShouldScroll && RecyclerView.SCROLL_STATE_IDLE == newState) {
+                    LogUtil.d("PlatformHome", "onScrollStateChanged  SCROLL_STATE_IDLE and ShouldScroll");
+                    mShouldScroll = false;
+                    smoothMoveToPosition(recyclerView, mToPostion);
+                }
+            }
+
+            @RequiresApi(api = Build.VERSION_CODES.O)
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+
+      /*          if (dy == 0) {
+                    totalDy = 0;
+                } else {
+                    totalDy = Math.max(0, totalDy + dy);
+                }
+                // 搜索栏渐变
+                float alpha = Math.max(0f, Math.min(1f, (float) totalDy / bannerHeight));
+
+                Timber.d("Dy: %d - ScrollY：%d", dy, totalDy);
+
+                // TabBar 回到顶部
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
+                        .setHolderStatus(totalDy > screenHeight));
+
+                View lastChildView = recyclerView.getLayoutManager().getChildAt(recyclerView.getLayoutManager().getChildCount() - 1);
+                int lastChildBottom = lastChildView.getBottom();
+                int recyclerBottom = recyclerView.getBottom() - recyclerView.getPaddingBottom();
+                int lastPosition = recyclerView.getLayoutManager().getPosition(lastChildView);
+
+                if (lastChildBottom == recyclerBottom && lastPosition == recyclerView.getLayoutManager().getItemCount() - 1) {
+                    //滑动到底部,通知去加载
+                    *//*mCmsHomeAdapter.load(lastCmsTypeNum);*//*
+                }
+
+                final LinearLayoutManager linearLayoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
+                final int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();*/
+                /*if (firstVisibleItemPosition == recyclerView.getLayoutManager().getItemCount() - 1 && lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS) {
+                    if (layoutCategoryFilter != null) {
+                        showTab();
+                        layoutCategoryFilter.setVisibility(View.VISIBLE);
+                    }
+                } else {
+                    if (layoutCategoryFilter != null) layoutCategoryFilter.setVisibility(View.GONE);
+                }*/
+
+            }
+        };
+    }
 
     private GoodModuleDataBean.ListObj categoryProductEntityToListObj(CategoryProductEntity entityParam){
         GoodModuleDataBean.ListObj listObj = new GoodModuleDataBean.ListObj();
@@ -2187,4 +2297,45 @@ public class UserCenterFragment extends BaseFragment {
 
     }
 
+    @Override
+    public void onRefresh(@NonNull @NotNull RefreshLayout refreshLayout) {
+        getGoodsShoppingAction(false, false);
+    }
+
+    @Override
+    public void onLoadMore(@NonNull @NotNull RefreshLayout refreshLayout) {
+        getGoodsShoppingAction(false, true);
+    }
+    private void bindData(List<CategoryProductEntity> itemList) {
+        refreshLayout.finishRefresh();//完成刷新
+        refreshLayout.finishLoadMore();
+        if (itemList == null || itemList.isEmpty()) {
+            refreshLayout.setEnableLoadMore(false);
+            refreshLayout.finishLoadMore();
+            refreshLayout.finishRefresh();
+            if (page == 1) {
+                mGoodsAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_DEFAULT));
+            }
+        } else {
+            refreshLayout.setEnableLoadMore(true);
+        }
+        if (itemList == null) {
+            return;
+        }
+        if (page == 1) {
+            mGoodsAdapter.setNewData(itemList);
+        } else {
+            mGoodsAdapter.addData(itemList);
+        }
+    }
+
+    /**
+     * 检查加载完成
+     */
+    private void checkFinishComplete() {
+        if (refreshLayout != null) {
+            refreshLayout.finishRefresh();
+            refreshLayout.finishLoadMore();
+        }
+    }
 }

@@ -8,14 +8,15 @@
     android:overScrollMode="never"
     android:scrollbars="none">
 
-    <com.google.android.material.appbar.AppBarLayout
+ <!--   <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@null"
         android:fadingEdge="none"
-        app:elevation="0dp">
+        app:elevation="0dp">-->
 
         <androidx.core.widget.NestedScrollView
+            android:id="@+id/nsl_user_center"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="#F5F5F5"
@@ -402,5 +403,5 @@
             </LinearLayout>
 
         </androidx.core.widget.NestedScrollView>
-    </com.google.android.material.appbar.AppBarLayout>
+    <!--</com.google.android.material.appbar.AppBarLayout>-->
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
