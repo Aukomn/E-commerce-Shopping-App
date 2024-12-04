@@ -23,6 +23,7 @@ import cn.walmart.app.bundle.DataHolder;
 import cn.walmart.app.order.o2ohome.model.StoreInfoItemBean;
 import cn.walmart.app.order.platform.bean2.CheckoutBean;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -67,7 +68,7 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
         recycler_view.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
         recycler_view.setAdapter(detailAdapter);
         if(!StringUtil.isEmpty(orderWeight)){
-            tv_total_weight.setText("包裹重量约为："+orderWeight+"kg");
+            tv_total_weight.setText("包裹重量约为："+ PriceUtils.zHuan2String2(orderWeight)+"kg");
         }
     }
 
