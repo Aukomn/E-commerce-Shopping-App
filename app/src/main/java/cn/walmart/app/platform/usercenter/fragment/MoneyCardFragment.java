@@ -220,7 +220,7 @@ public class MoneyCardFragment extends BaseFragment {
                     //去使用，跳转到优惠券凑单页
                     MoneyCardItemBean bean = mAdapter.getData().get(i);
                     if (bean.getCouponStatus().equals("0")){
-                       mFragment.start(ImproveOrderFragment.newInstancePromotion(bean.getHermesId(),"200",bean.getTag(),"满" + bean.getUseLimit() + "元可用"));
+                       mFragment.start(ImproveOrderFragment.newInstancePromotion(bean.getHermesId(),String.valueOf(bean.getHermesType()),bean.getTag(),"满" + bean.getUseLimit() + "元可用"));
                     }
                 }
             });

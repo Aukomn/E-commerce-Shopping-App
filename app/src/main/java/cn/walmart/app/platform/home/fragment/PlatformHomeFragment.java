@@ -2264,12 +2264,12 @@ public class PlatformHomeFragment extends BaseFragment {
                         if (type == 2 || type == 3) {
                             if (day == 0) {
                                 sb.append("今天");
-                            } else if (type == 1) {
+                            } else if (day == 1) {
                                 sb.append("明天");
-                            } else if (type == 2) {
+                            } else if (day == 2) {
                                 sb.append("后天天");
                             } else {
-                                String date = DateUtil.getAfterTime(type, "MM月dd日");
+                                String date = DateUtil.getAfterTime(day, "MM月dd日");
                                 sb.append(date);
                             }
                         }
