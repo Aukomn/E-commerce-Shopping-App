@@ -508,8 +508,8 @@ public class WidgetsGoodsCommonsHelper {
     public void clickItem(GoodModuleDataBean.ListObj item) {
         // 类型 0到家商家 1实物类商家 2跨境购商家 3服务类商家
 //        mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
-        ((SupportFragment)mFragment.getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
-//        GoodsDetailFragment.startFragment(mFragment,String.valueOf(item.getMpId()));
+//        ((SupportFragment)mFragment.getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+        GoodsDetailFragment.startFragment(mFragment,String.valueOf(item.getMpId()));
     }
 
     public void addCartNew(GoodModuleDataBean.ListObj item) {
