@@ -655,9 +655,9 @@ public class PlatformHomeFragment extends BaseFragment {
     private void showNoAddressLocationPopup(boolean isOpenLocation) {
         //每天弹一次
         String noAddressPopRecordKey = "noAddressPopRecord";
-        long noAddressPopRecordDate = SharedPreferencesUtil.getLongData(getContext(), noAddressPopRecordKey, 0);
+        long noAddressPopRecordDate = PreferenceUtil.getLong(getContext(), noAddressPopRecordKey, 0);
         if (DateUtil.isToday(noAddressPopRecordDate)) return;
-        SharedPreferencesUtil.saveLongData(getContext(), noAddressPopRecordKey, System.currentTimeMillis());
+        PreferenceUtil.putLong(getContext(), noAddressPopRecordKey, System.currentTimeMillis());
         CommonPopup commonPopup = new CommonPopup(getContext());
         commonPopup.setTitle("未找到您的收货地址");
         commonPopup.setContent(isOpenLocation ? "建议您新增收货地址\n便于我们更准确地为您展示商品" : "建议您开启定位或新增收货地址\n便于我们更准确地为您展示商品");

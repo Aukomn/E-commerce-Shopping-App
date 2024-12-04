@@ -1,12 +1,15 @@
 package cn.walmart.app.address.viewmodel;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
+import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.MutableLiveData;
 
 import com.amap.api.maps2d.model.LatLng;
+import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -26,6 +29,8 @@ import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.platform.home.bean.HomepageStoreBean;
 import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
+import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.utils.PreferenceUtil;
 import io.reactivex.Observable;
 import io.reactivex.ObservableSource;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -36,6 +41,9 @@ import timber.log.Timber;
 
 public class AddressViewModel extends BaseViewModel {
 
+    private static final String TAG = "AddressViewModel";
+    /** 临时缓存地址key */
+    public static final String CACHE_LOCATION_TIME = "cache_location_time";
     public final MutableLiveData<List<AddressListItem>> addressInfosLiveData = new MutableLiveData<>();
     public final MutableLiveData<String> addressInfosFailLiveData = new MutableLiveData<>();
     public final MutableLiveData<List<StoreIdTypeBean>> positionerLiveData = new MutableLiveData<>();
@@ -120,13 +128,14 @@ public class AddressViewModel extends BaseViewModel {
 
     //定位失败
     public void locationFail(BaseFragment fragment, List<AddressListItem> addressInfos) {
+        //最近一次的添加地址
         AddressListItem recentAddress = getRecentAddress(addressInfos);
         if (recentAddress != null) {
             callAddressChange(fragment, null, CurrentAddressInfo.buildCurrentAddressInfo(recentAddress));
             return;
         }
         //临时缓存地址
-        LocationAddressInfo cacheLocationAddressInfo = getCacheLocation();
+        LocationAddressInfo cacheLocationAddressInfo = getCacheLocation(fragment.getContext());
         if (cacheLocationAddressInfo != null) {
             callAddressChange(fragment, cacheLocationAddressInfo, null);
             return;
@@ -135,8 +144,20 @@ public class AddressViewModel extends BaseViewModel {
         callAddressChange(fragment, LocationAddressInfo.buildDefault(), null);
     }
 
-    /** 缓存最后一次地址 */
-    private LocationAddressInfo getCacheLocation() {
+    /** 缓存最后一次24小时内的地址 */
+    private LocationAddressInfo getCacheLocation(Context context) {
+        String cacheLocationStr = PreferenceUtil.getString(context, AddressViewModel.CACHE_LOCATION_TIME, "");
+        if (TextUtils.isEmpty(cacheLocationStr)) return null;
+        try {
+            LocationAddressInfo locationAddressInfo = new Gson().fromJson(cacheLocationStr, LocationAddressInfo.class);
+            //24小时内缓存地址
+            boolean isIn24Hour = System.currentTimeMillis() - locationAddressInfo.cacheTime <= 24 * 60 * 60 * 1000;
+            if (locationAddressInfo != null && isIn24Hour) {
+                return locationAddressInfo;
+            }
+        } catch (Exception e) {
+            LogUtils.e(TAG, "getCacheLocation parse error");
+        }
         return null;
     }
 
@@ -260,14 +281,6 @@ public class AddressViewModel extends BaseViewModel {
                         addressInfos = new ArrayList<>();
                     }
                     ShareInfo.getInstance().setDeliveryAddressList(addressInfos);
-//                    if (addressInfos.size() > 0){
-//                        CurrentAddressInfo currentAddressInfo = new CurrentAddressInfo();
-//                        currentAddressInfo.deliveryAddressInfo.latitude = addressInfos.get(0).getLatitude();
-//                        currentAddressInfo.deliveryAddressInfo.longitude = addressInfos.get(0).getLongitude();
-//                        currentAddressInfo.deliveryAddressInfo.regionCode = addressInfos.get(0).getRegionCode();
-//                        currentAddressInfo.deliveryAddressInfo.cityCode = addressInfos.get(0).getCityCode();
-//                        callAddressChange(fragment,null,currentAddressInfo);
-//                    }
                     return Observable.just(addressInfos);
                 });
     }

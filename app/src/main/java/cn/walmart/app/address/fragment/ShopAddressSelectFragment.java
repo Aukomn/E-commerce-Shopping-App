@@ -39,7 +39,6 @@ import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -50,19 +49,18 @@ import cn.walmart.app.address.model.PoiInfo;
 import cn.walmart.app.address.permission.ApplyPermission;
 import cn.walmart.app.address.permission.ProxyApplyPermissions;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
-import cn.walmart.app.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.address.widget.AddressTagUtil;
+import cn.walmart.app.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.order.aftersales.fragment.ChooseAfterSalesFragment;
 import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
-import cn.walmart.app.popup.CommonPopup;
 import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.utils.PreferenceUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.App;
 import cn.walmart.app.widget.listener.OnSingleClickListener;
@@ -82,6 +80,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     //是否从确认订单页跳入
     boolean formCheckout = false;
     public static final String EXTRA_CHECKOUT_TYPE = "formCheckout";
+    private Gson mGson;
 
     public static ShopAddressSelectFragment newInstance(boolean formCheckout) {
         Bundle bundle = new Bundle();
@@ -825,7 +824,11 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         locationAddressInfo.address = info.poiItem.getTitle();
         locationAddressInfo.latLng = latLng;
         locationAddressInfo.error = LocationManager.ERROR_NOT;
-
+        locationAddressInfo.cacheTime = System.currentTimeMillis();
+        if (mGson == null) {
+            mGson = new Gson();
+        }
+        PreferenceUtil.putString(getContext(), AddressViewModel.CACHE_LOCATION_TIME, mGson.toJson(locationAddressInfo));
         notifyPositioner(locationAddressInfo, null, isPop);
     }
 
