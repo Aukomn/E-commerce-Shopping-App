@@ -28,7 +28,6 @@ import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentGoodsDetailBinding;
 import cn.walmart.app.detail.adapter.BannerVideoHolder;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsDetailFragment extends HyperBaseFragment {

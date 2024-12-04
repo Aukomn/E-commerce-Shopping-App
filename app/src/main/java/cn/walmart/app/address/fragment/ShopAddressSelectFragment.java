@@ -440,7 +440,13 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             switch (requestCode) {
                 case REQUEST_CODE_SELECT_CITY:
                     ShareInfo info = ShareInfo.getInstance();
-                    city_name.setText(info.getSelectCity());
+                    String selectCity = info.getSelectCity();
+                    String cityName = city_name.getText().toString();
+                    city_name.setText(selectCity);
+                    String searchText = mSearchBar.getEditText().getText().toString().trim();
+                    if (!TextUtils.isEmpty(cityName) && !cityName.equals(selectCity) && !TextUtils.isEmpty(searchText)) {
+                        mSearchBar.search();
+                    }
             }
         }
     }

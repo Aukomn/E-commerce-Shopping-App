@@ -55,6 +55,9 @@ public class CancelOrderReasonDialog extends Dialog {
                 }else {
                     binding.checkboxJC.setChecked(true);
                 }
+                if (onCheckListener != null) {
+                    onCheckListener.onISAddCheck(binding.checkboxJC.isChecked());
+                }
             }
         });
 
@@ -82,6 +85,9 @@ public class CancelOrderReasonDialog extends Dialog {
 
     public interface OnCheckListener {
         void onCheck(CancelOrderReason item);
+
+        void onISAddCheck(boolean isAddCheck);
+
     }
 
     private OnCheckListener onCheckListener;

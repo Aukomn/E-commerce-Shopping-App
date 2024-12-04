@@ -222,8 +222,8 @@ public class ShopAddressSearchBar extends RelativeLayout {
     }*/
 
     //搜索
-    private void search() {
-
+    public void search() {
+        if (mEditText == null) return;
         String text = mEditText.getText().toString();
         if (StringUtil.isEmpty(text)) {
             ToastUtil.alert(getContext(), "请输入搜索关键字");
