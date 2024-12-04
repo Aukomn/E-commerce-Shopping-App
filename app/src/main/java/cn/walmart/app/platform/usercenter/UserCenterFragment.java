@@ -96,6 +96,7 @@ import cn.walmart.app.coupon.adapters.CouponListAdapter;
 import cn.walmart.app.coupon.fragment.GetCouponFragment;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.dialog.CornerRound;
+import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.PictureEntityEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.group.fragment.PartnerHomePageFragment;
@@ -252,8 +253,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     RecyclerView recommendGoodsRV;
     @BindView(R.id.ly_user_center_goods_shopping_pull_refresh)
     SmartRefreshLayout refreshLayout;
-   /* @BindView(R.id.nsl_user_center)
-    RecyclerView nsl_user_center;*/
 
     private String czz;
     private String custType;
@@ -1584,14 +1583,21 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     });
 
                         TextView tv_goods_count = helper.getView(R.id.tv_goods_count);
-                    double count = item.stockNum != null?item.stockNum:0;
-                    if(count > 99){
-                        tv_goods_count.setText("99+");
-                        tv_goods_count.setVisibility(View.VISIBLE);
-                    }else {
-                        tv_goods_count.setText(item.stockNum + "");
-                        tv_goods_count.setVisibility(View.VISIBLE);
-                    }
+                        if(item.quantityInCart != null){
+                            if(item.quantityInCart > 0){
+                                int count = item.quantityInCart;
+                                if(count > 99){
+                                    tv_goods_count.setText("99+");
+                                    tv_goods_count.setVisibility(View.VISIBLE);
+                                }else {
+                                    tv_goods_count.setText(String.valueOf(item.quantityInCart));
+                                    tv_goods_count.setVisibility(View.VISIBLE);
+                                }
+                            }else {
+                                tv_goods_count.setVisibility(View.GONE);
+                            }
+                        }
+
                     double realPrice = item.salePriceWithTax;
                     helper.setText(R.id.tv_recommend_goods_price, getPrice("¥" + PriceUtils.zHuan2(realPrice)))
                                 .setGone(R.id.tv_goods_sub_title, !StringUtil.isEmpty(item.subtitle))
@@ -1722,92 +1728,11 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     .build());
         }
         recommendGoodsRV.setAdapter(mGoodsAdapter);
-        /*nsl_user_center.addOnScrollListener(getOnScrollChangeListener());*/
         recommendGoodsRV.setItemViewCacheSize(20);
         /*recommendGoodsRV.setHasFixedSize(true);*/
         /*recommendGoodsRV.setNestedScrollingEnabled(false);*/
 
     }
-    private void smoothMoveToPosition(RecyclerView recyclerView, int postion) {
-        int firstItem = recyclerView.getChildLayoutPosition(recyclerView.getChildAt(0));
-        int lastItem = recyclerView.getChildLayoutPosition(recyclerView.getChildAt(recyclerView.getChildCount() - 1));
-        if (postion < firstItem) {
-            recyclerView.smoothScrollToPosition(postion);
-        } else if (postion <= lastItem) {
-            int movePostion = postion - firstItem;
-            if (movePostion >= 0 && movePostion < recyclerView.getChildCount()) {
-                int top = recyclerView.getChildAt(movePostion).getTop();
-                recyclerView.smoothScrollBy(0, top);
-            }
-        } else {
-            recyclerView.smoothScrollToPosition(postion);
-            mShouldScroll = true;
-            mToPostion = postion;
-        }
-    }
-    private RecyclerView.OnScrollListener getOnScrollChangeListener() {
-        return new RecyclerView.OnScrollListener() {
-
-            final int bannerHeight = ScreenUtil.dp2px(240);
-            final int screenHeight = ScreenUtil.getDisplayHeight();
-            int totalDy = 0;
-
-            @Override
-            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
-                super.onScrollStateChanged(recyclerView, newState);
-                if (mShouldScroll && RecyclerView.SCROLL_STATE_IDLE == newState) {
-                    LogUtil.d("PlatformHome", "onScrollStateChanged  SCROLL_STATE_IDLE and ShouldScroll");
-                    mShouldScroll = false;
-                    smoothMoveToPosition(recyclerView, mToPostion);
-                }
-            }
-
-            @RequiresApi(api = Build.VERSION_CODES.O)
-            @Override
-            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                super.onScrolled(recyclerView, dx, dy);
-
-      /*          if (dy == 0) {
-                    totalDy = 0;
-                } else {
-                    totalDy = Math.max(0, totalDy + dy);
-                }
-                // 搜索栏渐变
-                float alpha = Math.max(0f, Math.min(1f, (float) totalDy / bannerHeight));
-
-                Timber.d("Dy: %d - ScrollY：%d", dy, totalDy);
-
-                // TabBar 回到顶部
-                EventBus.getDefault().post(new TabBarEvent()
-                        .setPageType(TabBarEvent.PAGE_HOME)
-                        .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
-                        .setHolderStatus(totalDy > screenHeight));
-
-                View lastChildView = recyclerView.getLayoutManager().getChildAt(recyclerView.getLayoutManager().getChildCount() - 1);
-                int lastChildBottom = lastChildView.getBottom();
-                int recyclerBottom = recyclerView.getBottom() - recyclerView.getPaddingBottom();
-                int lastPosition = recyclerView.getLayoutManager().getPosition(lastChildView);
-
-                if (lastChildBottom == recyclerBottom && lastPosition == recyclerView.getLayoutManager().getItemCount() - 1) {
-                    //滑动到底部,通知去加载
-                    *//*mCmsHomeAdapter.load(lastCmsTypeNum);*//*
-                }
-
-                final LinearLayoutManager linearLayoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
-                final int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();*/
-                /*if (firstVisibleItemPosition == recyclerView.getLayoutManager().getItemCount() - 1 && lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS) {
-                    if (layoutCategoryFilter != null) {
-                        showTab();
-                        layoutCategoryFilter.setVisibility(View.VISIBLE);
-                    }
-                } else {
-                    if (layoutCategoryFilter != null) layoutCategoryFilter.setVisibility(View.GONE);
-                }*/
-
-            }
-        };
-    }
-
     private GoodModuleDataBean.ListObj categoryProductEntityToListObj(CategoryProductEntity entityParam){
         GoodModuleDataBean.ListObj listObj = new GoodModuleDataBean.ListObj();
         if(entityParam != null){
@@ -2157,6 +2082,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                 }
                             }
                         }
+                        mGoodsAdapter.setNewData(mCatList);
                         mGoodsAdapter.notifyDataSetChanged();
                     }
                 }, throwable -> {
@@ -2341,6 +2267,13 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         if (refreshLayout != null) {
             refreshLayout.finishRefresh();
             refreshLayout.finishLoadMore();
+        }
+    }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onCartNumberEvent(CartNumberEvent event) {
+        LogUtils.d(TAG,"首页商品列表: onCartNumberEvent");
+        if(mCatList != null  && !mCatList.isEmpty()){
+            getGoodsCount(mCatList);
         }
     }
 }

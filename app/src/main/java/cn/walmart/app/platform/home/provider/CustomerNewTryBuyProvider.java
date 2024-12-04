@@ -442,9 +442,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             listObj.setRate(!"null".equals(entityParam.type)
                     && null != entityParam.type
                     ?entityParam.type:0);
-            listObj.setRatingCount(!"null".equals(entityParam.quantityInCart)
-                    && null != entityParam.quantityInCart
-                    ?entityParam.quantityInCart:0);
+            listObj.setRatingCount(!"null".equals(entityParam.type)
+                    && null != entityParam.type
+                    ?entityParam.type:0);
             listObj.setRootCategoryId(!"null".equals(entityParam.type)
                     && null != entityParam.type
                     ?entityParam.type+"":"");
@@ -515,16 +515,15 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     && null != entityParam.code
                     ?entityParam.code:"");
             //为0就是普通模式，为1是进店模式
-            listObj.setInStoreFlag(!"null".equals(entityParam.quantityInCart)
-                    && null != entityParam.quantityInCart
-                    ?entityParam.quantityInCart:0);
+            listObj.setInStoreFlag(!"null".equals(entityParam.type)
+                    && null != entityParam.type
+                    ?entityParam.type:0);
             //2:准时达
-            listObj.setDeliveryType(!"null".equals(entityParam.quantityInCart)
-                    && null != entityParam.quantityInCart
-                    ?entityParam.quantityInCart:0);
+            listObj.setDeliveryType(!"null".equals(entityParam.type)
+                    && null != entityParam.type
+                    ?entityParam.type:0);
             //  已加车个数
             listObj.setQuantityInCart(!"null".equals(entityParam.quantityInCart)
-                    && null != entityParam.quantityInCart
                     ?entityParam.quantityInCart:0);
             //首页橱窗栏目
             listObj.setIndex(!"null".equals(entityParam.merchantName)
