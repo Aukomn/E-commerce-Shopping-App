@@ -334,7 +334,9 @@ public class CategoryFragment extends BaseFragment {
             // 进入商品详情
             long mpId = Objects.requireNonNull(productAdapter.getItem(i)).mpId;
 //            start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
-            GoodsDetailFragment.startFragment(this, String.valueOf(mpId));
+//            GoodsDetailFragment.startFragment(this, String.valueOf(mpId));
+
+            ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
         });
 
         binding.refreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
