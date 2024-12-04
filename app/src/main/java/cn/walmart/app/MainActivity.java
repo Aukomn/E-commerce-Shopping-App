@@ -61,9 +61,7 @@ public class MainActivity extends BaseActivity {
         Log.d("极光推送registrationID", registrationID);*/
 //        JPushInterface.setBadgeNumber(this, 0);
         // 只有在测试环境才打开bugly
-        if (BuildConfig.DEBUG) {
-            CrashReport.initCrashReport(this, "2fcd91acd3", true);
-        }
+        CrashReport.initCrashReport(this, "2fcd91acd3", true);
     }
 
 

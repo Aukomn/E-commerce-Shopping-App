@@ -5,6 +5,7 @@ package cn.walmart.app.platform.usercenter.bean;
  */
 public class GetDeliveryTimeBean {
     private int deliveryday;//0：当天 1：明天 2：后天
+    private int deliveryType;//0：当天 1：明天 2：后天
     private String deliveryStartTime;
     private String deliveryEndTime;
 
@@ -30,5 +31,13 @@ public class GetDeliveryTimeBean {
 
     public void setDeliveryEndTime(String deliveryEndTime) {
         this.deliveryEndTime = deliveryEndTime;
+    }
+
+    public int getDeliveryType() {
+        return deliveryType;
+    }
+
+    public void setDeliveryType(int deliveryType) {
+        this.deliveryType = deliveryType;
     }
 }
