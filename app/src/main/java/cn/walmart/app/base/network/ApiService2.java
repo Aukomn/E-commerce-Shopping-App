@@ -2058,7 +2058,7 @@ public interface ApiService2 {
     Observable<TransportDataBean> transportGetType(@QueryMap Map<String, Object> options);
 
     //极速达、半日达物流轨迹详情
-    @GET("/oms-api/frontapi/myorderlogistics/order/logistics/get")
+    @GET("oms-api/frontapi/myorderlogistics/order/logistics/get")
     Observable<LogisticInfoDataBean> ordergetLogisticInfo(@QueryMap Map<String, Object> options);
 
     //物流查询
