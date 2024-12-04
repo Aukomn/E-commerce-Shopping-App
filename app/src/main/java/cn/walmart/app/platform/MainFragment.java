@@ -324,9 +324,7 @@ public class MainFragment extends BaseFragment {
         if (latLng == null) {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
-        engine.getNavigationChannel().setInitialRoute(
-                "/sgo/main?uid=" + uid + "&mobile=" + mobile + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude
-        );
+        engine.getNavigationChannel().setInitialRoute("/sgo/main?uid=" + uid + "&mobile=0" + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude);
         engine.getDartExecutor()
                 .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("main"));
         Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_SGO).build(Objects.requireNonNull(getActivity()));
