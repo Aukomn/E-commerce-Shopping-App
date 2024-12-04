@@ -190,11 +190,20 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .getNewApiService()
                 .getProductTagList(params)
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io()).flatMap(it -> {
+                .subscribeOn(Schedulers.io())
+                .onErrorResumeNext(it -> {
+                    BaseReq<List<RespCouponTag>> req = new BaseReq<>();
+                    req.setCode("0");
+                    req.setData(new ArrayList<>());
+                    return Observable.just(req);
+                })
+                .flatMap(it -> {
                     if (it.isSuccess()) {
                         return Observable.just(it);
                     }
-                    return Observable.error(new RuntimeException(it.getMessage()));
+                    it.setCode("0");
+                    it.setData(new ArrayList<>());
+                    return Observable.just(it);
                 });
     }
 

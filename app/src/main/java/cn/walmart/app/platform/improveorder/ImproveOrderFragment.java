@@ -48,8 +48,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private static final String EXTRA_TAG_NAME = "EXTRA_TAG_NAME";
     private static final String EXTRA_TAG_DESC = "EXTRA_TAG_DESC";
     private static final String EXTRA_STORE_LIST = "EXTRA_STORE_LIST";//11必传
-    private static final String EXTRA_FIRST_FRONT_CATE_IDS = "EXTRA_FIRST_FRONT_CATE_IDS";//11必传
-    private static final String EXTRA_SECOND_FRONT_CATE_IDS = "EXTRA_SECOND_FRONT_CATE_IDS";//11必传
     private static final String EXTRA_THIRD_FRONT_CATE_IDS = "EXTRA_THIRD_FRONT_CATE_IDS";//11必传
     private static final String EXTRA_PROMOTION_ID = "EXTRA_PROMOTION_ID";//8必传
     private static final String EXTRA_PROMOTION_TYPE = "EXTRA_PROMOTION_TYPE";//8必传
@@ -64,8 +62,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         bundle.putString(EXTRA_STORE_LIST, "");
         bundle.putString(EXTRA_TAG_NAME, "运费凑单");
         bundle.putString(EXTRA_TAG_DESC, "满多少元免运费好呢？");
-        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
-        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
         bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
 
         // 活动凑单
@@ -89,12 +85,13 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     /**
      * 运费凑单
      */
-    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, String deliverName, String deliverDesc, int[] cateIds) {
-        String firstCateIds = "";
-        String thirdCateIds = "";
-        if (cateIds != null || cateIds.length == 3) {
-            firstCateIds = cateIds[0] + "";
-            thirdCateIds = cateIds[2] + "";
+    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, String deliverName, String deliverDesc, long[] thirdCateIds) {
+        StringBuilder thirdCateId = new StringBuilder();
+        if (thirdCateIds != null && thirdCateIds.length > 0) {
+            for (long cateId : thirdCateIds) {
+                thirdCateId.append(cateId);
+                thirdCateId.append(",");
+            }
         } else {
             LogUtils.e("Alex", "cateIds参数有误");
         }
@@ -108,16 +105,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         bundle.putString(EXTRA_TAG_NAME, deliverName);
         bundle.putString(EXTRA_TAG_DESC, deliverDesc);
         bundle.putString(EXTRA_STORE_LIST, "");
-        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, firstCateIds);
-        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
-        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, thirdCateIds);
+        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, thirdCateId.toString());
         fragment.setArguments(bundle);
         return fragment;
     }
 
-    /**
-     * promotionType: 100 活动，200 券
-     */
     public static ImproveOrderFragment newInstancePromotion(String promotionId, String promotionType, String tagName, String tagDesc) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
@@ -176,15 +168,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         switch (improveType) {
             case "11":
                 String storeList = getArguments().getString(EXTRA_STORE_LIST);
-                String frontCate1Ids = getArguments().getString(EXTRA_FIRST_FRONT_CATE_IDS);
-                String frontCate2Ids = getArguments().getString(EXTRA_SECOND_FRONT_CATE_IDS);
                 String frontCate3Ids = getArguments().getString(EXTRA_THIRD_FRONT_CATE_IDS);
                 params.setSearchRequestType(11);
                 storeId = getArguments().getString(EXTRA_STORE_ID);
                 params.setStoreList(storeList);
-                params.setFirstFrontCateIds(frontCate1Ids);
-                params.setSecondFrontCateIds(frontCate2Ids);
-                params.setThirdFrontCateIds(frontCate3Ids);
+                params.setThirdFrontCateIds(frontCate3Ids.split(","));
                 break;
             case "8":
                 params.setSearchRequestType(8);

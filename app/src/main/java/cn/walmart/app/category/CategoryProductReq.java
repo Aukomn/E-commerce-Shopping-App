@@ -4,6 +4,7 @@ import android.text.TextUtils;
 import android.util.ArrayMap;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -105,6 +106,11 @@ public class CategoryProductReq {
     public void setThirdFrontCateIds(String thirdFrontCateIds) {
         this.thirdFrontCateIds.clear();
         this.thirdFrontCateIds.add(thirdFrontCateIds);
+    }
+
+    public void setThirdFrontCateIds(String[] thirdFrontCateIds) {
+        this.thirdFrontCateIds.clear();
+        this.thirdFrontCateIds.addAll(Arrays.asList(thirdFrontCateIds));
     }
 
     public void setThirdFrontCateIdList(List<String> thirdFrontCateIds) {

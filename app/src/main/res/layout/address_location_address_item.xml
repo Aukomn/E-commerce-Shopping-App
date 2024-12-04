@@ -17,7 +17,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/dp_12"
             android:ellipsize="end"
-            android:maxLines="1"
             android:text="位置标题"
             android:textColor="#111314"
             android:textSize="16sp"
@@ -30,7 +29,6 @@
             android:layout_marginTop="4dp"
             android:layout_marginBottom="@dimen/dp_12"
             android:ellipsize="end"
-            android:maxLines="2"
             android:text="位置地址"
             android:textColor="#5C6163"
             android:textSize="14sp" />

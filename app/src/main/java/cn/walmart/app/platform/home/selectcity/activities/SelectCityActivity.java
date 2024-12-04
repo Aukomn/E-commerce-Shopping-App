@@ -139,7 +139,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
         if (!StringUtil.isEmpty(ShareInfo.getInstance().getCity())) {
             locationCity = ShareInfo.getInstance().getCity();
         }
-        curSelCity = locationCity;
+        curSelCity = ShareInfo.getInstance().getSelectCity();
     }
 
     private void initData() {
