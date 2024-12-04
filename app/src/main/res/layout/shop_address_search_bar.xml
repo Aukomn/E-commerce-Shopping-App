@@ -28,7 +28,9 @@
         android:layout_centerVertical="true"
         android:drawableRight="@mipmap/ic_arrow_down"
         android:drawablePadding="4dp"
-        android:lines="1"
+        android:ellipsize="end"
+        android:maxWidth="90dp"
+        android:maxLines="1"
         android:paddingLeft="15dp"
         android:text="请选择"
         android:textColor="#323638"
@@ -78,7 +80,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/divider_size"
         android:layout_alignParentBottom="true"
-        android:visibility="gone"
-        android:background="@color/color_e8e8e8" />
+        android:background="@color/color_e8e8e8"
+        android:visibility="gone" />
 
 </cn.walmart.app.address.widget.ShopAddressSearchBar>
