@@ -271,51 +271,6 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             }
         });
 
-//        switch (item.orderStatus) {
-//            case 1010: // 待支付
-//                holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_buy_again).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_evaluate).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_cancel).setVisibility(View.VISIBLE);
-//                holder.getView(R.id.btn_go_pay).setVisibility(View.VISIBLE);
-//                break;
-//            case 1050://待发货
-//                holder.getView(R.id.btn_go_pay).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_buy_again).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_evaluate).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_cancel).setVisibility(View.VISIBLE);
-//                break;
-//            case 1060: //待收货
-//                holder.getView(R.id.btn_cancel).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_go_pay).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_buy_again).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_evaluate).setVisibility(View.GONE);
-//                break;
-//            case 1999://已完成
-//                holder.getView(R.id.btn_cancel).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_go_pay).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_evaluate).setVisibility(View.VISIBLE);
-//                holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
-//                holder.getView(R.id.btn_buy_again).setVisibility(View.VISIBLE);
-//                holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
-//                break;
-//            case 9000://已取消
-//                holder.getView(R.id.btn_go_pay).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_evaluate).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_cancel).setVisibility(View.GONE);
-//                holder.getView(R.id.btn_remove_order).setVisibility(View.VISIBLE);
-//                holder.getView(R.id.btn_buy_again).setVisibility(View.VISIBLE);
-//                break;
-//            default:
-//                break;
-//        }
 
         if(item.operations.canPay.display){
             holder.getView(R.id.btn_go_pay).setVisibility(View.VISIBLE);
@@ -426,7 +381,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }else if(item.orderStatus==1050){
             holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
-            holder.getView(R.id.btn_buy_again).setVisibility(View.VISIBLE);
+//            holder.getView(R.id.btn_buy_again).setVisibility(View.VISIBLE);
 
 //            holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
 //            holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
@@ -438,7 +393,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 //            }
 
         }else if(item.orderStatus==1060){
-            holder.getView(R.id.btn_buy_again).setVisibility(View.GONE);
+//            holder.getView(R.id.btn_buy_again).setVisibility(View.GONE);
             holder.getView(R.id.btn_more).setVisibility(View.GONE);
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
             if(item.operations.canReorderInvoice.display){
