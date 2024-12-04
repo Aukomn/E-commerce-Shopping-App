@@ -1810,9 +1810,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             public void onClick(View view) {
                 popupWindowOrder.dismiss();
                 if(isPayOrcancle){
-                    showPaymentPopup(result.getParentOrderCode(), result.getPaymentAmount(), true);
+                    showPaymentPopup(detailInfo.getParentOrderCode(), result.getPaymentAmount(), true);
                 }else {
-                    getCancelReason(result.getOrderCode());
+                    getCancelReason(detailInfo.getOrderCode());
                 }
 
             }
@@ -1837,8 +1837,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 TextView tv_count=holder.getTextView(R.id.tv_count);
                 TextView tv_price=holder.getTextView(R.id.tv_price);
                 int num=0;
+                double shifu=0;
                 for (int i=0;i<orders.get(position).getItems().size();i++){
                     num=num+orders.get(position).getItems().get(i).getProductItemNum();
+                    shifu=shifu+orders.get(position).getItems().get(i).getProductItemAmount();
+
                 }
                 if(position==0){
                     iv_delivery_type.setVisibility(View.VISIBLE);
@@ -1847,7 +1850,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }
 //                iv_delivery_type.setVisibility(View.VISIBLE);
                 tv_count.setText("共"+num+"件");
-                SpannableString span6 = StringUtil.changTVsize("￥" + orders.get(position).getPaymentAmount(), 0.7f);
+                SpannableString span6 = StringUtil.changTVsize("￥" + shifu, 0.7f);
                 tv_price.setText(span6);
 
                 rv_pictureView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));

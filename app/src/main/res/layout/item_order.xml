@@ -16,8 +16,20 @@
         android:src="@drawable/ic_order_fast_access"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+    <TextView
+        android:id="@+id/tv_peisongText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="15dp"
+        android:layout_marginTop="8dp"
+        android:layout_centerVertical="true"
+        app:layout_constraintTop_toBottomOf="@+id/iv_delivery_type"
+        app:layout_constraintLeft_toLeftOf="parent"
+        tools:text="配送单1"
+        android:textColor="#111314"/>
 
     <LinearLayout
+        android:id="@+id/ll_lineview"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
@@ -32,7 +44,6 @@
             android:layout_centerVertical="true"
             tools:text="2022 22"
             android:textColor="#111314"/>
-
 
         <TextView
             android:id="@+id/tv_order_state"
@@ -91,7 +102,7 @@
         app:layout_constraintLeft_toLeftOf="parent"
         android:orientation="horizontal"
         android:layout_marginTop="@dimen/dp_8"
-        app:layout_constraintTop_toBottomOf="@id/iv_delivery_type">
+        app:layout_constraintTop_toBottomOf="@id/tv_peisongText">
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_picture"
             android:layout_width="wrap_content"
@@ -112,7 +123,6 @@
         android:id="@+id/tv_count"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="21dp"
         android:textColor="@color/color_111314"
         android:textSize="@dimen/sp_12"
         app:layout_constraintRight_toRightOf="parent"
@@ -377,7 +387,7 @@
             android:layout_marginLeft="12dp"
             android:background="@drawable/shape_border_0787f3_co_24"
             android:gravity="center"
-            android:text="再次购买"
+            android:text="再次购买 "
             android:textColor="@color/color_0787f3"
             android:textSize="@dimen/sp_14"
             android:visibility="gone"

@@ -52,8 +52,14 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         TimerWidget tw_active_timer=holder.getView(R.id.tw_active_timer);
         TextView btn_LookFP=holder.getView(R.id.btn_LookFP);
         TextView tv_OrderTime=holder.getView(R.id.tv_OrderTime);
+        TextView tv_peisongText=holder.getView(R.id.tv_peisongText);
+        if(item.orders.size()>0&&!TextUtils.isEmpty(item.orders.get(0).extField2)){
+            tv_peisongText.setText("配送单"+item.orders.get(0).extField2);
+            tv_peisongText.setVisibility(View.VISIBLE);
 
-
+        }else {
+            tv_peisongText.setVisibility(View.GONE);
+        }
         if(item.orderStatus==1010){
             String endTime = item.countDownEndTimeStr+"";
             if (!TextUtils.isEmpty(endTime)) {
@@ -417,7 +423,9 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 
         }else if(item.orderStatus==1050){
             holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
-//            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+            holder.getView(R.id.btn_buy_again).setVisibility(View.VISIBLE);
+
 //            holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
 //            holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
 
