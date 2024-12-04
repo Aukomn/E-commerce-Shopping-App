@@ -122,6 +122,10 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     ImageView sort_screen_drawable;
     @BindView(R.id.filterView)
     FilterView filterView;
+    @BindView(R.id.overall_choice_title_search)
+    View overall_choice_title_search;
+    @BindView(R.id.overall_choice_title_guess_like)
+    View overall_choice_title_guess_like;
 
 //    @BindView(R.id.iv_cart)
 //    ImageView iv_cart;
@@ -141,6 +145,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     private LinearLayoutManager linearLayoutManager;
     private StaggeredGridLayoutManager gridLayoutManager;
     private SortPop sortPop;
+    private int searchResultCount;
     /**
      * 排序方式
      * "10","综合",
@@ -465,6 +470,13 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                         count = staggeredGridLayoutManager.findFirstVisibleItemPositions(count);
                         firstVisibleItemPosition = findMax(count);
                     }
+                    if (firstVisibleItemPosition < searchResultCount + 1) {
+                        overall_choice_title_search.setVisibility(View.VISIBLE);
+                        overall_choice_title_guess_like.setVisibility(View.GONE);
+                    } else {
+                        overall_choice_title_search.setVisibility(View.GONE);
+                        overall_choice_title_guess_like.setVisibility(View.VISIBLE);
+                    }
 
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -479,8 +491,10 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
         viewModel.searchDataHasMore.observe(getViewLifecycleOwner(), hasMore -> {
             if (hasMore) {
+                searchResultCount = 0;
                 refreshLayout.setEnableLoadMore(true);
             } else {
+                searchResultCount = mAdapter.getData().size();
                 if (mAdapter.getData().isEmpty()) {
                     // 无数据，不做推荐
                     noDataLayout.setVisibility(View.VISIBLE);
