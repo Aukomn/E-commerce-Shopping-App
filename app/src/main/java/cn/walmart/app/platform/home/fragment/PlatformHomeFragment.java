@@ -562,8 +562,10 @@ public class PlatformHomeFragment extends BaseFragment {
                     city_name_style_A.setText("地址获取失败");
                     return;
                 }
-                if (!mAddressViewModel.hasAddress()) {
-                    showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
+                if (AccountHelper.getInstance().isLogin()) {
+                    if (!mAddressViewModel.hasAddress()) {
+                        showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
+                    }
                 }
             }
         });
@@ -2135,8 +2137,12 @@ public class PlatformHomeFragment extends BaseFragment {
 //        if (locationEnable() && isGpsOPen(getContext())) {
 //            getWidgetsInfo(true);
 //        }
-        if (mAddressViewModel != null) {
-            mAddressViewModel.initAddress(this, LocationManager.getInstance().locationAndGpsEnable());
+        if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {//登出
+            //退出登录,清除当前配送地址,
+            ShareInfo.getInstance().reset();
+            if (mAddressViewModel != null) {
+                mAddressViewModel.initAddress(this, LocationManager.getInstance().locationAndGpsEnable());
+            }
         }
     }
 
