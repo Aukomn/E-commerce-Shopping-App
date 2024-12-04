@@ -644,7 +644,8 @@ public class AddressEditFragment extends BaseFragment {
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(result -> {
                         hideLoading();
-                        popResult(mAddressInfo);
+//                        popResult(mAddressInfo);
+                        setAddressLocation(mAddressInfo);
                     }, throwable -> {
                         hideLoading();
                         Timber.e(throwable, throwable.getMessage());

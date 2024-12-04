@@ -29,6 +29,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.widget.AppCompatImageView;
+import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -262,7 +263,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
     LinearLayoutManager linearLayoutManager;
 
-    LocationManager.LocationHandler mLocationHandler;
+//    LocationManager.LocationHandler mLocationHandler;
 
     //记录挂件id,tab锚点时跳转
     List<Long> itemIds = new ArrayList<>();
@@ -500,7 +501,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
         if (!mLocationEnable && goToLocation && locationEnable()) {
             goToLocation = false;
-            homePageLocation();
+            startLocationByEnable();
 //            getPositioner();
         }
         setRlNewLocationVisible();
@@ -532,7 +533,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     city_name_style_A.setText(ShareInfo.getInstance().getAddress());
                 }
                 setRlNewLocationVisible();
-                getTip();
+                getDeliveryTime();
                 getWidgetsInfo(true);
                 break;
         }
@@ -655,9 +656,9 @@ public class PlatformHomeFragment extends BaseFragment {
     private void showNoAddressLocationPopup(boolean isOpenLocation) {
         //每天弹一次
         String noAddressPopRecordKey = "noAddressPopRecord";
-        long noAddressPopRecordDate = SharedPreferencesUtil.getLongData(getContext(), noAddressPopRecordKey, 0);
+        long noAddressPopRecordDate = PreferenceUtil.getLong(getContext(), noAddressPopRecordKey, 0);
         if (DateUtil.isToday(noAddressPopRecordDate)) return;
-        SharedPreferencesUtil.saveLongData(getContext(), noAddressPopRecordKey, System.currentTimeMillis());
+        PreferenceUtil.putLong(getContext(), noAddressPopRecordKey, System.currentTimeMillis());
         CommonPopup commonPopup = new CommonPopup(getContext());
         commonPopup.setTitle("未找到您的收货地址");
         commonPopup.setContent(isOpenLocation ? "建议您新增收货地址\n便于我们更准确地为您展示商品" : "建议您开启定位或新增收货地址\n便于我们更准确地为您展示商品");
@@ -821,7 +822,18 @@ public class PlatformHomeFragment extends BaseFragment {
 //        selectAddressPopup.showPopupWindow();
 //    }
 
-    public void homePageLocation() {
+    public void startLocationByEnable() {
+        //定位权限开启后,重新获取地址
+        if (ShareInfo.getInstance().hasAddress() && !ShareInfo.getInstance().isDefaultLocation()) {
+            //有非默认地址
+            LocationManager.getInstance().startLocation(false, new LocationManager.LocationPermissionHandler() {
+                @Override
+                public Fragment getFragment() {
+                    return null;
+                }
+            });
+            return;
+        }
         homePageLocation(false);
     }
 
@@ -859,7 +871,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         }
                         if (report.areAllPermissionsGranted()) {
                             if (isGpsOPen(getContext())) {
-                                homePageLocation();
+                                startLocationByEnable();
                                 positioning_failed.setVisibility(View.GONE);
                                 ly_positioning_instructions.setVisibility(View.GONE);
                             } else {
@@ -979,7 +991,7 @@ public class PlatformHomeFragment extends BaseFragment {
     @Override
     public void onDestroy() {
         super.onDestroy();
-        LocationManager.getInstance().removeHandler(mLocationHandler);
+//        LocationManager.getInstance().removeHandler(mLocationHandler);
         EventBus.getDefault().unregister(this);
     }
 
@@ -1189,8 +1201,6 @@ public class PlatformHomeFragment extends BaseFragment {
      * 接口请求 - 首页悬浮活动按钮弹窗查询数据
      */
     @SuppressLint("CheckResult")
-
-
     private void promotionQueryPromotionPackageInfo() {
         if (closeApi) {
             return;
@@ -1893,8 +1903,6 @@ public class PlatformHomeFragment extends BaseFragment {
             @Override
             public void onRefresh(@NonNull RefreshLayout refreshLayout) {
                 super.onRefresh(refreshLayout);
-
-//                getPositioner();
                 getWidgetsInfo(true);
             }
 
@@ -2156,8 +2164,11 @@ public class PlatformHomeFragment extends BaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLogoutSuccess(UserEvent userEvent) {
-        if (locationEnable() && isGpsOPen(getContext())) {
-            getWidgetsInfo(true);
+//        if (locationEnable() && isGpsOPen(getContext())) {
+//            getWidgetsInfo(true);
+//        }
+        if (mAddressViewModel != null) {
+            mAddressViewModel.initAddress(this, LocationManager.getInstance().locationAndGpsEnable());
         }
     }
 
@@ -2227,9 +2238,14 @@ public class PlatformHomeFragment extends BaseFragment {
     /**
      * 获取获取预计送达时间
      */
-    public void getTip() {
+    @SuppressLint("CheckResult")
+    public void getDeliveryTime() {
         String positioner = ShareInfo.getInstance().getPositioner();
         List<StoreIdTypeBean> storeType = ShareInfo.getInstance().getStoreIdTypeList();
+        if (storeType == null || storeType.size() == 0) {//没有店铺不显示预计时间
+            tvDeliveryTime.setVisibility(View.GONE);
+            return;
+        }
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getDeliveryTime(positioner, "")
@@ -2238,22 +2254,31 @@ public class PlatformHomeFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(GetDeliveryTimeBean -> {
-                    int type = GetDeliveryTimeBean.getDeliveryday();//0：当天 1：明天 2：后天
-                    StringBuffer sb = new StringBuffer();
-                    sb.append("最快");
-                    if (type == 0) {
-                        sb.append("今天");
-                    } else if (type == 1) {
-                        sb.append("明天");
+                    int day = GetDeliveryTimeBean.getDeliveryday();//0：当天 1：明天 2：后天
+                    int type = GetDeliveryTimeBean.getDeliveryType();//1: 极速达 2: 半日达 3: 全城配 4: 全球购
+                    StringBuilder sb = new StringBuilder();
+                    if (type == 4) {
+                        sb.append("24小时内发货");
                     } else {
-                        String date = DateUtil.getAfterTime(type, "MM月dd日");
-                        sb.append(date);
+                        sb.append("最快");
+                        if (type == 2 || type == 3) {
+                            if (day == 0) {
+                                sb.append("今天");
+                            } else if (day == 1) {
+                                sb.append("明天");
+                            } else if (day == 2) {
+                                sb.append("后天天");
+                            } else {
+                                String date = DateUtil.getAfterTime(day, "MM月dd日");
+                                sb.append(date);
+                            }
+                        }
+                        String time = GetDeliveryTimeBean.getDeliveryStartTime();
+                        if (time != null || !time.isEmpty()) {
+                            sb.append(time);
+                        }
+                        sb.append("送达");
                     }
-                    String time = GetDeliveryTimeBean.getDeliveryStartTime();
-                    if (time != null || !time.isEmpty()) {
-                        sb.append(time);
-                    }
-                    sb.append("送达");
                     tvDeliveryTime.setVisibility(View.VISIBLE);
                     tvDeliveryTime.setText(sb.toString());
                 }, throwable -> {

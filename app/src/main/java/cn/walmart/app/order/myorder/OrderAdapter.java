@@ -390,6 +390,30 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             }else {
                 btn_LookFP.setVisibility(View.GONE);
             }
+            if(item.orderSource==19){
+                holder.getView(R.id.btn_more).setVisibility(View.GONE);
+                if(item.operations.canDelete.display){
+                    holder.getView(R.id.btn_remove_order).setVisibility(View.VISIBLE);
+                }else {
+                    holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
+                }
+                if(item.operations.canReorderInvoice.display){
+                    holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
+                }else {
+                    holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+                }
+                if(item.operations.canAfterSale.display){//申请售后
+                    holder.getView(R.id.btn_ShenQSH).setVisibility(View.VISIBLE);
+                }else {
+                    holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+                }
+                if(item.operations.canShowInvoice.display){
+                    holder.getView(R.id.btn_lookInvoice).setVisibility(View.VISIBLE);
+                }else {
+                    holder.getView(R.id.btn_lookInvoice).setVisibility(View.GONE);
+                }
+
+            }
 
         }else if(item.orderStatus==1050){
             holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
@@ -404,8 +428,8 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 //            }
 
         }else if(item.orderStatus==1060){
-
-            holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
+            holder.getView(R.id.btn_buy_again).setVisibility(View.GONE);
+            holder.getView(R.id.btn_more).setVisibility(View.GONE);
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
             if(item.operations.canReorderInvoice.display){
                 holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.VISIBLE);

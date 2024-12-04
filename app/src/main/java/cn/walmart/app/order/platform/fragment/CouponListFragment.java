@@ -134,7 +134,9 @@ public class CouponListFragment extends BaseFragment {
         if (mType == 0) {
             //0为可用券页面,只有可用券显示确认按钮
             mTvConfirm.setVisibility(View.VISIBLE);
-            rl_user_coupon.setVisibility(View.VISIBLE);
+            if(couponListVOS.size() > 0){
+                rl_user_coupon.setVisibility(View.VISIBLE);
+            }
             checkIsBest();
         } else {
             mTvConfirm.setVisibility(View.GONE);

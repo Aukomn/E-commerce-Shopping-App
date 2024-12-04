@@ -52,31 +52,26 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private static final String EXTRA_PROMOTION_ID = "EXTRA_PROMOTION_ID";//8必传
     private static final String EXTRA_PROMOTION_TYPE = "EXTRA_PROMOTION_TYPE";//8必传
 
+    // start(ImproveOrderFragment.newInstanceDeliverFee("storeId", "运费凑单标签", "运费凑单描述", long[]三级CateIds));
+    // start(ImproveOrderFragment.newInstancePromotion("promotionId", "promotionType", "优惠标签", "优惠描述"));
     public static ImproveOrderFragment newInstanceTest() {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
 
         // 运费凑单
-        bundle.putString(EXTRA_TYPE, "11");
-        bundle.putString(EXTRA_STORE_ID, "2410160000000308");
-        bundle.putString(EXTRA_STORE_LIST, "");
-        bundle.putString(EXTRA_TAG_NAME, "运费凑单");
-        bundle.putString(EXTRA_TAG_DESC, "满多少元免运费好呢？");
-        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
+//        bundle.putString(EXTRA_TYPE, "11");
+//        bundle.putString(EXTRA_STORE_ID, "2410160000000308");
+//        bundle.putString(EXTRA_STORE_LIST, "");
+//        bundle.putString(EXTRA_TAG_NAME, "运费凑单");
+//        bundle.putString(EXTRA_TAG_DESC, "满多少元免运费好呢？");
+//        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
 
         // 活动凑单
-//        bundle.putString(EXTRA_TYPE, "8");
-//        bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");
-//        bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
-//        bundle.putString(EXTRA_TAG_NAME, "满减");
-//        bundle.putString(EXTRA_TAG_DESC, "满99元减90元");
-
-        // 券凑单
-//        bundle.putString(EXTRA_TYPE, "8");
-//        bundle.putString(EXTRA_PROMOTION_ID, "903002241128012");
-//        bundle.putString(EXTRA_PROMOTION_TYPE, "200"); //100 活动，200 商品券全场券
-//        bundle.putString(EXTRA_TAG_NAME, "优惠");
-//        bundle.putString(EXTRA_TAG_DESC, "满100元优惠20元");
+        bundle.putString(EXTRA_TYPE, "8");
+        bundle.putString(EXTRA_PROMOTION_ID, "901020017840003");
+        bundle.putString(EXTRA_PROMOTION_TYPE, "1000");
+        bundle.putString(EXTRA_TAG_NAME, "测试标签");
+        bundle.putString(EXTRA_TAG_DESC, "测试描述满199送 iPhone16 Pro Max 1T");
 
         fragment.setArguments(bundle);
         return fragment;
@@ -292,21 +287,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             detailsViewModel.addCart(ImproveOrderFragment.this, params);
         });
         refreshPageData();
-//        switch (improveType) {
-//            case "11":
-//                improve_type.setText("运费优惠");
-//                break;
-//            case "8":
-//                switch (promotionType) {
-//                    case "100":
-//                        improve_type.setText("满减");
-//                        break;
-//                    case "200":
-//                        improve_type.setText("优惠券");
-//                        break;
-//                }
-//                break;
-//        }
         resetAndGetImproveData();
         searchViewModel.getFilter(this);
         detailsViewModel.getCartCount(this);
@@ -328,17 +308,15 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 tagDialogContent = "实际运费优惠，以订单结算页结果为准。";
                 break;
             case "8":
-                switch (promotionType) {
-                    case "100":
-                        tagDialogTitle = "通用促销优惠说明";
-                        tagDialogBold = null;
-                        tagDialogContent = "按参加促销的所有商品计算优惠。";
-                        break;
-                    case "200":
-                        tagDialogTitle = "优惠券说明";
-                        tagDialogBold = null;
-                        tagDialogContent = "实际是否满足优惠券使用条件，以订单结算页结果为准。";
-                        break;
+                int value = Integer.parseInt(promotionType);
+                if (value >= 3500 && value <= 4600) {//优惠券
+                    tagDialogTitle = "优惠券说明";
+                    tagDialogBold = null;
+                    tagDialogContent = "实际是否满足优惠券使用条件，以订单结算页结果为准。";
+                } else {
+                    tagDialogTitle = "通用促销优惠说明";
+                    tagDialogBold = null;
+                    tagDialogContent = "按参加促销的所有商品计算优惠。";
                 }
                 break;
         }
