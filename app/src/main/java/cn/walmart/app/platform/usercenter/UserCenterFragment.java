@@ -653,7 +653,7 @@ public class UserCenterFragment extends BaseFragment {
     @SuppressLint("CheckResult")
     public void getUserInfo() {
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getUserInfo(options)
@@ -671,7 +671,7 @@ public class UserCenterFragment extends BaseFragment {
 
                     Map<String, String> options2 = new HashMap<>();
                     options2.put("idKeyWord", account.getData().getUserInfo().getMobile());
-                    options2.put("companyId", "2100001");
+                    options2.put("companyId", "3000");
                     options2.put("idType", "2");
 
                     return RetrofitClient.getInstance().getNewApiService()
@@ -1920,7 +1920,7 @@ public class UserCenterFragment extends BaseFragment {
              listObj.setInStoreFlag(!"null".equals(entityParam.quantityInCart)
                     && null != entityParam.quantityInCart
                     ?entityParam.quantityInCart:0);
-                     //2:半日达
+                     //2:准时达
                listObj.setDeliveryType(!"null".equals(entityParam.quantityInCart)
                     && null != entityParam.quantityInCart
                     ?entityParam.quantityInCart:0);

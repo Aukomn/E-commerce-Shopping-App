@@ -402,7 +402,7 @@ public class PlatformSearchFragment extends BaseFragment {
 //        Log.i("Alex", "getHotSearchKeywords");
 //        RetrofitClient.getInstance()
 //                .getNewApiService()
-//                .getAdSource("3", ShareInfo.getInstance().getAreaCode(), "2100001", "searchword,hotword", "0", "A0000089C5A75B", "HOME")
+//                .getAdSource("3", ShareInfo.getInstance().getAreaCode(), "3000", "searchword,hotword", "0", "A0000089C5A75B", "HOME")
 //                .map(new ResultCodeTransformFunction<>())
 //                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
 //                .subscribeOn(Schedulers.io())
@@ -594,7 +594,7 @@ public class PlatformSearchFragment extends BaseFragment {
         Log.i("Alex", "getSearchGoodsByKeyword");
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getSearchValuList("2100001", "3", keyword)
+                .getSearchValuList("3000", "3", keyword)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())

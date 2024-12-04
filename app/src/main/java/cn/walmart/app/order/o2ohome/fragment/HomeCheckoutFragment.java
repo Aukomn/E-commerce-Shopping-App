@@ -850,9 +850,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     frightSummary.极速达.frightName = "极速达运费";
                     frightDas.add(frightSummary.极速达);
                 }
-                if(frightSummary.半日达 != null){
-                    frightSummary.半日达.frightName = "半日达运费";
-                    frightDas.add(frightSummary.半日达);
+                if(frightSummary.准时达 != null){
+                    frightSummary.准时达.frightName = "准时达运费";
+                    frightDas.add(frightSummary.准时达);
                 }
                 if(frightSummary.全城配 != null){
                     frightSummary.全城配.frightName = "全城配运费";
@@ -882,11 +882,11 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     packingTipQuanChen.setPackingName("全城配包装费");
                     packingTipList.add(packingTipQuanChen);
                 }
-                if(packageFeeSummary.半日达 != null){
+                if(packageFeeSummary.准时达 != null){
                     PackingTipBean packingTipBanRi = new PackingTipBean();
-                    packingTipBanRi.setFee(packageFeeSummary.半日达.packageFee+"");
-                    packingTipBanRi.setInfo(packageFeeSummary.半日达.descList);
-                    packingTipBanRi.setPackingName("半日达包装费");
+                    packingTipBanRi.setFee(packageFeeSummary.准时达.packageFee+"");
+                    packingTipBanRi.setInfo(packageFeeSummary.准时达.descList);
+                    packingTipBanRi.setPackingName("准时达包装费");
                     packingTipList.add(packingTipBanRi);
                 }
                 PackingTipsPopup packingTipsPopup = new PackingTipsPopup(getContext(), packingTipList);
@@ -951,7 +951,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
      * "areaCode": "110114",
      * "latitude": 40.16513780381945,
      * "longitude": 116.25866644965278,
-     * "companyId": 2100001
+     * "companyId": 3000
      * }
      */
     private void getSettlementWithCheckStore(List<String> cartIdsList) {
@@ -1007,7 +1007,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
      * "id": 0,
      * "deliveryModeCodeChecked": "24_0",
      * "storeId": 2106150000012475,
-     * "companyId": 2100001
+     * "companyId": 3000
      * }
      */
     private void saveDeliveryMode(int position) {

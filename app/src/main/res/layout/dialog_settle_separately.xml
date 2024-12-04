@@ -36,7 +36,7 @@
         <TextView
             android:textStyle="bold"
             android:textColor="@color/main_tv_color"
-            tools:text="极速达&amp;半日达&amp;全城配"
+            tools:text="极速达&amp;准时达&amp;全城配"
             android:textSize="@dimen/dp_16"
             android:layout_marginTop="@dimen/dp_16"
             android:layout_marginLeft="@dimen/dp_12"

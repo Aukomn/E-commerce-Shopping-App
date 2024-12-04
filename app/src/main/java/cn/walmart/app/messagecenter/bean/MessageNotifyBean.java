@@ -67,7 +67,7 @@ public class MessageNotifyBean {
          * sendTime : 1626116701000
          * h5Url : null
          * coverUrl : null
-         * companyId : 2100001
+         * companyId : 3000
          * pageType : 0
          * msgContent : 系统取消
          * msgTitle : 系统取消

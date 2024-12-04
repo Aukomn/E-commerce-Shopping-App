@@ -239,7 +239,7 @@ public class HomeShopAllDiscountPop extends BasePopupWindow implements View.OnCl
                                                 ToastUtil.alert(getContext(), result.getErrorMessage());
                                             }
                                             Map<String, Object> detailoptions = new HashMap<>();
-                                            detailoptions.put("companyId", "2100001");
+                                            detailoptions.put("companyId", "3000");
                                             detailoptions.put("eventId", "");
                                             detailoptions.put("limitFlag", 0);
                                             detailoptions.put("couponThemeId", item.getCouponThemeId());

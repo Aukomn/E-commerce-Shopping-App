@@ -225,7 +225,7 @@ public class RechargePopup extends PopupWindow {
         String mobile = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
         Map<String, String> options = new HashMap<>();
         options.put("idKeyWord", mobile);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("idType", "2");
 
         RetrofitClient.getInstance()

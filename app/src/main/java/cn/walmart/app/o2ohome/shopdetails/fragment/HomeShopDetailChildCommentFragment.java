@@ -73,7 +73,7 @@ public class HomeShopDetailChildCommentFragment extends BaseFragment {
             e.printStackTrace();
         }
         RetrofitClient.getInstance().getNewApiService()
-                .getServiceShopComment("2100001", "1", "3", "0", "0", userId, "3", "4", mShopId)
+                .getServiceShopComment("3000", "1", "3", "0", "0", userId, "3", "4", mShopId)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())

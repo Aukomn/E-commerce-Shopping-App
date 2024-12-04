@@ -799,7 +799,7 @@ public class AddressEditFragment extends BaseFragment {
 //    public void checkIsIntersection(AddressInfo info) {
 //        Map<String, Object> options = new HashMap<>();
 //        options.put("storeId", shopId);
-//        options.put("companyId", "2100001");
+//        options.put("companyId", "3000");
 //        options.put("paltformId", "4");
 //        if (info != null) {
 //            options.put("longitude", info.longitude);

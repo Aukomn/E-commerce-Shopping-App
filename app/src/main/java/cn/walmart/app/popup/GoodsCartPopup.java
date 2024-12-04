@@ -122,7 +122,7 @@ public class GoodsCartPopup extends BasePopupWindow {
     private void getPromotionInfo() {
         Map<String, Object> options = new HashMap<>();
         options.put("mpIds", "2106200000004543");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("platformId", "0");
         RetrofitClient.getInstance().getNewApiService()
                 .getPromotionInfo(options)

@@ -1973,7 +1973,7 @@ public interface ApiService2 {
     @POST("ouser-web/api/poster/getPosterList.do")
     Observable<PosterListBean> getPosterList(@Body Map<String, Object> options);
 
-    //报存发票信息 {"areaCode":"310115","invoiceMode":2,"invoiceTitleContent":"联盛易佳电子商务有限公司","invoiceTitleType":2,"invoiceType":1,"isNeedDetails":1,"platformId":3,"taxpayerIdentificationCode":"91360403314613600C","companyId":2100001}
+    //报存发票信息 {"areaCode":"310115","invoiceMode":2,"invoiceTitleContent":"联盛易佳电子商务有限公司","invoiceTitleType":2,"invoiceType":1,"isNeedDetails":1,"platformId":3,"taxpayerIdentificationCode":"91360403314613600C","companyId":3000}
     @POST("api/checkout/saveOrderInvoice")
     Observable<ResultCode<Result2>> saveInvoiceInfo(@Body Map<String, Object> options);
 
@@ -2057,7 +2057,7 @@ public interface ApiService2 {
     @GET("oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
     Observable<TransportDataBean> transportGetType(@QueryMap Map<String, Object> options);
 
-    //极速达、半日达物流轨迹详情
+    //极速达、准时达物流轨迹详情
     @GET("/oms-api/frontapi/myorderlogistics/order/logistics/get")
     Observable<LogisticInfoDataBean> ordergetLogisticInfo(@QueryMap Map<String, Object> options);
 

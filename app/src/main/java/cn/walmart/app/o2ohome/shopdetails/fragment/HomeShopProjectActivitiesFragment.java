@@ -198,7 +198,7 @@ public class HomeShopProjectActivitiesFragment extends BaseFragment implements O
     @SuppressLint("CheckResult")
     private void getListData() {
         Map<String, Object> map = new HashMap<>();
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("areaCode", ShareInfo.getInstance().getAreaCode());
         map.put("pageSize", 20);
         map.put("platformId", 3);
@@ -319,7 +319,7 @@ public class HomeShopProjectActivitiesFragment extends BaseFragment implements O
     @SuppressLint("CheckResult")
     private void getCartData() {
         Map<String, Object> map = new HashMap<>();
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("areaCode", ShareInfo.getInstance().getAreaCode());
         map.put("pageSize", 20);
         map.put("platformId", 3);

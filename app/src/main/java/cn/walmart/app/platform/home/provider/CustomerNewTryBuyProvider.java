@@ -519,7 +519,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             listObj.setInStoreFlag(!"null".equals(entityParam.quantityInCart)
                     && null != entityParam.quantityInCart
                     ?entityParam.quantityInCart:0);
-            //2:半日达
+            //2:准时达
             listObj.setDeliveryType(!"null".equals(entityParam.quantityInCart)
                     && null != entityParam.quantityInCart
                     ?entityParam.quantityInCart:0);

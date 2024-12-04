@@ -102,7 +102,7 @@ public class HelpCenterFragment extends BaseFragment {
 
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getCmsCategoryList("help", 2, "2100001")
+                .getCmsCategoryList("help", 2, "3000")
                 .flatMap(categoryTypeSecBean -> {
 
                     // 一级数据赋值
@@ -120,7 +120,7 @@ public class HelpCenterFragment extends BaseFragment {
                     Map<String, Object> options1 = new HashMap<>();
                     options1.put("platform", 2);
                     options1.put("categoryIdList", goodsIdList);
-                    options1.put("companyId", "2100001");
+                    options1.put("companyId", "3000");
                     return RetrofitClient.getInstance()
                             .getNewApiService()
                             .getCmsPageListArticleByCategory(options1);

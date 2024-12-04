@@ -675,7 +675,7 @@ public class OldUserCenterFragment extends BaseFragment {
     private void getCaptainResult(int type) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getCaptainResult(type, "2100001")
+                .getCaptainResult(type, "3000")
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -710,7 +710,7 @@ public class OldUserCenterFragment extends BaseFragment {
     @SuppressLint("CheckResult")
     public void getUserInfo() {
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getUserInfo(options)
@@ -727,7 +727,7 @@ public class OldUserCenterFragment extends BaseFragment {
 
                     Map<String, String> options2 = new HashMap<>();
                     options2.put("idKeyWord", account.getData().getUserInfo().getMobile());
-                    options2.put("companyId", "2100001");
+                    options2.put("companyId", "3000");
                     options2.put("idType", "2");
 
                     return RetrofitClient.getInstance().getNewApiService()

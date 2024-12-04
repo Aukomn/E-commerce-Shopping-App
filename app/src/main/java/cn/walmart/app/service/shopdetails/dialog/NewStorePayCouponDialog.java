@@ -213,7 +213,7 @@ public class NewStorePayCouponDialog extends BaseDialog implements View.OnClickL
         options.put("modeType", mType);
         options.put("pageNo", mCurPageNum);
         options.put("pageSize", mPageSize);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("merchantId", "2107110000017220");
         options.put("productTotalAmount", mOriginPayMoney);
         options.put("storeId", shopId);

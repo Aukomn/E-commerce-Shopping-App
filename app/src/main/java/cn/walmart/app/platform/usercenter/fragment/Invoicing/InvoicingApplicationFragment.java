@@ -397,7 +397,7 @@ public class InvoicingApplicationFragment extends BaseFragment {
     private void getInvoiceData(String keyWord) {
         Map<String, Object> options = new HashMap<>();
         options.put("keyWord", keyWord);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance().getNewApiService()
                 .getInvoiceListInfo(options)
                 .map(new ResultCodeTransformFunction<>())

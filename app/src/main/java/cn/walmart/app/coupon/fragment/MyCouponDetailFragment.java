@@ -285,7 +285,7 @@ public class MyCouponDetailFragment extends BaseFragment {
     private void getYueUseDetail() {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getOrderByCouponCode(mCouponBean.getCouponCode(), "2100001")
+                .getOrderByCouponCode(mCouponBean.getCouponCode(), "3000")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())

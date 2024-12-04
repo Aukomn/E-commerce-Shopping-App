@@ -160,7 +160,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     }
 
     /**
-     * 配送方式  eg：极速达、半日达、全城送...
+     * 配送方式  eg：极速达、准时达、全城送...
      */
     private void setDeliveryLabel(TextView textView, List<String> deliveryTags) {
         if (CollectionUtils.isEmpty(deliveryTags)) {
@@ -176,7 +176,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 textView.setText(R.string.fast_delivery);
                 textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f0071dc_r3));
                 break;
-            case "半日达":
+            case "准时达":
                 TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagHalfDayDelivery);
                 textView.setText(R.string.half_day_delivery);
                 textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f54b92a_r3));

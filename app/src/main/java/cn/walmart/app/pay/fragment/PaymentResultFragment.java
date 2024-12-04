@@ -609,7 +609,7 @@ public class PaymentResultFragment extends BaseFragment {
         Map<String, Object> options = new HashMap<>();
         options.put("type", "52");
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("guid", userId);
         options.put("bizValue", result.getOrders().get(0).getSoCommunityGroupon().getHermesId());
         if (!TextUtils.isEmpty(result.getOrders().get(0).getSoCommunityGroupon().getCaptainId())) {

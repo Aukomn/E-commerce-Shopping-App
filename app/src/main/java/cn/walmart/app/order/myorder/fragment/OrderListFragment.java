@@ -964,7 +964,7 @@ public class OrderListFragment extends BaseFragment {
                     }
 
                 });
-                switch (orders.get(position).getExtField1()){//1-极速达 2-半日达 3-全城配
+                switch (orders.get(position).getExtField1()){//1-极速达 2-准时达 3-全城配
                     case "1":
                         consrarLayout.setVisibility(View.VISIBLE);
                         iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);

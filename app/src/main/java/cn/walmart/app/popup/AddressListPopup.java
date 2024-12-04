@@ -126,7 +126,7 @@ public class AddressListPopup extends BasePopupWindow {
     @SuppressLint("CheckResult")
     private void getAddressListInfo() {
         RetrofitClient.getInstance().getNewApiService()
-                .getAllAddressForm3("2100001")
+                .getAllAddressForm3("3000")
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())

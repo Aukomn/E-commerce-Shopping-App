@@ -1197,7 +1197,7 @@ public class PlatformHomeFragment extends BaseFragment {
         }
 
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
 
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -1365,7 +1365,7 @@ public class PlatformHomeFragment extends BaseFragment {
         }
 
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
 
         RetrofitClient.getInstance()
                 .getNewApiService()

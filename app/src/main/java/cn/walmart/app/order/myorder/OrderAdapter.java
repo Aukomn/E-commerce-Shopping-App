@@ -420,7 +420,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 
     private void setDeliveryLabel(ImageView imageView, String type) {
 
-        switch (type) {//1-极速达 2-半日达 3-全城配
+        switch (type) {//1-极速达 2-准时达 3-全城配
             case "1":
                 imageView.setImageResource(R.drawable.ic_order_fast_access);
                 break;

@@ -122,7 +122,7 @@
                     android:drawableRight="@mipmap/down_arrow"
                     android:drawablePadding="3dp"
                     android:paddingHorizontal="@dimen/dp_4"
-                    android:text="换为半日达"
+                    android:text="换为准时达"
                     android:textColor="@color/main_tv_color"
                     android:textSize="10sp" />
 

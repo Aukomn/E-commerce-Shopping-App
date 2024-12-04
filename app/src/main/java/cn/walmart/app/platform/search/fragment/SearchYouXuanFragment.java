@@ -201,7 +201,7 @@ public class SearchYouXuanFragment extends BaseFragment implements IGoodsCallbac
 //        options.put("areaCode", ShareInfo.getInstance().getAreaCode());
 //        options.put("v", "1.2");
 //        options.put("platformId", "3");
-//        options.put("companyId", "2100001");
+//        options.put("companyId", "3000");
 //
 //        LatLng latLng = ShareInfo.getInstance().getLatLng();
 //        if (latLng != null) {
@@ -252,7 +252,7 @@ public class SearchYouXuanFragment extends BaseFragment implements IGoodsCallbac
             Map<String, Object> options = new HashMap<>();
             options.put("areaCode", ShareInfo.getInstance().getAreaCode());
             options.put("platformId", "3");
-            options.put("companyId", "2100001");
+            options.put("companyId", "3000");
             String sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
             options.put("sessionId", sessionId);
             RetrofitClient.getInstance()
@@ -461,7 +461,7 @@ public class SearchYouXuanFragment extends BaseFragment implements IGoodsCallbac
             e.printStackTrace();
         }
         Map<String, Object> map = new HashMap<>();
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("sortType", sortType);
         map.put("modeType", "1");
         map.put("pageNum", page);
@@ -590,7 +590,7 @@ public class SearchYouXuanFragment extends BaseFragment implements IGoodsCallbac
         itemIdsString = TextUtils.join(",", itemIds);
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPriceStockList2(itemIdsString, "2100001", SysGlobal.getAreaCode())
+                .getPriceStockList2(itemIdsString, "3000", SysGlobal.getAreaCode())
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())

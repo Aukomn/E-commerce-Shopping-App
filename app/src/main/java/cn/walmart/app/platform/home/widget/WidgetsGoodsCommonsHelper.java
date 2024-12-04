@@ -463,7 +463,7 @@ public class WidgetsGoodsCommonsHelper {
         options.put("areaCode", "130302");
         options.put("v", "1.2");
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("receiverId", "");
         LatLng latLng = ShareInfo.getInstance().getLatLng();// 当前位置
         if (latLng != null) {

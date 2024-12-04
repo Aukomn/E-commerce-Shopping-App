@@ -422,7 +422,7 @@ public class GroupBuyCheckoutFragment extends CheckoutBaseFragment {
     private void getSettlementWithCheckStore(List<String> cartIdsList) {
         showLoading();
         Map<String, Object> options = getOptions();
-        options.put("companyId", 2100001);
+        options.put("companyId", 3000);
         options.put("itemIds", cartIdsList);
         //立即购买的标识
         if (mBusinessType > 0) {

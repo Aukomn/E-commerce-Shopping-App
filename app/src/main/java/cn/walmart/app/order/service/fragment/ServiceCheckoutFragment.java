@@ -201,14 +201,14 @@ public class ServiceCheckoutFragment extends CheckoutBaseFragment {
      * 获取店铺信息
      * {"itemIds":[],"platformId":3,"areaCode":"360403",
      * "skus":"[{\"mpId\":2107090000004127,\"num\":1,\"isMain\":0}]",
-     * "businessType":7,"latitude":29.70548,"longitude":116.00146,"companyId":2100001}
+     * "businessType":7,"latitude":29.70548,"longitude":116.00146,"companyId":3000}
      */
     private void getServiceStoreInfo(List<String> cartIdsList) {
         showLoading();
         Map<String, Object> options = getOptions();
         options.put("itemIds", cartIdsList);
         options.put("businessType", 7);
-        options.put("companyId", 2100001);
+        options.put("companyId", 3000);
 
         //详情页立即购买
         if (!TextUtils.isEmpty(mSkusVlaue)) {
@@ -467,7 +467,7 @@ public class ServiceCheckoutFragment extends CheckoutBaseFragment {
             options.put("storeId", storeId);
             options.put("modeType", "1");
             options.put("platformId", "3");
-            options.put("companyId", "2100001");
+            options.put("companyId", "3000");
             List<String> goodsList = new ArrayList<>();
             goodsList.add(goodsId + "");
             options.put("mpIds", goodsList);

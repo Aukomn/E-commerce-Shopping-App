@@ -313,7 +313,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     private String orderId;//订单id
     private String captainMobile;//团长电话
     private int operateType = 0;//订单类型
-    private String extField1;//配送方式 1-极速达 2-半日达 3-全城配
+    private String extField1;//配送方式 1-极速达 2-准时达 3-全城配
     private long storeId;//店铺id
 
     private int getType;
@@ -1400,7 +1400,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }else {
                     ll_ShopView.setVisibility(View.VISIBLE);
                 }
-                switch (ordersList.get(position).getExtField1()){//1-极速达 2-半日达 3-全城配
+                switch (ordersList.get(position).getExtField1()){//1-极速达 2-准时达 3-全城配
                         case "1":
                             iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
                             break;
@@ -1855,7 +1855,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }
 
                 });
-                switch (orders.get(position).getExtField1()){//1-极速达 2-半日达 3-全城配
+                switch (orders.get(position).getExtField1()){//1-极速达 2-准时达 3-全城配
                     case "1":
                         consrarLayout.setVisibility(View.VISIBLE);
                         iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
@@ -3166,7 +3166,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         Map<String, Object> options = new HashMap<>();
         options.put("type", "52");
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("guid", userId);
         options.put("bizValue", result.getOrders().get(0).getSoCommunityGroupon().getHermesId());
         if (!TextUtils.isEmpty(result.getOrders().get(0).getSoCommunityGroupon().getCaptainId())) {

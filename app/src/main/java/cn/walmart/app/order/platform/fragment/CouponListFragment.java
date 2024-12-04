@@ -362,7 +362,7 @@ public class CouponListFragment extends BaseFragment {
         options.put("platformId", SysGlobal.PLATFORM_3);
         options.put("areaCode", ShareInfo.getInstance().getAreaCode());
         options.put("couponCodes", couponCode);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance().getNewApiService()
                 .saveCouponInfo(options)
                 .compose(HttpSchedulers.applySchedulers())

@@ -383,7 +383,7 @@ public class PromotionGoodsFragment extends BaseFragment implements OnRefreshLis
     @SuppressLint("CheckResult")
     private void getCartExt() {
         Map<String, Object> map = new HashMap<>();
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("merchantId", storeId);
         map.put("platformId", 3);
         map.put("areaCode", ShareInfo.getInstance().getAreaCode());
@@ -417,7 +417,7 @@ public class PromotionGoodsFragment extends BaseFragment implements OnRefreshLis
     @SuppressLint("CheckResult")
     private void getList() {
         Map<String, Object> map = new HashMap<>();
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("sortType", sortType);
         map.put("pageNo", page);
         map.put("pageSize", 20);
@@ -546,7 +546,7 @@ public class PromotionGoodsFragment extends BaseFragment implements OnRefreshLis
     @SuppressLint("CheckResult")
     private void getPromotionDetail() {
         Map<String, Object> map = new HashMap<>();
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("merchantId", storeId);
         map.put("platformId", 3);
         map.put("areaCode", ShareInfo.getInstance().getAreaCode());
@@ -607,7 +607,7 @@ public class PromotionGoodsFragment extends BaseFragment implements OnRefreshLis
         itemIdsString = TextUtils.join(",", itemIds);
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPriceStockList2(itemIdsString, "2100001", SysGlobal.getAreaCode())
+                .getPriceStockList2(itemIdsString, "3000", SysGlobal.getAreaCode())
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -702,8 +702,8 @@ public class PromotionGoodsFragment extends BaseFragment implements OnRefreshLis
         codeList.add(codes);
         options.put("hermesId", promotionId);
         options.put("codes", codeList);
-        options.put("companyId", "2100001");
-//        {"hermesId":"2107060000007359","codes":["tpnhsgdlyq","2106200000003682","dkhfsr","2106200000003820","2021061503"],"companyId":2100001}
+        options.put("companyId", "3000");
+//        {"hermesId":"2107060000007359","codes":["tpnhsgdlyq","2106200000003682","dkhfsr","2106200000003820","2021061503"],"companyId":3000}
 
         RetrofitClient.getInstance().getNewApiService()
                 .getShareMoney(options)
@@ -739,7 +739,7 @@ public class PromotionGoodsFragment extends BaseFragment implements OnRefreshLis
 
         Map<String, Object> options = new HashMap<>();
         options.put("mpIds", itemIds);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("guid", "t1624675607801");
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng != null) {
