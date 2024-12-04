@@ -98,6 +98,7 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.messagecenter.activity.CustomerServiceActivity;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesListFragment;
+import cn.walmart.app.order.aftersales.fragment.NewAfterSalesFragment;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.platform.about.dialog.ServiceDialog;
 import cn.walmart.app.platform.about.fragment.AboutFragment;
@@ -293,8 +294,11 @@ public class UserCenterFragment extends BaseFragment {
                 break;
             case R.id.ly_refund_after_sales:
                 // 退款/售后
+//                AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+//                    ((SupportFragment) getParentFragment()).start(new AfterSalesListFragment());
+//                });
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-                    ((SupportFragment) getParentFragment()).start(new AfterSalesListFragment());
+                    ((SupportFragment) getParentFragment()).start(new NewAfterSalesFragment());
                 });
                 break;
             case R.id.coupon_ly:
@@ -357,6 +361,7 @@ public class UserCenterFragment extends BaseFragment {
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
+        Log.v("---》UserCenterFragment","onSupportVisible");
         mFragment = this;
         if (!AccountHelper.getInstance().isLogin()) {
             ImmersionBar.with(this).titleBar(R.id.top_layout).init();

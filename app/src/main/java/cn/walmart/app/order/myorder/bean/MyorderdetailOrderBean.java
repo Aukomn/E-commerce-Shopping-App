@@ -2190,7 +2190,7 @@ public class MyorderdetailOrderBean {
 
                     private String returnedGiftCard;
 
-                    private Double onePrice;
+                    private String onePrice;
 
                     private String orderCode;
 
@@ -2366,11 +2366,11 @@ public class MyorderdetailOrderBean {
                         this.returnedGiftCard = returnedGiftCard;
                     }
 
-                    public Double getOnePrice() {
+                    public String getOnePrice() {
                         return onePrice;
                     }
 
-                    public void setOnePrice(Double onePrice) {
+                    public void setOnePrice(String onePrice) {
                         this.onePrice = onePrice;
                     }
 

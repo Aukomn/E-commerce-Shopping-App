@@ -213,5 +213,6 @@ public interface Constant {
         String NEED_ORDER = "0";
         String COMPANY_ID = "3000";
     }
-
+  String POSITION="POSITION";
+    int POSTDELAYED=1500;
 }

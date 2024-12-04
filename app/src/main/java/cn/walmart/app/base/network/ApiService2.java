@@ -121,6 +121,7 @@ import cn.walmart.app.order.o2ohome.model.JiJiBaoBean;
 import cn.walmart.app.order.o2ohome.model.SubmitOrderBean;
 import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
 import cn.walmart.app.order.platform.bean.CancelReasonResp;
+import cn.walmart.app.order.platform.bean.CancelReasonResp1;
 import cn.walmart.app.order.platform.bean.CancellationBean;
 import cn.walmart.app.order.platform.bean.CouponInfo;
 import cn.walmart.app.order.platform.bean.DeliveryAddressBean;
@@ -1613,6 +1614,9 @@ public interface ApiService2 {
     //取消原因
     @POST("/oms-api/public/config/listMulti")
     Observable<BaseReq<CancelReasonResp>> getCancelReason(@Body Map<String, Object> params);
+
+    @POST("/oms-api/public/config/listMulti")
+    Observable<BaseReq<CancelReasonResp1>> getCancelReason1(@Body Map<String, Object> params);
 
     //取消订单
     @POST("/oms-api/frontapi/myorder/order/cancel/update")
