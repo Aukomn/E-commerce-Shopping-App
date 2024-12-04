@@ -38,7 +38,16 @@ public class LinkDataUtil {
         switch (bean.getType()) {
             case "1"://外链
                 String data = bean.getData();
-                mFragment.start(H5WebFragment.getInstance(data));
+                if (data.contains("/pages/activity/lucky-turntable")){
+                    if (AccountHelper.getInstance().isLogin()) {
+                        data += "&ut="+AccountHelper.getInstance().getToken();
+                        mFragment.start(H5WebFragment.getInstance(data));
+                    }else {
+                        goToLogin();
+                    }
+                }else {
+                    mFragment.start(H5WebFragment.getInstance(data));
+                }
                 break;
             case "2"://商品详情
                 List<RefBean> ref = bean.getRef();
@@ -121,16 +130,7 @@ public class LinkDataUtil {
                 });
                 break;
             case "登录":
-                // 暂时使用 Activity 跳转（Fragment）
-                final Activity activity = App.getInstance().getTopActivity();
-                //防止连点两次登录
-                if (activity instanceof LoginBaseActivity) {
-                    return;
-                }
-                //一键登录
-                if (activity != null) {
-                    activity.startActivity(new Intent(activity, LoginActivity.class));
-                }
+                goToLogin();
                 break;
             case "社区":
 
@@ -147,6 +147,22 @@ public class LinkDataUtil {
             case "我的钱包":
                 mFragment.start(new MoneyCardFragment());
                 break;
+        }
+    }
+
+    /**
+     * 跳转登录页面
+     */
+    private static void goToLogin(){
+        // 暂时使用 Activity 跳转（Fragment）
+        final Activity activity = App.getInstance().getTopActivity();
+        //防止连点两次登录
+        if (activity instanceof LoginBaseActivity) {
+            return;
+        }
+        //一键登录
+        if (activity != null) {
+            activity.startActivity(new Intent(activity, LoginActivity.class));
         }
     }
 }
