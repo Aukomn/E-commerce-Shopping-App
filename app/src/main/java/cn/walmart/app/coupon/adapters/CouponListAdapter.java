@@ -35,7 +35,6 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
     }
 
 
-
     @Override
     protected void convert(@NonNull BaseViewHolderExt helper, MyCouponItemBean.DataDTO item) {
 
@@ -71,11 +70,11 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
         if (item.getUseLimit() != 0) {
             helper.setText(R.id.tv_coupons_rule, String.format("满%s可用", item.getUseLimit()));
             helper.setText(R.id.tv_coupons_rule2, String.format("满%s可用", item.getUseLimit()));
-            helper.setVisible(R.id.tv_coupons_rule, false);
-            helper.setVisible(R.id.tv_coupons_rule2, false);
-        } else {
             helper.setVisible(R.id.tv_coupons_rule, true);
             helper.setVisible(R.id.tv_coupons_rule2, true);
+        } else {
+            helper.setVisible(R.id.tv_coupons_rule, false);
+            helper.setVisible(R.id.tv_coupons_rule2, false);
         }
         if (item.getAppCanUse() == 0 && item.getStoreCanUse() == 0) {
             helper.setText(R.id.tv_coupons_use, "APP可用 | 门店可用");
@@ -145,7 +144,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                 helper.setText(R.id.tv_tishi2, "未到生效日期");
                 helper.setText(R.id.tv_shiyong2, "未生效");
                 helper.setTextColorRes(R.id.tv_shiyong2, R.color.color_c9cdcf);
-                helper.setBackgroundRes(R.id.tv_shiyong2,R.drawable.shape_border_c9cdcf2_co_34);
+                helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_c9cdcf2_co_34);
             } else {
                 helper.setText(R.id.tv_shiyong, "去使用");
                 helper.setText(R.id.tv_shiyong2, "去使用");
@@ -154,12 +153,12 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                     helper.setGone(R.id.lila2, false);
                     helper.addOnClickListener(R.id.tv_shiyong);
                     helper.addOnClickListener(R.id.tv_shiyong2);
-                    helper.setBackgroundRes(R.id.tv_shiyong,R.drawable.shape_border_red_co_34);
+                    helper.setBackgroundRes(R.id.tv_shiyong, R.drawable.shape_border_red_co_34);
                 } else {
                     helper.setGone(R.id.lila1, false);
                     helper.setGone(R.id.lila2, true);
                     helper.setText(R.id.tv_tishi2, item.getUnusableReasons());
-                    helper.setBackgroundRes(R.id.tv_shiyong2,R.drawable.shape_border_c9cdcf2_co_34);
+                    helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_c9cdcf2_co_34);
                 }
             }
 
