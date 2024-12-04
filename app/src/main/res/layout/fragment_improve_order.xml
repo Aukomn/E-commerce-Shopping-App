@@ -195,38 +195,44 @@
         android:layout_height="@dimen/dp_1"
         android:background="@color/color_F3F5F6" />
 
-    <com.scwang.smartrefresh.layout.SmartRefreshLayout
-        android:id="@+id/ly_pull_refresh"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/color_f7f7f7"
-        android:orientation="vertical"
-        app:srlReboundDuration="600">
+        android:layout_height="match_parent">
 
-        <RelativeLayout
+        <com.scwang.smartrefresh.layout.SmartRefreshLayout
+            android:id="@+id/ly_pull_refresh"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/white"
-            android:orientation="vertical">
+            android:layout_height="match_parent"
+            android:background="@color/color_f7f7f7"
+            android:orientation="vertical"
+            app:srlReboundDuration="600">
 
-            <include layout="@layout/include_list_no_data" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerView"
+            <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:overScrollMode="never"
-                android:scrollbars="none"
-                tools:itemCount="1"
-                tools:listitem="@layout/item_category_product" />
+                android:background="@color/white"
+                android:orientation="vertical">
 
-            <cn.walmart.app.platform.search.widget.FilterView
-                android:id="@+id/filterView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                <include layout="@layout/include_list_no_data" />
 
-        </RelativeLayout>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:overScrollMode="never"
+                    android:scrollbars="none"
+                    tools:itemCount="1"
+                    tools:listitem="@layout/item_category_product" />
 
-    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+            </RelativeLayout>
+
+        </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+
+        <cn.walmart.app.platform.search.widget.FilterView
+            android:id="@+id/filterView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </FrameLayout>
+
 
 </LinearLayout>

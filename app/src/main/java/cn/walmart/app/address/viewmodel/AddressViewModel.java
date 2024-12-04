@@ -41,6 +41,8 @@ public class AddressViewModel extends BaseViewModel {
     public final MutableLiveData<List<StoreIdTypeBean>> positionerLiveData = new MutableLiveData<>();
     public final MutableLiveData<String> positionerFailLiveData = new MutableLiveData<>();
     public final MutableLiveData<Boolean> callAddressChangeLiveData = new MutableLiveData<>();
+    /** 是否有默认地址 */
+    private boolean hasDefaultAddress;
 
 
     /** 是否有地址 */
@@ -62,6 +64,7 @@ public class AddressViewModel extends BaseViewModel {
                     for (AddressListItem addressInfo : addressInfos) {
                         if (addressInfo.getIsDefault() == 1) {
                             //默认收货地址
+                            hasDefaultAddress = true;
                             callAddressChange(fragment, null, CurrentAddressInfo.buildCurrentAddressInfo(addressInfo));
                             return;
                         }
@@ -96,7 +99,7 @@ public class AddressViewModel extends BaseViewModel {
                 int error = LocationManager.getInstance().getError();
                 if (error == LocationManager.ERROR_NOT) {//定位成功
                     LocationAddressInfo locationAddressInfo = LocationManager.getInstance().generateLocationAddressInfo();
-                    if (addressInfos == null || addressInfos.isEmpty()) {
+                    if (!hasDefaultAddress) {//无默认地址,定位成功后,取定位成功的地址
                         callAddressChange(fragment, locationAddressInfo, null);
                     } else {
                         locationFail(fragment, addressInfos);

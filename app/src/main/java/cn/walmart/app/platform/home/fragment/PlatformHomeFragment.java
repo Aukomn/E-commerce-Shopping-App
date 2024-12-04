@@ -24,7 +24,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -85,6 +84,7 @@ import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.TabSelectEvent;
 import cn.walmart.app.event.UserEvent;
+import cn.walmart.app.event.UserInfoSavedEvent;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
@@ -107,6 +107,7 @@ import cn.walmart.app.popup.CommonPopup;
 import cn.walmart.app.popup.HomeAdPopup;
 import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
+import cn.walmart.app.push.PushViewModel;
 import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
@@ -145,6 +146,9 @@ public class PlatformHomeFragment extends BaseFragment {
 
     public static final int REQUEST_CODE_SELECT_CITY = 1;
     private static final int REQUEST_CODE_OPEN_GPS = 2;
+
+    private PushViewModel mPushViewModel;
+
 
     @BindView(R.id.ly_search_bar)
     View mSearchBarLy;
@@ -459,6 +463,12 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     @Override
+    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+        mPushViewModel = new ViewModelProvider(this).get(PushViewModel.class);
+    }
+
+    @Override
     public void onSupportVisible() {
         super.onSupportVisible();
 
@@ -496,7 +506,9 @@ public class PlatformHomeFragment extends BaseFragment {
         setRlNewLocationVisible();
     }
 
-    /** 更改店铺事件触发 */
+    /**
+     * 更改店铺事件触发
+     */
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPositionerSuccess(AddressChangeSuccessEvent event) {
         switch (event.getType()) {
@@ -623,15 +635,16 @@ public class PlatformHomeFragment extends BaseFragment {
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
-               if(isNeedShowADPop()){
-                   getAdPopWidgetsInfo();
-               }
+                if (isNeedShowADPop()) {
+                    getAdPopWidgetsInfo();
+                }
             }
-        },3000);
+        }, 3000);
 
 
         if (AccountHelper.getInstance().isLogin()) {
             hoverWindow();
+            mPushViewModel.bindUser(this);
         }
         /*if(AccountHelper.getInstance().isLogin()){
             listJoinTheme();
@@ -934,7 +947,9 @@ public class PlatformHomeFragment extends BaseFragment {
 //        };
 //    }
 
-    /** 开启定位是否显示 */
+    /**
+     * 开启定位是否显示
+     */
     private void setRlNewLocationVisible() {
         rl_new_location.setVisibility(manualCloseLocationTip || (locationEnable() && isGpsOPen(getContext())) ? View.GONE : View.VISIBLE);
     }
@@ -968,7 +983,9 @@ public class PlatformHomeFragment extends BaseFragment {
         EventBus.getDefault().unregister(this);
     }
 
-    /** 过滤出当前展示的广告素材 */
+    /**
+     * 过滤出当前展示的广告素材
+     */
     private HomePopupADListBean.AdInfo.AdMaterial filterAdMaterialBySort(HomePopupADListBean.AdInfo adInfo) {
         HomePopupADListBean.AdInfo.AdMaterial adMaterial = null;
         if (adInfo != null && adInfo.getAdMaterialList() != null && adInfo.getAdMaterialList().size() > 0) {
@@ -1420,7 +1437,7 @@ public class PlatformHomeFragment extends BaseFragment {
         double latitude = 22.609875;
         String areaCode = "440309";
         String cityCode = ShareInfo.getInstance().getCityCode();
-        if (cityCode == null){
+        if (cityCode == null) {
             cityCode = "";
         }
         LatLng latLng = ShareInfo.getInstance().getLatLng();
@@ -1437,7 +1454,7 @@ public class PlatformHomeFragment extends BaseFragment {
             positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
         }
         RetrofitClient.getInstance().getNewApiService()
-                .getPageWidget("zh_CN", "1", areaCode, cityCode,latitude, longitude, positioner, null, null, null)
+                .getPageWidget("zh_CN", "1", areaCode, cityCode, latitude, longitude, positioner, null, null, null)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -1520,8 +1537,8 @@ public class PlatformHomeFragment extends BaseFragment {
 //                        platformPageMultiItem.setIsLastWidgets(false);
                     }
                     *//*multiItems.add(platformPageMultiItem);*/
-                    if(module.getTemplateVariable() != null){
-                        if(null != module.getTemplateVariable().getTitleText()) {
+                    if (module.getTemplateVariable() != null) {
+                        if (null != module.getTemplateVariable().getTitleText()) {
                             if (!"".equals(module.getTemplateVariable().getTitleText())) {
                                 if ("新人尝鲜价".equals(module.getTemplateVariable().getTitleText())) {
                                     //新人尝鲜价
@@ -2142,6 +2159,11 @@ public class PlatformHomeFragment extends BaseFragment {
         if (locationEnable() && isGpsOPen(getContext())) {
             getWidgetsInfo(true);
         }
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onUserInfoSaved(UserInfoSavedEvent event) {
+        mPushViewModel.bindUser(this);
     }
 
     /**

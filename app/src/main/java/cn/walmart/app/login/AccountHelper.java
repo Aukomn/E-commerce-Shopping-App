@@ -8,10 +8,13 @@ import android.text.TextUtils;
 import android.util.Log;
 
 //import cn.jpush.android.api.JPushInterface;
+import org.greenrobot.eventbus.EventBus;
+
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.event.UserInfoSavedEvent;
 import cn.walmart.app.login.bean.MemberInfoBean;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
@@ -167,6 +170,8 @@ public class AccountHelper {
                                         CacheUtil.savePrefs(App.getInstance(), "com.yijiago.user.mobile", null == result.getData().getMobile() ?
                                                 "" : result.getData().getMobile());
                                     }
+
+                                    EventBus.getDefault().post(new UserInfoSavedEvent());
                                 }
 
 //                                personalInfoUid.setText("" + mBean.getId());
