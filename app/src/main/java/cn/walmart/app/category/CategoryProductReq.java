@@ -100,13 +100,13 @@ public class CategoryProductReq {
 
     public void setSecondFrontCateIds(String secondFrontCateIds) {
         this.secondFrontCateIds.clear();
+        this.thirdFrontCateIds.clear();
         this.secondFrontCateIds.add(secondFrontCateIds);
     }
 
     public void setThirdFrontCateIds(String thirdFrontCateIds) {
         this.thirdFrontCateIds.clear();
         this.thirdFrontCateIds.add(thirdFrontCateIds);
-        this.secondFrontCateIds.clear();
     }
 
     public void setThirdFrontCateIds(String[] thirdFrontCateIds) {
@@ -276,10 +276,15 @@ public class CategoryProductReq {
         if (sortBy != null) {
             params.put("sortBy", sortBy);
         }
-        boolean isRecommend = !secondFrontCateIds.isEmpty();
+        boolean isRecommend = "0".equals(secondFrontCateIds.get(0));
         params.put("searchRequestType", isRecommend ? 4 : 5);
-        params.put("navCategoryIds", (isRecommend ? firstFrontCateIds : thirdFrontCateIds).get(0));
-        navCategoryIds = (isRecommend ? firstFrontCateIds : thirdFrontCateIds).get(0);
+        if (!isRecommend && thirdFrontCateIds.isEmpty()) {
+            params.put("navCategoryIds", "");
+            navCategoryIds = "";
+        } else {
+            params.put("navCategoryIds", (isRecommend ? firstFrontCateIds : thirdFrontCateIds).get(0));
+            navCategoryIds = (isRecommend ? firstFrontCateIds : thirdFrontCateIds).get(0);
+        }
         params.put("firstFrontCateIds", firstFrontCateIds);
         params.put("thirdFrontCateIds", thirdFrontCateIds);
         List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();
@@ -289,7 +294,7 @@ public class CategoryProductReq {
         } else {
             params.put("positioner", ShareInfo.getInstance().getPositioner());
         }
-        if (!TextUtils.isEmpty(priceRange)&& !priceRange.equals("0.0,")) {
+        if (!TextUtils.isEmpty(priceRange) && !priceRange.equals("0.0,")) {
             params.put("priceRange", priceRange);
         }
         if (!TextUtils.isEmpty(sequenceId)) {
