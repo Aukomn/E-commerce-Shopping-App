@@ -113,23 +113,23 @@ public class HomePopupADListBean {
                 public static class Picture {
 
                     private String img;
-                    private Object link;
+                    private LinkBean link;
 
                     private int buttonPosition;
 
-                    public Object getLink() {
+                    public LinkBean getLink() {
                         return link;
                     }
 
-                    public String getLinkUrl() {
-                        String linkUrl = null;
-                       if(link!=null){
-                           linkUrl=link.toString();
-                       }
-                       return linkUrl;
-                    }
+//                    public String getLinkUrl() {
+//                        String linkUrl = null;
+//                       if(link!=null){
+//                           linkUrl=link.toString();
+//                       }
+//                       return linkUrl;
+//                    }
 
-                    public void setLink(Object link) {
+                    public void setLink(LinkBean link) {
                         this.link = link;
                     }
 

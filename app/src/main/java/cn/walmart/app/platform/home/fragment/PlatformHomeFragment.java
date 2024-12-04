@@ -71,6 +71,7 @@ import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.OnClick;
+import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
@@ -96,6 +97,7 @@ import cn.walmart.app.platform.home.bean.ActivityCodeMessageBean;
 import cn.walmart.app.platform.home.bean.BackgroundBean;
 import cn.walmart.app.platform.home.bean.HomePopupADListBean;
 import cn.walmart.app.platform.home.bean.HoverWindowBean;
+import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.RightIcon;
@@ -1021,39 +1023,7 @@ public class PlatformHomeFragment extends BaseFragment {
     //首页广告
     @SuppressLint("CheckResult")
     private void getAdPopWidgetsInfo() {
-        String storeIds = null;
-        String deliveryTypes = "1,2,3";
-//        List<String> storeList = new ArrayList<>();
-//        List<String> deliveryTypesList = new ArrayList<>();
-//        List<StoreIdTypeBean> storeIdTypeList = ShareInfo.getInstance().getStoreIdTypeList();
-//        if (storeIdTypeList != null && storeIdTypeList.size() > 0) {
-//            for (int i = 0; i < storeIdTypeList.size(); i++) {
-//                StoreIdTypeBean storeIdTypeBean = storeIdTypeList.get(i);
-//                String tempDeliveryType = storeIdTypeBean.getDeliveryType() + "";
-//                String tmpStoreId = storeIdTypeBean.getStoreId() + "";
-//                if (!storeList.contains(tmpStoreId)) {
-//                    storeList.add(tmpStoreId);
-//                }
-//                if (!storeList.contains(tempDeliveryType)) {
-//                    storeList.add(tempDeliveryType);
-//                }
-//            }
-//
-//        }
-//        if (storeList != null && storeList.size() > 0) {
-//            storeIds = String.join(",", storeList);
-//        }
-
-//        if (deliveryTypesList != null && deliveryTypesList.size() > 0) {
-//            positioner = String.join(",", deliveryTypesList);
-//        }
         String positioner = ShareInfo.getInstance().getPositioner();
-//        if(!TextUtils.isEmpty(positioner)){
-//                int lastIndex = positioner.lastIndexOf("-");
-//                if (lastIndex != -1) {
-//                    positioner=positioner.substring(0, lastIndex);
-//                }
-//        }
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getHomePopupADList(1, 1, 204, positioner, "3000")
@@ -1077,24 +1047,22 @@ public class PlatformHomeFragment extends BaseFragment {
                             picture = adMaterial.getMaterialContent().getPicture();
                         }
                     }
-                    if (null == picture || TextUtils.isEmpty(picture.getImg())) {
+                    if (null == picture || TextUtils.isEmpty(picture.getImg())||
+                            !picture.getImg().startsWith("http")) {
                         return;
                     }
 
                     final String imageUrl = picture.getImg();
-                    String linkUrl = picture.getLinkUrl();
+                    LinkBean linkBean = picture.getLink();
 
                     HomeAdPopup homeAdPopup = new HomeAdPopup(getContext(), materialContent.getButtonPosition());
                     homeAdPopup.setPopupFadeEnable(true);
                     homeAdPopup.setBackgroundColor(Color.parseColor("#af000000"));
                     homeAdPopup.setImg(imageUrl, v -> {
                         if (v.getId() == R.id.iv_image) {
-                            LinkJumpHelper linkJumpHelper = new LinkJumpHelper((BaseFragment) getParentFragment());
-                            if (!TextUtils.isEmpty(linkUrl)) {
-                                linkJumpHelper.linkJump(linkUrl);
-                                if (homeAdPopup != null) {
-                                    homeAdPopup.dismiss();
-                                }
+                            LinkDataUtil.setLinkClick(PlatformHomeFragment.this,linkBean);
+                            if (homeAdPopup != null) {
+                                homeAdPopup.dismiss();
                             }
                         }
                     });
