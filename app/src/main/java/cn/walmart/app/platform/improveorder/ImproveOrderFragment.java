@@ -89,7 +89,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     /**
      * 运费凑单
      */
-    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, String deliverName, String deliverDesc, int[] cateIds) {
+    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, String deliverName, String deliverDesc, long[] cateIds) {
         String firstCateIds = "";
         String thirdCateIds = "";
         if (cateIds != null || cateIds.length == 3) {

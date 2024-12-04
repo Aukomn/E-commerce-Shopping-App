@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.ParcelFormatException;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -1957,7 +1958,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     try {
                         if (cartStoreListBean.getFreightStatus() != 0 && cartStoreListBean.getFreightCategoryList() != null) {
                             //活动传100,优惠券200
-                            start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), "100",
+                            start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), "运费凑单",
                                     cartStoreListBean.getFreightDesc(), cartStoreListBean.getFreightCategoryList()));
                         }
                     } catch (NullPointerException e) {
@@ -2284,7 +2285,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             }
 
 
-            buyWidget.setMinPurchaseQty(0);
+            buyWidget.setMinPurchaseQty(1);
             buyWidget.setStep(1);
             buyWidget.setIsEdit(true);
             buyWidget.setBaseFragment(CartFragment.this);
@@ -2293,8 +2294,17 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                if (item.getMultiple() == 1) {
 //                    buyWidget.setStep(item.getMinPurchaseQty());
 //                }
-            buyWidget.setBuyMin(0);
+            buyWidget.setBuyMin(1);
 //            }
+            if (!TextUtils.isEmpty(itemListBean.getMax())) {
+                try {
+                    int max = Integer.parseInt(itemListBean.getMax());
+                    buyWidget.setBuyMax(max);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+
 
             buyWidget.setOnChangeValueListener(null);// 重置监听状态，重复提交，必须在所有状态修改之前操作
 //设置库存最大值
@@ -2302,6 +2312,23 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //buyWidget.setInventory((int) itemListBean.getStockNum());
 //buyWidget.setBuyMax(item.getStore());
             buyWidget.setOnChangeValueListener((value, position) -> {
+                buyWidget.setOnWarnListener(new BuyWidgetCart.OnWarnListener() {
+                    @Override
+                    public void onWarningForInventory(int inventory) {
+                        ToastUtil.alertCenter(getContext(), "已选商品超出购买上限");
+
+                    }
+
+                    @Override
+                    public void onWarningForBuyMax(int max) {
+
+                    }
+
+                    @Override
+                    public void onWarningForBuyMin(int min) {
+                        ToastUtil.alertCenter(getContext(), "至少购买1件呦！");
+                    }
+                });
                 ItemNumList itemNumList = new ItemNumList(itemListBean.getItemId(), value);
                 updateGoodNum(itemNumList, value);
             });
@@ -3388,7 +3415,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                 BuyWidgetCart buyWidget = helper.getView(R.id.ly_buy_widget);
 
-                buyWidget.setMinPurchaseQty(0);
+                buyWidget.setMinPurchaseQty(1);
                 buyWidget.setStep(1);
                 buyWidget.setIsEdit(true);
                 buyWidget.setBaseFragment(CartFragment.this);
