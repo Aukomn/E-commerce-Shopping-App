@@ -97,7 +97,7 @@ public abstract class BaseMsgFragment extends BaseFragment {
                 return;
             }
 
-            if (item.t.pageType == 18 || item.t.pageType == 19) {
+            if (ignoreType(item)) {
                 return;
             }
 
@@ -147,5 +147,9 @@ public abstract class BaseMsgFragment extends BaseFragment {
         });
 
         mViewModel.getMsgPage(this, 1, getMsgType());
+    }
+
+    protected boolean ignoreType(OrderSectionEntity item) {
+        return item.t.pageType == 18 || item.t.pageType == 19;
     }
 }
