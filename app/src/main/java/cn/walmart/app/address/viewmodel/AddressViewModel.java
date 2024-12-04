@@ -27,6 +27,7 @@ import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.home.bean.HomepageStoreBean;
 import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
 import cn.walmart.app.utils.LogUtils;
@@ -63,6 +64,11 @@ public class AddressViewModel extends BaseViewModel {
     @SuppressLint("CheckResult")
     public void initAddress(BaseFragment fragment, boolean isOpenLocation) {
         //默认收货地址>实时地址>最近一次历史实物订单地址>最近一次地址薄登记地址>临时地址>平台兜底地址
+        if (!AccountHelper.getInstance().isLogin()) {
+            //没有登录,直接走定位
+            startLocation(fragment, isOpenLocation, null);
+            return;
+        }
         getAddressInfosObservable(fragment, null)
                 .subscribe(addressInfos -> {
                     if (addressInfos.isEmpty()) {//无收货地址

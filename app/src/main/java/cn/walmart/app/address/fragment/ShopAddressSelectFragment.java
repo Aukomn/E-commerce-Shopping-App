@@ -261,7 +261,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         }
         if (mAddressViewModel != null) {
             refreshUI();
-            loadAddressList();
+//            loadAddressList();
         }
     }
 
@@ -309,6 +309,9 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             public void onChanged(Boolean success) {
                 hideLoading();
                 if (success != null && success) {
+                    hideLoading();
+                    addressVOList = ShareInfo.getInstance().getDeliveryAddressList();
+                    refreshUI();
                     if (mIsPop) {
                         pop();
                     }
@@ -450,10 +453,10 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                     case EDIT_ADDRESS:
                         if (data != null && data.getBoolean(AddressEditFragment.IS_DELETE_CURRENT_LOCATION, false)) {
                             ShareInfo.getInstance().setCurrentAddressInfo(null);
-                            LocationManager.getInstance().fetchAddress(() -> {
-                                return ShopAddressSelectFragment.this;
-                            });
+                            mAddressViewModel.initAddress(this, locationAndGpsEnable());
                         } else {
+                            loadAddressList();
+//                            mAddressViewModel.getAddressList(this, mLatLng);
                             locate(false);
                         }
                         break;

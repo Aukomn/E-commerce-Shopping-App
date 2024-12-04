@@ -29,6 +29,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.widget.AppCompatImageView;
+import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -262,7 +263,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
     LinearLayoutManager linearLayoutManager;
 
-    LocationManager.LocationHandler mLocationHandler;
+//    LocationManager.LocationHandler mLocationHandler;
 
     //记录挂件id,tab锚点时跳转
     List<Long> itemIds = new ArrayList<>();
@@ -500,7 +501,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
         if (!mLocationEnable && goToLocation && locationEnable()) {
             goToLocation = false;
-            homePageLocation();
+            startLocationByEnable();
 //            getPositioner();
         }
         setRlNewLocationVisible();
@@ -821,7 +822,18 @@ public class PlatformHomeFragment extends BaseFragment {
 //        selectAddressPopup.showPopupWindow();
 //    }
 
-    public void homePageLocation() {
+    public void startLocationByEnable() {
+        //定位权限开启后,重新获取地址
+        if (ShareInfo.getInstance().hasAddress() && !ShareInfo.getInstance().isDefaultLocation()) {
+            //有非默认地址
+            LocationManager.getInstance().startLocation(false, new LocationManager.LocationPermissionHandler() {
+                @Override
+                public Fragment getFragment() {
+                    return null;
+                }
+            });
+            return;
+        }
         homePageLocation(false);
     }
 
@@ -859,7 +871,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         }
                         if (report.areAllPermissionsGranted()) {
                             if (isGpsOPen(getContext())) {
-                                homePageLocation();
+                                startLocationByEnable();
                                 positioning_failed.setVisibility(View.GONE);
                                 ly_positioning_instructions.setVisibility(View.GONE);
                             } else {
@@ -979,7 +991,7 @@ public class PlatformHomeFragment extends BaseFragment {
     @Override
     public void onDestroy() {
         super.onDestroy();
-        LocationManager.getInstance().removeHandler(mLocationHandler);
+//        LocationManager.getInstance().removeHandler(mLocationHandler);
         EventBus.getDefault().unregister(this);
     }
 
@@ -2152,8 +2164,11 @@ public class PlatformHomeFragment extends BaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLogoutSuccess(UserEvent userEvent) {
-        if (locationEnable() && isGpsOPen(getContext())) {
-            getWidgetsInfo(true);
+//        if (locationEnable() && isGpsOPen(getContext())) {
+//            getWidgetsInfo(true);
+//        }
+        if (mAddressViewModel != null) {
+            mAddressViewModel.initAddress(this, LocationManager.getInstance().locationAndGpsEnable());
         }
     }
 
@@ -2227,7 +2242,7 @@ public class PlatformHomeFragment extends BaseFragment {
     public void getDeliveryTime() {
         String positioner = ShareInfo.getInstance().getPositioner();
         List<StoreIdTypeBean> storeType = ShareInfo.getInstance().getStoreIdTypeList();
-        if (storeType== null || storeType.size()==0){//没有店铺不显示预计时间
+        if (storeType == null || storeType.size() == 0) {//没有店铺不显示预计时间
             tvDeliveryTime.setVisibility(View.GONE);
             return;
         }
@@ -2242,18 +2257,18 @@ public class PlatformHomeFragment extends BaseFragment {
                     int day = GetDeliveryTimeBean.getDeliveryday();//0：当天 1：明天 2：后天
                     int type = GetDeliveryTimeBean.getDeliveryType();//1: 极速达 2: 半日达 3: 全城配 4: 全球购
                     StringBuilder sb = new StringBuilder();
-                    if (type == 4){
+                    if (type == 4) {
                         sb.append("24小时内发货");
-                    }else {
+                    } else {
                         sb.append("最快");
-                        if (type == 2 || type == 3){
+                        if (type == 2 || type == 3) {
                             if (day == 0) {
                                 sb.append("今天");
                             } else if (type == 1) {
                                 sb.append("明天");
-                            } else if(type == 2){
+                            } else if (type == 2) {
                                 sb.append("后天天");
-                            }else {
+                            } else {
                                 String date = DateUtil.getAfterTime(type, "MM月dd日");
                                 sb.append(date);
                             }
