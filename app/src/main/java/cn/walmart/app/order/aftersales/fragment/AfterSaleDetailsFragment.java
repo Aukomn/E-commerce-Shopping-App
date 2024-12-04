@@ -71,6 +71,8 @@ public class AfterSaleDetailsFragment extends BaseFragment {
     TextView tv_returnremark;
     TextView tv_arriveStoreStartTime;
     AfterSaleDetailsPicAdapter afterSaleDetailsPicAdapter;
+      String returnStatus;
+      String orderCode;
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_aftersaledetails;
@@ -128,7 +130,14 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         tv_apply.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                getMyorderdetailreturncancel();
+                if (!TextUtils.isEmpty(returnStatus)){
+                    if(returnStatus.equals("4020")||returnStatus.equals("4041")||returnStatus.equals("9000")){
+                        getMyorderdetailreturncancel();
+                    }
+                    if(returnStatus.equals("4000")){
+                       startWithPop(ApplySaleListsFragment.newInstance(orderCode));
+                    }
+                }
             }
         });
         getmyorderdetailOrderCode();
@@ -197,6 +206,8 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 if(!orderdetailreturnBean.getData().getStoreId().isEmpty()){
                                     storeInfo(orderdetailreturnBean.getData().getStoreId());
                                 }
+                                orderCode=orderdetailreturnBean.getData().getOrderCode();
+                                returnStatus=orderdetailreturnBean.getData().getReturnStatus();
                                 if(orderdetailreturnBean.getData().getReturnStatus().equals("4020")||orderdetailreturnBean.getData().getReturnStatus().equals("4041")||orderdetailreturnBean.getData().getReturnStatus().equals("9000")){
                                     tv_apply.setText("取消申请");
                                 }
