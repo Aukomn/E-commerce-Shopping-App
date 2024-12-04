@@ -517,7 +517,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         ImmersionBar.with(this)
                 .titleBarMarginTop(R.id.ly_title_bar)
                 .autoDarkModeEnable(true)
-                .statusBarColor(R.color.color_white)
+                .statusBarColor(R.color.color_F3F5F6)
                 .init();
     }
 
