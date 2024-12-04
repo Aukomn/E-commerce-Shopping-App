@@ -201,7 +201,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 });
                 break;
             case R.id.rl_expand:
-                mAddressExpand = !mAddressExpand;
+                mAddressExpand = true;
                 setAddressData();
                 break;
             case R.id.tv_open_positioning:
@@ -233,18 +233,31 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
     private void setAddressData() {
-        rl_expand.setVisibility(addressVOList.size() <= EXPAND_SIZE ? View.GONE : View.VISIBLE);
-        tv_expand.setText(mAddressExpand ? "收起全部地址" : "展开更多地址");
+        if (!mAddressExpand && addressVOList.size() > EXPAND_SIZE) {
+            tv_expand.setText("展开更多地址");
+            rl_expand.setVisibility(View.VISIBLE);
+            int showItem = mAddressExpand ? addressVOList.size() : EXPAND_SIZE;
+            addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
+        } else {
+            rl_expand.setVisibility(View.GONE);
+            addressListItemAdapter.setNewData(addressVOList);
+        }
         Drawable drawable = getDrawable(mAddressExpand ? R.mipmap.arrow_up_dark : R.mipmap
                 .arrow_down_dark);
         drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
         tv_expand.setCompoundDrawables(null, null, drawable, null);
-        if (addressVOList.size() > EXPAND_SIZE) {
-            int showItem = mAddressExpand ? addressVOList.size() : EXPAND_SIZE;
-            addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
-        } else {
-            addressListItemAdapter.setNewData(addressVOList);
-        }
+//        rl_expand.setVisibility(addressVOList.size() <= EXPAND_SIZE ? View.GONE : View.VISIBLE);
+//        tv_expand.setText(mAddressExpand ? "收起全部地址" : "展开更多地址");
+//        Drawable drawable = getDrawable(mAddressExpand ? R.mipmap.arrow_up_dark : R.mipmap
+//                .arrow_down_dark);
+//        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+//        tv_expand.setCompoundDrawables(null, null, drawable, null);
+//        if (addressVOList.size() > EXPAND_SIZE) {
+//            int showItem = mAddressExpand ? addressVOList.size() : EXPAND_SIZE;
+//            addressListItemAdapter.setNewData(addressVOList.subList(0, showItem));
+//        } else {
+//            addressListItemAdapter.setNewData(addressVOList);
+//        }
     }
 
     @Override
