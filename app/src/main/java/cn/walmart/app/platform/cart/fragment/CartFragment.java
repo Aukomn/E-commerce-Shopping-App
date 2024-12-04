@@ -1417,7 +1417,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 @Override
                                 public void onClick(View v) {
                                     start(ImproveOrderFragment.newInstancePromotion(
-                                            "" + hermesBean.getHermesId(), "200", hermesBean.getTagName(), hermesBean.getTagDesc()));
+                                            "" + hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(), hermesBean.getTagDesc()));
+
                                 }
                             });
                         } else {
@@ -2184,7 +2185,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         return;
                     }
                     //活动传100,优惠券200
-                    start(ImproveOrderFragment.newInstancePromotion("" + hermesListBean.getHermesId(), "100", hermesListBean.getTagName(), hermesListBean.getTagDesc()));
+                    start(ImproveOrderFragment.newInstancePromotion("" + hermesListBean.getHermesId(), hermesListBean.getType() + "", hermesListBean.getTagName(), hermesListBean.getTagDesc()));
                 }
             });
 
