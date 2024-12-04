@@ -31,6 +31,7 @@ import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.event.PictureEntityEvent;
+import cn.walmart.app.login.AccountHelper;
 
 public class ChoiceUseHeadIconFragment extends BaseFragment {
     @BindView(R.id.default_avatar)
@@ -127,19 +128,21 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
                 ivChoiceBoyHeadIcon.setVisibility(View.GONE);
                 break;
             case R.id.tv_persion_picture_head_btn:
-                int choiceNumFlag = 0;
+                int choiceNumFlag = R.mipmap.default_avatar_icon;
                 if(isChoiceDefaultIcon){
-                    choiceNumFlag = 1;
+                    choiceNumFlag = R.mipmap.default_avatar_icon;
                     EventBus.getDefault().post(new PictureEntityEvent(this,2,null));
                 }
                 if(isChoiceBodyIcon){
-                    choiceNumFlag = 2;
+                    choiceNumFlag = R.mipmap.boy_avatar;
                     EventBus.getDefault().post(new PictureEntityEvent(this,3,null));
                 }
                 if(isChoiceGirlIcon){
-                    choiceNumFlag = 3;
+                    choiceNumFlag = R.mipmap.girl_avatar;
                     EventBus.getDefault().post(new PictureEntityEvent(this,4,null));
                 }
+                //todo: 保存用户修改的头像，应该调用接口保存，暂时使用本地头像
+                AccountHelper.getInstance().getUserInfo().getData().getUserInfo().setHeadPicUrl(""+choiceNumFlag);
                 pop();
                 break;
         }

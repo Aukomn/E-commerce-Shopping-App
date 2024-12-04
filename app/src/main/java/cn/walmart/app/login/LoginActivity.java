@@ -47,9 +47,11 @@ import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ResultCode;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.ActivityLoginBinding;
 import cn.walmart.app.event.AuthEvent;
 import cn.walmart.app.event.LoginSuccessEvent;
+import cn.walmart.app.event.MoneyCardEvent;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
@@ -179,6 +181,9 @@ public class LoginActivity extends HyperBaseActivity {
                             if (result != null && result.getSuccess()) {
                                 if (binding.groupRegister.getVisibility() == View.VISIBLE) {
                                     showToast("绑定成功");
+                                }
+                                if (result.getData().getIsNew()){
+                                    EventBus.getDefault().post(new MoneyCardEvent());
                                 }
 //                                PushUtils.setNoticeAndZD(this);
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
@@ -328,6 +333,11 @@ public class LoginActivity extends HyperBaseActivity {
                     );
                     String phoneCode = Objects.requireNonNull(binding.editPhoneSmsCode.getText()).toString();
                     Map<String, Object> options = new HashMap<>();
+                    String positioner = ShareInfo.getInstance().getPositioner();
+                    if (positioner == null){
+                        positioner= "";
+                    }
+                    options.put("positioner",positioner);
                     options.put("mobile", mobile);
                     options.put("captchas", phoneCode);
                     options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
@@ -413,6 +423,11 @@ public class LoginActivity extends HyperBaseActivity {
         return getEncryption()
                 .flatMap(it -> {
                     Map<String, Object> options = new HashMap<>();
+                    String positioner = ShareInfo.getInstance().getPositioner();
+                    if (positioner == null){
+                        positioner= "";
+                    }
+                    options.put("positioner",positioner);
                     options.put("captchas", Objects.requireNonNull(binding.editPhoneSmsCode.getText()).toString());
                     options.put("mobile", RSAEncryption.getRSAEncryption(
                             it.getData().getVersion(),

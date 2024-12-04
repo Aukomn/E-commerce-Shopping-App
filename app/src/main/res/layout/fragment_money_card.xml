@@ -59,7 +59,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            tools:ignore="WebViewLayout">
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/clTop"
                 android:layout_width="match_parent"
@@ -67,12 +68,12 @@
                 <ImageView
                     android:id="@+id/ivNoBg"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="150dp"
                     android:scaleType="fitXY"
                     android:layout_marginHorizontal="@dimen/dp_20"
                     android:src="@mipmap/bg_money_card_card_no"
                     app:layout_constraintTop_toTopOf="parent"/>
-                <ImageView
+                <!--<ImageView
                     android:id="@+id/ivNo1"
                     android:src="@mipmap/icon_money_card"
                     android:layout_width="wrap_content"
@@ -96,13 +97,12 @@
                     android:id="@+id/groupCardNo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:constraint_referenced_ids="ivNoBg,ivNo1,tvNoText"/>
+                    app:constraint_referenced_ids="ivNoBg,ivNo1,tvNoText"/>-->
                 <ImageView
                     android:id="@+id/ivHaveBg"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:scaleType="centerCrop"
-                    android:layout_marginTop="@dimen/dp_8"
+                    android:layout_height="150dp"
+                    android:scaleType="fitXY"
                     android:layout_marginHorizontal="@dimen/dp_20"
                     android:src="@mipmap/bg_money_card_card"
                     app:layout_constraintTop_toTopOf="parent"/>
@@ -126,8 +126,8 @@
                     android:textSize="@dimen/sp_28"
                     android:textColor="#D15A35"
                     android:textStyle="bold"
-                    android:layout_marginTop="18dp"
-                    app:layout_constraintTop_toTopOf="@id/ivHaveBg"
+                    android:layout_marginBottom="4dp"
+                    app:layout_constraintBottom_toTopOf="@id/tvHaveEndTime"
                     app:layout_constraintStart_toEndOf="@id/tvHave1"/>
                 <TextView
                     android:id="@+id/tvHaveUnit"
@@ -147,9 +147,9 @@
                     android:text="有效期至2023/03/14"
                     android:textSize="@dimen/sp_12"
                     android:textColor="#014680"
-                    android:layout_marginTop="@dimen/dp_4"
+                    android:layout_marginBottom="@dimen/dp_50"
                     android:layout_marginStart="@dimen/dp_40"
-                    app:layout_constraintTop_toBottomOf="@id/tvHaveValue"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"/>
                 <androidx.constraintlayout.widget.Group
                     android:id="@+id/groupCardHave"
@@ -343,7 +343,7 @@
                     android:id="@+id/clLogin"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingTop="@dimen/dp_24">
+                    android:paddingTop="@dimen/dp_20">
                     <TextView
                         android:id="@+id/tvLogin"
                         android:layout_width="match_parent"
@@ -372,11 +372,10 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </LinearLayout>
-
-            <ImageView
+            <WebView
+                android:id="@+id/webDesc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:src="@mipmap/page_money_card"
                 android:background="@color/white"/>
             <!--<View
                 android:layout_width="match_parent"

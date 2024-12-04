@@ -349,6 +349,7 @@ public interface ApiService2 {
     Observable<ResultCode<ReleasePageBean>> getPageWidget(
             @Query("lang") String lang,
             @Query("type") String type,
+            @Query("cityCode") String cityCode,
             @Query("areaCode") String areaCode,
             @Query("longitude") double longitude,
             @Query("latitude") double latitude,
@@ -3055,4 +3056,13 @@ public interface ApiService2 {
     //获取首页优惠券列表
     @POST("/cms-web/frontapi/common/module/coupon/get")
     Observable<ResultCode<CouponInfo>> getCoupons(@Body Map<String, Object> options);
+
+       //门店详情
+    @GET("/ouser-web/frontapi/store/home/info/get")
+    Observable<ResponseBody> storeInfo(@Query("storeId") String storeId);
+
+    //售后单列表
+    @GET("/oms-api/frontapi/myreverseordercenter/query/list")
+    Observable<ResponseBody> myreverseordercenterquerylist(@Query("page") String page,@Query("limit") String limit);
+
 }

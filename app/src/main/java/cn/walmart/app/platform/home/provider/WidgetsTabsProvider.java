@@ -175,11 +175,11 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     shopListProvider.load();
                 }
                 break;
-            case CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY:
+            /*case CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY:
                 if(customerNewTryBuyProvider != null){
                     customerNewTryBuyProvider.load();
                 }
-                break;
+                break;*/
             case CmsHomeAdapter.NEAR_SHOPS:
                 Log.v("asdasdasdas","22222load==========NearbyShopsPagingProvider");
                 if(nearbyShopsPagingProvider != null){
@@ -1157,7 +1157,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             } else if ("rich-text".equals(widgets_type)) {//富文本
                 multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.RICH_TEXT, module));
             } else if("goods".equals(widgets_type)){//新人尝鲜价
-                multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY,module));
+                /*multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY,module));*/
             }
             /*else {
                 //默认
@@ -1251,7 +1251,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             //优惠劵
             mProviderDelegate.registerProvider(new CouponProvider(mFragment));
             //新人尝鲜价
-            mProviderDelegate.registerProvider(new CustomerNewTryBuyProvider(mFragment));
+            /*mProviderDelegate.registerProvider(new CustomerNewTryBuyProvider(mFragment));*/
             //联盛团
             mProviderDelegate.registerProvider(new LianShengGroupProvider(mFragment));
             //一行两列

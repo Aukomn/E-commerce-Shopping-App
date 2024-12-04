@@ -139,19 +139,6 @@ public class CategoryPopup {
                 adapter.notifyItemChanged(i);
             }
             mPosition.set(position);
-
-
-        });
-        binding.btnReset.setOnClickListener(v -> {
-            for (int i = 0; i < adapter.getData().size(); i++) {
-                adapter.getData().get(i).isSelected = false;
-                adapter.notifyItemChanged(i);
-            }
-            callback.callback(null, -1);
-            popupWindow.dismiss();
-        });
-
-        binding.btnDone.setOnClickListener(v -> {
             callback.callback(adapter.getItem(mPosition.get()), mPosition.get());
             popupWindow.dismiss();
         });
