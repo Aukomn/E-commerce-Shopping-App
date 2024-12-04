@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 
 import cn.walmart.app.R;
 import cn.walmart.app.order.platform.bean2.CheckoutBean;
+import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.utils.PriceUtils;
 
 import java.util.List;
@@ -61,6 +62,22 @@ public class PromotionLayout extends LinearLayout {
         } else {
             tvPromotionPrice.setText("-￥0.00");
             this.setVisibility(GONE);
+        }
+    }
+
+    /**
+     * 设置数据
+     */
+    public void setData(WalmartCheckoutBean walmartCheckoutBean) {
+        if (walmartCheckoutBean == null) {
+            return;
+        }
+        if (walmartCheckoutBean.getHermesAmount() > 0) {
+            this.setVisibility(VISIBLE);
+            tvPromotionPrice.setText("-￥" + walmartCheckoutBean.getHermesAmount());
+        } else {
+            tvPromotionPrice.setText("-￥0.00");
+            this.setVisibility(VISIBLE);
         }
     }
 }
