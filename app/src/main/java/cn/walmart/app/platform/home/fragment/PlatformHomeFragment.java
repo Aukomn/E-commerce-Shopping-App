@@ -532,7 +532,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     city_name_style_A.setText(ShareInfo.getInstance().getAddress());
                 }
                 setRlNewLocationVisible();
-                getTip();
+                getDeliveryTime();
                 getWidgetsInfo(true);
                 break;
         }
@@ -1189,8 +1189,6 @@ public class PlatformHomeFragment extends BaseFragment {
      * 接口请求 - 首页悬浮活动按钮弹窗查询数据
      */
     @SuppressLint("CheckResult")
-
-
     private void promotionQueryPromotionPackageInfo() {
         if (closeApi) {
             return;
@@ -1893,8 +1891,6 @@ public class PlatformHomeFragment extends BaseFragment {
             @Override
             public void onRefresh(@NonNull RefreshLayout refreshLayout) {
                 super.onRefresh(refreshLayout);
-
-//                getPositioner();
                 getWidgetsInfo(true);
             }
 
@@ -2227,9 +2223,14 @@ public class PlatformHomeFragment extends BaseFragment {
     /**
      * 获取获取预计送达时间
      */
-    public void getTip() {
+    @SuppressLint("CheckResult")
+    public void getDeliveryTime() {
         String positioner = ShareInfo.getInstance().getPositioner();
         List<StoreIdTypeBean> storeType = ShareInfo.getInstance().getStoreIdTypeList();
+        if (storeType== null || storeType.size()==0){//没有店铺不显示预计时间
+            tvDeliveryTime.setVisibility(View.GONE);
+            return;
+        }
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getDeliveryTime(positioner, "")
@@ -2238,22 +2239,31 @@ public class PlatformHomeFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(GetDeliveryTimeBean -> {
-                    int type = GetDeliveryTimeBean.getDeliveryday();//0：当天 1：明天 2：后天
-                    StringBuffer sb = new StringBuffer();
-                    sb.append("最快");
-                    if (type == 0) {
-                        sb.append("今天");
-                    } else if (type == 1) {
-                        sb.append("明天");
-                    } else {
-                        String date = DateUtil.getAfterTime(type, "MM月dd日");
-                        sb.append(date);
+                    int day = GetDeliveryTimeBean.getDeliveryday();//0：当天 1：明天 2：后天
+                    int type = GetDeliveryTimeBean.getDeliveryType();//1: 极速达 2: 半日达 3: 全城配 4: 全球购
+                    StringBuilder sb = new StringBuilder();
+                    if (type == 4){
+                        sb.append("24小时内发货");
+                    }else {
+                        sb.append("最快");
+                        if (type == 2 || type == 3){
+                            if (day == 0) {
+                                sb.append("今天");
+                            } else if (type == 1) {
+                                sb.append("明天");
+                            } else if(type == 2){
+                                sb.append("后天天");
+                            }else {
+                                String date = DateUtil.getAfterTime(type, "MM月dd日");
+                                sb.append(date);
+                            }
+                        }
+                        String time = GetDeliveryTimeBean.getDeliveryStartTime();
+                        if (time != null || !time.isEmpty()) {
+                            sb.append(time);
+                        }
+                        sb.append("送达");
                     }
-                    String time = GetDeliveryTimeBean.getDeliveryStartTime();
-                    if (time != null || !time.isEmpty()) {
-                        sb.append(time);
-                    }
-                    sb.append("送达");
                     tvDeliveryTime.setVisibility(View.VISIBLE);
                     tvDeliveryTime.setText(sb.toString());
                 }, throwable -> {
