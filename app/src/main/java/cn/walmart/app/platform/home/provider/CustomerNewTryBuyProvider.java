@@ -38,6 +38,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
@@ -150,8 +151,13 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                 widgetsGoodsCommonsHelper.clickItem(categoryProductEntityToListObj(item));
             }).setOnClickListener(R.id.iv_new_customer_add_shopping_to_cart, v -> {
-                WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item));
+                if (!AccountHelper.getInstance().isLogin()) {
+                    // 登录/注册
+                    AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
+                }else{
+                    WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item));
+                }
             });
             TextView tvPrice2 = holder.getView(R.id.tv_new_customer_go_shopping_target_price);
             tvPrice2.setVisibility(View.VISIBLE);
