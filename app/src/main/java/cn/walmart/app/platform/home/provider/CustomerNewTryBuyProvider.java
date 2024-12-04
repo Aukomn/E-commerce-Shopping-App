@@ -367,13 +367,13 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
 
             listObj.setMpId(!"null".equals(entityParam.mpId)
                     && null != entityParam.mpId
-                    ?entityParam.mpId+"":"");
+                    ?entityParam.mpId+"":"0");
             listObj.setModuleId(!"null".equals(entityParam.storeId)
                     && null != entityParam.storeId
-                    ?entityParam.storeId+"":"");
+                    ?entityParam.storeId+"":"0");
             listObj.setModuleId(!"null".equals(entityParam.merchantId)
                     && null != entityParam.merchantId
-                    ?entityParam.merchantId+"":"");
+                    ?entityParam.merchantId+"":"0");
             listObj.setMpCode(!"null".equals(entityParam.merchantId)
                     && null != entityParam.merchantId
                     ?entityParam.merchantId+"":"");
@@ -468,7 +468,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     ?entityParam.type+"":"");
             listObj.setStockNum(!"null".equals(entityParam.stockNum)
                     && null != entityParam.stockNum
-                    ?entityParam.stockNum+"":"");
+                    ?entityParam.stockNum+"":"0");
             listObj.setStoreId(!"null".equals(entityParam.storeId)
                     && null != entityParam.storeId
                     ?entityParam.storeId:0);
@@ -490,19 +490,18 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             listObj.setVolume4sale(!"null".equals(entityParam.type)
                     && null != entityParam.type
                     ?entityParam.type+"":"");
-            listObj.setTypeOfProduct(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
+            listObj.setTypeOfProduct(!"null".equals(entityParam.typeOfProduct)
+                    && null != entityParam.typeOfProduct
                     ?entityParam.typeOfProduct:0);// 规格类型  0单规格  >0多规格
             listObj.setMpsId(!"null".equals(entityParam.mpId)
                     && null != entityParam.mpId
-                    ?entityParam.mpId+"":"");
+                    ?entityParam.mpId+"":"0");
             listObj.setExtField5(!"null".equals(entityParam.merchantName)
                     && null != entityParam.merchantName
                     ?entityParam.merchantName:"");
             //是联盛团商品
-            listObj.setIsLianSheng(!"null".equals(entityParam.distance)
-                    && null != entityParam.distance
-                    ? (boolean) entityParam.distance :false);
+            listObj.setIsLianSheng(!"null".equals(entityParam.spuFlag)
+                    ? entityParam.spuFlag :false);
             //团长佣金
             listObj.setCaptainCommission(!"null".equals(entityParam.stockNum)
                     && null != entityParam.stockNum
@@ -520,9 +519,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     && null != entityParam.quantityInCart
                     ?entityParam.quantityInCart:0);
             //2:半日达
-            listObj.setDeliveryType(!"null".equals(entityParam.quantityInCart)
-                    && null != entityParam.quantityInCart
-                    ?entityParam.quantityInCart:0);
+            listObj.setDeliveryType(!"null".equals(entityParam.typeOfProduct)
+                    && null != entityParam.typeOfProduct
+                    ?entityParam.typeOfProduct:0);
             //  已加车个数
             listObj.setQuantityInCart(!"null".equals(entityParam.quantityInCart)
                     && null != entityParam.quantityInCart
@@ -531,7 +530,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             listObj.setIndex(!"null".equals(entityParam.merchantName)
                     && null != entityParam.merchantName
                     ?entityParam.merchantName:"");
-            listObj.setMinPrice(!"null".equals(entityParam.memberPrice) && (null != entityParam.memberPrice)?entityParam.memberPrice:0);
+            listObj.setMinPrice(!"null".equals(entityParam.memberPrice)
+                    && (null != entityParam.memberPrice)
+                    ?entityParam.memberPrice:0);
         }
         return listObj;
     }
