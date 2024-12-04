@@ -1568,8 +1568,14 @@ public class UserCenterFragment extends BaseFragment {
                                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                                 widgetsGoodsCommonsHelper.clickItem(categoryProductEntityToListObj(item));
                             }).setOnClickListener(R.id.add, v -> {
-                                WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item));
+                                if (!AccountHelper.getInstance().isLogin()) {
+                                    // 登录/注册
+                                    AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
+                                }else{
+                                    WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item));
+                                }
+
                             });
 
                     LogUtils.d(TAG,"CardView itemWidth=="+itemWidth);

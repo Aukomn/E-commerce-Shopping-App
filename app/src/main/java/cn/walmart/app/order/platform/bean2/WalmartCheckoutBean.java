@@ -68,7 +68,7 @@ public class WalmartCheckoutBean implements Parcelable {
     private String giftCardCode;
     private String orderWeight;
     private String taxAmount;
-    private int hermesAmount;
+    private double hermesAmount;
     private int exchangeHermesAmount;
     private int num;
     private String bargainOrderId;
@@ -175,7 +175,7 @@ public class WalmartCheckoutBean implements Parcelable {
         giftCardCode = in.readString();
         orderWeight = in.readString();
         taxAmount = in.readString();
-        hermesAmount = in.readInt();
+        hermesAmount = in.readDouble();
         exchangeHermesAmount = in.readInt();
         num = in.readInt();
         bargainOrderId = in.readString();
@@ -697,10 +697,10 @@ public class WalmartCheckoutBean implements Parcelable {
         return taxAmount;
     }
 
-    public void setHermesAmount(int hermesAmount) {
+    public void setHermesAmount(double hermesAmount) {
         this.hermesAmount = hermesAmount;
     }
-    public int getHermesAmount() {
+    public double getHermesAmount() {
         return hermesAmount;
     }
 
@@ -958,7 +958,7 @@ public class WalmartCheckoutBean implements Parcelable {
         parcel.writeString(giftCardCode);
         parcel.writeString(orderWeight);
         parcel.writeString(taxAmount);
-        parcel.writeInt(hermesAmount);
+        parcel.writeDouble(hermesAmount);
         parcel.writeInt(exchangeHermesAmount);
         parcel.writeInt(num);
         parcel.writeString(bargainOrderId);
@@ -1091,7 +1091,7 @@ public class WalmartCheckoutBean implements Parcelable {
         private String pointShare;
         private int commissionAmount;
         private int giftCardAmount;
-        private int hermesAmount;
+        private double hermesAmount;
         private String usedCouponCodes;
         private String usedReferralCodes;
         private List<VirtualPays> virtualPays;
@@ -1567,10 +1567,10 @@ public class WalmartCheckoutBean implements Parcelable {
             return giftCardAmount;
         }
 
-        public void setHermesAmount(int hermesAmount) {
+        public void setHermesAmount(double hermesAmount) {
             this.hermesAmount = hermesAmount;
         }
-        public int getHermesAmount() {
+        public double getHermesAmount() {
             return hermesAmount;
         }
 

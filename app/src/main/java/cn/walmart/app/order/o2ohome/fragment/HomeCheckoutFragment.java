@@ -1325,6 +1325,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             //handlerGoodsInfo(mpList);
             //商品总额
             gtlGoodsTotal.setGoodsTotalData(walmartCheckoutBean);
+            //满折满减
+            promotionLayout.setData(walmartCheckoutBean);
             finalAmount = walmartCheckoutBean.getFinalAmount();
             tv_actual_price.setText(getPrice("¥" + PriceUtils.zHuan22(walmartCheckoutBean.getFinalAmount())));
             //底部价格和优惠
