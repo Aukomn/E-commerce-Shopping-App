@@ -288,9 +288,9 @@ public class OrderListFragment extends BaseFragment {
             @Override
             public void onImageClick(int itempos) {
                 String orderId = mAdapter.getItem(itempos).orderCode;
-                //   ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
+                   ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
                   Log.v("--->onImageClick","orderId="+orderId);
-               ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance("2412020000048970"));
+             //  ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance("2412020000048970"));
             }
             @Override
             public void onLookInvoiceClick(OrderListEntity item) {//查看开票
