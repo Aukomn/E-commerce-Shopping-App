@@ -113,18 +113,18 @@ public class PlatformSearchFragment extends BaseFragment {
     private boolean isNewUi;
 
     public static SupportFragment newInstance() {
-//        PlatformSearchFragment fragment = new PlatformSearchFragment();
-//        return fragment;
-        return ImproveOrderFragment.newInstanceTest();
+        PlatformSearchFragment fragment = new PlatformSearchFragment();
+        return fragment;
+//        return ImproveOrderFragment.newInstanceTest();
     }
 
     public static SupportFragment newInstance(String from) {
-//        PlatformSearchFragment fragment = new PlatformSearchFragment();
-//        Bundle bundle = new Bundle();
-//        bundle.putString(FROM, from);
-//        fragment.setArguments(bundle);
-//        return fragment;
-        return ImproveOrderFragment.newInstanceTest();
+        PlatformSearchFragment fragment = new PlatformSearchFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString(FROM, from);
+        fragment.setArguments(bundle);
+        return fragment;
+//        return ImproveOrderFragment.newInstanceTest();
     }
 
 
