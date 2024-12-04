@@ -6,7 +6,6 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.ParcelFormatException;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -2208,7 +2207,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 public void onClick(View view) {
                     //查看商品详情
 //                    start(GoodsDetailFragment.newInstance("" + itemListBean.getStoreMpId()));
-                    GoodsDetailFragment.startFragment(CartFragment.this, String.valueOf(itemListBean.getStoreMpId()));
+                    ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(itemListBean.getStoreMpId())));
+//                    GoodsDetailFragment.startFragment(CartFragment.this, String.valueOf(itemListBean.getStoreMpId()));
                 }
             });
             baseViewHolder.getView(R.id.change_trans).setOnClickListener(new View.OnClickListener() {
@@ -3174,10 +3174,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         CartListBean.ProductList item = (CartListBean.ProductList) adapter.getItem(position);
                         if (showBack) {
 //                            start(GoodsDetailFragment.newInstance(String.valueOf(item.getSeriesParentId())));
-                            GoodsDetailFragment.startFragment(CartFragment.this, String.valueOf(item.getSeriesParentId()));
+//                            GoodsDetailFragment.startFragment(CartFragment.this, String.valueOf(item.getSeriesParentId()));
+                            ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(item.getSeriesParentId())));
                         } else {
 //                            ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(item.getSeriesParentId())));
-                            GoodsDetailFragment.startFragment(CartFragment.this, String.valueOf(item.getSeriesParentId()));
+//                            GoodsDetailFragment.startFragment(CartFragment.this, String.valueOf(item.getSeriesParentId()));
+                            ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(item.getSeriesParentId())));
                         }
                         break;
                 }
