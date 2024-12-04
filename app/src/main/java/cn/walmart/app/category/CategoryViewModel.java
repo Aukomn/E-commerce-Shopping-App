@@ -105,8 +105,11 @@ public class CategoryViewModel extends BaseViewModel {
                         if (!ObjectUtils.isEmpty(result) && result.getData().containsKey(body.getNavCategoryIds())) {
                             String str = result.getData().get(body.getNavCategoryIds());
                             CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
-
-                            getProductsPrice(context, resp.dataList);
+                            if (resp.dataList.isEmpty()) {
+                                categoryProduct.postValue(Collections.emptyList());
+                            } else {
+                                getProductsPrice(context, resp.dataList);
+                            }
                         } else {
                             categoryProduct.postValue(Collections.emptyList());
                         }

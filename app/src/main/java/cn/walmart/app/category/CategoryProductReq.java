@@ -279,6 +279,7 @@ public class CategoryProductReq {
         boolean isRecommend = !secondFrontCateIds.isEmpty();
         params.put("searchRequestType", isRecommend ? 4 : 5);
         params.put("navCategoryIds", (isRecommend ? firstFrontCateIds : thirdFrontCateIds).get(0));
+        navCategoryIds = (isRecommend ? firstFrontCateIds : thirdFrontCateIds).get(0);
         params.put("firstFrontCateIds", firstFrontCateIds);
         params.put("thirdFrontCateIds", thirdFrontCateIds);
         List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();

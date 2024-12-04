@@ -269,6 +269,19 @@ public class CategoryFragment extends BaseFragment {
                 params.setNavCategoryIds(id);
                 params.firstPage();
                 params.setSecondFrontCateIds(String.valueOf(id));
+
+                List<String> thirdFrontCateIdList = new ArrayList<>();
+                if (secondaryCategoryAdapter.getData() != null && secondaryCategoryAdapter.getData().size() > 0) {
+                    for (SecondaryCategoryEntity item : secondaryCategoryAdapter.getData()) {
+                        if (item.getChildren() != null && item.getChildren().size() > 0) {
+                            for (SecondaryCategoryEntity item1 : item.getChildren()) {
+                                thirdFrontCateIdList.add(item1.getId() + "");
+                            }
+                        }
+                    }
+                }
+                params.setThirdFrontCateIdList(thirdFrontCateIdList);
+
                 getProducts();
                 return;
             }
