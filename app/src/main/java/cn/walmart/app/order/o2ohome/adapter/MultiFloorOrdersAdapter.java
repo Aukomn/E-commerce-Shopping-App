@@ -230,7 +230,9 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             }
             //商品数量
             tvGoodsCount.setText("x" + productBean.getNum());
-            tv_return_goods_type.setVisibility(hasNotSupportReturnPolicy == 1 ? View.VISIBLE : View.GONE);
+            //不用这个判断
+            //tv_return_goods_type.setVisibility(hasNotSupportReturnPolicy == 1 ? View.VISIBLE : View.GONE);
+            tv_return_goods_type.setVisibility(productBean.getReturnPolicy() == 0 ? View.VISIBLE : View.GONE);
         }
     }
 
