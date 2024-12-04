@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="8dp"
                 android:layout_marginRight="8dp"
-                android:background="@drawable/bg_ffffff_r12"
+                android:background="@mipmap/checkout_address_bg"
                 android:orientation="vertical">
 
                 <include layout="@layout/home_checkout_title" />
