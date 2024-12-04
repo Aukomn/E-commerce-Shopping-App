@@ -39,7 +39,7 @@ public class CategoryViewModel extends BaseViewModel {
         Map<String, Object> params = new ArrayMap<>();
         params.put("type", 1);
         params.put("pageType", 1);
-//        params.put("deliveryType", Arrays.asList(1,2,3,4)); //1: 极速达 2: 半日达 3: 全城配 4: 全球购
+//        params.put("deliveryType", Arrays.asList(1,2,3,4)); //1: 极速达 2: 准时达 3: 全城配 4: 全球购
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getCategoryList(params)
@@ -105,8 +105,11 @@ public class CategoryViewModel extends BaseViewModel {
                         if (!ObjectUtils.isEmpty(result) && result.getData().containsKey(body.getNavCategoryIds())) {
                             String str = result.getData().get(body.getNavCategoryIds());
                             CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
-
-                            getProductsPrice(context, resp.dataList);
+                            if (resp.dataList.isEmpty()) {
+                                categoryProduct.postValue(Collections.emptyList());
+                            } else {
+                                getProductsPrice(context, resp.dataList);
+                            }
                         } else {
                             categoryProduct.postValue(Collections.emptyList());
                         }

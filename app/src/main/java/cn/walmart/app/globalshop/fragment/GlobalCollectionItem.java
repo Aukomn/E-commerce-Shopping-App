@@ -100,7 +100,7 @@ public class GlobalCollectionItem extends LinearLayout implements View.OnClickLi
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .queryShopFavorite(mShopId, "3", "3", "2100001", "")
+                .queryShopFavorite(mShopId, "3", "3", "3000", "")
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -156,7 +156,7 @@ public class GlobalCollectionItem extends LinearLayout implements View.OnClickLi
             }
             RetrofitClient.getInstance()
                     .getNewApiService()
-                    .addShopFavorite(mShopId, "3", "3", "2100001")
+                    .addShopFavorite(mShopId, "3", "3", "3000")
                     .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
@@ -172,7 +172,7 @@ public class GlobalCollectionItem extends LinearLayout implements View.OnClickLi
             }
             RetrofitClient.getInstance()
                     .getNewApiService()
-                    .deleteShopFavorite(mShopId, "3", "3", "2100001")
+                    .deleteShopFavorite(mShopId, "3", "3", "3000")
                     .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())

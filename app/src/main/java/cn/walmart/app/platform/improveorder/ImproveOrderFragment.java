@@ -48,39 +48,30 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private static final String EXTRA_TAG_NAME = "EXTRA_TAG_NAME";
     private static final String EXTRA_TAG_DESC = "EXTRA_TAG_DESC";
     private static final String EXTRA_STORE_LIST = "EXTRA_STORE_LIST";//11必传
-    private static final String EXTRA_FIRST_FRONT_CATE_IDS = "EXTRA_FIRST_FRONT_CATE_IDS";//11必传
-    private static final String EXTRA_SECOND_FRONT_CATE_IDS = "EXTRA_SECOND_FRONT_CATE_IDS";//11必传
     private static final String EXTRA_THIRD_FRONT_CATE_IDS = "EXTRA_THIRD_FRONT_CATE_IDS";//11必传
     private static final String EXTRA_PROMOTION_ID = "EXTRA_PROMOTION_ID";//8必传
     private static final String EXTRA_PROMOTION_TYPE = "EXTRA_PROMOTION_TYPE";//8必传
 
+    // start(ImproveOrderFragment.newInstanceDeliverFee("storeId", "运费凑单标签", "运费凑单描述", long[]三级CateIds));
+    // start(ImproveOrderFragment.newInstancePromotion("promotionId", "promotionType", "优惠标签", "优惠描述"));
     public static ImproveOrderFragment newInstanceTest() {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
 
         // 运费凑单
-        bundle.putString(EXTRA_TYPE, "11");
-        bundle.putString(EXTRA_STORE_ID, "2410160000000308");
-        bundle.putString(EXTRA_STORE_LIST, "");
-        bundle.putString(EXTRA_TAG_NAME, "运费凑单");
-        bundle.putString(EXTRA_TAG_DESC, "满多少元免运费好呢？");
-        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, "2410170000000197");
-        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
-        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
+//        bundle.putString(EXTRA_TYPE, "11");
+//        bundle.putString(EXTRA_STORE_ID, "2410160000000308");
+//        bundle.putString(EXTRA_STORE_LIST, "");
+//        bundle.putString(EXTRA_TAG_NAME, "运费凑单");
+//        bundle.putString(EXTRA_TAG_DESC, "满多少元免运费好呢？");
+//        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
 
         // 活动凑单
-//        bundle.putString(EXTRA_TYPE, "8");
-//        bundle.putString(EXTRA_PROMOTION_ID, "901018017900001");
-//        bundle.putString(EXTRA_PROMOTION_TYPE, "100"); //100 活动，200 商品券全场券
-//        bundle.putString(EXTRA_TAG_NAME, "满减");
-//        bundle.putString(EXTRA_TAG_DESC, "满99元减90元");
-
-        // 券凑单
-//        bundle.putString(EXTRA_TYPE, "8");
-//        bundle.putString(EXTRA_PROMOTION_ID, "903002241128012");
-//        bundle.putString(EXTRA_PROMOTION_TYPE, "200"); //100 活动，200 商品券全场券
-//        bundle.putString(EXTRA_TAG_NAME, "优惠");
-//        bundle.putString(EXTRA_TAG_DESC, "满100元优惠20元");
+        bundle.putString(EXTRA_TYPE, "8");
+        bundle.putString(EXTRA_PROMOTION_ID, "901020017840003");
+        bundle.putString(EXTRA_PROMOTION_TYPE, "1000");
+        bundle.putString(EXTRA_TAG_NAME, "测试标签");
+        bundle.putString(EXTRA_TAG_DESC, "测试描述满199送 iPhone16 Pro Max 1T");
 
         fragment.setArguments(bundle);
         return fragment;
@@ -89,12 +80,13 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     /**
      * 运费凑单
      */
-    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, String deliverName, String deliverDesc, long[] cateIds) {
-        String firstCateIds = "";
-        String thirdCateIds = "";
-        if (cateIds != null || cateIds.length == 3) {
-            firstCateIds = cateIds[0] + "";
-            thirdCateIds = cateIds[2] + "";
+    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, String deliverName, String deliverDesc, long[] thirdCateIds) {
+        StringBuilder thirdCateId = new StringBuilder();
+        if (thirdCateIds != null && thirdCateIds.length > 0) {
+            for (long cateId : thirdCateIds) {
+                thirdCateId.append(cateId);
+                thirdCateId.append(",");
+            }
         } else {
             LogUtils.e("Alex", "cateIds参数有误");
         }
@@ -108,16 +100,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         bundle.putString(EXTRA_TAG_NAME, deliverName);
         bundle.putString(EXTRA_TAG_DESC, deliverDesc);
         bundle.putString(EXTRA_STORE_LIST, "");
-        bundle.putString(EXTRA_FIRST_FRONT_CATE_IDS, firstCateIds);
-        bundle.putString(EXTRA_SECOND_FRONT_CATE_IDS, "");
-        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, thirdCateIds);
+        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, thirdCateId.toString());
         fragment.setArguments(bundle);
         return fragment;
     }
 
-    /**
-     * promotionType: 100 活动，200 券
-     */
     public static ImproveOrderFragment newInstancePromotion(String promotionId, String promotionType, String tagName, String tagDesc) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
@@ -176,15 +163,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         switch (improveType) {
             case "11":
                 String storeList = getArguments().getString(EXTRA_STORE_LIST);
-                String frontCate1Ids = getArguments().getString(EXTRA_FIRST_FRONT_CATE_IDS);
-                String frontCate2Ids = getArguments().getString(EXTRA_SECOND_FRONT_CATE_IDS);
                 String frontCate3Ids = getArguments().getString(EXTRA_THIRD_FRONT_CATE_IDS);
                 params.setSearchRequestType(11);
                 storeId = getArguments().getString(EXTRA_STORE_ID);
                 params.setStoreList(storeList);
-                params.setFirstFrontCateIds(frontCate1Ids);
-                params.setSecondFrontCateIds(frontCate2Ids);
-                params.setThirdFrontCateIds(frontCate3Ids);
+                params.setThirdFrontCateIds(frontCate3Ids.split(","));
                 break;
             case "8":
                 params.setSearchRequestType(8);
@@ -304,21 +287,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             detailsViewModel.addCart(ImproveOrderFragment.this, params);
         });
         refreshPageData();
-//        switch (improveType) {
-//            case "11":
-//                improve_type.setText("运费优惠");
-//                break;
-//            case "8":
-//                switch (promotionType) {
-//                    case "100":
-//                        improve_type.setText("满减");
-//                        break;
-//                    case "200":
-//                        improve_type.setText("优惠券");
-//                        break;
-//                }
-//                break;
-//        }
         resetAndGetImproveData();
         searchViewModel.getFilter(this);
         detailsViewModel.getCartCount(this);
@@ -340,17 +308,15 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 tagDialogContent = "实际运费优惠，以订单结算页结果为准。";
                 break;
             case "8":
-                switch (promotionType) {
-                    case "100":
-                        tagDialogTitle = "通用促销优惠说明";
-                        tagDialogBold = null;
-                        tagDialogContent = "按参加促销的所有商品计算优惠。";
-                        break;
-                    case "200":
-                        tagDialogTitle = "优惠券说明";
-                        tagDialogBold = null;
-                        tagDialogContent = "实际是否满足优惠券使用条件，以订单结算页结果为准。";
-                        break;
+                int value = Integer.parseInt(promotionType);
+                if (value >= 3500 && value <= 4600) {//优惠券
+                    tagDialogTitle = "优惠券说明";
+                    tagDialogBold = null;
+                    tagDialogContent = "实际是否满足优惠券使用条件，以订单结算页结果为准。";
+                } else {
+                    tagDialogTitle = "通用促销优惠说明";
+                    tagDialogBold = null;
+                    tagDialogContent = "按参加促销的所有商品计算优惠。";
                 }
                 break;
         }

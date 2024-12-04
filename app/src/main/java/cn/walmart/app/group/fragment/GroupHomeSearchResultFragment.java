@@ -263,11 +263,11 @@ public class GroupHomeSearchResultFragment extends BaseFragment {
         map.put("pageSize", 10);
         map.put("areaCode", instance.getAreaCode());
         map.put("channelCode", "");
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("keyword", mKeyword);
         //map.put("storeIds", mPromotionIds);
         RetrofitClient.getInstance().getNewApiService()
-                .getGroupHomeSearch(mKeyword, instance.getAreaCode(), page, 10, "2100001")
+                .getGroupHomeSearch(mKeyword, instance.getAreaCode(), page, 10, "3000")
                 .compose(HttpSchedulers.applySchedulers())
                 .subscribe(new HttpObserver<GroupHomeSearchBean>(_mActivity) {
                     @Override

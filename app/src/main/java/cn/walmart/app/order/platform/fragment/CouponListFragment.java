@@ -134,7 +134,9 @@ public class CouponListFragment extends BaseFragment {
         if (mType == 0) {
             //0为可用券页面,只有可用券显示确认按钮
             mTvConfirm.setVisibility(View.VISIBLE);
-            rl_user_coupon.setVisibility(View.VISIBLE);
+            if(couponListVOS.size() > 0){
+                rl_user_coupon.setVisibility(View.VISIBLE);
+            }
             checkIsBest();
         } else {
             mTvConfirm.setVisibility(View.GONE);
@@ -362,7 +364,7 @@ public class CouponListFragment extends BaseFragment {
         options.put("platformId", SysGlobal.PLATFORM_3);
         options.put("areaCode", ShareInfo.getInstance().getAreaCode());
         options.put("couponCodes", couponCode);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance().getNewApiService()
                 .saveCouponInfo(options)
                 .compose(HttpSchedulers.applySchedulers())

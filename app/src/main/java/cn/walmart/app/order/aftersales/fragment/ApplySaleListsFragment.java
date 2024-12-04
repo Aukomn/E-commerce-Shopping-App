@@ -56,7 +56,7 @@ import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 
-//售后列表
+//选择退货商品
 public class ApplySaleListsFragment extends BaseFragment {
     @BindView(R.id.rv_order_list)
     RecyclerView mOrderListRV;
@@ -161,7 +161,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                     }
                 }
                 if (view.getId() == R.id.iv_reduce) {
-                    if (BigDecimalUtils.compareBig(itemsDTOList.get(position).getApplynum(), "0")) {
+                    if (BigDecimalUtils.compareBig(itemsDTOList.get(position).getApplynum(), "1")) {
                         itemsDTOList.get(position).setApplynum(BigDecimalUtils.sub(itemsDTOList.get(position).getApplynum(), "1").toString());
                     }
                     applySaleListAdapter.notifyItemChanged(position);
@@ -251,8 +251,8 @@ public class ApplySaleListsFragment extends BaseFragment {
                 List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> selectlist = new ArrayList<>();
                 for (int index = 0; index < itemsDTOList.size(); index++) {
                     if (itemsDTOList.get(index).checked.equals("1")) {
+
                         for (int kkk = 0; kkk < itemsDTOList.get(index).getSupportedReturnTypes().size(); kkk++) {
-                            Log.v("--->SupportedReturn",""+new Gson().toJson(itemsDTOList.get(index).getSupportedReturnTypes().get(kkk)));
                            if(!itemsDTOList.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")){
                                itemsDTOList.get(index).getSupportedReturnTypes().remove(kkk);
                            }
@@ -274,7 +274,6 @@ public class ApplySaleListsFragment extends BaseFragment {
 
     @SuppressLint("CheckResult")
     public void getmyorderdetailOrderCode() {
-
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getmyorderdetailOrderCode(orderCode, "fdpimcsro")
@@ -285,7 +284,6 @@ public class ApplySaleListsFragment extends BaseFragment {
                     try {
                         String results = result.string();
 
-                         FileWriteUtils.writeTxtToFile(results);
                         MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
                         if (myorderdetailOrderBean.getCode().equals("0")) {
                             storeId=myorderdetailOrderBean.getData().getStoreId();

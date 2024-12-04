@@ -96,7 +96,7 @@ public class GetCouponListFragment extends BaseFragment {
         //券查询类型，2.金额券、3.折扣券、4.余额券、5.运费券、6.商品券
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .couponThemeList(mCurPageNum, 99, "2100001", "3", mCurSelectCate, "0", mCouponType,"0")
+                .couponThemeList(mCurPageNum, 99, "3000", "3", mCurSelectCate, "0", mCouponType,"0")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
@@ -225,7 +225,7 @@ public class GetCouponListFragment extends BaseFragment {
     @SuppressLint("CheckResult")
     private void getCouponsDetail(CouponItemBean item) {
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("eventId", "");
         options.put("limitFlag", 0);
         options.put("couponThemeId", item.getCouponThemeId());

@@ -48,6 +48,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ResultCode;
 import cn.walmart.app.event.PictureEntityEvent;
+import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.group.bean.GroupBannerBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
@@ -191,6 +192,7 @@ public class PersonalInfoFragment extends BaseFragment {
                 break;
             case R.id.logout:
                 AccountHelper.getInstance().emptyLoginData();
+                EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGOUT));
                 Toast.makeText(_mActivity, "已退出登录", Toast.LENGTH_SHORT).show(); pop();break;
         }
     }

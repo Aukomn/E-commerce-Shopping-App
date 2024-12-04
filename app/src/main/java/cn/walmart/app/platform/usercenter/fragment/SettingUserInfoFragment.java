@@ -112,7 +112,7 @@ public class SettingUserInfoFragment extends BaseFragment implements View.OnClic
     @SuppressLint("CheckResult")
     private void getUserInfo() {
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getUserInfo(options)

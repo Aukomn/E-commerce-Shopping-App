@@ -211,7 +211,8 @@ public interface Constant {
         String PAY_ORDER_TYPE = "4";
         String PLATFORM_ID = "0";
         String NEED_ORDER = "0";
-        String COMPANY_ID = "2100001";
+        String COMPANY_ID = "3000";
     }
-
+  String POSITION="POSITION";
+    int POSTDELAYED=1500;
 }

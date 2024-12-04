@@ -108,7 +108,7 @@ public class MyCouponHistoryListFragment extends BaseFragment {
         options.put("platformId", 3);
         options.put("myCouponType", myCouponType);
         options.put("couponStatus", couponStatus);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .couponNew(options)

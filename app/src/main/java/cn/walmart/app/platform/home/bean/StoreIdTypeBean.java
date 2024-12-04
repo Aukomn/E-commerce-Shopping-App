@@ -1,7 +1,7 @@
 package cn.walmart.app.platform.home.bean;
 
 public class StoreIdTypeBean {
-    /** 配送方式:1极速达、2半日达、3全城配、4全球购 */
+    /** 配送方式:1极速达、2准时达、3全城配、4全球购 */
     private int deliveryType;
     /** 门店 */
     private long storeId;

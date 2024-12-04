@@ -7,32 +7,33 @@
     android:layout_marginRight="@dimen/dp_8">
 
     <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
+        android:layout_width="96dp"
+        android:layout_height="80dp"
         android:background="@drawable/bg_new_user_single_coupon_fix_item_money"
+        android:layout_marginTop="@dimen/dp_3"
+        android:layout_marginStart="@dimen/dp_3"
+        android:layout_marginBottom="@dimen/dp_3"
         android:gravity="center"
         android:orientation="horizontal"
-        android:paddingTop="30dp"
-        android:paddingBottom="30dp">
+        >
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
             android:text="¥"
+            android:visibility="gone"
             android:textColor="@color/coupon_red"
             android:textSize="@dimen/sp_20"
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tv_coupons_amount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="bottom"
-            android:layout_marginLeft="@dimen/dp_3"
             android:text="25"
             android:textColor="@color/coupon_red"
-            android:textSize="40sp"
+            android:textSize="24sp"
             android:textStyle="bold" />
 
 
@@ -45,15 +46,17 @@
         android:layout_weight="9.5">
 
         <TextView
+            android:id="@+id/tv_coupon_tag"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="right"
-            android:text="优惠券标签"
-            android:textSize="@dimen/sp_10"
-            android:textColor="#ED220B"
-            android:padding="@dimen/dp_3"
+            android:maxLength="6"
             android:alpha="1"
-            android:background="@drawable/bg_new_user_single_coupon_item_notice"/>
+            android:background="@drawable/bg_new_user_single_coupon_item_notice"
+            android:padding="@dimen/dp_3"
+            android:text="优惠券标签"
+            android:textColor="#ED220B"
+            android:textSize="@dimen/sp_10" />
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -68,20 +71,29 @@
                 android:orientation="vertical"
                 android:layout_weight="8">
                     <TextView
+                        android:id="@+id/tv_coupon_limit"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:singleLine="true"
+                        android:maxLength="10"
+                        android:ellipsize="end"
                         android:text="满99元可用"
                         android:textColor="#111314"
                         android:textStyle="bold"
                         android:textSize="@dimen/sp_14"/>
                     <TextView
+                        android:id="@+id/tv_sub_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:maxLength="12"
+                        android:singleLine="true"
+                        android:ellipsize="end"
                         android:text="自定义副文案自定义副文案"
                         android:textColor="#888E91"
                         android:textStyle="normal"
                         android:textSize="@dimen/sp_11"/>
                     <TextView
+                        android:id="@+id/tv_start_end_date"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="2024.03.11-2024.25.20"
@@ -90,9 +102,9 @@
                         android:layout_marginTop="8dp"
                         android:textSize="@dimen/sp_11"/>
 
-
             </LinearLayout>
             <TextView
+                android:id="@+id/tv_coupon_receive"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="立即领取"

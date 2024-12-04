@@ -473,7 +473,7 @@ public class MainFragment extends BaseFragment {
     @SuppressLint("CheckResult")
     private void verifyToken() {
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getUserInfo(options)

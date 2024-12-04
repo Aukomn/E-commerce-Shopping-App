@@ -599,7 +599,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
         hasPromotionTags = false;
         Map<String, Object> options = new HashMap<>();
         options.put("storeId", mShopId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .queryStorePromotionTags(options)
@@ -1051,7 +1051,7 @@ public class ArrivalShopCmsFragment extends HomeShopBaseFragment implements Loca
         Map<String, Object> options = new HashMap<>();
         options.put("areaCode", ShareInfo.getInstance().getAreaCode());
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         String sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
         options.put("sessionId", sessionId);
         RetrofitClient.getInstance().getNewApiService()

@@ -881,7 +881,7 @@ public class GroupHomeNewFragment extends BaseFragment {
         if (loading) {
             DialogUtil.showYJGLoadingDialog(getContext());
         }
-        //pageCode=LS_TEAM_ACTIVITIES_PAGE&adCode=carousel&platform=5&companyId=2100001
+        //pageCode=LS_TEAM_ACTIVITIES_PAGE&adCode=carousel&platform=5&companyId=3000
         RetrofitClient.getInstance().getNewApiService()
                 .getGroupBannerList("LS_TEAM_ACTIVITIES_PAGE", "carousel,testAd", "5")
                 .compose(HttpSchedulers.applySchedulers())
@@ -1061,7 +1061,7 @@ public class GroupHomeNewFragment extends BaseFragment {
      * "path": "pages/lsTuan/pages/index/index?shareCode=",
      * "imageUrl": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/ad-whale-web/1627029324363_90.1577828342491_6ea32872-74b4-42d2-9906-c2fcfec56725.png",
      * "groupListImageUrl": "https://public-2020.ks3-cn-shanghai.ksyun.com/stg/ad-whale-web/1627029324363_90.1577828342491_6ea32872-74b4-42d2-9906-c2fcfec56725.png",
-     * "companyId": 2100001
+     * "companyId": 3000
      * }
      */
     @SuppressLint("CheckResult")

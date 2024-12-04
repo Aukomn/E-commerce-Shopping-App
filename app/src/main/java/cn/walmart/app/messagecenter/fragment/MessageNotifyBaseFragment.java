@@ -169,7 +169,7 @@ public abstract class MessageNotifyBaseFragment extends BaseFragment implements 
 
     /**
      * 获取消息列表
-     * isUpdate=true&pageNo=1&pageSize=10&modeType=1&categoryParent=0&companyId=2100001&guid=t1628610305059
+     * isUpdate=true&pageNo=1&pageSize=10&modeType=1&categoryParent=0&companyId=3000&guid=t1628610305059
      */
     @SuppressLint("CheckResult")
     private void getNotifyList() {

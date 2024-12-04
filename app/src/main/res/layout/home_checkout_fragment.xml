@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/gray_f8"
+    android:background="#F3F5F6"
     android:windowSoftInputMode="stateVisible|stateHidden">
 
     <include layout="@layout/include_sure_checkout_header"/>
@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="8dp"
                 android:layout_marginRight="8dp"
-                android:background="@drawable/shape_r5_white_fff_null"
+                android:background="@mipmap/checkout_address_bg"
                 android:orientation="vertical">
 
                 <include layout="@layout/home_checkout_title" />
@@ -76,7 +76,7 @@
                 android:layout_marginLeft="8dp"
                 android:layout_marginRight="8dp"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/shape_r5_white_fff_null"
+                android:background="@drawable/bg_ffffff_r12"
                 android:orientation="vertical">
 
                 <TextView

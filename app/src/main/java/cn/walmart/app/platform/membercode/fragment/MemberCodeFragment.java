@@ -545,7 +545,7 @@ public class MemberCodeFragment extends BaseFragment {
         Map<String, String> options = new HashMap<>();
         final String mobile = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
         options.put("idKeyWord", mobile);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("idType", "2");
         if (StringUtil.isEmpty(mobile)) {
             ToastUtil.alert(getContext(), "未获取到缓存手机号");

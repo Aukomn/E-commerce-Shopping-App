@@ -809,7 +809,7 @@ public class PlatformCheckoutFragment extends CheckoutBaseFragment {
         Map<String, Object> options = new HashMap<>();
         options.put("pickupAddressId", item + "");
         options.put("id", id);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance().getNewApiService()
                 .savePickUpInfo(options)
                 .subscribeOn(Schedulers.io())

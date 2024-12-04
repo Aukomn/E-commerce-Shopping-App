@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/shape_r5_white_fff_null"
+    android:background="@drawable/bg_ffffff_r12"
     android:orientation="vertical">
 
     <RelativeLayout
@@ -72,7 +72,7 @@
         android:id="@+id/rv_order_goods_list"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/color_f7f7f7"
+        android:background="@color/white"
         android:overScrollMode="never"
         android:scrollbars="none"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"

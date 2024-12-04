@@ -107,6 +107,7 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.messagecenter.activity.CustomerServiceActivity;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesListFragment;
+import cn.walmart.app.order.aftersales.fragment.NewAfterSalesFragment;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.platform.about.dialog.ServiceDialog;
 import cn.walmart.app.platform.about.fragment.AboutFragment;
@@ -312,8 +313,11 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 break;
             case R.id.ly_refund_after_sales:
                 // 退款/售后
+//                AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+//                    ((SupportFragment) getParentFragment()).start(new AfterSalesListFragment());
+//                });
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-                    ((SupportFragment) getParentFragment()).start(new AfterSalesListFragment());
+                    ((SupportFragment) getParentFragment()).start(new NewAfterSalesFragment());
                 });
                 break;
             case R.id.coupon_ly:
@@ -376,6 +380,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
+        Log.v("---》UserCenterFragment","onSupportVisible");
         mFragment = this;
         if (!AccountHelper.getInstance().isLogin()) {
             ImmersionBar.with(this).titleBar(R.id.top_layout).init();
@@ -675,7 +680,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     @SuppressLint("CheckResult")
     public void getUserInfo() {
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getUserInfo(options)
@@ -693,7 +698,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 
                     Map<String, String> options2 = new HashMap<>();
                     options2.put("idKeyWord", account.getData().getUserInfo().getMobile());
-                    options2.put("companyId", "2100001");
+                    options2.put("companyId", "3000");
                     options2.put("idType", "2");
 
                     return RetrofitClient.getInstance().getNewApiService()
@@ -2030,7 +2035,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
              listObj.setInStoreFlag(!"null".equals(entityParam.quantityInCart)
                     && null != entityParam.quantityInCart
                     ?entityParam.quantityInCart:0);
-                     //2:半日达
+                     //2:准时达
                listObj.setDeliveryType(!"null".equals(entityParam.quantityInCart)
                     && null != entityParam.quantityInCart
                     ?entityParam.quantityInCart:0);

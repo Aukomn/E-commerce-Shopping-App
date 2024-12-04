@@ -194,7 +194,7 @@ public class NewHomeShopDetailChildShopFragment extends HomeShopBaseFragment {
         showLoading();
         Map<String, Object> options = new HashMap<>();
         options.put("storeId", mShopId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .queryStorePromotionGroup(options)
@@ -367,7 +367,7 @@ public class NewHomeShopDetailChildShopFragment extends HomeShopBaseFragment {
         options.put("parentId", id);
         options.put("platformId", "3");
         options.put("treeHigh", "1");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .get2CategoryWithNologin(options)
@@ -413,7 +413,7 @@ public class NewHomeShopDetailChildShopFragment extends HomeShopBaseFragment {
         options.put("parentId", id);
         options.put("platformId", "3");
         options.put("treeHigh", "1");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .get2CategoryWithNologin(options)
@@ -537,7 +537,7 @@ public class NewHomeShopDetailChildShopFragment extends HomeShopBaseFragment {
         }
         Map<String, Object> map = new HashMap<>();
         map.put("storeId", mShopId);
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("coverProvinceIds", "");
         map.put("priceRange", "");
         map.put("pageNo", dataBean.getmCurPage());
@@ -588,7 +588,7 @@ public class NewHomeShopDetailChildShopFragment extends HomeShopBaseFragment {
     private void getSearchList(ChildCategoryBean.DataBean dataBean) {
         Map<String, Object> map = new HashMap<>();
         map.put("storeId", mShopId);
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("coverProvinceIds", "");
         map.put("areaCode", ShareInfo.getInstance().getAreaCode());
         map.put("priceRange", "");
@@ -1069,7 +1069,7 @@ public class NewHomeShopDetailChildShopFragment extends HomeShopBaseFragment {
         options.put("parentId", id);
         options.put("platformId", "3");
         options.put("treeHigh", "1");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .get2CategoryWithNologin(options)

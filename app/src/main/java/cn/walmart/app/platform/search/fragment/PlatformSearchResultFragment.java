@@ -254,7 +254,7 @@ public class PlatformSearchResultFragment extends BaseFragment {
 //    private void getSearchGoodsByKeyword(String keyword){
 //        RetrofitClient.getInstance()
 //                .getNewApiService()
-//                .getSearchList("2100001","10","1","20","3","310101","",keyword)
+//                .getSearchList("3000","10","1","20","3","310101","",keyword)
 //                .map(new ResultCodeTransformFunction<>())
 //                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
 //                .subscribeOn(Schedulers.io())

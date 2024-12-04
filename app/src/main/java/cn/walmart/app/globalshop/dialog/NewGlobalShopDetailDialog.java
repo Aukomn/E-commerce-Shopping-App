@@ -251,7 +251,7 @@ public class NewGlobalShopDetailDialog extends BaseDialog {
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .queryShopFavorite(mStoreId, "3", "3", "2100001", "")
+                .queryShopFavorite(mStoreId, "3", "3", "3000", "")
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -311,7 +311,7 @@ public class NewGlobalShopDetailDialog extends BaseDialog {
             }
             RetrofitClient.getInstance()
                     .getNewApiService()
-                    .addShopFavorite(mStoreId, "3", "3", "2100001")
+                    .addShopFavorite(mStoreId, "3", "3", "3000")
                     .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
@@ -327,7 +327,7 @@ public class NewGlobalShopDetailDialog extends BaseDialog {
             }
             RetrofitClient.getInstance()
                     .getNewApiService()
-                    .deleteShopFavorite(mStoreId, "3", "3", "2100001")
+                    .deleteShopFavorite(mStoreId, "3", "3", "3000")
                     .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())

@@ -340,7 +340,7 @@ public class SearchClassificationFragment extends BaseFragment implements OnRefr
     @SuppressLint("CheckResult")
     private void getSearchList() {
         Map<String, Object> map = new HashMap<>();
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("areaCode", ShareInfo.getInstance().getAreaCode());
         map.put("pageSize", 20);
         map.put("platformId", 3);

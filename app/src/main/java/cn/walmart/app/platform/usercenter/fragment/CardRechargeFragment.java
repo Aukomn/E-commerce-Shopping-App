@@ -832,7 +832,7 @@ public class CardRechargeFragment extends BaseFragment implements View.OnClickLi
 
         Map<String, String> options = new HashMap<>();
         options.put("idKeyWord", mobile);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("idType", "2");
 
         RetrofitClient.getInstance()

@@ -392,7 +392,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             Map<String, Object> options = new HashMap<>();
             options.put("areaCode", ShareInfo.getInstance().getAreaCode());
             options.put("platformId", "3");
-            options.put("companyId", "2100001");
+            options.put("companyId", "3000");
             String sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
             options.put("sessionId", sessionId);
             RetrofitClient.getInstance().getNewApiService().getCartCount(options).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(o -> {
@@ -598,7 +598,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     private void getList() {
         showLoading();
         Map<String, Object> map = new HashMap<>();
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("sortType", sortType);
         map.put("pageNo", page);
         map.put("pageSize", 20);
@@ -706,7 +706,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             itemIds.add("" + product.getMpId());
         }
         itemIdsString = TextUtils.join(",", itemIds);
-        RetrofitClient.getInstance().getNewApiService().getPriceStockList2(itemIdsString, "2100001", SysGlobal.getAreaCode()).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
+        RetrofitClient.getInstance().getNewApiService().getPriceStockList2(itemIdsString, "3000", SysGlobal.getAreaCode()).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(result -> {
 
             for (GoodsSearchBean.ProductList product : itemList) {
                 long mpId = product.getMpId();
@@ -797,8 +797,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         codeList.add(codes);
         options.put("hermesId", promotionId);
         options.put("codes", codeList);
-        options.put("companyId", "2100001");
-//        {"hermesId":"2107060000007359","codes":["tpnhsgdlyq","2106200000003682","dkhfsr","2106200000003820","2021061503"],"companyId":2100001}
+        options.put("companyId", "3000");
+//        {"hermesId":"2107060000007359","codes":["tpnhsgdlyq","2106200000003682","dkhfsr","2106200000003820","2021061503"],"companyId":3000}
 
         RetrofitClient.getInstance().getNewApiService().getShareMoney(options).map(new ResultCodeTransformFunction<>()).compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(action -> {
             if (action != null && !action.isEmpty()) {
@@ -835,7 +835,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         Map<String, Object> options = new HashMap<>();
 
         options.put("mpIds", itemIds);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng != null) {
             options.put("customerLongitude", latLng.longitude);
@@ -969,7 +969,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         options.put("areaCode", "130302");
         options.put("v", "1.2");
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("receiverId", "");
         LatLng latLng = ShareInfo.getInstance().getLatLng();// 当前位置
         if (latLng != null) {

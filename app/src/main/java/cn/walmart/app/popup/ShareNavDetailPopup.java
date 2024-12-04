@@ -359,7 +359,7 @@ public class ShareNavDetailPopup extends BasePopupWindow {
 
         options.put("type", "52");
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("guid", userId);
         options.put("bizValue", promotionId);
         if (!TextUtils.isEmpty(getCaptainId())) {

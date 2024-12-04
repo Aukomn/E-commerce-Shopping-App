@@ -108,7 +108,7 @@ public class GoodsDetailBean implements MultiItemEntity {
     public String shipToAddress;//送至
     public int safeguard;//保障条款  0：不支持7天无理由退货；1：支持7天无理由退货
     public String warm; ////温区(1:常温，2:活鲜，3:冷鲜，4:冰鲜，5:冷藏，6:冷冻)
-    public String deliveryTypes;//配送类型 1:极速达 2:半日达 3:次日达 4:全球购  (用英文逗号隔开)
+    public String deliveryTypes;//配送类型 1:极速达 2:准时达 3:次日达 4:全球购  (用英文逗号隔开)
 
     public String getSafeguard() {
         if (safeguard == 0) {

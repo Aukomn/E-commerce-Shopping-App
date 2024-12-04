@@ -259,16 +259,29 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dp_4"
                 android:orientation="horizontal">
+
                 <ImageView
                     android:id="@+id/iv_send_type"
                     android:visibility="gone"
                     android:layout_width="41dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginRight="@dimen/dp_8"
                      />
 
                 <TextView
+                    android:id="@+id/tv_coupone_pre_tag"
+                    android:layout_width="15dp"
+                    android:layout_height="16dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_coupon_pre_tag"
+                    android:text="券"
+                    android:visibility="gone"
+                    android:textSize = "11sp"
+                    android:textColor="#ffffffff"
+                    />
+
+                <TextView
                     android:id="@+id/tv_discout_info"
-                    android:layout_marginLeft="@dimen/dp_8"
                     android:tooltipText="满29元减5元"
                     android:textColor="#ffed220b"
                     android:visibility="gone"

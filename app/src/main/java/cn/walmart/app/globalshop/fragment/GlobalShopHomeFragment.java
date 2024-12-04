@@ -298,7 +298,7 @@ public class GlobalShopHomeFragment extends BaseFragment {
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .queryShopFavorite(mStoreId, "3", "3", "2100001", "")
+                .queryShopFavorite(mStoreId, "3", "3", "3000", "")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -355,7 +355,7 @@ public class GlobalShopHomeFragment extends BaseFragment {
             }
             RetrofitClient.getInstance()
                     .getNewApiService()
-                    .addShopFavorite(mStoreId, "3", "3", "2100001")
+                    .addShopFavorite(mStoreId, "3", "3", "3000")
                     .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
@@ -371,7 +371,7 @@ public class GlobalShopHomeFragment extends BaseFragment {
             }
             RetrofitClient.getInstance()
                     .getNewApiService()
-                    .deleteShopFavorite(mStoreId, "3", "3", "2100001")
+                    .deleteShopFavorite(mStoreId, "3", "3", "3000")
                     .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())

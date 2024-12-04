@@ -644,7 +644,8 @@ public class AddressEditFragment extends BaseFragment {
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(result -> {
                         hideLoading();
-                        popResult(mAddressInfo);
+//                        popResult(mAddressInfo);
+                        setAddressLocation(mAddressInfo);
                     }, throwable -> {
                         hideLoading();
                         Timber.e(throwable, throwable.getMessage());
@@ -799,7 +800,7 @@ public class AddressEditFragment extends BaseFragment {
 //    public void checkIsIntersection(AddressInfo info) {
 //        Map<String, Object> options = new HashMap<>();
 //        options.put("storeId", shopId);
-//        options.put("companyId", "2100001");
+//        options.put("companyId", "3000");
 //        options.put("paltformId", "4");
 //        if (info != null) {
 //            options.put("longitude", info.longitude);

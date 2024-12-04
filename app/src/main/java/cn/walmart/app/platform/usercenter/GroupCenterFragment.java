@@ -159,7 +159,7 @@ public class GroupCenterFragment extends BaseFragment {
     private void getCaptainResult(int type) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getCaptainResult(type, "2100001")
+                .getCaptainResult(type, "3000")
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
