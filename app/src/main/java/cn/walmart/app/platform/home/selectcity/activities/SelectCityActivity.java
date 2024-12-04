@@ -29,6 +29,7 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
@@ -491,8 +492,11 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
     public void homePageLocation() {
         DialogUtil.showYJGLoadingDialog(this);
         LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener());
-        LocationManager.getInstance().fetchAddress(() -> {
-            return null;
+        LocationManager.getInstance().startLocation(false, new LocationManager.LocationPermissionHandler() {
+            @Override
+            public Fragment getFragment() {
+                return null;
+            }
         });
     }
 
