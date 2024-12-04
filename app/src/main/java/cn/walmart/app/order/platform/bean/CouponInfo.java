@@ -12,7 +12,7 @@ public class CouponInfo {
     private List<CouponItem> listObj;
     private int total;
 
-    class CouponItem{
+   public static class CouponItem{
         private int id;
 
         private String title;
@@ -39,13 +39,247 @@ public class CouponInfo {
         private String customTitle;  //自定义标签
         private String customSubTitle;  //自定义副标题 必须
         private Object ext;
+        private int couponStatus;  //  1-待领取 2-去使用
+
+       public int getCouponStatus() {
+           return couponStatus;
+       }
+
+       public void setCouponStatus(int couponStatus) {
+           this.couponStatus = couponStatus;
+       }
+
+       public int getId() {
+            return id;
+        }
+
+        public void setId(int id) {
+            this.id = id;
+        }
+
+        public String getTitle() {
+            return title;
+        }
+
+        public void setTitle(String title) {
+            this.title = title;
+        }
+
+        public String getStartTime() {
+            return startTime;
+        }
+
+        public void setStartTime(String startTime) {
+            this.startTime = startTime;
+        }
+
+        public String getEndTime() {
+            return endTime;
+        }
+
+        public void setEndTime(String endTime) {
+            this.endTime = endTime;
+        }
+
+        public int getStatus() {
+            return status;
+        }
+
+        public void setStatus(int status) {
+            this.status = status;
+        }
+
+        public int getType() {
+            return type;
+        }
+
+        public void setType(int type) {
+            this.type = type;
+        }
+
+        public int getSubType() {
+            return subType;
+        }
+
+        public void setSubType(int subType) {
+            this.subType = subType;
+        }
+
+        public String getDescZh() {
+            return descZh;
+        }
+
+        public void setDescZh(String descZh) {
+            this.descZh = descZh;
+        }
+
+        public String getDescEn() {
+            return descEn;
+        }
+
+        public void setDescEn(String descEn) {
+            this.descEn = descEn;
+        }
+
+        public String getRemark() {
+            return remark;
+        }
+
+        public void setRemark(String remark) {
+            this.remark = remark;
+        }
+
+        public int getReceiveType() {
+            return receiveType;
+        }
+
+        public void setReceiveType(int receiveType) {
+            this.receiveType = receiveType;
+        }
+
+        public String getFaceValue() {
+            return faceValue;
+        }
+
+        public void setFaceValue(String faceValue) {
+            this.faceValue = faceValue;
+        }
+
+        public int getUseLimit() {
+            return useLimit;
+        }
+
+        public void setUseLimit(int useLimit) {
+            this.useLimit = useLimit;
+        }
+
+        public int getSpentPoints() {
+            return spentPoints;
+        }
+
+        public void setSpentPoints(int spentPoints) {
+            this.spentPoints = spentPoints;
+        }
+
+        public int getSortValue() {
+            return sortValue;
+        }
+
+        public void setSortValue(int sortValue) {
+            this.sortValue = sortValue;
+        }
+
+        public int getCouponType() {
+            return couponType;
+        }
+
+        public void setCouponType(int couponType) {
+            this.couponType = couponType;
+        }
+
+        public List<CouponConfig> getConfigs() {
+            return configs;
+        }
+
+        public void setConfigs(List<CouponConfig> configs) {
+            this.configs = configs;
+        }
+
+        public String getCustomTitle() {
+            return customTitle;
+        }
+
+        public void setCustomTitle(String customTitle) {
+            this.customTitle = customTitle;
+        }
+
+        public String getCustomSubTitle() {
+            return customSubTitle;
+        }
+
+        public void setCustomSubTitle(String customSubTitle) {
+            this.customSubTitle = customSubTitle;
+        }
+
+        public Object getExt() {
+            return ext;
+        }
+
+        public void setExt(Object ext) {
+            this.ext = ext;
+        }
 
         class CouponConfig{
             private int refType;
             private int refId;
             private int type;
             private String value;
+
+            public int getRefType() {
+                return refType;
+            }
+
+            public void setRefType(int refType) {
+                this.refType = refType;
+            }
+
+            public int getRefId() {
+                return refId;
+            }
+
+            public void setRefId(int refId) {
+                this.refId = refId;
+            }
+
+            public int getType() {
+                return type;
+            }
+
+            public void setType(int type) {
+                this.type = type;
+            }
+
+            public String getValue() {
+                return value;
+            }
+
+            public void setValue(String value) {
+                this.value = value;
+            }
         }
     }
+
+    public int getTotalPage() {
+        return totalPage;
+    }
+
+    public void setTotalPage(int totalPage) {
+        this.totalPage = totalPage;
+    }
+
+    public int getPageNow() {
+        return pageNow;
+    }
+
+    public void setPageNow(int pageNow) {
+        this.pageNow = pageNow;
+    }
+
+    public List<CouponItem> getListObj() {
+        return listObj;
+    }
+
+    public void setListObj(List<CouponItem> listObj) {
+        this.listObj = listObj;
+    }
+
+    public int getTotal() {
+        return total;
+    }
+
+    public void setTotal(int total) {
+        this.total = total;
+    }
+
 
 }

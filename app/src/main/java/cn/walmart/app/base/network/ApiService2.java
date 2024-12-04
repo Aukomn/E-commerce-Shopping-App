@@ -2855,6 +2855,19 @@ public interface ApiService2 {
             @Query("pricingMethod") String pricingMethod
     );
 
+    @GET("social-web/frontapi/searchresult/mp/pricestock/list")
+    Observable<PriceNewBean> pricestockNew(
+            @Query("ids") String ids,
+            @Query("areaCode") String areaCode,
+            @Query("activityPlatform") String activityPlatform,
+            @Query("priceType") String priceType,
+            @Query("stockType") String stockType,
+            @Query("pricingMethod") String pricingMethod,
+            @Query("queryHermesTag") String queryHermesTag,
+            @Query("positioner") String positioner
+
+    );
+
     @GET("/frontier-trade-web/frontapi/cashier/pay/gateway/get")
     Observable<ResultCode<PayGatewayListBean>> getPayGatewayWalmart(
             @Query("isOverseas") String isOverseas,
@@ -3058,8 +3071,16 @@ public interface ApiService2 {
     Observable<BaseReq<String>> bindPushId(@Query("deviceNo") String cid);
 
     //获取首页优惠券列表
-    @POST("/cms-web/frontapi/common/module/coupon/get")
-    Observable<ResultCode<CouponInfo>> getCoupons(@Body Map<String, Object> options);
+    @GET("/cms-web/frontapi/common/module/coupon/get")
+    Observable<ResultCode<CouponInfo>> getHomePageCoupons(@Query("moduleId") String moduleId,
+                                                          @Query("positioner") String positioner,
+                                                          @Query("currentPage") int currentPage,
+                                                          @Query("itemsPerPage") int itemsPerPage,
+                                                          @Query("preview") int preview);
+
+    //领取优惠券
+    @POST("/hermes-web/frontapi/common/user/coupon/receive")
+    Observable<ResultCode> receiveCouponById(@Body Map<String, Object> options);
 
        //门店详情
     @GET("/ouser-web/frontapi/store/home/info/get")

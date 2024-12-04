@@ -1,6 +1,7 @@
 package cn.walmart.app.platform.home.provider;
 
 
+import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -14,11 +15,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
+import com.sobot.chat.utils.TimeUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.order.platform.bean.CouponInfo;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.CmsCouponBean;
 import cn.walmart.app.platform.home.bean.CouponColorBean;
@@ -27,18 +31,23 @@ import cn.walmart.app.platform.home.bean.ImmediatelyColorBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
+import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
+import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.TimeUtils;
 import cn.walmart.app.utils.WidgetsSkipHelper;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
+import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 
@@ -49,6 +58,8 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
     CouponColorBean couponColor;
     //立即领取颜色,背景
     ImmediatelyColorBean immediatelyColor;
+    private int rowCouponNum; //  每行优惠券个数
+    private String TAG = this.getClass().getSimpleName();
 
     public CouponProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
@@ -98,7 +109,164 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             e.printStackTrace();
         }*/
 
-        getCoupons(couponColor, immediatelyColor, templateVariableBean.getDisplayType(), module.getId(), helper);
+//        getCoupons(couponColor, immediatelyColor, templateVariableBean.getDisplayType(), module.getId(), helper);
+
+        helper.setText(R.id.tv_section_name, templateVariableBean.getCustomName())
+                .setOnClickListener(R.id.tv_section_more, v -> {
+//                    WidgetsSkipHelper widgetsSkipHelper = new WidgetsSkipHelper(mFragment);
+//                    widgetsSkipHelper.skipFragment(templateVariableBean.getLink());
+                });
+        if(module.getTemplateVariable() != null){
+            rowCouponNum = module.getTemplateVariable().getRowCouponNum();
+        }
+//        rowCouponNum = 2;
+        List<CouponInfo.CouponItem> listObj = new ArrayList<>();
+        for (int i = 0; i < 2; i++) {
+            CouponInfo.CouponItem couponItem = new CouponInfo.CouponItem();
+            couponItem.setTitle("法拉利500优惠券");
+            couponItem.setId(24112500);
+            couponItem.setFaceValue("88");
+            couponItem.setDescZh("新人优惠券哦");
+            couponItem.setUseLimit(109);
+            couponItem.setStartTime("2023.09.11");
+            couponItem.setEndTime("2023.11.11");
+            couponItem.setCouponStatus(1+i);
+            couponItem.setCustomTitle("超大优惠券");
+            listObj.add(couponItem);
+        }
+//        setCouponAdapter(listObj,helper);
+        getCouponInfoById(String.valueOf(module.getId()),helper);
+    }
+
+    @SuppressLint("CheckResult")
+    public void getCouponInfoById(String moduleId,BaseViewHolderExt helper) {
+//        Map<String, Object> options = new HashMap<>();
+//        options.put("moduleId", moduleId); // 栏目id
+//        // NEW-定位结果，店铺-配送方式-距离，逗号隔开，支持传多个
+//        options.put("positioner", ShareInfo.getInstance().getPositioner());
+//        options.put("currentPage", 1);  // 当前页
+//        options.put("itemsPerPage", 20);  // 页大小，建议值20
+//        options.put("preview", 1);  //是否预览 1-是 0-否
+
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getHomePageCoupons(moduleId,ShareInfo.getInstance().getPositioner(),1,20,1)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    if (result.isSuccessful()) {
+                        if(result.getData() != null){
+                            List<CouponInfo.CouponItem> listObj = result.getData().getListObj();
+                            if(listObj != null && !listObj.isEmpty()){
+                                setCouponAdapter(listObj,helper);
+                            }else {
+                                LogUtils.d(TAG,"CouponInfo listObj is null");
+                                helper.setGone(R.id.ly_item,false);
+                            }
+                        }else {
+                            LogUtils.d(TAG,"CouponInfo is null");
+                            helper.setGone(R.id.ly_item,false);
+                        }
+                    } else {
+                        LogUtils.d(TAG,"getCouponInfoById fail "+result.getMsg());
+                        helper.setGone(R.id.ly_item,false);
+                    }
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                    helper.setGone(R.id.ly_item,false);
+                });
+    }
+
+    private void setCouponAdapter(List<CouponInfo.CouponItem> listObj,BaseViewHolderExt helper){
+        RecyclerView recyclerView = helper.getView(R.id.rv_recommendation_coupon);
+        final BaseQuickAdapter twoAdapter = new BaseQuickAdapter<CouponInfo.CouponItem, BaseViewHolderExt>(
+                R.layout.fragment_new_user_more_coupon_item,listObj.subList(0,2)){
+
+            @Override
+            protected void convert(@NonNull BaseViewHolderExt baseViewHolderExt, CouponInfo.CouponItem listObj) {
+                if (listObj.getCouponStatus() == 1) {  //  未领取
+                    baseViewHolderExt.setText(R.id.tv_coupon_receive, "立即领取");
+                } else if (listObj.getCouponStatus() == 2) {
+                    baseViewHolderExt.setText(R.id.tv_coupon_receive, "去使用");
+                }
+
+                baseViewHolderExt.setText(R.id.tv_coupons_amount, getFormatAmount(listObj.getFaceValue() ))
+                        .setText(R.id.tv_coupon_limit, listObj.getTitle())
+                        .setText(R.id.tv_sub_title,listObj.getDescZh())
+                        .setGone(R.id.tv_sub_title,!StringUtil.isEmpty(listObj.getDescZh()))
+                        .setText(R.id.tv_coupon_tag,listObj.getCustomTitle())
+                        .setGone(R.id.tv_coupon_tag,!StringUtil.isEmpty(listObj.getCustomTitle()))
+                        .setOnClickListener(R.id.tv_coupon_receive, v -> {
+                            if(listObj.getCouponStatus() == 1){  //  去领取
+                                getCouponIfLogin1(String.valueOf(listObj.getId()));
+                            }else if(listObj.getCouponStatus() == 2) {  //  去使用
+                                toCouponGoods(listObj.getId()+"",listObj.getType()+"",
+                                        listObj.getTitle(),listObj.getDescZh());
+                            }
+                        });
+            }
+        };
+        final BaseQuickAdapter oneAdapter = new BaseQuickAdapter<CouponInfo.CouponItem, BaseViewHolderExt>(
+                R.layout.fragment_new_user_single_coupon_item,listObj.subList(0,1)){
+
+            @Override
+            protected void convert(@NonNull BaseViewHolderExt baseViewHolderExt, CouponInfo.CouponItem listObj) {
+                if (listObj.getStatus() == 1) {  //  未领取
+                    baseViewHolderExt.setText(R.id.tv_coupon_receive, "立即领取");
+                } else if (listObj.getStatus() == 2) {
+                    baseViewHolderExt.setText(R.id.tv_coupon_receive, "去使用");
+                }
+                baseViewHolderExt.setText(R.id.tv_coupons_amount, getFormatAmount(listObj.getFaceValue()))
+                        .setText(R.id.tv_coupon_limit, listObj.getTitle())
+                        .setText(R.id.tv_sub_title,listObj.getDescZh())
+                        .setGone(R.id.tv_sub_title,!StringUtil.isEmpty(listObj.getDescZh()))
+                        .setText(R.id.tv_coupon_tag,listObj.getCustomTitle())
+                        .setGone(R.id.tv_coupon_tag,!StringUtil.isEmpty(listObj.getCustomTitle()))
+                        .setText(R.id.tv_start_end_date,listObj.getStartTime()+"-"+listObj.getEndTime())
+                        .setOnClickListener(R.id.tv_coupon_receive, v -> {
+                            if(listObj.getStatus() == 1){  //  去领取
+                                getCouponIfLogin1(String.valueOf(listObj.getId()));
+                            }else if(listObj.getStatus() == 2) {  //  去使用
+                                toCouponGoods(listObj.getId()+"",listObj.getType()+"",
+                                        listObj.getTitle(),listObj.getDescZh());
+                            }
+                        });
+            }
+        };
+        if (rowCouponNum == 1) {
+            if (recyclerView.getItemDecorationCount() == 0) {
+                recyclerView.addItemDecoration(new HorizontalDividerItemDecoration.Builder(mContext)
+                        .sizeResId(R.dimen.dp_8)
+                        .colorResId(R.color.color_transparent)
+                        .build());
+            }
+            recyclerView.setLayoutManager(new LinearLayoutManager(mContext, LinearLayoutManager.VERTICAL,
+                    false));
+            recyclerView.setAdapter(oneAdapter);
+        } else {
+            recyclerView.setLayoutManager(new GridLayoutManager(mContext, 2));
+            recyclerView.addItemDecoration(new HorizontalDividerItemDecoration.Builder(mContext)
+                    .sizeResId(R.dimen.dp_7)
+                    .colorResId(R.color.color_transparent)
+                    .build());
+            recyclerView.setAdapter(twoAdapter);
+        }
+    }
+
+    public void getCouponIfLogin1(String couponId){
+        AccountHelper.getInstance().doLoginIfNeed(mFragment, new AccountHelper.OnLoginHandler() {
+            @Override
+            public void next(SupportFragment currentFragment) {
+//                CouponProvider.this.getCoupon(item);
+                CouponProvider.this.getCouponById(couponId);
+            }
+        });
+    }
+
+    private void toCouponGoods(String promotionId, String promotionType, String tagName, String tagDesc){
+//        优惠券凑单
+        mFragment.start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType,
+                tagName, tagDesc));
     }
 
     private void getCoupons(CouponColorBean couponColor, ImmediatelyColorBean immediatelyColor, int displayType, long id, BaseViewHolderExt helper) {
@@ -120,7 +288,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 
     public void setCoupons(CouponColorBean couponColor, ImmediatelyColorBean immediatelyColor, List<CmsCouponBean.ListObj> couponList, int displayType, BaseViewHolderExt helper) {
 
-        RecyclerView recyclerView = helper.getView(R.id.rv_recommendation_goods);
+        RecyclerView recyclerView = helper.getView(R.id.rv_recommendation_coupon);
 
         final BaseQuickAdapter threeAdapter = new BaseQuickAdapter<CmsCouponBean.ListObj, BaseViewHolderExt>(
                 R.layout.provider_widgets_coupon_three, couponList) {
@@ -213,9 +381,34 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
     }
 
     public void getCouponIfLogin(CmsCouponBean.ListObj item){
-        AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
-            getCoupon(item);
+        AccountHelper.getInstance().doLoginIfNeed(mFragment, new AccountHelper.OnLoginHandler() {
+            @Override
+            public void next(SupportFragment currentFragment) {
+//                CouponProvider.this.getCoupon(item);
+                CouponProvider.this.getCoupon(item);
+            }
         });
+    }
+
+    public void getCouponById(String couponId) {
+        Map<String, Object> options = new HashMap<>();
+        options.put("id", couponId);
+        options.put("activityPlatform", 1);
+
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .receiveCouponById(options)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    if (result.isSuccessful()) {
+                        mFragment.showToast("领取成功");
+                    } else {
+                        mFragment.showToast(!StringUtil.isEmpty(result.getMsg())?result.getMsg():"领取失败");
+                    }
+
+                }, throwable -> {
+                });
     }
 
     public void getCoupon(CmsCouponBean.ListObj item) {

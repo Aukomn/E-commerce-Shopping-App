@@ -10,24 +10,18 @@ import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.TextPaint;
 import android.text.style.AbsoluteSizeSpan;
-import android.text.style.ImageSpan;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -45,7 +39,6 @@ import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.MultipleItemRvAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
-import com.kk.taurus.playerbase.assist.InterEvent;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -58,46 +51,34 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.TabSelectEvent;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllKindsTabAdapter;
-import cn.walmart.app.platform.cart.bean.Shopcart;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
-import cn.walmart.app.platform.home.bean.ActiveColorBean;
-import cn.walmart.app.platform.home.bean.DefaultColorBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.platform.home.bean.SubActiveColorBean;
-import cn.walmart.app.platform.home.bean.SubDefaultColorBean;
 import cn.walmart.app.platform.home.bean.TabsBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.TimeUtils;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetsSkipHelper;
 import cn.walmart.app.widget.CenteredImageSpan;
-import cn.walmart.app.widget.drawable.CornerBorderDrawable;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
-import cn.walmart.app.widget.recyclerView.itemdecoration.StaggeredGridSpacingItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
 
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -641,7 +622,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         String goodsId = String.join(",", goodsIdList);
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .pricestock(goodsId, SysGlobal.getAreaCode(), "2", "7", "3", "1")
+                .pricestockNew(goodsId, SysGlobal.getAreaCode(), "1", "7",
+                        "3", "1","1",ShareInfo.getInstance().getPositioner())
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -655,13 +637,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             }
                         }
                     }
-//                    mCatList.clear();
-//                    mCatList.addAll(listObj);
                     setMultiItem(helper, listObj);
                     getGoodsCount(listObj);
-                    //还要调一下距离接口
-                    //getDistanceList(goodsIdList, helper, listObj, total);
-                    //getListMpPurchaseByMpIds(goodsIdList, helper, listObj, total);
 
                 }, throwable -> {
                     setMultiItem(helper, listObj);
@@ -724,6 +701,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         if(mGoodsAdapter == null){
             mGoodsAdapter = new BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt>(
                     R.layout.fragment_new_home_goods_two_columns_item3, listObj) {
+                @SuppressLint("UseCompatLoadingForDrawables")
                 @Override
                 protected void convert(@NonNull BaseViewHolderExt helper, GoodModuleDataBean.ListObj item) {
                     boolean hasGoodsNameTag = false;
@@ -760,29 +738,44 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             ivSendType.setVisibility(View.GONE);
                         }
 
-                        // scipt 角标图片
-                        List<GoodModuleDataBean.ListObj.ScriptBean> scriptBeans = item.getScripts();
-//                        for (int i = 0;i<4;i++) {
-//                            GoodModuleDataBean.ListObj.ScriptBean scriptBean = new GoodModuleDataBean.ListObj.ScriptBean();
-//                            if(i == 0){
-//                                scriptBean.setDisplayType(1);
-//                                scriptBean.setScriptIconUrl("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
-//                            }
-//                            if(i == 1){
-//                                scriptBean.setDisplayType(2);
-//                                scriptBean.setScriptIconUrl("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
-//                            }
-//                            if(i == 2){
-//                                scriptBean.setDisplayType(3);
-//                                scriptBean.setScriptIconUrl("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
-//                            }
-//                            if(i == 3){
-//                                scriptBean.setDisplayType(4);
-//                                scriptBean.setScriptIconUrl("https://aloha-qa.walmartmobile.cn/commonImage/showImageByTemplate/bktdev-mdsezhongtai-8476810026132738049.png");
-//                            }
-//                            scriptBeans.add(scriptBean);
+                        if(item.getPricedData().getCouponTagList() != null && !item.getPricedData().getCouponTagList().isEmpty()){
+                            PriceNewBean.Data.CouponTag couponTAGItem = item.getPricedData().getCouponTagList().get(0);
+                            TextView couponInfo = helper.getView(R.id.tv_discout_info);
+                            TextView couponPreTag = helper.getView(R.id.tv_coupone_pre_tag);
+                            if(couponTAGItem.getType()== 3500 || couponTAGItem.getType()== 4600){//  4600和3500是优惠券
+                                if(couponTAGItem.getIsInterestCard() == 1){  //  省钱卡优惠券
+                                    couponPreTag.setBackgroundResource(R.mipmap.coupon_money_save_card);
+                                    couponPreTag.setText("");
+                                    couponInfo.setBackground(mContext.getResources().getDrawable(R.drawable.bg_interest_couppon_text));
+                                    couponInfo.setTextColor(Color.parseColor("#ff0a3c66"));
+                                }else {
+                                    couponPreTag.setBackground(mContext.getResources().getDrawable(R.drawable.bg_coupon_pre_tag));
+                                    couponInfo.setBackground(mContext.getResources().getDrawable(R.drawable.bg_goods_discout_info));
+                                    couponInfo.setTextColor(Color.parseColor("#ffed220b"));
+                                }
+                                couponPreTag.setVisibility(View.VISIBLE);
+                            } else {  // 其余促销券
+                                couponPreTag.setVisibility(View.GONE);
+                            }
+                            couponInfo.setText(couponTAGItem.getTagDesc());
+                            couponInfo.setVisibility(!StringUtil.isEmpty(couponTAGItem.getTagName())?View.VISIBLE:View.GONE);
+                        }else {
+                            helper.setGone(R.id.tv_discout_info,false);
+                            helper.setGone(R.id.tv_coupone_pre_tag,false);
+                        }
+
+//                        if(item.getPricedData().getOptionTagList() != null && item.getPricedData().getOptionTagList().getItems() !=null
+//                            && !item.getPricedData().getOptionTagList().getItems().isEmpty()){
+//                            PriceNewBean.Data.CouponTAGInfo.CouponTAGItem couponTAGItem = item.getPricedData().getOptionTagList().getItems().get(0);
+//                            TextView couponInfo = helper.getView(R.id.tv_discout_info);
+//                            couponInfo.setText(couponTAGItem.getTagName());
+//                            couponInfo.setVisibility(View.VISIBLE);
+//                        }else {
+//                            helper.setGone(R.id.tv_discout_info, false);
 //                        }
 
+                        // scipt 角标图片
+                        List<GoodModuleDataBean.ListObj.ScriptBean> scriptBeans = item.getScripts();
                         if(scriptBeans != null && !scriptBeans.isEmpty()){
                             for (GoodModuleDataBean.ListObj.ScriptBean beans:scriptBeans) {
                                 ImageView ivLeftTop = helper.getView(R.id.left_top_icon);
