@@ -45,6 +45,7 @@ import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDe
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
+import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 /**
@@ -90,7 +91,8 @@ public class MyCollectionGoodsFragment extends BaseFragment {
             //进入商品详情页
             if (goodsItemAdapter.getItem(i) != null) {
 //                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(goodsItemAdapter.getItem(i).getMpId())));
-                GoodsDetailFragment.startFragment(this, String.valueOf(goodsItemAdapter.getItem(i).getMpId()));
+//                GoodsDetailFragment.startFragment(this, String.valueOf(goodsItemAdapter.getItem(i).getMpId()));
+                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(goodsItemAdapter.getItem(i).getMpId())));
             }
         });
         goodsItemAdapter.setOnLoadMoreListener(new BaseQuickAdapter.RequestLoadMoreListener() {

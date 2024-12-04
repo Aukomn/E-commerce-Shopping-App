@@ -272,17 +272,23 @@ public class CategoryFragment extends BaseFragment {
                 params.firstPage();
                 params.setSecondFrontCateIds(String.valueOf(id));
 
-                List<String> thirdFrontCateIdList = new ArrayList<>();
-                if (secondaryCategoryAdapter.getData() != null && secondaryCategoryAdapter.getData().size() > 0) {
-                    for (SecondaryCategoryEntity item : secondaryCategoryAdapter.getData()) {
-                        if (item.getChildren() != null && item.getChildren().size() > 0) {
-                            for (SecondaryCategoryEntity item1 : item.getChildren()) {
-                                thirdFrontCateIdList.add(item1.getId() + "");
+                if (id == 0) {
+                    List<String> thirdFrontCateIdList = new ArrayList<>();
+                    if (secondaryCategoryAdapter.getData() != null && secondaryCategoryAdapter.getData().size() > 0) {
+                        for (SecondaryCategoryEntity item : secondaryCategoryAdapter.getData()) {
+                            if (item.getChildren() != null && item.getChildren().size() > 0) {
+                                for (SecondaryCategoryEntity item1 : item.getChildren()) {
+                                    thirdFrontCateIdList.add(item1.getId() + "");
+                                }
+                            } else {
+                                if (item.getId() != 0) {
+                                    thirdFrontCateIdList.add(item.getId() + "");
+                                }
                             }
                         }
                     }
+                    params.setThirdFrontCateIdList(thirdFrontCateIdList);
                 }
-                params.setThirdFrontCateIdList(thirdFrontCateIdList);
 
                 getProducts();
                 return;
@@ -328,7 +334,9 @@ public class CategoryFragment extends BaseFragment {
             // 进入商品详情
             long mpId = Objects.requireNonNull(productAdapter.getItem(i)).mpId;
 //            start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
-            GoodsDetailFragment.startFragment(this, String.valueOf(mpId));
+//            GoodsDetailFragment.startFragment(this, String.valueOf(mpId));
+
+            ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
         });
 
         binding.refreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
@@ -624,6 +632,10 @@ public class CategoryFragment extends BaseFragment {
                         if (item.getChildren() != null && item.getChildren().size() > 0) {
                             for (SecondaryCategoryEntity item1 : item.getChildren()) {
                                 thirdFrontCateIdList.add(item1.getId() + "");
+                            }
+                        } else {
+                            if (item.getId() != 0) {
+                                thirdFrontCateIdList.add(item.getId() + "");
                             }
                         }
                     }

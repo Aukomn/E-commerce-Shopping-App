@@ -18,7 +18,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
         super(R.layout.item_onlineaftersaleslistorder);
     }
 
-    //tv_state
+    //tv_state tv_id
     @Override
     protected void convert(@NonNull BaseViewHolder baseViewHolder, AfterOrderBean.DataDTO dataDTO) {
         try {
@@ -27,6 +27,9 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             TextView tv_money = baseViewHolder.getView(R.id.tv_money);
             TextView tv_state = baseViewHolder.getView(R.id.tv_state);
             TextView tv_number = baseViewHolder.getView(R.id.tv_number);
+
+            TextView tv_id = baseViewHolder.getView(R.id.tv_id);
+            tv_id.setText("id="+dataDTO.getId()+"\n,orderCode="+dataDTO.getOrderCode());
             RecyclerView pic_ry = baseViewHolder.getView(R.id.pic_ry);
             tv_number.setText("共"+dataDTO.getReturnProduct().size()+"件");
             tv_money.setText("¥"+dataDTO.getApplyUnionReturnAmount());

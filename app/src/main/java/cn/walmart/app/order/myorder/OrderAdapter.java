@@ -390,9 +390,11 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             }else {
                 holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.GONE);
             }
+
             if(item.operations.canShowInvoice.display){
-                btn_LookFP.setVisibility(View.VISIBLE);
-                holder.getView(R.id.btn_lookInvoice).setVisibility(View.GONE);
+                btn_LookFP.setVisibility(View.GONE);
+                holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+                holder.getView(R.id.btn_lookInvoice).setVisibility(View.VISIBLE);
             }else {
                 btn_LookFP.setVisibility(View.GONE);
             }

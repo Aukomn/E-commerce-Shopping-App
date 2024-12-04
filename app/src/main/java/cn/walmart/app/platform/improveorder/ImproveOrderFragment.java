@@ -39,7 +39,6 @@ import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.helper.IGoodsCallback;
 import cn.walmart.app.platform.search.widget.FilterView;
 import cn.walmart.app.utils.LogUtils;
-import cn.walmart.app.utils.ToastUtil;
 
 public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {
 

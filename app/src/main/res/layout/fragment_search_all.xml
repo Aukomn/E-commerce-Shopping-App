@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_F3F5F6"
+    android:background="#FFFFFFFF"
     android:orientation="vertical">
 
     <LinearLayout
@@ -73,8 +73,13 @@
     </LinearLayout>
 
     <include
-        android:id="@+id/overall_choice_screen"
+        android:id="@+id/overall_choice_title_search"
         layout="@layout/choice_screen" />
+
+    <include
+        android:id="@+id/overall_choice_title_guess_like"
+        layout="@layout/search_item_guess_like"
+        android:visibility="gone" />
 
     <FrameLayout
         android:layout_width="match_parent"
