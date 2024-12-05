@@ -371,9 +371,12 @@ public class OrderListFragment extends BaseFragment {
                         }else {
                             ShowDialogShopNull();
                         }
+                    }else {
+                        ShowDialogShopNull();
                     }
                 }, throwable -> {
                     hideLoading();
+                    ShowDialogShopNull();
                     Log.e("=====resultgetMessage==","=="+throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });

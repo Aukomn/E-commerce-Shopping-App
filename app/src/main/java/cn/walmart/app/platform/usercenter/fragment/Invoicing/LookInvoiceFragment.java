@@ -96,11 +96,15 @@ public class LookInvoiceFragment extends BaseFragment {
 
     private void initView() {
     }
-    @OnClick({R.id.iv_goback})
+    @OnClick({R.id.iv_goback,R.id.commit_btn})
     public void OnEvenView(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
                 pop();
+                break;
+            case R.id.commit_btn:
+                start(LookInvoicingFragment.newInstance(imageUrl+"", ""));
+
                 break;
         }
     }
@@ -128,8 +132,10 @@ public class LookInvoiceFragment extends BaseFragment {
                 });
 
     }
+    private String imageUrl;
     private void bindDataView(LookInvoiceData result){
         LookInvoiceData.DataDTO dataDTO=result.data;
+        imageUrl=dataDTO.pdfUrl;
         switch (dataDTO.invoiceStatus){//发票状态:0开票中,1成功,2有售后,3红冲,4失败, 5待开票,6红冲成功
             case 0:
                 tv_invoiceStuta.setText("开票中");

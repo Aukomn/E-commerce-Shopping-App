@@ -217,6 +217,7 @@ import cn.walmart.app.platform.usercenter.bean.CollectShopInfoBean;
 import cn.walmart.app.platform.usercenter.bean.CollectionGoodBean;
 import cn.walmart.app.platform.usercenter.bean.CollectionNumBean;
 import cn.walmart.app.platform.usercenter.bean.CollectionShopBean;
+import cn.walmart.app.platform.usercenter.bean.CommentNewAddBean;
 import cn.walmart.app.platform.usercenter.bean.CommissionNewBean;
 import cn.walmart.app.platform.usercenter.bean.CommissionSecBean;
 import cn.walmart.app.platform.usercenter.bean.CompanyListBean;
@@ -2581,7 +2582,7 @@ public interface ApiService2 {
 
     //商品标签
     @POST("social-web/frontapi/mycommentpublish/comment/add")
-    Observable<ResultCode> getcommentadd(@Body Map<String, Object> options);
+    Observable<ResultCode> getcommentadd(@Body CommentNewAddBean options);
 
     //获取物流和店铺标签-字典
     @POST("social-web/public/config/listMultiCode")
