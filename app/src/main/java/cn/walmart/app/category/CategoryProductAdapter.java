@@ -5,7 +5,6 @@ import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.IdRes;
@@ -66,8 +65,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             // 价格相关 View
             setPriceViews(holder, item);
 
-            // 添加购物车
-            setAddCart(holder, item);
+            setAction(holder, item);
         }
     }
 
@@ -340,7 +338,24 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         return null;
     }
 
+    private void setAction(BaseViewHolder holder, CategoryProductEntity item) {
+        if (item.stockNum != null && item.stockNum > 0) {
+            // 添加购物车
+            setAddCart(holder, item);
+        } else {
+            setDetail(holder, item);
+        }
+    }
+
+    private void setDetail(BaseViewHolder holder, CategoryProductEntity item) {
+        holder.setGone(R.id.add_cart_layout, false);
+        holder.setGone(R.id.detail_layout, true);
+    }
+
     private void setAddCart(BaseViewHolder holder, CategoryProductEntity item) {
+        holder.setGone(R.id.add_cart_layout, true);
+        holder.setGone(R.id.detail_layout, false);
+
         TextView quantityInCart = holder.getView(R.id.tv_count);
         if (item.quantityInCart != null && item.quantityInCart > 0) {
             quantityInCart.setText(item.quantityInCart.toString());
