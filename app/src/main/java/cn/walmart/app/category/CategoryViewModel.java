@@ -47,7 +47,10 @@ public class CategoryViewModel extends BaseViewModel {
                 .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
-                .subscribe(result -> categoryData.setValue(result.getData()), throwable -> {
+                .subscribe(result -> {
+                    hideLoading();
+                    categoryData.setValue(result.getData());
+                }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     hideLoading();
                 });
