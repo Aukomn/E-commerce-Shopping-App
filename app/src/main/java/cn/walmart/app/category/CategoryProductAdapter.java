@@ -4,6 +4,8 @@ import android.graphics.Color;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.IdRes;
@@ -19,7 +21,6 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -57,12 +58,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
             setProductName(holder.getView(R.id.tv_title), item.mpName, item.scripts);
 
-            if (!TextUtils.isEmpty(item.subtitle)) {
-                holder.setVisible(R.id.tv_dec, true);
-                holder.setText(R.id.tv_dec, item.subtitle);
-            } else {
-                holder.setVisible(R.id.tv_dec, false);
-            }
+            setSubTitle(holder, item);
 
             // 配送和活动
             setDeliveryAndCoupon(holder, item);
@@ -72,6 +68,20 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
             // 添加购物车
             setAddCart(holder, item);
+        }
+    }
+
+    private void setSubTitle(BaseViewHolder holder, CategoryProductEntity item) {
+        View deliverySalesLayout = holder.getView(R.id.delivery_sales_layout);
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) deliverySalesLayout.getLayoutParams();
+        if (!TextUtils.isEmpty(item.subtitle)) {
+            holder.setGone(R.id.tv_dec, true);
+            holder.setText(R.id.tv_dec, item.subtitle);
+            layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_8);
+
+        } else {
+            holder.setGone(R.id.tv_dec, false);
+            layoutParams.topMargin = mContext.getResources().getDimensionPixelSize(R.dimen.dp_20);
         }
     }
 
