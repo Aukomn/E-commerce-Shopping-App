@@ -14,6 +14,7 @@ import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.TextPaint;
 import android.text.style.AbsoluteSizeSpan;
+import android.util.ArrayMap;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -123,7 +124,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     private BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> mGoodsAdapter;
     private RecyclerView recommendGoodsRV;
 
-    static final int PAGE_SIZE = 20;
+    static final int PAGE_SIZE = 6;
     private int mPageNum = 1;
     //  是否可以加载下一页商品数据
     private boolean canLoadMore;
@@ -584,9 +585,22 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             longitude = latLng.longitude;
         }
         String positioner = ShareInfo.getInstance().getPositioner();
+
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("moduleId", moduleId);
+        params.put("positioner", positioner);
+        params.put("pageType", 1);
+        params.put("areaCode", SysGlobal.getAreaCode());
+        params.put("longitude", longitude);
+        params.put("latitude", latitude);
+        params.put("currentPage", mPageNum);
+        params.put("itemsPerPage", PAGE_SIZE);
+        if(mPageNum > 1){
+            params.put("sequenceId", 0);
+        }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getProductHome(moduleId, positioner, 1, SysGlobal.getAreaCode(), longitude, latitude, mPageNum, PAGE_SIZE, 0)
+                .getProductHome(params)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -909,7 +923,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 //            mGoodsAdapter.setNewData(listObj);
         }
 
-        if (listObj.size() < PAGE_SIZE) {
+        if (listObj.size() >= PAGE_SIZE) {
             canLoadMore = true;
             mPageNum++;
 //            helper.setGone(R.id.load_tips, true);

@@ -79,12 +79,16 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             splitOrderInformation.mpList = mpList;
             splitOrderInformation.hasNotSupportReturnPolicy = item.getHasNotSupportReturnPolicy();
             splitOrderInformation.orderWeight = item.getOrderWeight();
+            splitOrderInformation.productOriginalAmount = item.getProductOriginalAmount();
             splitOrderInformation.num = item.getNum();
             splitOrderInformation.isSplit = false;
             mpListSplitOrder.add(splitOrderInformation);
             item.setMpListSplitOrder(mpListSplitOrder);
         }
         helper.setGone(R.id.iv_jisu_split_order_tips, isSplitOrder);
+        if(!StringUtil.isEmpty(item.getSplitOrderComment())){
+            helper.setText(R.id.iv_jisu_split_order_tips, item.getSplitOrderComment());
+        }
         RecyclerView rv_order_goods_list = helper.getView(R.id.rv_order_goods_list);
         OrderGoodsItemAdapter orderGoodsItemAdapter = new OrderGoodsItemAdapter(item.getMpListSplitOrder());
         rv_order_goods_list.setAdapter(orderGoodsItemAdapter);
@@ -185,13 +189,15 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         RelativeLayout rlOnceShopInfo = helper.getView(R.id.rl_once_shop_info);
         RecyclerView rv_multi_goods_list = helper.getView(R.id.rv_multi_goods_list);
         TextView tv_multi_count = helper.getView(R.id.tv_multi_count);
+        TextView tv_multi_goods_price = helper.getView(R.id.tv_multi_goods_price);
         RoundedImageView ivGoodsCover = helper.getView(R.id.iv_goods_cover);
         TextView tvGoodsName = helper.getView(R.id.tv_goods_name);
         TextView tvGoodsPrice = helper.getView(R.id.tv_goods_price);
-        TextView tvGoodsMarketPrice = helper.getView(R.id.tv_goods_market_price);
+        //TextView tvGoodsMarketPrice = helper.getView(R.id.tv_goods_market_price);
         TextView tvGoodsCount = helper.getView(R.id.tv_goods_count);
         TextView tv_return_goods_type = helper.getView(R.id.tv_return_goods_type);
-        tv_multi_count.setText("共" + num + "件商品");
+        tv_multi_count.setText("共" + num + "件");
+        tv_multi_goods_price.setText("￥"+PriceUtils.zHuan22(item.productOriginalAmount));
         if (productList != null && productList.size() > 1) {
             //多商品类表信息
             DataHolder.getInstance().setProductList(productList);
@@ -217,17 +223,17 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             tvGoodsName.setText(productBean.getMpName());
 
             //商品价格
-            tvGoodsPrice.setText(PriceUtils.formatPrice(productBean.getFinalPrice()));
+            tvGoodsPrice.setText(PriceUtils.formatPrice(productBean.getSalePrice()));
 
             //划线价
-            if (productBean.getSalePrice() > productBean.getFinalPrice()) {
+            /*if (productBean.getSalePrice() > productBean.getFinalPrice()) {
                 tvGoodsMarketPrice.setVisibility(View.VISIBLE);
                 tvGoodsMarketPrice.setText(PriceUtils.formatPrice(productBean.getSalePrice()));
                 tvGoodsMarketPrice.getPaint().setFlags(Paint.STRIKE_THRU_TEXT_FLAG);
             } else {
                 tvGoodsMarketPrice.setVisibility(View.GONE);
                 tvGoodsCount.setText("x" + productBean.getNum());
-            }
+            }*/
             //商品数量
             tvGoodsCount.setText("x" + productBean.getNum());
             //不用这个判断

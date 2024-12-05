@@ -355,10 +355,10 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        GSYVideoManager.releaseAllVideos();
         moduleProduct.onDestroyView();
         moduleReviews.onDestroyView();
         moduleFeature.onDestroyView();
         binding = null;
-        GSYVideoManager.releaseAllVideos();
     }
 }

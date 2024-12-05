@@ -2830,6 +2830,9 @@ public interface ApiService2 {
             @Query("sequenceId") int sequenceId
     );
 
+    @GET("cms-web/frontapi/common/module/product/get")
+    Observable<ResultCode<GoodModuleDataBean>> getProductHome(@QueryMap Map<String, Object> params);
+
     @POST("frontier-trade-web/frontapi/checkout/initorder/post")
     Observable<HttpResponse<String>> initordernew(
             @Body Map<String, String> options

@@ -1272,6 +1272,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         splitOrderInformation.mpList = mpList;
                         splitOrderInformation.hasNotSupportReturnPolicy = checkoutItem.getHasNotSupportReturnPolicy();
                         splitOrderInformation.orderWeight = checkoutItem.getOrderWeight();
+                        splitOrderInformation.productOriginalAmount = checkoutItem.getProductOriginalAmount();
                         splitOrderInformation.num = checkoutItem.getNum();
                         splitOrderInformation.isSplit = true;
                         mpListSplitOrder.add(splitOrderInformation);
@@ -1294,6 +1295,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                                     splitOrderInformation.mpList = mpList;
                                     splitOrderInformation.hasNotSupportReturnPolicy = checkoutItem.getHasNotSupportReturnPolicy();
                                     splitOrderInformation.orderWeight = checkoutItem.getOrderWeight();
+                                    splitOrderInformation.productOriginalAmount = checkoutItem.getProductOriginalAmount();
                                     splitOrderInformation.num = checkoutItem.getNum();
                                     splitOrderInformation.isSplit = true;
                                     mpListSplitOrder.add(splitOrderInformation);
