@@ -144,7 +144,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //    @BindView(R.id.rv_goods_list)
 //    RecyclerView mGoodsListRV;
 
-//    @BindView(R.id.iv_all_choice_del)
+    //    @BindView(R.id.iv_all_choice_del)
 //    ImageView ivAllChoiceDel;
 //    @BindView(R.id.tv_all_choice_del)
 //    TextView tvAllChoiceDel;
@@ -158,7 +158,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     TextView ticket_type;
     @BindView(R.id.tv_cart_locate)
     TextView tv_cart_locate;
-//    @BindView(R.id.iv_plus_icon)
+    //    @BindView(R.id.iv_plus_icon)
 //    ImageView iv_plus_icon;
 //    @BindView(R.id.rl_plus_vip_view)
 //    RelativeLayout rl_plus_vip_view;
@@ -209,7 +209,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     @BindView(R.id.btn_invalid_delete)
     TextView btn_invalid_delete;
 
-//    private CartShopItemAdapter mShopItemAdapter;   // 购物车最外层适配器
+    //    private CartShopItemAdapter mShopItemAdapter;   // 购物车最外层适配器
     private boolean showBack;
     private int outOfCompassFirstPosition = 0;  // 不在配送范围商品 - 首位位置
     private int expireGrouponFirstPosition = 0;  // 联盛团过期商品 - 首位位置
@@ -286,7 +286,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     }
 
 
-
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
@@ -309,7 +308,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         }
     }
 
-    @OnClick({R.id.iv_goback,  R.id.ll_cart_locate, R.id.buy_coupon_cart, R.id.go_pay, R.id.btn_invalid_delete, R.id.cb_edit, R.id.pay_detail})
+    @OnClick({R.id.iv_goback, R.id.ll_cart_locate, R.id.buy_coupon_cart, R.id.go_pay, R.id.btn_invalid_delete, R.id.cb_edit, R.id.pay_detail})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
@@ -370,6 +369,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                                 DialogUtil.dismissYJGLoadingDialog();
                                                 // 刷新购物车列表
                                                 getShopcarInfo();
+                                                EventBus.getDefault().post(new CartNumberEvent());
                                             }, throwable -> {
                                                 DialogUtil.dismissYJGLoadingDialog();
                                                 getShopcarInfo();
@@ -546,8 +546,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     }
 
 
-
-
     /**
      * 编辑 - 底部删除 (删除全部选中商品)
      */
@@ -576,6 +574,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     DialogUtil.dismissYJGLoadingDialog();
                     // 刷新购物车列表
                     getShopcarInfo();
+                    EventBus.getDefault().post(new CartNumberEvent());
                 }, throwable -> {
                     DialogUtil.dismissYJGLoadingDialog();
                     ToastUtil.alertCenter(getContext(), throwable.getMessage());
@@ -924,7 +923,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         totalPrice.setText(PriceTextUtil.changTVsize("0"));
                         goPay.setText("去结算(0)");
                         bottom_view.setVisibility(View.GONE);
-                        EventBus.getDefault().post(new CartNumberEvent());
+
                         discount_money.setText("已减¥" + "0.00");
                         Log.e("购物车", "firstItemAdapter==null");
                         firstItemAdapter.replaceData(mList);
@@ -935,7 +934,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         discount_money.setText("已减¥" + MoneyTextUtils.toMoney2(result.getCartSummary().getTotalDiscountAmount()));
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
-                        EventBus.getDefault().post(new CartNumberEvent());
+//                        EventBus.getDefault().post(new CartNumberEvent());
 
                     }
                     resetScrollHeight();
@@ -947,7 +946,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                     resetScrollHeight();
 
-                    EventBus.getDefault().post(new CartNumberEvent());
+
                     Timber.e(throwable, throwable.getMessage());
                 });
 
@@ -1008,8 +1007,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     }
 
 
-
-
     /**
      * 设置空数据状态布局
      */
@@ -1065,6 +1062,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     DialogUtil.dismissYJGLoadingDialog();
                     if (result.isSuccessful()) {
                         ToastUtil.alertCenter(getContext(), "删除成功");
+                        EventBus.getDefault().post(new CartNumberEvent());
                     }
                     if (isAll) {
                         mEditCB.performClick();
@@ -1587,6 +1585,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
          *
          * @param itemListBean
          */
+        @SuppressLint("CheckResult")
         public void deleteCart(NewCartBean.CartStoreListBean.CartStoreHermesListBean.ItemListBean itemListBean) {
             List<ItemList> itemdeleteList = new ArrayList<>();
 
@@ -1614,6 +1613,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         DialogUtil.dismissYJGLoadingDialog();
                         // 刷新购物车列表
                         getShopcarInfo();
+                        EventBus.getDefault().post(new CartNumberEvent());
                     }, throwable -> {
                         DialogUtil.dismissYJGLoadingDialog();
                         ToastUtil.alertCenter(getContext(), throwable.getMessage());
