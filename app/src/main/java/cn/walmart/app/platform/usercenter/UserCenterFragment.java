@@ -1565,7 +1565,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
                     LogUtils.d(TAG,"homepage CardView itemWidth=="+itemWidth);
                     ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
-                    Glide.with(mFragment).asBitmap().load(item.picUrl).into(new SimpleTarget<Bitmap>() {
+                    Glide.with(mFragment).asBitmap().load(item.picUrl)
+                                    .override(imageView.getResources().getDisplayMetrics().widthPixels,imageView.getResources().getDisplayMetrics().heightPixels).
+                            into(new SimpleTarget<Bitmap>() {
                         @Override
                         public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                             int width = resource.getWidth();
