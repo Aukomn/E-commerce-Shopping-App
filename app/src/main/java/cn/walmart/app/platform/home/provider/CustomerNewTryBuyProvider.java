@@ -163,7 +163,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     tv_goods_count.setVisibility(View.GONE);
                 }
             }
-            tv_goods_count.setVisibility(View.GONE);
+
             double realPrice = 0;
             if(null != item.getPrice()){
                 if(!"".equals(item.getPrice())){

@@ -175,6 +175,7 @@ public class TwoColumnsPagingProvider extends BaseItemProvider<PlatformPageMulti
             latitude = latLng.latitude;
             longitude = latLng.longitude;
         }
+
         String positioner = ShareInfo.getInstance().getPositioner();
         //positioner = "2410170000000004-4-1139.411393";
         RetrofitClient.getInstance()
