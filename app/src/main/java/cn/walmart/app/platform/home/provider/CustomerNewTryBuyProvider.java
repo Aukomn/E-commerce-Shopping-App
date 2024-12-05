@@ -149,9 +149,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 Glide.with(mFragment).asBitmap().load(item.getPicUrl()).into(imageView);
             }
             TextView tv_goods_count = holder.getView(R.id.tv_goods_count);
-            if(item.getStockNum() != null){
-                if(!"".equals(item.getStockNum())){
-                     int count = Integer.parseInt(item.getStockNum());
+            if(item.getQuantityInCart() != 0){
+                     int count = item.getQuantityInCart();
                     if(count > 99){
                         tv_goods_count.setText("99+");
                         tv_goods_count.setVisibility(View.VISIBLE);
@@ -159,9 +158,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         tv_goods_count.setText(String.valueOf(count));
                         tv_goods_count.setVisibility(View.VISIBLE);
                     }
-                } else {
-                    tv_goods_count.setVisibility(View.GONE);
-                }
+            }else {
+                tv_goods_count.setVisibility(View.GONE);
             }
 
             double realPrice = 0;
@@ -317,7 +315,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                             }
                         }
                         customerNewTryBuyViewAdapter.setNewData(mCatList);
-
+                        customerNewTryBuyViewAdapter.notifyDataSetChanged();
                     }
                 }, throwable -> {
                     ToastUtil.alertCenter(mFragment.requireContext(), throwable.getMessage());
@@ -579,12 +577,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 listObj.setDeliveryType(entityParam.getDeliveryType());
             }
             //  已加车个数
-            int quantityInCart = 0;
-            if(0 != entityParam.getQuantityInCart())
-            {
-                quantityInCart = entityParam.getQuantityInCart();
-            }
-            listObj.setQuantityInCart(quantityInCart);
+            listObj.setQuantityInCart(entityParam.getQuantityInCart());
             //首页橱窗栏目
             listObj.setIndex(!"null".equals(entityParam.getIndex())
                     && null != entityParam.getIndex()
