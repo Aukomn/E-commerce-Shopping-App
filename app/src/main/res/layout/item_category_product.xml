@@ -80,6 +80,7 @@
         <RelativeLayout
             android:layout_width="@dimen/dp_80"
             android:layout_height="@dimen/dp_80">
+
             <ImageView
                 android:id="@+id/iv_picture"
                 android:layout_width="match_parent"
@@ -120,8 +121,16 @@
                 android:visibility="gone"
                 tools:visibility="visible" />
 
+            <View
+                android:id="@+id/shortage_cover_iv"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_white_r4_alpha60"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
             <ImageView
-                android:id="@+id/shortage_iv"
+                android:id="@+id/shortage_flag_iv"
                 android:layout_width="54dp"
                 android:layout_height="26dp"
                 android:layout_centerInParent="true"

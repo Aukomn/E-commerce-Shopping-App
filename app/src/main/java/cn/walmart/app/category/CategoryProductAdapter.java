@@ -19,7 +19,6 @@ import com.blankj.utilcode.util.ConvertUtils;
 import com.blankj.utilcode.util.SizeUtils;
 import com.blankj.utilcode.util.SpanUtils;
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.MultiTransformation;
 import com.bumptech.glide.load.Transformation;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
@@ -31,7 +30,6 @@ import java.util.List;
 import java.util.Map;
 
 import cn.walmart.app.R;
-import cn.walmart.app.widget.glide.OverlayTransformation;
 import cn.walmart.app.widget.view.textview.ImageTextHelper;
 
 
@@ -185,19 +183,21 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     private void setProductImage(BaseViewHolder holder, CategoryProductEntity item) {
         ImageView imageView = holder.getView(R.id.iv_picture);
-        Transformation<Bitmap> transformation;
+        Transformation<Bitmap> transformation = new RoundedCorners(SizeUtils.dp2px(4));
         if (item.stockNum != null && item.stockNum > 0) {
-            holder.setGone(R.id.shortage_iv, false);
+            holder.setGone(R.id.shortage_flag_iv, false);
+            holder.setGone(R.id.shortage_cover_iv, false);
 
-            transformation = new RoundedCorners(SizeUtils.dp2px(4));
+//            transformation = new RoundedCorners(SizeUtils.dp2px(4));
 
         } else {
-            holder.setGone(R.id.shortage_iv, true);
+            holder.setGone(R.id.shortage_flag_iv, true);
+            holder.setGone(R.id.shortage_cover_iv, true);
 
-            transformation = new MultiTransformation<>(
-                    new OverlayTransformation(Color.WHITE, 0.6f),
-                    new RoundedCorners(SizeUtils.dp2px(4))
-            );
+//            transformation = new MultiTransformation<>(
+//                    new OverlayTransformation(Color.WHITE, 0.6f),
+//                    new RoundedCorners(SizeUtils.dp2px(4))
+//            );
         }
 
         Glide.with(mContext).load(item.picUrl)
