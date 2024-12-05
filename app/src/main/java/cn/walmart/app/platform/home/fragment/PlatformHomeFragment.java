@@ -642,6 +642,7 @@ public class PlatformHomeFragment extends BaseFragment {
         mContainerRV.addOnScrollListener(getOnScrollChangeListener());
         mContainerRV.setItemViewCacheSize(20);
         mContainerRV.setHasFixedSize(true);
+        mContainerRV.setItemAnimator(null);
         mCmsHomeAdapter = new CmsHomeAdapter((BaseFragment) getParentFragment(), this);
         mCmsHomeAdapter.openLoadAnimation(BaseQuickAdapter.ALPHAIN);
         mCmsHomeAdapter.setEnableLoadMore(true);
