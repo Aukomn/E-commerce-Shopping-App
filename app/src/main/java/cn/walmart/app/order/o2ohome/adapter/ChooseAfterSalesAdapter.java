@@ -36,6 +36,12 @@ public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrder
     protected void convert(@NonNull BaseViewHolder baseViewHolder, MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO itemsDTO) {
                           try {
                               TextView tv_amount= baseViewHolder.getView(R.id.tv_amount);
+                              View view= baseViewHolder.getView(R.id.view);
+                              if(getData().size()==baseViewHolder.getLayoutPosition()){
+                                  view.setVisibility(View.INVISIBLE);
+                              }else {
+                                  view.setVisibility(View.VISIBLE);
+                              }
                               ImageView iv_food= baseViewHolder.getView(R.id.iv_food);
                               RecyclerView recyclerview= baseViewHolder.getView(R.id.recyclerview);
                               Glide.with(mContext).load(itemsDTO.productPicPath).apply(GlideUtils.circleCrop(8)).into(iv_food);
@@ -66,7 +72,7 @@ public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrder
                                            }
                                            itemsDTO.getProportionlist().get(i).setCheck("1");
                                            itemsDTO.setProportion(itemsDTO.getProportionlist().get(i).getDecimal());
-                                           itemsDTO.setTotalAmount(BigDecimalUtils.multiply1(itemsDTO.getProportionlist().get(i).getDecimal(),supportedReturnTypesDTO.getProductItemUnionAmount()).toString());
+                                           itemsDTO.setTotalAmount(BigDecimalUtils.multiply1(itemsDTO.getProportionlist().get(i).getDecimal(),supportedReturnTypesDTO.getOnePrice()).toString());
                                            tv_amount.setText(itemsDTO.getTotalAmount());
                                            chooseAfterSalesSonAdapter.notifyDataSetChanged();
                                            choosepercent.selectResult();

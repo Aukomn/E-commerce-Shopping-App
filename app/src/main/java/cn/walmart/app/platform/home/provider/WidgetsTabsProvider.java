@@ -18,7 +18,6 @@ import android.util.ArrayMap;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -28,6 +27,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
@@ -67,7 +67,6 @@ import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TabsBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.SpacesItemDecoration;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
@@ -144,8 +143,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             LogUtils.d(TAG,"moduleId=="+moduleId);
             getGoods(mhelper, String.valueOf(moduleId),false);
         }
-
-        Log.v("asdasdasdas","11111=========="+tabCurrentWidgets);
         switch (tabCurrentWidgets) {
             case CmsHomeAdapter.ITEM_GOODS_R1C2:
                 if(twoColumnsPagingProvider != null){
@@ -721,22 +718,19 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     boolean hasGoodsNameTag = false;
                     int screenWidth = ScreenUtils.getScreenWidthNew();
                     //  减去左右两边边距及itemDecepetion设置的间距
-                    int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
-                    LogUtils.d(TAG,"homepage CardView itemWidth=="+itemWidth);
+//                    int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
+//                    LogUtils.d(TAG,"homepage CardView itemWidth=="+itemWidth);
+
                     try {
                         ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
                         Glide.with(mFragment).asBitmap().load(item.getPicUrl()).into(new SimpleTarget<Bitmap>() {
                             @Override
                             public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                                int width = resource.getWidth();
-                                int height = resource.getHeight();
+                                ConstraintLayout.LayoutParams layoutParams = (ConstraintLayout.LayoutParams) imageView.getLayoutParams();
+                                layoutParams.dimensionRatio = resource.getWidth()+":"+resource.getHeight();
+                                imageView.setLayoutParams(layoutParams);
                                 CardView cardView = helper.getView(R.id.card);
                                 if (cardView != null) {
-                                    ViewGroup.LayoutParams params = cardView.getLayoutParams();
-                                    params.width = itemWidth;
-                                    params.height = itemWidth * height / width;
-                                    cardView.setLayoutParams(params);
-                                    resource = zoomImg(resource, params.width, params.height);
                                     imageView.setImageBitmap(resource);
                                 }
                             }

@@ -182,10 +182,10 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     //通知页签里的内容去分页
     @RequiresApi(api = Build.VERSION_CODES.O)
     public void load(int lastCmsTypeNum){
+        lastCmsTypeNum = CmsHomeAdapter.ITEM_TABS;
         switch (lastCmsTypeNum) {
             case CmsHomeAdapter.ITEM_TABS:
                 if(widgetsTabsProvider != null){
-                    Log.v("asdasdasdas","00000==========tabCurrentWidgets");
                     widgetsTabsProvider.load();
                 }
                 break;

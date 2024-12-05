@@ -131,6 +131,28 @@ public class AfterOrderBean {
 
         private List<ReturnProductDTO> returnProduct;
 
+
+        private String goodsReturnType;
+
+        private String arriveStoreStartTime;
+
+
+        public String getArriveStoreStartTime() {
+            return arriveStoreStartTime;
+        }
+
+        public void setArriveStoreStartTime(String arriveStoreStartTime) {
+            this.arriveStoreStartTime = arriveStoreStartTime;
+        }
+
+        public String getGoodsReturnType() {
+            return goodsReturnType;
+        }
+
+        public void setGoodsReturnType(String goodsReturnType) {
+            this.goodsReturnType = goodsReturnType;
+        }
+
         public Long getId() {
             return id;
         }
