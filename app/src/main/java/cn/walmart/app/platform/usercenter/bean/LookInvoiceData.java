@@ -71,7 +71,7 @@ public class LookInvoiceData {
         public String goodReceiverMail;
         public Object bankAcctOpenLicensePath;
         public int invoiceMode;
-        public Object pdfUrl;
+        public String pdfUrl;
         public String extraCode;
         public int syncFlag;
         public Object invoiceNum;
