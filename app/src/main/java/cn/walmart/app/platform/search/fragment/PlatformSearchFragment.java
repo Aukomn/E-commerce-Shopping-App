@@ -20,6 +20,7 @@ import com.blankj.utilcode.util.ObjectUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseSectionQuickAdapter;
 import com.google.android.flexbox.FlexDirection;
+import com.google.android.flexbox.FlexLine;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import com.gyf.immersionbar.ImmersionBar;
@@ -39,6 +40,7 @@ import cn.walmart.app.platform.search.bean.HotwordSearchBean;
 import cn.walmart.app.platform.search.bean.SearchHistoryEntity;
 import cn.walmart.app.platform.search.bean.ValuWordSearchBean;
 import cn.walmart.app.platform.search.event.SaveSearchHistoryEvent;
+import cn.walmart.app.platform.search.widget.MaxLineFlexboxLayoutManager;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;
@@ -111,6 +113,7 @@ public class PlatformSearchFragment extends BaseFragment {
     //cms业态带来的搜索提示文字
     private String searchHint;
     private boolean isNewUi;
+    private boolean foldSearchKeywordList = true;
 
     public static SupportFragment newInstance() {
         PlatformSearchFragment fragment = new PlatformSearchFragment();
@@ -253,11 +256,69 @@ public class PlatformSearchFragment extends BaseFragment {
                 case R.id.tv_keyword:
                     doSearch(mKeywordItemAdapter.getItem(position).t);
                     break;
+                case R.id.iv_keyword_fold:
+                    foldSearchKeywordList = false;
+                    _getSearchHistoryListFromLocalAndRefreshUI();
+                    break;
+            }
+        });
+        MaxLineFlexboxLayoutManager flexboxLayoutManager = new MaxLineFlexboxLayoutManager(getContext(), FlexDirection.ROW, FlexWrap.WRAP);
+        mKeywordRecordRV.setLayoutManager(flexboxLayoutManager);
+        flexboxLayoutManager.setOnLayoutCompletedListener(new MaxLineFlexboxLayoutManager.OnLayoutCompletedListener() {
+            @Override
+            public void onLayoutCompleted(RecyclerView.State state) {
+                Log.d("Alex", "onLayoutCompleted");
+                if (!foldSearchKeywordList) {
+                    if (mKeywordVagueRV.getVisibility() == View.INVISIBLE) {
+                        mKeywordRecordRV.setVisibility(View.VISIBLE);
+                    }
+                    return;
+                }
+                int showItemCount = 0;
+                int countLine = 3;
+                List<FlexLine> flexLines = flexboxLayoutManager.getFlexLines();
+                if (flexLines.size() <= 3) {//第一行不知道为啥会有一个item
+                    if (mKeywordVagueRV.getVisibility() == View.INVISIBLE) {
+                        mKeywordRecordRV.setVisibility(View.VISIBLE);
+                    }
+                    return;
+                }
+                for (FlexLine flexLine : flexLines) {
+                    int itemCount = flexLine.getItemCount();
+                    if (countLine <= 0) {
+                        break;
+                    }
+                    countLine--;
+                    showItemCount += itemCount;
+                    // 处理每行的数量
+                    Log.d("Alex", "Line item count: " + itemCount);
+                }
+                showItemCount -= 1;// 第一行不知道为啥会有一个item
+                Log.d("Alex", "2 line item count = " + showItemCount);
+
+                int finalShowItemCount = showItemCount;
+                post(new Runnable() {
+                    @Override
+                    public void run() {
+                        List<SectionEntityImpl<String>> keywordList = mKeywordItemAdapter.getData();
+                        List<SectionEntityImpl<String>> keywordListNew = new ArrayList<>();
+                        keywordListNew.addAll(keywordList.subList(0, finalShowItemCount));
+                        keywordListNew.add(new SectionEntityImpl<>("展开"));
+                        mKeywordItemAdapter.setNewData(keywordListNew);
+                        if (mKeywordVagueRV.getVisibility() == View.INVISIBLE) {
+                            mKeywordRecordRV.setVisibility(View.VISIBLE);
+                        }
+//                        keywordList.subList(finalShowItemCount, keywordList.size()).clear();
+//                        mKeywordItemAdapter.notifyDataSetChanged();
+                    }
+                });
             }
         });
 
-        mKeywordRecordRV.setLayoutManager(new FlexboxLayoutManager(getContext(), FlexDirection.ROW, FlexWrap.WRAP));
+//        FlexboxLayoutManager layoutManager=new FlexboxLayoutManager(getContext(), FlexDirection.ROW, FlexWrap.WRAP);
+//        mKeywordRecordRV.setLayoutManager(layoutManager);
         mKeywordRecordRV.setAdapter(mKeywordItemAdapter);
+
 
         mFragmentContainer = findViewById(R.id.fragment_container);
 
@@ -311,8 +372,13 @@ public class PlatformSearchFragment extends BaseFragment {
             @Override
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                 String key = fuzzySearchAdapter.getItem(i).keyword;
-                doSearch(key);
-                hideSoftInput();
+                if (key.equals("展开")) {
+                    foldSearchKeywordList = false;
+                    _getSearchHistoryListFromLocalAndRefreshUI();
+                } else {
+                    doSearch(key);
+                    hideSoftInput();
+                }
             }
         });
 
@@ -583,8 +649,16 @@ public class PlatformSearchFragment extends BaseFragment {
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, SectionEntityImpl<String> item) {
-            helper.setText(R.id.tv_keyword, item.t)
-                    .addOnClickListener(R.id.tv_keyword);
+            if (item.t.equals("展开")) {
+                helper.getView(R.id.tv_keyword).setVisibility(View.GONE);
+                helper.getView(R.id.iv_keyword_fold).setVisibility(View.VISIBLE);
+                helper.addOnClickListener(R.id.iv_keyword_fold);
+            } else {
+                helper.getView(R.id.tv_keyword).setVisibility(View.VISIBLE);
+                helper.getView(R.id.iv_keyword_fold).setVisibility(View.GONE);
+                helper.setText(R.id.tv_keyword, item.t);
+                helper.addOnClickListener(R.id.tv_keyword);
+            }
         }
     }
 
@@ -713,6 +787,9 @@ public class PlatformSearchFragment extends BaseFragment {
             keywordList.add(new SectionEntityImpl<>(keyword));
         }
         if (mKeywordItemAdapter != null) {
+            if (foldSearchKeywordList) {
+                mKeywordRecordRV.setVisibility(View.INVISIBLE);
+            }
             mKeywordItemAdapter.setNewData(keywordList);
         }
     }
