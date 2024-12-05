@@ -1598,7 +1598,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                             }
                         }
 
-                    double realPrice = item.salePriceWithTax;
+                    double realPrice =item.salePriceWithTax == null ? 0 : item.salePriceWithTax;
                     helper.setText(R.id.tv_recommend_goods_price, getPrice("¥" + PriceUtils.zHuan2(realPrice)))
                                 .setGone(R.id.tv_goods_sub_title, !StringUtil.isEmpty(item.subtitle))
                             .setText(R.id.tv_goods_sub_title, item.subtitle)  //  卖点信息

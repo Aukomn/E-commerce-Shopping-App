@@ -1998,7 +1998,6 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         if (paymentChannelVOList == null) {
             return;
         }
-        Log.v("daasaaa","=="+paymentChannelVOList.get(0).getApp_display_name());
         mRechargeChannelItemAdapter.setNewData(paymentChannelList);
         mRechargeChannelItemPopupAdapter.setNewData(paymentChannelList);
     }
