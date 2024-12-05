@@ -37,6 +37,7 @@
 
     <!-- 主题配色，待规范 -->
     <color name="divider">#E3E5E6</color>
+    <color name="color_2Effffff">#2Effffff</color>
     <color name="color_orange">#F7B122</color>
     <color name="color_red">#F3303C</color>
     <color name="color_red_prompt">#F8868A</color>
