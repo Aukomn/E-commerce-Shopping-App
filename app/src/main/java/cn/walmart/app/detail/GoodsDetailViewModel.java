@@ -159,6 +159,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             dismissLoading();
                         }, throwable -> {
                             Timber.e(throwable);
+                            throwable.printStackTrace();
                             showToast(throwable.getMessage());
                             init.setValue(false);
                             dismissLoading();
