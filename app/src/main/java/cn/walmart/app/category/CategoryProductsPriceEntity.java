@@ -55,7 +55,7 @@ public class CategoryProductsPriceEntity implements Serializable {
     }
 
     public static class OptionTag {
-        public int id;
+        public long id;
         public int subType;
         public String tagDesc;
         public String tagName;

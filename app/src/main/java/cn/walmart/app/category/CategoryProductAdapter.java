@@ -1,5 +1,6 @@
 package cn.walmart.app.category;
 
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.text.TextUtils;
 import android.view.View;
@@ -15,8 +16,13 @@ import androidx.core.widget.TextViewCompat;
 
 import com.blankj.utilcode.util.CollectionUtils;
 import com.blankj.utilcode.util.ConvertUtils;
+import com.blankj.utilcode.util.SizeUtils;
 import com.blankj.utilcode.util.SpanUtils;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.MultiTransformation;
+import com.bumptech.glide.load.Transformation;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 
@@ -25,7 +31,7 @@ import java.util.List;
 import java.util.Map;
 
 import cn.walmart.app.R;
-import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.widget.glide.OverlayTransformation;
 import cn.walmart.app.widget.view.textview.ImageTextHelper;
 
 
@@ -46,13 +52,9 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     @Override
     protected void convert(@NonNull BaseViewHolder holder, CategoryProductEntity item) {
-        if (item.getItemType() < 0) {
-            //拓展功能 itemType<0 时，不set数据，直接展示initItemType的布局，
+        final int type = item.getItemType();
 
-        } else if (item.getItemType() == 0) {
-            holder.setText(R.id.tv_title, item.categoryName);
-
-        } else {
+        if (type > 0) {
             setProductImage(holder, item);
 
             setProductName(holder.getView(R.id.tv_title), item.mpName, item.scripts);
@@ -65,7 +67,10 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             // 价格相关 View
             setPriceViews(holder, item);
 
+            // 加购物车或者去详情
             setAction(holder, item);
+        } else if (type == 0) {
+            holder.setText(R.id.tv_title, item.categoryName);
         }
     }
 
@@ -180,7 +185,26 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     private void setProductImage(BaseViewHolder holder, CategoryProductEntity item) {
         ImageView imageView = holder.getView(R.id.iv_picture);
-        Glide.with(mContext).load(item.picUrl).apply(GlideUtils.circleCrop(4)).into(imageView);
+        Transformation<Bitmap> transformation;
+        if (item.stockNum != null && item.stockNum > 0) {
+            holder.setGone(R.id.shortage_iv, false);
+
+            transformation = new RoundedCorners(SizeUtils.dp2px(4));
+
+        } else {
+            holder.setGone(R.id.shortage_iv, true);
+
+            transformation = new MultiTransformation<>(
+                    new OverlayTransformation(Color.WHITE, 0.6f),
+                    new RoundedCorners(SizeUtils.dp2px(4))
+            );
+        }
+
+        Glide.with(mContext).load(item.picUrl)
+                .apply(new RequestOptions()
+                        .transform(transformation)
+                        .placeholder(R.drawable.image_product_placeholder))
+                .into(imageView);
 
         List<CategoryProductEntity.ScriptsDTO> scripts = item.scripts;
         if (CollectionUtils.isEmpty(scripts)) {
