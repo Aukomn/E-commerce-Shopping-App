@@ -26,6 +26,10 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -38,6 +42,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
@@ -51,6 +56,7 @@ import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -72,9 +78,11 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     //背景色
     String pageBgColor;
     private String TAG = "CustomerNewTryBuyProvider";
+    private List<CategoryProductEntity>  mCatList = new ArrayList<>(); //  商品列表
 
     public CustomerNewTryBuyProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
+        EventBus.getDefault().register(this);
     }
 
     public void load(){
@@ -140,13 +148,43 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 })*/;
                 Glide.with(mFragment).asBitmap().load(item.picUrl).into(imageView);
             }
+            TextView tv_goods_count = holder.getView(R.id.tv_goods_count);
+            if(item.quantityInCart != null){
+                if(item.quantityInCart > 0){
+                    int count = item.quantityInCart;
+                    if(count > 99){
+                        tv_goods_count.setText("99+");
+                        tv_goods_count.setVisibility(View.VISIBLE);
+                    }else {
 
-            double realPrice = item.salePriceWithTax;
+                        tv_goods_count.setText(String.valueOf(item.quantityInCart));
+                        tv_goods_count.setVisibility(View.VISIBLE);
+                    }
+                }else {
+                    tv_goods_count.setVisibility(View.GONE);
+                }
+            }
+            double realPrice = 0;
+            if(null != item.salePriceWithTax){
+                if(0 != item.salePriceWithTax){
+                    realPrice = item.salePriceWithTax;
+                }
+            }
+            String mpName = "";
+            if(null != item.mpName){
+                if(!"".equals(item.mpName)){
+                    mpName = item.mpName;
+                }
+            }
+            String unit = "";
+            if(null != item.unit){
+                if(!"".equals(item.unit)){
+                    unit = item.unit;
+                }
+            }
             holder .setText(R.id.tv_new_customer_go_shopping_real_price, getPrice("" + PriceUtils.zHuan2(realPrice)))
-                    .setGone(R.id.tv_home_new_customer_address, !StringUtil.isEmpty(item.mpName))
-                    .setText(R.id.tv_home_new_customer_address, "           "+item.mpName)
-//                    .setGone(R.id.tv_goods_unit, !StringUtil.isEmpty(item.unit))
-//                    .setText(R.id.tv_goods_unit, "/"+item.unit) //  销售单位
+                    .setGone(R.id.tv_home_new_customer_address, !StringUtil.isEmpty(mpName))
+                    .setText(R.id.tv_home_new_customer_address, "           "+mpName)
                     .setOnClickListener(R.id.ll_new_customer_item, v -> {
                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                 widgetsGoodsCommonsHelper.clickItem(categoryProductEntityToListObj(item));
@@ -163,7 +201,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             tvPrice2.setVisibility(View.VISIBLE);
             if(null != item.marketPrice){
                 if(!"null".equals(item.marketPrice)){
-                    holder.setTextFormatPriceStrickout2(R.id.tv_new_customer_go_shopping_target_price, PriceUtils.zHuan2(item.marketPrice));
+                    holder.setTextFormatPriceStrickout2(R.id.tv_new_customer_go_shopping_target_price, PriceUtils.zHuan2(item.marketPrice) + "/" +unit);
                 }else{
                     holder.getView(R.id.tv_new_customer_go_shopping_target_price).setVisibility(View.GONE);
                 }
@@ -248,6 +286,45 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 });
     }
 
+    private void getGoodsCount(List<CategoryProductEntity> listObj){
+        StringBuilder ids = new StringBuilder();
+        for (int i = 0, len = listObj.size(); i < len; i++) {
+            CategoryProductEntity entity = listObj.get(i);
+            if (i != 0) {
+                ids.append(",");
+            }
+            ids.append(entity.mpId);
+        }
+        String storePositions = ShareInfo.getInstance().getPositioner();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getCartDetail(1, 1, storePositions, ids.toString())
+                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    if(result == null || result.getData() == null){
+                        LogUtils.d(TAG,"getGoodsCount empty");
+                        return;
+                    }
+                    Map<String, Integer> cartCountMap = result.getData();
+                    if (result.isSuccess() && !cartCountMap.isEmpty()) {
+                        for (CategoryProductEntity entity : listObj) {
+                            String key = entity.mpId + "";
+                            if (cartCountMap.containsKey(key)) {
+                                if(cartCountMap.get(key) != null){
+                                    entity.quantityInCart = (cartCountMap.get(key).intValue());
+                                }
+                            }
+                        }
+                        customerNewTryBuyViewAdapter.setNewData(mCatList);
+                        customerNewTryBuyViewAdapter.notifyDataSetChanged();
+                    }
+                }, throwable -> {
+                    ToastUtil.alertCenter(mFragment.requireContext(), throwable.getMessage());
+                });
+    }
+
     //获取价格再一起显示
     public void getPriceStockList(List<CategoryProductEntity> listObj) {
         List<CategoryProductEntity> targetList = new ArrayList<>();
@@ -270,6 +347,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                             i++;
                         }
                     }
+                    mCatList.clear();
+                    mCatList.addAll(targetList);
                     customerNewTryBuyViewAdapter.setNewData(targetList);
                     customerNewTryBuyViewAdapter.notifyDataSetChanged();
                 }, throwable -> {
@@ -523,8 +602,14 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     && null != entityParam.type
                     ?entityParam.type:0);
             //  已加车个数
-            listObj.setQuantityInCart(!"null".equals(entityParam.quantityInCart)
-                    ?entityParam.quantityInCart:0);
+            int quantityInCart = 0;
+            if(null != entityParam.quantityInCart)
+            {
+                if(0 != entityParam.quantityInCart){
+                    quantityInCart = entityParam.quantityInCart;
+                }
+            }
+            listObj.setQuantityInCart(quantityInCart);
             //首页橱窗栏目
             listObj.setIndex(!"null".equals(entityParam.merchantName)
                     && null != entityParam.merchantName
@@ -534,5 +619,12 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     ?entityParam.memberPrice:0);
         }
         return listObj;
+    }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onCartNumberEvent(CartNumberEvent event) {
+        LogUtils.d(TAG,"首页商品列表: onCartNumberEvent2");
+        if(mCatList != null  && !mCatList.isEmpty()){
+            getGoodsCount(mCatList);
+        }
     }
 }
