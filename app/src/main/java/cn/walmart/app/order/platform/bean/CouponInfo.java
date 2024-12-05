@@ -13,7 +13,7 @@ public class CouponInfo {
     private int total;
 
    public static class CouponItem{
-        private int id;
+        private long id;
 
         private String title;
 
@@ -49,11 +49,11 @@ public class CouponInfo {
            this.couponStatus = couponStatus;
        }
 
-       public int getId() {
+       public long getId() {
             return id;
         }
 
-        public void setId(int id) {
+        public void setId(long id) {
             this.id = id;
         }
 

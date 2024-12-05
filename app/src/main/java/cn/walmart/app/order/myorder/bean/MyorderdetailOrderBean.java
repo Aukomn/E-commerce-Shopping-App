@@ -67,7 +67,7 @@ public class MyorderdetailOrderBean {
 
         private String goodReceiverName;
 
-        private Object pickupAddressName;
+        private String pickupAddressName;
 
         private String goodReceiverMobile;
 
@@ -241,11 +241,11 @@ public class MyorderdetailOrderBean {
             this.goodReceiverName = goodReceiverName;
         }
 
-        public Object getPickupAddressName() {
+        public String getPickupAddressName() {
             return pickupAddressName;
         }
 
-        public void setPickupAddressName(Object pickupAddressName) {
+        public void setPickupAddressName(String pickupAddressName) {
             this.pickupAddressName = pickupAddressName;
         }
 

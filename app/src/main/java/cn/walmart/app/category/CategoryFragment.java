@@ -27,6 +27,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.utils.JsonHelper;
+import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import me.yokeyword.fragmentation.SupportFragment;
 
@@ -324,6 +325,13 @@ public class CategoryFragment extends BaseFragment {
 
     private void setProductList() {
         binding.rvProduct.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.rvProduct.addItemDecoration(
+                new HorizontalDividerItemDecoration.Builder(getContext())
+                        .colorResId(R.color.color_e3e5e6)
+                        .sizeResId(R.dimen.dp_1_half)
+                        .showLastDivider()
+                        .build()
+        );
         productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
         binding.rvProduct.setAdapter(productAdapter);
 
@@ -545,10 +553,9 @@ public class CategoryFragment extends BaseFragment {
     public void onSupportVisible() {
         super.onSupportVisible();
         ImmersionBar.with(this)
-                .fitsSystemWindows(true)
                 .titleBar(R.id.ll_top)
                 .autoDarkModeEnable(true)
-                .statusBarColor(R.color.color_white)
+                .statusBarColor(R.color.color_2Effffff)
                 .init();
 
         if (isFirst) {

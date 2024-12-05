@@ -112,7 +112,7 @@ public class HomeSureMultiDetailFragment extends BaseFragment {
             for (CheckoutBean.PropertyTagBean tag : productBean.getPropertyTags()) {
                 builderTag.append(tag.getName()).append(":").append(tag.getValue()).append(" ");
             }
-            if (TextUtils.isEmpty(builderTag.toString())) {
+            /*if (TextUtils.isEmpty(builderTag.toString())) {
                 holder.setGone(R.id.tv_goods_specs, false);
                 if (!TextUtils.isEmpty(productBean.getCheckProductAttr())) {
                     holder.setGone(R.id.tv_goods_specs, true);
@@ -125,7 +125,7 @@ public class HomeSureMultiDetailFragment extends BaseFragment {
                 } else {
                     holder.setText(R.id.tv_goods_specs, builderTag.toString());
                 }
-            }
+            }*/
             holder.setText(R.id.tv_goods_price, "￥" + productBean.getProductAmount() + "");
             holder.setText(R.id.tv_goods_count, "x" + productBean.getNum());
 

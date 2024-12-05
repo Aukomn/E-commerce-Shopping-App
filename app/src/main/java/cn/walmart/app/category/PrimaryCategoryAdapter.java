@@ -26,6 +26,7 @@ public class PrimaryCategoryAdapter extends BaseQuickAdapter<CategoryEntity.Cate
         Glide.with(mContext)
                 .load(item.getPictureUrl())
                 .apply(GlideUtils.circleCrop(12))
+                .centerCrop()
                 .into(imageView);
         if (item.isChecked()) {
             imageView.setBackgroundResource(R.drawable.shape_border_078773);

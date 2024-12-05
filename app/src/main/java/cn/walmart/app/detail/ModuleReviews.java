@@ -30,7 +30,7 @@ public class ModuleReviews {
     }
 
     private void initViewModel() {
-        viewModel.statisticsList.observe(fragment, it -> {
+        viewModel.evaluateList.observe(fragment, it -> {
             if (it != null && !it.isEmpty()) {
                 binding.llReviewsLayout.setVisibility(View.VISIBLE);
                 for (int i = 0; i < it.size(); i++) {
@@ -63,12 +63,12 @@ public class ModuleReviews {
     private void initListener() {
         binding.tvReviewsAllTips.setOnClickListener(v -> {
             if (viewModel.reviewsList.getValue() != null && viewModel.reviewsList.getValue().isSuccess() && !viewModel.reviewsList.getValue().getData().isEmpty()) {
-                if (viewModel.statisticsList.getValue() == null || viewModel.statisticsList.getValue().isEmpty()) {
-                    viewModel.statisticsList.setValue(new ArrayList<>());
+                if (viewModel.evaluateList.getValue() == null || viewModel.evaluateList.getValue().isEmpty()) {
+                    viewModel.evaluateList.setValue(new ArrayList<>());
                 }
                 Intent intent = new Intent(fragment.getContext(), ReviewsActivity.class);
                 intent.putExtra("reviews", viewModel.reviewsList.getValue().getData());
-                intent.putExtra("tags", viewModel.statisticsList.getValue());
+                intent.putExtra("tags", viewModel.evaluateList.getValue());
                 fragment.startActivity(intent);
             }
         });

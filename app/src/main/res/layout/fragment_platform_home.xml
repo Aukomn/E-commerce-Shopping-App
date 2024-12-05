@@ -11,14 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/ly_search_bar_style_A"
-        android:layout_marginTop="6dp"
         app:srlReboundDuration="600">
-
-        <!--<androidx.core.widget.NestedScrollView
-            android:id="@+id/nested_scrollview"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">-->
-
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_container"
             android:layout_width="match_parent"
@@ -27,7 +20,6 @@
             android:overScrollMode="never"
             android:scrollbars="none"
             tools:listitem="@layout/fragment_platform_home_header" />
-        <!-- </androidx.core.widget.NestedScrollView>-->
     </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 
     <include layout="@layout/home_page_positioning_failed_view"
@@ -44,7 +36,6 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:visibility="gone"
-        tools:visibility="visible"
         tools:background="#FF4050">
 
         <LinearLayout

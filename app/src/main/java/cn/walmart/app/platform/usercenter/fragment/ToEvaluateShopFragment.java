@@ -55,6 +55,7 @@ import cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView;
 import cn.walmart.app.order.myorder.NoScrollLayoutManager;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.platform.usercenter.bean.CommentAddBean;
+import cn.walmart.app.platform.usercenter.bean.CommentNewAddBean;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.platform.usercenter.bean.LocalMedia;
 import cn.walmart.app.platform.usercenter.bean.SATISFACTIONDataBean;
@@ -375,7 +376,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         notifyDataSetChanged();
                         if(position==0){
                             getShopBiaoQian(orderlist.get(position).getStoreMpId()+"","1");
-
                         }
 
                     }
@@ -539,7 +539,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 tv_SJMYD.setVisibility(View.VISIBLE);
                 reccy_QSMYDView.setVisibility(View.VISIBLE);
                 reccy_SJMYDView.setVisibility(View.VISIBLE);
-                baseRVAdapterAll.notifyDataSetChanged();
                 break;
             case R.id.tv_NMPingJ:
                 if(tv_NMPingJ.isSelected()){
@@ -567,19 +566,18 @@ public class ToEvaluateShopFragment extends BaseFragment {
         }
     }
     private void commitPG(){
-        Map<String, Object> option = new HashMap<>();
-        option.put("orderCode", mParam1);
-        option.put("platformId", "0");
-        option.put("soItemId", mParam2);
-
-        CommentAddBean commentAddBean=new CommentAddBean();
+        CommentNewAddBean commentNewAddBean=new CommentNewAddBean();
+        commentNewAddBean.orderCode=mParam1;
+        commentNewAddBean.platformId=0;
+        commentNewAddBean.storeId=mParam2;
+        CommentNewAddBean.StoreCommentDTO storeCommentDTO=new CommentNewAddBean.StoreCommentDTO();
         if(tv_NMPingJ.isSelected()){
-            commentAddBean.setIsHideUserName("0");
+            storeCommentDTO.isHideUserName=0;
         }else {
-            commentAddBean.setIsHideUserName("1");
+            storeCommentDTO.isHideUserName=1;
         }
-        commentAddBean.setLogisticsRate(logisticsRate);
-        commentAddBean.setServiceRate(serviceRate);
+        storeCommentDTO.logisticsRate=logisticsRate;
+        storeCommentDTO.serviceRate=serviceRate;
         riderCode="";
         for (int i=0;i<satisfactionDataBeanListQS.size();i++){
             if(satisfactionDataBeanListQS.get(i).isSelect()){
@@ -590,8 +588,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }
             }
         }
-        Log.d("===riderCode==","==="+riderCode);
-        commentAddBean.setRiderCode(riderCode);
+        storeCommentDTO.riderCode=riderCode;
+        commentNewAddBean.storeComment=storeCommentDTO;
         merchantCode="";
         for (int i=0;i<satisfactionDataBeanListSJ.size();i++){
             if(satisfactionDataBeanListSJ.get(i).isSelect()){
@@ -602,55 +600,49 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }
             }
         }
-        commentAddBean.setMerchantCode(merchantCode);
-
-        option.put("storeComment",commentAddBean);
-        List<CommentAddBean.CommentAddListBean> commentAddList=new ArrayList<>();
+        storeCommentDTO.merchantCode=merchantCode;
+        List<CommentNewAddBean.UserMPCommentListDTO> userMPCommentListDTOS=new ArrayList<>();
         for (int i=0;i<orderlist.size();i++){
-            CommentAddBean.CommentAddListBean commentAddListBean=new CommentAddBean.CommentAddListBean();
+            CommentNewAddBean.UserMPCommentListDTO userMPCommentListDTO=new CommentNewAddBean.UserMPCommentListDTO();
+            userMPCommentListDTO.content=""+orderlist.get(i).getContentPJ();
             if(tv_NMPingJ.isSelected()){
-                commentAddListBean.setIsHideUserName("0");
+                userMPCommentListDTO.isHideUserName=0;
             }else {
-                commentAddListBean.setIsHideUserName("1");
+                userMPCommentListDTO.isHideUserName=1;
             }
-            commentAddListBean.setType(""+orderlist.get(i).getTypePJ());
-            commentAddListBean.setSoItemId(""+orderlist.get(i).getSoItemId());
-            commentAddListBean.setContent(orderlist.get(i).getContentPJ()+"");
-            commentAddListBean.setMainMpId(orderlist.get(i).getStoreMpId()+"");
-            List<CommentAddBean.CommentAddListBean.EvaluateItemsBean> stringList=new ArrayList<>();
-            for (int ii=0;ii<evaluateTagNamesDTOS.size();ii++){
-                if(evaluateTagNamesDTOS.get(ii).isSelect()){
-                    CommentAddBean.CommentAddListBean.EvaluateItemsBean evaluateItemsBean=new CommentAddBean.CommentAddListBean.EvaluateItemsBean();
-                    evaluateItemsBean.setEvaluateId(evaluateTagNamesDTOS.get(ii).evaluateTagId+"");
-                    evaluateItemsBean.setChooseTags(evaluateTagNamesDTOS.get(ii).evaluateTagNames);
-                    stringList.add(evaluateItemsBean);
-                }
-            }
-            commentAddListBean.setEvaluateItems(stringList);
-            commentAddListBean.setMainOrderCode(orderlist.get(i).getOrderCode());
+            userMPCommentListDTO.mainMpId=orderlist.get(i).getStoreMpId();
+            userMPCommentListDTO.soItemId=orderlist.get(i).getSoItemId();
+            userMPCommentListDTO.type=orderlist.get(i).getTypePJ();
             if(i==0){
-                List<CommentAddBean.CommentAddListBean.MpcPicListBean> mpcPicListBeans=new ArrayList<>();
                 for (int img=0;img<selectList.size();img++){
                     if(!TextUtils.isEmpty(selectList.get(img).getPath())){
-                        CommentAddBean.CommentAddListBean.MpcPicListBean mpcPicListBean=new CommentAddBean.CommentAddListBean.MpcPicListBean();
-                        mpcPicListBean.setUrl(selectList.get(img).getPath());
-                        mpcPicListBean.setType(selectList.get(img).getType());
-                        mpcPicListBeans.add(mpcPicListBean);
+                        CommentNewAddBean.UserMPCommentListDTO.MpcPicListDTO mpcPicListDTO=new CommentNewAddBean.UserMPCommentListDTO.MpcPicListDTO();
+                        mpcPicListDTO.type=selectList.get(img).getType();
+                        mpcPicListDTO.url=selectList.get(img).getPath();
+                        userMPCommentListDTO.mpcPicList.add(mpcPicListDTO);
                     }
                 }
-                commentAddListBean.setMpcPicList(mpcPicListBeans);
             }
-
-            commentAddList.add(commentAddListBean);
+            for (int ii=0;ii<evaluateTagNamesDTOS.size();ii++){
+                if(evaluateTagNamesDTOS.get(ii).isSelect()){
+                    List<String> stringList=new ArrayList<>();
+                    List<CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO> evaluateItemsDTOS=new ArrayList<>();
+                    CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO evaluateItemsDTO=new CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO();
+                    evaluateItemsDTO.evaluateTagId=evaluateTagNamesDTOS.get(ii).evaluateTagId;
+                    stringList.add(evaluateTagNamesDTOS.get(ii).evaluateTagNames);
+                    evaluateItemsDTO.chooseTags=stringList;
+                    evaluateItemsDTOS.add(evaluateItemsDTO);
+                    userMPCommentListDTO.evaluateItems=evaluateItemsDTOS;
+                }
+            }
+            userMPCommentListDTOS.add(userMPCommentListDTO);
         }
-
-        option.put("userMPCommentList", commentAddList);
-        option.put("storeId", ""+detailInfo.getStoreId());
+        commentNewAddBean.userMPCommentList=userMPCommentListDTOS;
 
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getcommentadd(option)
+                .getcommentadd(commentNewAddBean)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
@@ -671,8 +663,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
     private void getShopBiaoQian(String mpId,String tagFlag){
         Map<String, Object> option = new HashMap<>();
-//        option.put("mpId", mpId);
-        option.put("mpId", "2410170000000173");
+        option.put("mpId", mpId);
+//        option.put("mpId", "2411130000009065");
         option.put("tagFlag", tagFlag);
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -692,9 +684,16 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 evaluateTagNamesDTO.evaluateTagId=result.data.get(i).evaluateTagId+"";
                                 evaluateTagNamesDTO.evaluateTagNames=result.data.get(i).evaluateTagNames.get(i2)+"";
                                 evaluateTagNamesDTOS.add(evaluateTagNamesDTO);
-
                             }
                         }
+
+                        for(int i2=0;i2<evaluateTagNamesDTOS.size();i2++){
+                            if(i2<=2){
+                                evaluateTagNamesDTOS.get(i2).setSelect(true);
+                            }
+                        }
+                        Log.d("===Tag2=","===="+evaluateTagNamesDTOS.size());
+
                         BaseRVAdapterSP.notifyDataSetChanged();
                         baseRVAdapterAll.notifyDataSetChanged();
                     }

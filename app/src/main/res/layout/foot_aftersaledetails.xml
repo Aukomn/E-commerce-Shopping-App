@@ -127,7 +127,7 @@
                 app:layout_constraintLeft_toLeftOf="parent" />
 
             <TextView
-                android:id="@+id/tv_arriveStoreStartTime"
+                android:id="@+id/tv_detailAddress"
                 android:layout_width="250dp"
                 android:layout_height="0dp"
                 android:ellipsize="end"

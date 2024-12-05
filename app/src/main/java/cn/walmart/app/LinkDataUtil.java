@@ -38,7 +38,7 @@ public class LinkDataUtil {
         switch (bean.getType()) {
             case "1"://外链
                 String data = bean.getData();
-                if (data.contains("/pages/activity/lucky-turntable")){
+                if (data.contains("/pages/activity/lucky-turntable")){//大转盘，特殊处理
                     if (AccountHelper.getInstance().isLogin()) {
                         data += "&ut="+AccountHelper.getInstance().getToken();
                         mFragment.start(H5WebFragment.getInstance(data));

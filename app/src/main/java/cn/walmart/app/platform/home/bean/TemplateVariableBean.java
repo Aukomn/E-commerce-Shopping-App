@@ -30,6 +30,8 @@ public class TemplateVariableBean {
     private GrouponSelfPickLabelBgColor grouponSelfPickLabelBgColor;
     private GrouponServiceLabelBgColor grouponServiceLabelBgColor;
     private int style;
+    private int radiusStyle;
+    private float radius;
     private String customName;
     private int manner;
     private String positionIcon;
@@ -916,6 +918,22 @@ public class TemplateVariableBean {
     }
     public int getStyle() {
         return style;
+    }
+
+    public int getRadiusStyle() {
+        return radiusStyle;
+    }
+
+    public void setRadiusStyle(int radiusStyle) {
+        this.radiusStyle = radiusStyle;
+    }
+
+    public float getRadius() {
+        return radius;
+    }
+
+    public void setRadius(float radius) {
+        this.radius = radius;
     }
 
     public void setCustomName(String customName) {

@@ -277,21 +277,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }else {
             holder.getView(R.id.btn_go_pay).setVisibility(View.GONE);
         }
-        if(item.orderSource==19){
-            tv_OrderTime.setText(item.orderCreateTimeStr);
-            tv_OrderTime.setVisibility(View.VISIBLE);
-            deliveryLabel.setVisibility(View.INVISIBLE);
-            holder.getView(R.id.tv_order_time).setVisibility(View.GONE);
-            if(item.orderStatus==1010){
-                holder.getView(R.id.btn_go_pay).setVisibility(View.VISIBLE);
-            }
 
-        }else {
-            tv_OrderTime.setVisibility(View.GONE);
-            deliveryLabel.setVisibility(View.VISIBLE);
-            holder.getView(R.id.tv_order_time).setVisibility(View.VISIBLE);
-
-        }
         if(item.operations.canCancel.display){
             holder.getView(R.id.btn_cancel).setVisibility(View.VISIBLE);
         }else {
@@ -334,7 +320,22 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }else {
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
         }
+        if(item.orderSource==19){
+            tv_OrderTime.setText(item.orderCreateTimeStr);
+            tv_OrderTime.setVisibility(View.VISIBLE);
+            deliveryLabel.setVisibility(View.INVISIBLE);
+            holder.getView(R.id.tv_order_time).setVisibility(View.GONE);
+            holder.getView(R.id.tv_shenqingshou).setVisibility(View.GONE);
+            holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+            if(item.orderStatus==1010){
+                holder.getView(R.id.btn_go_pay).setVisibility(View.VISIBLE);
+            }
+        }else {
+            tv_OrderTime.setVisibility(View.GONE);
+            deliveryLabel.setVisibility(View.VISIBLE);
+            holder.getView(R.id.tv_order_time).setVisibility(View.VISIBLE);
 
+        }
         if(item.orderStatus==1999){
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
             holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);

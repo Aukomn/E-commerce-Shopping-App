@@ -8,6 +8,11 @@ import androidx.lifecycle.MutableLiveData;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -19,12 +24,6 @@ import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.search.bean.FuzzySearchEntity;
 import cn.walmart.app.utils.ToastUtil;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -147,7 +146,9 @@ public class SearchViewModel extends BaseViewModel {
 
                                     item.stockNum = priceEntity.stockNum;
                                     item.hermesPriceTag = priceEntity.hermesPriceTag;
+                                    item.hermesType = priceEntity.hermesType;
                                     item.optionTagList = priceEntity.optionTagList;
+                                    item.couponTagList = priceEntity.couponTagList;
                                 }
                             }
                         }

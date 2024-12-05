@@ -249,10 +249,11 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         return max;
     }
 
-    @OnClick({R.id.btn_back, R.id.goto_cart_layout, R.id.et_key, R.id.tv_delivery, R.id.tv_sale_num, R.id.ll_price, R.id.screen_container})
+    @OnClick({R.id.btn_back, R.id.ll_key, R.id.goto_cart_layout, R.id.et_key, R.id.tv_delivery, R.id.tv_sale_num, R.id.ll_price, R.id.screen_container})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.btn_back:
+            case R.id.ll_key:
             case R.id.et_key:
                 pop();
                 break;
@@ -593,7 +594,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 }
                 return;
             }
-            tv_cart_badge.setVisibility(View.GONE);
+            tv_cart_badge.setVisibility(View.INVISIBLE);
         });
     }
 

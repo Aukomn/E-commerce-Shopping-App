@@ -20,7 +20,7 @@ public class CategoryProductsPriceEntity implements Serializable {
     public Double memberPrice;
 
     public Long hermesId;
-    public Integer hermesType;
+    public Integer hermesType;// 1400 新人价。1500秒杀价
     public Integer hermesSubType;
 
     public String hermesPriceTag;
@@ -29,8 +29,7 @@ public class CategoryProductsPriceEntity implements Serializable {
     public Double hermesTotalStockNum;
     public Object limitRule;
     public Object memberLimitAvailableQuantity;
-    public Tags singleTagList;
-    public Tags optionTagList;
+
     public Object serialProductVO;
     public Integer type;
     public Boolean canAddCart;
@@ -43,21 +42,43 @@ public class CategoryProductsPriceEntity implements Serializable {
     public Object totalExchangedNum;
     public Object presell;
 
+    // 售卖单位
     public String unit;
+
+    // 优惠券和省钱卡, 这个才加券的标记
+    public List<CouponTag> couponTagList;
+    // 只有满减
+    public List<OptionTag> optionTagList;
 
     public Long getMpId() {
         return mpId;
     }
 
-    public static class Tags {
-        public List<TagItem> items;
+    public static class OptionTag {
+        public long id;
+        public int subType;
+        public String tagDesc;
+        public String tagName;
+        public int type;
     }
 
-    public static class TagItem {
-        public int id;
-        public String tagName;
-        public String tagDesc;
-        public int subTypeSort;
+    public static class CouponTag {
+        public long id;
+        // 是否省钱卡：0否，1是
+        public Integer isInterestCard;
+        // 用户是否可领取：(0-否，1-是)
+        public int receivable;
+        // 用户是否有券：(0-没有券，1-有券)
+        public int hasCoupon;
+        // 门店可用
+        public int storeCanUse;
+
         public int subType;
+        //标签
+        public String tagName;
+        // 标签描述
+        public String tagDesc;
+        // 促销类型
+        public int type;
     }
 }

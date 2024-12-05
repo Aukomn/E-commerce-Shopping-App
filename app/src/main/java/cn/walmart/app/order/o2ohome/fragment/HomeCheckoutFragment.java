@@ -1272,6 +1272,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         splitOrderInformation.mpList = mpList;
                         splitOrderInformation.hasNotSupportReturnPolicy = checkoutItem.getHasNotSupportReturnPolicy();
                         splitOrderInformation.orderWeight = checkoutItem.getOrderWeight();
+                        splitOrderInformation.productOriginalAmount = checkoutItem.getProductOriginalAmount();
                         splitOrderInformation.num = checkoutItem.getNum();
                         splitOrderInformation.isSplit = true;
                         mpListSplitOrder.add(splitOrderInformation);
@@ -1294,6 +1295,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                                     splitOrderInformation.mpList = mpList;
                                     splitOrderInformation.hasNotSupportReturnPolicy = checkoutItem.getHasNotSupportReturnPolicy();
                                     splitOrderInformation.orderWeight = checkoutItem.getOrderWeight();
+                                    splitOrderInformation.productOriginalAmount = checkoutItem.getProductOriginalAmount();
                                     splitOrderInformation.num = checkoutItem.getNum();
                                     splitOrderInformation.isSplit = true;
                                     mpListSplitOrder.add(splitOrderInformation);
@@ -2252,13 +2254,22 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    if(result != null && result.getData() != null){
+                    if(result == null){
+                        hideLoading();
+                        return;
+                    }
+                    if(result.getData() != null){
                         orderCode = result.getData().getOrderCode();
                         orderAmount = result.getData().getOrderAmount();
                         getItemCateData();
                     } else {
-                        showToast(result.getMessage());
-                        hideLoading();
+                        if("130401".equals(result.getCode())){
+                            confirmCancelCatDialog(code, result.getMessage());
+                            hideLoading();
+                        } else {
+                            showToast(result.getMessage());
+                            hideLoading();
+                        }
                     }
 
                 }, throwable -> {
