@@ -720,12 +720,9 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     @SuppressLint("CheckResult")
     private void updataAPKData() {
-        if (closeApi) {
-            return;
-        }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getUpgrade(0, "yjg.app.android")
+                .getUpgrade2(0, "com.walmart.o2o")
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {

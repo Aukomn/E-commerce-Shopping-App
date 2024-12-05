@@ -2207,6 +2207,11 @@ public interface ApiService2 {
     Observable<ResultCode<UpgradeBean>> getUpgrade(@Query("platformId") int platformId,
                                                    @Query("uniqueCode") String uniqueCode);
 
+    // 升级
+    @GET("social-web/app/upgrade/get")
+    Observable<ResultCode<UpgradeBean>> getUpgrade2(@Query("platformId") int platformId,
+                                                   @Query("uniqueCode") String uniqueCode);
+
     //收银台查询支付状态
     @FormUrlEncoded
     @POST("opay-web/queryPayOrder")
