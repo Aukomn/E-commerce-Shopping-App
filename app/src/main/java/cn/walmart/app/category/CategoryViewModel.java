@@ -151,7 +151,9 @@ public class CategoryViewModel extends BaseViewModel {
 
                                     item.stockNum = priceEntity.stockNum;
                                     item.hermesPriceTag = priceEntity.hermesPriceTag;
+                                    item.hermesType = priceEntity.hermesType;
                                     item.optionTagList = priceEntity.optionTagList;
+                                    item.couponTagList = priceEntity.couponTagList;
                                 }
                             }
                         }

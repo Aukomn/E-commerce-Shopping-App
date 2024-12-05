@@ -53,8 +53,12 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
 
     public Double stockNum;
 
-    public CategoryProductsPriceEntity.Tags optionTagList;
+    // 只有满减
+    public List<CategoryProductsPriceEntity.OptionTag> optionTagList;
     public String hermesPriceTag;
+    public Integer hermesType;
+    // 优惠券和省钱卡, 这个才加券的标记
+    public List<CategoryProductsPriceEntity.CouponTag> couponTagList;
 
     public String unit;
 
