@@ -285,8 +285,8 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.SplitOrderInformation item) {
             helper.setGone(R.id.tv_order_num, item.isSplit);
             helper.setText(R.id.tv_order_num, "配送单"+interestsIndex);
-            interestsIndex++;
             handlerGoodsInfo(helper, item, interestsIndex);
+            interestsIndex++;
         }
 
     }
