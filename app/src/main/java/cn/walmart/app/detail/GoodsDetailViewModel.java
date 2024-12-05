@@ -59,9 +59,9 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public void fetchProductInfo(String productId) {
         showLoading();
         Disposable subscribe = Observable
-                .zip(getProductDetails(productId), getCommonList(productId, 0), getEvaluateTagList(productId), getCartCount(), (item1, item2, item3, item4)
+                .zip(getProductDetails(productId), getCommonList(productId, 0), getEvaluateTagList(productId), getCartCount(), getProductsTagList(Long.parseLong(productId)), (item1, item2, item3, item4, item5)
                         -> new Tuple7<MerchantProductBean, BaseReq<ArrayList<ReviewsData>>, ArrayList<EvaluateTag>, Integer, List<RespCouponTag>, GoodsDelivery, StandardUI>
-                        (item1.getData(), item2, item3.getData(), item4.getData(), null, null, null))
+                        (item1.getData(), item2, item3.getData(), item4.getData(), item5.getData(), null, null))
                 .flatMap(it -> getProductsPrice(String.valueOf(it.getFirst().productVO.id))
                         .flatMap(priceItem -> {
                             if (priceItem.isSuccess() && !ObjectUtils.isEmpty(priceItem.getData())) {
@@ -80,24 +80,6 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             return Observable.error(new RuntimeException(priceItem.getMessage()));
                         })
                 )
-                .flatMap(it -> {
-                    int deliveryTypes = 2;
-                    if (!TextUtils.isEmpty(it.getFirst().productVO.deliveryTypes)) {
-                        try {
-                            deliveryTypes = Integer.parseInt(it.getFirst().productVO.deliveryTypes.split(",")[0]);
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                        }
-                    }
-                    return getProductsTagList(Long.parseLong(productId), deliveryTypes).flatMap(result -> {
-                        if (result != null && result.isSuccess()) {
-                            it.setFifth(result.getData());
-                            return Observable.just(it);
-                        } else {
-                            return Observable.error(new RuntimeException(result.getMessage()));
-                        }
-                    });
-                })
                 .flatMap(it -> getDeliveryTime(String.valueOf(it.getFirst().productVO.storeId))
                         .flatMap(result -> {
                             if (result.isSuccess()) {
@@ -159,7 +141,6 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             dismissLoading();
                         }, throwable -> {
                             Timber.e(throwable);
-                            throwable.printStackTrace();
                             showToast(throwable.getMessage());
                             init.setValue(false);
                             dismissLoading();
@@ -183,7 +164,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 });
     }
 
-    private Observable<BaseReq<List<RespCouponTag>>> getProductsTagList(long id, int type) {
+    private Observable<BaseReq<List<RespCouponTag>>> getProductsTagList(long id) {
         Map<String, Object> params = new HashMap<>();
         params.put("ids", id);
         params.put("positioner", ShareInfo.getInstance().getPositioner());
@@ -275,6 +256,12 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .getStatistics(params)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
+                .onErrorResumeNext(it -> {
+                    BaseReq<ArrayList<EvaluateTag>> req = new BaseReq<>();
+                    req.setCode("0");
+                    req.setData(new ArrayList<>());
+                    return Observable.just(req);
+                })
                 .flatMap(it -> {
                     if (it.isSuccess()) {
                         return Observable.just(it);

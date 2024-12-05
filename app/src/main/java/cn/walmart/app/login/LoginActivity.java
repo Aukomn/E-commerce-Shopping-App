@@ -294,7 +294,7 @@ public class LoginActivity extends HyperBaseActivity {
     private void initPrivacyText() {
         textSpannable(
                 binding.tvLoginPrivacy,
-                "我已认真阅读并同意沃尔玛到家《隐私政策》、《用户服务协议》并授权沃尔玛到家使用该账号信息",
+                "我已认真阅读并同意沃尔玛《隐私政策》、《用户服务协议》并授权沃尔玛使用该账号信息",
                 new String[]{"《隐私政策》", "《用户服务协议》"},
                 new View.OnClickListener[]{
                         view -> {
@@ -310,7 +310,7 @@ public class LoginActivity extends HyperBaseActivity {
     private void initSDKText() {
         textSpannable(
                 binding.tvLoginSdk,
-                "我已认真阅读并同意沃尔玛到家《SDK获取个人信息条款》和《与第三方共享信息条款》",
+                "我已认真阅读并同意沃尔玛《SDK获取个人信息条款》和《与第三方共享信息条款》",
                 new String[]{"《SDK获取个人信息条款》", "《与第三方共享信息条款》"},
                 new View.OnClickListener[]{
                         view -> {
@@ -458,7 +458,7 @@ public class LoginActivity extends HyperBaseActivity {
         TextView textView = dialog.findViewById(R.id.message);
         textSpannable(
                 textView,
-                "请阅读并同意沃尔玛到家《隐私政策》、《用户服务协议》、《SDK获取个人信息条款》、《与第三方共享信息条款》并授权沃尔玛到家使用该账号信息",
+                "请阅读并同意沃尔玛《隐私政策》、《用户服务协议》、《SDK获取个人信息条款》、《与第三方共享信息条款》并授权沃尔玛使用该账号信息",
                 new String[]{"《隐私政策》", "《用户服务协议》", "《SDK获取个人信息条款》", "《与第三方共享信息条款》"},
                 new View.OnClickListener[]{
                         view -> bumpProtocolPage(1001),
