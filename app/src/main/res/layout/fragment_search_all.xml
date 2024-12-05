@@ -24,21 +24,56 @@
             android:layout_marginRight="@dimen/dp_6"
             android:src="@mipmap/ic_back_blank" />
 
-        <TextView
-            android:id="@+id/et_key"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/shape_border_0787f3_co_24"
-            android:drawableLeft="@mipmap/ic_search"
-            android:drawablePadding="@dimen/dp_8"
-            android:gravity="center_vertical"
-            android:hint="@string/category_search_hint"
-            android:paddingStart="@dimen/dp_14"
-            android:paddingEnd="@dimen/dp_14"
-            android:textColor="@color/color_888E91"
-            android:textSize="13sp"
-            tools:text="" />
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:padding="@dimen/dp_8"
+                android:src="@mipmap/ic_search" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/shape_border_f3f5f6_co_90_2"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingLeft="10dp"
+                android:paddingTop="2dp"
+                android:paddingRight="8dp"
+                android:paddingBottom="2dp">
+
+                <TextView
+                    android:id="@+id/et_key"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text=""
+                    android:textColor="#FF000000"
+                    android:textSize="13sp"
+                    tools:text="螃蟹" />
+
+                <ImageView
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="0.5dp"
+                    android:src="@drawable/icon_search_clear" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="wrap_content"
+                android:layout_height="10dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
 
         <RelativeLayout
             android:id="@+id/goto_cart_layout"
