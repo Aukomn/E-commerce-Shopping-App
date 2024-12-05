@@ -45,6 +45,7 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.DisplayWindowBannerDataBean;
+import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.MagicCubeDataBean;
 import cn.walmart.app.platform.home.bean.MagicCubesBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
@@ -69,9 +70,10 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
     private float radius = 0;//module圆角
     //module对应的商品数据
     private HashMap<Integer, List<GoodModuleDataBean.ListObj>> windowGoodsMap = new HashMap<>();
-    private HashMap<Banner, Integer> bannerMap = new HashMap<>();
+    private HashMap<Integer, BannerAdapter> bannerAdapterHashMap = new HashMap<>();
+    private HashMap<Integer, Banner> bannerMap = new HashMap<>();
 
-    private MutableLiveData<List<List<DisplayWindowBannerDataBean>>> moduleGoods = new MutableLiveData<>();
+    private MutableLiveData<HashMap<Integer,List<DisplayWindowBannerDataBean>>> moduleGoods = new MutableLiveData<>();
 
     @Override
     public int viewType() {
@@ -91,6 +93,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
     public void convert(@NonNull BaseViewHolderExt holder, PlatformPageMultiItem item, int position) {
         windowGoodsMap.clear();
         bannerMap.clear();
+        bannerAdapterHashMap.clear();
         ReleasePageBean.ModuleListBean moduleListBean = item.getModuleListBean();
         TemplateVariableBean templateVariableBean = moduleListBean.getTemplateVariable();
         moduleType = templateVariableBean.getStyle();
@@ -107,11 +110,11 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 if (magicCubes.get(i).getSize().equals("1")) {
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
                     lp.setMargins(8, 8, 8, 0);
-                    llProvider.addView(setWindowView1(magicCubes.get(i)), lp);
+                    llProvider.addView(setWindowView1(i,magicCubes.get(i)), lp);
                 } else {
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
                     lp.setMargins(8, 8, 8, 0);
-                    llProvider.addView(setWindowView2(magicCubes.get(i)), lp);
+                    llProvider.addView(setWindowView2(i,magicCubes.get(i)), lp);
                 }
             }
         }
@@ -120,10 +123,21 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
     }
 
     private void initObserver() {
-        moduleGoods.observe(this.mFragment, new Observer<List<List<DisplayWindowBannerDataBean>>>() {
+        moduleGoods.observe(this.mFragment, new Observer<HashMap<Integer,List<DisplayWindowBannerDataBean>>>() {
             @Override
-            public void onChanged(List<List<DisplayWindowBannerDataBean>> list) {
-                Iterator<Map.Entry<Banner, Integer>> iterator = bannerMap.entrySet().iterator();
+            public void onChanged(HashMap<Integer,List<DisplayWindowBannerDataBean>> map) {
+                for (int i = 0;i<map.size();i++){
+                    List<DisplayWindowBannerDataBean> list = map.get(i);
+                    Banner banner = bannerMap.get(i);
+                    BannerAdapter adapter = bannerAdapterHashMap.get(i);
+                    if (adapter != null && banner != null){
+                        adapter.setDatas(list);
+                        if (banner.getAdapter() == null){
+                            banner.setAdapter(adapter);
+                        }
+                    }
+                }
+                /*Iterator<Map.Entry<Banner, Integer>> iterator = bannerMap.entrySet().iterator();
                 for (int i = 0; i < list.size(); i++) {
                     List<DisplayWindowBannerDataBean> bannerData = list.get(i);
                     if (iterator.hasNext()){
@@ -134,16 +148,10 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                             banner.setAdapter(bannerItemAdapter);
                         } else {
                             BannerItem2Adapter bannerItemAdapter = new BannerItem2Adapter(bannerData);
-                            bannerItemAdapter.setOnBannerListener(new OnBannerListener() {
-                                @Override
-                                public void OnBannerClick(Object data, int position) {
-                                    ToastUtil.alert(mFragment.getContext(),"营销页2222");
-                                }
-                            });
                             banner.setAdapter(bannerItemAdapter);
                         }
                     }
-                }
+                }*/
             }
         });
     }
@@ -176,8 +184,8 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                                 windowGoodsMap.get(index).add(good);
                             }
                         }
-                        List<List<DisplayWindowBannerDataBean>> data = new ArrayList<>();
-                        if (moduleType == 1) {
+                        HashMap<Integer,List<DisplayWindowBannerDataBean>> data = new HashMap<>();
+                        if (moduleType == 1) {//一行2大
                             for (Integer index : windowGoodsMap.keySet()) {
                                 List<GoodModuleDataBean.ListObj> obj = windowGoodsMap.get(index);
                                 List<DisplayWindowBannerDataBean> child = new ArrayList<>();
@@ -193,9 +201,9 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                                         bd.setPrice2(obj.get(i).getPrice());
                                     }
                                 }
-                                data.add(child);
+                                data.put(index,child);
                             }
-                        } else if (moduleType == 2) {
+                        } else if (moduleType == 2) {//一行1大2小
                             for (Integer index : windowGoodsMap.keySet()) {
                                 List<GoodModuleDataBean.ListObj> obj = windowGoodsMap.get(index);
                                 List<DisplayWindowBannerDataBean> child = new ArrayList<>();
@@ -220,18 +228,19 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                                         child.add(bd);
                                     }
                                 }
-                                data.add(child);
+                                data.put(index,child);
                             }
-                        } else {
-                            for (List<GoodModuleDataBean.ListObj> obj : windowGoodsMap.values()) {
+                        } else {//一行3小
+                            for (Integer index : windowGoodsMap.keySet()) {
                                 List<DisplayWindowBannerDataBean> child = new ArrayList<>();
+                                List<GoodModuleDataBean.ListObj> obj = windowGoodsMap.get(index);
                                 for (int i = 0; i < obj.size(); i++) {
                                     DisplayWindowBannerDataBean bd = new DisplayWindowBannerDataBean();
                                     bd.setPicUrl1(obj.get(i).getPicUrl());
                                     bd.setPrice1(obj.get(i).getPrice());
                                     child.add(bd);
                                 }
-                                data.add(child);
+                                data.put(index,child);
                             }
                         }
                         moduleGoods.postValue(data);
@@ -239,7 +248,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 });
     }
 
-    private View setWindowView1(MagicCubesBean magicCubesBean) {
+    private View setWindowView1(int index,MagicCubesBean magicCubesBean) {
         List<MagicCubeDataBean> listBean = magicCubesBean.getDataList();
         View v = LayoutInflater.from(mContext).inflate(R.layout.provider_home_display_window1, null);
         if (listBean != null && listBean.size() > 0) {
@@ -274,12 +283,6 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             tvSlogan.setTextColor(Color.parseColor(bean.getSubTitleNameColor()));
             Banner banner = v.findViewById(R.id.banner);
             banner.setScrollTime(400);
-            banner.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    LinkDataUtil.setLinkClick(mFragment,bean.getLink());
-                }
-            });
             banner.addOnPageChangeListener(new OnPageChangeListener() {
                 @Override
                 public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
@@ -306,12 +309,14 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
 
                 }
             });
-            bannerMap.put(banner, 1);
+            BannerItemAdapter bannerItemAdapter = new BannerItemAdapter(null,bean.getLink());
+            bannerAdapterHashMap.put(index,bannerItemAdapter);
+            bannerMap.put(index,banner);
         }
         return v;
     }
 
-    private View setWindowView2(MagicCubesBean magicCubesBean) {
+    private View setWindowView2(int index,MagicCubesBean magicCubesBean) {
         List<MagicCubeDataBean> listBean = magicCubesBean.getDataList();
         View v = LayoutInflater.from(mContext).inflate(R.layout.provider_home_display_window2, null);
         if (listBean != null && listBean.size() > 0) {
@@ -378,12 +383,6 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             LinearLayout llValue = v.findViewById(R.id.llValue);
             Banner banner = v.findViewById(R.id.banner1);
             banner.setScrollTime(400);
-            banner.setOnBannerListener(new OnBannerListener() {
-                @Override
-                public void OnBannerClick(Object data, int position) {
-                    LinkDataUtil.setLinkClick(mFragment,bean.getLink());
-                }
-            });
             banner.addOnPageChangeListener(new OnPageChangeListener() {
                 @Override
                 public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
@@ -415,7 +414,9 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 public void onPageScrollStateChanged(int state) {
                 }
             });
-            bannerMap.put(banner, 2);
+            BannerItem2Adapter bannerItemAdapter = new BannerItem2Adapter(null,bean.getLink());
+            bannerAdapterHashMap.put(index,bannerItemAdapter);
+            bannerMap.put(index,banner);
         }
         return v;
     }
@@ -442,9 +443,10 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
     }
 
     class BannerItemAdapter extends BannerAdapter<DisplayWindowBannerDataBean, BaseViewHolderExt> {
-
-        public BannerItemAdapter(List<DisplayWindowBannerDataBean> list) {
+        private LinkBean link = null;
+        public BannerItemAdapter(List<DisplayWindowBannerDataBean> list, LinkBean link) {
             super(list);
+            this.link = link;
         }
 
         @Override
@@ -461,13 +463,20 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         public void onBindView(BaseViewHolderExt holder, DisplayWindowBannerDataBean data, int position, int size) {
             RatioImageView imageView = holder.getView(R.id.ivImage);
             Glide.with(mContext).load(data.getPicUrl1()).into(imageView);
+            imageView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    LinkDataUtil.setLinkClick(mFragment,link);
+                }
+            });
         }
     }
 
     class BannerItem2Adapter extends BannerAdapter<DisplayWindowBannerDataBean, BaseViewHolderExt> {
-
-        public BannerItem2Adapter(List<DisplayWindowBannerDataBean> list) {
+        private LinkBean link = null;
+        public BannerItem2Adapter(List<DisplayWindowBannerDataBean> list, LinkBean link) {
             super(list);
+            this.link = link;
         }
 
         @Override
@@ -482,10 +491,17 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
 
         @Override
         public void onBindView(BaseViewHolderExt holder, DisplayWindowBannerDataBean data, int position, int size) {
+            ConstraintLayout clItem = holder.getView(R.id.clItem);
             RatioImageView imageView1 = holder.getView(R.id.ivImage1);
             RatioImageView imageView2 = holder.getView(R.id.ivImage2);
             Glide.with(mContext).load(data.getPicUrl1()).into(imageView1);
             Glide.with(mContext).load(data.getPicUrl2()).into(imageView2);
+            clItem.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    LinkDataUtil.setLinkClick(mFragment,link);
+                }
+            });
         }
     }
 
