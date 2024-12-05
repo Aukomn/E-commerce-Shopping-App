@@ -238,7 +238,11 @@ public class OrderListFragment extends BaseFragment {
             @Override
             public void goPay(OrderListEntity item, int position) {
                 if(!TextUtils.isEmpty(item.parentOrderCode)&&!item.parentOrderCode.equals("0")){
-                    getGoodList(item.parentOrderCode,true);//合并支付
+                    if(item.orderStatus==1010){
+                        getGoodList(item.parentOrderCode,true);//合并支付
+                    }else {
+                        showPaymentPopup(item.orderCode, item.paymentAmount, true);
+                    }
                 }else {
                     showPaymentPopup(item.orderCode, item.paymentAmount, true);
                 }
@@ -268,7 +272,11 @@ public class OrderListFragment extends BaseFragment {
             public void onCancel(OrderListEntity item, int position) {
 //                cancelOrder(item.orderCode, true);
                 if(!TextUtils.isEmpty(item.parentOrderCode)&&!item.parentOrderCode.equals("0")){
-                    getGoodList(item.parentOrderCode,false);//合并取消
+                    if(item.orderStatus==1010){
+                        getGoodList(item.parentOrderCode,true);//合并支付
+                    }else {
+                        getCancelReason(item.orderCode);
+                    }
                 }else {
                     getCancelReason(item.orderCode);
                 }
@@ -382,10 +390,10 @@ public class OrderListFragment extends BaseFragment {
         isxuanzheShop=0;
         View inflateCard = View.inflate(getActivity(), R.layout.show_activity_carlayout, null);
         popupWindowCard = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
-        if(itemListDTOS.size()>=4){
+//        if(itemListDTOS.size()>=4){
             int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 500, getResources().getDisplayMetrics());
             popupWindowCard.setHeight(heightInPx);
-        }
+//        }
         popupWindowCard.setFocusable(true);
         popupWindowCard.setOutsideTouchable(true);
         popupWindowCard.setAnimationStyle(R.style.anim_menu_bottombar);
@@ -584,7 +592,12 @@ public class OrderListFragment extends BaseFragment {
                 .subscribe(result -> {
                     hideLoading();
                     if(result.isSuccess()){
-                        showToast("已有"+isxuanzheShop+"件商品加入购物车");
+                        if(isxuanzheShop>0){
+                            showToast("已有"+isxuanzheShop+"件商品加入购物车");
+                        }else {
+                            showToast("已有"+isxuanzheShopAdd+"件商品加入购物车");
+
+                        }
                         if(popupWindowCard!=null){
                             popupWindowCard.dismiss();
                         }
@@ -828,8 +841,7 @@ public class OrderListFragment extends BaseFragment {
 
                 }, throwable -> {
                     hideLoading();
-                    ToastUtil.alert(getContext(), "系统异常！");
-                    Timber.e(throwable, throwable.getMessage());
+                    showToast("系统异常");
                 });
     }
 
@@ -1207,29 +1219,86 @@ public class OrderListFragment extends BaseFragment {
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
+    private String orderCode;
+    private int isxuanzheShopAdd;
+    private void getCartAgainPayNew(){
+        Map<String, Object> option = new HashMap<>();
+        option.put("orderCode", orderCode);
+        AddCartReq.AddressReq params = AddCartReq.createAddress();
+        option.put("processType", "3");
+        option.put("addAddress", params);
+        option.put("businessType", "1");
+        option.put("activityPlatform", "1");
+        option.put("positioner", ShareInfo.getInstance().getPositioner());
+        option.put("areaCode", params.cityCode);
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getReturnAgainUpdate(option)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    Log.d("=====result==","=="+result.data.itemList.size());
+                    hideLoading();
+                    if (result != null && result.code.equals("0")) {
+                        if(result.data.itemList!=null&&result.data.itemList.size()>0){
+                            itemListDTOS.clear();
+                            itemListDTOS.addAll(result.data.itemList);
+                            isxuanzheShopAdd=0;
+                            for (int i=0;i<itemListDTOS.size();i++){
+                                itemListDTOS.get(i).isCheckBox=true;
+                                isxuanzheShopAdd=isxuanzheShopAdd+itemListDTOS.get(i).num;
+                            }
+                            addCart();
+                        }else {
+                            ShowDialogShopNull();
+                        }
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    Log.e("=====resultgetMessage==","=="+throwable.getMessage());
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
+    private boolean isCheckedAdd;
     @SuppressLint("CheckResult")
     private void showCancelDialog(String orderNo, List<CancelOrderReason> list) {
+        orderCode=orderNo;
         CancelOrderReasonDialog.newInstance(getContext(), list)
-                .setOnCheckListener(item -> {
-                    Map<String, Object> options = new HashMap<>();
-                    options.put("orderCancelReasonId", item.code);
-                    options.put("orderCsCancelReason", item.value);
-                    options.put("platformId", 3);
-                    options.put("orderCode", orderNo);
-                    showLoading();
-                    RetrofitClient.getInstance().getNewApiService()
-                            .cancelOrder(options)
-                            .compose(OrderListFragment.this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                            .subscribeOn(Schedulers.io())
-                            .observeOn(AndroidSchedulers.mainThread())
-                            .subscribe(result -> {
-                                hideLoading();
-                                EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
-                                showToast("取消订单成功");
-                            }, throwable -> {
-                                hideLoading();
-                                Timber.e(throwable, throwable.getMessage());
-                            });
+                .setOnCheckListener(new CancelOrderReasonDialog.OnCheckListener() {
+                    @Override
+                    public void onCheck(CancelOrderReason item) {
+                        Log.d("===isCheckedAdd==","=="+isCheckedAdd);
+                        if(isCheckedAdd){
+                            getCartAgainPayNew();
+                        }
+                        Map<String, Object> options = new HashMap<>();
+                        options.put("orderCancelReasonId", item.code);
+                        options.put("orderCsCancelReason", item.value);
+                        options.put("platformId", 3);
+                        options.put("orderCode", orderNo);
+                        showLoading();
+                        RetrofitClient.getInstance().getNewApiService()
+                                .cancelOrder(options)
+                                .compose(OrderListFragment.this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                                .subscribeOn(Schedulers.io())
+                                .observeOn(AndroidSchedulers.mainThread())
+                                .subscribe(result -> {
+                                    hideLoading();
+                                    EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
+                                    showToast(""+result.getMessage());
+                                }, throwable -> {
+                                    hideLoading();
+                                    Timber.e(throwable, throwable.getMessage());
+                                });
+                    }
+
+                    @Override
+                    public void onISAddCheck(boolean isChecked) {
+                        isCheckedAdd=isChecked;
+                    }
                 }).show();
     }
 

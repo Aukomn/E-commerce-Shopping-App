@@ -6,6 +6,7 @@
     android:layout_marginLeft="8dp"
     android:layout_marginTop="8dp"
     android:layout_marginRight="8dp"
+    android:id="@+id/cl_itemOnclick"
     android:padding="12dp"
     android:background="@drawable/shape_ffffff_16">
 
@@ -14,6 +15,17 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="申请时间"
+        android:textColor="@color/color_5c6163"
+        android:textSize="13sp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_id"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="申请时间"
+        android:visibility="gone"
         android:textColor="@color/color_5c6163"
         android:textSize="13sp"
         app:layout_constraintLeft_toLeftOf="parent"

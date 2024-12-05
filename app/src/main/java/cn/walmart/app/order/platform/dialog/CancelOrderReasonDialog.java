@@ -47,6 +47,19 @@ public class CancelOrderReasonDialog extends Dialog {
 //        binding.recyclerView.setLayoutManager(new LinearLayoutManager(context));
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
         mAdapter.setNewData(list);
+        binding.checkboxJC.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(binding.checkboxJC.isChecked()){
+                    binding.checkboxJC.setChecked(false);
+                }else {
+                    binding.checkboxJC.setChecked(true);
+                }
+                if (onCheckListener != null) {
+                    onCheckListener.onISAddCheck(binding.checkboxJC.isChecked());
+                }
+            }
+        });
         binding.llJiangbenbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -54,6 +67,9 @@ public class CancelOrderReasonDialog extends Dialog {
                     binding.checkboxJC.setChecked(false);
                 }else {
                     binding.checkboxJC.setChecked(true);
+                }
+                if (onCheckListener != null) {
+                    onCheckListener.onISAddCheck(binding.checkboxJC.isChecked());
                 }
             }
         });
@@ -82,6 +98,9 @@ public class CancelOrderReasonDialog extends Dialog {
 
     public interface OnCheckListener {
         void onCheck(CancelOrderReason item);
+
+        void onISAddCheck(boolean isAddCheck);
+
     }
 
     private OnCheckListener onCheckListener;

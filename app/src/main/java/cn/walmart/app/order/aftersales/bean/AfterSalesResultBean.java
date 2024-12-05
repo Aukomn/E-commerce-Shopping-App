@@ -12,6 +12,16 @@ public class AfterSalesResultBean {
     private String code;
     private String message;
     private List<String> data;
+    private String errorMessage;
+
+    public String getErrorMessage() {
+        return errorMessage;
+    }
+
+    public void setErrorMessage(String errorMessage) {
+        this.errorMessage = errorMessage;
+    }
+
     private boolean success;
     public void setCode(String code) {
         this.code = code;

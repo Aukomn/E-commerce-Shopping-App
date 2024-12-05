@@ -54,6 +54,13 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         supportFragment.start(fragment);
     }
 
+    public static SupportFragment newInstance(String goodsId) {
+        GoodsDetailFragment fragment = new GoodsDetailFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString("goodsId", goodsId);
+        fragment.setArguments(bundle);
+        return fragment;
+    }
 
     @Nullable
     @Override
@@ -348,10 +355,10 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        GSYVideoManager.releaseAllVideos();
         moduleProduct.onDestroyView();
         moduleReviews.onDestroyView();
         moduleFeature.onDestroyView();
         binding = null;
-        GSYVideoManager.releaseAllVideos();
     }
 }

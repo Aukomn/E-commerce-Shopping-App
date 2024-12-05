@@ -2207,6 +2207,11 @@ public interface ApiService2 {
     Observable<ResultCode<UpgradeBean>> getUpgrade(@Query("platformId") int platformId,
                                                    @Query("uniqueCode") String uniqueCode);
 
+    // 升级
+    @GET("social-web/app/upgrade/get")
+    Observable<ResultCode<UpgradeBean>> getUpgrade2(@Query("platformId") int platformId,
+                                                   @Query("uniqueCode") String uniqueCode);
+
     //收银台查询支付状态
     @FormUrlEncoded
     @POST("opay-web/queryPayOrder")
@@ -2676,7 +2681,7 @@ public interface ApiService2 {
     /**
      * 获取商品价格、庫存
      */
-    @GET("/social-web/frontapi/searchresult/mp/pricestock/list?activityPlatform=1&priceType=7&stockType=3")
+    @GET("/social-web/frontapi/searchresult/mp/pricestock/list?activityPlatform=1&priceType=7&stockType=3&queryHermesTag=1")
     Observable<BaseReq<List<CategoryProductsPriceEntity>>> getProductPrice(
             @Query("ids") String ids, @Query("areaCode") String areaCode, @Query("positioner") String positioner
     );
@@ -2824,6 +2829,9 @@ public interface ApiService2 {
             @Query("itemsPerPage") int itemsPerPage,
             @Query("sequenceId") int sequenceId
     );
+
+    @GET("cms-web/frontapi/common/module/product/get")
+    Observable<ResultCode<GoodModuleDataBean>> getProductHome(@QueryMap Map<String, Object> params);
 
     @POST("frontier-trade-web/frontapi/checkout/initorder/post")
     Observable<HttpResponse<String>> initordernew(
@@ -3088,6 +3096,6 @@ public interface ApiService2 {
 
     //售后单列表
     @GET("/oms-api/frontapi/myreverseordercenter/query/list")
-    Observable<ResponseBody> myreverseordercenterquerylist(@Query("page") String page,@Query("limit") String limit);
+    Observable<ResponseBody> myreverseordercenterquerylist(@Query("page") String page,@Query("limit") String limit,@Query("ids") String ids);
 
 }

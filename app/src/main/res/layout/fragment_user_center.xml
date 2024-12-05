@@ -13,7 +13,8 @@
         android:layout_height="wrap_content"
         android:background="@null"
         android:fadingEdge="none"
-        app:elevation="0dp">-->
+        app:elevation="0dp">
+    </com.google.android.material.appbar.AppBarLayout>-->
 
         <androidx.core.widget.NestedScrollView
             android:id="@+id/nsl_user_center"
@@ -403,5 +404,4 @@
             </LinearLayout>
 
         </androidx.core.widget.NestedScrollView>
-    <!--</com.google.android.material.appbar.AppBarLayout>-->
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

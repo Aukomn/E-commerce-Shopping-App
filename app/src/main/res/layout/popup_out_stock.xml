@@ -25,7 +25,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
-                android:text="选择放置地点"
+                android:text="如遇缺货"
                 android:textColor="#111314"
                 android:textSize="@dimen/sp_16"
                 android:textStyle="bold"

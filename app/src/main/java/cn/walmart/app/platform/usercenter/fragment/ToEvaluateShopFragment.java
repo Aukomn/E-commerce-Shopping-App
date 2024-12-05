@@ -535,6 +535,11 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 if(orderlist.size()>0){
                     getShopBiaoQian(orderlist.get(0).getStoreMpId()+"","0");
                 }
+                for(int i2=0;i2<evaluateTagNamesDTOS.size();i2++){
+                    if(i2<=2){
+                        evaluateTagNamesDTOS.get(i2).setSelect(true);
+                    }
+                }
                 tv_QSMYD.setVisibility(View.VISIBLE);
                 tv_SJMYD.setVisibility(View.VISIBLE);
                 reccy_QSMYDView.setVisibility(View.VISIBLE);
@@ -646,7 +651,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
         option.put("userMPCommentList", commentAddList);
         option.put("storeId", ""+detailInfo.getStoreId());
-
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -692,7 +696,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 evaluateTagNamesDTO.evaluateTagId=result.data.get(i).evaluateTagId+"";
                                 evaluateTagNamesDTO.evaluateTagNames=result.data.get(i).evaluateTagNames.get(i2)+"";
                                 evaluateTagNamesDTOS.add(evaluateTagNamesDTO);
-
                             }
                         }
                         BaseRVAdapterSP.notifyDataSetChanged();

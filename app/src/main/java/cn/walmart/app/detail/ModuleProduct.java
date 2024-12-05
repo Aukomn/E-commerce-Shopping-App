@@ -134,7 +134,7 @@ public class ModuleProduct {
                 binding.tvGoodsLinePrice.setPaintFlags(binding.tvGoodsLinePrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
             }
 
-            if ("新人价".equals(it.hermesPriceTag)) {
+            if (it.hermesType != null && it.hermesType == 1400) {
                 binding.groupNewPrice.setVisibility(View.VISIBLE);
             } else {
                 binding.groupNewPrice.setVisibility(View.GONE);
@@ -179,7 +179,6 @@ public class ModuleProduct {
                 for (RespCouponTag respCouponTag : it) {
                     if (respCouponTag.getCouponTagList() != null && !respCouponTag.getCouponTagList().isEmpty()) {
                         for (int i = 0; i < respCouponTag.getCouponTagList().size(); i++) {
-                            if (binding.flCouponLayout.getChildCount() > 1) break;
                             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                             params.setFlexShrink(0);
                             boolean isCard = respCouponTag.getCouponTagList().get(i).getIsInterestCard() != null && respCouponTag.getCouponTagList().get(i).getIsInterestCard() == 1;
@@ -195,7 +194,6 @@ public class ModuleProduct {
                     }
                     if (respCouponTag.getOptionTagList() != null && !respCouponTag.getOptionTagList().isEmpty()) {
                         for (int i = 0; i < respCouponTag.getOptionTagList().size(); i++) {
-                            if (binding.flCouponLayout.getChildCount() > 1) break;
                             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                             params.setFlexShrink(0);
                             View view = fragment.getLayoutInflater().inflate(R.layout.promotions_tag_view, binding.flCouponLayout, false);

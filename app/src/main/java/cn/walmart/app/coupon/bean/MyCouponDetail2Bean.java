@@ -52,7 +52,7 @@ public class MyCouponDetail2Bean {
         private int useLimit;
         private int subType;
         private int type;
-        private int faceValue;
+        private String faceValue;
         private String startTime;
         private String endTime;
         private String unusableReasons;
@@ -147,11 +147,11 @@ public class MyCouponDetail2Bean {
             this.type = type;
         }
 
-        public int getFaceValue() {
+        public String getFaceValue() {
             return faceValue;
         }
 
-        public void setFaceValue(int faceValue) {
+        public void setFaceValue(String faceValue) {
             this.faceValue = faceValue;
         }
 

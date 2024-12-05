@@ -55,7 +55,6 @@ import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.constant.RefreshState;
 import com.scwang.smartrefresh.layout.listener.SimpleMultiPurposeListener;
-import com.sobot.chat.utils.SharedPreferencesUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -117,7 +116,6 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.LinkJumpHelper;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PreferenceUtil;
 import cn.walmart.app.utils.ScreenUtil;
@@ -601,6 +599,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
         mContainerRV.setAdapter(mCmsHomeAdapter);
 
+        mRefreshLy.setEnableLoadMore(false);
         mRefreshLy.setOnMultiPurposeListener(getRefreshListener());
 
         //这里加载一下，可以让导航栏显示
@@ -720,12 +719,9 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     @SuppressLint("CheckResult")
     private void updataAPKData() {
-        if (closeApi) {
-            return;
-        }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getUpgrade(0, "yjg.app.android")
+                .getUpgrade2(0, "com.walmart.o2o")
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {

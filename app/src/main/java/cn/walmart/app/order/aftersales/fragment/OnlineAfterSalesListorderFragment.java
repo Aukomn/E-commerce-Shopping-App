@@ -13,6 +13,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
+import com.shuyu.gsyvideoplayer.utils.NetworkUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -200,10 +201,9 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
         afterSalesListorderAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+                AfterOrderBean.DataDTO dataDTO = dataDTOList.get(i);
                 try {
                     if (view.getId() == R.id.tv_apply) {
-                        AfterOrderBean.DataDTO dataDTO = dataDTOList.get(i);
-
                         if(dataDTO.getReturnStatus()==4020||dataDTO.getReturnStatus()==4041||dataDTO.getReturnStatus()==9000){
                             ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(dataDTO.getOrderCode()));
                         }
@@ -211,6 +211,9 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             Log.v("--->getReturnStatus", "getReturnStatus="+dataDTO.getReturnStatus()+"getOrderCode="+dataDTO.getOrderCode()+",getReturnCode="+dataDTO.getReturnCode());
                             ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTO.getId()+""));
                         }
+                    }else if (view.getId()==R.id.cl_itemOnclick){
+                        ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTO.getId()+""));
+
                     }
                 }catch (Exception e){
                     e.printStackTrace();
@@ -220,7 +223,12 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
         });
         myreverseordercenterquerylist();
     }
-    public static OnlineAfterSalesListorderFragment newInstance() {
+    public static final String EXTRA_ORDER_CODE = "orderCodeids";
+    private static String orderCodeIds;
+
+    public static OnlineAfterSalesListorderFragment newInstance(String orderCodeids) {
+        orderCodeIds=orderCodeids;
+        Log.d("====orderCodeids=3333","=="+orderCodeIds);
         OnlineAfterSalesListorderFragment fragment = new OnlineAfterSalesListorderFragment();
         return fragment;
     }
@@ -232,7 +240,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
     public void myreverseordercenterquerylist() {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .myreverseordercenterquerylist(page + "",limit)
+                .myreverseordercenterquerylist(page + "",limit,orderCodeIds)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(new Observer<ResponseBody>() {

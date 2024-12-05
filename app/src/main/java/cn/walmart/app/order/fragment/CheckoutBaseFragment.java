@@ -321,6 +321,9 @@ public abstract class CheckoutBaseFragment extends BaseFragment {
         if("130029".equals(code)){
             message = "因收货地址变更，商品信息有变化，请返回购物车重新确认";
         }
+        if("130401".equals(code)){
+            message = "商品信息有变化，请返回购物车重新确认";
+        }
         new PromptNewPopup(getContext())
                 .setContent(message)
                 .setRightText("返回购物车")

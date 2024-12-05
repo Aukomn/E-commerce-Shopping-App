@@ -206,7 +206,7 @@ public class AnnulAccountDialog extends NewBaseDialog implements View.OnClickLis
                 .observeOn(AndroidSchedulers.mainThread())
                 .flatMap(registerResponse -> {
                     if (registerResponse.getCode().equals("0")) {
-                        return RetrofitClient.getInstance().getNewApiService().logOffAdd().subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS);
+                        return RetrofitClient.getInstance().getNewApiService().logOffAdd().subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS)     .observeOn(AndroidSchedulers.mainThread());
                     } else {
                         DialogUtil.dismissYJGLoadingDialog();
                         ToastUtil.alertDefault(context, !TextUtils.isEmpty(registerResponse.getMessage())?registerResponse.getMessage():"注销失败")    ;
@@ -214,7 +214,7 @@ public class AnnulAccountDialog extends NewBaseDialog implements View.OnClickLis
                     }
                 }).flatMap(logOffAddResponse -> {
                     if (logOffAddResponse.getCode().equals("0")) {
-                        return RetrofitClient.getInstance().getNewApiService().logOffUpdate("默认注销原因").subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS);
+                        return RetrofitClient.getInstance().getNewApiService().logOffUpdate("默认注销原因").subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS)     .observeOn(AndroidSchedulers.mainThread());
                     } else {
                         // 返回一个空的 Observable 表示错误
                         DialogUtil.dismissYJGLoadingDialog();
