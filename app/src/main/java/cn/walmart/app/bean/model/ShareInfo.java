@@ -121,6 +121,17 @@ public class ShareInfo {
     /** 收货地址列表 */
     private List<AddressListItem> deliveryAddressList;
 
+    /** 店铺信息是否初始化完成 */
+    private boolean isPositionerInited = false;
+
+    public boolean isPositionerInited() {
+        return isPositionerInited;
+    }
+
+    public void setPositionerInited(boolean positionerInited) {
+        isPositionerInited = positionerInited;
+    }
+
     public List<AddressListItem> getDeliveryAddressList() {
         return deliveryAddressList;
     }

@@ -213,7 +213,7 @@ public class MainFragment extends BaseFragment {
                             }
                         }
                         // 更新购物车数量
-                        updateCartCount();
+//                        updateCartCount();
                     }, throwable -> {
                         Log.v("dsfdsdss", "==" + throwable.getMessage());
                         hideLoading();
@@ -230,7 +230,9 @@ public class MainFragment extends BaseFragment {
             mShakeHelper.start();
         }
         // 更新购物车数量
-        updateCartCount();
+        if (ShareInfo.getInstance().isPositionerInited()) {
+            updateCartCount();
+        }
     }
 
     @Override
