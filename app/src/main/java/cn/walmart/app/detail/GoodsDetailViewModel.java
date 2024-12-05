@@ -82,7 +82,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 )
                 .flatMap(it -> {
                     int deliveryTypes = 2;
-                    if (TextUtils.isEmpty(it.getFirst().productVO.deliveryTypes)) {
+                    if (!TextUtils.isEmpty(it.getFirst().productVO.deliveryTypes)) {
                         try {
                             deliveryTypes = Integer.parseInt(it.getFirst().productVO.deliveryTypes.split(",")[0]);
                         } catch (Exception e) {
