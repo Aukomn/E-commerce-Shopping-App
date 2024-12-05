@@ -886,11 +886,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             NewCartBean.HermesBean hermesBean = result.getHermesList().get(0);
 
                             if (hermesBean != null) {
-                                if (hermesBean.isSatisfy()) {
+                                if (hermesBean.isSatisfy()&&hermesBean.isSatisfyLimit()) {
                                     buy_coupon_cart.setVisibility(View.GONE);
                                 } else {
                                     buy_coupon_cart.setVisibility(View.VISIBLE);
-
                                 }
                                 ticket_rl.setVisibility(View.VISIBLE);
                                 ticket_type.setText(!TextUtils.isEmpty(hermesBean.getTagName()) ? hermesBean.getTagName() : "");
@@ -1362,7 +1361,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     tips.setText(!TextUtils.isEmpty(hermesListBean.getTips()) ? hermesListBean.getTips() : "");
                     tv_manjian.setText(!TextUtils.isEmpty(hermesListBean.getTagName()) ? hermesListBean.getTagName() : "");
                     //已满足
-                    go_coudan.setVisibility(!hermesListBean.isSatisfy() ? View.VISIBLE : View.GONE);
+                    go_coudan.setVisibility(!hermesListBean.isSatisfy()||!hermesListBean.isSatisfyLimit() ? View.VISIBLE : View.GONE);
                 } else {
                     rl_manjian.setVisibility(View.GONE);
                 }
