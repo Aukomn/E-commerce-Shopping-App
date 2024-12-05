@@ -6,6 +6,7 @@
     android:layout_marginLeft="8dp"
     android:layout_marginTop="8dp"
     android:layout_marginRight="8dp"
+    android:id="@+id/cl_itemOnclick"
     android:padding="12dp"
     android:background="@drawable/shape_ffffff_16">
 

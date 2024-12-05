@@ -36,16 +36,24 @@ public class NewAfterSalesFragment  extends BaseFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         binding = FragmentNewaftersalesBinding.bind(view);
+        orderCodeids = getArguments().getString(EXTRA_ORDER_CODE);
+        Log.d("====orderCodeids=111","=="+orderCodeids);
+
         ArrayList<Fragment> mlistfragment=new ArrayList<Fragment>();
-        mlistfragment.add(OnlineAfterSalesListorderFragment.newInstance());
+        mlistfragment.add(OnlineAfterSalesListorderFragment.newInstance(orderCodeids));
         mlistfragment.add(StoreAfterSalesListorderFragment.newInstance());
         Viewpager2adapter viewpager2adapter=new Viewpager2adapter(this,mlistfragment);
         binding.viewpager.setAdapter(viewpager2adapter);
         binding.viewpager.setUserInputEnabled(false) ;
         initClickListener();
     }
-    public static NewAfterSalesFragment newInstance(String orderCode) {
+    public static final String EXTRA_ORDER_CODE = "orderCodeids";
+    private String orderCodeids;
+    public static NewAfterSalesFragment newInstance(String orderCodeids) {
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_ORDER_CODE, orderCodeids);
         NewAfterSalesFragment fragment = new NewAfterSalesFragment();
+        fragment.setArguments(bundle);
         return fragment;
     }
     @Override

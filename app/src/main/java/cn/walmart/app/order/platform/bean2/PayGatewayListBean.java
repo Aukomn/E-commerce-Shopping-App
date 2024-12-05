@@ -5,15 +5,35 @@ import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import java.util.List;
 
 public class PayGatewayListBean {
+    private String message;
+    private String code;
 
     private List<PayGatewayList> payGatewayList;
     private List<CommonPayGatewayList> commonPayGatewayList;
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
 
     @Override
     public String toString() {
         return "PayGatewayListBean{" +
                 "payGatewayList=" + payGatewayList +
                 ", commonPayGatewayList=" + commonPayGatewayList +
+                ", message=" + message +
+                ", code=" + code +
                 '}';
     }
 

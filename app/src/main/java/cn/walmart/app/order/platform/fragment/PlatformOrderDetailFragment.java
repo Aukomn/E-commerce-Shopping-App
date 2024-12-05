@@ -110,6 +110,7 @@ import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyAfterSaleFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplySaleListsFragment;
+import cn.walmart.app.order.aftersales.fragment.NewAfterSalesFragment;
 import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragment;
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.comment.fragment.AddToCommentFragment;
@@ -499,7 +500,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 checkRefundNum(orderCode);
                 break;
             case R.id.btn_apply_after_sales:
-                startWithPop(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
+                start(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
                 //申请售后
 //                if (isJdStore) {
 //                    getReturnDetailByOrderCode(false);
@@ -572,7 +573,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //                if(!TextUtils.isEmpty(detailInfo.getParentOrderCode())&&!detailInfo.getParentOrderCode().equals("0")){
 //                    getGoodList(detailInfo.getParentOrderCode(),true);//合并支付
 //                }else {
-                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getNeedPaymentAmount(),true);
+                    showPaymentPopup(detailInfo.getOrderCode(), detailInfo.getPaymentAmount(),true);
 //                }
                 break;
             case R.id.btn_nav:
@@ -715,7 +716,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 break;
             case R.id.tv_shenqingshou://申请售后
-                startWithPop(ApplySaleListsFragment.newInstance(orderId));
+                start(ApplySaleListsFragment.newInstance(orderId));
 
                 break;
             case R.id.tv_shanchudingdan://删除订单
@@ -1705,8 +1706,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     if (!isDestroyed && ll_all != null) {
                         ll_all.setVisibility(View.GONE);
                     }
-                    ToastUtil.alert(getContext(), "系统异常！");
-                    Timber.e(throwable, throwable.getMessage());
+                    showToast("系统异常");
                 });
     }
 
@@ -1747,7 +1747,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 }, throwable -> {
                     hideLoading();
-                    ToastUtil.alert(getContext(), "系统异常！");
+                    showToast("系统异常");
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -2078,6 +2078,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         if(result.getOrderStatus()==1010){
             binding.tvTips.setText("后订单关闭,请及时付款");
         }else {
+            tw_activeNew_timer.setVisibility(View.GONE);
             binding.tvTips.setText(result.headerVO.statusDescribe+"");
         }
         if(result.getOrderStatus()==1999){
@@ -2940,7 +2941,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }
                 }, throwable -> {
                     hideLoading();
-
+                    showToast("系统异常");
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -3219,16 +3220,32 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             String tmvalue = "";
 
             Log.d("==333=",item.getReturnIngItemNum()+"=="+item.getReturnSuccessItemNum());
+            if(item.getReturnOrderNum()>1){
+                if(item.getReturnSuccessItemNum()>0){
+                    tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getReturnSuccessItemNum()+"件";
+                }
+                if(item.getReturnIngItemNum()>0){
+                    tmvalue = tmvalue+" "+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getReturnIngItemNum()+"件";
+                }
+                if(item.getReturnFailItemNum()>0){
+                    tmvalue = tmvalue+" "+ "<font color='#ED220B'>"+"售后失败 " +  "</font>"+item.getReturnFailItemNum() +"件";
+                }
+                if(!TextUtils.isEmpty(tmvalue)){
+                    tmvalue= tmvalue+",共"+ item.getReturnOrderNum()+"笔售后订单";
+                }
+            }else {
+                if(item.getReturnSuccessItemNum()>0){
+                    tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getReturnSuccessItemNum()+"件";
+                }
+                if(item.getReturnIngItemNum()>0){
+                    tmvalue = tmvalue+" "+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getReturnIngItemNum()+"件";
+                }
+                if(item.getReturnFailItemNum()>0){
+                    tmvalue = tmvalue+" "+ "<font color='#ED220B'>"+"售后失败" +  "</font>"+item.getReturnFailItemNum() +"件";
+                }
+            }
 
-            if(item.getReturnSuccessItemNum()>0){
-                tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getReturnSuccessItemNum()+"件";
-            }
-            if(item.getReturnIngItemNum()>0){
-                tmvalue = tmvalue+""+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getReturnIngItemNum()+"件";
-            }
-            if(item.getReturnFailItemNum()>0){
-                tmvalue = tmvalue+""+ "<font color='#ED220B'>"+"售后失败 " +  "</font>"+item.getReturnFailItemNum() +"件";
-            }
+
             if(TextUtils.isEmpty(tmvalue)){
                 tv_ShouHouShop.setVisibility(View.GONE);
             }else {
@@ -3247,11 +3264,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }
                     }
                     Log.d("==merchantCode==",item.getReturnIds().size()+"==="+detailInfo.getOrderCode()+"==="+merchantCode);
-                    if(item.getReturnSuccessItemNum()>1||item.getReturnIngItemNum()>1){
-                        startWithPop(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
+                    if(item.getReturnOrderNum()>1){
+//                        start(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
+                        start(NewAfterSalesFragment.newInstance(merchantCode));
                     }else {
-                        startWithPop(AfterSaleDetailsFragment.newInstance(item.getReturnIds().get(0)+""));
+                        start(AfterSaleDetailsFragment.newInstance(item.getReturnIds().get(0)+""));
                     }
+
 
                 }
             });

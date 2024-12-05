@@ -390,10 +390,10 @@ public class OrderListFragment extends BaseFragment {
         isxuanzheShop=0;
         View inflateCard = View.inflate(getActivity(), R.layout.show_activity_carlayout, null);
         popupWindowCard = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
-        if(itemListDTOS.size()>=4){
+//        if(itemListDTOS.size()>=4){
             int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 500, getResources().getDisplayMetrics());
             popupWindowCard.setHeight(heightInPx);
-        }
+//        }
         popupWindowCard.setFocusable(true);
         popupWindowCard.setOutsideTouchable(true);
         popupWindowCard.setAnimationStyle(R.style.anim_menu_bottombar);
@@ -841,8 +841,7 @@ public class OrderListFragment extends BaseFragment {
 
                 }, throwable -> {
                     hideLoading();
-                    ToastUtil.alert(getContext(), "系统异常！");
-                    Timber.e(throwable, throwable.getMessage());
+                    showToast("系统异常");
                 });
     }
 
@@ -1252,6 +1251,8 @@ public class OrderListFragment extends BaseFragment {
                                 isxuanzheShopAdd=isxuanzheShopAdd+itemListDTOS.get(i).num;
                             }
                             addCart();
+                        }else {
+                            ShowDialogShopNull();
                         }
                     }
                 }, throwable -> {

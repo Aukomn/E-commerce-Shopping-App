@@ -59,6 +59,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             if(dataDTO.getReturnStatus()==9000){
                 tv_apply.setText("重新申请");
             }
+            baseViewHolder.addOnClickListener(R.id.cl_itemOnclick);
             baseViewHolder.addOnClickListener(R.id.tv_apply);
         } catch (Exception e) {
             e.printStackTrace();
