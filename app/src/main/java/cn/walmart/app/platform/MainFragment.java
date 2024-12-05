@@ -158,25 +158,9 @@ public class MainFragment extends BaseFragment {
         mTabLayout.setTabData(getTabEntities(null));
         mTabLayout.setOnTabSelectListener(getTabSelectListener());
         if (isNetTab) {
-            //默认深圳北站
-            double longitude = 114.0295;
-            double latitude = 22.609875;
-            String areaCode = "440309";
-            LatLng latLng = ShareInfo.getInstance().getLatLng();
-            if (latLng != null) {
-                longitude = latLng.longitude;
-                latitude = latLng.latitude;
-            }
-            if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
-                areaCode = SysGlobal.getAreaCode();
-            }
-            String positioner = ShareInfo.getInstance().getPositioner();
-            if (positioner == null || positioner.isEmpty()) {
-                positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
-            }
             RetrofitClient.getInstance()
                     .getNewApiService()
-                    .getPageWidget("zh_CN", "22", areaCode, "",latitude, longitude, positioner, null, null, null)
+                    .getPageWidget("zh_CN", "22", "", "",0f, 0f, "", null, null, null)
                     .map(new ResultCodeTransformFunction<>())
                     .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
@@ -518,11 +502,9 @@ public class MainFragment extends BaseFragment {
             params.put("businessType", 1);
             String positioner = ShareInfo.getInstance().getPositioner();
             if (positioner == null || positioner.isEmpty()) {
-                //positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
                 positioner = "";
             }
             params.put("positioner", positioner);
-            //params.put("positioner", "2410170000000004-1-0");
             RetrofitClient.getInstance()
                     .getNewApiService()
                     .getCartCount2(params)
@@ -549,14 +531,6 @@ public class MainFragment extends BaseFragment {
     public void updateTabBar(CartNumberEvent event) {
         // 更新购物车数量
         updateCartCount();
-        int count = event.getNum();
-        /*if (count > 0){
-            AccountHelper.getInstance().getShopcart().setCount(count);
-            updateTabViewBadge(count);
-        }else {
-            // 更新购物车数量
-            updateCartCount();
-        }*/
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
