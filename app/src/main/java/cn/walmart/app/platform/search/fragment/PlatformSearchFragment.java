@@ -277,7 +277,7 @@ public class PlatformSearchFragment extends BaseFragment {
                 int showItemCount = 0;
                 int countLine = 3;
                 List<FlexLine> flexLines = flexboxLayoutManager.getFlexLines();
-                if (flexLines.size() <= 3) {//第一行不知道为啥会有一个item
+                if (flexLines.size() <= 3) {//第一行item是header
                     if (mKeywordVagueRV.getVisibility() == View.INVISIBLE) {
                         mKeywordRecordRV.setVisibility(View.VISIBLE);
                     }
@@ -782,7 +782,7 @@ public class PlatformSearchFragment extends BaseFragment {
             return;
         }
         List<SectionEntityImpl<String>> keywordList = new ArrayList<>();
-        keywordList.add(new SectionEntityImpl<>(true, "历史搜索"));
+        keywordList.add(new SectionEntityImpl<>(true, "最近搜索"));
         for (String keyword : searchHistoryList) {
             keywordList.add(new SectionEntityImpl<>(keyword));
         }
