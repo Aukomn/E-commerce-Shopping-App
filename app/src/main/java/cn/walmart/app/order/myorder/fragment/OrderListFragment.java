@@ -394,7 +394,7 @@ public class OrderListFragment extends BaseFragment {
         View inflateCard = View.inflate(getActivity(), R.layout.show_activity_carlayout, null);
         popupWindowCard = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
 //        if(itemListDTOS.size()>=4){
-            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 500, getResources().getDisplayMetrics());
+            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 520, getResources().getDisplayMetrics());
             popupWindowCard.setHeight(heightInPx);
 //        }
         popupWindowCard.setFocusable(true);
@@ -502,9 +502,45 @@ public class OrderListFragment extends BaseFragment {
                     checkbox_shopAll.setChecked(false);
                     tv_yixuanNum.setText("已选0件");
                 }
+                checkbox_shop.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        checkbox_shop.setChecked(false);
+                        if(itemListDTOS.get(position2).status==4){
+                            showToast("商品已失效");
+                            return;
+                        }else if(itemListDTOS.get(position2).status==2){
+                            showToast("商品库存不足");
+                            return;
+                        }
+                        if(itemListDTOS.get(position2).isCheckBox){
+                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
+                            checkbox_shop.setChecked(false);
+                            itemListDTOS.get(position2).isCheckBox=false;
+                        }else {
+                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
+                            checkbox_shop.setChecked(true);
+                            itemListDTOS.get(position2).isCheckBox=true;
+                        }
+                        if(isxuanzheShop>0){
+                            checkbox_shopAll.setChecked(true);
+                            tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
+                        }else {
+                            checkbox_shopAll.setChecked(false);
+                            tv_yixuanNum.setText("已选0件");
+                        }
+                    }
+                });
                 holder.getView(R.id.ll_itemOnclick).setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
+                        if(itemListDTOS.get(position2).status==4){
+                            showToast("商品已失效");
+                            return;
+                        }else if(itemListDTOS.get(position2).status==2){
+                            showToast("商品库存不足");
+                            return;
+                        }
                         if(itemListDTOS.get(position2).isCheckBox){
                             isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
                             checkbox_shop.setChecked(false);
@@ -605,7 +641,7 @@ public class OrderListFragment extends BaseFragment {
                             popupWindowCard.dismiss();
                         }
                     } else {
-                        showToast("加入购物车失败");
+                        showToast(""+result.getMessage());
                     }
 
                 }, throwable -> {

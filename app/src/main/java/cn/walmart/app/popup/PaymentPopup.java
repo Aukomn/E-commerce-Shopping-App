@@ -592,7 +592,7 @@ public class PaymentPopup extends BasePopupWindow {
                        mFragment.showToast(""+result.getMessage());
                    }
                 }, throwable -> {
-                    mFragment.showToast(""+throwable.getMessage());
+//                    mFragment.showToast(""+throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
     }

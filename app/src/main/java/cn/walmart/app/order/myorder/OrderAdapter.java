@@ -10,6 +10,7 @@ import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -45,6 +46,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
     @Override
     protected void convert(@NonNull BaseViewHolder holder, OrderListEntity item) {
         ImageView deliveryLabel = holder.getView(R.id.iv_delivery_type);
+        LinearLayout ll_btLayout=holder.getView(R.id.ll_btLayout);
         setDeliveryLabel(deliveryLabel, item.extField1+"");
         setOrderState(holder.getView(R.id.tv_order_state), item.orderStatus);
         TextView tv_order_state=holder.getView(R.id.tv_order_state);
@@ -100,7 +102,11 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 //        recyclerView.setNestedScrollingEnabled(false);
 //        recyclerView.setAdapter(imageAdapter);
 //        imageAdapter.setNewData(item.allItems);
-
+        if(item.orderStatus==1060){
+            ll_btLayout.setVisibility(View.GONE);
+        }else {
+            ll_btLayout.setVisibility(View.VISIBLE);
+        }
         TextView tv_yujiTime=holder.getView(R.id.tv_yujiTime);
         if(!TextUtils.isEmpty(item.expectArrivalEndTime)){
             tv_yujiTime.setText("预计 "+item.expectArrivalEndTime+" 送达");
@@ -303,7 +309,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         if(item.operations.canImmediatelyEvaluate.display){
             holder.getView(R.id.btn_evaluate).setVisibility(View.VISIBLE);
         }else {
-            holder.getView(R.id.btn_evaluate).setVisibility(View.GONE);
+            holder.getView(R.id.btn_evaluate).setVisibility(View.VISIBLE);
         }
 //        if(item.operations.canReorderInvoice.display){
 //            holder.getView(R.id.btn_zaicOpenInvoice).setVisibility(View.VISIBLE);

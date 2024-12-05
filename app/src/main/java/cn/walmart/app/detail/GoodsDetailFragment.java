@@ -356,9 +356,12 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     public void onDestroyView() {
         super.onDestroyView();
         GSYVideoManager.releaseAllVideos();
-        moduleProduct.onDestroyView();
-        moduleReviews.onDestroyView();
-        moduleFeature.onDestroyView();
+        if(moduleProduct!=null){
+            moduleProduct.onDestroyView();
+            moduleReviews.onDestroyView();
+            moduleFeature.onDestroyView();
+        }
+
         binding = null;
     }
 }

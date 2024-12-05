@@ -306,6 +306,7 @@ public class PlatformHomeFragment extends BaseFragment {
     private int mToPostion;
     private List<ThreeColumnsTitle> mAllCateS = new ArrayList<>();
     private String TAG = "PlatformHomeFragment";
+    private YJGEmptyView emptyView= null;
 
     @SuppressLint("WrongConstant")
     @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
@@ -656,6 +657,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 //上拉刷新，获取首页组件
                 refresh = true;
                 getWidgetsInfo(true);
+                mRefreshLy.finishRefresh(1500);
             }
 
             @RequiresApi(api = Build.VERSION_CODES.O)
@@ -1411,7 +1413,9 @@ public class PlatformHomeFragment extends BaseFragment {
 //            positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
 //        }
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
-            //TODO 加载推广页
+            //TODO 加载兜底图
+            mCmsHomeAdapter.setEmptyView(getEmptyView());
+            mCmsHomeAdapter.setNewData(null);
             return;
         }
         RetrofitClient.getInstance().getNewApiService()
@@ -1434,8 +1438,12 @@ public class PlatformHomeFragment extends BaseFragment {
                         mRefreshLy.setBackgroundColor(Color.parseColor(bgColor));
                     }
                     final List<PlatformPageMultiItem> multiItems = transformDataForProvider(ReleasePageBeans);
-                    mCmsHomeAdapter.setEmptyView(new YJGEmptyView(getContext()));
-                    mCmsHomeAdapter.setNewData(multiItems);
+                    if (multiItems== null || multiItems.size() == 0){
+                        mCmsHomeAdapter.setEmptyView(getEmptyView());
+                        mCmsHomeAdapter.setNewData(null);
+                    }else {
+                        mCmsHomeAdapter.setNewData(multiItems);
+                    }
                     mCmsHomeAdapter.loadMoreEnd();
                 }, throwable -> {
                     Log.v("daasssaa", "==" + throwable.getMessage());
@@ -2113,6 +2121,18 @@ public class PlatformHomeFragment extends BaseFragment {
                     tvDeliveryTime.setText(sb.toString());
                 }, throwable -> {
                 });
+    }
+    private YJGEmptyView getEmptyView(){
+        if (emptyView == null){
+            emptyView = new YJGEmptyView(getContext());
+            emptyView.setEmptyActionListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+                }
+            });
+        }
+        return emptyView;
     }
 
 }
