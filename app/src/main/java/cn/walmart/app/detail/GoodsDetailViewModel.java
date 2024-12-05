@@ -252,7 +252,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
         params.put("commentType", 0);
         params.put("key", 0);
         params.put("page", page);
-        params.put("limit", 10);
+        params.put("limit", 20);
         params.put("sortBy", 0);
         return RetrofitClient.getInstance()
                 .getNewApiService()
