@@ -35,7 +35,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_36"
-                android:background="@color/white"
+                android:background="@drawable/shape_border_0787f3_co_24"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -45,7 +45,7 @@
                     android:layout_height="match_parent"
                     android:layout_alignWithParentIfMissing="true"
                     android:layout_weight="1"
-                    android:background="@drawable/shape_border_0787f3_co_24"
+                    android:background="@drawable/bg_transparent"
                     android:drawableLeft="@mipmap/ic_search"
                     android:drawablePadding="@dimen/dp_4"
                     android:gravity="center_vertical"
