@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.alibaba.fastjson.JSON;
+import com.blankj.utilcode.util.ToastUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
@@ -32,130 +33,10 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
 import okhttp3.ResponseBody;
-//{
-//        "4000":[
-//        {
-//        "name":"待商家处理",
-//        "note":"等待商家审核",
-//        "conds":[
-//
-//        ]
-//        }
-//        ],
-//        "4010":[
-//        {
-//        "name":"退款中",
-//        "note":"审核已通过，商家退款中",
-//        "conds":[
-//        "type == 3 && isPickUp == 0"
-//        ]
-//        },
-//        {
-//        "name":"审核通过",
-//        "note":"审核已通过，换货订单已生成",
-//        "conds":[
-//        "type == 4 && isPickUp == 0"
-//        ]
-//        },
-//        {
-//        "name":"退款中",
-//        "note":"审核已通过，商家退款中",
-//        "conds":[
-//        "type == 1 || type == 2"
-//        ]
-//        },
-//        {
-//        "name":"待退货",
-//        "note":"审核通过，用户退货并填写退货信息",
-//        "conds":[
-//        "type != 1 && isPickUp == 1 && applyTime == null"
-//        ]
-//        }
-//        ],
-//        "4020":[
-//        {
-//        "name":"审核失败",
-//        "note":"售后审核未通过",
-//        "conds":[
-//
-//        ]
-//        }
-//        ],
-//        "4030":[
-//        {
-//        "name":"待退货",
-//        "note":"审核已通过，请按照退货地址退货，并记录退货运货单",
-//        "conds":[
-//        "applyTime == null"
-//        ]
-//        },
-//        {
-//        "name":"待商家验货",
-//        "note":"退货成功，待商家验货",
-//        "conds":[
-//
-//        ]
-//        }
-//        ],
-//        "4040":[
-//        {
-//        "name":"换货成功",
-//        "note":"商品验货已通过，换货订单已生成",
-//        "conds":[
-//        "type == 4"
-//        ]
-//        },
-//        {
-//        "name":"退款中",
-//        "note":"验货已通过，商家退款中",
-//        "conds":[
-//
-//        ]
-//        }
-//        ],
-//        "4041":[
-//        {
-//        "name":"验货失败",
-//        "note":"商家验货未通过，商品将退回",
-//        "conds":[
-//
-//        ]
-//        }
-//        ],
-//        "4099":[
-//        {
-//        "name":"换货成功",
-//        "note":"商品验货已通过，换货订单已生成",
-//        "conds":[
-//        "type == 4 && isPickUp == 1"
-//        ]
-//        },
-//        {
-//        "name":"换货成功",
-//        "note":"审核已通过，换货订单已生成",
-//        "conds":[
-//        "type == 4 && isPickUp == 0"
-//        ]
-//        },
-//        {
-//        "name":"退款成功",
-//        "note":"售后完成",
-//        "conds":[
-//
-//        ]
-//        }
-//        ],
-//        "9000":[
-//        {
-//        "name":"服务关闭",
-//        "note":"售后服务已取消",
-//        "conds":[
-//
-//        ]
-//        }
-//        ]
-//        }
+
 //网购订单
+//取消申请： returnStatus   4000   (根据oms返回的取货结果为“取货失败”则展示 待确认)
+//  重新申请：returnStatus   4020 4041  9000
 public class OnlineAfterSalesListorderFragment extends BaseFragment {
     String limit = "10";
     int page = 1;
@@ -201,10 +82,9 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
         afterSalesListorderAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+                AfterOrderBean.DataDTO dataDTO = dataDTOList.get(i);
                 try {
                     if (view.getId() == R.id.tv_apply) {
-                        AfterOrderBean.DataDTO dataDTO = dataDTOList.get(i);
-
                         if(dataDTO.getReturnStatus()==4020||dataDTO.getReturnStatus()==4041||dataDTO.getReturnStatus()==9000){
                             ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(dataDTO.getOrderCode()));
                         }
@@ -212,6 +92,12 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             Log.v("--->getReturnStatus", "getReturnStatus="+dataDTO.getReturnStatus()+"getOrderCode="+dataDTO.getOrderCode()+",getReturnCode="+dataDTO.getReturnCode());
                             ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTO.getId()+""));
                         }
+                    }else if (view.getId()==R.id.cl_itemOnclick){
+                        ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTO.getId()+""));
+
+                    }
+                    if (view.getId() == R.id.tv_pick_time) {
+
                     }
                 }catch (Exception e){
                     e.printStackTrace();
@@ -221,7 +107,12 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
         });
         myreverseordercenterquerylist();
     }
-    public static OnlineAfterSalesListorderFragment newInstance() {
+    public static final String EXTRA_ORDER_CODE = "orderCodeids";
+    private static String orderCodeIds;
+
+    public static OnlineAfterSalesListorderFragment newInstance(String orderCodeids) {
+        orderCodeIds=orderCodeids;
+        Log.d("====orderCodeids=3333","=="+orderCodeIds);
         OnlineAfterSalesListorderFragment fragment = new OnlineAfterSalesListorderFragment();
         return fragment;
     }
@@ -233,7 +124,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
     public void myreverseordercenterquerylist() {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .myreverseordercenterquerylist(page + "",limit)
+                .myreverseordercenterquerylist(page + "",limit,orderCodeIds)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(new Observer<ResponseBody>() {
@@ -272,6 +163,46 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     @Override
                     public void onComplete() {
 
+                    }
+                });
+    }
+    public void getMyorderdetailreturncancel(String id) {
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getMyorderdetailreturncancel(id)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(new Observer<ResponseBody>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
+
+                    }
+
+                    @Override
+                    public void onNext(ResponseBody responseBody) {
+                        try {
+                            String results = responseBody.string();
+
+//                            MyorderdetailreturncancelBean myorderdetailreturncancelBean = new Gson().fromJson(results, MyorderdetailreturncancelBean.class);
+//                            if (myorderdetailreturncancelBean.getCode().equals("0")) {
+//
+//                            }
+                        //  ToastUtils.showLong(myorderdetailreturncancelBean.getMessage());
+                        } catch (Exception e) {
+                            e.printStackTrace();
+
+                        }
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        Log.v("--->orderdetailcancel","results="+e.getMessage());
+                    }
+
+                    @Override
+                    public void onComplete() {
+                        hideLoading();
                     }
                 });
     }

@@ -38,12 +38,14 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
     List<WalmartCheckoutBean.MpList> productList;
     TextView tv_total_weight;
     String orderWeight;
+    int interestsIndex;
 
-    public MultiGoodsDetailPopup(Context context, List<WalmartCheckoutBean.MpList> productList, String orderWeight) {
+    public MultiGoodsDetailPopup(Context context, List<WalmartCheckoutBean.MpList> productList, String orderWeight, int interestsIndex) {
         super(context);
         setOutSideDismiss(true);
         this.productList = productList;
         this.orderWeight = orderWeight;
+        this.interestsIndex = interestsIndex;
         initView();
     }
 
@@ -68,7 +70,7 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
         recycler_view.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
         recycler_view.setAdapter(detailAdapter);
         if(!StringUtil.isEmpty(orderWeight)){
-            tv_total_weight.setText("包裹重量约为："+ PriceUtils.zHuan2String2(orderWeight)+"kg");
+            tv_total_weight.setText("包裹"+interestsIndex+"重量约为："+ PriceUtils.zHuan2String2(orderWeight)+"kg");
         }
     }
 
@@ -88,24 +90,7 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
             holder.setVisible(R.id.rl_once_shop_info, true);
             holder.setText(R.id.tv_goods_name, productBean.getMpName());
             StringBuilder builderTag = new StringBuilder();
-            /*for (CheckoutBean.PropertyTagBean tag : productBean.getPropertyTags()) {
-                builderTag.append(tag.getName()).append(":").append(tag.getValue()).append(" ");
-            }
-            if (TextUtils.isEmpty(builderTag.toString())) {
-                holder.setGone(R.id.tv_goods_specs, false);
-                if (!TextUtils.isEmpty(productBean.getCheckProductAttr())) {
-                    holder.setGone(R.id.tv_goods_specs, true);
-                    holder.setText(R.id.tv_goods_specs, productBean.getCheckProductAttr());
-                }
-            } else {
-                holder.setGone(R.id.tv_goods_specs, true);
-                if (!TextUtils.isEmpty(productBean.getCheckProductAttr())) {
-                    holder.setText(R.id.tv_goods_specs, builderTag.toString() + "," + productBean.getCheckProductAttr());
-                } else {
-                    holder.setText(R.id.tv_goods_specs, builderTag.toString());
-                }
-            }*/
-            holder.setText(R.id.tv_goods_price, "￥" + productBean.getProductAmount() + "");
+            holder.setText(R.id.tv_goods_price, "￥" + productBean.getSalePrice() + "");
             holder.setText(R.id.tv_goods_count, "x" + productBean.getNum());
         }
     }

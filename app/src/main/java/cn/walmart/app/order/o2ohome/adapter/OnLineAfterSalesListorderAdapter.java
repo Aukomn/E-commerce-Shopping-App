@@ -1,5 +1,8 @@
 package cn.walmart.app.order.o2ohome.adapter;
 
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 
@@ -9,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+import com.google.gson.Gson;
 
 import cn.walmart.app.R;
 import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
@@ -28,8 +32,17 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             TextView tv_state = baseViewHolder.getView(R.id.tv_state);
             TextView tv_number = baseViewHolder.getView(R.id.tv_number);
 
+            TextView tv_pick_time = baseViewHolder.getView(R.id.tv_pick_time);
+            TextView tv_hint = baseViewHolder.getView(R.id.tv_hint);
+            if(dataDTO.getType()==3&&TextUtils.isEmpty(dataDTO.getArriveStoreStartTime())&&dataDTO.getGoodsReturnType().equals("1")){
+                tv_pick_time.setVisibility(View.VISIBLE);
+                tv_hint.setVisibility(View.VISIBLE);
+            }else {
+                tv_pick_time.setVisibility(View.GONE);
+                tv_hint.setVisibility(View.GONE);
+            }
             TextView tv_id = baseViewHolder.getView(R.id.tv_id);
-            tv_id.setText("id="+dataDTO.getId()+"\n,orderCode="+dataDTO.getOrderCode());
+
             RecyclerView pic_ry = baseViewHolder.getView(R.id.pic_ry);
             tv_number.setText("共"+dataDTO.getReturnProduct().size()+"件");
             tv_money.setText("¥"+dataDTO.getApplyUnionReturnAmount());
@@ -42,23 +55,39 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             } else {
                 pic_ry.setVisibility(View.GONE);
             }
-            tv_applyTime.setText(dataDTO.getApplyTime());
-            TextView tv_type = baseViewHolder.getView(R.id.tv_type);
-            tv_type.setText(dataDTO.getTypeStr());
-            tv_state.setText(dataDTO.getReturnStatusStr());
+            if(!TextUtils.isEmpty(dataDTO.getApplyTime())){
+                tv_applyTime.setText(dataDTO.getApplyTime());
+            }
+            if(!TextUtils.isEmpty(dataDTO.getTypeStr())){
+                TextView tv_type = baseViewHolder.getView(R.id.tv_type);
+                tv_type.setText(dataDTO.getTypeStr());
+            }
+            if(!TextUtils.isEmpty(dataDTO.getReturnStatusStr())){
+                tv_state.setText(dataDTO.getReturnStatusStr());
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    if(dataDTO.getReturnStatusStr().equals("未成功取货")){
+                        tv_state.setTextColor(baseViewHolder.itemView.getContext().getColor(R.color.color_ed220b));
+                    } else if(dataDTO.getReturnStatusStr().equals("未通过审核")){
+                        tv_state.setTextColor(baseViewHolder.itemView.getContext().getColor(R.color.color_ed220b));
+                    }
+                    else {
+                        tv_state.setTextColor(baseViewHolder.itemView.getContext().getColor(R.color.color_111314));
+                    }
+                }
+
+            }
 
             if(dataDTO.getReturnStatus()==4000){
                 tv_apply.setText("取消申请");
+                tv_apply.setVisibility(View.VISIBLE);
             }
-            if(dataDTO.getReturnStatus()==4020){
+            if(dataDTO.getReturnStatus()==4020||dataDTO.getReturnStatus()==4041||dataDTO.getReturnStatus()==9000){
                 tv_apply.setText("重新申请");
+                tv_apply.setVisibility(View.VISIBLE);
+            }else {
+                tv_apply.setVisibility(View.GONE);
             }
-            if(dataDTO.getReturnStatus()==4041){
-                tv_apply.setText("重新申请");
-            }
-            if(dataDTO.getReturnStatus()==9000){
-                tv_apply.setText("重新申请");
-            }
+            baseViewHolder.addOnClickListener(R.id.cl_itemOnclick);
             baseViewHolder.addOnClickListener(R.id.tv_apply);
         } catch (Exception e) {
             e.printStackTrace();

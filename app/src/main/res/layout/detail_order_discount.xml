@@ -74,6 +74,35 @@
                 tools:text="" />
 
         </LinearLayout>
+        <LinearLayout
+            android:id="@+id/ll_gouwukaView"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            android:visibility="gone"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8.5dp"
+                android:gravity="center_vertical"
+                android:text="沃尔玛购物卡"
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_14" />
+
+            <TextView
+                android:id="@+id/tv_gouwuka"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/dp_6"
+                android:layout_weight="1"
+                android:gravity="right"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_15"
+                tools:text="" />
+
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/ll_baozhuang"
@@ -100,7 +129,7 @@
                 android:gravity="right"
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_15"
-                tools:text="" />
+                tools:text="0.0" />
 
         </LinearLayout>
 

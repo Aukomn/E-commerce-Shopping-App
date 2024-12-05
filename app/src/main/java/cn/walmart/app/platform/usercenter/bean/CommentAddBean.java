@@ -3,6 +3,11 @@ package cn.walmart.app.platform.usercenter.bean;
 import java.util.List;
 
 public class CommentAddBean {
+
+
+
+
+
     private String isHideUserName;
     private String logisticsRate;
     private String serviceRate;

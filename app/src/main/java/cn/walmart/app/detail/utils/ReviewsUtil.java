@@ -36,6 +36,8 @@ public class ReviewsUtil {
                 ImageView view = baseViewHolder.getView(R.id.iv_image);
                 Glide.with(view)
                         .load(s)
+                        .placeholder(R.drawable.ic_goods_detail_banner_dafault)
+                        .error(R.drawable.ic_goods_detail_banner_dafault)
                         .centerCrop()
                         .apply(RequestOptions.bitmapTransform(new RoundedCorners((int) (4 * view.getResources().getDisplayMetrics().density))))
                         .into(view);

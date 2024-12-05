@@ -74,7 +74,7 @@ public class OrderdetailreturnBean {
 
         private Object consigneeName;
 
-        private Object consigneeMobile;
+        private String consigneeMobile;
 
         private List<String> picUrlList;
 
@@ -88,7 +88,7 @@ public class OrderdetailreturnBean {
 
         private Boolean canUpdate;
 
-        private Object goodsReturnType;
+        private int goodsReturnType;
 
         private Object serviceDesc;
 
@@ -138,10 +138,10 @@ public class OrderdetailreturnBean {
         private Object inspectionDesc;
         private String returnStatusRemark;
         private Object isPickUp;
-        private Object arriveStoreStartTime;
+        private String arriveStoreStartTime;
         private Object arriveStoreEndTime;
         private String returnReasonIdStr;
-        private Object goodsReturnTypeStr;
+        private String goodsReturnTypeStr;
         private String typeStr;
         private List<RoadsDTO> roads;
         private List<ReturnProductDTO> returnProduct;
@@ -270,11 +270,11 @@ public class OrderdetailreturnBean {
             this.consigneeName = consigneeName;
         }
 
-        public Object getConsigneeMobile() {
+        public String getConsigneeMobile() {
             return consigneeMobile;
         }
 
-        public void setConsigneeMobile(Object consigneeMobile) {
+        public void setConsigneeMobile(String consigneeMobile) {
             this.consigneeMobile = consigneeMobile;
         }
 
@@ -326,11 +326,11 @@ public class OrderdetailreturnBean {
             this.canUpdate = canUpdate;
         }
 
-        public Object getGoodsReturnType() {
+        public int getGoodsReturnType() {
             return goodsReturnType;
         }
 
-        public void setGoodsReturnType(Object goodsReturnType) {
+        public void setGoodsReturnType(int goodsReturnType) {
             this.goodsReturnType = goodsReturnType;
         }
 
@@ -582,11 +582,11 @@ public class OrderdetailreturnBean {
             this.isPickUp = isPickUp;
         }
 
-        public Object getArriveStoreStartTime() {
+        public String getArriveStoreStartTime() {
             return arriveStoreStartTime;
         }
 
-        public void setArriveStoreStartTime(Object arriveStoreStartTime) {
+        public void setArriveStoreStartTime(String arriveStoreStartTime) {
             this.arriveStoreStartTime = arriveStoreStartTime;
         }
 
@@ -606,11 +606,11 @@ public class OrderdetailreturnBean {
             this.returnReasonIdStr = returnReasonIdStr;
         }
 
-        public Object getGoodsReturnTypeStr() {
+        public String getGoodsReturnTypeStr() {
             return goodsReturnTypeStr;
         }
 
-        public void setGoodsReturnTypeStr(Object goodsReturnTypeStr) {
+        public void setGoodsReturnTypeStr(String goodsReturnTypeStr) {
             this.goodsReturnTypeStr = goodsReturnTypeStr;
         }
 
@@ -705,7 +705,7 @@ public class OrderdetailreturnBean {
             private Integer num;
             private Double productPriceSale;
             private Object productPricePoint;
-            private Double applyUnionReturnAmount;
+            private String applyUnionReturnAmount;
             private Double availableReturnProductItemNum;
             private Double availableReturnProductAmount;
 
@@ -807,11 +807,11 @@ public class OrderdetailreturnBean {
                 this.productPricePoint = productPricePoint;
             }
 
-            public Double getApplyUnionReturnAmount() {
+            public String getApplyUnionReturnAmount() {
                 return applyUnionReturnAmount;
             }
 
-            public void setApplyUnionReturnAmount(Double applyUnionReturnAmount) {
+            public void setApplyUnionReturnAmount(String applyUnionReturnAmount) {
                 this.applyUnionReturnAmount = applyUnionReturnAmount;
             }
 

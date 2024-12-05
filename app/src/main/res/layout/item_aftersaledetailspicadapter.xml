@@ -24,7 +24,17 @@
             app:riv_corner_radius_top_left="10dp"
             app:riv_corner_radius_top_right="10dp" />
 
-
+        <View
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:riv_corner_radius_bottom_left="10dp"
+            app:riv_corner_radius_bottom_right="10dp"
+            app:riv_corner_radius_top_left="10dp"
+            app:riv_corner_radius_top_right="10dp"
+            android:alpha="0.05"
+            android:background="@drawable/shape_000000_8"
+            android:layout_width="74dp"
+            android:layout_height="74dp"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 

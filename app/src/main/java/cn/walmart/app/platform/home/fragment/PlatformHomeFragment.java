@@ -55,7 +55,6 @@ import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.constant.RefreshState;
 import com.scwang.smartrefresh.layout.listener.SimpleMultiPurposeListener;
-import com.sobot.chat.utils.SharedPreferencesUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -82,6 +81,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
+import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.TabSelectEvent;
@@ -117,7 +117,6 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.LinkJumpHelper;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PreferenceUtil;
 import cn.walmart.app.utils.ScreenUtil;
@@ -507,6 +506,14 @@ public class PlatformHomeFragment extends BaseFragment {
 //            getPositioner();
         }
         setRlNewLocationVisible();
+        if (ShareInfo.getInstance().isPositionerInited()) {
+            requestHomeData();
+        }
+    }
+
+    private void requestHomeData() {
+        getDeliveryTime();
+        getWidgetsInfo(true);
     }
 
     /**
@@ -535,8 +542,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     city_name_style_A.setText(ShareInfo.getInstance().getAddress());
                 }
                 setRlNewLocationVisible();
-                getDeliveryTime();
-                getWidgetsInfo(true);
+                if (isVisible()) {
+                    requestHomeData();
+                }
                 break;
         }
     }
@@ -556,6 +564,7 @@ public class PlatformHomeFragment extends BaseFragment {
             public void onChanged(Boolean success) {
                 hideLoading();
                 mLocationEnable = false;
+                ShareInfo.getInstance().setPositionerInited(true);
                 if (success == null) return;
                 if (!success) {
                     showToast("更换地址失败，请稍后再试");
@@ -563,6 +572,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     return;
                 }
                 if (AccountHelper.getInstance().isLogin()) {
+                    EventBus.getDefault().post(new CartNumberEvent());
                     if (!mAddressViewModel.hasAddress()) {
                         showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
                     }
@@ -601,6 +611,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
         mContainerRV.setAdapter(mCmsHomeAdapter);
 
+        mRefreshLy.setEnableLoadMore(false);
         mRefreshLy.setOnMultiPurposeListener(getRefreshListener());
 
         //这里加载一下，可以让导航栏显示
@@ -720,12 +731,9 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     @SuppressLint("CheckResult")
     private void updataAPKData() {
-        if (closeApi) {
-            return;
-        }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getUpgrade(0, "yjg.app.android")
+                .getUpgrade2(0, "com.walmart.o2o")
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
@@ -1049,7 +1057,7 @@ public class PlatformHomeFragment extends BaseFragment {
                             picture = adMaterial.getMaterialContent().getPicture();
                         }
                     }
-                    if (null == picture || TextUtils.isEmpty(picture.getImg())||
+                    if (null == picture || TextUtils.isEmpty(picture.getImg()) ||
                             !picture.getImg().startsWith("http")) {
                         return;
                     }
@@ -1062,7 +1070,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     homeAdPopup.setBackgroundColor(Color.parseColor("#af000000"));
                     homeAdPopup.setImg(imageUrl, v -> {
                         if (v.getId() == R.id.iv_image) {
-                            LinkDataUtil.setLinkClick(PlatformHomeFragment.this,linkBean);
+                            LinkDataUtil.setLinkClick(PlatformHomeFragment.this, linkBean);
                             if (homeAdPopup != null) {
                                 homeAdPopup.dismiss();
                             }
@@ -1413,28 +1421,33 @@ public class PlatformHomeFragment extends BaseFragment {
         //检测一下是否是团长，挂件分享赚要用到
         getCheckCaptain();
         //默认深圳北站
-        double longitude = 114.0295;
-        double latitude = 22.609875;
-        String areaCode = "440309";
+//        double longitude = 114.0295;
+//        double latitude = 22.609875;
+//        String areaCode = "440309";
         String cityCode = ShareInfo.getInstance().getCityCode();
-        if (cityCode == null) {
-            cityCode = "";
-        }
+//        if (cityCode == null) {
+//            cityCode = "";
+//        }
         LatLng latLng = ShareInfo.getInstance().getLatLng();
-        if (latLng != null) {
-            longitude = latLng.longitude;
-            latitude = latLng.latitude;
-        }
-        if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
-            areaCode = SysGlobal.getAreaCode();
-        }
+        String areaCode = ShareInfo.getInstance().getAreaCode();
+//        if (latLng != null) {
+//            longitude = latLng.longitude;
+//            latitude = latLng.latitude;
+//        }
+//        if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
+//            areaCode = SysGlobal.getAreaCode();
+//        }
 
         String positioner = ShareInfo.getInstance().getPositioner();
-        if (positioner == null || positioner.isEmpty()) {
-            positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
+//        if (positioner == null || positioner.isEmpty()) {
+//            positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
+//        }
+        if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
+            //TODO 加载推广页
+            return;
         }
         RetrofitClient.getInstance().getNewApiService()
-                .getPageWidget("zh_CN", "1", areaCode, cityCode, latitude, longitude, positioner, null, null, null)
+                .getPageWidget("zh_CN", "1", areaCode, cityCode, latLng.latitude, latLng.longitude, positioner, null, null, null)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())

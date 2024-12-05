@@ -586,8 +586,13 @@ public class PaymentPopup extends BasePopupWindow {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
+                    Log.d("====getMessage==","=="+result.getMessage());
                     mChannelAdapter.setNewData(PayGatewayInfo.getInstance().getPayGatewayList(result, mIsRecharge, true));
+                    if(!result.getCode().equals("0")){
+                       mFragment.showToast(""+result.getMessage());
+                   }
                 }, throwable -> {
+                    mFragment.showToast(""+throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
     }

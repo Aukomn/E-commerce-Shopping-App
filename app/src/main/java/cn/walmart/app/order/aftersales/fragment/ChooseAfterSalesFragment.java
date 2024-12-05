@@ -54,6 +54,8 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.io.InputStream;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -100,14 +102,10 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     ImageView iv_goback;
     @BindView(R.id.tv_apply)
     TextView tv_apply;
-
     @BindView(R.id.tv_price)
     TextView tvPrice;
     ConstraintLayout ctl_refund;
-
     ConstraintLayout ctl_return;
-
-
     LinearLayout ly_bottom;
     TextView tv_select_reason;
     CheckBox cb_refund;
@@ -436,6 +434,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
             }
         });
         storeInfo();
+        getmyorderdetailOrderCode();
     }
 
     private void getCancelReason(String orderNo) {
@@ -679,5 +678,29 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         }, true);
         promptPopup.showPopupWindow();
     }
+    @SuppressLint("CheckResult")
+    public void getmyorderdetailOrderCode() {
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getmyorderdetailOrderCode(getArguments().getString(EXTRA_ORDER_CODE), "fdpimcsro")
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    try {
+                        String results = result.string();
+                        MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
+                        if (myorderdetailOrderBean.getCode().equals("0")) {
+                            tv_name_phone.setText(myorderdetailOrderBean.getData().getGoodReceiverName()+"  "+myorderdetailOrderBean.getData().getGoodReceiverMobile());
+                            tv_address.setText(myorderdetailOrderBean.getData().getFullGoodReceiverAddress());
+                        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        Log.v("--->Exception","getMessage="+e.getMessage());
+                    }
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
 
+                });
+    }
 }

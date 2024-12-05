@@ -145,7 +145,7 @@
                         android:src="@mipmap/ic_very_fast_access" />
 
                     <LinearLayout
-                        android:id="@+id/max_out_layout"
+                        android:id="@+id/spend_save_layout"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="@dimen/dp_8"
@@ -210,7 +210,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="9dp"
-                    android:src="@mipmap/ic_instant_price"
+                    android:src="@drawable/ic_instant_price"
                     android:visibility="gone" />
 
                 <LinearLayout

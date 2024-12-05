@@ -60,27 +60,11 @@
             android:layout_height="match_parent"
             android:orientation="vertical">
 
-            <RelativeLayout
-                android:id="@+id/rl_mapTop"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <View
-                    android:id="@+id/view_top"
-                    android:layout_width="match_parent"
-                    android:layout_height="60dp"/>
-                <com.amap.api.maps2d.MapView
-                    android:id="@+id/map_Newview"
-                    android:layout_width="match_parent"
-                    android:visibility="gone"
-                    android:layout_height="260dp" />
 
-            </RelativeLayout>
             <cn.walmart.app.activities.view.JudgeNestedScrollView
                 android:id="@+id/ns_info"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_below="@+id/rl_mapTop"
-                android:layout_marginBottom="56dp"
                 android:layout_weight="1"
                 android:fillViewport="true"
                 android:overScrollMode="never"
@@ -89,15 +73,30 @@
                 <LinearLayout
                     android:id="@+id/ll_all"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:divider="@drawable/shape_space_vertical_6dp"
+                    android:paddingBottom="@dimen/dp_56"
                     android:orientation="vertical"
                     android:showDividers="middle">
 
                     <include
                         layout="@layout/order_new_title"
                         android:visibility="gone" />
+                    <RelativeLayout
+                        android:id="@+id/rl_mapTop"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <View
+                            android:id="@+id/view_top"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"/>
+                        <com.amap.api.maps2d.MapView
+                            android:id="@+id/map_Newview"
+                            android:layout_width="match_parent"
+                            android:visibility="gone"
+                            android:layout_height="260dp" />
 
+                    </RelativeLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -199,11 +198,13 @@
 
                     </LinearLayout>
 
+
                 </LinearLayout>
 
             </cn.walmart.app.activities.view.JudgeNestedScrollView>
 
             <RelativeLayout
+                android:id="@+id/rl_buttomView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignParentBottom="true">

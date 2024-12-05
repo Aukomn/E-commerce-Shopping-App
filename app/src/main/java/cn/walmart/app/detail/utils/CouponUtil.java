@@ -19,6 +19,8 @@ public class CouponUtil {
         dataDTO.setCouponScope(tag.getCouponScope() == null ? 2 : tag.getCouponScope());
         dataDTO.setInterestCardTag(tag.getInterestCardTag());
         dataDTO.setIsInterestCard(tag.getIsInterestCard() == null ? 0 : tag.getIsInterestCard());
+        dataDTO.setUseLimit(tag.getUseLimit() == null ? 0 : tag.getUseLimit());
+        dataDTO.setStackingCouponTypeList(tag.getStackingCouponTypeList());
         return dataDTO;
     }
 

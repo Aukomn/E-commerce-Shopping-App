@@ -51,7 +51,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public final MutableLiveData<MerchantProductBean.MpRestrictVO> mpRestrictVO = new MutableLiveData<>();
     public final MutableLiveData<List<RespCouponTag>> couponTag = new MutableLiveData<>();
     public final MutableLiveData<BaseReq<ArrayList<ReviewsData>>> reviewsList = new MutableLiveData<>();
-    public final MutableLiveData<ArrayList<EvaluateTag>> statisticsList = new MutableLiveData<>();
+    public final MutableLiveData<ArrayList<EvaluateTag>> evaluateList = new MutableLiveData<>();
     public final MutableLiveData<ArrayList<MerchantProductBean.GoodsSerial>> goodsSerial = new MutableLiveData<>();
     public final MutableLiveData<List<String>> goodsFeature = new MutableLiveData<>();
     public final MutableLiveData<GoodsDelivery> goodsDelivery = new MutableLiveData<>();
@@ -59,7 +59,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public void fetchProductInfo(String productId) {
         showLoading();
         Disposable subscribe = Observable
-                .zip(getProductDetails(productId), getCommonList(productId), getStatistics(productId), getCartCount(), (item1, item2, item3, item4)
+                .zip(getProductDetails(productId), getCommonList(productId, 0), getEvaluateTagList(productId), getCartCount(), (item1, item2, item3, item4)
                         -> new Tuple7<MerchantProductBean, BaseReq<ArrayList<ReviewsData>>, ArrayList<EvaluateTag>, Integer, List<RespCouponTag>, GoodsDelivery, StandardUI>
                         (item1.getData(), item2, item3.getData(), item4.getData(), null, null, null))
                 .flatMap(it -> getProductsPrice(String.valueOf(it.getFirst().productVO.id))
@@ -72,7 +72,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                         it.getFirst().productVO.marketPrice = priceEntity.marketPrice;
                                         it.getFirst().productVO.hermesPrice = priceEntity.hermesPrice;
                                         it.getFirst().productVO.stockNum = priceEntity.stockNum;
-                                        it.getFirst().productVO.hermesPriceTag = priceEntity.hermesPriceTag;
+                                        it.getFirst().productVO.hermesType = priceEntity.hermesType;
                                     }
                                 }
                                 return Observable.just(it);
@@ -150,7 +150,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             couponTag.setValue(result.getFifth());
                             superscriptVO.setValue(result.getFirst().superscriptVO);
                             reviewsList.setValue(result.getSecond());
-                            statisticsList.setValue(result.getThird());
+                            evaluateList.setValue(result.getThird());
                             mpRestrictVO.setValue(result.getFirst().mpRestrictVO);
                             goodsFeature.setValue(mappingFeature(result.getFirst()));
                             goodsDelivery.setValue(result.getSixth());
@@ -185,7 +185,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     private Observable<BaseReq<List<RespCouponTag>>> getProductsTagList(long id, int type) {
         Map<String, Object> params = new HashMap<>();
         params.put("ids", id);
-        params.put("applicableDeliveryType", type);
+        params.put("positioner", ShareInfo.getInstance().getPositioner());
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductTagList(params)
@@ -245,11 +245,14 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
         }
     }
 
-    public Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(String goodsId) {
+    public Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(String goodsId, int page) {
         Map<String, Object> params = new ArrayMap<>();
         params.put("mpId", goodsId);
-        params.put("page", 1);
+        params.put("commentType", 0);
+        params.put("key", 0);
+        params.put("page", page);
         params.put("limit", 10);
+        params.put("sortBy", 0);
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getCommonList(params)
@@ -263,7 +266,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 });
     }
 
-    public Observable<BaseReq<ArrayList<EvaluateTag>>> getStatistics(String goodsId) {
+    public Observable<BaseReq<ArrayList<EvaluateTag>>> getEvaluateTagList(String goodsId) {
         Map<String, Object> params = new ArrayMap<>();
         params.put("merchantProductId", goodsId);
         return RetrofitClient.getInstance()

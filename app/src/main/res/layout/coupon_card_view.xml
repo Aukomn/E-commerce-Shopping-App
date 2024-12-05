@@ -20,7 +20,7 @@
         android:background="@drawable/coupon_tag_border_rounded_shape_card"
         android:paddingStart="1dp"
         android:paddingEnd="4dp"
-        android:textColor="#ED220B"
+        android:textColor="#0A3C66"
         android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="@id/coupon_title"
         app:layout_constraintStart_toEndOf="@id/coupon_title"
