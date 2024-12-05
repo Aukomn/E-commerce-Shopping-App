@@ -36,10 +36,10 @@
                     android:id="@+id/tv_manjian"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
+                    android:layout_alignBottom="@id/tips"
                     android:layout_marginLeft="8dp"
                     android:background="@drawable/shape_3dp_manjian"
-                    android:gravity="center"
+                    android:gravity="bottom"
                     android:paddingHorizontal="@dimen/dp_4"
                     android:text="满减"
                     android:textColor="#FFED220B"
@@ -74,6 +74,29 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
+                <ImageView
+                    android:id="@+id/cuxiao_line_up"
+                    android:layout_width="1dp"
+                    android:layout_height="wrap_content"
+                    android:layout_alignLeft="@id/cb_item_choice"
+                    android:layout_alignBottom="@id/cb_item_choice"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginBottom="@dimen/dp_17"
+                    android:visibility="gone"
+                    android:background="@color/color_eeeeee" />
+
+                <ImageView
+                    android:id="@+id/cuxiao_line_down"
+                    android:layout_width="1dp"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:layout_alignLeft="@id/cb_item_choice"
+                    android:layout_alignTop="@id/cb_item_choice"
+                    android:layout_alignBottom="@id/pri_lin"
+                    android:layout_marginTop="@dimen/dp_17"
+                    android:layout_marginLeft="10dp"
+                    android:background="@color/color_eeeeee" />
 
                 <CheckBox
                     android:id="@+id/cb_item_choice"
@@ -83,7 +106,7 @@
                     android:layout_marginLeft="8dp"
                     android:layout_marginTop="@dimen/dp_36"
                     android:layout_marginRight="@dimen/dp_4"
-                    android:button="@drawable/tick_selector" />
+                    android:button="@drawable/tick_selector_cart" />
 
                 <com.makeramen.roundedimageview.RoundedImageView
                     android:id="@+id/goods_img"
@@ -132,12 +155,12 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/change_trans"
                     android:layout_marginLeft="@dimen/dp_8"
+                    android:layout_marginTop="@dimen/dp_7"
+                    android:layout_marginBottom="2dp"
                     android:layout_toRightOf="@+id/goods_img"
                     android:background="@drawable/bg_afb4b6_0_5"
                     android:lines="1"
-                    android:layout_marginTop="@dimen/dp_7"
                     android:paddingLeft="2dp"
-                    android:layout_marginBottom="2dp"
                     android:paddingRight="2dp"
                     android:textColor="#ff888e91"
                     android:textSize="11sp"
@@ -157,18 +180,19 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="¥"
-                        android:textStyle="bold"  android:textColor="#000000"
-                        android:textSize="12sp" />
+                        android:textColor="#000000"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/price1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="@dimen/dp_3"
-android:textStyle="bold"
                         android:text="223"
                         android:textColor="#000000"
-                        android:textSize="18sp" />
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <LinearLayout
