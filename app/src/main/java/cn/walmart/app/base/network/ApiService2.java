@@ -2820,17 +2820,7 @@ public interface ApiService2 {
     );
 
     @GET("cms-web/frontapi/common/module/product/get")
-    Observable<ResultCode<GoodModuleDataBean>> getProductHome(
-            @Query("moduleId") String moduleId,
-            @Query("positioner") String positioner,
-            @Query("pageType") int pageType,
-            @Query("areaCode") String areaCode,
-            @Query("longitude") double longitude,
-            @Query("latitude") double latitude,
-            @Query("currentPage") int currentPage,
-            @Query("itemsPerPage") int itemsPerPage,
-            @Query("sequenceId") int sequenceId
-    );
+    Observable<ResultCode<GoodModuleDataBean>> getProductHome(@QueryMap Map<String, Object> params);
 
     @GET("cms-web/frontapi/common/module/product/get")
     Observable<ResultCode<GoodModuleDataBean>> getProductNewCustomer(
