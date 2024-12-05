@@ -35,7 +35,9 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -381,6 +383,14 @@ public class AddressEditFragment extends BaseFragment {
         List<AddressListItem> deliveryAddressList = ShareInfo.getInstance().getDeliveryAddressList();
         if (deliveryAddressList != null && !deliveryAddressList.isEmpty()) {
             //创建时间排序,取最近三个
+            LinkedHashMap<String, AddressListItem> map = new LinkedHashMap<>();
+            for (AddressListItem addressListItem : deliveryAddressList) {
+                if (map.size() >= 3) break;
+                String key = addressListItem.getUserName() + "," + addressListItem.getMobile();
+                AddressListItem value = map.get(key);
+                if (value != null) continue;
+                map.put(key, addressListItem);
+            }
             mNicknameET.addOnFocusChangeListener(new View.OnFocusChangeListener() {
                 @Override
                 public void onFocusChange(View v, boolean hasFocus) {
@@ -388,7 +398,7 @@ public class AddressEditFragment extends BaseFragment {
                     String deliveryName = mNicknameET.getText().toString().trim();
                     String deliveryMobile = mMobileET.getText().toString().trim();
                     if (hasFocus && TextUtils.isEmpty(deliveryName) && TextUtils.isEmpty(deliveryMobile)) {
-                        new ListPopup(getContext(), deliveryAddressList.subList(0, Math.min(deliveryAddressList.size(), 3)))
+                        new ListPopup(getContext(), new ArrayList<>(map.values()))
                                 .setOnItemClickListener(new ListPopup.OnItemClickListener() {
                                     @Override
                                     public void onItemClick(ListPopup listPopup, int position) {
