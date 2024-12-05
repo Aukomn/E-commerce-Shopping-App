@@ -96,6 +96,7 @@ public class WalmartCheckoutBean implements Parcelable {
     private String pointPriceType;
     private boolean consolidatedSettlement;
     private boolean ignoreChildrenOnSummary;
+    private String splitOrderComment;
     private String selfLiftingId;
     private String groupBuyCode;
 
@@ -200,6 +201,7 @@ public class WalmartCheckoutBean implements Parcelable {
         needTotalPoint = in.readString();
         needTotalPrice = in.readString();
         pointPriceType = in.readString();
+        splitOrderComment = in.readString();
         consolidatedSettlement = in.readByte() != 0;
         ignoreChildrenOnSummary = in.readByte() != 0;
         selfLiftingId = in.readString();
@@ -879,6 +881,13 @@ public class WalmartCheckoutBean implements Parcelable {
         return pointPriceType;
     }
 
+    public void setSplitOrderComment(String splitOrderComment) {
+        this.splitOrderComment = splitOrderComment;
+    }
+    public String getSplitOrderComment() {
+        return splitOrderComment;
+    }
+
     public void setConsolidatedSettlement(boolean consolidatedSettlement) {
         this.consolidatedSettlement = consolidatedSettlement;
     }
@@ -983,6 +992,7 @@ public class WalmartCheckoutBean implements Parcelable {
         parcel.writeString(needTotalPoint);
         parcel.writeString(needTotalPrice);
         parcel.writeString(pointPriceType);
+        parcel.writeString(splitOrderComment);
         parcel.writeByte((byte) (consolidatedSettlement ? 1 : 0));
         parcel.writeByte((byte) (ignoreChildrenOnSummary ? 1 : 0));
         parcel.writeString(selfLiftingId);
@@ -3775,6 +3785,7 @@ public class WalmartCheckoutBean implements Parcelable {
         public String orderWeight;
         public int num;
         public boolean isSplit;//是否拆单
+        public double productOriginalAmount;//这一单的价格
     }
 
     public static class CouponList {

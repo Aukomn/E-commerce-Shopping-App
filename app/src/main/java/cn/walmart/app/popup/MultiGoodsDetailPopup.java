@@ -88,24 +88,7 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
             holder.setVisible(R.id.rl_once_shop_info, true);
             holder.setText(R.id.tv_goods_name, productBean.getMpName());
             StringBuilder builderTag = new StringBuilder();
-            /*for (CheckoutBean.PropertyTagBean tag : productBean.getPropertyTags()) {
-                builderTag.append(tag.getName()).append(":").append(tag.getValue()).append(" ");
-            }
-            if (TextUtils.isEmpty(builderTag.toString())) {
-                holder.setGone(R.id.tv_goods_specs, false);
-                if (!TextUtils.isEmpty(productBean.getCheckProductAttr())) {
-                    holder.setGone(R.id.tv_goods_specs, true);
-                    holder.setText(R.id.tv_goods_specs, productBean.getCheckProductAttr());
-                }
-            } else {
-                holder.setGone(R.id.tv_goods_specs, true);
-                if (!TextUtils.isEmpty(productBean.getCheckProductAttr())) {
-                    holder.setText(R.id.tv_goods_specs, builderTag.toString() + "," + productBean.getCheckProductAttr());
-                } else {
-                    holder.setText(R.id.tv_goods_specs, builderTag.toString());
-                }
-            }*/
-            holder.setText(R.id.tv_goods_price, "￥" + productBean.getProductAmount() + "");
+            holder.setText(R.id.tv_goods_price, "￥" + productBean.getSalePrice() + "");
             holder.setText(R.id.tv_goods_count, "x" + productBean.getNum());
         }
     }
