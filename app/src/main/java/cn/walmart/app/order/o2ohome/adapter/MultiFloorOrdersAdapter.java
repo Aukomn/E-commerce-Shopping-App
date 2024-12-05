@@ -180,7 +180,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     /**
      * 处理商品信息
      */
-    private void handlerGoodsInfo(BaseViewHolderExt helper,WalmartCheckoutBean.SplitOrderInformation item) {
+    private void handlerGoodsInfo(BaseViewHolderExt helper,WalmartCheckoutBean.SplitOrderInformation item, int interestsIndex) {
         List<WalmartCheckoutBean.MpList> productList = item.mpList;
         int hasNotSupportReturnPolicy = item.hasNotSupportReturnPolicy;
         String orderWeight = item.orderWeight;
@@ -210,7 +210,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             MultiGoodsItemAdapter multiGoodsItemAdapter = new MultiGoodsItemAdapter(productList);
             rv_multi_goods_list.setAdapter(multiGoodsItemAdapter);
             helper.setOnClickListener(R.id.rl_multi_goods_item, v -> {
-                MultiGoodsDetailPopup multiGoodsDetailPopup = new MultiGoodsDetailPopup(fragment.getContext(), productList, orderWeight);
+                MultiGoodsDetailPopup multiGoodsDetailPopup = new MultiGoodsDetailPopup(fragment.getContext(), productList, orderWeight, interestsIndex);
                 multiGoodsDetailPopup.showPopupWindow();
             });
         } else if (productList != null && productList.size() > 0) {
@@ -286,7 +286,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             helper.setGone(R.id.tv_order_num, item.isSplit);
             helper.setText(R.id.tv_order_num, "配送单"+interestsIndex);
             interestsIndex++;
-            handlerGoodsInfo(helper, item);
+            handlerGoodsInfo(helper, item, interestsIndex);
         }
 
     }
