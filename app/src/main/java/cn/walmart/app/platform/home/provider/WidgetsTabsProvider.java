@@ -144,8 +144,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             LogUtils.d(TAG,"moduleId=="+moduleId);
             getGoods(mhelper, String.valueOf(moduleId),false);
         }
-
-        Log.v("asdasdasdas","11111=========="+tabCurrentWidgets);
         switch (tabCurrentWidgets) {
             case CmsHomeAdapter.ITEM_GOODS_R1C2:
                 if(twoColumnsPagingProvider != null){
@@ -721,8 +719,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     boolean hasGoodsNameTag = false;
                     int screenWidth = ScreenUtils.getScreenWidthNew();
                     //  减去左右两边边距及itemDecepetion设置的间距
-                    int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
-                    LogUtils.d(TAG,"homepage CardView itemWidth=="+itemWidth);
+//                    int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
+//                    LogUtils.d(TAG,"homepage CardView itemWidth=="+itemWidth);
                     try {
                         ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
                         Glide.with(mFragment).asBitmap().load(item.getPicUrl()).into(new SimpleTarget<Bitmap>() {
@@ -733,11 +731,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                 CardView cardView = helper.getView(R.id.card);
                                 if (cardView != null) {
                                     ViewGroup.LayoutParams params = cardView.getLayoutParams();
-                                    params.width = itemWidth;
-                                    params.height = itemWidth * height / width;
+//                                    params.width = itemWidth;
+                                    params.height = imageView.getWidth() / resource.getWidth();
                                     cardView.setLayoutParams(params);
-                                    resource = zoomImg(resource, params.width, params.height);
+                                    resource = zoomImg(resource, imageView.getWidth(), params.height);
                                     imageView.setImageBitmap(resource);
+
                                 }
                             }
                         });
