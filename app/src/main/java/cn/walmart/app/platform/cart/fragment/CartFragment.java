@@ -886,7 +886,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             NewCartBean.HermesBean hermesBean = result.getHermesList().get(0);
 
                             if (hermesBean != null) {
-                                if (hermesBean.isSatisfy()&&hermesBean.isSatisfyLimit()) {
+                                if (hermesBean.isSatisfy() && hermesBean.isSatisfyLimit()) {
                                     buy_coupon_cart.setVisibility(View.GONE);
                                 } else {
                                     buy_coupon_cart.setVisibility(View.VISIBLE);
@@ -929,7 +929,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
-                        totalPrice.setText(PriceTextUtil.changTVsize(result.getCartSummary().getTotalAmount() + ""));
+                        totalPrice.setText(PriceTextUtil.changTVsize((result.getCartSummary().getTotalOriginalAmount()-result.getCartSummary().getTotalDiscountAmount()) + ""));
                         discount_money.setText("已减¥" + MoneyTextUtils.toMoney2(result.getCartSummary().getTotalDiscountAmount()));
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
@@ -1110,6 +1110,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     private void showDiscountDetailsDialog(
             NewCartBean.CartSummaryBean bean) {
         if (bean == null) {
+            return;
+        }
+        if (bean.getSubSummaryList()==null||bean.getSubSummaryList().size()==0){
+            ToastUtil.alertDefault( getContext(),"请勾选结算商品");
             return;
         }
         discountDetailsDialog = new DiscountDetailsDialog(getContext(), bean);
@@ -1361,7 +1365,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     tips.setText(!TextUtils.isEmpty(hermesListBean.getTips()) ? hermesListBean.getTips() : "");
                     tv_manjian.setText(!TextUtils.isEmpty(hermesListBean.getTagName()) ? hermesListBean.getTagName() : "");
                     //已满足
-                    go_coudan.setVisibility(!hermesListBean.isSatisfy()||!hermesListBean.isSatisfyLimit() ? View.VISIBLE : View.GONE);
+                    go_coudan.setVisibility(!hermesListBean.isSatisfy() || !hermesListBean.isSatisfyLimit() ? View.VISIBLE : View.GONE);
                 } else {
                     rl_manjian.setVisibility(View.GONE);
                 }
