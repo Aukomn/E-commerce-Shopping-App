@@ -11,12 +11,16 @@ public class JsRO {
     public static final String TYPE_GO_MY_COUPON= "goMyCoupon";
     public static final String TYPE_CASH_COUPON= "cashCouponRecharge";
     public static final String TYPE_GO_DETAILS= "goDetails";
+    public static final String TYPE_GO_CATEGORY= "goClassification";
     public static final String TYPE_PHONE_INFO= "phoneInfo";
     public static final String TYPE_ENTRY_TERMS= "entryTerms";
 
     public static final String TYPE_MEMBER_CODE= "memberCode";
 
     public static final String TYPE_SHARE_FRIEND= "shareFriend";
+    public static final String TYPE_DOWNLOAD_IMAGE= "downLoadImage";
+    public static final String TYPE_SHARE_LINK= "shareLink";
+    public static final String TYPE_GET_LOCATION= "getlocation";
 
     private String type;
     private String data;

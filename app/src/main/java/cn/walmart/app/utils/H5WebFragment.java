@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
+import android.net.http.SslError;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Build;
@@ -16,9 +17,11 @@ import android.util.Base64;
 import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.JavascriptInterface;
+import android.webkit.SslErrorHandler;
 import android.webkit.WebBackForwardList;
 import android.webkit.WebChromeClient;
 import android.webkit.WebHistoryItem;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.RelativeLayout;
@@ -46,15 +49,22 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
+import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.JsRO;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.category.CategoryFragment;
+import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
 import cn.walmart.app.pay.PaymentHelper;
+import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.platform.home.bean.LinkBean;
+import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.popup.OpenVipPaymentPopup;
 import cn.walmart.app.widget.MyWebView;
@@ -65,7 +75,7 @@ import timber.log.Timber;
  * 创建时间：2021/9/22
  * 作者：李超
  */
-public class H5WebFragment extends BaseFragment  {
+public class H5WebFragment extends BaseFragment {
     private String url;
     private String mPayCallback;
 
@@ -106,11 +116,15 @@ public class H5WebFragment extends BaseFragment  {
         webView = findViewById(R.id.webview);
         ly_title_bar = findViewById(R.id.ly_title_bar);
         webView.setWebViewClient(mWebViewClient);
+        webView.getSettings().setJavaScriptEnabled(true);
+        webView.getSettings().setLoadsImagesAutomatically(true);
+//        webView.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
+
         webView.addJavascriptInterface(this, "android");
         findViewById(R.id.iv_goback).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(webView.canGoBack()){
+                if (webView.canGoBack()) {
                     webView.goBack();
                 } else {
                     pop();
@@ -136,19 +150,20 @@ public class H5WebFragment extends BaseFragment  {
     int simCardCount;
     String macAddr;
     String lbs;
+
     private void getPhoneInfo() {
         //android10.0 DeviceId获取不到,暂时用ANDROID_ID
         deviceId = Settings.Secure.getString(getContext().getApplicationContext().getContentResolver(), Settings.Secure.ANDROID_ID);
         deviceName = Build.MODEL;
-        TelephonyManager manager = (TelephonyManager)getContext().getSystemService(getContext().TELEPHONY_SERVICE);
+        TelephonyManager manager = (TelephonyManager) getContext().getSystemService(getContext().TELEPHONY_SERVICE);
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
             simCardCount = manager.getPhoneCount();
         }
-        WifiManager wifi = (WifiManager)getContext().getApplicationContext().getSystemService(getContext().WIFI_SERVICE);
+        WifiManager wifi = (WifiManager) getContext().getApplicationContext().getSystemService(getContext().WIFI_SERVICE);
         WifiInfo info = wifi.getConnectionInfo();
         macAddr = info.getMacAddress();
-        if(!StringUtil.isEmpty(macAddr)){
-            macAddr = macAddr.replaceAll(":","-");
+        if (!StringUtil.isEmpty(macAddr)) {
+            macAddr = macAddr.replaceAll(":", "-");
         }
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         double latitude = 0.0;
@@ -179,15 +194,38 @@ public class H5WebFragment extends BaseFragment  {
         evaluateJavascript(callback + "(" + info + ")");
     }
 
+
     public String zHuan(double f) {
         DecimalFormat df = new DecimalFormat("0.00");
         return df.format(f);
     }
 
+
     @JavascriptInterface
     public void postMessage(final String msg) {
         getActivity().runOnUiThread(() -> {
+            if (StringUtil.isEmpty(msg)) {
+                showToast("请检查json数据:" + msg);
+                return;
+            }
             final JsRO result = JsonHelper.parseJson2Obj(msg, JsRO.class);
+
+//            android.postMessage(json)
+
+//            json对象：
+//            {"type":"pay","data":{"payData":"","payType":"","callback":""}}  //支付
+//            {"type":"browser","data":{"link":""}}  //打开浏览器
+//            {"type":"title","data":{"isShowTitle":boolean}}  //是否隐藏标题栏
+//            {"type":"goMyCoupon"}  //跳转到我的优惠券
+//            {"type":"cashCouponRecharge","data":{"payData":Object}}  //支付方式选择
+//            {"type":"goDetails","data":{"mpId":""}}  //跳转到商品详情页
+//            {"type":"phoneInfo","data":{"callback":""}}  //给H5页面提供设备信息   deviceId、deviceName、simCardCount、macAddr、lbs(经纬度)
+//            {"type":"entryTerms","data":{"entryType":""}}  //跳转到用户协议
+//            {"type":"goback"}  //原生的返回
+//            {"type":"memberCode"}  //跳转到会员码
+//            {"type":"shareFriend",data":{"picData":"","type":""}}  // 微信分享picData:图片地址， type: "0" 微信对话框；  “1”  微信朋友圈
+//            {"type":"GoCategoryFragment",data":{"picData":"","type":""}}  // 微信分享picData:图片地址， type: "0" 微信对话框；  “1”  微信朋友圈
+
 
             try {
                 switch (result.getType()) {
@@ -222,7 +260,7 @@ public class H5WebFragment extends BaseFragment  {
                         start(UserAgreementInfoFragment.newInstance(result.getData().getString("entryType")));
                         break;
                     case JsRO.TYPE_BACK:
-                        if(webView.canGoBack()){
+                        if (webView.canGoBack()) {
                             webView.goBack();
                         } else {
                             pop();
@@ -233,7 +271,28 @@ public class H5WebFragment extends BaseFragment  {
                         break;
                     case JsRO.TYPE_SHARE_FRIEND:
                         String picData = result.getData().getString("picData");
-                        sharePic(picData);
+                        String type = result.getData().getString("type");
+                        sharePic(picData, type);
+                        break;
+                    case JsRO.TYPE_GO_CATEGORY://跳转到分类
+
+                        pop();
+                        EventBus.getDefault().post(new TabBarEvent()
+                                .setPageType(TabBarEvent.PAGE_HOME)
+                                .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                                .setIndex(MainFragment.TAB_INDEX_DISCOVER));
+                        popTo(CategoryFragment.class, false);
+
+                        break;
+                    case JsRO.TYPE_DOWNLOAD_IMAGE://下载
+
+                        break;
+                    case JsRO.TYPE_GET_LOCATION://定位
+//                        getLocation(result.getData().getString("callback"));
+
+                        break;
+                    case JsRO.TYPE_SHARE_LINK://其他连接
+
                         break;
                 }
             } catch (JSONException e) {
@@ -243,15 +302,34 @@ public class H5WebFragment extends BaseFragment  {
         });
     }
 
-    private void sharePic(String picData) {
-        if(!StringUtil.isEmpty(picData) && picData.startsWith("http")){
+    private void getLocation(String callback) {
+        JSONObject result = new JSONObject();
+        try {
+            result.put("deviceId", deviceId);
+            result.put("deviceName", deviceName);
+            result.put("simCardCount", simCardCount);
+            result.put("macAddr", macAddr);
+            result.put("lbs", lbs);
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        String info = result.toString();
+        if (StringUtil.isEmpty(callback)) {
+            callback = "window.payTradeInfo";
+        }
+        //调用js
+        evaluateJavascript(callback + "(" + info + ")");
+    }
+
+    private void sharePic(String picData, String type) {
+        if (!StringUtil.isEmpty(picData) && picData.startsWith("http")) {
             setSharedImageURL(picData);
             return;
         }
         String s = picData.replace("data:image/png;base64,", "");
         byte[] decodedString = Base64.decode(s, Base64.DEFAULT);
         Bitmap decodedByte = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
-        ShareWXHelper.getInstance().shareImage(getContext(), SendMessageToWX.Req.WXSceneSession, decodedByte);
+        ShareWXHelper.getInstance().shareImage(getContext(), (StringUtil.isEmpty(type) || type.equals("0")) ? SendMessageToWX.Req.WXSceneSession : SendMessageToWX.Req.WXSceneTimeline, decodedByte);
     }
 
     public void setSharedImageURL(String sharedImageURL) {
@@ -264,9 +342,10 @@ public class H5WebFragment extends BaseFragment  {
     }
 
     OpenVipPaymentPopup mPaymentPopup;
+
     private void toBuyCashCoupon(String payData) {
         Map<String, Object> map = getMapForJson(payData);
-        mPaymentPopup = new OpenVipPaymentPopup(getContext(),this,true);
+        mPaymentPopup = new OpenVipPaymentPopup(getContext(), this, true);
         mPaymentPopup.setOnPaymentListener(() -> {
             //付款成功，刷新界面
         });
@@ -331,7 +410,6 @@ public class H5WebFragment extends BaseFragment  {
         }
 
 
-
     }
 
 
@@ -350,7 +428,7 @@ public class H5WebFragment extends BaseFragment  {
         getWebTitle();
     }
 
-//    @Override
+    //    @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (webView.canGoBack()) {
             onWebViewGoBack();
@@ -415,6 +493,12 @@ public class H5WebFragment extends BaseFragment  {
             }
             return true;
         }
+
+        @Override
+        public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
+            super.onReceivedSslError(view, handler, error);
+            handler.proceed();//接受证书
+        }
     };
 
     @Override
@@ -425,14 +509,14 @@ public class H5WebFragment extends BaseFragment  {
         }
     }
 
-    public static Map<String, Object> getMapForJson(String jsonStr){
-        JSONObject jsonObject ;
+    public static Map<String, Object> getMapForJson(String jsonStr) {
+        JSONObject jsonObject;
         try {
             jsonObject = new JSONObject(jsonStr);
 
-            Iterator<String> keyIter= jsonObject.keys();
+            Iterator<String> keyIter = jsonObject.keys();
             String key;
-            Object value ;
+            Object value;
             Map<String, Object> valueMap = new HashMap<String, Object>();
             while (keyIter.hasNext()) {
                 key = keyIter.next();
@@ -449,11 +533,13 @@ public class H5WebFragment extends BaseFragment  {
 
     @Override
     public boolean onBackPressedSupport() {
-        if(webView.canGoBack()){
+        if (webView.canGoBack()) {
             webView.goBack();
             return true;
         } else {
             return super.onBackPressedSupport();
         }
     }
+
+
 }
