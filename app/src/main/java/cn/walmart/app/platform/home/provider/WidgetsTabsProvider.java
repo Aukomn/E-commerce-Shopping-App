@@ -77,6 +77,7 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetsSkipHelper;
 import cn.walmart.app.widget.CenteredImageSpan;
+import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -941,15 +942,15 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 //                boolean includeEdge = true;  // 是否包含边缘间距，按需选择
 //                recommendGoodsRV.addItemDecoration(new StaggeredGridSpacingItemDecoration(2, spacing, includeEdge));
 
-//                recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(mContext)
-//                        .horSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
-//                        .verSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
-//                        .showLastDivider(false)
-//                        .build());
+                recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(mContext)
+                        .horSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
+                        .verSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
+                        .showLastDivider(false)
+                        .build());
 
-                recommendGoodsRV.addItemDecoration(
-                        new SpacesItemDecoration((int) (mContext.getResources().getDisplayMetrics().density * 8))
-                );
+//                recommendGoodsRV.addItemDecoration(
+//                        new SpacesItemDecoration((int) (mContext.getResources().getDisplayMetrics().density * 8))
+//                );
 
             }
             recommendGoodsRV.setAdapter(mGoodsAdapter);
