@@ -4,16 +4,21 @@ public class CouponTag {
 
     private Integer discountAmount;
     private Integer subType;
+    private Integer hasCoupon;
+    private Integer receivable;
+    private int[] stackingCouponTypeList;
     private String startTime;
     private Long id;
     private String endTime;
     private String tagName;
     private Integer type;
     private String tagDesc;
+    private String title;
     private Integer appCanUse;
     private Integer storeCanUse;
     private Integer couponScope;
     private Integer isInterestCard;
+    private Integer useLimit;
     private String interestCardTag;
 
 
@@ -119,5 +124,45 @@ public class CouponTag {
 
     public void setInterestCardTag(String interestCardTag) {
         this.interestCardTag = interestCardTag;
+    }
+
+    public Integer getHasCoupon() {
+        return hasCoupon;
+    }
+
+    public void setHasCoupon(Integer hasCoupon) {
+        this.hasCoupon = hasCoupon;
+    }
+
+    public Integer getReceivable() {
+        return receivable;
+    }
+
+    public void setReceivable(Integer receivable) {
+        this.receivable = receivable;
+    }
+
+    public int[] getStackingCouponTypeList() {
+        return stackingCouponTypeList;
+    }
+
+    public void setStackingCouponTypeList(int[] stackingCouponTypeList) {
+        this.stackingCouponTypeList = stackingCouponTypeList;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public Integer getUseLimit() {
+        return useLimit;
+    }
+
+    public void setUseLimit(Integer useLimit) {
+        this.useLimit = useLimit;
     }
 }

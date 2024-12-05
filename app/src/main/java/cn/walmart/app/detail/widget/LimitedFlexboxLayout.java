@@ -23,16 +23,15 @@ public class LimitedFlexboxLayout extends FlexboxLayout {
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
-
         int childCount = getChildCount();
         int totalWidth = 0;
         int maxWidth = MeasureSpec.getSize(widthMeasureSpec);
-
+        int spacing = 12;
+        int spacingPx = dpToPx(spacing);
         for (int i = 0; i < childCount; i++) {
             View child = getChildAt(i);
             measureChild(child, widthMeasureSpec, heightMeasureSpec);
-            totalWidth += child.getMeasuredWidth();
-
+            totalWidth += child.getMeasuredWidth() + (i > 0 ? spacingPx : 0);
             if (totalWidth > maxWidth) {
                 for (int j = i; j < childCount; j++) {
                     getChildAt(j).setVisibility(GONE);
@@ -41,4 +40,10 @@ public class LimitedFlexboxLayout extends FlexboxLayout {
             }
         }
     }
+
+    private int dpToPx(int dp) {
+        float density = getResources().getDisplayMetrics().density;
+        return Math.round(dp * density);
+    }
+
 }
