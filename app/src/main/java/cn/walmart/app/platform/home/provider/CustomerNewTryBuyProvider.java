@@ -78,7 +78,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     //背景色
     String pageBgColor;
     private String TAG = "CustomerNewTryBuyProvider";
-    private List<CategoryProductEntity>  mCatList = new ArrayList<>(); //  商品列表
+    private List<GoodModuleDataBean.ListObj>  mCatList = new ArrayList<>(); //  商品列表
 
     public CustomerNewTryBuyProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
@@ -114,22 +114,22 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             recommendGoodsRV.setLayoutManager(new LinearLayoutManager(mContext, LinearLayoutManager.HORIZONTAL, false));
             recommendGoodsRV.setAdapter(customerNewTryBuyViewAdapter);
         }
-        getGoods(helper,item.getModuleListBean().getId()+"");
+        getGoods(helper,item.getModuleListBean().getId());
     }
 
-    public class CustomerNewTryBuyViewAdapter extends BaseQuickAdapter<CategoryProductEntity, BaseViewHolderExt> {
+    public class CustomerNewTryBuyViewAdapter extends BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> {
 
-        public CustomerNewTryBuyViewAdapter(@Nullable List<CategoryProductEntity> data) {
+        public CustomerNewTryBuyViewAdapter(@Nullable List<GoodModuleDataBean.ListObj> data) {
             super(R.layout.home_new_customer_adapter_item, data);
         }
 
         @Override
-        protected void convert(@NonNull BaseViewHolderExt holder, CategoryProductEntity item) {
+        protected void convert(@NonNull BaseViewHolderExt holder, GoodModuleDataBean.ListObj item) {
             int screenWidth = ScreenUtils.getScreenWidthNew();
             //  减去左右两边边距及itemDecepetion设置的间距
             int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
             ImageView imageView = holder.getView(R.id.iv_home_new_customer_shopping);
-            if(null != item.picUrl && !"null".equals(item.picUrl)){
+            if(null != item.getPicUrl() && !"null".equals(item.getPicUrl())){
           /*      Glide.with(mFragment).asBitmap().load(item.picUrl).into(new SimpleTarget<Bitmap>() {
                     @Override
                     public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
@@ -146,40 +146,40 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         }
                     }
                 })*/;
-                Glide.with(mFragment).asBitmap().load(item.picUrl).into(imageView);
+                Glide.with(mFragment).asBitmap().load(item.getPicUrl()).into(imageView);
             }
             TextView tv_goods_count = holder.getView(R.id.tv_goods_count);
-            if(item.quantityInCart != null){
-                if(item.quantityInCart > 0){
-                    int count = item.quantityInCart;
+            if(item.getStockNum() != null){
+                if(!"".equals(item.getStockNum())){
+                     int count = Integer.parseInt(item.getStockNum());
                     if(count > 99){
                         tv_goods_count.setText("99+");
                         tv_goods_count.setVisibility(View.VISIBLE);
                     }else {
-
-                        tv_goods_count.setText(String.valueOf(item.quantityInCart));
+                        tv_goods_count.setText(String.valueOf(count));
                         tv_goods_count.setVisibility(View.VISIBLE);
                     }
-                }else {
+                } else {
                     tv_goods_count.setVisibility(View.GONE);
                 }
             }
+            tv_goods_count.setVisibility(View.GONE);
             double realPrice = 0;
-            if(null != item.salePriceWithTax){
-                if(0 != item.salePriceWithTax){
-                    realPrice = item.salePriceWithTax;
+            if(null != item.getPrice()){
+                if(!"".equals(item.getPrice())){
+                    realPrice = Double.parseDouble(item.getPrice());
                 }
             }
             String mpName = "";
-            if(null != item.mpName){
-                if(!"".equals(item.mpName)){
-                    mpName = item.mpName;
+            if(null != item.getMpName()){
+                if(!"".equals(item.getMpName())){
+                    mpName = item.getMpName();
                 }
             }
             String unit = "";
-            if(null != item.unit){
-                if(!"".equals(item.unit)){
-                    unit = item.unit;
+            if(null != item.getContentType()){
+                if(!"".equals(item.getContentType()) && !"null".equals(item.getContentType())){
+                    unit = "/"+ item.getContentType();
                 }
             }
             holder .setText(R.id.tv_new_customer_go_shopping_real_price, getPrice("" + PriceUtils.zHuan2(realPrice)))
@@ -199,11 +199,10 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             });
             TextView tvPrice2 = holder.getView(R.id.tv_new_customer_go_shopping_target_price);
             tvPrice2.setVisibility(View.VISIBLE);
-            if(null != item.marketPrice){
-                if(!"null".equals(item.marketPrice)){
-                    holder.setTextFormatPriceStrickout2(R.id.tv_new_customer_go_shopping_target_price, PriceUtils.zHuan2(item.marketPrice) + "/" +unit);
-                }else{
-                    holder.getView(R.id.tv_new_customer_go_shopping_target_price).setVisibility(View.GONE);
+            if(null != item.getMarketPrice()){
+                if(!"".equals(item.getMarketPrice())){
+                    double marketPrice = Double.parseDouble(item.getMarketPrice());
+                    holder.setTextFormatPriceStrickout2(R.id.tv_new_customer_go_shopping_target_price, PriceUtils.zHuan2(marketPrice)  +unit);
                 }
             }else{
                 holder.getView(R.id.tv_new_customer_go_shopping_target_price).setVisibility(View.GONE);
@@ -234,7 +233,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         Bitmap newbm = Bitmap.createBitmap(bm, 0, 0, width, height, matrix, true);
         return newbm;
     }
-    private void getGoods(BaseViewHolderExt helper,String moduleId) {
+    private void getGoods(BaseViewHolderExt helper,long moduleId) {
         //默认深圳北站
         double longitude = 114.0295;
         double latitude = 22.609875;
@@ -251,20 +250,20 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         if (positioner == null || positioner.isEmpty()) {
             positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
         }
-        longitude = 114.030865;
+       /* longitude = 114.030865;
         latitude = 22.610815;
         areaCode = "440309";
-        positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
+        positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";*/
 
         RetrofitClient.getInstance().getNewApiService()
-                .reviewSearch(1, 10, longitude, latitude, areaCode,0, 1, 10, positioner)
+                .getProductNewCustomer(moduleId, positioner, mPageNum,100)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     mFragment.hideLoading();
-                    if(result == null || result.productList == null || result.productList.isEmpty()){
+                    if(result == null || result.getListObj() == null){
                         if(customerNewTryBuyViewAdapter != null){
                             customerNewTryBuyViewAdapter.setNewData(null);
                         }
@@ -277,7 +276,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         LogUtils.d(TAG,"getGoodsCount "+entry.getKey()+":"+entry.getValue());
                     }
                     //获取价格再一起显示
-                    getPriceStockList(result.productList);
+                    getPriceStockList(result.getListObj());
                     customerNewTryBuyViewAdapter.notifyDataSetChanged();
                 }, throwable -> {
                     Log.v("daasssaa", "==" + throwable.getMessage());
@@ -286,14 +285,14 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 });
     }
 
-    private void getGoodsCount(List<CategoryProductEntity> listObj){
+    private void getGoodsCount(List<GoodModuleDataBean.ListObj> listObj){
         StringBuilder ids = new StringBuilder();
         for (int i = 0, len = listObj.size(); i < len; i++) {
-            CategoryProductEntity entity = listObj.get(i);
+            GoodModuleDataBean.ListObj entity = listObj.get(i);
             if (i != 0) {
                 ids.append(",");
             }
-            ids.append(entity.mpId);
+            ids.append(entity.getMpId());
         }
         String storePositions = ShareInfo.getInstance().getPositioner();
         RetrofitClient.getInstance()
@@ -309,16 +308,16 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     }
                     Map<String, Integer> cartCountMap = result.getData();
                     if (result.isSuccess() && !cartCountMap.isEmpty()) {
-                        for (CategoryProductEntity entity : listObj) {
-                            String key = entity.mpId + "";
+                        for (GoodModuleDataBean.ListObj entity : listObj) {
+                            String key = entity.getMpId() + "";
                             if (cartCountMap.containsKey(key)) {
                                 if(cartCountMap.get(key) != null){
-                                    entity.quantityInCart = (cartCountMap.get(key).intValue());
+                                    entity.setQuantityInCart(cartCountMap.get(key).intValue());
                                 }
                             }
                         }
                         customerNewTryBuyViewAdapter.setNewData(mCatList);
-                        customerNewTryBuyViewAdapter.notifyDataSetChanged();
+
                     }
                 }, throwable -> {
                     ToastUtil.alertCenter(mFragment.requireContext(), throwable.getMessage());
@@ -326,11 +325,11 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     }
 
     //获取价格再一起显示
-    public void getPriceStockList(List<CategoryProductEntity> listObj) {
-        List<CategoryProductEntity> targetList = new ArrayList<>();
+    public void getPriceStockList(List<GoodModuleDataBean.ListObj> listObj) {
+        List<GoodModuleDataBean.ListObj> targetList = new ArrayList<>();
         ArrayList<String> goodsIdList = new ArrayList<>();
-        for (CategoryProductEntity obj : listObj) {
-            goodsIdList.add(obj.mpId+"");
+        for (GoodModuleDataBean.ListObj obj : listObj) {
+            goodsIdList.add(obj.getMpId()+"");
         }
         String goodsId = String.join(",", goodsIdList);
         RetrofitClient.getInstance()
@@ -342,7 +341,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 .subscribe(result -> {
                     if(result != null && result.getData() != null){
                         int i = 0;
-                        for (CategoryProductEntity obj : listObj) {
+                        for (GoodModuleDataBean.ListObj obj : listObj) {
                             targetList.add(i, choiceSaleAction(listObj,obj,result.getData(),i));
                             i++;
                         }
@@ -355,268 +354,243 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
-    private CategoryProductEntity choiceSaleAction(List<CategoryProductEntity> targetList,CategoryProductEntity obj, List<PriceNewBean.Data> list,int targetNum){
+    private GoodModuleDataBean.ListObj choiceSaleAction(List<GoodModuleDataBean.ListObj> targetList, GoodModuleDataBean.ListObj obj, List<PriceNewBean.Data> list, int targetNum){
         for(int i = 0 ; i < list.size(); i++){
             PriceNewBean.Data entity = list.get(i);
             if(entity != null){
-                if(entity.getMpId() == obj.mpId){
-                    obj.stockNum = (double)entity.getStockNum();
-                    obj.salePriceWithTax = entity.getSalePriceWithTax();
-                    obj.marketPrice = entity.getLivePrice();
-                    obj.unit = entity.getUnit();
+                if((entity.getMpId()+"").equals(obj.getMpId())){
+                    obj.setStockNum(entity.getStockNum()+"");
+                    obj.setPrice(entity.getSalePriceWithTax()+"");
+                    obj.setMarketPrice(entity.getLivePrice()+"");
+                    obj.setContentType(entity.getUnit()+"");
                     targetList.set(targetNum,obj);
-                    Log.d(TAG,"stockNum:"+obj.stockNum+":price:"+obj.salePriceWithTax);
+                    Log.d(TAG,"stockNum:"+obj.getStockNum()+":price:"+obj.getPrice());
                 }
             }
         }
         return obj;
     }
-    private GoodModuleDataBean.ListObj categoryProductEntityToListObj(CategoryProductEntity entityParam){
+    private GoodModuleDataBean.ListObj categoryProductEntityToListObj(GoodModuleDataBean.ListObj entityParam){
         GoodModuleDataBean.ListObj listObj = new GoodModuleDataBean.ListObj();
         if(entityParam != null){
-            listObj.setBrandId(!"null".equals(entityParam.brandId) && (null != entityParam.brandId)?entityParam.brandId+"":"");
-            listObj.setBrandName(!"null".equals(entityParam.brandName) && (null != entityParam.brandName) ?entityParam.brandName:"");
-            listObj.setCalculationUnit(!"null".equals(entityParam.unit) && (null != entityParam.unit)?entityParam.unit:"");
-            listObj.setCategoryId(!"null".equals(entityParam.categoryId) && (null != entityParam.categoryId)?entityParam.categoryId:0);
-            listObj.setCategoryName(!"null".equals(entityParam.categoryName) && (null != entityParam.categoryName) ?entityParam.categoryName:"");
-            if(null != entityParam.scripts){
-                if(null != entityParam.scripts.get(0)){
-                    if("null".equals(entityParam.scripts.get(0).displayType)){
-                        listObj.setChannel(entityParam.scripts.get(0).displayType.toString());
+                if(entityParam.getBrandId() != null){
+                    listObj.setBrandId(entityParam.getBrandId());
+                }
+            listObj.setBrandName(!"null".equals(entityParam.getBrandName()) && (null != entityParam.getBrandName()) ?entityParam.getBrandName():"");
+            listObj.setCalculationUnit(!"null".equals(entityParam.getContentType()) && (null != entityParam.getContentType())?entityParam.getContentType():"");
+            if(0 != entityParam.getCategoryId()){
+                listObj.setCategoryId(entityParam.getCategoryId());
+            }
+            listObj.setCategoryName(!"null".equals(entityParam.getCategoryName()) && (null != entityParam.getCategoryName()) ?entityParam.getCategoryName():"");
+            if(null != entityParam.getScripts()){
+                if(null != entityParam.getScripts().get(0)){
+                    if("null".equals(entityParam.getScripts().get(0).getScriptName())){
+                        listObj.setChannel(entityParam.getScripts().get(0).getScriptName().toString());
                     }
                 }
             }
-            listObj.setCode(!"null".equals(entityParam.code)
-                    && null != entityParam.code
-                    ? entityParam.code:"");
-            listObj.setCompanyId(!"null".equals(entityParam.merchantId)
-                    && null != entityParam.merchantId
-                    ? entityParam.merchantId:0);
-            listObj.setContentType(!"null".equals(entityParam.type)
-                    && null != entityParam.type
-                    ?entityParam.type+"":"");
-            listObj.setCustomDesc(!"null".equals(entityParam.categoryName)
-                    && null != entityParam.categoryName
-                    ?entityParam.categoryName:"");
-            listObj.setCustomName(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
-                    ?entityParam.merchantName:"");
-            listObj.setCustomPic(!"null".equals(entityParam.picUrl)
-                    && null != entityParam.picUrl
-                    ?entityParam.picUrl:"");
-            listObj.setDataType(!"null".equals(entityParam.hermesPriceTag)
-                    && null != entityParam.hermesPriceTag
-                    ?entityParam.hermesPriceTag:"");
-            listObj.setExist(!"null".equals(entityParam.code)
-                    && null != entityParam.code
-                    ? Boolean.parseBoolean(entityParam.code) :false);
-            listObj.setFrontCategorySet(!"null".equals(entityParam.deliveryTags)
-                    && null != entityParam.deliveryTags
-                    ?entityParam.deliveryTags.toString():"");
-            listObj.setH5DetailUrl(!"null".equals(entityParam.url60x60)
-                    && null != entityParam.url60x60
-                    ?entityParam.url60x60.toString():"");
-            listObj.setIconTexts(!"null".equals(entityParam.brandName)
-                    && null != entityParam.brandName
-                    ?entityParam.brandName.toString():"");
-            listObj.setIconUrls(!"null".equals(entityParam.picUrl)
-                    && null != entityParam.picUrl
-                    ?entityParam.picUrl.toString():"");
-            listObj.setLackOfStock(!"null".equals(entityParam.picUrl)
-                    && null != entityParam.picUrl
-                    ?entityParam.picUrl.toString():"");
-            listObj.setLinkUrl(!"null".equals(entityParam.picUrl)
-                    && null != entityParam.picUrl
-                    ?entityParam.picUrl.toString():"");
-            listObj.setLiveStatus(!"null".equals(entityParam.picUrl)
-                    && null != entityParam.picUrl
-                    ?entityParam.picUrl.toString():"");
-            ;
-            listObj.setMarketPrice(!"null".equals(entityParam.marketPrice)
-                    && null != entityParam.marketPrice
-                    ?entityParam.marketPrice+"":"");
+            listObj.setCode(!"null".equals(entityParam.getCode())
+                    && null != entityParam.getCode()
+                    ? entityParam.getCode():"");
+            if(0 != entityParam.getCompanyId()){
+                listObj.setCompanyId(entityParam.getCompanyId());
+            }
 
-            listObj.setMerchantId(!"null".equals(entityParam.merchantId)
-                    && null != entityParam.merchantId
-                    ?entityParam.merchantId:0);
+            listObj.setContentType(!"null".equals(entityParam.getCode())
+                    && null != entityParam.getCode()
+                    ?entityParam.getCode()+"":"");
+            listObj.setCustomDesc(!"null".equals(entityParam.getCategoryName())
+                    && null != entityParam.getCategoryName()
+                    ?entityParam.getCategoryName():"");
+            listObj.setCustomName(!"null".equals(entityParam.getMerchantName())
+                    && null != entityParam.getMerchantName()
+                    ?entityParam.getMerchantName():"");
+            listObj.setCustomPic(!"null".equals(entityParam.getStoreName())
+                    && null != entityParam.getStoreName()
+                    ?entityParam.getStoreName():"");
+            listObj.setDataType(!"null".equals(entityParam.getDataType())
+                    && null != entityParam.getDataType()
+                    ?entityParam.getDataType():"");
+                listObj.setExist(entityParam.getExist());
 
-            listObj.setMerchantName(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
-                    ?entityParam.picUrl.toString():"");
+            listObj.setFrontCategorySet(entityParam.getFrontCategorySet());
+            listObj.setH5DetailUrl(!"null".equals(entityParam.getPicUrl())
+                    && null != entityParam.getPicUrl()
+                    ?entityParam.getPicUrl().toString():"");
+            listObj.setIconTexts(!"null".equals(entityParam.getThirdCode())
+                    && null != entityParam.getThirdCode()
+                    ?entityParam.getThirdCode().toString():"");
+            listObj.setIconUrls(!"null".equals(entityParam.getPicUrl())
+                    && null != entityParam.getPicUrl()
+                    ?entityParam.getPicUrl().toString():"");
+            listObj.setLackOfStock(!"null".equals(entityParam.getPicUrl())
+                    && null != entityParam.getPicUrl()
+                    ?entityParam.getPicUrl().toString():"");
+            listObj.setLinkUrl(!"null".equals(entityParam.getPicUrl())
+                    && null != entityParam.getPicUrl()
+                    ?entityParam.getPicUrl().toString():"");
 
-            listObj.setMpId(!"null".equals(entityParam.mpId)
-                    && null != entityParam.mpId
-                    ?entityParam.mpId+"":"0");
-            listObj.setModuleId(!"null".equals(entityParam.storeId)
-                    && null != entityParam.storeId
-                    ?entityParam.storeId+"":"0");
-            listObj.setModuleId(!"null".equals(entityParam.merchantId)
-                    && null != entityParam.merchantId
-                    ?entityParam.merchantId+"":"0");
-            listObj.setMpCode(!"null".equals(entityParam.merchantId)
-                    && null != entityParam.merchantId
-                    ?entityParam.merchantId+"":"");
+                listObj.setLiveStatus(entityParam.getLiveStatus()+"");
 
-            listObj.setMpName(!"null".equals(entityParam.mpName)
-                    && null != entityParam.mpName
-                    ?entityParam.mpName:"");
-            listObj.setStoreName(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
-                    ?entityParam.merchantName:"");
-            listObj.setMpType(!"null".equals(entityParam.type)
-                    && null != entityParam.type
-                    ?entityParam.type:0);
-            listObj.setMpsId(!"null".equals(entityParam.merchantId)
-                    && null != entityParam.merchantId
-                    ?entityParam.merchantId+"":"");
-            listObj.setPcDetailUrl(!"null".equals(entityParam.url100x100)
-                    && null != entityParam.url100x100
-                    ?entityParam.url100x100:"");
-            listObj.setPicUrl(!"null".equals(entityParam.url160x160)
-                    && null != entityParam.url160x160
-                    ?entityParam.url160x160:"");
-            listObj.setPlayTime(!"null".equals(entityParam.merchantId+"")
-                    && null != entityParam.merchantId
-                    ?entityParam.merchantId+"":"");
-            listObj.setPositiveRate(!"null".equals(entityParam.typeOfProduct)
-                    && null != entityParam.typeOfProduct
-                    ?entityParam.typeOfProduct:0);
-            listObj.setPrice(!"null".equals(entityParam.marketPrice)
-                    && null != entityParam.marketPrice
-                    ?entityParam.marketPrice+"":"");
 
-            listObj.setProductId(!"null".equals(entityParam.mpId)
-                    && null != entityParam.mpId
-                    ?entityParam.mpId+"":"");
-            listObj.setProductOperateType(!"null".equals(entityParam.typeOfProduct)
-                    && null != entityParam.typeOfProduct
-                    ?entityParam.typeOfProduct+"":"");
-            listObj.setMpsId(!"null".equals(entityParam.mpId)
-                    && null != entityParam.mpId
-                    ?entityParam.mpId+"":"");
-            listObj.setPromEndDate(!"null".equals(entityParam.merchantId)
-                    && null != entityParam.merchantId
-                    ?entityParam.merchantId+"":"");
-            listObj.setPromStartDate(!"null".equals(entityParam.merchantId)
-                    && null != entityParam.merchantId
-                    ?entityParam.merchantId+"":"");
+                listObj.setMarketPrice(entityParam.getMarketPrice() + "");
 
-            listObj.setPromType(!"null".equals(entityParam.merchantId)
-                    && null != entityParam.merchantId
-                    ?entityParam.merchantId+"":"");
 
-            listObj.setPromotionId(!"null".equals(entityParam.merchantId)
-                    && null != entityParam.merchantId
-                    ?entityParam.merchantId+"":"");
-            listObj.setPromotionInfoExtVO(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
-                    ?entityParam.merchantName:"");
-            listObj.setPromotionPrice(!"null".equals(entityParam.memberPrice)
-                    && null != entityParam.memberPrice
-                    ?entityParam.memberPrice+"":"");
-            listObj.setPromotionType(!"null".equals(entityParam.merchantId)
-                    && null != entityParam.merchantId
-                    ?entityParam.merchantId+"":"");
 
-            listObj.setRate(!"null".equals(entityParam.type)
-                    && null != entityParam.type
-                    ?entityParam.type:0);
-            listObj.setRatingCount(!"null".equals(entityParam.type)
-                    && null != entityParam.type
-                    ?entityParam.type:0);
-            listObj.setRootCategoryId(!"null".equals(entityParam.type)
-                    && null != entityParam.type
-                    ?entityParam.type+"":"");
-            listObj.setRootCategoryName(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
-                    ?entityParam.merchantName:"");
-            listObj.setRootCategoryPictureUrl(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
-                    ?entityParam.merchantName:"");
-            listObj.setRootCategorySort(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
-                    ?entityParam.merchantName:"");
-            listObj.setSortValue(!"null".equals(entityParam.merchantId)
-                    && null != entityParam.merchantId
-                    ?entityParam.merchantId+"":"");
-            listObj.setStandard(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
-                    ?entityParam.merchantName:"");
-            listObj.setStatus(!"null".equals(entityParam.type)
-                    && null != entityParam.type
-                    ?entityParam.type+"":"");
-            listObj.setStockNum(!"null".equals(entityParam.stockNum)
-                    && null != entityParam.stockNum
-                    ?entityParam.stockNum+"":"0");
-            listObj.setStoreId(!"null".equals(entityParam.storeId)
-                    && null != entityParam.storeId
-                    ?entityParam.storeId:0);
-            listObj.setStoreName(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
-                    ?entityParam.merchantName:"");
-            listObj.setLogoUrl(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
-                    ?entityParam.merchantName:"");
-            listObj.setMerchantRate(!"null".equals(entityParam.merchantId)
-                    && null != entityParam.merchantId
-                    ?entityParam.merchantId+"":"");
-            listObj.setThirdCode(!"null".equals(entityParam.type)
-                    && null != entityParam.type
-                    ?entityParam.type+"":"");
-            listObj.setVideoUrl(!"null".equals(entityParam.picUrl)
-                    && null != entityParam.picUrl
-                    ?entityParam.picUrl:"");
-            listObj.setVolume4sale(!"null".equals(entityParam.type)
-                    && null != entityParam.type
-                    ?entityParam.type+"":"");
-            listObj.setTypeOfProduct(!"null".equals(entityParam.typeOfProduct)
-                    && null != entityParam.typeOfProduct
-                    ?entityParam.typeOfProduct:0);// 规格类型  0单规格  >0多规格
-            listObj.setMpsId(!"null".equals(entityParam.mpId)
-                    && null != entityParam.mpId
-                    ?entityParam.mpId+"":"0");
-            listObj.setExtField5(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
-                    ?entityParam.merchantName:"");
+            listObj.setMerchantId(entityParam.getMerchantId());
+
+            listObj.setMerchantName(!"null".equals(entityParam.getMerchantName())
+                    && null != entityParam.getMerchantName()
+                    ?entityParam.getMerchantName().toString():"");
+
+            listObj.setMpId(entityParam.getMpId()+"");
+            listObj.setModuleId(entityParam.getMmpId()+"");
+            listObj.setMpCode(entityParam.getMpId()+"");
+
+            listObj.setMpName(!"null".equals(entityParam.getMpName())
+                    && null != entityParam.getMpName()
+                    ?entityParam.getMpName():"");
+            listObj.setStoreName(!"null".equals(entityParam.getStoreName())
+                    && null != entityParam.getStoreName()
+                    ?entityParam.getStoreName():"");
+            listObj.setMpType(entityParam.getMpType());
+            listObj.setMpsId(entityParam.getMpId()+"");
+            listObj.setPcDetailUrl(!"null".equals(entityParam.getPicUrl())
+                    && null != entityParam.getPicUrl()
+                    ?entityParam.getPicUrl():"");
+            listObj.setPicUrl(!"null".equals(entityParam.getPicUrl())
+                    && null != entityParam.getPicUrl()
+                    ?entityParam.getPicUrl():"");
+            listObj.setPlayTime(!"null".equals(entityParam.getPicUrl()+"")
+                    && null != entityParam.getPicUrl()
+                    ?entityParam.getPicUrl()+"":"");
+            listObj.setPositiveRate(entityParam.getPositiveRate());
+            listObj.setPrice(entityParam.getPrice()+"");
+
+            listObj.setProductId(entityParam.getBrandId()+"");
+            listObj.setProductOperateType(!"null".equals(entityParam.getCode())
+                    && null != entityParam.getCode()
+                    ?entityParam.getCode()+"":"");
+            listObj.setMpsId(entityParam.getMpId() + "");
+            listObj.setPromEndDate(entityParam.getPromEndDate()+"");
+            listObj.setPromStartDate(entityParam.getPromStartDate());
+
+            listObj.setPromType(!"null".equals(entityParam.getPicUrl())
+                    && null != entityParam.getPicUrl()
+                    ?entityParam.getPicUrl()+"":"");
+
+            listObj.setPromotionId(!"null".equals(entityParam.getPicUrl())
+                    && null != entityParam.getPicUrl()
+                    ?entityParam.getPicUrl()+"":"");
+            listObj.setPromotionInfoExtVO(!"null".equals(entityParam.getPicUrl())
+                    && null != entityParam.getPicUrl()
+                    ?entityParam.getPicUrl():"");
+
+            listObj.setPromotionPrice(entityParam.getPrice()+"");
+            listObj.setPromotionType(!"null".equals(entityParam.getThirdCode())
+                    && null != entityParam.getThirdCode()
+                    ?entityParam.getThirdCode()+"":"");
+                listObj.setRate(entityParam.getRate());
+                listObj.setRatingCount(entityParam.getRatingCount());
+            if(0 != entityParam.getCategoryId()){
+                listObj.setRootCategoryId(entityParam.getCategoryId()+"");
+            }
+
+            listObj.setRootCategoryName(!"null".equals(entityParam.getCategoryName())
+                    && null != entityParam.getCategoryName()
+                    ?entityParam.getCategoryName():"");
+            listObj.setRootCategoryPictureUrl(!"null".equals(entityParam.getPicUrl())
+                    && null != entityParam.getPicUrl()
+                    ?entityParam.getPicUrl():"");
+            listObj.setRootCategorySort(!"null".equals(entityParam.getCategoryName())
+                    && null != entityParam.getCategoryName()
+                    ?entityParam.getCategoryName():"");
+
+                listObj.setSortValue(entityParam.getSortValue()+"");
+
+
+            listObj.setStandard(!"null".equals(entityParam.getStandard())
+                    && null != entityParam.getStandard()
+                    ?entityParam.getStandard():"");
+
+                listObj.setStatus(entityParam.getStatus());
+
+
+
+                listObj.setStockNum(entityParam.getStockNum());
+
+
+            if(0 != entityParam.getStoreId()){
+                listObj.setStoreId(entityParam.getStoreId());
+            }
+
+            listObj.setStoreName(!"null".equals(entityParam.getStoreName())
+                    && null != entityParam.getStoreName()
+                    ?entityParam.getStoreName():"");
+            listObj.setLogoUrl(!"null".equals(entityParam.getPicUrl())
+                    && null != entityParam.getPicUrl()
+                    ?entityParam.getPicUrl():"");
+            listObj.setMerchantRate(!"null".equals(entityParam.getMerchantName())
+                    && null != entityParam.getMerchantName()
+                    ?entityParam.getMerchantName()+"":"");
+            listObj.setThirdCode(!"null".equals(entityParam.getThirdCode())
+                    && null != entityParam.getThirdCode()
+                    ?entityParam.getThirdCode()+"":"");
+            if(null != entityParam.getPicUrl()){
+                if("null".equals(entityParam.getPicUrl())){
+                    listObj.setVideoUrl(entityParam.getPicUrl());
+                }
+            }
+
+                listObj.setVolume4sale(entityParam.getVolume4sale()+"");
+
+
+                listObj.setTypeOfProduct(entityParam.getMpType());// 规格类型  0单规格  >0多规格
+
+
+
+                listObj.setMpsId(entityParam.getMpId()+"");
+
+
+            listObj.setExtField5(!"null".equals(entityParam.getMerchantName())
+                    && null != entityParam.getMerchantName()
+                    ?entityParam.getMerchantName():"");
             //是联盛团商品
-            listObj.setIsLianSheng(!"null".equals(entityParam.spuFlag)
-                    ? entityParam.spuFlag :false);
+                listObj.setIsLianSheng(entityParam.getIsLianSheng());
             //团长佣金
-            listObj.setCaptainCommission(!"null".equals(entityParam.stockNum)
-                    && null != entityParam.stockNum
-                    ?entityParam.stockNum:0);
+
+                listObj.setCaptainCommission(entityParam.getCaptainCommission());
+
+
             //起送价
-            listObj.setMinPrice(!"null".equals(entityParam.marketPrice)
-                    && null != entityParam.marketPrice
-                    ?entityParam.marketPrice:0);
+
+                listObj.setMinPrice(entityParam.getMinPrice());
+
             //店铺营业状态
-            listObj.setCode(!"null".equals(entityParam.code)
-                    && null != entityParam.code
-                    ?entityParam.code:"");
+            if(null != entityParam.getCode()){
+                if(!"null".equals(entityParam.getCode())){
+                    listObj.setCode(entityParam.getCode());
+                }
+            }
             //为0就是普通模式，为1是进店模式
-            listObj.setInStoreFlag(!"null".equals(entityParam.type)
-                    && null != entityParam.type
-                    ?entityParam.type:0);
+                listObj.setInStoreFlag(entityParam.getInStoreFlag());
             //2:准时达
-            listObj.setDeliveryType(!"null".equals(entityParam.type)
-                    && null != entityParam.type
-                    ?entityParam.type:0);
+            if(0 != entityParam.getDeliveryType()){
+                listObj.setDeliveryType(entityParam.getDeliveryType());
+            }
             //  已加车个数
             int quantityInCart = 0;
-            if(null != entityParam.quantityInCart)
+            if(0 != entityParam.getQuantityInCart())
             {
-                if(0 != entityParam.quantityInCart){
-                    quantityInCart = entityParam.quantityInCart;
-                }
+                quantityInCart = entityParam.getQuantityInCart();
             }
             listObj.setQuantityInCart(quantityInCart);
             //首页橱窗栏目
-            listObj.setIndex(!"null".equals(entityParam.merchantName)
-                    && null != entityParam.merchantName
-                    ?entityParam.merchantName:"");
-            listObj.setMinPrice(!"null".equals(entityParam.memberPrice)
-                    && (null != entityParam.memberPrice)
-                    ?entityParam.memberPrice:0);
+            listObj.setIndex(!"null".equals(entityParam.getIndex())
+                    && null != entityParam.getIndex()
+                    ?entityParam.getIndex():"");
+                listObj.setMinPrice(entityParam.getMinPrice());
+
         }
         return listObj;
     }

@@ -176,6 +176,7 @@ import cn.walmart.app.platform.home.bean.BirthdayBenefitsBean;
 import cn.walmart.app.platform.home.bean.CmsCouponBean;
 import cn.walmart.app.platform.home.bean.CmsGroupBean;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
+import cn.walmart.app.platform.home.bean.HomeNewCustomerBean;
 import cn.walmart.app.platform.home.bean.HomePopupADListBean;
 import cn.walmart.app.platform.home.bean.HomePromotionBean;
 import cn.walmart.app.platform.home.bean.HomepageStoreBean;
@@ -2825,6 +2826,13 @@ public interface ApiService2 {
             @Query("sequenceId") int sequenceId
     );
 
+    @GET("cms-web/frontapi/common/module/product/get")
+    Observable<ResultCode<GoodModuleDataBean>> getProductNewCustomer(
+            @Query("moduleId") long moduleId,
+            @Query("positioner") String positioner,
+            @Query("currentPage") int currentPage,
+            @Query("itemsPerPage") int itemsPerPage
+    );
     @POST("frontier-trade-web/frontapi/checkout/initorder/post")
     Observable<HttpResponse<String>> initordernew(
             @Body Map<String, String> options
