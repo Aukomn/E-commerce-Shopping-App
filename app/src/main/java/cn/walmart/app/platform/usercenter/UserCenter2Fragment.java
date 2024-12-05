@@ -17,7 +17,6 @@ import android.text.SpannableStringBuilder;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -93,8 +92,6 @@ import cn.walmart.app.platform.about.fragment.AboutFragment;
 import cn.walmart.app.platform.about.fragment.PersonalInfoFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.platform.usercenter.adapters.RecommendationItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserCeneterServiceNavItemAdapter;
@@ -823,23 +820,15 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
                 @Override
                 protected void convert(@NonNull BaseViewHolderExt helper, CategoryProductEntity item) {
                     /*Toast.makeText(getContext(), "产品ID:"+item.mpId, Toast.LENGTH_SHORT).show();*/
-                    int screenWidth = ScreenUtils.getScreenWidthNew();
-                    //  减去左右两边边距及itemDecepetion设置的间距
-                    int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext, 24)) / 2;
-                    LogUtils.d(TAG, "homepage CardView itemWidth==" + itemWidth);
                     ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
                     Glide.with(mFragment).asBitmap().load(item.picUrl).into(new SimpleTarget<Bitmap>() {
                         @Override
                         public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                            int width = resource.getWidth();
-                            int height = resource.getHeight();
+                            ConstraintLayout.LayoutParams layoutParams = (ConstraintLayout.LayoutParams) imageView.getLayoutParams();
+                            layoutParams.dimensionRatio = resource.getWidth()+":"+resource.getHeight();
+                            imageView.setLayoutParams(layoutParams);
                             CardView cardView = helper.getView(R.id.card);
                             if (cardView != null) {
-                                ViewGroup.LayoutParams params = cardView.getLayoutParams();
-                                params.width = itemWidth;
-                                params.height = itemWidth * height / width;
-                                cardView.setLayoutParams(params);
-                                resource = zoomImg(resource, params.width, params.height);
                                 imageView.setImageBitmap(resource);
                             }
                         }
@@ -882,7 +871,6 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
 
                             });
 
-                    LogUtils.d(TAG, "CardView itemWidth==" + itemWidth);
                     try {
                         //促销id
                         ImageView ivSendType = helper.getView(R.id.iv_send_type);

@@ -21,7 +21,6 @@ import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -30,16 +29,13 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.amap.api.maps2d.model.LatLng;
-import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.CircleCrop;
 import com.bumptech.glide.request.RequestOptions;
@@ -92,13 +88,11 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.coupon.adapters.CouponListAdapter;
 import cn.walmart.app.coupon.fragment.GetCouponFragment;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.dialog.CornerRound;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.PictureEntityEvent;
-import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.group.fragment.PartnerHomePageFragment;
 import cn.walmart.app.group.fragment.PartnerHomePageNewFragment;
 import cn.walmart.app.login.AccountHelper;
@@ -114,12 +108,8 @@ import cn.walmart.app.platform.about.dialog.ServiceDialog;
 import cn.walmart.app.platform.about.fragment.AboutFragment;
 import cn.walmart.app.platform.about.fragment.PersonalInfoFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
-import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
-import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
-import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.usercenter.adapters.RecommendationItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserCeneterServiceNavItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserMoneyCardListAdapter;
@@ -1559,26 +1549,16 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     R.layout.fragment_new_home_goods_two_columns_item3, listObj) {
                 @Override
                 protected void convert(@NonNull BaseViewHolderExt helper, CategoryProductEntity item) {
-                    /*Toast.makeText(getContext(), "产品ID:"+item.mpId, Toast.LENGTH_SHORT).show();*/
-                    int screenWidth = ScreenUtils.getScreenWidthNew();
-                    //  减去左右两边边距及itemDecepetion设置的间距
-                    int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
-                    LogUtils.d(TAG,"homepage CardView itemWidth=="+itemWidth);
                     ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
-                    Glide.with(mFragment).asBitmap().load(item.picUrl)
-                                    .override(imageView.getResources().getDisplayMetrics().widthPixels,imageView.getResources().getDisplayMetrics().heightPixels).
+                    Glide.with(mFragment).asBitmap().load(item.picUrl).
                             into(new SimpleTarget<Bitmap>() {
                         @Override
                         public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                            int width = resource.getWidth();
-                            int height = resource.getHeight();
+                            ConstraintLayout.LayoutParams layoutParams = (ConstraintLayout.LayoutParams) imageView.getLayoutParams();
+                            layoutParams.dimensionRatio = resource.getWidth()+":"+resource.getHeight();
+                            imageView.setLayoutParams(layoutParams);
                             CardView cardView = helper.getView(R.id.card);
                             if (cardView != null) {
-                                ViewGroup.LayoutParams params = cardView.getLayoutParams();
-                                params.width = itemWidth;
-                                params.height = itemWidth * height / width;
-                                cardView.setLayoutParams(params);
-                                resource = zoomImg(resource, params.width, params.height);
                                 imageView.setImageBitmap(resource);
                             }
                         }
@@ -1621,7 +1601,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 
                             });
 
-                    LogUtils.d(TAG,"CardView itemWidth=="+itemWidth);
                     try {
                         //促销id
                         ImageView ivSendType = helper.getView(R.id.iv_send_type);

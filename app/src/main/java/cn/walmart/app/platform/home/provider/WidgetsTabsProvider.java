@@ -67,8 +67,6 @@ import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TabsBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
-import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
-import cn.walmart.app.platform.home.widget.SpacesItemDecoration;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
@@ -717,7 +715,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 @Override
                 protected void convert(@NonNull BaseViewHolderExt helper, GoodModuleDataBean.ListObj item) {
                     boolean hasGoodsNameTag = false;
-                    int screenWidth = ScreenUtils.getScreenWidthNew();
                     //  减去左右两边边距及itemDecepetion设置的间距
 //                    int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
 //                    LogUtils.d(TAG,"homepage CardView itemWidth=="+itemWidth);
