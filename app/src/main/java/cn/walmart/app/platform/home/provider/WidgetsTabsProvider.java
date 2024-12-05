@@ -46,6 +46,10 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -65,6 +69,7 @@ import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
+import cn.walmart.app.platform.home.widget.SpacesItemDecoration;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
@@ -73,16 +78,11 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetsSkipHelper;
 import cn.walmart.app.widget.CenteredImageSpan;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
 
 //首页挂件--页签
 public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
@@ -947,11 +947,16 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 //                boolean includeEdge = true;  // 是否包含边缘间距，按需选择
 //                recommendGoodsRV.addItemDecoration(new StaggeredGridSpacingItemDecoration(2, spacing, includeEdge));
 
-                recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(mContext)
-                        .horSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
-                        .verSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
-                        .showLastDivider(false)
-                        .build());
+//                recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(mContext)
+//                        .horSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
+//                        .verSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
+//                        .showLastDivider(false)
+//                        .build());
+
+                recommendGoodsRV.addItemDecoration(
+                        new SpacesItemDecoration((int) (mContext.getResources().getDisplayMetrics().density * 8))
+                );
+
             }
             recommendGoodsRV.setAdapter(mGoodsAdapter);
         }
