@@ -134,7 +134,7 @@ public class ModuleProduct {
                 binding.tvGoodsLinePrice.setPaintFlags(binding.tvGoodsLinePrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
             }
 
-            if ("新人价".equals(it.hermesPriceTag)) {
+            if (it.hermesType != null && it.hermesType == 1400) {
                 binding.groupNewPrice.setVisibility(View.VISIBLE);
             } else {
                 binding.groupNewPrice.setVisibility(View.GONE);

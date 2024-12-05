@@ -72,7 +72,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                         it.getFirst().productVO.marketPrice = priceEntity.marketPrice;
                                         it.getFirst().productVO.hermesPrice = priceEntity.hermesPrice;
                                         it.getFirst().productVO.stockNum = priceEntity.stockNum;
-                                        it.getFirst().productVO.hermesPriceTag = priceEntity.hermesPriceTag;
+                                        it.getFirst().productVO.hermesType = priceEntity.hermesType;
                                     }
                                 }
                                 return Observable.just(it);
