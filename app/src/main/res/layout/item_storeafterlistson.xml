@@ -18,7 +18,6 @@
         app:layout_constraintTop_toTopOf="parent"
         android:alpha="0.05"
         android:background="@drawable/shape_000000_8"
-        android:id="@id/iv"
         android:layout_width="64dp"
         android:layout_height="64dp"/>
 

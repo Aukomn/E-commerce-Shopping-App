@@ -3099,4 +3099,9 @@ public interface ApiService2 {
     @GET("/oms-api/frontapi/myreverseordercenter/query/list")
     Observable<ResponseBody> myreverseordercenterquerylist(@Query("page") String page,@Query("limit") String limit,@Query("ids") String ids);
 
+
+    //售后上门取件时间
+    @GET("/oms-api/frontapi/myreverseordercenter/query/arriveStoreTime/list")
+    Observable<ResponseBody> queryarriveStoreTimelist();
+
 }
