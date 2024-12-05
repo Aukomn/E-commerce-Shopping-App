@@ -614,50 +614,69 @@ public class ToEvaluateShopFragment extends BaseFragment {
             userMPCommentListDTO.soItemId=orderlist.get(i).getSoItemId();
             userMPCommentListDTO.type=orderlist.get(i).getTypePJ();
             if(i==0){
+                List<CommentNewAddBean.UserMPCommentListDTO.MpcPicListDTO> mpcPicListDTOS=new ArrayList<>();
                 for (int img=0;img<selectList.size();img++){
                     if(!TextUtils.isEmpty(selectList.get(img).getPath())){
                         CommentNewAddBean.UserMPCommentListDTO.MpcPicListDTO mpcPicListDTO=new CommentNewAddBean.UserMPCommentListDTO.MpcPicListDTO();
                         mpcPicListDTO.type=selectList.get(img).getType();
                         mpcPicListDTO.url=selectList.get(img).getPath();
-                        userMPCommentListDTO.mpcPicList.add(mpcPicListDTO);
+                        mpcPicListDTOS.add(mpcPicListDTO);
                     }
                 }
+                userMPCommentListDTO.mpcPicList=mpcPicListDTOS;
             }
+            List<CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO> evaluateItemsDTOS=new ArrayList<>();
+
+            List<ShopBiaoQianDataBean.evaluateTagNamesDTO> selectList=new ArrayList<>();
+            String ids = "";
             for (int ii=0;ii<evaluateTagNamesDTOS.size();ii++){
+
                 if(evaluateTagNamesDTOS.get(ii).isSelect()){
-                    List<String> stringList=new ArrayList<>();
-                    List<CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO> evaluateItemsDTOS=new ArrayList<>();
-                    CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO evaluateItemsDTO=new CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO();
-                    evaluateItemsDTO.evaluateTagId=evaluateTagNamesDTOS.get(ii).evaluateTagId;
-                    stringList.add(evaluateTagNamesDTOS.get(ii).evaluateTagNames);
-                    evaluateItemsDTO.chooseTags=stringList;
-                    evaluateItemsDTOS.add(evaluateItemsDTO);
-                    userMPCommentListDTO.evaluateItems=evaluateItemsDTOS;
+                    if (!ids.equals(evaluateTagNamesDTOS.get(ii).evaluateTagId)){
+                        CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO evaluateItemsDTO=new CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO();
+                        ArrayList<String> nameList = new ArrayList<>();
+                        evaluateItemsDTO.evaluateTagId=evaluateTagNamesDTOS.get(ii).evaluateTagId;
+                        nameList.add(evaluateTagNamesDTOS.get(ii).evaluateTagNames);
+                        evaluateItemsDTO.chooseTags = nameList;
+                        evaluateItemsDTOS.add(evaluateItemsDTO);
+                    }else {
+
+                        for (CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO dto : evaluateItemsDTOS){
+                            if (ids.equals(dto.evaluateTagId)){
+                                dto.chooseTags.add(evaluateTagNamesDTOS.get(ii).evaluateTagNames);
+                            }
+                        }
+
+                    }
                 }
+                ids = evaluateTagNamesDTOS.get(ii).evaluateTagId;
+
             }
+            userMPCommentListDTO.evaluateItems=evaluateItemsDTOS;
+
             userMPCommentListDTOS.add(userMPCommentListDTO);
         }
         commentNewAddBean.userMPCommentList=userMPCommentListDTOS;
-
+        Log.d("====评价===","=="+new Gson().toJson(commentNewAddBean));
         showLoading();
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getcommentadd(commentNewAddBean)
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    Log.d("=====result==","=="+result.getData());
-                    hideLoading();
-                    if (result != null && result.isSuccessful()) {
-                        pop();
-                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, mParam1));
-                        showToast("提交成功，感谢您得评价！");
-                    }
-                }, throwable -> {
-                    hideLoading();
-                    Timber.e(throwable, throwable.getMessage());
-                });
+//        RetrofitClient.getInstance()
+//                .getNewApiService()
+//                .getcommentadd(commentNewAddBean)
+//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribeOn(Schedulers.io())
+//                .subscribe(result -> {
+//                    Log.d("=====result==","=="+result.getData());
+//                    hideLoading();
+//                    if (result != null && result.isSuccessful()) {
+//                        pop();
+//                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, mParam1));
+//                        showToast("提交成功，感谢您得评价！");
+//                    }
+//                }, throwable -> {
+//                    hideLoading();
+//                    Timber.e(throwable, throwable.getMessage());
+//                });
     }
     private List<ShopBiaoQianDataBean.evaluateTagNamesDTO> evaluateTagNamesDTOS=new ArrayList<>();
 

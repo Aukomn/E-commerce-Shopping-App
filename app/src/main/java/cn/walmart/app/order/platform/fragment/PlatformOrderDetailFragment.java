@@ -912,10 +912,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         isxuanzheShop=0;
        View inflateCard = View.inflate(getActivity(), R.layout.show_activity_carlayout, null);
         popupWindowCard = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
-        if(itemListDTOS.size()>=4){
-           int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 500, getResources().getDisplayMetrics());
+//        if(itemListDTOS.size()>=4){
+           int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 520, getResources().getDisplayMetrics());
             popupWindowCard.setHeight(heightInPx);
-       }
+//       }
 //        LinearLayout.LayoutParams layoutParams=new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,500);
         popupWindowCard.setFocusable(true);
         popupWindowCard.setOutsideTouchable(true);
@@ -1024,6 +1024,14 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 checkbox_shop.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
+                        checkbox_shop.setChecked(false);
+                        if(itemListDTOS.get(position2).status==4){
+                            showToast("商品已失效");
+                            return;
+                        }else if(itemListDTOS.get(position2).status==2){
+                            showToast("商品库存不足");
+                            return;
+                        }
                         if(itemListDTOS.get(position2).isCheckBox){
                             isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
                             checkbox_shop.setChecked(false);
@@ -1045,6 +1053,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 holder.getView(R.id.ll_itemOnclick).setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
+                        if(itemListDTOS.get(position2).status==4){
+                            showToast("商品已失效");
+                            return;
+                        }else if(itemListDTOS.get(position2).status==2){
+                            showToast("商品库存不足");
+                            return;
+                        }
                         if(itemListDTOS.get(position2).isCheckBox){
                             isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
                             checkbox_shop.setChecked(false);
@@ -1146,7 +1161,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                             popupWindowCard.dismiss();
                         }
                     } else {
-                        showToast("加入购物车失败");
+                        showToast(""+result.getMessage());
                     }
 
                 }, throwable -> {
