@@ -55,6 +55,8 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
 
         if (getContext() == null) return;
 
+        binding.ivGoodsCouponClose.setOnClickListener(v -> dismiss());
+
         binding.recyclerview.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
         binding.recyclerview.addItemDecoration(
                 new HorizontalDividerItemDecoration.Builder(getContext())
