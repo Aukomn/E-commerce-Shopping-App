@@ -545,10 +545,9 @@ public class CategoryFragment extends BaseFragment {
     public void onSupportVisible() {
         super.onSupportVisible();
         ImmersionBar.with(this)
-                .fitsSystemWindows(true)
                 .titleBar(R.id.ll_top)
                 .autoDarkModeEnable(true)
-                .statusBarColor(R.color.color_white)
+                .statusBarColor(R.color.color_2Effffff)
                 .init();
 
         if (isFirst) {
