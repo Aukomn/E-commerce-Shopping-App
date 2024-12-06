@@ -80,10 +80,9 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             if(dataDTO.getReturnStatus()==4000){
                 tv_apply.setText("取消申请");
                 tv_apply.setVisibility(View.VISIBLE);
-            }
-            if(dataDTO.getReturnStatus()==4020||dataDTO.getReturnStatus()==4041||dataDTO.getReturnStatus()==9000){
+            }else  if(dataDTO.getReturnStatus()==4020||dataDTO.getReturnStatus()==4041||dataDTO.getReturnStatus()==9000){
                 tv_apply.setText("重新申请");
-                tv_apply.setVisibility(View.VISIBLE);
+                tv_apply.setVisibility(View.GONE);
             }else {
                 tv_apply.setVisibility(View.GONE);
             }

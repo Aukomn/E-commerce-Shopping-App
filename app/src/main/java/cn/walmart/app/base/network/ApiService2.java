@@ -2212,7 +2212,7 @@ public interface ApiService2 {
     // 升级
     @GET("social-web/app/upgrade/get")
     Observable<ResultCode<UpgradeBean>> getUpgrade2(@Query("platformId") int platformId,
-                                                   @Query("uniqueCode") String uniqueCode);
+                                                    @Query("uniqueCode") String uniqueCode);
 
     //收银台查询支付状态
     @FormUrlEncoded
@@ -2848,6 +2848,7 @@ public interface ApiService2 {
 
     /**
      * 省钱卡
+     *
      * @param options
      * @return
      */
@@ -3005,7 +3006,7 @@ public interface ApiService2 {
      * 会员注销接口
      */
     @GET("/ouser-web/frontapi/logoff/update")
-    Observable<BaseReq> logOffUpdate(  @Query("logoffReason") String logoffReason);
+    Observable<BaseReq> logOffUpdate(@Query("logoffReason") String logoffReason);
 
     /**
      * 获取首页广告弹窗列表
@@ -3098,17 +3099,21 @@ public interface ApiService2 {
     @POST("/hermes-web/frontapi/common/user/coupon/receive")
     Observable<ResultCode> receiveCouponById(@Body Map<String, Object> options);
 
-       //门店详情
+    //门店详情
     @GET("/ouser-web/frontapi/store/home/info/get")
     Observable<ResponseBody> storeInfo(@Query("storeId") String storeId);
 
     //售后单列表
     @GET("/oms-api/frontapi/myreverseordercenter/query/list")
-    Observable<ResponseBody> myreverseordercenterquerylist(@Query("page") String page,@Query("limit") String limit,@Query("ids") String ids);
+    Observable<ResponseBody> myreverseordercenterquerylist(@Query("page") String page, @Query("limit") String limit, @Query("ids") String ids);
 
 
     //售后上门取件时间
     @GET("/oms-api/frontapi/myreverseordercenter/query/arriveStoreTime/list")
     Observable<ResponseBody> queryarriveStoreTimelist();
 
+
+    //售后上门取件时间
+    @POST("/oms-api/frontapi/myreverseordercenter/edit/arriveStoreTime/update")
+    Observable<ResponseBody> arriveStoreTimeupdate(@Body Map<String, Object> options);
 }
