@@ -55,8 +55,8 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
                 vHMap.append(position, imageHolder);
                 Glide.with(imageHolder.imageView)
                         .load(data.pictureUrl)
-                        .placeholder(R.drawable.ic_goods_detail_banner_dafault)
-                        .error(R.drawable.ic_goods_detail_banner_dafault)
+                        .placeholder(R.drawable.ic_goods_detail_default_svg)
+                        .error(R.drawable.ic_goods_detail_default_svg)
                         .centerCrop()
                         .into(imageHolder.imageView);
                 break;

@@ -57,8 +57,11 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         TextView tv_peisongText=holder.getView(R.id.tv_peisongText);
         if(item.orders.size()>0&&!TextUtils.isEmpty(item.orders.get(0).extField2)){
             tv_peisongText.setText("配送单"+item.orders.get(0).extField2);
-            tv_peisongText.setVisibility(View.VISIBLE);
-
+            if(item.orderStatus==1010){
+                tv_peisongText.setVisibility(View.VISIBLE);
+            }else {
+                tv_peisongText.setVisibility(View.GONE);
+            }
         }else {
             tv_peisongText.setVisibility(View.GONE);
         }
@@ -69,14 +72,10 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 Log.d("====EndTimeStr=","=="+longEndTime);
                 if(longEndTime - System.currentTimeMillis()<=0){
                     tw_active_timer.setVisibility(View.GONE);
-
                 }else {
                     tw_active_timer.setVisibility(View.VISIBLE);
-
                 }
-
                 tw_active_timer.start(longEndTime - System.currentTimeMillis());
-
                 tw_active_timer.setOnCountdownEndListener(new TimerWidget.OnCountdownEndListener() {
                     @Override
                     public void onEnd(TimerWidget cv) {

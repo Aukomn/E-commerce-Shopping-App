@@ -929,7 +929,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
-                        totalPrice.setText(PriceTextUtil.changTVsize((result.getCartSummary().getTotalOriginalAmount()-result.getCartSummary().getTotalDiscountAmount()) + ""));
+                        totalPrice.setText(PriceTextUtil.changTVsize((result.getCartSummary().getTotalOriginalAmount() - result.getCartSummary().getTotalDiscountAmount()) + ""));
                         discount_money.setText("已减¥" + MoneyTextUtils.toMoney2(result.getCartSummary().getTotalDiscountAmount()));
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
@@ -1112,8 +1112,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         if (bean == null) {
             return;
         }
-        if (bean.getSubSummaryList()==null||bean.getSubSummaryList().size()==0){
-            ToastUtil.alertDefault( getContext(),"请勾选结算商品");
+        if (bean.getSubSummaryList() == null || bean.getSubSummaryList().size() == 0) {
+            ToastUtil.alertDefault(getContext(), "请勾选结算商品");
             return;
         }
         discountDetailsDialog = new DiscountDetailsDialog(getContext(), bean);
@@ -1359,6 +1359,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             RelativeLayout rl_manjian = baseViewHolder.getView(R.id.rl_manjian);
             SwipeMenuLayout swipeMenuLayout = (SwipeMenuLayout) baseViewHolder.getView(R.id.root);
             swipeMenuLayout.setSwipeEnable(true);
+            BuyWidgetCart buyWidget = baseViewHolder.getView(R.id.ly_buy_widget);
             if (hermesListBean != null && hermesListBean.getHermesId() != 0) {
                 if (baseViewHolder.getAdapterPosition() == 0) {
                     rl_manjian.setVisibility(View.VISIBLE);
@@ -1374,6 +1375,14 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             }
             max_price.setVisibility(TextUtils.isEmpty(itemListBean.getMax()) ? View.GONE : View.VISIBLE);
             max_price.setText(!TextUtils.isEmpty(itemListBean.getMax()) ? "限购" + itemListBean.getMax() + "件" : "");
+            if (!TextUtils.isEmpty(itemListBean.getMax())) {
+                try {
+
+                    buyWidget.setMinPurchaseQty(Integer.parseInt(itemListBean.getMax()));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
             go_coudan.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -1458,7 +1467,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 price_tip.setVisibility(View.GONE);
             }
             baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(itemListBean.getPrice() + ""));
-            BuyWidgetCart buyWidget = baseViewHolder.getView(R.id.ly_buy_widget);
+
             buyWidget.setCurrentNumber(itemListBean.getNum());
             CheckBox cb_all_cart_type_choice = baseViewHolder.getView(R.id.cb_item_choice);
             Log.i(TAG, "isChecked=getChecked" + itemListBean.getChecked());
@@ -1504,27 +1513,28 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             }
 
 
-            buyWidget.setOnChangeValueListener(null);// 重置监听状态，重复提交，必须在所有状态修改之前操作
+//            buyWidget.setOnChangeValueListener(null);// 重置监听状态，重复提交，必须在所有状态修改之前操作
 //设置库存最大值
+            buyWidget.setOnWarnListener(new BuyWidgetCart.OnWarnListener() {
+                @Override
+                public void onWarningForInventory(int inventory) {
+                    ToastUtil.alertCenter(getContext(), "库存不足");
 
+                }
+
+                @Override
+                public void onWarningForBuyMax(int max) {
+                    ToastUtil.alertCenter(getContext(), "已选商品超出购买上限");
+
+                }
+
+                @Override
+                public void onWarningForBuyMin(int min) {
+                    ToastUtil.alertCenter(getContext(), "至少购买1件呦！");
+                }
+            });
             buyWidget.setOnChangeValueListener((value, position) -> {
-                buyWidget.setOnWarnListener(new BuyWidgetCart.OnWarnListener() {
-                    @Override
-                    public void onWarningForInventory(int inventory) {
-                        ToastUtil.alertCenter(getContext(), "已选商品超出购买上限");
 
-                    }
-
-                    @Override
-                    public void onWarningForBuyMax(int max) {
-
-                    }
-
-                    @Override
-                    public void onWarningForBuyMin(int min) {
-                        ToastUtil.alertCenter(getContext(), "至少购买1件呦！");
-                    }
-                });
                 ItemNumList itemNumList = new ItemNumList(itemListBean.getItemId(), value);
                 updateGoodNum(itemNumList, value);
             });
