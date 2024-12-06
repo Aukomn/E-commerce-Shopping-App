@@ -225,9 +225,10 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
                             tv_code_error.setVisibility(View.VISIBLE);
                         } else {
                             tv_code_error.setVisibility(View.GONE);
-                            ToastUtil.alertDefault(context, !TextUtils.isEmpty(registerResponse.getMessage()) ? registerResponse.getMessage() : "注销失败");
                         }
                         DialogUtil.dismissYJGLoadingDialog();
+                        ToastUtil.alertDefault(context, !TextUtils.isEmpty(registerResponse.getMessage()) ? registerResponse.getMessage() : "注销失败");
+
                         return Observable.empty();
                     }
                 }).flatMap(logOffAddResponse -> {

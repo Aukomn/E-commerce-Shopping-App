@@ -30,11 +30,12 @@ import io.reactivex.schedulers.Schedulers;
 public class CategoryViewModel extends BaseViewModel {
     public final MutableLiveData<CategoryEntity> categoryData = new MutableLiveData<>();
     public final MutableLiveData<SecondaryCategoryEntity> secondaryCategory = new MutableLiveData<>();
-    public final MutableLiveData<List<CategoryProductEntity>> categoryProduct = new MutableLiveData<>();
+    public final MutableLiveData<List<CategoryProductEntity>> categoryProduct = new MutableLiveData<>(new ArrayList<>());
     public final MutableLiveData<Boolean> refreshOrLoadMore = new MutableLiveData<>();
     public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
 
     public final MutableLiveData<Boolean> addCartSuccess = new MutableLiveData<>();
+    public int isHaveNext;// //#0无数据  1有数据，可翻页
 //    public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
 
     public void getCateList(BaseFragment context) { //获取分类列表
@@ -111,10 +112,13 @@ public class CategoryViewModel extends BaseViewModel {
                         if (!ObjectUtils.isEmpty(result) && result.getData().containsKey(body.getNavCategoryIds())) {
                             String str = result.getData().get(body.getNavCategoryIds());
                             CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
+                            isHaveNext = resp.isHaveNext;
                             if (resp.dataList.isEmpty()) {
                                 categoryProduct.postValue(Collections.emptyList());
                             } else {
-                                getProductsPrice(context, resp.dataList);
+                                List<CategoryProductEntity> list = categoryProduct.getValue();
+                                list.addAll(resp.dataList);
+                                getProductsPrice(context, list);
                             }
                         } else {
                             categoryProduct.postValue(Collections.emptyList());

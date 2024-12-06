@@ -61,7 +61,7 @@ public class CategoryFragment extends BaseFragment {
     // 标记3级分类的当前选定的index  没有三级分类index为-1
     private int threeIndex = -1;
     // 最后一页
-    private boolean lastPage = false;
+//    private boolean lastPage = false;
 
     private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
 
@@ -356,6 +356,11 @@ public class CategoryFragment extends BaseFragment {
         binding.refreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
+
+                if (mViewModel.isHaveNext == 1) {
+                    loadMoreData(productAdapter.getData().get(productAdapter.getItemCount() - 1).categoryId, 0);
+                    return;
+                }
                 // 和下拉刷新相反，加载下一分类
                 // 有三级分类的情况
                 if (!threeCategoryAdapter.getData().isEmpty()) {
@@ -592,7 +597,7 @@ public class CategoryFragment extends BaseFragment {
 
     private void loadMoreData(long id, int level) {
         params.setNavCategoryIds(id);
-        if (lastPage) {
+        if (mViewModel.isHaveNext == 0) {
             params.firstPage();
         } else {
             params.nextPage();
@@ -697,7 +702,7 @@ public class CategoryFragment extends BaseFragment {
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();
             } else {
-                lastPage = data.size() < params.getPageSize();
+//                lastPage = data.size() < params.getPageSize();
                 binding.llDefault.setVisibility(View.GONE);
                 productAdapter.setNewData(data);
             }
