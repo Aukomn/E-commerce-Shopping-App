@@ -1,0 +1,65 @@
+package cn.walmart.app.detail;
+
+import android.util.ArrayMap;
+
+import androidx.lifecycle.MutableLiveData;
+
+import java.util.ArrayList;
+import java.util.Map;
+
+import cn.walmart.app.base.BaseReq;
+import cn.walmart.app.base.HyperBaseViewModel;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.detail.entity.ReviewsData;
+import io.reactivex.Observable;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.disposables.Disposable;
+import io.reactivex.schedulers.Schedulers;
+import timber.log.Timber;
+
+public class ReviewsViewModel extends HyperBaseViewModel {
+
+    public final MutableLiveData<ArrayList<ReviewsData>> reviewsList = new MutableLiveData<>();
+
+    public void fetchCommonList(String goodsId, int limit, int page) {
+        showLoading();
+        Disposable subscribe = getCommonList(goodsId, limit, page)
+                .subscribe(
+                        it -> {
+                            dismissLoading();
+                            if (it.getData() != null && it.isSuccess()) {
+                                reviewsList.setValue(it.getData());
+                            } else {
+                                reviewsList.setValue(new ArrayList<>());
+                            }
+                        },
+                        throwable -> {
+                            Timber.e(throwable);
+                            showToast(throwable.getMessage());
+                            dismissLoading();
+                        }
+                );
+    }
+
+    public Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(String goodsId, int limit, int page) {
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("mpId", goodsId);
+        params.put("commentType", 0);
+        params.put("key", 0);
+        params.put("page", page);
+        params.put("limit", limit);
+        params.put("sortBy", 0);
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getCommonList(params)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .flatMap(it -> {
+                    if (it.isSuccess()) {
+                        return Observable.just(it);
+                    }
+                    return Observable.error(new RuntimeException(it.getMessage()));
+                });
+    }
+
+}
