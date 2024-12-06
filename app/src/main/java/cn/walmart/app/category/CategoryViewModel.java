@@ -2,6 +2,7 @@ package cn.walmart.app.category;
 
 import android.annotation.SuppressLint;
 import android.util.ArrayMap;
+import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
@@ -33,6 +34,9 @@ public class CategoryViewModel extends BaseViewModel {
     public final MutableLiveData<List<CategoryProductEntity>> categoryProduct = new MutableLiveData<>();
     public final MutableLiveData<Boolean> refreshOrLoadMore = new MutableLiveData<>();
     public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
+
+    public final MutableLiveData<Boolean> addCartSuccess = new MutableLiveData<>();
+//    public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
 
     public void getCateList(BaseFragment context) { //获取分类列表
         showLoading(context.requireContext());
@@ -214,10 +218,33 @@ public class CategoryViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     ToastUtil.alertCenter(context.requireContext(), "已添加到购物车");
+                    addCartSuccess.setValue(result.isSuccess());
                     hideLoading();
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+                    addCartSuccess.setValue(false);
                     hideLoading();
                 });
     }
+//
+//    public void getCartCount(BaseFragment context) {
+//        Map<String, Object> params = new ArrayMap<>();
+//        params.put("activityPlatform", 2);
+//        params.put("businessType", 1);
+////        params.put("positioner", ShareInfo.getInstance().getPositioner());
+//        params.put("positioner", "2410170000000004-1-0");
+//        RetrofitClient.getInstance()
+//                .getNewApiService()
+//                .getCartCount2(params)
+//                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(result -> {
+//                    if (result.isSuccess()) {
+//                        cartCount.setValue(result.getData());
+//                    }
+//                }, throwable -> {
+//                    Log.e("goods", "getCartCount--" + throwable.getMessage());
+//                });
+//    }
 }
