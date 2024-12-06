@@ -586,7 +586,7 @@ public class PaymentPopup extends BasePopupWindow {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    Log.d("====getMessage==","=="+result.getMessage());
+                    Log.d("====getMessage==","=="+result.toString());
                     mChannelAdapter.setNewData(PayGatewayInfo.getInstance().getPayGatewayList(result, mIsRecharge, true));
                     if(!result.getCode().equals("0")){
                        mFragment.showToast(""+result.getMessage());
@@ -691,8 +691,8 @@ public class PaymentPopup extends BasePopupWindow {
 
             helper.loadImage(R.id.iv_logo, getContext(), item.getImg())
                     .setText(R.id.tv_channel_name, item.getApp_display_name())
-                    .setText(R.id.tv_tips, item.getApp_des())
-                    .setGone(R.id.tv_tips, !TextUtils.isEmpty(item.getApp_des()))
+                    .setText(R.id.tv_tips, item.getMsgDesc())
+                    .setGone(R.id.tv_tips, !TextUtils.isEmpty(item.getMsgDesc()))
                     .setChecked(R.id.cb_item_choice, item.isChoice());
         }
     }

@@ -62,13 +62,16 @@
         android:layout_toRightOf="@id/iv_logo_2"
         android:layout_marginLeft="@dimen/dp_5"
         android:layout_centerVertical="true"
-        android:layout_marginRight="@dimen/dp_8"
+        android:layout_marginRight="40dp"
+        android:background="@drawable/lind_red_bg_ff3p42"
         android:ellipsize="end"
-        android:maxLines="1"
+        android:maxLines="2"
+        android:paddingTop="@dimen/dp_2"
+        android:paddingBottom="@dimen/dp_2"
         android:paddingLeft="@dimen/dp_3"
         android:paddingRight="@dimen/dp_3"
         android:textColor="#FF2942"
-        android:textSize="@dimen/sp_10"
+        android:textSize="10dp"
         tools:text="提示语哈哈哈哈哈哈啊哈哈哈啊哈哈啊哈哈" />
 
 </RelativeLayout>
