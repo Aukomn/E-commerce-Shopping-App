@@ -149,6 +149,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 Glide.with(mFragment).asBitmap().load(item.getPicUrl()).into(imageView);
             }
             TextView tv_goods_count = holder.getView(R.id.tv_goods_count);
+            tv_goods_count.setVisibility(View.GONE);
             if(item.getQuantityInCart() != 0){
                      int count = item.getQuantityInCart();
                     if(count > 99){

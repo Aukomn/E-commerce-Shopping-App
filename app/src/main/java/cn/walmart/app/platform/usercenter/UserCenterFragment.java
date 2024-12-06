@@ -1578,6 +1578,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                             }else {
                                 tv_goods_count.setVisibility(View.GONE);
                             }
+                        }else{
+                            tv_goods_count.setVisibility(View.GONE);
                         }
 
                     double realPrice =item.salePriceWithTax == null ? 0 : item.salePriceWithTax;
