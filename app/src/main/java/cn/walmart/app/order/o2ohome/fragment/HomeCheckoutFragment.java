@@ -2030,7 +2030,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+PriceUtils.zHuan22(wftGiftCardBalanceTotal)+"）");
+                    String ye = "当前可用余额（"+"<b><font color=\'#111314\'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal)+ "</font></b>" +"）";
+                    helper.setText(R.id.tv_gift_card_tips, Html.fromHtml(ye));
                 }
             } else {
                 cb_item_choice.setEnabled(true);
@@ -2093,7 +2094,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+PriceUtils.zHuan22(wftGiftCardBalanceTotal)+"）");
+                    String ye = "当前可用余额（"+"<b><font color=\'#111314\'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal)+ "</font></b>" +"）";
+                    helper.setText(R.id.tv_gift_card_tips, Html.fromHtml(ye));
                 }
             } else {
                 cb_item_choice.setEnabled(true);

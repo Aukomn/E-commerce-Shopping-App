@@ -84,13 +84,12 @@ public class ReviewsActivity extends HyperBaseActivity {
         if (!it.isEmpty()) {
             for (int i = 0; i < it.size(); i++) {
                 if (it.get(i).getKey() != null && it.get(i).getKey() == 4) {
+                    FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                     TextView tag = (TextView) getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flex, false);
                     tag.setText(String.format(Locale.getDefault(), "%s(%d+)", it.get(i).getEvaluateTagName().trim(), it.get(i).getCount()));
-                    if (binding.flex.getChildCount() > 0) {
-                        FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
-                        params.setMarginStart(dpToPx());
-                        tag.setLayoutParams(params);
-                    }
+                    params.bottomMargin = dpToPx();
+                    params.setMarginEnd(dpToPx());
+                    tag.setLayoutParams(params);
                     binding.flex.addView(tag);
                 }
             }
@@ -98,7 +97,7 @@ public class ReviewsActivity extends HyperBaseActivity {
     }
 
     private void initListener() {
-        binding.toolbar.setNavigationOnClickListener(v -> finish());
+        binding.ivBack.setOnClickListener(v -> finish());
     }
 
     private int dpToPx() {
