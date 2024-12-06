@@ -1,6 +1,7 @@
 package cn.walmart.app.order.o2ohome.adapter;
 
 import android.text.TextUtils;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 

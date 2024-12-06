@@ -89,6 +89,12 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                 }, Constant.POSTDELAYED);
             }
         });
+        afterSalesListorderAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
+            @Override
+            public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+        //     ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTOList.get(i).getReturnCode().toString()));
+            }
+        });
         afterSalesListorderAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
@@ -96,7 +102,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                 try {
                     if (view.getId() == R.id.tv_apply) {
                         if(dataDTO.getReturnStatus()==4020||dataDTO.getReturnStatus()==4041||dataDTO.getReturnStatus()==9000){
-                            ((SupportFragment) getParentFragment()).start( PlatformOrderDetailFragment.newInstance(dataDTO.getOrderCode(), false));
+                            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(dataDTO.getOrderCode(), false));
                         }
                         if(dataDTO.getReturnStatus()==4000){
                             getMyorderdetailreturncancel(dataDTO.getId()+"");
