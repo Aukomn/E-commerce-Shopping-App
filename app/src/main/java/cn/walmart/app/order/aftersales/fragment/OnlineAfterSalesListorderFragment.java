@@ -146,7 +146,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String result = responseBody.string();
-                            FileWriteUtils.writeTxtToFile(result);
+
                             AfterOrderBean afterOrderBean  =  JSON.parseObject(result, AfterOrderBean.class);
                             if(afterOrderBean.getCode().equals("0")){
                                 if(!afterOrderBean.getData().isEmpty()&&afterOrderBean.getData().size()>0){
