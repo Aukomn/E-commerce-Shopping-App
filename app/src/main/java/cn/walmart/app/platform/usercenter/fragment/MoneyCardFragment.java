@@ -207,8 +207,15 @@ public class MoneyCardFragment extends BaseFragment {
         getMoneySaveCardInfo();
     }
 
-    private void initAdapter() {
-        GridLayoutManager lm = new GridLayoutManager(this.requireContext(), 2, RecyclerView.HORIZONTAL, false);
+    private void initAdapter(List<MoneyCardItemBean> list) {
+        LinearLayoutManager lm = null;
+        if (list.size() > 8){
+            lm = new GridLayoutManager(this.requireContext(), 2, RecyclerView.HORIZONTAL, false);
+        }else if (list.size() > 4){
+            lm = new GridLayoutManager(this.requireContext(), 4);
+        }else {
+            lm = new LinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false);
+        }
         rvList.setLayoutManager(lm);
         if (status == 0) {
             mAdapter = new CouponListAdapter(R.layout.item_money_card_list_no);
@@ -227,6 +234,7 @@ public class MoneyCardFragment extends BaseFragment {
         }
         mAdapter.setStatus(status);
         rvList.setAdapter(mAdapter);
+        mAdapter.setNewData(list);
     }
 
     private void initClickListener() {
@@ -452,7 +460,6 @@ public class MoneyCardFragment extends BaseFragment {
      */
     private void setPageView(MoneySaveCardBean cardBean) {
         status = cardBean.cardStatus;
-        initAdapter();
         if (!AccountHelper.getInstance().isLogin()) {
             clBottomBuy.setVisibility(View.GONE);
             clBuy.setVisibility(View.GONE);
@@ -464,7 +471,7 @@ public class MoneyCardFragment extends BaseFragment {
             clLogin.setVisibility(View.GONE);
             clLoginBottom.setVisibility(View.GONE);
         }
-        if (status == 0) {//未开卡
+        if (status == 0 ||status == 4) {//未开卡,已过期30天以上
             ivBg.setImageResource(R.mipmap.bg_money_card_top_no);
             ivNoBg.setVisibility(View.VISIBLE);
             ivSale.setVisibility(View.VISIBLE);
@@ -582,10 +589,7 @@ public class MoneyCardFragment extends BaseFragment {
             webSettings.setBuiltInZoomControls(false);
             webDesc.loadData(desc, "text/html", "UTF-8");
         }
-        if (list.size() < 5) {
-            rvList.setLayoutManager(new LinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false));
-        }
-        mAdapter.setNewData(list);
+        initAdapter(list);
     }
 
     /**
@@ -634,19 +638,24 @@ public class MoneyCardFragment extends BaseFragment {
                     if (couponStatus != null) {
                         if (couponStatus.equals("0")) {
                             tvItemStatus.setText("去使用");
+                            tvItemStatus.setBackgroundResource(R.mipmap.btn_money_card_status_use);
                         } else if (couponStatus.equals("1")) {
                             tvItemStatus.setText("已使用");
+                            tvItemStatus.setBackgroundResource(R.drawable.shape_money_card_status_old);
                         } else if (couponStatus.equals("2")) {
                             tvItemStatus.setText("作废");
+                            tvItemStatus.setBackgroundResource(R.drawable.shape_money_card_status_old);
                         } else if (couponStatus.equals("4")) {
                             tvItemStatus.setText("已过期");
+                            tvItemStatus.setBackgroundResource(R.drawable.shape_money_card_status_old);
                         } else {
                             tvItemStatus.setText("去使用");
+                            tvItemStatus.setBackgroundResource(R.mipmap.btn_money_card_status_use);
                         }
                     } else {
                         tvItemStatus.setText("去使用");
+                        tvItemStatus.setBackgroundResource(R.mipmap.btn_money_card_status_use);
                     }
-                    tvItemStatus.setBackgroundResource(R.mipmap.btn_money_card_status_use);
                 } else {//已过期
                     tvItemStatus.setText("已过期");
                     tvItemStatus.setBackgroundResource(R.drawable.shape_money_card_status_old);

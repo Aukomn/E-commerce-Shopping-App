@@ -392,8 +392,11 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 e.printStackTrace();
             }
             try {
-                final String moblie = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
-                mLoginWithRegisterTV.setText(moblie);
+                //final String moblie = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
+                UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
+                String mobile = userInfoBean.getMobile();
+                String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+                mLoginWithRegisterTV.setText(phoneNumber);
                 mLoginWithRegisterTV.setClickable(false);
             } catch (NullPointerException e) {
                 e.printStackTrace();
