@@ -7,7 +7,6 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.GridLayoutManager;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.gson.Gson;
@@ -31,7 +30,9 @@ public class ReviewsUtil {
         binding.tvReviewsGood.setVisibility(data.getUp() != null && "true".equals(data.getUp()) ? View.VISIBLE : View.GONE);
         binding.tvReviewsDateLocation.setText(String.format(Locale.getDefault(), "%s 发布于 %s", data.getCreateTime(), data.getCityName()));
         binding.recycler.setLayoutManager(new GridLayoutManager(binding.recycler.getContext(), 4));
-        binding.recycler.addItemDecoration(new GridSpacingItemDecoration(4, (int) (binding.recycler.getContext().getResources().getDisplayMetrics().density * 6), false));
+        if (binding.recycler.getItemDecorationCount() == 0) {
+            binding.recycler.addItemDecoration(new GridSpacingItemDecoration(4, (int) (binding.recycler.getContext().getResources().getDisplayMetrics().density * 6), false));
+        }
         List<String> picUrlList;
         if (isDetail) {
             picUrlList = getUrlList(data).stream().limit(4).collect(Collectors.toList());
@@ -44,9 +45,8 @@ public class ReviewsUtil {
                 ImageView view = baseViewHolder.getView(R.id.iv_image);
                 Glide.with(view)
                         .load(s)
-                        .placeholder(R.drawable.ic_goods_detail_banner_dafault)
-                        .error(R.drawable.ic_goods_detail_banner_dafault)
-                        .transform(new RoundedCorners((int) (4 * view.getResources().getDisplayMetrics().density)))
+                        .placeholder(R.drawable.ic_goods_detail_default_svg)
+                        .error(R.drawable.ic_goods_detail_default_svg)
                         .into(view);
             }
         });

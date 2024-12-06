@@ -253,8 +253,8 @@ public class ModuleProduct {
                         ImageView view = baseViewHolder.getView(R.id.iv_image);
                         Glide.with(view)
                                 .load(s.merchantProdMedia.pictureUrl)
-                                .placeholder(R.drawable.ic_goods_detail_banner_dafault)
-                                .error(R.drawable.ic_goods_detail_banner_dafault)
+                                .placeholder(R.drawable.ic_goods_detail_default_svg)
+                                .error(R.drawable.ic_goods_detail_default_svg)
                                 .transform(new RoundedCorners((int) (4 * view.getResources().getDisplayMetrics().density)))
                                 .into(view);
                     }
