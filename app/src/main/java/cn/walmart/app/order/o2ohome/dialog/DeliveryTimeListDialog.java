@@ -73,6 +73,8 @@ public class DeliveryTimeListDialog extends BaseDialog {
 
     private BaseFragment fragment;
 
+    private View bg_view;
+
     public DeliveryTimeListDialog(Context context, BaseFragment fragment) {
         super(context);
         this.fragment = fragment;
@@ -89,7 +91,7 @@ public class DeliveryTimeListDialog extends BaseDialog {
         //设置为全屏dialog
         WindowManager.LayoutParams params = window.getAttributes();
         params.width = WindowManager.LayoutParams.MATCH_PARENT;
-        params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+        params.height = WindowManager.LayoutParams.MATCH_PARENT;
     }
 
     @NonNull
@@ -101,6 +103,12 @@ public class DeliveryTimeListDialog extends BaseDialog {
             @Override
             public void onClick(View view) {
                 DeliveryTimeListDialog.this.dismiss();
+            }
+        });
+        view.findViewById(R.id.bg_view).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dismiss();
             }
         });
 
@@ -230,16 +238,15 @@ public class DeliveryTimeListDialog extends BaseDialog {
 
             String timeStr = item.getBeginTime() + " - " + item.getEndTime();
             holder.setText(R.id.tv_time_one, timeStr);
-            if (item.getSelected()) {
-                holder.setTextColor(R.id.tv_time_one, getContext().getResources().getColor(R.color.color_0787f3));
-            } else {
-                holder.setTextColor(R.id.tv_time_one, getContext().getResources().getColor(R.color.color_111314));
-            }
             holder.setGone(R.id.tv_end_of_contract, item.getIsAlreadyFull() == 1);
             if (item.getIsAlreadyFull() == 1) {
                 holder.setTextColor(R.id.tv_time_one, getContext().getResources().getColor(R.color.color_888E91));
             } else {
-                holder.setTextColor(R.id.tv_time_one, getContext().getResources().getColor(R.color.color_111314));
+                if (item.getSelected()) {
+                    holder.setTextColor(R.id.tv_time_one, getContext().getResources().getColor(R.color.color_0787f3));
+                } else {
+                    holder.setTextColor(R.id.tv_time_one, getContext().getResources().getColor(R.color.color_111314));
+                }
             }
             holder.setGone(R.id.iv_checked, item.getSelected());
         }
