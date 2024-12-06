@@ -1,6 +1,7 @@
 package cn.walmart.app.platform.home.provider;
 
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.text.SpannableString;
@@ -79,6 +80,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     String pageBgColor;
     private String TAG = "CustomerNewTryBuyProvider";
     private List<GoodModuleDataBean.ListObj>  mCatList = new ArrayList<>(); //  商品列表
+    private LinearLayout ll_shop_list_bg;
 
     public CustomerNewTryBuyProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
@@ -109,11 +111,18 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         mPageNum = 1;
         this.item =item;
         final RecyclerView recommendGoodsRV = helper.getView(R.id.rv_customer_new_try);
+        ll_shop_list_bg = helper.getView(R.id.ll_shop_list_bg);
         if(customerNewTryBuyViewAdapter == null) {
             customerNewTryBuyViewAdapter = new CustomerNewTryBuyProvider.CustomerNewTryBuyViewAdapter(null);
             recommendGoodsRV.setLayoutManager(new LinearLayoutManager(mContext, LinearLayoutManager.HORIZONTAL, false));
             recommendGoodsRV.setAdapter(customerNewTryBuyViewAdapter);
         }
+        if(null != item.getModuleListBean()){
+            if(null != item.getModuleListBean().getPageBgColor() && !"".equals(item.getModuleListBean().getPageBgColor())){
+                ll_shop_list_bg.setBackgroundColor(Color.parseColor(item.getModuleListBean().getPageBgColor()));
+            }
+        }
+
         getGoods(helper,item.getModuleListBean().getId());
     }
 
@@ -125,6 +134,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt holder, GoodModuleDataBean.ListObj item) {
+
             int screenWidth = ScreenUtils.getScreenWidthNew();
             //  减去左右两边边距及itemDecepetion设置的间距
             int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
@@ -149,6 +159,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 Glide.with(mFragment).asBitmap().load(item.getPicUrl()).into(imageView);
             }
             TextView tv_goods_count = holder.getView(R.id.tv_goods_count);
+            tv_goods_count.setVisibility(View.GONE);
             if(item.getQuantityInCart() != 0){
                      int count = item.getQuantityInCart();
                     if(count > 99){
@@ -267,6 +278,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         }
                         return;
                     }
+
                     //更新数据到适配器上
                     Map<String, Integer> cartCountMap = new HashMap<>();
                     // 获取值的集合的迭代器

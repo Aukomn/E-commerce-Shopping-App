@@ -307,6 +307,11 @@ public class ChooseAfterSalesFragment extends BaseFragment {
             @Override
             public void delete(int position) {
                 returnPicList.remove(position);
+                    if(returnPicList.size()<6){
+                        if(!TextUtils.isEmpty(returnPicList.get(returnPicList.size()-1))){
+                            returnPicList.add("");
+                        }
+                    }
                 selectPicAdapter.setList(returnPicList);
             }
         });
@@ -335,7 +340,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
             }
         });
-
+        ly_bottom.setVisibility(View.GONE);
         ctl_refund.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -549,6 +554,13 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     Log.v("--->uploadVO","getUrl="+uploadVO.getUrl());
                     DialogUtil.dismissLoadingDialog();
                     returnPicList.add(returnPicList.size()-1,uploadVO.getUrl());
+                    if(returnPicList.size()==7){
+                        for(int index=0;index<returnPicList.size();index++){
+                            if(TextUtils.isEmpty(returnPicList.get(index))){
+                                returnPicList.remove(index);
+                            }
+                        }
+                    }
                      selectPicAdapter.setList(returnPicList);
                         hideLoading();
                 }, throwable -> {

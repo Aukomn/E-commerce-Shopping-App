@@ -19,8 +19,8 @@ public class CartAnimationQueue {
         this.isAnimating = false;
     }
 
-    public void addToQueue(View sourceView, int productImageResId) {
-        animationQueue.offer(new AnimationItem(sourceView, productImageResId));
+    public void addToQueue(View sourceView, int productImageResId, Runnable onFinish) {
+        animationQueue.offer(new AnimationItem(sourceView, productImageResId, onFinish));
         if (!isAnimating) {
             startNextAnimation();
         }
@@ -34,7 +34,7 @@ public class CartAnimationQueue {
 
         isAnimating = true;
         AnimationItem item = animationQueue.poll();
-        animator.startAnimation(item.sourceView, item.productImageResId);
+        animator.startAnimation(item.sourceView, item.productImageResId, item.onFinish);
 
         // Start next animation after delay
         // Delay between animations
@@ -49,10 +49,12 @@ public class CartAnimationQueue {
     private static class AnimationItem {
         View sourceView;
         int productImageResId;
+        Runnable onFinish;
 
-        AnimationItem(View sourceView, int productImageResId) {
+        AnimationItem(View sourceView, int productImageResId, Runnable onFinish) {
             this.sourceView = sourceView;
             this.productImageResId = productImageResId;
+            this.onFinish = onFinish;
         }
     }
 }

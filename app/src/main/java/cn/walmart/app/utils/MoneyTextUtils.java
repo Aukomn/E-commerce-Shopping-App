@@ -1,5 +1,6 @@
 package cn.walmart.app.utils;
 
+import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 
@@ -7,8 +8,15 @@ import java.text.NumberFormat;
  * 金额显示
  */
 public class MoneyTextUtils {
-    public static  String toMoney2(double value){
+    public static String toMoney2(double value) {
         NumberFormat nf = new DecimalFormat("0.00");
         String str = nf.format(value);
-    return str;}
+        return str;
+    }
+
+    public static String toMoney2(String f) {
+        DecimalFormat format = new DecimalFormat("0.00");
+        String a = format.format(new BigDecimal(f));
+        return a;
+    }
 }

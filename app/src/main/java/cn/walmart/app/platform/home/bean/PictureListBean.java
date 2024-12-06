@@ -10,6 +10,7 @@ public class PictureListBean {
     private String color;
     private String backgroundImg;
     private String src;
+    private String imgSrc;
     private String endcolor;
     private Link link;
     private int colorStyle;
@@ -63,4 +64,11 @@ public class PictureListBean {
         return height;
     }
 
+    public String getImgSrc() {
+        return imgSrc;
+    }
+
+    public void setImgSrc(String imgSrc) {
+        this.imgSrc = imgSrc;
+    }
 }

@@ -1179,6 +1179,7 @@ public class PlatformSummaryHermesBean implements Serializable {
                 private String max;
                 private String chineseName;
                 private String picUrl;
+                private String reducedAmount;
                 private int distributionStatus;
                 private Object attr;
                 private int status;
@@ -1301,6 +1302,14 @@ public class PlatformSummaryHermesBean implements Serializable {
 
                 public void setPicUrl(String picUrl) {
                     this.picUrl = picUrl;
+                }
+
+                public String getReducedAmount() {
+                    return reducedAmount;
+                }
+
+                public void setReducedAmount(String reducedAmount) {
+                    this.reducedAmount = reducedAmount;
                 }
 
                 public int getDistributionStatus() {

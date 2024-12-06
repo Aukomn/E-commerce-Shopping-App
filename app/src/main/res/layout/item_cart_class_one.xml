@@ -67,11 +67,11 @@
             android:layout_height="wrap_content"
             android:layout_alignBaseline="@+id/go_pay"
             android:layout_marginTop="@dimen/dp_8"
-            android:textStyle="bold"
             android:layout_marginRight="@dimen/dp_12"
             android:layout_toLeftOf="@+id/go_pay"
             android:textColor="@color/red"
             android:textSize="20sp"
+            android:textStyle="bold"
             tools:text="0" />
 
         <TextView
@@ -125,10 +125,10 @@
         android:id="@+id/scroll"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fillViewport="true"
         android:layout_above="@id/bottom_view"
         android:layout_alignParentTop="true"
-        android:layout_marginBottom="1dp">
+        android:layout_marginBottom="1dp"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -156,9 +156,9 @@
                 android:id="@+id/rl_invalid"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
                 android:layout_margin="@dimen/dp_8"
-                android:background="@drawable/shape_bg_white_co_9">
+                android:background="@drawable/shape_bg_white_co_9"
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/tv_invalid"
@@ -193,17 +193,30 @@
                     android:scrollbars="none"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
+                <TextView
+                    android:layout_below="@id/rv_list_invalid_product"
+                    android:layout_centerHorizontal="true"
+                    android:id="@+id/show_more_invalid"
+                    android:layout_width="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone"
+                    android:drawablePadding="@dimen/dp_5"
+                    android:layout_marginBottom="@dimen/dp_10"
+                    android:layout_height="wrap_content"
+                    android:drawableRight="@mipmap/jiantou_xiangxia_icon"
+                    android:text="查看更多" />
+
             </RelativeLayout>
 
             <LinearLayout
+                android:id="@+id/ll_cart_no_more"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginTop="2dp"
-                android:visibility="gone"
                 android:layout_marginBottom="10dp"
-                android:id="@+id/ll_cart_no_more"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:visibility="gone">
 
                 <ImageView
                     android:layout_width="wrap_content"

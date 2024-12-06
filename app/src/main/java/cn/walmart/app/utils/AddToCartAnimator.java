@@ -33,7 +33,7 @@ public class AddToCartAnimator {
      * @param sourceView        The view where animation starts (e.g., "Add to Cart" button)
      * @param productImageResId Resource ID of the product image to animate
      */
-    public void startAnimation(View sourceView, int productImageResId) {
+    public void startAnimation(View sourceView, int productImageResId, Runnable onFinish) {
         // Get the locations on screen
         int[] sourceLocation = new int[2];
         int[] cartLocation = new int[2];
@@ -129,6 +129,10 @@ public class AddToCartAnimator {
 
                 // Optional: Add bounce animation to cart
                 animateCartBounce();
+
+                if (null != onFinish) {
+                    onFinish.run();
+                }
             }
         });
 

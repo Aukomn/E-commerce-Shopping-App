@@ -193,7 +193,9 @@ public class PersonalInfoFragment extends BaseFragment {
             case R.id.logout:
                 AccountHelper.getInstance().emptyLoginData();
                 EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGOUT));
-                Toast.makeText(_mActivity, "已退出登录", Toast.LENGTH_SHORT).show(); pop();break;
+                Toast.makeText(_mActivity, "已退出登录", Toast.LENGTH_SHORT).show();
+                pop();
+                break;
         }
     }
 
@@ -201,7 +203,7 @@ public class PersonalInfoFragment extends BaseFragment {
         showChoicePictureSourcePopup();
     }
 
-    private void choiceUseHeadIconAction(){
+    private void choiceUseHeadIconAction() {
         start(new ChoiceUseHeadIconFragment());
     }
 
@@ -376,7 +378,7 @@ public class PersonalInfoFragment extends BaseFragment {
                     }
                     doUploadPhoto(photoUri);
                     //获取本地图片更新到头像上
-                    EventBus.getDefault().post(new PictureEntityEvent(this,1,photoUri));
+                    EventBus.getDefault().post(new PictureEntityEvent(this, 1, photoUri));
                     break;
             }
         }
@@ -531,9 +533,10 @@ public class PersonalInfoFragment extends BaseFragment {
         super.onDestroy();
         EventBus.getDefault().unregister(this);
     }
+
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPayEvent(PictureEntityEvent event) throws FileNotFoundException {
-        switch (event.getType()){
+        switch (event.getType()) {
             case 1:
                 Glide.with(_mActivity).load(event.getPictureUrl()).apply(GlideUtils.circleCrop(4)).into(avatar);
                 avatar.setImageBitmap(BitmapFactory.decodeStream(this.getContext().getContentResolver().openInputStream(event.getPictureUrl())));
