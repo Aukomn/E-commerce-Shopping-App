@@ -97,7 +97,7 @@ public class ReviewsActivity extends HyperBaseActivity {
     }
 
     private void initListener() {
-        binding.toolbar.setNavigationOnClickListener(v -> finish());
+        binding.ivBack.setOnClickListener(v -> finish());
     }
 
     private int dpToPx() {
