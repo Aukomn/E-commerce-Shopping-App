@@ -176,7 +176,6 @@ import cn.walmart.app.platform.home.bean.BirthdayBenefitsBean;
 import cn.walmart.app.platform.home.bean.CmsCouponBean;
 import cn.walmart.app.platform.home.bean.CmsGroupBean;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
-import cn.walmart.app.platform.home.bean.HomeNewCustomerBean;
 import cn.walmart.app.platform.home.bean.HomePopupADListBean;
 import cn.walmart.app.platform.home.bean.HomePromotionBean;
 import cn.walmart.app.platform.home.bean.HomepageStoreBean;
@@ -187,7 +186,6 @@ import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
 import cn.walmart.app.platform.home.bean.StoreModuleDataBean;
-import cn.walmart.app.platform.improveorder.ImproveEntity;
 import cn.walmart.app.platform.membercode.bean.MemberBannerBean;
 import cn.walmart.app.platform.membercode.bean.NeedRealNameBean;
 import cn.walmart.app.platform.membercode.bean.QrCodeBean;
@@ -250,7 +248,6 @@ import cn.walmart.app.platform.usercenter.bean.RechargeListBean;
 import cn.walmart.app.platform.usercenter.bean.ReleaseUserBeanPageBean;
 import cn.walmart.app.platform.usercenter.bean.SetPayPasswordBean;
 import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianBean;
-import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
 import cn.walmart.app.platform.usercenter.bean.VIPCouponBean;
 import cn.walmart.app.platform.usercenter.bean.VipInterestsBean;
@@ -3111,6 +3108,9 @@ public interface ApiService2 {
     //领取优惠券
     @POST("/hermes-web/frontapi/common/user/coupon/receive")
     Observable<ResultCode> receiveCouponById(@Body Map<String, Object> options);
+
+    @POST("/hermes-web/frontapi/common/user/coupon/receive")
+    Observable<BaseReq<Object>> receiveCouponByIdNew(@Body Map<String, Object> options);
 
     //门店详情
     @GET("/ouser-web/frontapi/store/home/info/get")

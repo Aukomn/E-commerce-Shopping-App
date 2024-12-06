@@ -1,6 +1,5 @@
 package cn.walmart.app.detail;
 
-import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -185,7 +184,7 @@ public class ModuleProduct {
                             TextView text = view.findViewById(R.id.coupon_text);
                             text.setText(respCouponTag.getCouponTagList().get(i).getTagDesc());
                             if (binding.flCouponLayout.getChildCount() > 0) {
-                                params.setMarginStart(dpToPx(Objects.requireNonNull(fragment.getContext())));
+                                params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
                             }
                             view.setLayoutParams(params);
                             binding.flCouponLayout.addView(view);
@@ -199,7 +198,7 @@ public class ModuleProduct {
                             TextView text = view.findViewById(R.id.promotions_text);
                             text.setText(respCouponTag.getOptionTagList().get(i).getTagDesc());
                             if (binding.flCouponLayout.getChildCount() > 0) {
-                                params.setMarginStart(dpToPx(Objects.requireNonNull(fragment.getContext())));
+                                params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
                             }
                             view.setLayoutParams(params);
                             binding.flCouponLayout.addView(view);
@@ -307,10 +306,6 @@ public class ModuleProduct {
         Intent intent = new Intent(fragment.getContext(), GoodsImageActivity.class);
         intent.putExtra("images", list);
         fragment.startActivity(intent);
-    }
-
-    private int dpToPx(Context context) {
-        return (int) (12 * context.getResources().getDisplayMetrics().density + 0.5f);
     }
 
     public void onDestroyView() {

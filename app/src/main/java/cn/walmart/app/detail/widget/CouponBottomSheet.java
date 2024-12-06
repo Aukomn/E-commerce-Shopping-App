@@ -3,6 +3,7 @@ package cn.walmart.app.detail.widget;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,30 +12,37 @@ import android.widget.FrameLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
+import java.util.Calendar;
+import java.util.Locale;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
-import cn.walmart.app.coupon.adapters.CouponListAdapter;
-import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.coupon.fragment.MyCouponDetail2Fragment;
 import cn.walmart.app.databinding.LayoutCouponBottomSheetBinding;
+import cn.walmart.app.databinding.LayoutGoodsCouponItemBinding;
 import cn.walmart.app.detail.GoodsDetailViewModel;
 import cn.walmart.app.detail.entity.CouponTag;
 import cn.walmart.app.detail.entity.RespCouponTag;
-import cn.walmart.app.detail.utils.CouponUtil;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
+import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import me.yokeyword.fragmentation.SupportFragment;
 
 public class CouponBottomSheet extends BottomSheetDialogFragment {
 
     private LayoutCouponBottomSheetBinding binding;
     private final GoodsDetailViewModel viewModel;
+    private BaseQuickAdapter<CouponTag, BaseViewHolder> adapter;
     private final HyperBaseFragment fragment;
 
     public CouponBottomSheet(GoodsDetailViewModel viewModel, HyperBaseFragment fragment) {
@@ -65,6 +73,12 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                         .build()
         );
 
+        viewModel.receiveCoupon.observe(this, it -> {
+            if (it && viewModel.productVO.getValue() != null) {
+                viewModel.getCouponList(viewModel.productVO.getValue().id);
+            }
+        });
+
         viewModel.couponTag.observe(this, it -> {
 
             if (it == null || it.isEmpty()) return;
@@ -93,27 +107,123 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
             }
 
             if (respCouponTag.getCouponTagList() != null && !respCouponTag.getCouponTagList().isEmpty()) {
-                CouponListAdapter couponsItemAdapter = new CouponListAdapter(respCouponTag.getCouponTagList().stream().map(CouponUtil::mapping).collect(Collectors.toList()), "0");
-                binding.recyclerview.setAdapter(couponsItemAdapter);
+                adapter = new BaseQuickAdapter<>(R.layout.layout_goods_coupon_item, respCouponTag.getCouponTagList()) {
 
-                couponsItemAdapter.setOnItemChildClickListener((baseQuickAdapter, v, i) -> {
-                    if (v.getId() == R.id.tv_shiyong || v.getId() == R.id.tv_shiyong2) {
-                        dismiss();
-                        MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
-                        fragment.start(ImproveOrderFragment.newInstancePromotion(canUseCouponList.getHermesId() + "", canUseCouponList.getSubType() + "", "满减", "满" + canUseCouponList.getUseLimit() + "可用"));
+                    @Override
+                    protected void convert(@NonNull BaseViewHolder baseViewHolder, CouponTag couponTag) {
+                        LayoutGoodsCouponItemBinding itemBinding = LayoutGoodsCouponItemBinding.bind(baseViewHolder.itemView);
+                        if (couponTag.getCouponScope() == 2) {
+                            itemBinding.tvCouponTagAll.setVisibility(View.VISIBLE);
+                            itemBinding.tvCouponTagGoods.setVisibility(View.GONE);
+                        } else {
+                            itemBinding.tvCouponTagGoods.setVisibility(View.VISIBLE);
+                            itemBinding.tvCouponTagAll.setVisibility(View.GONE);
+                        }
+                        itemBinding.tvCouponPrice.setText(String.valueOf(couponTag.getDiscountAmount()));
+                        itemBinding.tvCouponDesc.setText(couponTag.getTagDesc());
+                        itemBinding.tvCouponDate.setText(formatDate(couponTag));
+                        itemBinding.tvCouponTitle.setText(couponTag.getTitle());
+                        if (couponTag.getIsInterestCard() != null && couponTag.getIsInterestCard() == 1) {
+                            itemBinding.tvCouponTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.ic_goods_coupon_card_tag), null, null, null);
+                            itemBinding.tvCouponTitle.setCompoundDrawablePadding(getResources().getDimensionPixelSize(R.dimen.dp_4));
+                            itemBinding.ivCouponStartBg.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.ic_goods_coupon_card_bg));
+                            itemBinding.tvCouponPrice.setTextColor(0xff014680);
+                            itemBinding.tvCouponDesc.setTextColor(0xff014680);
+                            itemBinding.tvCouponSymbol.setTextColor(0xff014680);
+                        } else {
+                            itemBinding.tvCouponTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, null, null);
+                            itemBinding.tvCouponTitle.setCompoundDrawablePadding(0);
+                            itemBinding.ivCouponStartBg.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.ic_goods_coupon_normal_bg));
+                            itemBinding.tvCouponPrice.setTextColor(0xffed220b);
+                            itemBinding.tvCouponDesc.setTextColor(0xffed220b);
+                            itemBinding.tvCouponSymbol.setTextColor(0xffed220b);
+                        }
+                        if (couponTag.getAppCanUse() != null && couponTag.getAppCanUse() == 1) {
+                            itemBinding.tvCouponOnlyApp.setVisibility(View.VISIBLE);
+                        } else {
+                            itemBinding.tvCouponOnlyApp.setVisibility(View.GONE);
+                        }
+                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 1) {
+                            itemBinding.tvCouponButton.setTextColor(0xffffffff);
+                            itemBinding.tvCouponButton.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.shape_goods_coupon_button_bg_1));
+                            itemBinding.tvCouponButton.setText("立即领取");
+                            baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
+                        }
+                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 2) {
+                            itemBinding.tvCouponButton.setTextColor(0xffed220b);
+                            itemBinding.tvCouponButton.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.shape_goods_coupon_button_bg_2));
+                            itemBinding.tvCouponButton.setText("去使用");
+                            baseViewHolder.addOnClickListener(itemBinding.tvCouponButton.getId());
+                        }
+                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 2) {
+                            if (!TextUtils.isEmpty(couponTag.getStartTime()) && isEffective(couponTag.getStartTime())) {
+                                itemBinding.tvCouponInvalid.setVisibility(View.VISIBLE);
+                                itemBinding.ivDownSemiCircle.setVisibility(View.GONE);
+                            } else {
+                                itemBinding.tvCouponInvalid.setVisibility(View.GONE);
+                                itemBinding.ivDownSemiCircle.setVisibility(View.VISIBLE);
+                            }
+                        } else {
+                            itemBinding.tvCouponInvalid.setVisibility(View.GONE);
+                            itemBinding.ivDownSemiCircle.setVisibility(View.VISIBLE);
+                        }
+                        baseViewHolder.addOnClickListener(itemBinding.tvCouponRule.getId());
+                    }
+                };
+                binding.recyclerview.setAdapter(adapter);
+                adapter.setOnItemChildClickListener((baseQuickAdapter, v, i) -> {
+                    if (v.getId() == R.id.tv_coupon_rule) {
+                        if (getParentFragment() != null) {
+                            dismiss();
+                            CouponTag couponTag = respCouponTag.getCouponTagList().get(i);
+                            ((SupportFragment) getParentFragment())
+                                    .start(MyCouponDetail2Fragment.getInstance(String.valueOf(couponTag.getId()), "", "0"));
+                        }
+                    }
+                    if (v.getId() == R.id.tv_coupon_button) {
+                        CouponTag couponTag = respCouponTag.getCouponTagList().get(i);
+                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 1) {
+                            viewModel.getCouponById(String.valueOf(couponTag.getId()));
+                        }
+                        if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 2) {
+                            if (getParentFragment() != null) {
+                                dismiss();
+                                ((SupportFragment) getParentFragment())
+                                        .start(ImproveOrderFragment.newInstancePromotion(
+                                                        String.valueOf(couponTag.getId()),
+                                                        String.valueOf(couponTag.getType()),
+                                                        couponTag.getTagName(),
+                                                        "满" + couponTag.getUseLimit() + "可用"
+                                                )
+                                        );
+                            }
+
+                        }
                     }
                 });
-
-                couponsItemAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
-                    dismiss();
-                    MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
-                    fragment.start(MyCouponDetail2Fragment.getInstance(canUseCouponList.getHermesId() + "", canUseCouponList.getCouponId(), "0"));
-                });
-
             }
 
         });
 
+    }
+
+    private String formatDate(CouponTag couponTag) {
+        String startTime = "未知时间";
+        String endTime = "未知时间";
+        if (!TextUtils.isEmpty(couponTag.getStartTime())) {
+            startTime = DateUtil.formatTime(couponTag.getStartTime(), "yyyy.MM.dd");
+        }
+        if (!TextUtils.isEmpty(couponTag.getEndTime())) {
+            endTime = DateUtil.formatTime(couponTag.getEndTime(), "yyyy.MM.dd");
+        }
+        return String.format(Locale.getDefault(), "%s-%s", startTime, endTime);
+    }
+
+    private boolean isEffective(String startTime) {
+        Calendar now = Calendar.getInstance();
+        Calendar start = Calendar.getInstance();
+        start.setTime(DateUtil.parseTime(startTime, "yyyy-MM-dd HH:mm:ss"));
+        return now.before(start);
     }
 
     @Override
