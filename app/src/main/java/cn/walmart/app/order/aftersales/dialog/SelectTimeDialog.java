@@ -7,6 +7,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -26,6 +27,7 @@ public class SelectTimeDialog extends Dialog {
     AppCompatButton sb_sure;
     SelectTimeAdapter selectTimeAdapter;
     SelectTime selectTime;
+    ImageView iv_close;
     int postion=0;
     public void  selectTime( SelectTime selectTime){
         this.selectTime=selectTime;
@@ -45,6 +47,7 @@ public class SelectTimeDialog extends Dialog {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.dialog_selecttime);
         tv = findViewById(R.id.tv);
+        iv_close= findViewById(R.id.iv_close);
         sb_sure = findViewById(R.id.sb_sure);
         rv_catalogue_content = findViewById(R.id.rv_catalogue_content);
         rv_catalogue_content.setLayoutManager(new LinearLayoutManager(context));
@@ -59,6 +62,12 @@ public class SelectTimeDialog extends Dialog {
                 postion=i;
                 arriveStoreTimeListDTOS.get(i).setCanChoice(true);
                 selectTimeAdapter.notifyDataSetChanged();
+            }
+        });
+        iv_close.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dismiss();
             }
         });
         sb_sure.setOnClickListener(new View.OnClickListener() {

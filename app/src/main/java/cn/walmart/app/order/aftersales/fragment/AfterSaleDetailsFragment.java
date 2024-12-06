@@ -179,7 +179,6 @@ public class AfterSaleDetailsFragment extends BaseFragment {
             }
         });
 
-        tv_arrivestorestarttime.setVisibility(View.VISIBLE);
         tv_arrivestorestarttime.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -298,7 +297,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getGoodsReturnTypeStr())) {
                                     tv_goodsreturntype.setText(orderdetailreturnBean.getData().getGoodsReturnTypeStr());
                                     if (orderdetailreturnBean.getData().getGoodsReturnTypeStr().equals("待审核")) {
-                                        //   tv_arrivestorestarttime.setVisibility(View.GONE);
+                                           tv_arrivestorestarttime.setVisibility(View.GONE);
                                     }
                                 }
                                 goodsReturnType=orderdetailreturnBean.getData().getGoodsReturnType()+"";
@@ -340,8 +339,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                                 afterSaleDetailsPicAdapter.setNewData(orderdetailreturnBean.getData().getPicUrlList());
                                 if (TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
-
-                                    ///    tv_arrivestorestarttime.setVisibility(View.GONE);
+                                    if (orderdetailreturnBean.getData().getType() == 3 && orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
+                                        tv_arrivestorestarttime.setVisibility(View.VISIBLE);
+                                    }
                                 } else {
                                     if (orderdetailreturnBean.getData().getType() == 3 && orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
                                         tv_arrivestorestarttime.setVisibility(View.VISIBLE);
