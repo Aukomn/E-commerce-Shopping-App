@@ -1,6 +1,8 @@
 package cn.walmart.app.platform.about.fragment;
 
 import android.annotation.SuppressLint;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -180,6 +182,7 @@ public class AnnulFragment extends BaseFragment {
                 dialog = new AnnulAccountDialog(getContext(), moblie);
                 dialog.setCanceledOnTouchOutside(false);
                 dialog.setCancelable(false);
+                dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
 
                 if (!dialog.isShowing()) {
                     dialog.show();
