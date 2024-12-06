@@ -154,14 +154,17 @@
 
         <TextView
             android:id="@+id/tv_coupon_title"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:drawablePadding="4dp"
+            android:layout_marginEnd="12dp"
+            android:ellipsize="end"
+            android:maxLines="2"
             android:text="全场券28元"
             android:textColor="#111314"
             android:textSize="14sp"
             android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/tv_coupon_button"
             app:layout_constraintStart_toEndOf="@id/cl_layout_line"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -204,6 +207,7 @@
             android:id="@+id/tv_coupon_button"
             android:layout_width="72dp"
             android:layout_height="32dp"
+            android:layout_marginTop="25dp"
             android:layout_marginEnd="12dp"
             android:background="@drawable/shape_goods_coupon_button_bg_2"
             android:gravity="center"
@@ -211,9 +215,8 @@
             android:textColor="#ED220B"
             android:textSize="14sp"
             android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@id/tv_coupon_date"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/tv_coupon_date" />
+            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

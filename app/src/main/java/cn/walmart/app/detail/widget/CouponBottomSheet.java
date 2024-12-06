@@ -2,8 +2,12 @@ package cn.walmart.app.detail.widget;
 
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.text.Spannable;
+import android.text.SpannableString;
 import android.text.TextUtils;
+import android.text.style.ImageSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -122,17 +126,23 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                         itemBinding.tvCouponPrice.setText(String.valueOf(couponTag.getDiscountAmount()));
                         itemBinding.tvCouponDesc.setText(couponTag.getTagDesc());
                         itemBinding.tvCouponDate.setText(formatDate(couponTag));
-                        itemBinding.tvCouponTitle.setText(couponTag.getTitle());
+                        itemBinding.tvCouponDate.setVisibility(couponTag.getStartTime() != null && couponTag.getEndTime() != null ? View.VISIBLE : View.GONE);
                         if (couponTag.getIsInterestCard() != null && couponTag.getIsInterestCard() == 1) {
-                            itemBinding.tvCouponTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.ic_goods_coupon_card_tag), null, null, null);
-                            itemBinding.tvCouponTitle.setCompoundDrawablePadding(getResources().getDimensionPixelSize(R.dimen.dp_4));
+
+                            SpannableString spannableString = new SpannableString("  " + couponTag.getTitle());
+                            Drawable drawable = ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.ic_goods_coupon_card_tag);
+                            if (drawable != null) {
+                                drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight() + 6);
+                                ImageSpan imageSpan = new ImageSpan(drawable, ImageSpan.ALIGN_BOTTOM);
+                                spannableString.setSpan(imageSpan, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                            }
+                            itemBinding.tvCouponTitle.setText(spannableString);
                             itemBinding.ivCouponStartBg.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.ic_goods_coupon_card_bg));
                             itemBinding.tvCouponPrice.setTextColor(0xff014680);
                             itemBinding.tvCouponDesc.setTextColor(0xff014680);
                             itemBinding.tvCouponSymbol.setTextColor(0xff014680);
                         } else {
-                            itemBinding.tvCouponTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, null, null);
-                            itemBinding.tvCouponTitle.setCompoundDrawablePadding(0);
+                            itemBinding.tvCouponTitle.setText(couponTag.getTitle());
                             itemBinding.ivCouponStartBg.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.ic_goods_coupon_normal_bg));
                             itemBinding.tvCouponPrice.setTextColor(0xffed220b);
                             itemBinding.tvCouponDesc.setTextColor(0xffed220b);
@@ -159,6 +169,10 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                             if (!TextUtils.isEmpty(couponTag.getStartTime()) && isEffective(couponTag.getStartTime())) {
                                 itemBinding.tvCouponInvalid.setVisibility(View.VISIBLE);
                                 itemBinding.ivDownSemiCircle.setVisibility(View.GONE);
+                                itemBinding.tvCouponButton.setText("未生效");
+                                itemBinding.tvCouponButton.setTextColor(0xff888E91);
+                                itemBinding.tvCouponButton.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.shape_goods_coupon_button_bg_3));
+                                itemBinding.tvCouponButton.setOnClickListener(null);
                             } else {
                                 itemBinding.tvCouponInvalid.setVisibility(View.GONE);
                                 itemBinding.ivDownSemiCircle.setVisibility(View.VISIBLE);
