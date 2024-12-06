@@ -714,7 +714,6 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 })
                 .check();
     }
-
     private void doChoicePhoto() {
         final Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         startActivityForResult(intent, REQUEST_CODE_CHOICE_PHOTO);

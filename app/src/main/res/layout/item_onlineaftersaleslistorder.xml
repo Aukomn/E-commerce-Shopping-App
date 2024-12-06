@@ -21,6 +21,19 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
+        android:id="@+id/tv_goods_name"
+        app:layout_constraintTop_toBottomOf="@+id/tv_applyTime"
+        android:layout_marginTop="16dp"
+        android:layout_marginLeft="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="名字"
+        android:textColor="@color/color_5c6163"
+        android:textSize="13sp"
+       app:layout_constraintLeft_toRightOf="@+id/pic_ry"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
         android:id="@+id/tv_id"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

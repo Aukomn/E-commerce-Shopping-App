@@ -44,7 +44,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 tv_pick_time.setVisibility(View.GONE);
                 tv_hint.setVisibility(View.GONE);
             }
-            TextView tv_id = baseViewHolder.getView(R.id.tv_id);
+            TextView tv_goods_name = baseViewHolder.getView(R.id.tv_goods_name);
 
             RecyclerView pic_ry = baseViewHolder.getView(R.id.pic_ry);
             tv_number.setText("共"+dataDTO.getReturnProduct().size()+"件");
@@ -55,6 +55,12 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 pic_ry.setAdapter(storeAfterListSonAdapter);
                 storeAfterListSonAdapter.setNewData(dataDTO.getReturnProduct());
                 pic_ry.setVisibility(View.VISIBLE);
+                if(dataDTO.getReturnProduct().size() > 1){
+                    tv_goods_name.setVisibility(View.GONE);
+                }else {
+                    tv_goods_name.setVisibility(View.VISIBLE);
+                    tv_goods_name.setText(dataDTO.getReturnProduct().get(0).getProductCname());
+                }
             } else {
                 pic_ry.setVisibility(View.GONE);
             }
