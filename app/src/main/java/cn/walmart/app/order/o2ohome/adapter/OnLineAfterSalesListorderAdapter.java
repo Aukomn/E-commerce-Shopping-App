@@ -55,11 +55,13 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 pic_ry.setAdapter(storeAfterListSonAdapter);
                 storeAfterListSonAdapter.setNewData(dataDTO.getReturnProduct());
                 pic_ry.setVisibility(View.VISIBLE);
-                if(dataDTO.getReturnProduct().size() > 1){
-                    tv_goods_name.setVisibility(View.GONE);
-                }else {
+                Log.v("--->getReturnProduct","size="+dataDTO.getReturnProduct().size()+new Gson().toJson(dataDTO.getReturnProduct().get(0)) );
+                if(dataDTO.getReturnProduct().size() == 1){
                     tv_goods_name.setVisibility(View.VISIBLE);
                     tv_goods_name.setText(dataDTO.getReturnProduct().get(0).getProductCname());
+
+                }else {
+                    tv_goods_name.setVisibility(View.GONE);
                 }
             } else {
                 pic_ry.setVisibility(View.GONE);
