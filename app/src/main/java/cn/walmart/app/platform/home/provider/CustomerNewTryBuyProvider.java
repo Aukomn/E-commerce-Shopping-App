@@ -111,6 +111,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         mPageNum = 1;
         this.item =item;
         final RecyclerView recommendGoodsRV = helper.getView(R.id.rv_customer_new_try);
+        TextView tvCustomerNewTry = helper.getView(R.id.tv_customer_new_try);
+
         ll_shop_list_bg = helper.getView(R.id.ll_shop_list_bg);
         if(customerNewTryBuyViewAdapter == null) {
             customerNewTryBuyViewAdapter = new CustomerNewTryBuyProvider.CustomerNewTryBuyViewAdapter(null);
@@ -122,7 +124,15 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 ll_shop_list_bg.setBackgroundColor(Color.parseColor(item.getModuleListBean().getPageBgColor()));
             }
         }
-
+        if(null != item.getModuleListBean()){
+            if(null != item.getModuleListBean().getTemplateVariable()){
+                if(null != item.getModuleListBean().getTemplateVariable().getTitleText()){
+                    if(!"".equals(item.getModuleListBean().getTemplateVariable().getTitleText())){
+                        tvCustomerNewTry.setText(item.getModuleListBean().getTemplateVariable().getTitleText()+"");
+                    }
+                }
+            }
+        }
         getGoods(helper,item.getModuleListBean().getId());
     }
 

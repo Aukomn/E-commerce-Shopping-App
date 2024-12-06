@@ -111,6 +111,7 @@ import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.platform.about.dialog.ServiceDialog;
 import cn.walmart.app.platform.about.fragment.AboutFragment;
 import cn.walmart.app.platform.about.fragment.PersonalInfoFragment;
+import cn.walmart.app.platform.cart.fragment.CartFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.Link;
@@ -1183,13 +1184,15 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                 widgetJumpHelper.linkJump(link.getData());
                             }else if("4".equals(link.getType())){
                                 //跳购物车
-                                Toast.makeText(_mActivity,"配置是购物车",Toast.LENGTH_SHORT).show();
+                                /*Toast.makeText(_mActivity,"配置是购物车",Toast.LENGTH_SHORT).show();*/
                                 if (!AccountHelper.getInstance().isLogin()) {
                                     // 登录/注册
                                     AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
                                 }else{
                                     /*WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                                     widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item));*/
+                                    ((SupportFragment) getParentFragment()).start(CartFragment.newInstance(true));
+
                                 }
                             }else if("3".equals(link.getType())){
                                 //图片
@@ -1581,11 +1584,11 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         if (positioner == null || positioner.isEmpty()) {
             positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
         }
-        longitude = 114.030865;
+     /*   longitude = 114.030865;
         latitude = 22.610815;
         areaCode = "440309";
         positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
-
+*/
         RetrofitClient.getInstance().getNewApiService()
                 .reviewSearch(page, 10, longitude, latitude, areaCode,0, 1, 10, positioner)
                 .map(new ResultCodeTransformFunction<>())
