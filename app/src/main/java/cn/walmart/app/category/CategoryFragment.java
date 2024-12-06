@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -15,6 +16,8 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 
+import org.greenrobot.eventbus.EventBus;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -23,12 +26,15 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
 import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.widget.tabBar.TabLayout;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class CategoryFragment extends BaseFragment {
@@ -58,6 +64,8 @@ public class CategoryFragment extends BaseFragment {
     private boolean lastPage = false;
 
     private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
+
+    private Long addItemId;
 
     public static CategoryFragment newInstance(boolean showBack) {
         CategoryFragment fragment = new CategoryFragment();
@@ -179,22 +187,6 @@ public class CategoryFragment extends BaseFragment {
 
         binding.btnReload.setOnClickListener(v -> refresh(binding.refreshLayout));
 
-    }
-
-    private String getPositioner(String positioner, int type) {
-        String[] strings = positioner.split(",");
-
-        if (type == 1) {
-            for (String string : strings) {
-                if (string.contains("-1-")) {
-                    return string;
-                }
-            }
-            return null;
-
-        } else {
-            return positioner;
-        }
     }
 
     private void setPrimary() {
@@ -333,10 +325,24 @@ public class CategoryFragment extends BaseFragment {
                         .build()
         );
         productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
-        binding.rvProduct.setAdapter(productAdapter);
+//        binding.rvProduct.setAdapter(productAdapter);
+        productAdapter.bindToRecyclerView(binding.rvProduct);
 
         productAdapter.setOnAddShoppingListener((item, position)
-                -> mViewModel.addCart(CategoryFragment.this, String.valueOf(item.mpId), 1));
+                -> {
+            addItemId = item.mpId;
+
+            ViewGroup rootView = (ViewGroup) getParentFragment().getView().getRootView();
+            TabLayout tabLayout = rootView.findViewById(R.id.ly_main_tabs);
+            View cartIcon = tabLayout.getIconView(3);
+
+            AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, cartIcon);
+            addToCartAnimator.startAnimation(
+                    Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),
+                    R.mipmap.ic_add,
+                    () -> mViewModel.addCart(CategoryFragment.this, String.valueOf(item.mpId), 1)
+            );
+        });
 
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
             // 进入商品详情
@@ -619,6 +625,32 @@ public class CategoryFragment extends BaseFragment {
             }
         });
 
+        mViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
+            if (success) {
+                showToast("已加入购物车");
+                List<CategoryProductEntity> itemList = productAdapter.getData();
+                for (int i = 0, len = itemList.size(); i < len; i++) {
+                    CategoryProductEntity entity = itemList.get(i);
+                    if (entity.mpId == null) {
+                        continue;
+                    }
+                    if (addItemId.compareTo(entity.mpId) == 0) {
+                        if (entity.quantityInCart == null) {
+                            entity.quantityInCart = 1;
+                        } else {
+                            entity.quantityInCart++;
+                        }
+                        productAdapter.notifyItemChanged(i);
+                        break;
+                    }
+                }
+
+                EventBus.getDefault().post(new CartNumberEvent());
+            } else {
+                showToast("操作失败，请再次尝试");
+            }
+        });
+
         mViewModel.secondaryCategory.observe(getViewLifecycleOwner(), data -> {
             if (data == null || ObjectUtils.isEmpty(data.getChildren())) {
                 secondaryCategoryAdapter.setNewData(new ArrayList<>());
@@ -680,7 +712,6 @@ public class CategoryFragment extends BaseFragment {
 
         mViewModel.filterData.observe(getViewLifecycleOwner(), data -> this.filterList = data);
         mViewModel.getFilter(this);
-
     }
 
     private void setThreeCategoryData(List<SecondaryCategoryEntity> data) {

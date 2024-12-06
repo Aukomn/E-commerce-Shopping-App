@@ -136,6 +136,15 @@ public class AfterOrderBean {
 
         private String arriveStoreStartTime;
 
+        private String arriveStoreEndTime;
+
+        public String getArriveStoreEndTime() {
+            return arriveStoreEndTime;
+        }
+
+        public void setArriveStoreEndTime(String arriveStoreEndTime) {
+            this.arriveStoreEndTime = arriveStoreEndTime;
+        }
 
         public String getArriveStoreStartTime() {
             return arriveStoreStartTime;

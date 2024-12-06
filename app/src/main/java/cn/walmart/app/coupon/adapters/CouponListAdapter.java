@@ -43,7 +43,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                 //创建SpannableString对象
                 SpannableString string = new SpannableString(item.getTitle());
                 //创建ImageSpan对象
-                ImageSpan imageSpan2 = new ImageSpan(mContext, R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
+                ImageSpan imageSpan2 = new ImageSpan(mContext, couponType.equals("-1") ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
                 //给SpannableString对象设置ImageSpan
                 string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_INCLUSIVE_INCLUSIVE);
                 helper.setText(R.id.tv_coupons_title, string);
@@ -52,7 +52,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                 //创建SpannableString对象
                 SpannableString string = new SpannableString(item.getTitle());
                 //创建ImageSpan对象
-                ImageSpan imageSpan2 = new ImageSpan(mContext, R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
+                ImageSpan imageSpan2 = new ImageSpan(mContext, couponType.equals("-1") ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
                 //给SpannableString对象设置ImageSpan
                 string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_INCLUSIVE_INCLUSIVE);
                 helper.setText(R.id.tv_coupons_title, string);
@@ -76,15 +76,15 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
             helper.setVisible(R.id.tv_coupons_rule, false);
             helper.setVisible(R.id.tv_coupons_rule2, false);
         }
-        if (item.getAppCanUse() == 0 && item.getStoreCanUse() == 0) {
+        if (item.getAppCanUse() == 1 && item.getStoreCanUse() == 1) {
             helper.setText(R.id.tv_coupons_use, "APP可用 | 门店可用");
             helper.setText(R.id.tv_coupons_use2, "APP可用 | 门店可用");
-        } else if (item.getAppCanUse() == 0) {
-            helper.setText(R.id.tv_coupons_use, "APP可用");
-            helper.setText(R.id.tv_coupons_use2, "APP可用");
-        } else if (item.getStoreCanUse() == 0) {
-            helper.setText(R.id.tv_coupons_use, "门店可用");
-            helper.setText(R.id.tv_coupons_use2, "门店可用");
+        } else if (item.getAppCanUse() == 1) {
+            helper.setText(R.id.tv_coupons_use, "仅APP可用");
+            helper.setText(R.id.tv_coupons_use2, "仅APP可用");
+        } else if (item.getStoreCanUse() == 1) {
+            helper.setText(R.id.tv_coupons_use, "仅门店可用");
+            helper.setText(R.id.tv_coupons_use2, "仅门店可用");
         } else {
             helper.setText(R.id.tv_coupons_use, "");
             helper.setText(R.id.tv_coupons_use2, "");
@@ -114,6 +114,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
             helper.setTextColorRes(R.id.tv_coupons_use, R.color.color_afb4b6);
             helper.setTextColorRes(R.id.tv_coupons_title, R.color.color_afb4b6);
             helper.setGone(R.id.tv_shiyong, false);
+            helper.setGone(R.id.lila_guize, false);
             if (item.getCouponUsageStatus() == 20) {
                 helper.setGone(R.id.iv_stat, true);
                 helper.setImageResource(R.id.iv_stat, R.mipmap.coupon_used_logo);
@@ -125,7 +126,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
             }
         } else {
             helper.setText(R.id.tv_coupons_time, formatData(item));
-
+            helper.setGone(R.id.lila_guize, true);
 
             helper.setGone(R.id.tv_shiyong, true);
             helper.setGone(R.id.lila_guize, true);

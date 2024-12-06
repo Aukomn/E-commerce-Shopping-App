@@ -5,6 +5,8 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -319,6 +321,12 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         TextView tv_Addimage=holder.getTextView(R.id.tv_Addimage);
                         ImageView iv_remove=holder.getImageView(R.id.iv_remove);
                         if(position==selectList.size()-1){
+                            if(position>0){
+                                tv_Addimage.setText(selectList.size()-1+"/6");
+                            }else {
+                                tv_Addimage.setText("上传图片");
+                            }
+
                             iv_remove.setVisibility(View.GONE);
                             tv_Addimage.setVisibility(View.VISIBLE);
                             iv_imageshow.setVisibility(View.GONE);
@@ -341,7 +349,12 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         tv_Addimage.setOnClickListener(new View.OnClickListener() {
                             @Override
                             public void onClick(View view) {
-                                addImage();
+                                if(position<6){
+                                    addImage();
+                                }else {
+                                    showToast("最多选择6张图片");
+                                }
+
                             }
                         });
 
@@ -640,13 +653,11 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         evaluateItemsDTO.chooseTags = nameList;
                         evaluateItemsDTOS.add(evaluateItemsDTO);
                     }else {
-
                         for (CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO dto : evaluateItemsDTOS){
                             if (ids.equals(dto.evaluateTagId)){
                                 dto.chooseTags.add(evaluateTagNamesDTOS.get(ii).evaluateTagNames);
                             }
                         }
-
                     }
                 }
                 ids = evaluateTagNamesDTOS.get(ii).evaluateTagId;
@@ -659,24 +670,24 @@ public class ToEvaluateShopFragment extends BaseFragment {
         commentNewAddBean.userMPCommentList=userMPCommentListDTOS;
         Log.d("====评价===","=="+new Gson().toJson(commentNewAddBean));
         showLoading();
-//        RetrofitClient.getInstance()
-//                .getNewApiService()
-//                .getcommentadd(commentNewAddBean)
-//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-//                .observeOn(AndroidSchedulers.mainThread())
-//                .subscribeOn(Schedulers.io())
-//                .subscribe(result -> {
-//                    Log.d("=====result==","=="+result.getData());
-//                    hideLoading();
-//                    if (result != null && result.isSuccessful()) {
-//                        pop();
-//                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, mParam1));
-//                        showToast("提交成功，感谢您得评价！");
-//                    }
-//                }, throwable -> {
-//                    hideLoading();
-//                    Timber.e(throwable, throwable.getMessage());
-//                });
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getcommentadd(commentNewAddBean)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    Log.d("=====result==","=="+result.getData());
+                    hideLoading();
+                    if (result != null && result.isSuccessful()) {
+                        pop();
+                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, mParam1));
+                        showToast("提交成功，感谢您得评价！");
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
+                });
     }
     private List<ShopBiaoQianDataBean.evaluateTagNamesDTO> evaluateTagNamesDTOS=new ArrayList<>();
 
@@ -799,7 +810,12 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     public Observable<GetUrlPicBean> apply(Uri uri) throws Exception {
 
                         final InputStream inputStream = getContext().getContentResolver().openInputStream(uri);
-                        final byte[] bytes = FileUtil.toByteArray(inputStream);
+                        Bitmap bm = BitmapFactory.decodeStream(inputStream);
+                        String urlType = "";
+                        if(uri != null && uri.toString().contains(".")){
+                            urlType = uri.toString().substring(uri.toString().lastIndexOf("."));
+                        }
+                        final byte[] bytes = FileUtil.bmpToByteArray(bm,urlType);
                         final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
 
                         StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);

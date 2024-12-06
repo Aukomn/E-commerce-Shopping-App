@@ -3,8 +3,9 @@ package cn.walmart.app.detail;
 import android.content.Context;
 import android.content.Intent;
 import android.view.View;
-import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import com.google.android.flexbox.FlexboxLayout;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -32,29 +33,29 @@ public class ModuleReviews {
     private void initViewModel() {
         viewModel.evaluateList.observe(fragment, it -> {
             if (it != null && !it.isEmpty()) {
-                binding.llReviewsLayout.setVisibility(View.VISIBLE);
+                binding.flReviewsLayout.setVisibility(View.VISIBLE);
                 for (int i = 0; i < it.size(); i++) {
                     if (it.get(i).getKey() != null && it.get(i).getKey() == 4) {
-                        if (binding.llReviewsLayout.getChildCount() > 2) break;
-                        TextView tag = (TextView) fragment.getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.llReviewsLayout, false);
+                        FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
+                        params.setFlexShrink(0);
+                        TextView tag = (TextView) fragment.getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flReviewsLayout, false);
                         tag.setText(String.format(Locale.getDefault(), "%s(%d+)", it.get(i).getEvaluateTagName().trim(), it.get(i).getCount()));
-                        if (binding.llReviewsLayout.getChildCount() > 0) {
-                            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
+                        if (binding.flReviewsLayout.getChildCount() > 0) {
                             params.setMarginStart(dpToPx(Objects.requireNonNull(fragment.getContext())));
-                            tag.setLayoutParams(params);
                         }
-                        binding.llReviewsLayout.addView(tag);
+                        tag.setLayoutParams(params);
+                        binding.flReviewsLayout.addView(tag);
                     }
                 }
             } else {
-                binding.llReviewsLayout.setVisibility(View.GONE);
-                binding.llReviewsLayout.removeAllViews();
+                binding.flReviewsLayout.setVisibility(View.GONE);
+                binding.flReviewsLayout.removeAllViews();
             }
         });
         viewModel.reviewsList.observe(fragment, it -> {
             if (it.getData() != null && !it.getData().isEmpty()) {
                 binding.tvReviewsCount.setText(String.format(Locale.getDefault(), "(%d+)", it.getTotal()));
-                ReviewsUtil.reviewMapping(binding.layoutReviewsItem, it.getData().get(0));
+                ReviewsUtil.reviewMapping(binding.layoutReviewsItem, it.getData().get(0), true);
             }
         });
     }
@@ -62,12 +63,12 @@ public class ModuleReviews {
 
     private void initListener() {
         binding.tvReviewsAllTips.setOnClickListener(v -> {
-            if (viewModel.reviewsList.getValue() != null && viewModel.reviewsList.getValue().isSuccess() && !viewModel.reviewsList.getValue().getData().isEmpty()) {
+            if (viewModel.productVO.getValue() != null) {
                 if (viewModel.evaluateList.getValue() == null || viewModel.evaluateList.getValue().isEmpty()) {
                     viewModel.evaluateList.setValue(new ArrayList<>());
                 }
                 Intent intent = new Intent(fragment.getContext(), ReviewsActivity.class);
-                intent.putExtra("reviews", viewModel.reviewsList.getValue().getData());
+                intent.putExtra("goodsId", viewModel.productVO.getValue().id.toString());
                 intent.putExtra("tags", viewModel.evaluateList.getValue());
                 fragment.startActivity(intent);
             }

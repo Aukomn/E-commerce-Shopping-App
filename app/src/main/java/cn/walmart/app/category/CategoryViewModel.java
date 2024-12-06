@@ -34,6 +34,9 @@ public class CategoryViewModel extends BaseViewModel {
     public final MutableLiveData<Boolean> refreshOrLoadMore = new MutableLiveData<>();
     public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
 
+    public final MutableLiveData<Boolean> addCartSuccess = new MutableLiveData<>();
+//    public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
+
     public void getCateList(BaseFragment context) { //获取分类列表
         showLoading(context.requireContext());
         Map<String, Object> params = new ArrayMap<>();
@@ -203,8 +206,6 @@ public class CategoryViewModel extends BaseViewModel {
     }
 
     public void addCart(BaseFragment context, String goodsId, int num) {
-        showLoading(context.requireContext());
-
         AddCartReq params = AddCartReq.getParams();
         params.detail = new AddCartReq.GoodsReq(0, num, goodsId);
         Disposable subscribe = RetrofitClient.getInstance()
@@ -213,11 +214,9 @@ public class CategoryViewModel extends BaseViewModel {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    ToastUtil.alertCenter(context.requireContext(), "已添加到购物车");
-                    hideLoading();
+                    addCartSuccess.setValue(result.isSuccess());
                 }, throwable -> {
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
-                    hideLoading();
+                    addCartSuccess.setValue(false);
                 });
     }
 }

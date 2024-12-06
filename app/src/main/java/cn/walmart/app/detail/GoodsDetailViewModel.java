@@ -59,7 +59,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public void fetchProductInfo(String productId) {
         showLoading();
         Disposable subscribe = Observable
-                .zip(getProductDetails(productId), getCommonList(productId, 0), getEvaluateTagList(productId), getCartCount(), getProductsTagList(Long.parseLong(productId)), (item1, item2, item3, item4, item5)
+                .zip(getProductDetails(productId), getCommonList(productId, 1), getEvaluateTagList(productId), getCartCount(), getProductsTagList(Long.parseLong(productId)), (item1, item2, item3, item4, item5)
                         -> new Tuple7<MerchantProductBean, BaseReq<ArrayList<ReviewsData>>, ArrayList<EvaluateTag>, Integer, List<RespCouponTag>, GoodsDelivery, StandardUI>
                         (item1.getData(), item2, item3.getData(), item4.getData(), item5.getData(), null, null))
                 .flatMap(it -> getProductsPrice(String.valueOf(it.getFirst().productVO.id))

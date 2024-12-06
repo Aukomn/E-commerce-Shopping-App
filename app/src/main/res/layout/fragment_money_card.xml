@@ -15,7 +15,6 @@
         android:id="@+id/llTitle"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_48"
-        android:layout_marginTop="@dimen/dp_40"
         android:orientation="horizontal"
         app:layout_constraintTop_toTopOf="parent">
         <ImageView
@@ -377,6 +376,7 @@
                 android:id="@+id/webDesc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
                 android:background="@color/white"/>
             <!--<View
                 android:layout_width="match_parent"

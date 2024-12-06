@@ -103,7 +103,6 @@
             android:id="@+id/tv_pick_time"
             android:text="取件时间"
             android:textStyle="bold"
-
             android:textSize="14sp"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent"

@@ -18,7 +18,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
-import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.flexbox.FlexDirection;
@@ -120,8 +119,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
                             if (!TextUtils.isEmpty(item.getImage())) {
                                 Glide.with(StandardBottomSheet.this)
                                         .load(item.getImage())
-                                        .centerCrop()
-                                        .apply(RequestOptions.circleCropTransform())
+                                        .circleCrop()
                                         .into(attrItemBinding.ivStandard);
                                 attrItemBinding.clMainLayout.setPadding(
                                         getResources().getDimensionPixelSize(R.dimen.dp_4),
@@ -179,8 +177,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
     private void updateView(StandardUI it) {
         Glide.with(this)
                 .load(it.getBindingImage())
-                .centerCrop()
-                .apply(RequestOptions.bitmapTransform(new RoundedCorners((int) (12 * getResources().getDisplayMetrics().density))))
+                .transform(new RoundedCorners((int) (12 * getResources().getDisplayMetrics().density)))
                 .into(binding.ivImageView);
 
         binding.tvStandard.setText(it.getStandardBuild());

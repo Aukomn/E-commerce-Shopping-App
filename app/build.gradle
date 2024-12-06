@@ -221,11 +221,11 @@ dependencies {
     implementation 'com.amap.api:search:7.1.0'
     implementation 'com.amap.api:location:4.8.0'
     //图片选择器，占位图
-    implementation 'io.github.lucksiege:pictureselector:v3.11.1'
+    implementation 'io.github.lucksiege:pictureselector:v3.11.2'
 
-    implementation("io.github.lucksiege:ucrop:v3.11.1")
-    implementation("io.github.lucksiege:compress:v3.11.1")
-    implementation("io.github.lucksiege:camerax:v3.11.1")
+    implementation("io.github.lucksiege:ucrop:v3.11.2")
+    implementation("io.github.lucksiege:compress:v3.11.2")
+    implementation("io.github.lucksiege:camerax:v3.11.2")
     //建造者模式,用于组装完整spanBuild 为textview使用
     implementation 'com.github.yinlingchaoliu:spanLite:0.0.1'
 
