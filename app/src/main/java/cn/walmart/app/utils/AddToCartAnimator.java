@@ -65,8 +65,8 @@ public class AddToCartAnimator {
         // Calculate control points for bezier curve
         float startX = sourceLocation[0];
         float startY = sourceLocation[1];
-        float endX = cartLocation[0] + (cartView.getWidth() / 2f) - (flyingItem.getWidth() / 2f);
-        float endY = cartLocation[1] + (cartView.getHeight() / 2f) - (flyingItem.getHeight() / 2f);
+        float endX = cartLocation[0];
+        float endY = cartLocation[1];
 
         // Control point for bezier curve (peak of the arc)
         float controlX = (startX + endX) / 2f;
