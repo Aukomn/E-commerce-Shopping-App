@@ -26,6 +26,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -34,7 +35,10 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
+import androidx.viewpager2.widget.ViewPager2;
 
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
 import com.amap.api.maps2d.model.LatLng;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.CircleCrop;
@@ -108,14 +112,23 @@ import cn.walmart.app.platform.about.dialog.ServiceDialog;
 import cn.walmart.app.platform.about.fragment.AboutFragment;
 import cn.walmart.app.platform.about.fragment.PersonalInfoFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
+import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
+import cn.walmart.app.platform.home.bean.Link;
+import cn.walmart.app.platform.home.bean.PictureListBean;
+import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
+import cn.walmart.app.platform.home.bean.ReleasePageBean;
+import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.platform.usercenter.adapters.RecommendationItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserCeneterServiceNavItemAdapter;
+import cn.walmart.app.platform.usercenter.adapters.UserCenterNoticeAdAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserMoneyCardListAdapter;
 import cn.walmart.app.platform.usercenter.bean.BuyCouponBean;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
+import cn.walmart.app.platform.usercenter.bean.PlatformPageMultiItemAdUser;
+import cn.walmart.app.platform.usercenter.bean.ReleaseUserBeanPageBean;
 import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
 import cn.walmart.app.platform.usercenter.fragment.BirthdayBenefitsFragment;
 import cn.walmart.app.platform.usercenter.fragment.CardRechargeFragment;
@@ -144,6 +157,7 @@ import cn.walmart.app.utils.WidgetJumpHelper;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.CenteredImageSpan;
 import cn.walmart.app.widget.YJGEmptyView;
+import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.refresh.DefaultRefreshFooter;
@@ -243,6 +257,11 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     RecyclerView recommendGoodsRV;
     @BindView(R.id.ly_user_center_goods_shopping_pull_refresh)
     SmartRefreshLayout refreshLayout;
+    @BindView(R.id.cv_user_center_ad)
+    CardView cvUserCenterAd;
+    @BindView(R.id.ly_user_center_ad)
+    Banner lyUserCenterAd;
+
 
     private String czz;
     private String custType;
@@ -451,6 +470,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         getMoneySaveCardInfo();
         //需要登录后再次调用的接口
         //needLoginRequest();
+        getUserCenterAdInfo();
     }
 
     private int mCaptainSelectPos = 0;
@@ -788,6 +808,39 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     Timber.e(throwable.getMessage());
                 });
     }
+    //个人中心广告轮播图
+    private void getUserCenterAdInfo() {
+        //默认深圳北站
+        double longitude = 114.030865;
+        double latitude = 22.610815;
+        String areaCode = "440309";
+        LatLng latLng = ShareInfo.getInstance().getLatLng();
+        if (latLng != null) {
+            longitude = latLng.longitude;
+            latitude = latLng.latitude;
+        }
+        if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
+            areaCode = SysGlobal.getAreaCode();
+        }
+        String positioner = ShareInfo.getInstance().getPositioner();
+        if (positioner == null || positioner.isEmpty()) {
+            positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
+        }
+        String cityCode = ShareInfo.getInstance().getCityCode();
+
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getPageUserCenterAd("zh_CN", "26", cityCode,areaCode,longitude,latitude,positioner)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe( result -> {
+                    bindAdInfo(result.data);
+                }, throwable -> {
+                    Timber.e(throwable.getMessage());
+                });
+    }
+
 
     private void listWalletCoupon() {
         Map<String, Object> option = new HashMap<>();
@@ -1070,6 +1123,84 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         lyBanner.setAdapter(mBannerAdapter);
     }
 
+    private List<PlatformPageMultiItemAdUser> transformDataForProvider(ReleaseUserBeanPageBean releasePageBean) {
+        final List<PlatformPageMultiItemAdUser> multiItems = new ArrayList<>();
+        if (releasePageBean.getModuleList().size() != 0) {
+            //记录最后一个组件的id
+            long id = releasePageBean.getModuleList().get(releasePageBean.getModuleList().size() - 1).getId();
+            int i = 0;
+            for (ReleaseUserBeanPageBean.ModuleListBean module : releasePageBean.getModuleList()) {
+                final String widgets_type = module.getTemplateCode();
+                Log.v("accv2", "widgets_type==55" + widgets_type);
+                 if("swiper".equals(widgets_type)){
+                     multiItems.add(new PlatformPageMultiItemAdUser(CmsHomeAdapter.RICH_TEXT, module));
+                     return multiItems;
+                }
+            }
+        }
+        return multiItems;
+    }
+
+    private void bindAdInfo(ReleaseUserBeanPageBean releasePageBean){
+        cvUserCenterAd.setVisibility(View.VISIBLE);
+        if (releasePageBean == null || releasePageBean.getModuleList() == null) {
+            return;
+        }
+        List<PictureListBean>  pictureListBeans = null;
+        if(null != transformDataForProvider(releasePageBean)){
+            if(0 < transformDataForProvider(releasePageBean).size()){
+                PlatformPageMultiItemAdUser platformPageMultiItem = transformDataForProvider(releasePageBean).get(0);
+                if(null != platformPageMultiItem){
+                     if(null != platformPageMultiItem.getModuleListBean()){
+                          if(null != platformPageMultiItem.getModuleListBean().getTemplateVariable()){
+                              ReleaseUserBeanPageBean.ModuleListBean moduleListBean  = platformPageMultiItem.getModuleListBean();
+                              if(null != moduleListBean){
+                                  pictureListBeans = moduleListBean.getTemplateVariable().getList();
+                              }
+                              if(null != pictureListBeans && pictureListBeans.size() > 0){
+                                    //展示ad
+                                  cvUserCenterAd.setVisibility(View.VISIBLE);
+                              }
+                          }
+                     }
+                }
+            }
+        }
+        UserCenterNoticeAdAdapter mBannerAdapter = new UserCenterNoticeAdAdapter(mFragment, pictureListBeans, new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                PictureListBean  pictureEntity  = (PictureListBean ) v.getTag();
+                if (pictureEntity != null) {
+                    if(null != pictureEntity.getLink()){
+                        Link link = pictureEntity.getLink();
+                        if(null != link){
+                            if("1".equals(link.getType())|| "2".equals(link.getType())){
+                                //跳连接
+                                WidgetJumpHelper widgetJumpHelper = new WidgetJumpHelper((BaseFragment) getParentFragment());
+                                widgetJumpHelper.linkJump(link.getData());
+                            }else if("4".equals(link.getType())){
+                                //跳购物车
+                                Toast.makeText(_mActivity,"配置是购物车",Toast.LENGTH_SHORT).show();
+                                if (!AccountHelper.getInstance().isLogin()) {
+                                    // 登录/注册
+                                    AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
+                                }else{
+                                    /*WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item));*/
+                                }
+                            }else if("3".equals(link.getType())){
+                                //图片
+                                Toast.makeText(_mActivity,"配置是图片",Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    }
+
+                }
+            }
+        });
+        lyUserCenterAd.setIndicator(new CircleIndicator(getContext()));
+        lyUserCenterAd.setAdapter(mBannerAdapter);
+    }
     /**
      * 吊起拨打电话功能
      */

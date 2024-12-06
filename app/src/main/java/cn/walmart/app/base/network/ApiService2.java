@@ -247,6 +247,7 @@ import cn.walmart.app.platform.usercenter.bean.PartnerUserDataBean;
 import cn.walmart.app.platform.usercenter.bean.PartnersStatusBean;
 import cn.walmart.app.platform.usercenter.bean.PrizeListBean;
 import cn.walmart.app.platform.usercenter.bean.RechargeListBean;
+import cn.walmart.app.platform.usercenter.bean.ReleaseUserBeanPageBean;
 import cn.walmart.app.platform.usercenter.bean.SetPayPasswordBean;
 import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianBean;
 import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
@@ -361,6 +362,18 @@ public interface ApiService2 {
             @Query("channelCode") String channelCode,
             @Query("domainInfoId") String domainInfoId
     );
+
+    @GET("/cms-web/frontapi/common/page/get")
+    Observable<ResultCode<ReleaseUserBeanPageBean>> getPageUserCenterAd(
+            @Query("lang") String lang,
+            @Query("type") String type,
+            @Query("cityCode") String cityCode,
+            @Query("areaCode") String areaCode,
+            @Query("longitude") double longitude,
+            @Query("latitude") double latitude,
+            @Query("positioner") String positioner
+    );
+
 
     //店铺首页
     @GET("cms-web/api/cmsPage/getReleasePage")
