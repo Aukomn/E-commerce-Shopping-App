@@ -37,6 +37,7 @@ import cn.walmart.app.depositcard.bean.DepositCardCodeBean;
 import cn.walmart.app.depositcard.bean.DepositCardItemBean;
 import cn.walmart.app.detail.entity.EvaluateTag;
 import cn.walmart.app.detail.entity.GoodsDelivery;
+import cn.walmart.app.detail.entity.ReceiveCoupon;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.group.bean.ApplyRefundBean;
@@ -3110,7 +3111,7 @@ public interface ApiService2 {
     Observable<ResultCode> receiveCouponById(@Body Map<String, Object> options);
 
     @POST("/hermes-web/frontapi/common/user/coupon/receive")
-    Observable<BaseReq<Object>> receiveCouponByIdNew(@Body Map<String, Object> options);
+    Observable<BaseReq<ReceiveCoupon>> receiveCouponByIdNew(@Body Map<String, Object> options);
 
     //门店详情
     @GET("/ouser-web/frontapi/store/home/info/get")

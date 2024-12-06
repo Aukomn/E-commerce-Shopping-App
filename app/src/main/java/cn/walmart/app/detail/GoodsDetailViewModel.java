@@ -21,6 +21,7 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.detail.entity.EvaluateTag;
 import cn.walmart.app.detail.entity.GoodsDelivery;
+import cn.walmart.app.detail.entity.ReceiveCoupon;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.detail.entity.StandardUI;
@@ -56,7 +57,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public final MutableLiveData<List<String>> goodsFeature = new MutableLiveData<>();
     public final MutableLiveData<GoodsDelivery> goodsDelivery = new MutableLiveData<>();
 
-    public final MutableLiveData<Boolean> receiveCoupon = new MutableLiveData<>();
+    public final MutableLiveData<Integer> receiveCoupon = new MutableLiveData<>();
 
     public void fetchProductInfo(String productId) {
         showLoading();
@@ -150,7 +151,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 );
     }
 
-    public void getCouponById(String couponId) {
+    public void getCouponById(String couponId, int position) {
         showLoading();
         Disposable subscribe = getCouponByIdObservable(couponId)
                 .subscribe(
@@ -158,7 +159,13 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             dismissLoading();
                             if (result != null && result.isSuccess()) {
                                 showToast("优惠券领取成功");
-                                receiveCoupon.setValue(true);
+                                if (result.getData().getCanReceive() != null) {
+                                    if (result.getData().getCanReceive() == 0) {
+                                        receiveCoupon.setValue(position);
+                                    }
+                                } else {
+                                    receiveCoupon.setValue(position);
+                                }
                             } else {
                                 showToast("领取优惠券失败");
                             }
@@ -328,7 +335,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 });
     }
 
-    public Observable<BaseReq<Object>> getCouponByIdObservable(String couponId) {
+    public Observable<BaseReq<ReceiveCoupon>> getCouponByIdObservable(String couponId) {
         Map<String, Object> options = new HashMap<>();
         options.put("id", couponId);
         options.put("activityPlatform", 1);

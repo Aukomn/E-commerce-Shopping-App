@@ -26,7 +26,6 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.coupon.fragment.MyCouponDetail2Fragment;
 import cn.walmart.app.databinding.LayoutCouponBottomSheetBinding;
 import cn.walmart.app.databinding.LayoutGoodsCouponItemBinding;
@@ -43,11 +42,9 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
     private LayoutCouponBottomSheetBinding binding;
     private final GoodsDetailViewModel viewModel;
     private BaseQuickAdapter<CouponTag, BaseViewHolder> adapter;
-    private final HyperBaseFragment fragment;
 
-    public CouponBottomSheet(GoodsDetailViewModel viewModel, HyperBaseFragment fragment) {
+    public CouponBottomSheet(GoodsDetailViewModel viewModel) {
         this.viewModel = viewModel;
-        this.fragment = fragment;
     }
 
     @Nullable
@@ -74,8 +71,11 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
         );
 
         viewModel.receiveCoupon.observe(this, it -> {
-            if (it && viewModel.productVO.getValue() != null) {
-                viewModel.getCouponList(viewModel.productVO.getValue().id);
+            if (it != null) {
+                CouponTag couponTag = Objects.requireNonNull(viewModel.couponTag.getValue()).get(0).getCouponTagList().get(it);
+                couponTag.setCouponStatus(2);
+                viewModel.couponTag.setValue(viewModel.couponTag.getValue());
+                adapter.notifyItemChanged(it);
             }
         });
 
@@ -183,7 +183,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                     if (v.getId() == R.id.tv_coupon_button) {
                         CouponTag couponTag = respCouponTag.getCouponTagList().get(i);
                         if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 1) {
-                            viewModel.getCouponById(String.valueOf(couponTag.getId()));
+                            viewModel.getCouponById(String.valueOf(couponTag.getId()), i);
                         }
                         if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 2) {
                             if (getParentFragment() != null) {

@@ -68,7 +68,7 @@ public class ModuleProduct {
             bottomSheet.show(fragment.getChildFragmentManager(), "bottom_sheet");
         });
         binding.tvGoodsLook.setOnClickListener(v -> {
-            CouponBottomSheet bottomSheet = new CouponBottomSheet(viewModel, fragment);
+            CouponBottomSheet bottomSheet = new CouponBottomSheet(viewModel);
             bottomSheet.show(fragment.getChildFragmentManager(), "coupon_sheet");
         });
     }
