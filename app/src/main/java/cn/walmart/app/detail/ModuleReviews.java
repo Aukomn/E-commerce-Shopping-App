@@ -63,12 +63,12 @@ public class ModuleReviews {
 
     private void initListener() {
         binding.tvReviewsAllTips.setOnClickListener(v -> {
-            if (viewModel.reviewsList.getValue() != null && viewModel.reviewsList.getValue().isSuccess() && !viewModel.reviewsList.getValue().getData().isEmpty()) {
+            if (viewModel.productVO.getValue() != null) {
                 if (viewModel.evaluateList.getValue() == null || viewModel.evaluateList.getValue().isEmpty()) {
                     viewModel.evaluateList.setValue(new ArrayList<>());
                 }
                 Intent intent = new Intent(fragment.getContext(), ReviewsActivity.class);
-                intent.putExtra("reviews", viewModel.reviewsList.getValue().getData());
+                intent.putExtra("goodsId", viewModel.productVO.getValue().id.toString());
                 intent.putExtra("tags", viewModel.evaluateList.getValue());
                 fragment.startActivity(intent);
             }
