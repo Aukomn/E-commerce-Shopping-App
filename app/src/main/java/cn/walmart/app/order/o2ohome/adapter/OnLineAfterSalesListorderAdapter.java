@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -31,12 +32,14 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             TextView tv_money = baseViewHolder.getView(R.id.tv_money);
             TextView tv_state = baseViewHolder.getView(R.id.tv_state);
             TextView tv_number = baseViewHolder.getView(R.id.tv_number);
-
+            ConstraintLayout ctl_apply=baseViewHolder.getView(R.id.ctl_apply);
             TextView tv_pick_time = baseViewHolder.getView(R.id.tv_pick_time);
             TextView tv_hint = baseViewHolder.getView(R.id.tv_hint);
-            if(dataDTO.getType()==3&&TextUtils.isEmpty(dataDTO.getArriveStoreStartTime())&&dataDTO.getGoodsReturnType().equals("1")){
+            Log.v("--->tv_pick_time","getType="+dataDTO.getType()+",getArriveStoreStartTime="+dataDTO.getArriveStoreStartTime()+",getGoodsReturnType="+dataDTO.getGoodsReturnType());
+            if(dataDTO.getType()==3&&!TextUtils.isEmpty(dataDTO.getArriveStoreStartTime())&&dataDTO.getGoodsReturnType().equals("1")){
                 tv_pick_time.setVisibility(View.VISIBLE);
                 tv_hint.setVisibility(View.VISIBLE);
+                tv_pick_time.setText(dataDTO.getArriveStoreStartTime()+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]);
             }else {
                 tv_pick_time.setVisibility(View.GONE);
                 tv_hint.setVisibility(View.GONE);
@@ -56,7 +59,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 pic_ry.setVisibility(View.GONE);
             }
             if(!TextUtils.isEmpty(dataDTO.getApplyTime())){
-                tv_applyTime.setText(dataDTO.getApplyTime());
+                tv_applyTime.setText("申请时间:"+dataDTO.getApplyTime());
             }
             if(!TextUtils.isEmpty(dataDTO.getTypeStr())){
                 TextView tv_type = baseViewHolder.getView(R.id.tv_type);
@@ -74,17 +77,18 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                         tv_state.setTextColor(baseViewHolder.itemView.getContext().getColor(R.color.color_111314));
                     }
                 }
-
             }
-
             if(dataDTO.getReturnStatus()==4000){
                 tv_apply.setText("取消申请");
                 tv_apply.setVisibility(View.VISIBLE);
+                ctl_apply.setVisibility(View.VISIBLE);
             }else  if(dataDTO.getReturnStatus()==4020||dataDTO.getReturnStatus()==4041||dataDTO.getReturnStatus()==9000){
                 tv_apply.setText("重新申请");
-                tv_apply.setVisibility(View.GONE);
+                tv_apply.setVisibility(View.VISIBLE);
+                ctl_apply.setVisibility(View.VISIBLE);
             }else {
                 tv_apply.setVisibility(View.GONE);
+                ctl_apply.setVisibility(View.GONE);
             }
             baseViewHolder.addOnClickListener(R.id.cl_itemOnclick);
             baseViewHolder.addOnClickListener(R.id.tv_apply);

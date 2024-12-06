@@ -5,6 +5,7 @@ import android.content.ClipData;
 import android.content.Context;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.Html;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -14,6 +15,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
+import androidx.core.text.HtmlCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -23,6 +25,7 @@ import com.blankj.utilcode.util.GsonUtils;
 import com.blankj.utilcode.util.ToastUtils;
 import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
+import com.sobot.chat.utils.HtmlTools;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.json.JSONObject;
@@ -52,6 +55,7 @@ import cn.walmart.app.order.o2ohome.adapter.AfterSaleDetailsAdapter;
 import cn.walmart.app.order.o2ohome.adapter.AfterSaleDetailsPicAdapter;
 import cn.walmart.app.order.o2ohome.dialog.DeliveryTimeListDialog;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.utils.BigDecimalUtils;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -174,6 +178,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 Log.v("--->sb_sure", "checkTimeItem1" + new Gson().toJson(data));
             }
         });
+
         tv_arrivestorestarttime.setVisibility(View.VISIBLE);
         tv_arrivestorestarttime.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -203,9 +208,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
             public void onClick(View view) {
 
                 if (!TextUtils.isEmpty(returnStatus)) {
-//                    if(returnStatus.equals("4020")||returnStatus.equals("4041")||returnStatus.equals("9000")){
-//                        startWithPop(ApplySaleListsFragment.newInstance(orderCode));
-//                    }
+                    if(returnStatus.equals("4020")||returnStatus.equals("4041")||returnStatus.equals("9000")){
+                        startWithPop(PlatformOrderDetailFragment.newInstance(orderCode, false));
+                    }
                     if (returnStatus.equals("4000")) {
                         getMyorderdetailreturncancel();
                     }
@@ -245,15 +250,15 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String results = responseBody.string();
-                            FileWriteUtils.writeTxtToFile(results);
+
                             Log.v("--->getMyorderdetail", "onNext:" + results);
                             OrderdetailreturnBean orderdetailreturnBean = new Gson().fromJson(results, OrderdetailreturnBean.class);
                             if (orderdetailreturnBean.getCode().equals("0")) {
                                 orderdetailreturnBeandto=orderdetailreturnBean.getData();
-                                actualReturnExtField1=orderdetailreturnBeandto.getActualReturnExtField1().toString();
+//                                actualReturnExtField1=orderdetailreturnBeandto.getActualReturnExtField1().toString();
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4020") || orderdetailreturnBean.getData().getReturnStatus().equals("4041") || orderdetailreturnBean.getData().getReturnStatus().equals("9000")) {
                                     tv_apply.setText("重新申请");
-                                    tv_apply.setVisibility(View.GONE);
+                                    tv_apply.setVisibility(View.VISIBLE);
                                 } else if (orderdetailreturnBean.getData().getReturnStatus().equals("4000")) {
                                     tv_apply.setText("取消申请");
                                     tv_apply.setVisibility(View.VISIBLE);
@@ -267,7 +272,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 }
                                 afterSaleDetailsAdapter.notifyDataSetChanged();
                                 tv_ordercreatetime.setText(orderdetailreturnBean.getData().getOrderCreateTime());
-                                tv_ordercode.setText(orderdetailreturnBean.getData().getOrderCode() + "     复制");
+
+                           //     String text =orderdetailreturnBean.getData().getOrderCode()+ "<font color='#0787F3'  >" + "     复制" + "</font>";
+                                tv_ordercode.setText(Html.fromHtml(orderdetailreturnBean.getData().getOrderCode()+ "<font color='#0787F3'>" + "     复制" + "</font>"));
                                 tv_ordercode.setOnLongClickListener(new View.OnLongClickListener() {
                                     @Override
                                     public boolean onLongClick(View view) {
@@ -275,13 +282,15 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                         return false;
                                     }
                                 });
-                                tv_returncode.setText(orderdetailreturnBean.getData().getReturnCode() + "     复制");
+
+                                tv_returncode.setText(Html.fromHtml(orderdetailreturnBean.getData().getReturnCode()+ "<font color='#0787F3'>" + "     复制" + "</font>"));
                                 tv_returncode.setOnLongClickListener(new View.OnLongClickListener() {
                                     @Override
                                     public boolean onLongClick(View view) {
                                         copy(orderdetailreturnBean.getData().getReturnCode());
                                         return false;
                                     }
+
                                 });
                                 if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getConsigneeAddress())) {
                                     tv_storeid.setText(orderdetailreturnBean.getData().getConsigneeAddress());
