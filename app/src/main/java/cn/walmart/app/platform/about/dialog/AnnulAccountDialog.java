@@ -80,7 +80,7 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
     Context context;
 
     public AnnulAccountDialog(Context context, String moblie) {
-         super(context);
+        super(context);
         this.context = context;
         this.moblie = moblie;
     }
@@ -91,7 +91,9 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
         Window window = getWindow();
         if (window != null) {
             // 设置背景为透明
-            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));onConfigure(window);}
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            onConfigure(window);
+        }
         setContentView(R.layout.dialog_annul_login);
 
         tv_code_error = findViewById(R.id.tv_code_error);
@@ -103,7 +105,7 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
         countDownTimerButton = findViewById(R.id.count_down_text);
         ed_annul = findViewById(R.id.ed_annul);
         bt_annul = findViewById(R.id.bt_annul);
-       findViewById(R.id.iv_close).setOnClickListener(view12 -> {
+        findViewById(R.id.iv_close).setOnClickListener(view12 -> {
             AnnulAccountDialog.this.dismiss();
         });
         countDownTimerButton.setOnClickListener(this);
@@ -146,9 +148,6 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
         params.width = (int) (ScreenUtil.getDisplayWidth() * 0.8);
         params.height = WindowManager.LayoutParams.WRAP_CONTENT;
     }
-
-
-
 
 
     @Override
@@ -218,22 +217,27 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
                 .observeOn(AndroidSchedulers.mainThread())
                 .flatMap(registerResponse -> {
                     if (registerResponse.getCode().equals("0")) {
-                        return RetrofitClient.getInstance().getNewApiService().logOffAdd().subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS)     .observeOn(AndroidSchedulers.mainThread());
+                        tv_code_error.setVisibility(View.GONE);
+                        return RetrofitClient.getInstance().getNewApiService().logOffAdd().subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread());
                     } else {
+                        if ("010019".equals(registerResponse.getCode())) {
+//                        ed_annul.setError("验证码错误");
+                            tv_code_error.setVisibility(View.VISIBLE);
+                        } else {
+                            tv_code_error.setVisibility(View.GONE);
+                            ToastUtil.alertDefault(context, !TextUtils.isEmpty(registerResponse.getMessage()) ? registerResponse.getMessage() : "注销失败");
+                        }
                         DialogUtil.dismissYJGLoadingDialog();
-                        ToastUtil.alertDefault(context, !TextUtils.isEmpty(registerResponse.getMessage())?registerResponse.getMessage():"注销失败")    ;
                         return Observable.empty();
                     }
                 }).flatMap(logOffAddResponse -> {
                     if (logOffAddResponse.getCode().equals("0")) {
-                        return RetrofitClient.getInstance().getNewApiService().logOffUpdate("默认注销原因").subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS)     .observeOn(AndroidSchedulers.mainThread());
+                        return RetrofitClient.getInstance().getNewApiService().logOffUpdate("默认注销原因").subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread());
                     } else {
-                        if ("010019".equals(logOffAddResponse.getCode())){
-                            ed_annul.setError("验证码错误");
-                        }
+
                         // 返回一个空的 Observable 表示错误
                         DialogUtil.dismissYJGLoadingDialog();
-                        ToastUtil.alertDefault(context, !TextUtils.isEmpty(logOffAddResponse.getMessage())?logOffAddResponse.getMessage():"注销失败")    ;
+                        ToastUtil.alertDefault(context, !TextUtils.isEmpty(logOffAddResponse.getMessage()) ? logOffAddResponse.getMessage() : "注销失败");
 
                         return Observable.empty();
                     }
@@ -264,7 +268,8 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
                 }, throwable -> {
                     DialogUtil.dismissYJGLoadingDialog();
                     Timber.e(throwable, throwable.getMessage());
-                    ToastUtil.alertDefault(context, !TextUtils.isEmpty(throwable.getMessage())?throwable.getMessage():"注销失败")    ;
+                    tv_code_error.setVisibility(View.GONE);
+                    ToastUtil.alertDefault(context, !TextUtils.isEmpty(throwable.getMessage()) ? throwable.getMessage() : "注销失败");
 
 //                    ToastUtil.alert(context, throwable.getMessage());
                 });
