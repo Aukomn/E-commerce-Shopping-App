@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -26,9 +27,11 @@ import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.widget.tabBar.TabLayout;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class CategoryFragment extends BaseFragment {
@@ -333,10 +336,21 @@ public class CategoryFragment extends BaseFragment {
                         .build()
         );
         productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
-        binding.rvProduct.setAdapter(productAdapter);
+//        binding.rvProduct.setAdapter(productAdapter);
+        productAdapter.bindToRecyclerView(binding.rvProduct);
 
         productAdapter.setOnAddShoppingListener((item, position)
-                -> mViewModel.addCart(CategoryFragment.this, String.valueOf(item.mpId), 1));
+                -> {
+            ViewGroup rootView = (ViewGroup) getParentFragment().getView().getRootView();
+            TabLayout tabLayout = rootView.findViewById(R.id.ly_main_tabs);
+            View cartIcon = tabLayout.getIconView(3);
+
+            AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, cartIcon);
+            addToCartAnimator.startAnimation(
+                    Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),
+                    R.mipmap.ic_add);
+            mViewModel.addCart(CategoryFragment.this, String.valueOf(item.mpId), 1);
+        });
 
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
             // 进入商品详情
