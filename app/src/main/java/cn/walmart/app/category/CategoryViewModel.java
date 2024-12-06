@@ -2,7 +2,6 @@ package cn.walmart.app.category;
 
 import android.annotation.SuppressLint;
 import android.util.ArrayMap;
-import android.util.Log;
 
 import androidx.lifecycle.MutableLiveData;
 
@@ -207,8 +206,6 @@ public class CategoryViewModel extends BaseViewModel {
     }
 
     public void addCart(BaseFragment context, String goodsId, int num) {
-        showLoading(context.requireContext());
-
         AddCartReq params = AddCartReq.getParams();
         params.detail = new AddCartReq.GoodsReq(0, num, goodsId);
         Disposable subscribe = RetrofitClient.getInstance()
@@ -217,34 +214,9 @@ public class CategoryViewModel extends BaseViewModel {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    ToastUtil.alertCenter(context.requireContext(), "已添加到购物车");
                     addCartSuccess.setValue(result.isSuccess());
-                    hideLoading();
                 }, throwable -> {
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     addCartSuccess.setValue(false);
-                    hideLoading();
                 });
     }
-//
-//    public void getCartCount(BaseFragment context) {
-//        Map<String, Object> params = new ArrayMap<>();
-//        params.put("activityPlatform", 2);
-//        params.put("businessType", 1);
-////        params.put("positioner", ShareInfo.getInstance().getPositioner());
-//        params.put("positioner", "2410170000000004-1-0");
-//        RetrofitClient.getInstance()
-//                .getNewApiService()
-//                .getCartCount2(params)
-//                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-//                .subscribeOn(Schedulers.io())
-//                .observeOn(AndroidSchedulers.mainThread())
-//                .subscribe(result -> {
-//                    if (result.isSuccess()) {
-//                        cartCount.setValue(result.getData());
-//                    }
-//                }, throwable -> {
-//                    Log.e("goods", "getCartCount--" + throwable.getMessage());
-//                });
-//    }
 }

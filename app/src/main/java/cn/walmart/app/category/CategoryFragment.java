@@ -22,7 +22,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
@@ -30,14 +29,9 @@ import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
-import cn.walmart.app.platform.goods.bean.AddCartReq;
-import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.platform.search.fragment.SearchAllFragment;
-import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.JsonHelper;
-import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.tabBar.TabLayout;
@@ -347,7 +341,7 @@ public class CategoryFragment extends BaseFragment {
                     Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),
                     R.mipmap.ic_add);
 
-            mViewModel.addCart(CategoryFragment.this,String.valueOf( item.mpId), 1);
+            mViewModel.addCart(CategoryFragment.this, String.valueOf(item.mpId), 1);
         });
 
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
@@ -650,16 +644,7 @@ public class CategoryFragment extends BaseFragment {
                         break;
                     }
                 }
-//                List<CategoryProductEntity> itemList2 = viewModel.recommendedData.getValue();
-//                for (int i = 0, len = itemList2.size(); i < len; i++) {
-//                    CategoryProductEntity entity = itemList2.get(i);
-//                    if (entity.mpId.compareTo(addItemId) == 0) {
-//                        entity.quantityInCart++;
-//                        mAdapter.notifyItemChanged(itemList.size() +  i);
-//                        break;
-//                    }
-//                }
-//                mViewModel.getCartCount(CategoryFragment.this);
+
                 EventBus.getDefault().post(new CartNumberEvent());
             } else {
                 showToast("操作失败，请再次尝试");
