@@ -228,6 +228,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
         this.mhelper = helper;
         curTabPos = 0;
+        mPageNum = 1;
+        canLoadMore = false;
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
         pageBgColor = item.getModuleListBean().getPageBgColor();
         pageBgColor = "#F3F5F6";
@@ -746,39 +748,26 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
                         if(item.getPricedData().getCouponTagList() != null && !item.getPricedData().getCouponTagList().isEmpty()){
                             PriceNewBean.Data.CouponTag couponTAGItem = item.getPricedData().getCouponTagList().get(0);
-                            TextView couponInfo = helper.getView(R.id.tv_discout_info);
-                            TextView couponPreTag = helper.getView(R.id.tv_coupone_pre_tag);
                             if(couponTAGItem.getType()== 3500 || couponTAGItem.getType()== 4600){//  4600和3500是优惠券
                                 if(couponTAGItem.getIsInterestCard() == 1){  //  省钱卡优惠券
-                                    couponPreTag.setBackgroundResource(R.mipmap.coupon_money_save_card);
-                                    couponPreTag.setText("");
-                                    couponInfo.setBackground(mContext.getResources().getDrawable(R.drawable.bg_interest_couppon_text));
-                                    couponInfo.setTextColor(Color.parseColor("#ff0a3c66"));
-                                }else {
-                                    couponPreTag.setBackground(mContext.getResources().getDrawable(R.drawable.bg_coupon_pre_tag));
-                                    couponInfo.setBackground(mContext.getResources().getDrawable(R.drawable.bg_goods_discout_info));
-                                    couponInfo.setTextColor(Color.parseColor("#ffed220b"));
+                                    helper.setGone(R.id.ll_coupon_save,true);
+                                    helper.setGone(R.id.ll_coupon_common,false);
+                                    helper.setText(R.id.tv_coupon_save_discout_info,couponTAGItem.getTagDesc());
+                                }else {  //  普通优惠券
+                                    helper.setGone(R.id.ll_coupon_common,true);
+                                    helper.setGone(R.id.ll_coupon_save,false);
+                                    helper.setText(R.id.tv_coupon_common_discout_info,couponTAGItem.getTagDesc());
                                 }
-                                couponPreTag.setVisibility(View.VISIBLE);
                             } else {  // 其余促销券
-                                couponPreTag.setVisibility(View.GONE);
+                                helper.setGone(R.id.ll_coupon_common,true);
+                                helper.setGone(R.id.ll_coupon_save,false);
+                                helper.setGone(R.id.tv_coupon_common_pre_tag,false);
+                                helper.setText(R.id.tv_coupon_common_discout_info,couponTAGItem.getTagDesc());
                             }
-                            couponInfo.setText(couponTAGItem.getTagDesc());
-                            couponInfo.setVisibility(!StringUtil.isEmpty(couponTAGItem.getTagName())?View.VISIBLE:View.GONE);
                         }else {
-                            helper.setGone(R.id.tv_discout_info,false);
-                            helper.setGone(R.id.tv_coupone_pre_tag,false);
+                            helper.setGone(R.id.ll_coupon_save,false);
+                            helper.setGone(R.id.ll_coupon_common,false);
                         }
-
-//                        if(item.getPricedData().getOptionTagList() != null && item.getPricedData().getOptionTagList().getItems() !=null
-//                            && !item.getPricedData().getOptionTagList().getItems().isEmpty()){
-//                            PriceNewBean.Data.CouponTAGInfo.CouponTAGItem couponTAGItem = item.getPricedData().getOptionTagList().getItems().get(0);
-//                            TextView couponInfo = helper.getView(R.id.tv_discout_info);
-//                            couponInfo.setText(couponTAGItem.getTagName());
-//                            couponInfo.setVisibility(View.VISIBLE);
-//                        }else {
-//                            helper.setGone(R.id.tv_discout_info, false);
-//                        }
 
                         // scipt 角标图片
                         List<GoodModuleDataBean.ListObj.ScriptBean> scriptBeans = item.getScripts();
@@ -950,6 +939,19 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 //                );
 
             }
+            recommendGoodsRV.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                @Override
+                public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
+                    super.onScrollStateChanged(recyclerView, newState);
+                    if (newState == RecyclerView.SCROLL_STATE_DRAGGING) {
+                        // 当列表正在滚动（用户正在拖动）时，暂停图片加载
+                        Glide.with(mContext).pauseRequests();
+                    } else if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                        // 当列表停止滚动时，恢复图片加载
+                        Glide.with(mContext).resumeRequests();
+                    }
+                }
+            });
             recommendGoodsRV.setAdapter(mGoodsAdapter);
         }
     }
