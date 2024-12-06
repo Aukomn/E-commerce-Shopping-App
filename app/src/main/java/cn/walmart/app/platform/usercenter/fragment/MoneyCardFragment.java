@@ -164,9 +164,10 @@ public class MoneyCardFragment extends BaseFragment {
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         mFragment = this;
-        ImmersionBar.with(this)
+        ImmersionBar.with(requireActivity())
                 .statusBarColor(R.color.transparent)
                 .statusBarDarkFont(false)
+                .titleBar(llTitle)
                 .init();
         if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
@@ -176,13 +177,14 @@ public class MoneyCardFragment extends BaseFragment {
             @Override
             public void onScrollChange(View v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
                 if (llBottom == null) return;
-                if (scrollY > 400) {
+                if (scrollY > 600) {
                     if (status != 1) {
                         llBottom.setVisibility(View.VISIBLE);
                     }
                     ImmersionBar.with(requireActivity())
                             .statusBarColor(R.color.white)
                             .statusBarDarkFont(true)
+                            .titleBar(llTitle)
                             .init();
                     llTitle.setBackgroundColor(Color.parseColor("#ffffff"));
                     tvTitle.setTextColor(Color.parseColor("#111314"));
@@ -192,6 +194,7 @@ public class MoneyCardFragment extends BaseFragment {
                     ImmersionBar.with(requireActivity())
                             .statusBarColor(R.color.transparent)
                             .statusBarDarkFont(false)
+                            .titleBar(llTitle)
                             .init();
                     llTitle.setBackgroundResource(R.color.transparent);
                     tvTitle.setTextColor(Color.parseColor("#ffffff"));
