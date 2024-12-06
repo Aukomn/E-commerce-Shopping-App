@@ -640,13 +640,11 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         evaluateItemsDTO.chooseTags = nameList;
                         evaluateItemsDTOS.add(evaluateItemsDTO);
                     }else {
-
                         for (CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO dto : evaluateItemsDTOS){
                             if (ids.equals(dto.evaluateTagId)){
                                 dto.chooseTags.add(evaluateTagNamesDTOS.get(ii).evaluateTagNames);
                             }
                         }
-
                     }
                 }
                 ids = evaluateTagNamesDTOS.get(ii).evaluateTagId;
