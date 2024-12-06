@@ -227,7 +227,6 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
 
 //
         if(!TextUtils.isEmpty(extField1)&&extField1.equals("3")){//全程配
-            ll_kuaidiGS.setVisibility(View.VISIBLE);
             baseRVAdapter=new BaseRVAdapter(getActivity(),logisticsStatusLogsDTOS) {
                 @Override
                 public int getLayoutId(int viewType) {
@@ -428,6 +427,12 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
 
                         logisticsStatusLogsDTOS.clear();
                         logisticsStatusLogsDTOS.addAll(result.data.logisticsStatusLogs);
+                        if(logisticsStatusLogsDTOS.size()>0){
+                            ll_kuaidiGS.setVisibility(View.VISIBLE);
+                        }else {
+                            ll_kuaidiGS.setVisibility(View.GONE);
+
+                        }
                         baseRVAdapter.notifyDataSetChanged();
                     } else {
                         ToastUtil.alert(getContext(), result.message);

@@ -65,7 +65,6 @@
                 android:id="@+id/ns_info"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
                 android:fillViewport="true"
                 android:overScrollMode="never"
                 android:scrollbars="none">
@@ -198,21 +197,23 @@
 
                     </LinearLayout>
 
-
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="57dp"/>
                 </LinearLayout>
 
             </cn.walmart.app.activities.view.JudgeNestedScrollView>
-
             <RelativeLayout
                 android:id="@+id/rl_buttomView"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true">
+                android:layout_height="wrap_content">
+
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_above="@+id/all_state_button"
-                    android:background="@color/color_F3F5F6"/>
+                    android:background="@color/color_F3F5F6" />
+
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardview_more"
                     android:layout_width="wrap_content"

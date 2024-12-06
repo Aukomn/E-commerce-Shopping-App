@@ -32,24 +32,41 @@
         android:scaleType="center"
         tools:text=" " />
 
-    <TextView
-        android:id="@+id/tv_channel_name"
+    <LinearLayout
+        android:id="@+id/ll_zhifun"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_toRightOf="@id/iv_logo"
         android:layout_centerVertical="true"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:text="标题"
-        android:textColor="@color/color_333333"
-        android:textSize="@dimen/sp_13" />
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/tv_channel_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="标题"
+            android:textColor="@color/color_333333"
+            android:textSize="14dp" />
+        <TextView
+            android:id="@+id/tv_isggouwuka"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:visibility="gone"
+            android:maxLines="1"
+            android:text="无购物卡，可前往沃尔玛卡包小程序绑定"
+            android:textColor="@color/color_333333"
+            android:textSize="12dp" />
+    </LinearLayout>
+
 
     <ImageView
         android:id="@+id/iv_logo_2"
         android:layout_width="@dimen/dp_20"
         android:layout_height="@dimen/dp_20"
         android:layout_centerVertical="true"
-        android:layout_toRightOf="@id/tv_channel_name"
+        android:layout_toRightOf="@id/ll_zhifun"
         android:layout_marginLeft="@dimen/dp_12"
         android:visibility="gone"
         android:scaleType="fitCenter"

@@ -124,8 +124,17 @@ public class PaymentChannelVO {
 
     private String msgDesc;
     private String msgUrl;
-    private int wftGiftCardStatus;
+    private int wftGiftCardStatus=-1;
     private double wftGiftCardBalanceTotal;
+    private String msg;
+
+    public String getMsg() {
+        return msg;
+    }
+
+    public void setMsg(String msg) {
+        this.msg = msg;
+    }
 
     public String getMsgDesc() {
         return msgDesc;

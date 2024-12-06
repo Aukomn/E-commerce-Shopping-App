@@ -834,6 +834,7 @@ public class OrderListFragment extends BaseFragment {
         if (viewModel == null) {
             return;
         }
+        Log.d("===params==","=="+params.toString());
         viewModel.getOrderList(OrderListFragment.this, params, loading);
 
     }
@@ -1296,7 +1297,7 @@ public class OrderListFragment extends BaseFragment {
                 });
     }
 
-    private boolean isCheckedAdd;
+    private boolean isCheckedAdd=true;
     @SuppressLint("CheckResult")
     private void showCancelDialog(String orderNo, List<CancelOrderReason> list) {
         orderCode=orderNo;
