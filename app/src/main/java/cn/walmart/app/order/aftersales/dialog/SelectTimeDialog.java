@@ -7,8 +7,10 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -17,29 +19,36 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import java.util.List;
 
 import cn.walmart.app.R;
-
 public class SelectTimeDialog extends Dialog {
-    RecyclerView rv_catalogue;
+   TextView tv;
     RecyclerView rv_catalogue_content;
     Context context;
+    AppCompatButton sb_sure;
     SelectTimeAdapter selectTimeAdapter;
+    SelectTime selectTime;
+    int postion=0;
+    public void  selectTime( SelectTime selectTime){
+        this.selectTime=selectTime;
+    }
     public SelectTimeDialog(@NonNull Context context) {
-        super(context);
+        super(context,R.style.AlertDialogStyle);
         this.context = context;
     }
     List<SelectTimeBean.DataDTO.ArriveStoreTimeListDTO> arriveStoreTimeListDTOS;
-  public void  setList(List<SelectTimeBean.DataDTO.ArriveStoreTimeListDTO> arriveStoreTimeListDTOS){
+    public String time;
+  public void  setList(List<SelectTimeBean.DataDTO.ArriveStoreTimeListDTO> arriveStoreTimeListDTOS,String time){
         this.arriveStoreTimeListDTOS=arriveStoreTimeListDTOS;
+        this.time=time;
   }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.dialog_selecttime);
-        rv_catalogue = findViewById(R.id.rv_catalogue);
+        tv = findViewById(R.id.tv);
+        sb_sure = findViewById(R.id.sb_sure);
         rv_catalogue_content = findViewById(R.id.rv_catalogue_content);
-        rv_catalogue.setLayoutManager(new LinearLayoutManager(context));
         rv_catalogue_content.setLayoutManager(new LinearLayoutManager(context));
-        selectTimeAdapter=new SelectTimeAdapter(R.layout.item_selecttime);
+        selectTimeAdapter=new SelectTimeAdapter();
         rv_catalogue_content.setAdapter(selectTimeAdapter);
         selectTimeAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
@@ -47,23 +56,37 @@ public class SelectTimeDialog extends Dialog {
                 for(int index=0;index<arriveStoreTimeListDTOS.size();index++){
                     arriveStoreTimeListDTOS.get(index).setCanChoice(false);
                 }
-                arriveStoreTimeListDTOS.get(i).setCanChoice(false);
+                postion=i;
+                arriveStoreTimeListDTOS.get(i).setCanChoice(true);
                 selectTimeAdapter.notifyDataSetChanged();
             }
         });
-
+        sb_sure.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                SelectTimeBean.DataDTO.ArriveStoreTimeListDTO dto=  arriveStoreTimeListDTOS.get(postion);
+                selectTime.selectime(dto.getTimeList());
+                dismiss();
+            }
+        });
     }
-
-
     @Override
     public void show() {
         super.show();
-        selectTimeAdapter.setNewData(arriveStoreTimeListDTOS);
+        try {
+            tv.setText(time);
+            selectTimeAdapter.setNewData(arriveStoreTimeListDTOS);
+        }catch (Exception e){
+            e.printStackTrace();
+        }
         Window window = getWindow();
         WindowManager.LayoutParams attributes = window.getAttributes();
         attributes.height = WindowManager.LayoutParams.WRAP_CONTENT;
         attributes.width = WindowManager.LayoutParams.MATCH_PARENT;
         attributes.gravity= Gravity.BOTTOM;
         window.setAttributes(attributes);
+    }
+    public interface  SelectTime{
+      public void selectime( List<String> s);
     }
 }

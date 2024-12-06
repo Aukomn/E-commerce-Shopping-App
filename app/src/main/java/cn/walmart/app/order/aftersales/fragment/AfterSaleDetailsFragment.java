@@ -37,11 +37,14 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.FileWriteUtils;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.order.aftersales.bean.ArriveStoreTimeupdateBean;
 import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
+import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
 import cn.walmart.app.order.aftersales.bean.OrderdetailreturnBean;
 import cn.walmart.app.order.aftersales.bean.StoreInfoBean;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeBean;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeDialog;
+import cn.walmart.app.order.aftersales.dialog.SelectTimeResultDialog;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.o2ohome.adapter.AfterSaleDetailsAdapter;
 import cn.walmart.app.order.o2ohome.adapter.AfterSaleDetailsPicAdapter;
@@ -84,13 +87,17 @@ public class AfterSaleDetailsFragment extends BaseFragment {
     TextView tv_type;
     TextView tv_returnremark;
     TextView tv_detailAddress;
-    TextView  tv_goodsreturntype;
+    TextView tv_goodsreturntype;
     AfterSaleDetailsPicAdapter afterSaleDetailsPicAdapter;
-      String returnStatus;
-      String orderCode;
-      TextView tv_name_phone,tv_consigneeAddress,tv_arrivestorestarttime;
-      TextView tv_total_money;
+    String returnStatus;
+    String orderCode;
+    TextView tv_name_phone, tv_consigneeAddress, tv_arrivestorestarttime;
+    TextView tv_total_money;
     SelectTimeDialog selectTimeDialog;
+    Map<String, Object> options;
+    SelectTimeResultDialog selectTimeResultDialog;
+    String selectTimeResult="";
+
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_aftersaledetails;
@@ -117,6 +124,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
     }
 
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+        selectTimeResultDialog = new SelectTimeResultDialog(requireActivity());
+        options = new HashMap<>();
+        options.put("id", getArguments().getString(EXTRA_CODE));
         returnProductList = new ArrayList<>();
         recyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
         afterSaleDetailsAdapter = new AfterSaleDetailsAdapter();
@@ -133,29 +143,29 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         tv_returnremark = foot_aftersaledetails.findViewById(R.id.tv_returnremark);
         tv_detailAddress = foot_aftersaledetails.findViewById(R.id.tv_detailAddress);
         pic_ry = foot_aftersaledetails.findViewById(R.id.pic_ry);
-        tv_returnreason=foot_aftersaledetails.findViewById(R.id.tv_returnReason);
+        tv_returnreason = foot_aftersaledetails.findViewById(R.id.tv_returnReason);
         pic_ry.setLayoutManager(new GridLayoutManager(requireActivity(), 4));
-        afterSaleDetailsPicAdapter=new AfterSaleDetailsPicAdapter();
+        afterSaleDetailsPicAdapter = new AfterSaleDetailsPicAdapter();
         pic_ry.setAdapter(afterSaleDetailsPicAdapter);
         afterSaleDetailsAdapter.addFooterView(foot_aftersaledetails);
         afterSaleDetailsAdapter.addHeaderView(head_aftersaledetails);
-        tv_name_phone=head_aftersaledetails.findViewById(R.id.tv_name_phone);
-        tv_consigneeAddress=head_aftersaledetails.findViewById(R.id.tv_consigneeAddress);
-        tv_goodsreturntype=head_aftersaledetails.findViewById(R.id.tv_goodsreturntype);
-        tv_arrivestorestarttime=head_aftersaledetails.findViewById(R.id.tv_arrivestorestarttime);
-        tv_total_money=head_aftersaledetails.findViewById(R.id.tv_total_money);
+        tv_name_phone = head_aftersaledetails.findViewById(R.id.tv_name_phone);
+        tv_consigneeAddress = head_aftersaledetails.findViewById(R.id.tv_consigneeAddress);
+        tv_goodsreturntype = head_aftersaledetails.findViewById(R.id.tv_goodsreturntype);
+        tv_arrivestorestarttime = head_aftersaledetails.findViewById(R.id.tv_arrivestorestarttime);
+        tv_total_money = head_aftersaledetails.findViewById(R.id.tv_total_money);
         iv_goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 pop();
             }
         });
-        selectTimeDialog=new SelectTimeDialog(requireActivity());
-        DeliveryTimeListDialog deliveryTimeListDialog=new DeliveryTimeListDialog(requireActivity(),this);
+        selectTimeDialog = new SelectTimeDialog(requireActivity());
+        DeliveryTimeListDialog deliveryTimeListDialog = new DeliveryTimeListDialog(requireActivity(), this);
         deliveryTimeListDialog.setUpdateTimeCallBack(new DeliveryTimeListDialog.UpdateTimeCallBack() {
             @Override
             public void onCallBack(WalmartCheckoutBean.EstimateTimeList data) {
-                Log.v("--->sb_sure","checkTimeItem1"+new Gson().toJson(data));
+                Log.v("--->sb_sure", "checkTimeItem1" + new Gson().toJson(data));
             }
         });
         tv_arrivestorestarttime.setVisibility(View.VISIBLE);
@@ -169,14 +179,25 @@ public class AfterSaleDetailsFragment extends BaseFragment {
             @Override
             public void onClick(View view) {
 
-                if (!TextUtils.isEmpty(returnStatus)){
-                    if(returnStatus.equals("4020")||returnStatus.equals("4041")||returnStatus.equals("9000")){
-                        startWithPop(ApplySaleListsFragment.newInstance(orderCode));
-                    }
-                    if(returnStatus.equals("4000")){
+                if (!TextUtils.isEmpty(returnStatus)) {
+//                    if(returnStatus.equals("4020")||returnStatus.equals("4041")||returnStatus.equals("9000")){
+//                        startWithPop(ApplySaleListsFragment.newInstance(orderCode));
+//                    }
+                    if (returnStatus.equals("4000")) {
                         getMyorderdetailreturncancel();
                     }
                 }
+            }
+        });
+
+        selectTimeDialog.selectTime(new SelectTimeDialog.SelectTime() {
+            @Override
+            public void selectime(List<String> list) {
+                options.put("arriveStoreStartTime", list.get(0));
+                options.put("arriveStoreEndTime", list.get(1));
+                selectTimeResult=list.get(0) + "-" + list.get(1);
+                selectTimeResultDialog.selectTime(selectTimeResult);
+                arriveStoreTimeupdate();
             }
         });
         getmyorderdetailOrderCode();
@@ -196,21 +217,22 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                     public void onSubscribe(Disposable d) {
 
                     }
+
                     @Override
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String results = responseBody.string();
-                             FileWriteUtils.writeTxtToFile(results);
-                            Log.v("--->getMyorderdetail","onNext:"+results);
+                            FileWriteUtils.writeTxtToFile(results);
+                            Log.v("--->getMyorderdetail", "onNext:" + results);
                             OrderdetailreturnBean orderdetailreturnBean = new Gson().fromJson(results, OrderdetailreturnBean.class);
                             if (orderdetailreturnBean.getCode().equals("0")) {
-                                if(orderdetailreturnBean.getData().getReturnStatus().equals("4020")||orderdetailreturnBean.getData().getReturnStatus().equals("4041")||orderdetailreturnBean.getData().getReturnStatus().equals("9000")){
+                                if (orderdetailreturnBean.getData().getReturnStatus().equals("4020") || orderdetailreturnBean.getData().getReturnStatus().equals("4041") || orderdetailreturnBean.getData().getReturnStatus().equals("9000")) {
                                     tv_apply.setText("重新申请");
-                                    tv_apply.setVisibility(View.VISIBLE);
-                                } else if(orderdetailreturnBean.getData().getReturnStatus().equals("4000")){
+                                    tv_apply.setVisibility(View.GONE);
+                                } else if (orderdetailreturnBean.getData().getReturnStatus().equals("4000")) {
                                     tv_apply.setText("取消申请");
                                     tv_apply.setVisibility(View.VISIBLE);
-                                }else {
+                                } else {
                                     tv_apply.setVisibility(View.GONE);
                                 }
 
@@ -221,7 +243,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 }
                                 afterSaleDetailsAdapter.notifyDataSetChanged();
                                 tv_ordercreatetime.setText(orderdetailreturnBean.getData().getOrderCreateTime());
-                                tv_ordercode.setText(orderdetailreturnBean.getData().getOrderCode()+"     复制");
+                                tv_ordercode.setText(orderdetailreturnBean.getData().getOrderCode() + "     复制");
                                 tv_ordercode.setOnLongClickListener(new View.OnLongClickListener() {
                                     @Override
                                     public boolean onLongClick(View view) {
@@ -229,7 +251,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                         return false;
                                     }
                                 });
-                                tv_returncode.setText(orderdetailreturnBean.getData().getReturnCode()+"     复制");
+                                tv_returncode.setText(orderdetailreturnBean.getData().getReturnCode() + "     复制");
                                 tv_returncode.setOnLongClickListener(new View.OnLongClickListener() {
                                     @Override
                                     public boolean onLongClick(View view) {
@@ -242,8 +264,8 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 }
                                 if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getGoodsReturnTypeStr())) {
                                     tv_goodsreturntype.setText(orderdetailreturnBean.getData().getGoodsReturnTypeStr());
-                                    if(orderdetailreturnBean.getData().getGoodsReturnTypeStr().equals("待审核")){
-                                     //   tv_arrivestorestarttime.setVisibility(View.GONE);
+                                    if (orderdetailreturnBean.getData().getGoodsReturnTypeStr().equals("待审核")) {
+                                        //   tv_arrivestorestarttime.setVisibility(View.GONE);
                                     }
                                 }
                                 if (orderdetailreturnBean.getData().getType() == 1) {
@@ -256,48 +278,50 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 tv_returnremark.setText(orderdetailreturnBean.getData().getReturnRemark());
                                 tv_returnreason.setText(orderdetailreturnBean.getData().getReturnReason());
 
-                                if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getGoodReceiverName())){
-                                    tv_name_phone.setText(orderdetailreturnBean.getData().getGoodReceiverName()+"  "+orderdetailreturnBean.getData().getGoodReceiverMobile());
+                                if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getGoodReceiverName())) {
+                                    tv_name_phone.setText(orderdetailreturnBean.getData().getGoodReceiverName() + "  " + orderdetailreturnBean.getData().getGoodReceiverMobile());
                                     tv_consigneeAddress.setText(orderdetailreturnBean.getData().getFullGoodReceiverAddress());
                                 }
-                                String result_total_money="0";
-                               for(int index=0;index<orderdetailreturnBean.getData().getReturnProduct().size();index++){
-                                   result_total_money= BigDecimalUtils.add1(orderdetailreturnBean.getData().getReturnProduct().get(index).getApplyUnionReturnAmount(),result_total_money).toString();
-                               }
-                                tv_total_money.setText("¥"+result_total_money);
-                                if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getReturnStatus())){
-                                    if(orderdetailreturnBean.getData().getReturnStatus().equals("1")){
+                                String result_total_money = "0";
+                                for (int index = 0; index < orderdetailreturnBean.getData().getReturnProduct().size(); index++) {
+                                    result_total_money = BigDecimalUtils.add1(orderdetailreturnBean.getData().getReturnProduct().get(index).getApplyUnionReturnAmount(), result_total_money).toString();
+                                }
+                                tv_total_money.setText("¥" + result_total_money);
+                                if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getReturnStatus())) {
+                                    if (orderdetailreturnBean.getData().getReturnStatus().equals("1")) {
 
-                                    }else if(orderdetailreturnBean.getData().getReturnStatus().equals("2")){
+                                    } else if (orderdetailreturnBean.getData().getReturnStatus().equals("2")) {
 
-                                    }else  if(orderdetailreturnBean.getData().getReturnStatus().equals("3")){
+                                    } else if (orderdetailreturnBean.getData().getReturnStatus().equals("3")) {
 
                                     }
                                 }
 
-                                if(!orderdetailreturnBean.getData().getStoreId().isEmpty()){
+                                if (!orderdetailreturnBean.getData().getStoreId().isEmpty()) {
                                     storeInfo(orderdetailreturnBean.getData().getStoreId());
                                 }
-                                orderCode=orderdetailreturnBean.getData().getOrderCode();
-                                returnStatus=orderdetailreturnBean.getData().getReturnStatus();
+                                orderCode = orderdetailreturnBean.getData().getOrderCode();
+                                returnStatus = orderdetailreturnBean.getData().getReturnStatus();
 
                                 afterSaleDetailsPicAdapter.setNewData(orderdetailreturnBean.getData().getPicUrlList());
-                                 if(TextUtils.isEmpty( orderdetailreturnBean.getData().getArriveStoreStartTime())){
-                                 ///    tv_arrivestorestarttime.setVisibility(View.GONE);
-                                 }else {
-                                     if(orderdetailreturnBean.getData().getType()==3&&orderdetailreturnBean.getData().getGoodsReturnType()==1){
-                                         tv_arrivestorestarttime.setVisibility(View.VISIBLE);
-                                     }else {
-                                     //    tv_arrivestorestarttime.setVisibility(View.GONE);
-                                     }
-                                 }
+                                if (TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
+
+                                    ///    tv_arrivestorestarttime.setVisibility(View.GONE);
+                                } else {
+                                    if (orderdetailreturnBean.getData().getType() == 3 && orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
+                                        tv_arrivestorestarttime.setVisibility(View.VISIBLE);
+                                        tv_arrivestorestarttime.setText(orderdetailreturnBean.getData().getArriveStoreStartTime()+"-"+orderdetailreturnBean.getData().getArriveStoreStartTime());
+                                    } else {
+                                        //    tv_arrivestorestarttime.setVisibility(View.GONE);
+                                    }
+                                }
 
                             } else {
                                 ToastUtils.showLong(orderdetailreturnBean.getMessage());
                             }
                         } catch (Exception e) {
                             e.printStackTrace();
-                            Log.v("--->getMyorderdetail","Exception="+e.getMessage());
+                            Log.v("--->getMyorderdetail", "Exception=" + e.getMessage());
                         }
                     }
 
@@ -321,48 +345,97 @@ public class AfterSaleDetailsFragment extends BaseFragment {
             android.content.ClipboardManager cmb = (android.content.ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
             ClipData mClipData = ClipData.newPlainText("Label", text);
             cmb.setPrimaryClip(mClipData);
-            showToast(text+"已复制到剪切板");
+            showToast(text + "已复制到剪切板");
         } catch (Exception e) {
 
         }
 
     }
-   public void storeInfo(String storeId){
-       RetrofitClient.getInstance()
-               .getNewApiService()
-               .storeInfo(storeId)
-               .observeOn(AndroidSchedulers.mainThread())
-               .subscribeOn(Schedulers.io())
-               .subscribe(new Observer<ResponseBody>() {
-                   @Override
-                   public void onSubscribe(Disposable d) {
 
-                   }
-                   @Override
-                   public void onNext(ResponseBody responseBody) {
-                            try {
-                                String reuslt = responseBody.string();
-                                StoreInfoBean storeInfoBean=    JSON.parseObject(reuslt, StoreInfoBean.class);
-                                if(storeInfoBean.getCode().equals("0")){
-                                    tv_detailAddress.setText(storeInfoBean.getData().getDetailAddress());
+    public void arriveStoreTimeupdate() {
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .arriveStoreTimeupdate(options)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(new Observer<ResponseBody>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
+
+                    }
+
+                    @Override
+                    public void onNext(ResponseBody responseBody) {
+                        try {
+                            String results = responseBody.string();
+                            Log.v("--->myreverseo", "myreverseordercenterRequest=" + results);
+                            if (!TextUtils.isEmpty(results)) {
+                                MyreverseordercenterBean commonResultBean = new Gson().fromJson(results, MyreverseordercenterBean.class);
+                                if (commonResultBean.getCode().equals("0")) {
+                                    selectTimeResultDialog.show();
+                                    tv_arrivestorestarttime.setText(selectTimeResult);
+                                } else {
+                                    cn.walmart.app.platform.home.selectcity.utils.ToastUtils.show(commonResultBean.getMessage());
                                 }
-
-                            }catch (Exception e){
-                                e.printStackTrace();
                             }
-                   }
+                            hideLoading();
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            Log.v("--->myreverseo", "e=" + e.getMessage());
+                        }
+                    }
 
-                   @Override
-                   public void onError(Throwable e) {
+                    @Override
+                    public void onError(Throwable e) {
 
-                   }
+                    }
 
-                   @Override
-                   public void onComplete() {
+                    @Override
+                    public void onComplete() {
+                        hideLoading();
+                    }
+                });
+    }
 
-                   }
-               });
-   }
+    public void storeInfo(String storeId) {
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .storeInfo(storeId)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(new Observer<ResponseBody>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
+
+                    }
+
+                    @Override
+                    public void onNext(ResponseBody responseBody) {
+                        try {
+                            String reuslt = responseBody.string();
+                            StoreInfoBean storeInfoBean = JSON.parseObject(reuslt, StoreInfoBean.class);
+                            if (storeInfoBean.getCode().equals("0")) {
+                                tv_detailAddress.setText(storeInfoBean.getData().getDetailAddress());
+                            }
+
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+
+                    }
+
+                    @Override
+                    public void onComplete() {
+
+                    }
+                });
+    }
+
     public void getMyorderdetailreturncancel() {
         showLoading();
         RetrofitClient.getInstance()
@@ -380,7 +453,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String results = responseBody.string();
-                            Log.v("--->orderdetailcancel","results="+results);
+                            Log.v("--->orderdetailcancel", "results=" + results);
                             MyorderdetailreturncancelBean myorderdetailreturncancelBean = new Gson().fromJson(results, MyorderdetailreturncancelBean.class);
                             if (myorderdetailreturncancelBean.getCode().equals("0")) {
                                 pop();
@@ -394,7 +467,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                     @Override
                     public void onError(Throwable e) {
-                        Log.v("--->orderdetailcancel","results="+e.getMessage());
+                        Log.v("--->orderdetailcancel", "results=" + e.getMessage());
                     }
 
                     @Override
@@ -404,8 +477,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 });
     }
 
-    public void queryarriveStoreTimelist(){
-
+    public void queryarriveStoreTimelist() {
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -422,9 +494,12 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String results = responseBody.string();
-                            Log.v("--->orderdetailcancel","results="+results);
+                            Log.v("--->orderdetailcancel", "results=" + results);
                             SelectTimeBean selectTimeBean = new Gson().fromJson(results, SelectTimeBean.class);
-                            selectTimeDialog.setList(selectTimeBean.getData().getArriveStoreTimeList());
+                            for (int index = 0; index < selectTimeBean.getData().getArriveStoreTimeList().size(); index++) {
+                                selectTimeBean.getData().getArriveStoreTimeList().get(index).setCanChoice(false);
+                            }
+                            selectTimeDialog.setList(selectTimeBean.getData().getArriveStoreTimeList(), selectTimeBean.getData().getDate());
 
                         } catch (Exception e) {
                             e.printStackTrace();
@@ -434,7 +509,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                     @Override
                     public void onError(Throwable e) {
-                        Log.v("--->orderdetailcancel","results="+e.getMessage());
+                        Log.v("--->orderdetailcancel", "results=" + e.getMessage());
                     }
 
                     @Override

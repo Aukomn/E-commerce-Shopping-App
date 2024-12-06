@@ -6,6 +6,7 @@
     <string name="disagree">不同意</string>
     <string name="pls_read_and_agree_customer_policy">请阅读并勾选用户协议</string>
     <string name="read_and_agree_format">已阅读并同意%s和%s</string>
+    <string name="back_again_to_exit">再次返回退出软件</string>
 
     <string name="protocol_privacy_policy">《隐私政策》</string>
     <string name="protocol_of_user_service">《用户服务协议》</string>

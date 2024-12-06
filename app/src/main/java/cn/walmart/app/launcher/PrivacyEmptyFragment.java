@@ -109,6 +109,11 @@ public class PrivacyEmptyFragment extends BaseFragment {
         KeyboardVisibilityObserver.getInstance().init(App.getInstance());
     }
 
+    @Override
+    public boolean onBackPressedSupport() {
+        return super.onBackPressedSupport();
+    }
+
     /**
      * 初始化智齿 sdk
      */

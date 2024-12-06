@@ -86,11 +86,10 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                 try {
                     if (view.getId() == R.id.tv_apply) {
                         if(dataDTO.getReturnStatus()==4020||dataDTO.getReturnStatus()==4041||dataDTO.getReturnStatus()==9000){
-                            ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(dataDTO.getOrderCode()));
+                         //   ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(dataDTO.getOrderCode()));
                         }
                         if(dataDTO.getReturnStatus()==4000){
-                            Log.v("--->getReturnStatus", "getReturnStatus="+dataDTO.getReturnStatus()+"getOrderCode="+dataDTO.getOrderCode()+",getReturnCode="+dataDTO.getReturnCode());
-                            ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTO.getId()+""));
+                            getMyorderdetailreturncancel(dataDTO.getId()+"");
                         }
                     }else if (view.getId()==R.id.cl_itemOnclick){
                         ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTO.getId()+""));
