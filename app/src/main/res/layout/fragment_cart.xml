@@ -114,8 +114,9 @@
             android:layout_centerVertical="true"
             android:layout_gravity="right|center_vertical"
             android:button="@null"
+            android:layout_marginRight="2dp"
             android:gravity="center_vertical|right"
-            android:paddingRight="10dp"
+            android:padding="8dp"
             android:text="删除"
             android:textColor="#888E91"
             android:textSize="14sp" />

@@ -41,8 +41,6 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -306,6 +304,16 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 }
                 break;
             case R.id.cb_edit:
+                List<ItemList> itemdeleteList = new ArrayList<>();
+
+                for (int i = 0; i < checkedList.size(); i++) {
+                    ItemList item = new ItemList(checkedList.toArray()[i] + "");
+                    itemdeleteList.add(item);
+                }
+                if (itemdeleteList.isEmpty()) {
+                    ToastUtil.alertCenter(getContext(), "您还没有勾选商品哦");
+                    return;
+                }
                 // 编辑 - 底部删除
                 new PromptNewPopup(getContext())
                         .setContent("确定删除该商品？")
@@ -314,7 +322,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         .withRightClick(new View.OnClickListener() {
                             @Override
                             public void onClick(View v) {
-                                doDeleteAll();
+                                doDeleteAll(itemdeleteList);
                             }
                         })
                         .showPopupWindow();
@@ -577,13 +585,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      * 编辑 - 底部删除 (删除全部选中商品)
      */
     @SuppressLint("CheckResult")
-    public void doDeleteAll() {
-        List<ItemList> itemList = new ArrayList<>();
+    public void doDeleteAll(List<ItemList> itemList) {
 
-        for (int i = 0; i < checkedList.size(); i++) {
-            ItemList item = new ItemList(checkedList.toArray()[i] + "");
-            itemList.add(item);
-        }
 
         Map<String, Object> options = new HashMap<>();
 
