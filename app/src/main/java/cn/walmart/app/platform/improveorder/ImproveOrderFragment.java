@@ -220,12 +220,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         });
 
         searchViewModel = new ViewModelProvider(this).get(SearchViewModel.class);
-        searchViewModel.filterData.observe(getViewLifecycleOwner(), data -> {
-            this.filterList.clear();
-            this.filterList.addAll(data);
-            if (!this.filterList.isEmpty()) {
-                filter_deliverType_name.setText(this.filterList.get(0).deliveryName);
-            }
+        searchViewModel.defaultDelivery.observe(getViewLifecycleOwner(), data -> {
+                filter_deliverType_name.setText(data.deliveryName);
         });
         searchViewModel.needRefreshAllData.observe(getViewLifecycleOwner(), hasUpdate -> {
             if (hasUpdate) {

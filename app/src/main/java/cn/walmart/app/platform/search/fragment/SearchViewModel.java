@@ -33,7 +33,7 @@ public class SearchViewModel extends BaseViewModel {
     public final MutableLiveData<List<FuzzySearchEntity>> fuzzyKeys = new MutableLiveData<>();
     public final MutableLiveData<List<CategoryProductEntity>> searchData = new MutableLiveData<>();
     public final MutableLiveData<List<CategoryProductEntity>> recommendedData = new MutableLiveData<>();
-    public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
+    public final MutableLiveData<FilterEntity.DeliveryDTO> defaultDelivery = new MutableLiveData<>();
     public final MutableLiveData<Boolean> needRefreshAllData = new MutableLiveData<>();
     public final MutableLiveData<Boolean> searchDataHasMore = new MutableLiveData<>();
     public final MutableLiveData<Boolean> recommendDataHasMore = new MutableLiveData<>();
@@ -237,17 +237,21 @@ public class SearchViewModel extends BaseViewModel {
     public void getFilter(BaseFragment context) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getFilterList()
+                .getFilterList(ShareInfo.getInstance().getPositioner())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     if (result.isSuccess()) {
-                        this.filterData.setValue(result.getData().deliveryFilterCriteria);
+                        this.defaultDelivery.setValue(result.getData().defaultDelivery);
                     }
 
                 }, throwable -> {
-                    this.filterData.setValue(new ArrayList<>());
+                    FilterEntity.DeliveryDTO defaultDelivery = new FilterEntity.DeliveryDTO();
+                    defaultDelivery.deliveryName = "极速达";
+                    defaultDelivery.deliveryCode = 1;
+                    defaultDelivery.isSelected = false;
+                    this.defaultDelivery.setValue(defaultDelivery);
                 });
     }
 

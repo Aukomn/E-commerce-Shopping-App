@@ -41,6 +41,9 @@ public class FilterView extends LinearLayout {
         removeAllViews();
     }
 
+    /**
+     * 只在分类页面有
+     */
     public void showPriceView(int priceSortBy, String priceRange, FilterSortAndPriceCallback callback) {
         clear();
         if (currentTab.equals("showPriceView")) {
@@ -172,6 +175,7 @@ public class FilterView extends LinearLayout {
         });
     }
 
+    @Deprecated
     public void showDeliverView(List<FilterEntity.DeliveryDTO> deliverList, FilterDeliverCallback callback) {
         clear();
         if (currentTab.equals("showFilterView")) {
@@ -405,6 +409,7 @@ public class FilterView extends LinearLayout {
 
     }
 
+    @Deprecated
     public void showImproveDeliverView(List<FilterEntity.DeliveryDTO> deliverList, FilterDeliverCallback callback) {
         clear();
         if (currentTab.equals("showImproveDeliverView")) {

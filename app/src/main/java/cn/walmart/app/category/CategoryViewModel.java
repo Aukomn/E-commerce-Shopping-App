@@ -189,7 +189,7 @@ public class CategoryViewModel extends BaseViewModel {
     public void getFilter(BaseFragment context) {  //筛选列表
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getFilterList()
+                .getFilterList(ShareInfo.getInstance().getPositioner())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())

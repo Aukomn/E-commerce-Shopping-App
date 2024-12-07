@@ -105,21 +105,17 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     @BindView(R.id.ly_pull_refresh)
     SmartRefreshLayout refreshLayout;
 
-    @BindView(R.id.sort_container)
-    LinearLayout sort_container;
-    @BindView(R.id.tv_delivery)
-    TextView tv_delivery;
-    @BindView(R.id.tv_sale_num)
+    @BindView(R.id.filter_deliverType_name)
+    ImageView tv_delivery;
+    @BindView(R.id.sort_saleNum_name)
     TextView tv_sale_num;
-
-    @BindView(R.id.tv_price)
+    @BindView(R.id.filter_price_name)
     TextView tv_price;
-    @BindView(R.id.cb_price)
+
+    @BindView(R.id.filter_price_name_checkBox)
     CheckBox cb_price;
-    @BindView(R.id.sort_screen)
-    TextView sort_screen;
-    @BindView(R.id.sort_screen_drawable)
-    ImageView sort_screen_drawable;
+    @BindView(R.id.sort_saleNum_name_checkBox)
+    CheckBox cb_sort_saleNum;
     @BindView(R.id.filterView)
     FilterView filterView;
     @BindView(R.id.overall_choice_title_search)
@@ -249,7 +245,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         return max;
     }
 
-    @OnClick({R.id.btn_back, R.id.ll_key, R.id.goto_cart_layout, R.id.et_key, R.id.tv_delivery, R.id.tv_sale_num, R.id.ll_price, R.id.screen_container})
+    @OnClick({R.id.btn_back, R.id.ll_key, R.id.goto_cart_layout, R.id.et_key, R.id.filter_deliverType_name, R.id.sort_saleNum_name, R.id.filter_price_name})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.btn_back:
@@ -257,128 +253,133 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             case R.id.et_key:
                 pop();
                 break;
-            case R.id.tv_delivery:
-                filterView.clear();
-                //极速达
-                if (params.getDeliveryCode() != 1) {
-                    params.setDeliveryCode(1);
-                } else {
-                    params.setDeliveryCode(0);
-                }
-                resetDataAndMode();
-                params.firstPage();
-                search(true);
-                refreshTabStatus();
-                break;
-            case R.id.tv_sale_num:
-                filterView.clear();
-                //销量
-                if (params.getField() == null) {
-                    params.setSortBy(SortType.ASC);
-                    params.setField(FieldType.SALE_NUM);
-                } else if (params.getField().equals(FieldType.SALE_NUM)) {
-                    params.setField(FieldType.PRICE);
-                    params.setSortBy(SortType.DEFAULT);
-                } else {
-                    params.setSortBy(SortType.ASC);
-                    params.setField(FieldType.SALE_NUM);
-                }
-//                params.setSortType(15);
-                resetDataAndMode();
-                params.firstPage();
-                search(true);
-                refreshTabStatus();
-                break;
             case R.id.goto_cart_layout:
                 start(CartContainerFragment.newInstance());
 //                start(ImproveOrderFragment.newInstance(null));
                 break;
-            case R.id.ll_price:
-                //价格
-                int sortBy = params.getSortBy() != null ? params.getSortBy() : SortType.DEFAULT;
-                if (params.getField() == null || params.getField().equals(FieldType.SALE_NUM)) {
-                    sortBy = SortType.DEFAULT;
+            case R.id.filter_deliverType_name:
+                filterView.clear();
+                int defaultDeliverCode = viewModel.defaultDelivery.getValue().deliveryCode;
+                switch (defaultDeliverCode) {
+                    case 1:
+                        if (params.getDeliveryCode() != defaultDeliverCode) {
+                            params.setDeliveryCode(defaultDeliverCode);
+                            tv_delivery.setImageResource(R.drawable.text_jisuda_selected);
+                        } else {
+                            params.setDeliveryCode(0);
+                            tv_delivery.setImageResource(R.drawable.text_jisuda_unselected);
+                        }
+                        break;
+                    case 2:
+                        if (params.getDeliveryCode() != defaultDeliverCode) {
+                            params.setDeliveryCode(defaultDeliverCode);
+                            tv_delivery.setImageResource(R.drawable.text_zhunshida_selected);
+                        } else {
+                            params.setDeliveryCode(0);
+                            tv_delivery.setImageResource(R.drawable.text_zhunshida_unselected);
+                        }
+                        break;
+                    case 3:
+                        if (params.getDeliveryCode() != defaultDeliverCode) {
+                            params.setDeliveryCode(defaultDeliverCode);
+                            tv_delivery.setImageResource(R.drawable.text_quanchengpei_selected);
+                        } else {
+                            params.setDeliveryCode(0);
+                            tv_delivery.setImageResource(R.drawable.text_quanchengpei_unselected);
+                        }
+                        break;
                 }
-                filterView.showPriceView(sortBy, params.getPriceRange(), (fieldType, sortType, priceRange) -> {
-                    cb_price.setSelected(false);
-                    resetDataAndMode();
-                    params.firstPage();
-                    params.setField(FieldType.PRICE);
-                    params.setPriceRange(priceRange);
-                    params.setSortBy(sortType);
-                    //  params.setSortType(type);
-                    search(true);
-                    refreshTabStatus();
+                resetDataAndMode();
+                params.firstPage();
+                search(true);
+                break;
+            case R.id.sort_saleNum_name:
+                // 销量
+                String text = tv_sale_num.getText().toString();
+                filterView.showImproveSortView(text, new FilterView.FilterSortCallback() {
+                    @Override
+                    public void callback(String name, String fieldType, int sortType) {
+
+                        tv_sale_num.setText(name);
+                        if (fieldType.equals(FieldType.SALE_NUM)) {
+                            tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                            cb_sort_saleNum.setChecked(false);
+                        } else {
+                            tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                            cb_sort_saleNum.setChecked(true);
+                        }
+                        params.setField(fieldType);
+                        params.setSortBy(sortType);
+                        resetDataAndMode();
+                        params.firstPage();
+                        search(true);
+                    }
                 });
                 break;
-            case R.id.screen_container:
-                //筛选
-                filterView.showDeliverView(filterList, (name, deliverCode) -> {
+            case R.id.filter_price_name:
+                //价格
+                filterView.showImprovePriceView(params.getPriceRange(), (name, priceRange) -> {
+                    params.setPriceRange(priceRange);
+                    if (name.equals("全部")) {
+                        name = "价格区间";
+                        cb_price.setChecked(false);
+                        tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                    } else {
+                        cb_price.setChecked(true);
+                        tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                    }
+                    tv_price.setText(name);
+
                     resetDataAndMode();
                     params.firstPage();
-                    params.setDeliveryCode(deliverCode);
+                    params.setPriceRange(priceRange);
                     search(true);
-                    refreshTabStatus();
                 });
-//                new XPopup.Builder(getContext())
-//                        .popupPosition(PopupPosition.Right)//右边
-//                        .hasStatusBarShadow(false) //启用状态栏阴影
-//                        .asCustom(drawerPopupView)
-//                        .show();
                 break;
             default:
                 break;
         }
     }
 
-    private void refreshTabStatus() {
-        if (params.getDeliveryCode() == 1) {
-            tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-        } else {
-            tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-        }
-
-        if (params.getDeliveryCode() == 0) {
-            sort_screen.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-            sort_screen_drawable.setImageResource(R.drawable.icon_filter_unchecked_icon);
-        } else {
-            sort_screen.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-            sort_screen_drawable.setImageResource(R.drawable.icon_filter_checked_icon);
-        }
-
-        if (params.getField() == null) {
-            tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-            tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-        } else {
-            switch (params.getField()) {
-                case FieldType.SALE_NUM:
-                    tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                    tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                    break;
-                default:
-                    tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                    if (params.getSortBy() == null) {
-                        tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                    } else {
-                        switch (params.getSortBy()) {
-                            case SortType.DEFAULT:
-                                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                                break;
-                            case SortType.ASC:
-                                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                                break;
-                            case SortType.DEC:
-                                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                                break;
-                        }
-                    }
-            }
-            if (params.getPriceRange() != null && !params.getPriceRange().isEmpty()) {
-                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-            }
-        }
-
-    }
+//    private void refreshTabStatus() {
+//        if (params.getDeliveryCode() == 1) {
+//            tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+//        } else {
+//            tv_delivery.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+//        }
+//
+//        if (params.getField() == null) {
+//            tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+//            tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+//        } else {
+//            switch (params.getField()) {
+//                case FieldType.SALE_NUM:
+//                    tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+//                    tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+//                    break;
+//                default:
+//                    tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+//                    if (params.getSortBy() == null) {
+//                        tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+//                    } else {
+//                        switch (params.getSortBy()) {
+//                            case SortType.DEFAULT:
+//                                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+//                                break;
+//                            case SortType.ASC:
+//                                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+//                                break;
+//                            case SortType.DEC:
+//                                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+//                                break;
+//                        }
+//                    }
+//            }
+//            if (params.getPriceRange() != null && !params.getPriceRange().isEmpty()) {
+//                tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+//            }
+//        }
+//    }
 
     @Override
     public void onSupportVisible() {
@@ -414,7 +415,6 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         }
     }
 
-    private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
     private Long addItemId;
 
     @Override
@@ -540,9 +540,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             }
         });
 
-        viewModel.filterData.observe(getViewLifecycleOwner(), data -> {
-            this.filterList = data;
-            refreshTabStatus();
+        viewModel.defaultDelivery.observe(getViewLifecycleOwner(), data -> {
+            tv_delivery.setText(data.deliveryName);
         });
 
         viewModel.needRefreshAllData.observe(getViewLifecycleOwner(), hasUpdate -> {
