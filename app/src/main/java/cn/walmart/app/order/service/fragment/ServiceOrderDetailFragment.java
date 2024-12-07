@@ -140,6 +140,7 @@ public class ServiceOrderDetailFragment extends BaseFragment {
     TextView tv_invoice;
     @BindView(R.id.tv_remarks)
     TextView tv_remarks;
+
     @BindView(R.id.tv_ali_pay_amount)
     TextView tv_ali_pay_amount;
     @BindView(R.id.tv_add_comment)

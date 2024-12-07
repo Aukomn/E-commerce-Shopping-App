@@ -17,7 +17,7 @@
         <cn.walmart.app.widget.RatioImageView
             android:id="@+id/iv_picture"
             android:layout_width="@dimen/dp_80"
-            android:layout_height="@dimen/dp_80"
+            android:layout_height="85dp"
             android:scaleType="fitCenter"
             app:riv_ratio="0"
             tools:src="@drawable/image_placeholder" />
@@ -43,16 +43,35 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/tv_title"
+                    <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:ellipsize="end"
-                        android:maxLines="2"
-                        android:textColor="@color/color_111314"
-                        android:textSize="14sp"
-                        tools:text="雅戈尔男士man年轻帅气的北欧风格西装服饰" />
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/tv_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_5"
+                            android:ellipsize="end"
+                            android:maxLines="2"
+                            android:textColor="@color/color_111314"
+                            android:textSize="14sp"
+                            tools:text="雅戈尔男士man年轻帅气的北欧风格西装服饰" />
+                        <TextView
+                            android:id="@+id/tv_qiqtianwuliyou"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="七天无理由退货"
+                            android:paddingLeft="@dimen/dp_3"
+                            android:paddingRight="@dimen/dp_3"
+                            android:gravity="center"
+                            android:paddingTop="@dimen/dp_1"
+                            android:paddingBottom="@dimen/dp_1"
+                            android:background="@drawable/shape_border_0787f3_co_5"
+                            android:textColor="#0787f3"
+                            android:textSize="11dp" />
+                    </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="wrap_content"
@@ -65,6 +84,7 @@
                             android:id="@+id/tv_price"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_5"
                             android:textColor="@color/color_111314"
                             android:textSize="@dimen/sp_12"
                             android:textStyle="bold"
@@ -96,8 +116,6 @@
                     android:visibility="gone"
                     app:layoutManager="com.google.android.flexbox.FlexboxLayoutManager"
                     tools:listitem="@layout/service_order_detail_goods_promise_item" />
-
-
                 <LinearLayout
                     android:id="@+id/tv_price_linear"
                     android:layout_width="match_parent"
@@ -200,17 +218,15 @@
 
 
                 </LinearLayout>
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
+
 
             </LinearLayout>
+
             <TextView
                 android:id="@+id/tv_ShouHouShop"
-                android:layout_width="match_parent"
-                android:layout_height="30dp"
+                android:layout_width="wrap_content"
+                android:layout_height="25dp"
+                android:paddingLeft="@dimen/dp_10"
                 android:drawableRight="@mipmap/ic_arrow_right_big"
                 android:drawablePadding="@dimen/dp_4"
                 android:gravity="right|center_vertical"
