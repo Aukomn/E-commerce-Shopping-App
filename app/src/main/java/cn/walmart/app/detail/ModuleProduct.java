@@ -227,6 +227,12 @@ public class ModuleProduct {
             }
         });
 
+        viewModel.standardTitle.observe(fragment, it -> {
+            if (it != null) {
+                binding.tvGoodsStandard.setText(it);
+            }
+        });
+
         viewModel.goodsSerial.observe(fragment, it -> {
             if (it != null && !it.isEmpty()) {
                 for (MerchantProductBean.GoodsSerial goodsSerial : it) {
@@ -235,8 +241,6 @@ public class ModuleProduct {
                         goodsSerial.merchantProdMedia.pictureUrl = "";
                     }
                 }
-                MerchantProductBean.GoodsSerial goodsSerial = it.get(0);
-                binding.tvGoodsStandard.setText(String.format(Locale.getDefault(), "%s / %s", goodsSerial.mainAttrValueName, goodsSerial.secondaryAttrValueName));
                 binding.tvGoodsStandardSelect.setText(String.format(Locale.getDefault(), "%d款可选", it.size()));
                 binding.groupStandard.setVisibility(View.VISIBLE);
                 binding.recycler.setLayoutManager(new LinearLayoutManager(fragment.getContext(), LinearLayoutManager.HORIZONTAL, false));
