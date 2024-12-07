@@ -1,6 +1,5 @@
 package cn.walmart.app.detail;
 
-import android.content.Context;
 import android.content.Intent;
 import android.view.View;
 import android.widget.TextView;
@@ -41,7 +40,7 @@ public class ModuleReviews {
                         TextView tag = (TextView) fragment.getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flReviewsLayout, false);
                         tag.setText(String.format(Locale.getDefault(), "%s(%d+)", it.get(i).getEvaluateTagName().trim(), it.get(i).getCount()));
                         if (binding.flReviewsLayout.getChildCount() > 0) {
-                            params.setMarginStart(dpToPx(Objects.requireNonNull(fragment.getContext())));
+                            params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
                         }
                         tag.setLayoutParams(params);
                         binding.flReviewsLayout.addView(tag);
@@ -73,10 +72,6 @@ public class ModuleReviews {
                 fragment.startActivity(intent);
             }
         });
-    }
-
-    private int dpToPx(Context context) {
-        return (int) (12 * context.getResources().getDisplayMetrics().density + 0.5f);
     }
 
     public void onDestroyView() {

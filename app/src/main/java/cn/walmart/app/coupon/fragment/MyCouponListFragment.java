@@ -103,12 +103,15 @@ public class MyCouponListFragment extends BaseFragment {
                 MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
                 ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
                         canUseCouponList.getHermesId() + "", canUseCouponList.getType() + "",
-                        "满减", "满" + canUseCouponList.getUseLimit() + "可用"));
+                        null, null));
             }
         });
         couponsItemAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
+
             MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
-            ((SupportFragment) getParentFragment()).start(MyCouponDetail2Fragment.getInstance(canUseCouponList.getHermesId() + "", canUseCouponList.getCouponId(), couponType));
+            if (canUseCouponList.getCouponUsageStatus() == 10) {
+                ((SupportFragment) getParentFragment()).start(MyCouponDetail2Fragment.getInstance(canUseCouponList.getHermesId() + "", canUseCouponList.getCouponId(), couponType));
+            }
         });
         couponsItemAdapter.setOnLoadMoreListener(() -> {
             getCouponListByType(false, true);

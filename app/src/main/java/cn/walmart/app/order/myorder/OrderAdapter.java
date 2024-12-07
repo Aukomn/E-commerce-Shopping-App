@@ -55,18 +55,19 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         TextView btn_LookFP=holder.getView(R.id.btn_LookFP);
         TextView tv_OrderTime=holder.getView(R.id.tv_OrderTime);
         TextView tv_peisongText=holder.getView(R.id.tv_peisongText);
-        if(item.orders.size()>0&&!TextUtils.isEmpty(item.orders.get(0).extField2)){
-            tv_peisongText.setText("配送单"+item.orders.get(0).extField2);
-            if(item.orderStatus==1010){
-                tv_peisongText.setVisibility(View.VISIBLE);
+
+
+        if(item.orderStatus==1010){
+            if(!TextUtils.isEmpty(item.parentOrderCode)&&!item.parentOrderCode.equals("0")){
+                if(item.orders.size()>0&&!TextUtils.isEmpty(item.orders.get(0).extField2)){
+                    tv_peisongText.setText("配送单"+item.orders.get(0).extField2);
+                }else {
+                    tv_peisongText.setVisibility(View.GONE);
+                }
             }else {
                 tv_peisongText.setVisibility(View.GONE);
             }
-        }else {
-            tv_peisongText.setVisibility(View.GONE);
-        }
-        if(item.orderStatus==1010){
-            String endTime = item.countDownEndTimeStr+"";
+                String endTime = item.countDownEndTimeStr+"";
             if (!TextUtils.isEmpty(endTime)) {
                 long longEndTime = DateUtil.timestampFromTime(endTime, DateUtil.DateFormatYMdHms);
                 Log.d("====EndTimeStr=","=="+longEndTime);
@@ -107,16 +108,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             ll_btLayout.setVisibility(View.VISIBLE);
         }
         TextView tv_yujiTime=holder.getView(R.id.tv_yujiTime);
-        if(!TextUtils.isEmpty(item.expectArrivalEndTime)){
-            tv_yujiTime.setText("预计 "+item.expectArrivalEndTime+" 送达");
-            if(item.orderStatus==1010){
-                tv_yujiTime.setVisibility(View.GONE);
-            }else {
-                tv_yujiTime.setVisibility(View.VISIBLE);
-            }
-        }else {
-            tv_yujiTime.setVisibility(View.GONE);
-        }
+
         TextView tv_ShopNameText=holder.getView(R.id.tv_ShopNameText);
         if(item.allItems.size()==1){
             tv_ShopNameText.setText(""+item.allItems.get(0).productCname);
@@ -282,7 +274,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }else {
             holder.getView(R.id.btn_go_pay).setVisibility(View.GONE);
         }
-
+        Log.d("====canPay=","=="+item.operations.canPay.display);
         if(item.operations.canCancel.display){
             holder.getView(R.id.btn_cancel).setVisibility(View.VISIBLE);
         }else {
@@ -322,8 +314,21 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }
         if(item.operations.canAfterSale.display){//申请售后
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.VISIBLE);
+            holder.getView(R.id.tv_shenqingshou).setVisibility(View.VISIBLE);
         }else {
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+            holder.getView(R.id.tv_shenqingshou).setVisibility(View.GONE);
+        }
+        //orderStatus: 1010待支付  1050待发货  1060已发货  1070待评价 1999已完成 9000已取消
+        if(!TextUtils.isEmpty(item.expectArrivalEndTime)){
+            tv_yujiTime.setText("预计 "+item.expectArrivalEndTime+" 送达");
+            if(item.orderStatus==1050||item.orderStatus==1060){
+                tv_yujiTime.setVisibility(View.VISIBLE);
+            }else {
+                tv_yujiTime.setVisibility(View.GONE);
+            }
+        }else {
+            tv_yujiTime.setVisibility(View.GONE);
         }
         if(item.orderSource==19){
             tv_OrderTime.setText(item.orderCreateTimeStr);
@@ -332,9 +337,9 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             holder.getView(R.id.tv_order_time).setVisibility(View.GONE);
             holder.getView(R.id.tv_shenqingshou).setVisibility(View.GONE);
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
-            if(item.orderStatus==1010){
-                holder.getView(R.id.btn_go_pay).setVisibility(View.VISIBLE);
-            }
+//            if(item.orderStatus==1010){
+//                holder.getView(R.id.btn_go_pay).setVisibility(View.VISIBLE);
+//            }
         }else {
             tv_OrderTime.setVisibility(View.GONE);
             deliveryLabel.setVisibility(View.VISIBLE);
@@ -387,6 +392,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }else if(item.orderStatus==1050){
             holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
+
 //            holder.getView(R.id.btn_buy_again).setVisibility(View.VISIBLE);
 
 //            holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
@@ -401,6 +407,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         }else if(item.orderStatus==1060){
 //            holder.getView(R.id.btn_buy_again).setVisibility(View.GONE);
             holder.getView(R.id.btn_more).setVisibility(View.GONE);
+
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
             if(item.operations.canReorderInvoice.display){
                 holder.getView(R.id.tv_ZaiCiOpen).setVisibility(View.VISIBLE);

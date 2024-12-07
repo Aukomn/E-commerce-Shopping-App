@@ -15,6 +15,7 @@ import android.view.animation.Animation;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.CheckBox;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -686,14 +687,21 @@ public class PaymentPopup extends BasePopupWindow {
                     || item.getPaymentGateway() == 304){
                 isYinLian = true;
             }
+            TextView tv_isggouwuka=helper.getView(R.id.tv_isggouwuka);
+//            CheckBox cb_item_choice=helper.getView(R.id.cb_item_choice);
+
+
             helper.setImageDrawable(R.id.iv_logo_2,mContext.getResources().getDrawable(R.mipmap.flash_pay_icon))
                     .setGone(R.id.iv_logo_2,isYinLian);
 
+            Log.d("====msg==","=="+item.getMsg());
             helper.loadImage(R.id.iv_logo, getContext(), item.getImg())
                     .setText(R.id.tv_channel_name, item.getApp_display_name())
-                    .setText(R.id.tv_tips, item.getMsgDesc())
-                    .setGone(R.id.tv_tips, !TextUtils.isEmpty(item.getMsgDesc()))
+                    .setText(R.id.tv_tips, item.getMsg())
+                    .setGone(R.id.tv_tips, !TextUtils.isEmpty(item.getMsg()))
                     .setChecked(R.id.cb_item_choice, item.isChoice());
+
+
         }
     }
 

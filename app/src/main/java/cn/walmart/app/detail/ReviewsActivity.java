@@ -99,8 +99,8 @@ public class ReviewsActivity extends HyperBaseActivity {
                     FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                     TextView tag = (TextView) getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flex, false);
                     tag.setText(String.format(Locale.getDefault(), "%s(%d+)", it.get(i).getEvaluateTagName().trim(), it.get(i).getCount()));
-                    params.bottomMargin = dpToPx();
-                    params.setMarginEnd(dpToPx());
+                    params.bottomMargin = getResources().getDimensionPixelSize(R.dimen.dp_12);
+                    params.setMarginEnd(getResources().getDimensionPixelSize(R.dimen.dp_12));
                     tag.setLayoutParams(params);
                     binding.flex.addView(tag);
                 }
@@ -113,10 +113,6 @@ public class ReviewsActivity extends HyperBaseActivity {
         binding.ivBack.setOnClickListener(v -> finish());
         binding.srlRefresh.setEnableRefresh(false);
         binding.srlRefresh.setOnLoadMoreListener(refreshLayout -> viewModel.fetchCommonList(getGoodsId(), limit, page));
-    }
-
-    private int dpToPx() {
-        return (int) (12 * getResources().getDisplayMetrics().density + 0.5f);
     }
 
 }

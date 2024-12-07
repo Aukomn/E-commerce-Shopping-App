@@ -5,6 +5,9 @@ import android.util.Log;
 import java.util.Arrays;
 import java.util.List;
 
+import cn.walmart.app.platform.usercenter.bean.LocalMedia;
+import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
+
 
 public class OrderListBean {
 
@@ -165,6 +168,25 @@ public class OrderListBean {
         private int returnFailItemNum;
         private int returnOrderNum;
         private List<String> returnIds;
+
+        public  List<LocalMedia> selectList;
+        public  List<ShopBiaoQianDataBean.evaluateTagNamesDTO> evaluateTagNamesDTOList;
+
+        public List<ShopBiaoQianDataBean.evaluateTagNamesDTO> getEvaluateTagNamesDTOList() {
+            return evaluateTagNamesDTOList;
+        }
+
+        public void setEvaluateTagNamesDTOList(List<ShopBiaoQianDataBean.evaluateTagNamesDTO> evaluateTagNamesDTOList) {
+            this.evaluateTagNamesDTOList = evaluateTagNamesDTOList;
+        }
+
+        public List<LocalMedia> getSelectList() {
+            return selectList;
+        }
+
+        public void setSelectList(List<LocalMedia> selectList) {
+            this.selectList = selectList;
+        }
 
         public int getReturnSuccessItemNum() {
             return returnSuccessItemNum;
@@ -1079,7 +1101,7 @@ public class OrderListBean {
         private String orderCancelReasonStr;
         private String orderCsCancelReason;
         private String orderCancelDateStr;
-        private List<Items> items;
+        public List<Items> items;
 
         private List<SoVerificationCodeBean> soVerificationCodeList;
         //private String packageList;
