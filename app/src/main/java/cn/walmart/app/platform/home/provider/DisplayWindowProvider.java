@@ -188,6 +188,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             index = i;
         }
         ArrayList<Integer> mapKeys = new ArrayList<Integer>(map.keySet());
+        llProvider.removeAllViews();
         //动态添加view
         for (int i = 0; i < map.size(); i++) {
             int key = mapKeys.get(i);
