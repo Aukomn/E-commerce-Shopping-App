@@ -112,6 +112,9 @@ public class CategoryFragment extends BaseFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        if (!EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().register(this);
+        }
         binding = FragmentCategoryBinding.bind(view);
 
         binding.btnBack.setVisibility(showBack ? View.VISIBLE : View.GONE);
@@ -814,5 +817,13 @@ public class CategoryFragment extends BaseFragment {
     public void comeChangeCategory(CategoryEvent event) {
         String caId = event.getCategoryId();
         //todo:匹配类目
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        if (EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().unregister(this);
+        }
     }
 }
