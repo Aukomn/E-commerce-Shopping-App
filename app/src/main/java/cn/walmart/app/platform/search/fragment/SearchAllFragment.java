@@ -260,34 +260,12 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             case R.id.filter_deliverType_name:
                 filterView.clear();
                 int defaultDeliverCode = viewModel.defaultDelivery.getValue().deliveryCode;
-                switch (defaultDeliverCode) {
-                    case 1:
-                        if (params.getDeliveryCode() != defaultDeliverCode) {
-                            params.setDeliveryCode(defaultDeliverCode);
-                            tv_delivery.setImageResource(R.drawable.text_jisuda_selected);
-                        } else {
-                            params.setDeliveryCode(0);
-                            tv_delivery.setImageResource(R.drawable.text_jisuda_unselected);
-                        }
-                        break;
-                    case 2:
-                        if (params.getDeliveryCode() != defaultDeliverCode) {
-                            params.setDeliveryCode(defaultDeliverCode);
-                            tv_delivery.setImageResource(R.drawable.text_zhunshida_selected);
-                        } else {
-                            params.setDeliveryCode(0);
-                            tv_delivery.setImageResource(R.drawable.text_zhunshida_unselected);
-                        }
-                        break;
-                    case 3:
-                        if (params.getDeliveryCode() != defaultDeliverCode) {
-                            params.setDeliveryCode(defaultDeliverCode);
-                            tv_delivery.setImageResource(R.drawable.text_quanchengpei_selected);
-                        } else {
-                            params.setDeliveryCode(0);
-                            tv_delivery.setImageResource(R.drawable.text_quanchengpei_unselected);
-                        }
-                        break;
+                if (params.getDeliveryCode() != defaultDeliverCode) {
+                    params.setDeliveryCode(defaultDeliverCode);
+                    refreshDeliverImageText(defaultDeliverCode, true);
+                } else {
+                    params.setDeliveryCode(0);
+                    refreshDeliverImageText(defaultDeliverCode, false);
                 }
                 resetDataAndMode();
                 params.firstPage();
@@ -337,6 +315,32 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 });
                 break;
             default:
+                break;
+        }
+    }
+
+    private void refreshDeliverImageText(int defaultDeliverCode, boolean selected) {
+        switch (defaultDeliverCode) {
+            case 1:
+                if (selected) {
+                    tv_delivery.setImageResource(R.drawable.text_jisuda_selected);
+                } else {
+                    tv_delivery.setImageResource(R.drawable.text_jisuda_unselected);
+                }
+                break;
+            case 2:
+                if (selected) {
+                    tv_delivery.setImageResource(R.drawable.text_zhunshida_selected);
+                } else {
+                    tv_delivery.setImageResource(R.drawable.text_zhunshida_unselected);
+                }
+                break;
+            case 3:
+                if (selected) {
+                    tv_delivery.setImageResource(R.drawable.text_quanchengpei_selected);
+                } else {
+                    tv_delivery.setImageResource(R.drawable.text_quanchengpei_unselected);
+                }
                 break;
         }
     }
@@ -541,7 +545,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         });
 
         viewModel.defaultDelivery.observe(getViewLifecycleOwner(), data -> {
-            tv_delivery.setText(data.deliveryName);
+            refreshDeliverImageText(data.deliveryCode, false);
         });
 
         viewModel.needRefreshAllData.observe(getViewLifecycleOwner(), hasUpdate -> {

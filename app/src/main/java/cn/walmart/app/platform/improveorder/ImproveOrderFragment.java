@@ -3,6 +3,7 @@ package cn.walmart.app.platform.improveorder;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -126,7 +127,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     @BindView(R.id.recyclerView)
     RecyclerView recyclerView;
     @BindView(R.id.filter_deliverType_name)
-    TextView filter_deliverType_name;
+    ImageView filter_deliverType_name;
     @BindView(R.id.sort_saleNum_name)
     TextView sort_saleNum_name;
     @BindView(R.id.filter_price_name)
@@ -147,7 +148,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private GoodsDetailsViewModel detailsViewModel;
     private CategoryProductReq params = new CategoryProductReq();
     private SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
-    private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
     private Long addItemId;
     private String improveType;
     private String promotionId;
@@ -221,7 +221,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
         searchViewModel = new ViewModelProvider(this).get(SearchViewModel.class);
         searchViewModel.defaultDelivery.observe(getViewLifecycleOwner(), data -> {
-                filter_deliverType_name.setText(data.deliveryName);
+            filter_deliverType_name.setText(data.deliveryName);
         });
         searchViewModel.needRefreshAllData.observe(getViewLifecycleOwner(), hasUpdate -> {
             if (hasUpdate) {
@@ -383,25 +383,17 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 start(CartContainerFragment.newInstance());
                 break;
             case R.id.filter_deliverType:
-                int deliverCode = params.getDeliveryCode();
-                for (FilterEntity.DeliveryDTO deliveryDTO : this.filterList) {
-                    if (deliveryDTO.deliveryCode == deliverCode) {
-                        deliveryDTO.isSelected = true;
-                    } else {
-                        deliveryDTO.isSelected = false;
-                    }
+                filterView.clear();
+                int defaultDeliverCode = searchViewModel.defaultDelivery.getValue().deliveryCode;
+                if (params.getDeliveryCode() != defaultDeliverCode) {
+                    params.setDeliveryCode(defaultDeliverCode);
+                    refreshDeliverImageText(defaultDeliverCode, true);
+                } else {
+                    params.setDeliveryCode(0);
+                    refreshDeliverImageText(defaultDeliverCode, false);
                 }
-                filterView.showImproveDeliverView(this.filterList, (name, deliverCode1) -> {
-                    params.setDeliveryCode(deliverCode1);
-                    params.firstPage();
-                    filter_deliverType_name.setText(name);
-                    if (deliverCode1 == 0) {
-                        filter_deliverType_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                    } else {
-                        filter_deliverType_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                    }
-                    resetAndGetImproveData();
-                });
+                params.firstPage();
+                resetAndGetImproveData();
                 break;
             case R.id.sort_saleNum:
                 String text = sort_saleNum_name.getText().toString();
@@ -433,6 +425,32 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     filter_price_name.setText(name);
                     resetAndGetImproveData();
                 });
+                break;
+        }
+    }
+
+    private void refreshDeliverImageText(int defaultDeliverCode, boolean selected) {
+        switch (defaultDeliverCode) {
+            case 1:
+                if (selected) {
+                    filter_deliverType_name.setImageResource(R.drawable.text_jisuda_selected);
+                } else {
+                    filter_deliverType_name.setImageResource(R.drawable.text_jisuda_unselected);
+                }
+                break;
+            case 2:
+                if (selected) {
+                    filter_deliverType_name.setImageResource(R.drawable.text_zhunshida_selected);
+                } else {
+                    filter_deliverType_name.setImageResource(R.drawable.text_zhunshida_unselected);
+                }
+                break;
+            case 3:
+                if (selected) {
+                    filter_deliverType_name.setImageResource(R.drawable.text_quanchengpei_selected);
+                } else {
+                    filter_deliverType_name.setImageResource(R.drawable.text_quanchengpei_unselected);
+                }
                 break;
         }
     }
