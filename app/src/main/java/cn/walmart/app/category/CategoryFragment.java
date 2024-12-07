@@ -154,7 +154,7 @@ public class CategoryFragment extends BaseFragment {
 
         binding.btnPrice.setOnClickListener(v -> {
             binding.cbPrice.setChecked(true);
-            int sortBy = params.getSortBy() != null ? params.getSortBy() : SortType.DEFAULT;
+            Integer sortBy = params.getSortBy() != null ? params.getSortBy() : SortType.DEFAULT;
             if (params.getField() == null || params.getField().equals(FieldType.SALE_NUM)) {
                 sortBy = SortType.DEFAULT;
             }
@@ -222,6 +222,7 @@ public class CategoryFragment extends BaseFragment {
 
         primaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             //  刷新二级分类列表、三级分类列表 、 商品列表数据
+            mViewModel.isNewProduct = 1;
             for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
                 primaryCategoryAdapter.getData().get(i).setChecked(i == position);
                 primaryCategoryAdapter.notifyItemChanged(i);
@@ -245,6 +246,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvSecondaryCategory.setItemAnimator(null);
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            mViewModel.isNewProduct = 1;
             //   刷新三级分类列表、商品列表
             for (int i = 0; i < secondaryCategoryAdapter.getData().size(); i++) {
                 secondaryCategoryAdapter.getData().get(i).setSelected(i == position);
@@ -301,6 +303,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvThreeCategory.setItemAnimator(null);
         binding.rvThreeCategory.setAdapter(threeCategoryAdapter);
         threeCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            mViewModel.isNewProduct = 1;
             //  刷新商品数据
             for (int i = 0; i < threeCategoryAdapter.getData().size(); i++) {
                 threeCategoryAdapter.getData().get(i).setSelected(i == position);
@@ -358,9 +361,11 @@ public class CategoryFragment extends BaseFragment {
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
 
                 if (mViewModel.isHaveNext == 1) {
+                    mViewModel.isNewProduct = 0;
                     loadMoreData(productAdapter.getData().get(productAdapter.getItemCount() - 1).categoryId, 0);
                     return;
                 }
+                mViewModel.isNewProduct = 1;
                 // 和下拉刷新相反，加载下一分类
                 // 有三级分类的情况
                 if (!threeCategoryAdapter.getData().isEmpty()) {
@@ -465,6 +470,7 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private void refresh(@NonNull RefreshLayout refreshLayout) {
+        mViewModel.isNewProduct = 1;
         // 下拉刷新时，加载前一个三级分类数据，如果没有三级分类或者三级分类已加载完，
         // 就加载二级分类前一个类的数据（此时三级分类默认加载第一个）
         //如果二级分类加载完就加载一级分类前一个分类的数据
