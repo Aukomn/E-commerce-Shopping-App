@@ -304,11 +304,14 @@ public class PlatformHomeFragment extends BaseFragment {
     private YJGEmptyView emptyView = null;
 
     private boolean isHomeModel = true;
+    private String type = "1";
+    private String id = null;
 
-    public static PlatformHomeFragment newInstance(String id) {
+    public static PlatformHomeFragment newInstance(String id, String name) {
         Bundle args = new Bundle();
         PlatformHomeFragment fragment = new PlatformHomeFragment();
         args.putString("id", id);
+        args.putString("name", name);
         fragment.setArguments(args);
         return fragment;
     }
@@ -316,14 +319,23 @@ public class PlatformHomeFragment extends BaseFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        if (getIntentId() != null) {
+        if (getIntentId() != null && getIntentName() != null) {
             isHomeModel = false;
+            type = "2";
+            id = getIntentId();
         }
     }
 
     private String getIntentId() {
         if (getArguments() != null && !TextUtils.isEmpty(getArguments().getString("id"))) {
             return getArguments().getString("id");
+        }
+        return null;
+    }
+
+    private String getIntentName() {
+        if (getArguments() != null && !TextUtils.isEmpty(getArguments().getString("name"))) {
+            return getArguments().getString("name");
         }
         return null;
     }
@@ -507,17 +519,17 @@ public class PlatformHomeFragment extends BaseFragment {
             ImmersionBar.with(this).titleBar(R.id.ly_search_bar).init();
         }
 
-        // 首页悬浮活动按钮弹窗查询
-        ShareInfo info = ShareInfo.getInstance();
-
-        if (!info.isClickCouponPopup & AccountHelper.getInstance().isLogin()) {
-            promotionQueryPromotionPackageInfo();
-        }
-        if (!AccountHelper.getInstance().isLogin() && mActiveSmallIV != null && mActiveSmallIV.getVisibility() == View.VISIBLE) {
-            mActiveSmallIV.setVisibility(View.GONE);
-        }
-
         if (isHomeModel) {
+
+            // 首页悬浮活动按钮弹窗查询
+            ShareInfo info = ShareInfo.getInstance();
+
+            if (!info.isClickCouponPopup & AccountHelper.getInstance().isLogin()) {
+                promotionQueryPromotionPackageInfo();
+            }
+            if (!AccountHelper.getInstance().isLogin() && mActiveSmallIV != null && mActiveSmallIV.getVisibility() == View.VISIBLE) {
+                mActiveSmallIV.setVisibility(View.GONE);
+            }
 
             getQrCodeConfig();
 
@@ -534,7 +546,9 @@ public class PlatformHomeFragment extends BaseFragment {
         }
 
         if (ShareInfo.getInstance().isPositionerInited()) {
-            requestHomeData();
+            if (isHomeModel || mCmsHomeAdapter==null || mCmsHomeAdapter.getData().isEmpty()) {
+                requestHomeData();
+            }
         }
 
     }
@@ -546,7 +560,7 @@ public class PlatformHomeFragment extends BaseFragment {
         if (isHomeModel) {
             getDeliveryTime();
         }
-        getWidgetsInfo(true);
+        getWidgetsInfo(true, type, id);
     }
 
     /**
@@ -640,6 +654,18 @@ public class PlatformHomeFragment extends BaseFragment {
                 mPushViewModel.bindUser(this);
             }
 
+        } else {
+            if (getView() == null) return;
+            getView().findViewById(R.id.ly_search_style_A).setVisibility(View.GONE);
+            getView().findViewById(R.id.ly_location_style_A).setVisibility(View.GONE);
+            getView().findViewById(R.id.ly_message_style_A).setVisibility(View.GONE);
+            getView().findViewById(R.id.iv_not_home_back).setOnClickListener(v -> {
+                System.out.println("=======>pop");
+                pop();
+            });
+            getView().findViewById(R.id.iv_not_home_back).setVisibility(View.VISIBLE);
+            getView().findViewById(R.id.tv_not_home_title).setVisibility(View.VISIBLE);
+            ((TextView) getView().findViewById(R.id.tv_not_home_title)).setText(getIntentName());
         }
 
         imagePopup = new ImagePopup(getContext());
@@ -668,7 +694,7 @@ public class PlatformHomeFragment extends BaseFragment {
             public void onRefresh(@NonNull RefreshLayout refreshLayout) {
                 super.onRefresh(refreshLayout);
                 //上拉刷新，获取首页组件
-                getWidgetsInfo(true);
+                getWidgetsInfo(true, type, id);
                 mRefreshLy.finishRefresh(1500);
             }
 
@@ -1014,7 +1040,7 @@ public class PlatformHomeFragment extends BaseFragment {
      * 获取首页组件
      */
     @SuppressLint("CheckResult")
-    private void getWidgetsInfo(boolean loading) {
+    private void getWidgetsInfo(boolean loading, String type, String id) {
         String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
@@ -1026,7 +1052,7 @@ public class PlatformHomeFragment extends BaseFragment {
             return;
         }
         RetrofitClient.getInstance().getNewApiService()
-                .getPageWidget("zh_CN", "1", areaCode, cityCode, latLng.latitude, latLng.longitude, positioner, null, null, null)
+                .getPageWidget("zh_CN", type, areaCode, cityCode, latLng.latitude, latLng.longitude, positioner, id, null, null)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -1581,7 +1607,7 @@ public class PlatformHomeFragment extends BaseFragment {
     //登录登出需要刷新首页，更新团长状态
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLoginSuccess(LoginSuccessEvent loginSuccessEvent) {
-        getWidgetsInfo(true);
+        getWidgetsInfo(true, type, id);
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -1600,7 +1626,7 @@ public class PlatformHomeFragment extends BaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onUserInfoSaved(UserInfoSavedEvent event) {
-        if(isHomeModel){
+        if (isHomeModel) {
             mPushViewModel.bindUser(this);
         }
     }
