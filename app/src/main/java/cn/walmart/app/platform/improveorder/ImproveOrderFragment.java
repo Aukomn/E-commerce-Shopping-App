@@ -3,6 +3,7 @@ package cn.walmart.app.platform.improveorder;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -132,6 +133,10 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     TextView sort_saleNum_name;
     @BindView(R.id.filter_price_name)
     TextView filter_price_name;
+    @BindView(R.id.filter_price_name_checkBox)
+    CheckBox cb_price;
+    @BindView(R.id.sort_saleNum_name_checkBox)
+    CheckBox cb_sort_saleNum;
     @BindView(R.id.filterView)
     FilterView filterView;
     @BindView(R.id.tv_cart_badge)
@@ -398,16 +403,18 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             case R.id.sort_saleNum:
                 String text = sort_saleNum_name.getText().toString();
                 filterView.showImproveSortView(text, (name, fieldType, sortType) -> {
-                    params.setField(fieldType);
-                    params.setSortBy(sortType);
-                    params.firstPage();
-
                     sort_saleNum_name.setText(name);
                     if (fieldType.equals(FieldType.SALE_NUM)) {
                         sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                        cb_sort_saleNum.setChecked(false);
                     } else {
                         sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                        cb_sort_saleNum.setChecked(true);
                     }
+
+                    params.setField(fieldType);
+                    params.setSortBy(sortType);
+                    params.firstPage();
                     resetAndGetImproveData();
                 });
                 break;
@@ -418,8 +425,10 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
                     if (name.equals("全部")) {
                         name = "价格区间";
+                        cb_price.setChecked(false);
                         filter_price_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
                     } else {
+                        cb_price.setChecked(true);
                         filter_price_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
                     }
                     filter_price_name.setText(name);
