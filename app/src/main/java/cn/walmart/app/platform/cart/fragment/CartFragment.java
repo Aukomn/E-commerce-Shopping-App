@@ -1222,7 +1222,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     tv_freightStatus.setClickable(false);
                     tv_freightStatus.setVisibility(View.GONE);
                 } else {
-                    tv_freightStatus.setText(!TextUtils.isEmpty(cartStoreListBean.getFreightDesc()) ? cartStoreListBean.getFreightDesc() +" >" : "" );
+                    tv_freightStatus.setText(!TextUtils.isEmpty(cartStoreListBean.getFreightDesc()) ? cartStoreListBean.getFreightDesc() + " >" : "");
                     tv_freightStatus.setClickable(true);
                     tv_freightStatus.setVisibility(View.VISIBLE);
                 }
@@ -1268,7 +1268,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     if (cartStoreListBean.getCartStoreHermesList().get(i).getItemList() != null &&
                             cartStoreListBean.getCartStoreHermesList().get(i).getItemList().size() > 0) {
 
-                        if (!TextUtils.isEmpty(cartStoreListBean.getCartStoreHermesList().get(i).getCartHermesId())) {
+                        if (!TextUtils.isEmpty(cartStoreListBean.getCartStoreHermesList().get(i).getCartHermesId()) && cartStoreListBean.getCartStoreHermesList().get(i).getHermesList() != null && cartStoreListBean.getCartStoreHermesList().get(i).getHermesList().size() > 0) {
                             hermesListBean1 = cartStoreListBean.getCartStoreHermesList().get(i).getHermesList().get(0);
                             for (int j = 0; j < cartStoreListBean.getCartStoreHermesList().get(i).getItemList().size(); j++) {
                                 hermesListBean.add(hermesListBean1);

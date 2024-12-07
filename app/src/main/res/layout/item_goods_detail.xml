@@ -281,8 +281,8 @@
                     app:contentTextSize="@dimen/sp_12"
                     app:contentWidth="@dimen/dp_36"
                     app:editable="false"
-                    app:leftResources="@mipmap/ic_cart_subtract_gray_cart"
-                    app:rightResources="@mipmap/ic_cart_add_red_cart" />
+                    app:leftResources="@mipmap/ic_cart_subtract_black"
+                    app:rightResources="@mipmap/ic_cart_add_black" />
             </RelativeLayout>
         </LinearLayout>
 
