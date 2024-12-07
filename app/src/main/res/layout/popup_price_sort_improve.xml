@@ -20,7 +20,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/dp_6"
             tools:itemCount="2"
-            tools:listitem="@layout/item_three_category" />
+            tools:listitem="@layout/item_filter_deliver_item" />
 
         <LinearLayout
             android:layout_width="match_parent"
