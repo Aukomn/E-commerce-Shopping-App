@@ -160,9 +160,9 @@
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/sort_container"
+                android:id="@+id/ll_sort"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="34dp"
                 android:background="#FFFFFFFF">
 
                 <LinearLayout
@@ -175,7 +175,7 @@
                     <ImageView
                         android:id="@+id/filter_deliverType_name"
                         android:layout_width="wrap_content"
-                        android:layout_height="16dp"
+                        android:layout_height="15dp"
                         android:layout_gravity="center"
                         android:gravity="center_vertical"
                         android:scaleType="centerInside"
@@ -197,9 +197,9 @@
                         android:layout_gravity="center"
                         android:drawablePadding="3dp"
                         android:gravity="center_vertical"
-                        android:text="销量从高到低"
+                        android:text="综合排序"
                         android:textColor="@color/color_5c6163"
-                        android:textSize="14sp" />
+                        android:textSize="13sp" />
 
                     <CheckBox
                         android:id="@+id/sort_saleNum_name_checkBox"
@@ -228,7 +228,7 @@
                         android:gravity="center_vertical"
                         android:text="价格区间"
                         android:textColor="@color/color_5c6163"
-                        android:textSize="14sp" />
+                        android:textSize="13sp" />
 
                     <CheckBox
                         android:id="@+id/filter_price_name_checkBox"

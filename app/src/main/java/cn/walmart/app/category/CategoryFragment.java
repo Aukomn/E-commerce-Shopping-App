@@ -150,13 +150,16 @@ public class CategoryFragment extends BaseFragment {
             binding.sortSaleNumNameCheckBox.setChecked(true);
             binding.filterPriceNameCheckBox.setChecked(false);
             String text = binding.sortSaleNumName.getText().toString();
-            binding.filterView.showImproveSortView(text, (closeClick, name, fieldType, sortType) -> {
+            binding.filterView.showImproveSortView(true, text, (closeClick, name, fieldType, sortType) -> {
                 binding.sortSaleNumNameCheckBox.setChecked(false);
                 if (closeClick) {
                     return;
                 }
+                switch (text){
+
+                }
                 binding.sortSaleNumName.setText(name);
-                if (fieldType.equals(FieldType.SALE_NUM)) {
+                if (fieldType == null) {
                     binding.sortSaleNumName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
                 } else {
                     binding.sortSaleNumName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
@@ -203,6 +206,7 @@ public class CategoryFragment extends BaseFragment {
         binding.btnReload.setOnClickListener(v -> refresh(binding.refreshLayout));
 
     }
+
     private void refreshDeliverImageText(int defaultDeliverCode, boolean selected) {
         switch (defaultDeliverCode) {
             case 1:

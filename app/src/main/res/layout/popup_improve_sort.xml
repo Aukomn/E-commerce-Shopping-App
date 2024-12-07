@@ -22,6 +22,20 @@
             android:layout_height="wrap_content">
 
             <RadioButton
+                android:id="@+id/btn_default"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/transparent"
+                android:button="@null"
+                android:checked="true"
+                android:drawableEnd="@drawable/select_price_item_check"
+                android:paddingTop="@dimen/dp_10"
+                android:paddingBottom="@dimen/dp_10"
+                android:text="@string/sort_default"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_13" />
+
+            <RadioButton
                 android:id="@+id/btn_sale_num"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

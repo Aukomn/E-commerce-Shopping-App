@@ -31,6 +31,15 @@ import cn.walmart.app.platform.improveorder.PriceFilterAdapter;
 
 public class FilterView extends LinearLayout {
 
+    public static final String SORT_DEFAULT = "综合排序";
+    public static final String SORT_SALE_NUM_FROM_HIGH_TO_LOW = "销量从高到低";
+    public static final String SORT_PRICE_FROM_HIGH_TO_LOW = "价格从高到低";
+    public static final String SORT_PRICE_FROM_LOW_TO_HIGH = "价格从低到高";
+
+    public static final String SORT_DEFAULT_SHORT = "综合";
+    public static final String SORT_SALE_NUM_FROM_HIGH_TO_LOW_SHORT = "销量";
+    public static final String SORT_PRICE_SHORT = "价格";
+
     public String currentTab = "clear";
 
     public FilterView(Context context, @Nullable AttributeSet attrs) {
@@ -346,7 +355,7 @@ public class FilterView extends LinearLayout {
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
 
-    public void showImproveSortView(String currentLabel, FilterSortCallback callback) {
+    public void showImproveSortView(boolean hasDefault, String currentLabel, FilterSortCallback callback) {
         clear();
         if (currentTab.equals("showImproveSortView")) {
             currentTab = "clear";
@@ -355,30 +364,53 @@ public class FilterView extends LinearLayout {
         }
         currentTab = "showImproveSortView";
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_improve_sort, null);
+        String textDefault = getContext().getString(R.string.sort_default);
         String textSale = getContext().getString(R.string.sale_num_from_high_to_low);
         String textPriceLowToHigh = getContext().getString(R.string.price_from_low_to_high);
         String textPriceHighToLow = getContext().getString(R.string.price_from_high_to_low);
-        if (currentLabel == null) {
-            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
-            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
+        if (!hasDefault) {
+            view.findViewById(R.id.btn_default).setVisibility(GONE);
+        }
+        switch (currentLabel) {
+            case SORT_DEFAULT:
+                break;
+            case SORT_SALE_NUM_FROM_HIGH_TO_LOW:
+                break;
+            case SORT_PRICE_FROM_HIGH_TO_LOW:
+                break;
+            case SORT_PRICE_FROM_LOW_TO_HIGH:
+                break;
+        }
+        if (currentLabel == null || currentLabel.equals(textDefault)) {
+            if (hasDefault) {
+                ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(true);
+                ((RadioButton) view.findViewById(R.id.btn_default)).setTypeface(null, Typeface.BOLD);
+            } else {
+                ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
+                ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
+            }
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         } else if (currentLabel.equals(textSale)) {
+            ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         } else if (currentLabel.equals(textPriceLowToHigh)) {
+            ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(true);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setTypeface(null, Typeface.BOLD);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         } else if (currentLabel.equals(textPriceHighToLow)) {
+            ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(true);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setTypeface(null, Typeface.BOLD);
         } else {
+            ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
@@ -389,6 +421,11 @@ public class FilterView extends LinearLayout {
         RadioGroup mRadioGroup = findViewById(R.id.radioGroup);
         mRadioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
             switch (checkedId) {
+                case R.id.btn_default:
+                    callback.callback(false, textDefault, null, 0);
+                    currentTab = "clear";
+                    clear();
+                    break;
                 case R.id.btn_sale_num:
                     callback.callback(false, textSale, FieldType.SALE_NUM, SortType.DEC);
                     currentTab = "clear";
@@ -407,7 +444,35 @@ public class FilterView extends LinearLayout {
             }
         });
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
+    }
 
+    public String transShort(String labelText) {
+        switch (labelText) {
+            case SORT_DEFAULT:
+                return SORT_DEFAULT_SHORT;
+            case SORT_SALE_NUM_FROM_HIGH_TO_LOW:
+                return SORT_SALE_NUM_FROM_HIGH_TO_LOW_SHORT;
+            case SORT_PRICE_FROM_HIGH_TO_LOW:
+            case SORT_PRICE_FROM_LOW_TO_HIGH:
+                return SORT_PRICE_SHORT;
+            default:
+                return SORT_DEFAULT;
+        }
+    }
+
+    public String transLong(String labelText) {
+        switch (labelText) {
+            case SORT_DEFAULT_SHORT:
+                return SORT_DEFAULT;
+            case SORT_SALE_NUM_FROM_HIGH_TO_LOW_SHORT:
+                return SORT_SALE_NUM_FROM_HIGH_TO_LOW;
+            case SORT_PRICE_FROM_HIGH_TO_LOW_SHORT:
+                return SORT_PRICE_FROM_HIGH_TO_LOW;
+            case SORT_PRICE_FROM_LOW_TO_HIGH_SHORT:
+                return SORT_PRICE_FROM_LOW_TO_HIGH;
+            default:
+                return SORT_DEFAULT;
+        }
     }
 
     @Deprecated
