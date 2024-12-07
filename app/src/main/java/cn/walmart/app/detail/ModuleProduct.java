@@ -128,7 +128,7 @@ public class ModuleProduct {
             binding.tvGoodsLinePrice.setVisibility(View.GONE);
             if (secondPrice != null) {
                 binding.tvGoodsLinePrice.setVisibility(View.VISIBLE);
-                binding.tvGoodsLinePrice.setText(String.format(Locale.getDefault(), "¥%2f", secondPrice));
+                binding.tvGoodsLinePrice.setText(String.format(Locale.getDefault(), "¥%.2f", secondPrice));
                 binding.tvGoodsLinePrice.setPaintFlags(binding.tvGoodsLinePrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
             }
 

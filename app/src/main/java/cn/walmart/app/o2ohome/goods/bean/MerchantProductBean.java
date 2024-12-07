@@ -216,7 +216,8 @@ public class MerchantProductBean {
         public Long merchantId;
         public Integer storeId;
         public Object deliveryType;
-        public Object specialProductDescUrl;
+        public String specialProductDescUrl;
+        public String complianceDesc;
         public Object refundRate;
 
         public String extField1;//温区(1:常温，2:活鲜，3:冷鲜，4:冰鲜，5:冷藏，6:冷冻)
