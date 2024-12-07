@@ -243,62 +243,6 @@ public class OrderListFragment extends BaseFragment {
         mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
             @Override
             public void goPay(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void goMakeInvoice(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void buyAgain(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void onCommon(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void onCancel(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void onRemoveOrder(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void onSHOrder(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void onImageClick(int itempos) {
-
-            }
-
-            @Override
-            public void onLookInvoiceClick(OrderListEntity item) {
-
-            }
-
-            @Override
-            public void onOpenInvoiceClick(OrderListEntity item) {
-
-            }
-
-            @Override
-            public void onMore() {
-
-            }
-        });
-        mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
-            @Override
-            public void goPay(OrderListEntity item, int position) {
                 if (!TextUtils.isEmpty(item.parentOrderCode) && !item.parentOrderCode.equals("0")) {
                     if (item.orderStatus == 1010) {
                         getGoodList(item.parentOrderCode, true);//合并支付
@@ -356,9 +300,7 @@ public class OrderListFragment extends BaseFragment {
             @Override
             public void onImageClick(int itempos) {
                 String orderId = mAdapter.getItem(itempos).orderCode;
-                //{"code":"0","message":"成功","data":[2412060000049858],"success":true}
              ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
-               // ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance("2412060000049858"));
             }
             @Override
             public void onLookInvoiceClick(OrderListEntity item) {//查看开票

@@ -66,6 +66,7 @@ import cn.walmart.app.platform.usercenter.layoutmanage.FlowLayoutManager;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.utils.KeyboardUtils;
 import cn.walmart.app.utils.UrlUtils;
 import cn.walmart.app.widget.StateButton;
 import io.reactivex.Observable;
@@ -147,6 +148,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
     private int imageSelPosinfather;
     private int imageSelPosinson;
+    EditText editTextInput;
 
     public static ToEvaluateShopFragment newInstance(String param1, String param2) {
         ToEvaluateShopFragment fragment = new ToEvaluateShopFragment();
@@ -256,7 +258,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
         layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
         recyclerEvaluate.setLayoutManager(layoutManager);
         recyclerEvaluate.setHasFixedSize(true);
-
         setRecyCommotView();
         reccy_QSMYDView.setLayoutManager(new FlowLayoutManager());
         reccy_QSMYDView.setHasFixedSize(true);
@@ -369,6 +370,15 @@ public class ToEvaluateShopFragment extends BaseFragment {
                             .into(iv_picture);
                 }
                 EditText et_pingjia=holder.getView(R.id.et_pingjia);
+                editTextInput=et_pingjia;
+                if(position==0){
+                    InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+                    imm.showSoftInput(et_pingjia, InputMethodManager.SHOW_IMPLICIT);
+                    et_pingjia.setFocusable(true);
+                    et_pingjia.requestFocus();
+                    imm.showSoftInput(et_pingjia,0);
+                }
+
                 TextView tv_wordText=holder.getTextView(R.id.tv_wordText);
                 et_pingjia.addTextChangedListener(new TextWatcher() {
                     @Override
@@ -417,7 +427,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 recy_PJBQView.setLayoutManager(new FlowLayoutManager());
                 recy_PJBQView.setHasFixedSize(true);
                 getShopBiaoQian(position,orderlist.get(position).getTypePJ(),recy_PJBQView);
-//                recy_PJBQView.setAdapter(BaseRVAdapterSP);
                 RecyclerView recy_imageView=holder.getView(R.id.recy_imageView);
                 recy_imageView.setLayoutManager(new GridLayoutManager(getActivity(),4,LinearLayoutManager.VERTICAL,false));
                 if(orderlist.get(position).getSelectList()==null){
@@ -425,8 +434,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     localMedia.add(new LocalMedia());
                     orderlist.get(position).setSelectList(localMedia);
                 }
-//                BaseRVAdapter
-                        baseRVAdapterImage= new BaseRVAdapter(getActivity(),orderlist.get(position).getSelectList()) {
+                baseRVAdapterImage= new BaseRVAdapter(getActivity(),orderlist.get(position).getSelectList()) {
                     @Override
                     public int getLayoutId(int viewType) {
                         return R.layout.recy_image_updata_layout;
@@ -515,6 +523,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     @Override
                     public void onClick(View view) {
                         orderlist.get(position).setTypePJ("0");
+                        KeyboardUtils.showSoftInput(et_pingjia);
                         et_pingjia.setText("");
                         getShopBiaoQian(position ,"0",recy_PJBQView);
                         notifyItemChanged(position);
@@ -585,6 +594,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 for (int i=0;i<orderlist.size();i++){
                     orderlist.get(i).setTypePJ("0");
                 }
+                KeyboardUtils.showSoftInput(editTextInput);
                 baseRVAdapterAll.notifyDataSetChanged();
                 tv_QSMYD.setVisibility(View.VISIBLE);
                 tv_SJMYD.setVisibility(View.VISIBLE);
