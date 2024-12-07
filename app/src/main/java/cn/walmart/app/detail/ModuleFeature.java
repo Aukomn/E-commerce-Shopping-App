@@ -1,5 +1,6 @@
 package cn.walmart.app.detail;
 
+import android.text.TextUtils;
 import android.view.View;
 import android.webkit.WebView;
 import android.widget.LinearLayout;
@@ -34,7 +35,7 @@ public class ModuleFeature {
                 return;
             }
             binding.groupGoodsFeature.setVisibility(View.VISIBLE);
-            StringBuilder builder = new StringBuilder("<head><style>img{max-width: 100%; width:auto; height: auto;}</style></head>");
+            StringBuilder builder = new StringBuilder("<head><style>img{max-width: 100%; width:auto; height: auto;} div{text-align: center; width: 100%; word-wrap: break-word;}</style></head>");
             for (String content : it) {
                 if (!content.contains("<p>") && !content.contains("<img>") && (content.contains(".jpg") || content.contains(".png") || content.contains(".jpeg"))) {
                     builder.append(String.format(Locale.getDefault(), "<img src='%s' />", content));
@@ -42,6 +43,14 @@ public class ModuleFeature {
                     builder.append(content.replaceAll("<p>", "").replaceAll("</p>", ""));
                 }
                 builder.append("<br/>");
+            }
+            if (viewModel.productInfoVO.getValue() != null) {
+                if (!TextUtils.isEmpty(viewModel.productInfoVO.getValue().specialProductDescUrl)) {
+                    builder.append(String.format(Locale.getDefault(), "<img src='%s' />", viewModel.productInfoVO.getValue().specialProductDescUrl));
+                }
+                if (!TextUtils.isEmpty(viewModel.productInfoVO.getValue().complianceDesc)) {
+                    builder.append(String.format(Locale.getDefault(), "<div><b>%s</b></div>", viewModel.productInfoVO.getValue().complianceDesc));
+                }
             }
             WebView webView = new WebView(fragment.getContext());
             webView.loadDataWithBaseURL(null, builder.toString(), "text/html", "UTF-8", null);

@@ -13,7 +13,7 @@ public class MoneyCardItemBean {
     private String tag;//右上角标签
     private int hermesType;//券类型
     private int receiveNum;//数量
-    private int useLimit;//使用限制0无限制其他订单满金额使用
+    private float useLimit;//使用限制0无限制其他订单满金额使用
     private Object isDirectionalCoupon;//是否定向券
     private Object isSupportIssueCoupon;//是否支持发券
     private int couponScope;//优惠券类型:(2-全场券,21-商品券)
@@ -133,11 +133,11 @@ public class MoneyCardItemBean {
         this.receiveNum = receiveNum;
     }
 
-    public int getUseLimit() {
+    public float getUseLimit() {
         return useLimit;
     }
 
-    public void setUseLimit(int useLimit) {
+    public void setUseLimit(float useLimit) {
         this.useLimit = useLimit;
     }
 

@@ -3698,6 +3698,13 @@ public class WalmartCheckoutBean implements Parcelable {
         private boolean selected;
         private String estimateDate;
 
+        // 方法来比较两个EstimateTimeList对象的指定字段
+        public static boolean areFieldsEqual(EstimateTimeList list1, EstimateTimeList list2) {
+            return list1.getBeginTime().equals(list2.getBeginTime()) &&
+                    list1.getEndTime().equals(list2.getEndTime()) &&
+                    list1.getEstimateDate().equals(list2.getEstimateDate());
+        }
+
         public String getEstimateDate() {
             return estimateDate;
         }

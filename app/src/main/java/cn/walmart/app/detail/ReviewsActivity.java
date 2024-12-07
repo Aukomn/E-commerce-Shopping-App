@@ -32,7 +32,7 @@ public class ReviewsActivity extends HyperBaseActivity {
     private ActivityReviewsBinding binding;
     private ReviewsViewModel viewModel;
     private BaseQuickAdapter<ReviewsData, BaseViewHolder> adapter;
-    private final int limit = 20;
+    private final int limit = 10;
     private int page = 1;
 
     @Override

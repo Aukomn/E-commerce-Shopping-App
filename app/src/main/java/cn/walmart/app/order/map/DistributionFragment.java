@@ -371,7 +371,6 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
 
     }
 
-    ///oms-api/frontapi/myorderlogistics/order/logistics/get
     private void getetLogisticInfoType() {
         HashMap<String, Object> map = new HashMap<>();
         map.put("orderCode", orderId);

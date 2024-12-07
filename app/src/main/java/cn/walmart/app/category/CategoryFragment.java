@@ -46,7 +46,7 @@ public class CategoryFragment extends BaseFragment {
     private FragmentCategoryBinding binding;
     private CategoryViewModel mViewModel;
 
-    private String categoryId = "";
+    private String categoryCode = "";
     private boolean showBack = false;
     private boolean isFirst = true;
     private final CategoryProductReq params = new CategoryProductReq();
@@ -81,14 +81,6 @@ public class CategoryFragment extends BaseFragment {
         return new CategoryFragment();
     }
 
-    public static CategoryFragment newInstance2(boolean showBack, String categoryId) {
-        CategoryFragment fragment = new CategoryFragment();
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("showBack", showBack);
-        bundle.putString("categoryId", categoryId);
-        fragment.setArguments(bundle);
-        return new CategoryFragment();
-    }
 
     @Override
     protected int getLayoutId() {
@@ -103,10 +95,7 @@ public class CategoryFragment extends BaseFragment {
             return;
         }
         showBack = bundle.getBoolean("showBack");
-        categoryId = bundle.getString("categoryId");
-        if (StringUtil.isEmpty(categoryId)) {
-            categoryId = "";
-        }
+
     }
 
     @Override
@@ -655,11 +644,11 @@ public class CategoryFragment extends BaseFragment {
             List<CategoryEntity.CategoryList> list = data.getCategoryList();
             if (!ObjectUtils.isEmpty(list)) {
 
-                if (!StringUtil.isEmpty(categoryId)) {
+                if (!StringUtil.isEmpty(categoryCode)) {
                     for (int i = 0; i < list.size(); i++) {
-                        if (categoryId.equals(list.get(i).getId())) {
+                        if (categoryCode.equals(list.get(i).getCategoryCode())) {
                             firstIndex = i;
-                            updateFirstData();
+                            break;
                         }
                     }
                     params.setFirstFrontCateIds(String.valueOf(list.get(firstIndex).getId()));
@@ -670,7 +659,7 @@ public class CategoryFragment extends BaseFragment {
                     mViewModel.getNextLevelCateList(CategoryFragment.this, list.get(firstIndex).getId());
                 }
                 primaryCategoryAdapter.setNewData(list);
-
+                updateFirstData();
             }
         });
 
@@ -818,8 +807,22 @@ public class CategoryFragment extends BaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void comeChangeCategory(CategoryEvent event) {
-        String caId = event.getCategoryId();
+        categoryCode = event.getCategoryId();
         //todo:匹配类目
+        mViewModel.isNewProduct = 1;
+        if (primaryCategoryAdapter.getData() != null && primaryCategoryAdapter.getData().size() > 0) {
+            Long id = 0L;
+            for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
+                if (categoryCode.equals(primaryCategoryAdapter.getData().get(i).getCategoryCode())) {
+                    firstIndex = i;
+                    id = primaryCategoryAdapter.getData().get(i).getId();
+                    updateFirstData();
+                    break;
+                }
+            }
+            params.setFirstFrontCateIds(String.valueOf(id));
+            mViewModel.getNextLevelCateList(CategoryFragment.this, id);
+        }
     }
 
     @Override
