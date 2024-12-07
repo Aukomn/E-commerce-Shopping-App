@@ -51,7 +51,7 @@
     <string name="str_discount">%s折</string>
     <string name="str_rush_to_purchase">立即抢购</string>
     <string name="str_already_end">已经到底了！</string>
-    <string name="str_login_register">登录/注册</string>
+    <string name="str_login_register">登录/注册 ></string>
     <string name="str_vip">贵宾会员</string>
     <string name="str_rebate_vouchers">返利券</string>
     <string name="str_gift_card">电子购物卡</string>

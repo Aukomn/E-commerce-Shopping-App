@@ -100,8 +100,10 @@ import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.dialog.CornerRound;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.PictureEntityEvent;
+import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.group.fragment.PartnerHomePageFragment;
 import cn.walmart.app.group.fragment.PartnerHomePageNewFragment;
+import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.MemberCashCouponBean;
 import cn.walmart.app.login.bean.MemberInfoBean;
@@ -2260,7 +2262,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         //开卡状态 0.未开过卡 1.未过期  2.即将过期（7天内） 3.已过期30天内  4.已过期30天以上
         if (!isLogin) {
             mTvMoneyCard.setTextColor(getResources().getColor(R.color.white));
-            mTvMoneyCard.setText("注册即送超值省钱卡 每月可用" + cardBean.getCouponTotalNum() + "张券");
+            /*mTvMoneyCard.setText("注册即送超值省钱卡 每月可用" + cardBean.getCouponTotalNum() + "张券");*/
+            mTvMoneyCard.setText("注册即送超值省钱卡 每月可用12张券");
             mTvMoneyCard.setBackground(null);
         } else {
             int cardStatus = cardBean.getCardStatus();
@@ -2462,6 +2465,13 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 textView.setText(R.string.global_purchasing);
                 textView.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.bg_line_7f6a00b4_r3));
                 break;
+        }
+    }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onLogoutSuccess(UserEvent userEvent) {
+        if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {//登出
+            //退出登录,清除当前配送地址,
+            mTvMoneyCard.setText("注册即送超值省钱卡 每月可用12张券");
         }
     }
 }

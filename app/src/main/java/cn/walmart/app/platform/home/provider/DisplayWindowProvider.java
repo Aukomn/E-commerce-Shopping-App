@@ -347,6 +347,12 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 BannerItemAdapter bannerItemAdapter = new BannerItemAdapter(list, bean.getLink());
                 banner.setAdapter(bannerItemAdapter);
             }
+            v.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    LinkDataUtil.setLinkClick(mFragment, bean.getLink());
+                }
+            });
         }
         return v;
     }
@@ -465,6 +471,12 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 BannerItem2Adapter bannerItemAdapter = new BannerItem2Adapter(bannerList, bean.getLink());
                 banner.setAdapter(bannerItemAdapter);
             }
+            v.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    LinkDataUtil.setLinkClick(mFragment, bean.getLink());
+                }
+            });
         }
         return v;
     }
@@ -512,12 +524,6 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         public void onBindView(BaseViewHolderExt holder, GoodModuleDataBean.ListObj data, int position, int size) {
             RatioImageView imageView = holder.getView(R.id.ivImage);
             Glide.with(mContext).load(data.getPicUrl()).into(imageView);
-            imageView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    LinkDataUtil.setLinkClick(mFragment, link);
-                }
-            });
         }
     }
 
@@ -546,12 +552,12 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             RatioImageView imageView2 = holder.getView(R.id.ivImage2);
             Glide.with(mContext).load(data.getPicUrl1()).into(imageView1);
             Glide.with(mContext).load(data.getPicUrl2()).into(imageView2);
-            clItem.setOnClickListener(new View.OnClickListener() {
+            /*clItem.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     LinkDataUtil.setLinkClick(mFragment, link);
                 }
-            });
+            });*/
         }
     }
 

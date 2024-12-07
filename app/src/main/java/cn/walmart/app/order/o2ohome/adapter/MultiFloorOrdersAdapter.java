@@ -48,7 +48,9 @@ import cn.walmart.app.widget.keyboad.KeyboardVisibleEvent;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import butterknife.BindView;
 
@@ -243,8 +245,10 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     }
 
     private DeliveryTimeListDialog timeListDialog;
+    private Map<Long, WalmartCheckoutBean.EstimateTimeList> checkedMap = new HashMap<>();
     private void showDeliveryTime(List<WalmartCheckoutBean.EstimateDateTimeList> estimateDateTimeList, WalmartCheckoutBean item) {
-        timeListDialog = new DeliveryTimeListDialog(fragment.getContext(), fragment);
+        timeListDialog = new DeliveryTimeListDialog(fragment.getContext(), fragment, checkedMap);
+        timeListDialog.setOrderId(item.getOrderId());
         timeListDialog.setTimeData(estimateDateTimeList);
         timeListDialog.setUpdateTimeCallBack(new DeliveryTimeListDialog.UpdateTimeCallBack() {
             @Override
@@ -254,6 +258,8 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                     return;
                 }
                 callBackListener.onItemClick(data, item);
+                Log.v("dsasasss","=="+item.getOrderId());
+                checkedMap.put(item.getOrderId(), data);
             }
         });
         if (!timeListDialog.isShowing()) {

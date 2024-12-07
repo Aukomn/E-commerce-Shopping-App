@@ -1157,7 +1157,7 @@ public class WalmartCheckoutBean implements Parcelable {
         private String shareCombineProductOriginalAmount;
         private List<String> combinationGroupList;
         private double productOriginalAmount;
-        private int returnPolicy;
+        private int returnPolicy = -1;
         public void setReturnPolicy(int returnPolicy) {
             this.returnPolicy = returnPolicy;
         }
@@ -3697,6 +3697,13 @@ public class WalmartCheckoutBean implements Parcelable {
         private String endTime;
         private boolean selected;
         private String estimateDate;
+
+        // 方法来比较两个EstimateTimeList对象的指定字段
+        public static boolean areFieldsEqual(EstimateTimeList list1, EstimateTimeList list2) {
+            return list1.getBeginTime().equals(list2.getBeginTime()) &&
+                    list1.getEndTime().equals(list2.getEndTime()) &&
+                    list1.getEstimateDate().equals(list2.getEstimateDate());
+        }
 
         public String getEstimateDate() {
             return estimateDate;
