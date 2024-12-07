@@ -1713,6 +1713,7 @@ public class PlatformHomeFragment extends BaseFragment {
      * 兜底图
      */
     private YJGEmptyView getEmptyView() {
+        layoutCategoryFilter.setVisibility(View.GONE);
         if (emptyView == null) {
             emptyView = new YJGEmptyView(getContext(),YJGEmptyView.TYPE_HOME_NO_STORE);
             emptyView.setEmptyActionListener(new View.OnClickListener() {
