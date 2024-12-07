@@ -112,7 +112,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     @BindView(R.id.lila_shiyongmendian)
     LinearLayout lila_shiyongmendian;
     @BindView(R.id.view1)
-    TextView view1;
+    View view1;
     @BindView(R.id.tv_shiyongmendian_content)
     TextView tv_shiyongmendian_content;
     @BindView(R.id.tv_peisongfangshi_content)
