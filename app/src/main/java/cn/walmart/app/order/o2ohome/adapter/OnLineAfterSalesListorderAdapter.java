@@ -22,7 +22,10 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
     public OnLineAfterSalesListorderAdapter() {
         super(R.layout.item_onlineaftersaleslistorder);
     }
-
+    OnClickItem onClickItem;
+    public void setOnClickItem(  OnClickItem onClickItem){
+        this.onClickItem=onClickItem;
+    }
     //tv_state tv_id
     @Override
     protected void convert(@NonNull BaseViewHolder baseViewHolder, AfterOrderBean.DataDTO dataDTO) {
@@ -55,14 +58,19 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 pic_ry.setAdapter(storeAfterListSonAdapter);
                 storeAfterListSonAdapter.setNewData(dataDTO.getReturnProduct());
                 pic_ry.setVisibility(View.VISIBLE);
-                Log.v("--->getReturnProduct","size="+dataDTO.getReturnProduct().size()+new Gson().toJson(dataDTO.getReturnProduct().get(0)) );
-                if(dataDTO.getReturnProduct().size() == 1){
+                Log.v("--->getReturnProduct","size");
+                if(dataDTO.getReturnProduct().size() > 1){
+                    tv_goods_name.setVisibility(View.GONE);
+                }else {
                     tv_goods_name.setVisibility(View.VISIBLE);
                     tv_goods_name.setText(dataDTO.getReturnProduct().get(0).getProductCname());
-
-                }else {
-                    tv_goods_name.setVisibility(View.GONE);
                 }
+                storeAfterListSonAdapter.setOnItemClickListener(new OnItemClickListener() {
+                    @Override
+                    public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+                        onClickItem.onClick(baseViewHolder.getLayoutPosition(),i);
+                    }
+                });
             } else {
                 pic_ry.setVisibility(View.GONE);
             }
@@ -98,10 +106,14 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 tv_apply.setVisibility(View.GONE);
                 ctl_apply.setVisibility(View.GONE);
             }
-            baseViewHolder.addOnClickListener(R.id.cl_itemOnclick);
+
             baseViewHolder.addOnClickListener(R.id.tv_apply);
+            baseViewHolder.addOnClickListener(R.id.pic_ly);
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+    public interface  OnClickItem{
+        public void onClick(int fatpostion,int sonpositon);
     }
 }
