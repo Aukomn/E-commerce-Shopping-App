@@ -54,8 +54,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
 
     @BindView(R.id.lila3)
     LinearLayout lila1;
-    @BindView(R.id.lila_shiyongmendian)
-    LinearLayout lila_shiyongmendian;
+
     @BindView(R.id.lila4)
     ConstraintLayout lila2;
 
@@ -108,6 +107,12 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     ImageView iv_stat2;
 
 
+    @BindView(R.id.tv_shiyongmendian)
+    TextView tv_shiyongmendian;
+    @BindView(R.id.lila_shiyongmendian)
+    LinearLayout lila_shiyongmendian;
+    @BindView(R.id.view1)
+    TextView view1;
     @BindView(R.id.tv_shiyongmendian_content)
     TextView tv_shiyongmendian_content;
     @BindView(R.id.tv_peisongfangshi_content)
@@ -191,13 +196,16 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
 
 
     private void initData() {
-        String storeNames = "";
         if (item.getStoreList() != null && item.getStoreList().size() > 0 && !item.getStoreList().equals("[]")) {
-            for (MyCouponDetail2Bean.DataDTO.StoreListDTO item1 : item.getStoreList()) {
-                storeNames += item1.getName() + ";";
-            }
+            MyCouponDetail2Bean.DataDTO.StoreListDTO item1 = item.getStoreList().get(0);
+            tv_shiyongmendian_content.setText(item1.getName());
+        } else {
+            tv_shiyongmendian_content.setVisibility(View.GONE);
+            lila_shiyongmendian.setVisibility(View.GONE);
+            tv_shiyongmendian_content.setVisibility(View.GONE);
+            view1.setVisibility(View.GONE);
         }
-        tv_shiyongmendian_content.setText(storeNames);
+
         String deliveryFangshis = "";
         if (item.getDeliveryTypeList() != null && item.getDeliveryTypeList().size() > 0 && !item.getDeliveryTypeList().equals("[]")) {
             for (String item1 : item.getDeliveryTypeList()) {

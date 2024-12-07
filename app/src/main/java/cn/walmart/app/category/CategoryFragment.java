@@ -32,6 +32,7 @@ import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.JsonHelper;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.tabBar.TabLayout;
@@ -41,6 +42,7 @@ public class CategoryFragment extends BaseFragment {
     private FragmentCategoryBinding binding;
     private CategoryViewModel mViewModel;
 
+    private String categoryId = "";
     private boolean showBack = false;
     private boolean isFirst = true;
     private final CategoryProductReq params = new CategoryProductReq();
@@ -75,6 +77,15 @@ public class CategoryFragment extends BaseFragment {
         return new CategoryFragment();
     }
 
+    public static CategoryFragment newInstance2(boolean showBack, String categoryId) {
+        CategoryFragment fragment = new CategoryFragment();
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("showBack", showBack);
+        bundle.putString("categoryId", categoryId);
+        fragment.setArguments(bundle);
+        return new CategoryFragment();
+    }
+
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_category;
@@ -88,6 +99,10 @@ public class CategoryFragment extends BaseFragment {
             return;
         }
         showBack = bundle.getBoolean("showBack");
+        categoryId = bundle.getString("categoryId");
+        if (StringUtil.isEmpty(categoryId)) {
+            categoryId = "";
+        }
     }
 
     @Override
@@ -629,10 +644,23 @@ public class CategoryFragment extends BaseFragment {
         mViewModel.categoryData.observe(getViewLifecycleOwner(), data -> {
             List<CategoryEntity.CategoryList> list = data.getCategoryList();
             if (!ObjectUtils.isEmpty(list)) {
-                firstIndex = 0;
-                params.setFirstFrontCateIds(String.valueOf(list.get(firstIndex).getId()));
+
+                if (!StringUtil.isEmpty(categoryId)) {
+                    for (int i = 0; i < list.size(); i++) {
+                        if (categoryId.equals(list.get(i).getId())) {
+                            firstIndex = i;
+                            updateFirstData();
+                        }
+                    }
+                    params.setFirstFrontCateIds(String.valueOf(list.get(firstIndex).getId()));
+                    mViewModel.getNextLevelCateList(CategoryFragment.this, list.get(firstIndex).getId());
+                } else {
+                    firstIndex = 0;
+                    params.setFirstFrontCateIds(String.valueOf(list.get(firstIndex).getId()));
+                    mViewModel.getNextLevelCateList(CategoryFragment.this, list.get(firstIndex).getId());
+                }
                 primaryCategoryAdapter.setNewData(list);
-                mViewModel.getNextLevelCateList(CategoryFragment.this, list.get(0).getId());
+
             }
         });
 
