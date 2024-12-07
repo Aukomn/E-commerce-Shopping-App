@@ -497,6 +497,7 @@ public class OrderListFragment extends BaseFragment {
                     showToast("请选择加入购物车的商品");
                     return;
                 }
+                isIntentCat=true;
                 addCart();
             }
         });
@@ -666,7 +667,7 @@ public class OrderListFragment extends BaseFragment {
         popupWindowNull.showAtLocation(getActivity().findViewById(R.id.ly_pull_refresh),
                 Gravity.CENTER, 0, 0);
     }
-
+    private boolean isIntentCat;
     public void addCart() {
         showLoading();
         AddCartReq params = AddCartReq.getParams();
@@ -694,6 +695,14 @@ public class OrderListFragment extends BaseFragment {
                             showToast("已有"+isxuanzheShop+"件商品加入购物车");
                         }else {
                             showToast("已有"+isxuanzheShopAdd+"件商品加入购物车");
+
+                        }
+                        if(isIntentCat){//再次购买 加入购物车时跳转购物车
+                            EventBus.getDefault().post(new TabBarEvent()
+                                    .setPageType(TabBarEvent.PAGE_HOME)
+                                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                                    .setIndex(MainFragment.TAB_INDEX_CART));
+                            ((SupportFragment) getParentFragment()).popTo(MainFragment.class, false);
 
                         }
                         if(popupWindowCard!=null){
@@ -1387,7 +1396,7 @@ public class OrderListFragment extends BaseFragment {
                                 .subscribe(result -> {
                                     hideLoading();
                                     EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
-                                    showToast(""+result.getMessage());
+//                                    showToast(""+result.getMessage());
                                 }, throwable -> {
                                     hideLoading();
                                     Timber.e(throwable, throwable.getMessage());

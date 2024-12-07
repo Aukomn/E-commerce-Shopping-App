@@ -361,6 +361,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 btn_LookFP.setVisibility(View.GONE);
                 holder.getView(R.id.btn_lookInvoice).setVisibility(View.VISIBLE);
             }else {
+                holder.getView(R.id.btn_lookInvoice).setVisibility(View.GONE);
                 btn_LookFP.setVisibility(View.GONE);
             }
             if(item.orderSource==19){
@@ -392,12 +393,17 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
 
                 holder.getView(R.id.tv_shanchudingdan).setVisibility(View.GONE);
                 holder.getView(R.id.btn_remove_order).setVisibility(View.VISIBLE);
+            }else{
+                holder.getView(R.id.tv_shanchudingdan).setVisibility(View.VISIBLE);
+                holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
             }
+//            holder.getView(R.id.btn_evaluate).setVisibility(View.VISIBLE);
+
+
             if(holder.getView(R.id.tv_ZaiCiOpen).getVisibility()==View.GONE&&holder.getView(R.id.tv_ZaiCiOpen).getVisibility()==View.GONE
-            &&holder.getView(R.id.tv_shenqingshou).getVisibility()==View.GONE){
+            &&holder.getView(R.id.tv_shenqingshou).getVisibility()==View.GONE&&holder.getView(R.id.tv_shanchudingdan).getVisibility()==View.GONE){
                 holder.getView(R.id.btn_more).setVisibility(View.GONE);
             }else {
-
                 holder.getView(R.id.btn_more).setVisibility(View.VISIBLE);
             }
 
