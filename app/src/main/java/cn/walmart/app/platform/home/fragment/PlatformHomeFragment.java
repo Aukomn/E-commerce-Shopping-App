@@ -79,6 +79,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
+import cn.walmart.app.event.HomeContainerEvent;
 import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.TabSelectEvent;
@@ -660,8 +661,7 @@ public class PlatformHomeFragment extends BaseFragment {
             getView().findViewById(R.id.ly_location_style_A).setVisibility(View.GONE);
             getView().findViewById(R.id.ly_message_style_A).setVisibility(View.GONE);
             getView().findViewById(R.id.iv_not_home_back).setOnClickListener(v -> {
-                System.out.println("=======>pop");
-                pop();
+                EventBus.getDefault().post(new HomeContainerEvent());
             });
             getView().findViewById(R.id.iv_not_home_back).setVisibility(View.VISIBLE);
             getView().findViewById(R.id.tv_not_home_title).setVisibility(View.VISIBLE);
