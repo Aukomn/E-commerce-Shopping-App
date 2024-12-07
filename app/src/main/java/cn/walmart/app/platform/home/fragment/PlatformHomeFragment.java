@@ -1714,7 +1714,7 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     private YJGEmptyView getEmptyView() {
         if (emptyView == null) {
-            emptyView = new YJGEmptyView(getContext());
+            emptyView = new YJGEmptyView(getContext(),YJGEmptyView.TYPE_HOME_NO_STORE);
             emptyView.setEmptyActionListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {

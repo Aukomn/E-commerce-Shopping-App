@@ -73,7 +73,7 @@ public class YJGEmptyView extends RelativeLayout {
     public static final EmptyType TYPE_NO_COUPON = new EmptyType(R.mipmap.img_empty_no_order, "当前暂无购买记录");
     public static final EmptyType TYPE_MY_COUPONS = new EmptyType(R.mipmap.img_empty_my_coupon, "暂无优惠券", "优惠券一发，我们马上通知你");
 
-
+    public static final EmptyType TYPE_HOME_NO_STORE = new EmptyType(R.mipmap.img_empty_not_found, "当前地址无法服务","换个地址看看");
     ImageView mEmptyImageIV;
 
     TextView mRegretTV;

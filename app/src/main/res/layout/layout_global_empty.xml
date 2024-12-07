@@ -58,7 +58,7 @@
         app:normalStrokeWidth="@dimen/dp_1"
         app:normalTextColor="@color/color_111314"
         app:radius="999dp"
-        tools:text="切换地址"
+        android:text="切换地址"
         tools:visibility="visible" />
 
 </LinearLayout>
