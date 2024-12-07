@@ -113,7 +113,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
             rlHeadView.setVisibility(View.VISIBLE);
         }else {
             rlHeadView.setVisibility(View.GONE);
-            RelativeLayout.LayoutParams rlm = (RelativeLayout.LayoutParams) ly_nav.getLayoutParams();
+            LinearLayout.LayoutParams rlm = (LinearLayout.LayoutParams) ly_nav.getLayoutParams();
             rlm.setMargins(0,0,0,0);
             ly_nav.setLayoutParams(rlm);
         }

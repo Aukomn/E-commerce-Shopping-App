@@ -241,7 +241,7 @@
         <item>订单</item>
     </string-array>
     <string name="all">全\n部</string>
-    <string name="category_search_hint">请输入搜索内容</string>
+    <string name="category_search_hint">搜索店铺内商品</string>
     <string name="very_fast_access">极速达</string>
     <string name="sales_volume">销量</string>
     <string name="price">价格</string>
