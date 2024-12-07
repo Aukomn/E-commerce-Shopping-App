@@ -145,7 +145,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
     @BindView(R.id.btn_yijianHP)
     StateButton btn_yijianHP;
 
-    private int imageSelPosin;
+    private int imageSelPosinfather;
+    private int imageSelPosinson;
 
     public static ToEvaluateShopFragment newInstance(String param1, String param2) {
         ToEvaluateShopFragment fragment = new ToEvaluateShopFragment();
@@ -341,6 +342,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
 
     }
+    private BaseRVAdapter  baseRVAdapterImage;
     private void setRecyCommotView(){
         baseRVAdapterAll= new BaseRVAdapter(getActivity(),orderlist) {
             @Override
@@ -418,8 +420,13 @@ public class ToEvaluateShopFragment extends BaseFragment {
 //                recy_PJBQView.setAdapter(BaseRVAdapterSP);
                 RecyclerView recy_imageView=holder.getView(R.id.recy_imageView);
                 recy_imageView.setLayoutManager(new GridLayoutManager(getActivity(),4,LinearLayoutManager.VERTICAL,false));
-
-                BaseRVAdapter  baseRVAdapterImage= new BaseRVAdapter(getActivity(),orderlist.get(position).getSelectList()) {
+                if(orderlist.get(position).getSelectList()==null){
+                    List<LocalMedia> localMedia=new ArrayList<>();
+                    localMedia.add(new LocalMedia());
+                    orderlist.get(position).setSelectList(localMedia);
+                }
+//                BaseRVAdapter
+                        baseRVAdapterImage= new BaseRVAdapter(getActivity(),orderlist.get(position).getSelectList()) {
                     @Override
                     public int getLayoutId(int viewType) {
                         return R.layout.recy_image_updata_layout;
@@ -459,7 +466,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         tv_Addimage.setOnClickListener(new View.OnClickListener() {
                             @Override
                             public void onClick(View view) {
-                                imageSelPosin=position3;
+                                imageSelPosinfather=position;
+                                imageSelPosinson=position3;
                                 if(position3<6){
                                     addImage();
                                 }else {
@@ -473,8 +481,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
                 };
                 recy_imageView.setAdapter(baseRVAdapterImage);
-
-                orderlist.get(position).setViewHeight(ll_pingjiaView.getHeight());
                 if(!TextUtils.isEmpty(orderlist.get(position).getTypePJ())){
                     if(orderlist.get(position).getTypePJ().equals("0")){
                         iv_pingjiaHP.setImageResource(R.mipmap.pingjia_haoping_icons);
@@ -723,25 +729,25 @@ public class ToEvaluateShopFragment extends BaseFragment {
         commentNewAddBean.userMPCommentList=userMPCommentListDTOS;
 
         Log.d("====评价===","=="+new Gson().toJson(commentNewAddBean));
-//        showLoading();
-//        RetrofitClient.getInstance()
-//                .getNewApiService()
-//                .getcommentadd(commentNewAddBean)
-//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-//                .observeOn(AndroidSchedulers.mainThread())
-//                .subscribeOn(Schedulers.io())
-//                .subscribe(result -> {
-//                    Log.d("=====result==","=="+result.getData());
-//                    hideLoading();
-//                    if (result != null && result.isSuccessful()) {
-//                        pop();
-//                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, mParam1));
-//                        showToast("提交成功");
-//                    }
-//                }, throwable -> {
-//                    hideLoading();
-//                    Timber.e(throwable, throwable.getMessage());
-//                });
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getcommentadd(commentNewAddBean)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    Log.d("=====result==","=="+result.getData());
+                    hideLoading();
+                    if (result != null && result.isSuccessful()) {
+                        pop();
+                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, mParam1));
+                        showToast("提交成功");
+                    }
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
+                });
     }
 
     private void getShopBiaoQian(int position,String tagFlag,RecyclerView recyclerView){
@@ -943,15 +949,16 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     localMedia.setType("img");
                     localMedia.setPath(uploadVOUrl);
                     localList.add(localMedia);
-                    for (int i = 0; i < orderlist.get(imageSelPosin).getSelectList().size(); i++) {
-                        LocalMedia localMedia2 = orderlist.get(imageSelPosin).getSelectList().get(i);
-
+                    for (int i = 0; i < orderlist.get(imageSelPosinfather).getSelectList().size(); i++) {
+                        LocalMedia localMedia2 = orderlist.get(imageSelPosinfather).getSelectList().get(i);
                         localList.add(localMedia2);
+
                     }
-                    orderlist.get(imageSelPosin).getSelectList().clear();
-                    orderlist.get(imageSelPosin).setSelectList(localList);
-                    baseRVAdapterAll.notifyItemChanged(imageSelPosin);
-//                    baseRVAdapterAll.notifyDataSetChanged();
+
+                    orderlist.get(imageSelPosinfather).getSelectList().clear();
+                    orderlist.get(imageSelPosinfather).getSelectList().addAll(localList);
+                    baseRVAdapterImage.notifyItemChanged(imageSelPosinson);
+                    baseRVAdapterAll.notifyItemChanged(imageSelPosinfather);
                 }, throwable -> {
                     DialogUtil.dismissLoadingDialog();
                     cn.walmart.app.utils.ToastUtil.alert(getContext(), throwable.getMessage());
