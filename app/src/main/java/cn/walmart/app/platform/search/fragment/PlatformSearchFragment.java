@@ -24,6 +24,7 @@ import com.google.android.flexbox.FlexLine;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import com.gyf.immersionbar.ImmersionBar;
+import com.sobot.chat.camera.util.DeviceUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
@@ -208,6 +209,7 @@ public class PlatformSearchFragment extends BaseFragment {
                 .statusBarColor(R.color.color_F3F5F6)
                 .init();
         _getSearchHistoryListFromLocalAndRefreshUI();
+        showSoftInputFromWindow(_mActivity, mKeywordET);
     }
 
     @Override
@@ -411,7 +413,6 @@ public class PlatformSearchFragment extends BaseFragment {
 //        });
 
         getSearchHistory();
-        showSoftInputFromWindow(_mActivity, mKeywordET);
     }
 
     @OnClick({R.id.iv_goback, R.id.tv_search})
@@ -736,11 +737,7 @@ public class PlatformSearchFragment extends BaseFragment {
     //============搜索历史相关代码
 
     private void getSearchHistory() {
-        if (AccountHelper.getInstance().isLogin()) {
-            _getSearchHistoryListFromServerAndRefreshUI();
-        } else {
-            _getSearchHistoryListFromLocalAndRefreshUI();
-        }
+        _getSearchHistoryListFromServerAndRefreshUI();
     }
 
     private void clearSearchHistory() {
@@ -756,7 +753,7 @@ public class PlatformSearchFragment extends BaseFragment {
         Log.i("Alex", "getSearchHistoryListFromServer");
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getSearchHistoryList(50, 0, "38400000-8cf0-11bd-b23e-10b96e4ef00d")
+                .getSearchHistoryList(50, 0, DeviceUtil.getDeviceId(getContext()))
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -770,6 +767,9 @@ public class PlatformSearchFragment extends BaseFragment {
                 });
     }
 
+    /**
+     * 节省网络请求，使用本地缓存的数据
+     */
     private void _getSearchHistoryListFromLocalAndRefreshUI() {
         Log.i("Alex", "getHistoryKeywordListFromLocal");
         final String history = CacheUtil.loadPrefsString(getContext()
@@ -799,7 +799,7 @@ public class PlatformSearchFragment extends BaseFragment {
         Log.i("Alex", "clearSearchHistoryListFromServer");
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .deleteSearchHistoryList(50, 0, "38400000-8cf0-11bd-b23e-10b96e4ef00d")
+                .deleteSearchHistoryList(50, 0, DeviceUtil.getDeviceId(getContext()))
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
