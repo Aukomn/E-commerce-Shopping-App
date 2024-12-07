@@ -136,7 +136,7 @@ public class ReviewsActivity extends HyperBaseActivity {
                 key = 3;
                 break;
             default:
-                key = 0;
+                key = 4;
                 tagId = tag.getEvaluateTagId();
                 tagName = tag.getEvaluateTagName();
                 break;
