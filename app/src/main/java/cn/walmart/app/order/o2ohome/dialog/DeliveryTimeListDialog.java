@@ -74,11 +74,20 @@ public class DeliveryTimeListDialog extends BaseDialog {
     private BaseFragment fragment;
 
     private View bg_view;
+    private Map<Long, WalmartCheckoutBean.EstimateTimeList> checkedMap = new HashMap<>();
+    long orderId;
 
     public DeliveryTimeListDialog(Context context, BaseFragment fragment) {
         super(context);
         this.fragment = fragment;
         catalogueList = new ArrayList<>();
+        hashMap = new HashMap<>();
+    }
+    public DeliveryTimeListDialog(Context context, BaseFragment fragment, Map<Long, WalmartCheckoutBean.EstimateTimeList> checkedMap) {
+        super(context);
+        this.fragment = fragment;
+        catalogueList = new ArrayList<>();
+        this.checkedMap = checkedMap;
         hashMap = new HashMap<>();
     }
 
@@ -184,11 +193,19 @@ public class DeliveryTimeListDialog extends BaseDialog {
         return false;
     }
 
+    public void setOrderId(long orderId){
+        this.orderId = orderId;
+    }
+
 
     /**
      * 设置数据
      */
     public void setTimeData(List<WalmartCheckoutBean.EstimateDateTimeList> estimateDateTimeList) {
+        WalmartCheckoutBean.EstimateTimeList checkedEstimateTime = null;
+        if(checkedMap.size() > 0 && orderId != 0){
+            checkedEstimateTime = checkedMap.get(orderId);
+        }
         if (estimateDateTimeList != null && estimateDateTimeList.size() > 0) {
             //merchantId = timeList.get(0).getId();
             for (int i = 0; i < estimateDateTimeList.size(); i++) {
@@ -198,6 +215,12 @@ public class DeliveryTimeListDialog extends BaseDialog {
                     hashMap.put(optionalBean.getEstimateDateStr(), optionalBean.getEstimateTimeList());
                     for (WalmartCheckoutBean.EstimateTimeList estimateTimeList : optionalBean.getEstimateTimeList()){
                         estimateTimeList.setEstimateDate(optionalBean.getEstimateDateStr());
+                        //比较一下，选中之前的选中状态
+                        if(checkedEstimateTime != null){
+                            if (WalmartCheckoutBean.EstimateTimeList.areFieldsEqual(checkedEstimateTime, estimateTimeList)) {
+                                estimateTimeList.setSelected(true);
+                            }
+                        }
                     }
                 }
             }
