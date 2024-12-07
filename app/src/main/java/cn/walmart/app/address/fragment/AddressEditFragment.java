@@ -35,7 +35,6 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -138,6 +137,8 @@ public class AddressEditFragment extends BaseFragment {
     private RecyclerView locationRecyclerView;
     private AddressViewModel mAddressViewModel;
     private AddressInfo resultInfo;
+    private ListPopup nameListPopup;
+    private ListPopup locationPopup;
 
     public static AddressEditFragment newInstance(@Nullable AddressInfo addressInfo) {
         final Bundle bundle = new Bundle();
@@ -264,6 +265,28 @@ public class AddressEditFragment extends BaseFragment {
     @OnTextChanged({R.id.consignee, R.id.mobile, R.id.number})
     void onNameTextChanged(CharSequence s, int start, int before, int count) {
         verifyInput();
+    }
+
+
+    @Override
+    public void onDestroy() {
+        dismissPopUp();
+        super.onDestroy();
+    }
+
+    @Override
+    public boolean onBackPressedSupport() {
+        dismissPopUp();
+        return super.onBackPressedSupport();
+    }
+
+    private void dismissPopUp() {
+        if (locationPopup != null && locationPopup.isShowing()) {
+            locationPopup.dismiss();
+        }
+        if (nameListPopup != null && locationPopup.isShowing()) {
+            nameListPopup.dismiss();
+        }
     }
 
     @Override
@@ -398,7 +421,8 @@ public class AddressEditFragment extends BaseFragment {
                     String deliveryName = mNicknameET.getText().toString().trim();
                     String deliveryMobile = mMobileET.getText().toString().trim();
                     if (hasFocus && TextUtils.isEmpty(deliveryName) && TextUtils.isEmpty(deliveryMobile)) {
-                        new ListPopup(getContext(), new ArrayList<>(map.values()))
+                        nameListPopup = new ListPopup(getContext(), new ArrayList<>(map.values()));
+                        nameListPopup
                                 .setOnItemClickListener(new ListPopup.OnItemClickListener() {
                                     @Override
                                     public void onItemClick(ListPopup listPopup, int position) {
@@ -413,7 +437,6 @@ public class AddressEditFragment extends BaseFragment {
                 }
             });
         }
-
     }
 
     private void setLocationTagList() {
@@ -489,7 +512,8 @@ public class AddressEditFragment extends BaseFragment {
         if (autoAddressBean == null) return;
         List<AutoAddressBean> autoAddressList = new ArrayList<>();
         autoAddressList.add(autoAddressBean);
-        new ListPopup(getContext(), autoAddressList)
+        locationPopup = new ListPopup(getContext(), autoAddressList);
+        locationPopup
                 .setOnItemClickListener(new ListPopup.OnItemClickListener() {
                     @Override
                     public void onItemClick(ListPopup listPopup, int position) {
@@ -755,14 +779,14 @@ public class AddressEditFragment extends BaseFragment {
             });
             helper.setOnClickListener(R.id.ll_location_tag, new View.OnClickListener() {
 
-                private DiyAddressTagDialog diyAddressTagPopup;
+                private DiyAddressTagDialog diyAddressTagDialog;
 
                 @Override
                 public void onClick(View view) {
                     if (isAddDiyTag) {
-                        if (diyAddressTagPopup == null) {
-                            diyAddressTagPopup = new DiyAddressTagDialog(getActivity());
-                            diyAddressTagPopup.setOnSuccessListener(new DiyAddressTagDialog.OnSuccessListener() {
+                        if (diyAddressTagDialog == null) {
+                            diyAddressTagDialog = new DiyAddressTagDialog(getActivity());
+                            diyAddressTagDialog.setOnSuccessListener(new DiyAddressTagDialog.OnSuccessListener() {
                                 @Override
                                 public void onSuccess(String tag) {
                                     LocationNameBean locationNameBean = buildLocationNameBean(tag, true);
@@ -776,9 +800,9 @@ public class AddressEditFragment extends BaseFragment {
                                 }
                             });
                         }
-                        if (!diyAddressTagPopup.isShowing()) {
+                        if (!diyAddressTagDialog.isShowing()) {
                             //显示窗口 设置layout在PopupWindow中显示的位置
-                            diyAddressTagPopup.show();
+                            diyAddressTagDialog.show();
                         }
                     } else {
                         select(item);
