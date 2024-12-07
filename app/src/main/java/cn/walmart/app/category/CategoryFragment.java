@@ -17,6 +17,8 @@ import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 
 import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +28,9 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
 import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.event.CartEvent;
 import cn.walmart.app.event.CartNumberEvent;
+import cn.walmart.app.event.CategoryEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
@@ -108,6 +112,9 @@ public class CategoryFragment extends BaseFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        if (!EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().register(this);
+        }
         binding = FragmentCategoryBinding.bind(view);
 
         binding.btnBack.setVisibility(showBack ? View.VISIBLE : View.GONE);
@@ -173,7 +180,10 @@ public class CategoryFragment extends BaseFragment {
             if (params.getField() == null || params.getField().equals(FieldType.SALE_NUM)) {
                 sortBy = SortType.DEFAULT;
             }
-            binding.filterView.showPriceView(sortBy, params.getPriceRange(), (fieldType, sortType, priceRange) -> {
+            binding.filterView.showPriceView(sortBy, params.getPriceRange(), (closeClick, fieldType, sortType, priceRange) -> {
+                if (closeClick) {
+                    return;
+                }
                 params.firstPage();
                 params.setField(FieldType.PRICE);
                 params.setSortBy(sortType);
@@ -803,6 +813,20 @@ public class CategoryFragment extends BaseFragment {
                     binding.rvThreeCategory.scrollToPosition(threeIndex);
                 }
             });
+        }
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void comeChangeCategory(CategoryEvent event) {
+        String caId = event.getCategoryId();
+        //todo:匹配类目
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        if (EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().unregister(this);
         }
     }
 }

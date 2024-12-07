@@ -1,12 +1,18 @@
 package com.sobot.chat.camera.util;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Build;
+import android.provider.Settings;
+import android.text.TextUtils;
 import android.util.Log;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import java.util.UUID;
 
 
 public class DeviceUtil {
@@ -82,6 +88,22 @@ public class DeviceUtil {
 
     public static String getModel() {
         return Build.MODEL;
+    }
+
+    public static String getDeviceId(Context context) {
+        String deviceIdKey = "deviceIdKey";
+        @SuppressLint("HardwareIds")
+        String deviceId = Settings.Secure.getString(context.getContentResolver(), Settings.Secure.ANDROID_ID);
+        if (TextUtils.isEmpty(deviceId)) {
+            SharedPreferences sp = context.getSharedPreferences("SHARE_NAME", Context.MODE_PRIVATE);
+            deviceId = sp.getString(deviceIdKey, "");
+            if (TextUtils.isEmpty(deviceId)) {
+                deviceId = UUID.randomUUID().toString().replace("-", "");
+                sp.edit().putString(deviceIdKey, deviceId).commit();
+            }
+        }
+        return deviceId;
+
     }
 
     private static String[] huaweiRongyao = {
