@@ -17,16 +17,23 @@ import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 import com.shuyu.gsyvideoplayer.utils.NetworkUtils;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.Constant;
+import cn.walmart.app.base.FileWriteUtils;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.databinding.FragmentOnlineAftersaleslistorderBinding;
 import cn.walmart.app.databinding.FragmentStoreAftersaleslistorderBinding;
 import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
+import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
+import cn.walmart.app.order.aftersales.dialog.SelectTimeDialog;
+import cn.walmart.app.order.aftersales.dialog.SelectTimeResultDialog;
 import cn.walmart.app.order.o2ohome.adapter.OnLineAfterSalesListorderAdapter;
+import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -43,10 +50,13 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
     List<AfterOrderBean.DataDTO> dataDTOList;
     FragmentOnlineAftersaleslistorderBinding binding;
     OnLineAfterSalesListorderAdapter afterSalesListorderAdapter;
+
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         binding = FragmentOnlineAftersaleslistorderBinding.bind(view);
+
         binding.recyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
         afterSalesListorderAdapter=new OnLineAfterSalesListorderAdapter();
         dataDTOList=new ArrayList<>();
@@ -79,6 +89,12 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                 }, Constant.POSTDELAYED);
             }
         });
+        afterSalesListorderAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
+            @Override
+            public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+        //     ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTOList.get(i).getReturnCode().toString()));
+            }
+        });
         afterSalesListorderAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
@@ -86,7 +102,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                 try {
                     if (view.getId() == R.id.tv_apply) {
                         if(dataDTO.getReturnStatus()==4020||dataDTO.getReturnStatus()==4041||dataDTO.getReturnStatus()==9000){
-                         //   ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(dataDTO.getOrderCode()));
+                            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(dataDTO.getOrderCode(), false));
                         }
                         if(dataDTO.getReturnStatus()==4000){
                             getMyorderdetailreturncancel(dataDTO.getId()+"");
@@ -136,6 +152,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String result = responseBody.string();
+
                             AfterOrderBean afterOrderBean  =  JSON.parseObject(result, AfterOrderBean.class);
                             if(afterOrderBean.getCode().equals("0")){
                                 if(!afterOrderBean.getData().isEmpty()&&afterOrderBean.getData().size()>0){
@@ -183,10 +200,12 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                         try {
                             String results = responseBody.string();
 
-//                            MyorderdetailreturncancelBean myorderdetailreturncancelBean = new Gson().fromJson(results, MyorderdetailreturncancelBean.class);
-//                            if (myorderdetailreturncancelBean.getCode().equals("0")) {
-//
-//                            }
+                            MyorderdetailreturncancelBean myorderdetailreturncancelBean = new Gson().fromJson(results, MyorderdetailreturncancelBean.class);
+                            if (myorderdetailreturncancelBean.getCode().equals("0")) {
+                                 page=1;
+                                dataDTOList.clear();
+                                myreverseordercenterquerylist();
+                            }
                         //  ToastUtils.showLong(myorderdetailreturncancelBean.getMessage());
                         } catch (Exception e) {
                             e.printStackTrace();

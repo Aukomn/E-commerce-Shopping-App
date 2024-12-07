@@ -353,6 +353,7 @@
 
                     <include layout="@layout/user_center_my_order" />
                     <include layout="@layout/user_center_about"/>
+                    <include layout="@layout/user_center_ad_notice"/>
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

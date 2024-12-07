@@ -382,7 +382,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         TextView quantityInCart = holder.getView(R.id.tv_count);
         if (item.quantityInCart != null && item.quantityInCart > 0) {
-            quantityInCart.setText(item.quantityInCart.toString());
+            quantityInCart.setText(String.valueOf(item.quantityInCart));
             quantityInCart.setVisibility(View.VISIBLE);
         } else {
             quantityInCart.setText("");

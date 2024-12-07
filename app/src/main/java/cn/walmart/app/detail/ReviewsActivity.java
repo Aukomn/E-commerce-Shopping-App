@@ -7,6 +7,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -29,32 +30,34 @@ import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDe
 public class ReviewsActivity extends HyperBaseActivity {
 
     private ActivityReviewsBinding binding;
+    private ReviewsViewModel viewModel;
+    private BaseQuickAdapter<ReviewsData, BaseViewHolder> adapter;
+    private final int limit = 20;
+    private int page = 1;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityReviewsBinding.inflate(LayoutInflater.from(this));
         setContentView(binding.getRoot());
-        ImmersionBar.with(this)
-                .titleBar(binding.toolbar)
-                .statusBarDarkFont(true)
-                .init();
+        ImmersionBar.with(this).titleBar(binding.toolbar).statusBarDarkFont(true).init();
         initIntent();
+        initViewModel();
         initView();
         initListener();
         initData();
     }
 
+
     private void initIntent() {
-        if (getIntentData1().isEmpty()) {
-            showToast("缺少 reviews 参数");
+        if (getGoodsId() == null) {
+            showToast("缺少 goodsId 参数");
             finish();
         }
     }
 
-    private ArrayList<ReviewsData> getIntentData1() {
-        ArrayList<ReviewsData> reviews = getIntent().getParcelableArrayListExtra("reviews");
-        return (reviews != null && !reviews.isEmpty()) ? reviews : new ArrayList<>();
+    private String getGoodsId() {
+        return getIntent().getStringExtra("goodsId");
     }
 
     private ArrayList<EvaluateTag> getIntentData2() {
@@ -62,21 +65,30 @@ public class ReviewsActivity extends HyperBaseActivity {
         return (tags != null && !tags.isEmpty()) ? tags : new ArrayList<>();
     }
 
+    private void initViewModel() {
+        viewModel = new ViewModelProvider(this).get(ReviewsViewModel.class);
+        viewModel.reviewsList.observe(this, it -> {
+            if (it.isEmpty() || it.size() != limit) {
+                binding.srlRefresh.setEnableLoadMore(false);
+            }
+            binding.srlRefresh.finishLoadMore();
+            int position = adapter.getData().size();
+            adapter.addData(it);
+            adapter.notifyItemRangeChanged(position, it.size());
+            page++;
+        });
+    }
 
     private void initView() {
         binding.recycler.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
-        binding.recycler.addItemDecoration(
-                new HorizontalDividerItemDecoration.Builder(this)
-                        .color(Color.parseColor("#ffffffff"))
-                        .size(getResources().getDimensionPixelSize(R.dimen.dp_12))
-                        .build()
-        );
-        binding.recycler.setAdapter(new BaseQuickAdapter<>(R.layout.layout_reviews_item, getIntentData1()) {
+        binding.recycler.addItemDecoration(new HorizontalDividerItemDecoration.Builder(this).color(Color.parseColor("#ffffffff")).size(getResources().getDimensionPixelSize(R.dimen.dp_12)).build());
+        adapter = new BaseQuickAdapter<>(R.layout.layout_reviews_item, null) {
             @Override
             protected void convert(@NonNull BaseViewHolder baseViewHolder, ReviewsData reviewsData) {
                 ReviewsUtil.reviewMapping(LayoutReviewsItemBinding.bind(baseViewHolder.itemView), reviewsData);
             }
-        });
+        };
+        binding.recycler.setAdapter(adapter);
     }
 
     private void initData() {
@@ -84,25 +96,23 @@ public class ReviewsActivity extends HyperBaseActivity {
         if (!it.isEmpty()) {
             for (int i = 0; i < it.size(); i++) {
                 if (it.get(i).getKey() != null && it.get(i).getKey() == 4) {
+                    FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                     TextView tag = (TextView) getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flex, false);
                     tag.setText(String.format(Locale.getDefault(), "%s(%d+)", it.get(i).getEvaluateTagName().trim(), it.get(i).getCount()));
-                    if (binding.flex.getChildCount() > 0) {
-                        FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
-                        params.setMarginStart(dpToPx());
-                        tag.setLayoutParams(params);
-                    }
+                    params.bottomMargin = getResources().getDimensionPixelSize(R.dimen.dp_12);
+                    params.setMarginEnd(getResources().getDimensionPixelSize(R.dimen.dp_12));
+                    tag.setLayoutParams(params);
                     binding.flex.addView(tag);
                 }
             }
         }
+        viewModel.fetchCommonList(getGoodsId(), limit, page);
     }
 
     private void initListener() {
-        binding.toolbar.setNavigationOnClickListener(v -> finish());
-    }
-
-    private int dpToPx() {
-        return (int) (12 * getResources().getDisplayMetrics().density + 0.5f);
+        binding.ivBack.setOnClickListener(v -> finish());
+        binding.srlRefresh.setEnableRefresh(false);
+        binding.srlRefresh.setOnLoadMoreListener(refreshLayout -> viewModel.fetchCommonList(getGoodsId(), limit, page));
     }
 
 }

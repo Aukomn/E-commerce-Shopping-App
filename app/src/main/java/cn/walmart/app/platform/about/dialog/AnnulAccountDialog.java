@@ -2,9 +2,12 @@ package cn.walmart.app.platform.about.dialog;
 
 
 import android.annotation.SuppressLint;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.os.Bundle;
 import android.os.Handler;
 import android.text.Editable;
 import android.text.TextUtils;
@@ -50,7 +53,9 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.AppBaseContainer;
 import cn.walmart.app.widget.SeaEditText;
+import cn.walmart.app.widget.dialog.BaseDialog;
 import cn.walmart.app.widget.dialog.NewBaseDialog;
+import cn.walmart.app.widget.dialog.SeaDialog;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.Observable;
@@ -63,7 +68,7 @@ import timber.log.Timber;
  * ClassName: AnnulAccountDialog
  * Description: 注销账号
  */
-public class AnnulAccountDialog extends NewBaseDialog implements View.OnClickListener {
+public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
     private final String moblie;
     private TextView tv_code_error;
     private TextView dialog_phone;
@@ -80,27 +85,31 @@ public class AnnulAccountDialog extends NewBaseDialog implements View.OnClickLis
         this.moblie = moblie;
     }
 
-    //验证码错误，请重新输入
-    @NonNull
     @Override
-    public View getContentView(AppBaseContainer parent) {
-        parent.setBackgroundColor(Color.WHITE);
-        View view = LayoutInflater.from(context).inflate(R.layout.dialog_annul_login, parent, false);
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);    // 获取窗口对象
+        Window window = getWindow();
+        if (window != null) {
+            // 设置背景为透明
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            onConfigure(window);
+        }
+        setContentView(R.layout.dialog_annul_login);
 
-        tv_code_error = view.findViewById(R.id.tv_code_error);
-        dialog_phone = view.findViewById(R.id.dialog_phone);
+        tv_code_error = findViewById(R.id.tv_code_error);
+        dialog_phone = findViewById(R.id.dialog_phone);
         if (!TextUtils.isEmpty(moblie)) {
             dialog_phone.setText("发送短信验证码到手机\n" + moblie);
 
         }
-        countDownTimerButton = view.findViewById(R.id.count_down_text);
-        ed_annul = view.findViewById(R.id.ed_annul);
-        bt_annul = view.findViewById(R.id.bt_annul);
-        view.findViewById(R.id.iv_close).setOnClickListener(view12 -> {
+        countDownTimerButton = findViewById(R.id.count_down_text);
+        ed_annul = findViewById(R.id.ed_annul);
+        bt_annul = findViewById(R.id.bt_annul);
+        findViewById(R.id.iv_close).setOnClickListener(view12 -> {
             AnnulAccountDialog.this.dismiss();
         });
         countDownTimerButton.setOnClickListener(this);
-        view.findViewById(R.id.bt_annul).setOnClickListener(this);
+        findViewById(R.id.bt_annul).setOnClickListener(this);
         ed_annul.addTextChangedListener(new TextWatcher() {
 
             @Override
@@ -117,11 +126,19 @@ public class AnnulAccountDialog extends NewBaseDialog implements View.OnClickLis
                 bt_annul.setEnabled(s.length() == 6);
             }
         });
-        return view;
     }
 
-    @Override
-    public void onConfigure(Window window, AppBaseContainer.LayoutParams contentViewLayoutParams) {
+//    //验证码错误，请重新输入
+//    @NonNull
+//    @Override
+//    public View getContentView(AppBaseContainer parent) {
+//
+//
+//
+//        return view;
+//    }
+
+    public void onConfigure(Window window) {
         //设置位置在屏幕底部
         window.setGravity(Gravity.CENTER);
         //设置弹入弹出动画
@@ -130,12 +147,6 @@ public class AnnulAccountDialog extends NewBaseDialog implements View.OnClickLis
         WindowManager.LayoutParams params = window.getAttributes();
         params.width = (int) (ScreenUtil.getDisplayWidth() * 0.8);
         params.height = WindowManager.LayoutParams.WRAP_CONTENT;
-    }
-
-
-    @Override
-    public boolean showNavigationBar() {
-        return false;
     }
 
 
@@ -206,19 +217,28 @@ public class AnnulAccountDialog extends NewBaseDialog implements View.OnClickLis
                 .observeOn(AndroidSchedulers.mainThread())
                 .flatMap(registerResponse -> {
                     if (registerResponse.getCode().equals("0")) {
-                        return RetrofitClient.getInstance().getNewApiService().logOffAdd().subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS)     .observeOn(AndroidSchedulers.mainThread());
+                        tv_code_error.setVisibility(View.GONE);
+                        return RetrofitClient.getInstance().getNewApiService().logOffAdd().subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread());
                     } else {
+                        if ("010019".equals(registerResponse.getCode())) {
+//                        ed_annul.setError("验证码错误");
+                            tv_code_error.setVisibility(View.VISIBLE);
+                        } else {
+                            tv_code_error.setVisibility(View.GONE);
+                        }
                         DialogUtil.dismissYJGLoadingDialog();
-                        ToastUtil.alertDefault(context, !TextUtils.isEmpty(registerResponse.getMessage())?registerResponse.getMessage():"注销失败")    ;
+                        ToastUtil.alertDefault(context, !TextUtils.isEmpty(registerResponse.getMessage()) ? registerResponse.getMessage() : "注销失败");
+
                         return Observable.empty();
                     }
                 }).flatMap(logOffAddResponse -> {
                     if (logOffAddResponse.getCode().equals("0")) {
-                        return RetrofitClient.getInstance().getNewApiService().logOffUpdate("默认注销原因").subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS)     .observeOn(AndroidSchedulers.mainThread());
+                        return RetrofitClient.getInstance().getNewApiService().logOffUpdate("默认注销原因").subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread());
                     } else {
+
                         // 返回一个空的 Observable 表示错误
                         DialogUtil.dismissYJGLoadingDialog();
-                        ToastUtil.alertDefault(context, !TextUtils.isEmpty(logOffAddResponse.getMessage())?logOffAddResponse.getMessage():"注销失败")    ;
+                        ToastUtil.alertDefault(context, !TextUtils.isEmpty(logOffAddResponse.getMessage()) ? logOffAddResponse.getMessage() : "注销失败");
 
                         return Observable.empty();
                     }
@@ -249,7 +269,8 @@ public class AnnulAccountDialog extends NewBaseDialog implements View.OnClickLis
                 }, throwable -> {
                     DialogUtil.dismissYJGLoadingDialog();
                     Timber.e(throwable, throwable.getMessage());
-                    ToastUtil.alertDefault(context, !TextUtils.isEmpty(throwable.getMessage())?throwable.getMessage():"注销失败")    ;
+                    tv_code_error.setVisibility(View.GONE);
+                    ToastUtil.alertDefault(context, !TextUtils.isEmpty(throwable.getMessage()) ? throwable.getMessage() : "注销失败");
 
 //                    ToastUtil.alert(context, throwable.getMessage());
                 });

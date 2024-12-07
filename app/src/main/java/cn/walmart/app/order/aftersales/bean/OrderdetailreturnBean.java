@@ -118,7 +118,7 @@ public class OrderdetailreturnBean {
         private Object actualReturnCommission;
         private Object actualReturnGiftCard;
 
-        private Object actualReturnExtField1;
+        private String actualReturnExtField1;
 
         private Object actualReturnExtField2;
 
@@ -462,11 +462,11 @@ public class OrderdetailreturnBean {
             this.actualReturnGiftCard = actualReturnGiftCard;
         }
 
-        public Object getActualReturnExtField1() {
+        public String getActualReturnExtField1() {
             return actualReturnExtField1;
         }
 
-        public void setActualReturnExtField1(Object actualReturnExtField1) {
+        public void setActualReturnExtField1(String actualReturnExtField1) {
             this.actualReturnExtField1 = actualReturnExtField1;
         }
 

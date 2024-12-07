@@ -1,6 +1,5 @@
 package cn.walmart.app.detail;
 
-import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -16,7 +15,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
-import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.flexbox.FlexboxLayout;
@@ -70,7 +68,7 @@ public class ModuleProduct {
             bottomSheet.show(fragment.getChildFragmentManager(), "bottom_sheet");
         });
         binding.tvGoodsLook.setOnClickListener(v -> {
-            CouponBottomSheet bottomSheet = new CouponBottomSheet(viewModel, fragment);
+            CouponBottomSheet bottomSheet = new CouponBottomSheet(viewModel);
             bottomSheet.show(fragment.getChildFragmentManager(), "coupon_sheet");
         });
     }
@@ -186,7 +184,7 @@ public class ModuleProduct {
                             TextView text = view.findViewById(R.id.coupon_text);
                             text.setText(respCouponTag.getCouponTagList().get(i).getTagDesc());
                             if (binding.flCouponLayout.getChildCount() > 0) {
-                                params.setMarginStart(dpToPx(Objects.requireNonNull(fragment.getContext())));
+                                params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
                             }
                             view.setLayoutParams(params);
                             binding.flCouponLayout.addView(view);
@@ -200,7 +198,7 @@ public class ModuleProduct {
                             TextView text = view.findViewById(R.id.promotions_text);
                             text.setText(respCouponTag.getOptionTagList().get(i).getTagDesc());
                             if (binding.flCouponLayout.getChildCount() > 0) {
-                                params.setMarginStart(dpToPx(Objects.requireNonNull(fragment.getContext())));
+                                params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
                             }
                             view.setLayoutParams(params);
                             binding.flCouponLayout.addView(view);
@@ -254,10 +252,9 @@ public class ModuleProduct {
                         ImageView view = baseViewHolder.getView(R.id.iv_image);
                         Glide.with(view)
                                 .load(s.merchantProdMedia.pictureUrl)
-                                .placeholder(R.drawable.ic_goods_detail_banner_dafault)
-                                .error(R.drawable.ic_goods_detail_banner_dafault)
-                                .centerCrop()
-                                .apply(RequestOptions.bitmapTransform(new RoundedCorners((int) (4 * view.getResources().getDisplayMetrics().density))))
+                                .placeholder(R.drawable.ic_goods_detail_default_svg)
+                                .error(R.drawable.ic_goods_detail_default_svg)
+                                .transform(new RoundedCorners((int) (4 * view.getResources().getDisplayMetrics().density)))
                                 .into(view);
                     }
                 });
@@ -309,10 +306,6 @@ public class ModuleProduct {
         Intent intent = new Intent(fragment.getContext(), GoodsImageActivity.class);
         intent.putExtra("images", list);
         fragment.startActivity(intent);
-    }
-
-    private int dpToPx(Context context) {
-        return (int) (12 * context.getResources().getDisplayMetrics().density + 0.5f);
     }
 
     public void onDestroyView() {

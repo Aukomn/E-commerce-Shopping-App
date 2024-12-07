@@ -72,7 +72,7 @@ public class LinkDataUtil {
                 break;
             case "6"://营销页
                 String pageName = bean.getData();
-                ToastUtil.alert(mFragment.getContext(),"营销页"+pageName);
+                mFragment.showToast("暂不支持营销页");
                 break;
             case "7"://任务组（不清楚是什么）
                 break;
@@ -84,7 +84,7 @@ public class LinkDataUtil {
                 widgetsGoodsCommonsHelper.addCartNew(item);
                 break;
             default:
-                ToastUtil.alert(mFragment.getContext(),"this is link"+bean.getType());
+                mFragment.showToast("不知道的跳转类型");
                 break;
 
         }
@@ -130,7 +130,11 @@ public class LinkDataUtil {
                 });
                 break;
             case "登录":
-                goToLogin();
+                if (AccountHelper.getInstance().isLogin()) {
+                    mFragment.showToast("您已登录");
+                }else {
+                    goToLogin();
+                }
                 break;
             case "社区":
 

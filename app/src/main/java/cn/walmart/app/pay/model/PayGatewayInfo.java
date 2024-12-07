@@ -65,6 +65,7 @@ public class PayGatewayInfo {
             paymentChannelVO.setApp_des(payGatewayItem.getPromotionMsg());
             paymentChannelVO.setPlatformId(payGatewayItem.getPlatformId());
             paymentChannelVO.setMsgDesc(payGatewayItem.getMsgDesc());
+            paymentChannelVO.setMsg(payGatewayItem.getMsg());
             paymentChannelVO.setMsgUrl(payGatewayItem.getMsgUrl());
             paymentChannelVO.setWftGiftCardStatus(payGatewayItem.getWftGiftCardStatus());
             paymentChannelVO.setWftGiftCardBalanceTotal(payGatewayItem.getWftGiftCardBalanceTotal());
@@ -93,6 +94,8 @@ public class PayGatewayInfo {
             paymentChannelVO.setPlatformId(payGatewayItem.getPlatformId());
             paymentChannelVO.setMsgDesc(payGatewayItem.getMsgDesc());
             paymentChannelVO.setMsgUrl(payGatewayItem.getMsgUrl());
+            paymentChannelVO.setMsg(payGatewayItem.getMsg());
+
             paymentChannelVO.setWftGiftCardStatus(payGatewayItem.getWftGiftCardStatus());
             paymentChannelVO.setWftGiftCardBalanceTotal(payGatewayItem.getWftGiftCardBalanceTotal());
             paymentChannelOuterItems.add(paymentChannelVO);
@@ -119,6 +122,7 @@ public class PayGatewayInfo {
             paymentChannelVO.setPaymentConfigId(commonPayGatewayItem.getPaymentConfigId());
             paymentChannelVO.setApp_display_name(commonPayGatewayItem.getPaymentThirdparty());
             paymentChannelVO.setImg(commonPayGatewayItem.getPaymentLogoUrl());
+            paymentChannelVO.setMsg(commonPayGatewayItem.getMsg());
             paymentChannelVO.setPlatformId(commonPayGatewayItem.getPlatformId());
             paymentChannelOuterItems.add(paymentChannelVO);
 

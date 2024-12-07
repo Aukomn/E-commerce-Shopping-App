@@ -205,6 +205,15 @@ public class PayGatewayListBean {
         private String promotionMsg;
 
         private int platformId;
+        private String msg;
+
+        public String getMsg() {
+            return msg;
+        }
+
+        public void setMsg(String msg) {
+            this.msg = msg;
+        }
 
         public void setPlatformId(int platformId) {
             this.platformId = platformId;

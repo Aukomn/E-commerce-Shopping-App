@@ -42,4 +42,16 @@ public class OrderReq {
         params.put("excludeOrderSourceList", excludeOrderSourceList);
         return params;
     }
+
+    @Override
+    public String toString() {
+        return "OrderReq{" +
+                "itemsPerPage=" + itemsPerPage +
+                ", currentPage=" + currentPage +
+                ", flag='" + flag + '\'' +
+                ", orderStatus='" + orderStatus + '\'' +
+                ", excludeOrderSourceList='" + excludeOrderSourceList + '\'' +
+                ", leaf='" + leaf + '\'' +
+                '}';
+    }
 }

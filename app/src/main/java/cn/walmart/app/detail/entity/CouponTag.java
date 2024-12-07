@@ -5,6 +5,7 @@ public class CouponTag {
     private Integer discountAmount;
     private Integer subType;
     private Integer hasCoupon;
+    private Integer couponStatus;
     private Integer receivable;
     private int[] stackingCouponTypeList;
     private String startTime;
@@ -21,6 +22,13 @@ public class CouponTag {
     private Integer useLimit;
     private String interestCardTag;
 
+    public Integer getCouponStatus() {
+        return couponStatus;
+    }
+
+    public void setCouponStatus(Integer couponStatus) {
+        this.couponStatus = couponStatus;
+    }
 
     public void setDiscountAmount(Integer discountAmount) {
         this.discountAmount = discountAmount;

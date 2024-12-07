@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     >
@@ -55,120 +56,98 @@
             android:textSize="14sp"
             />
         <!--==============pass=================-->
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:layout_marginBottom="20dp"
-            android:layout_gravity="center"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:weightSum="6">
-<!--            android:background="@drawable/payview_stroke_gray_shape"-->
-            <!--======1======-->
+            android:layout_marginBottom="20dp">
+
             <TextView
                 android:id="@+id/tv_pass1"
-                android:layout_width="40dp"
+                android:layout_width="0dp"
                 android:layout_height="54dp"
-                android:layout_margin="@dimen/dp_5"
-                android:inputType="numberPassword"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="8dp"
                 android:gravity="center"
                 android:background="@drawable/bg_afb4b6_round"
-                android:layout_gravity="center"
                 android:textColor="@color/black"
-                android:textSize="@dimen/sp_42" />
+                android:textSize="20sp"
+                android:paddingTop="6dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/tv_pass2" />
 
-<!--            <View-->
-<!--                android:layout_width="@dimen/dp_line"-->
-<!--                android:layout_height="match_parent"-->
-<!--                android:background="@color/grayc4"/>-->
-            <!--=====2=====-->
             <TextView
                 android:id="@+id/tv_pass2"
-                android:layout_width="40dp"
+                android:layout_width="0dp"
                 android:layout_height="54dp"
-                android:layout_margin="@dimen/dp_5"
-                android:inputType="numberPassword"
+                android:layout_marginEnd="8dp"
                 android:gravity="center"
                 android:background="@drawable/bg_afb4b6_round"
-                android:layout_marginBottom="5dp"
-                android:layout_gravity="center"
                 android:textColor="@color/black"
-                android:textSize="@dimen/sp_42" />
+                android:textSize="20sp"
+                android:paddingTop="6dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tv_pass1"
+                app:layout_constraintEnd_toStartOf="@id/tv_pass3" />
 
-<!--            <View-->
-<!--                android:layout_width="@dimen/dp_line"-->
-<!--                android:layout_height="match_parent"-->
-<!--                android:background="@color/grayc4"/>-->
-
-            <!--=====3=====-->
             <TextView
                 android:id="@+id/tv_pass3"
-                android:background="@drawable/bg_afb4b6_round"
-                android:layout_width="40dp"
+                android:layout_width="0dp"
                 android:layout_height="54dp"
-                android:layout_margin="@dimen/dp_5"
-                android:inputType="numberPassword"
-                android:layout_marginBottom="5dp"
-                android:layout_gravity="center"
+                android:layout_marginEnd="8dp"
+                android:gravity="center"
+                android:background="@drawable/bg_afb4b6_round"
                 android:textColor="@color/black"
-                android:textSize="@dimen/sp_42"
-                android:gravity="center"/>
+                android:textSize="20sp"
+                android:paddingTop="6dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tv_pass2"
+                app:layout_constraintEnd_toStartOf="@id/tv_pass4" />
 
-<!--            <View-->
-<!--                android:layout_width="@dimen/dp_line"-->
-<!--                android:layout_height="match_parent"-->
-<!--                android:background="@color/grayc4"/>-->
-            <!--=====4=======-->
             <TextView
                 android:id="@+id/tv_pass4"
-                android:background="@drawable/bg_afb4b6_round"
-                android:layout_width="40dp"
+                android:layout_width="0dp"
                 android:layout_height="54dp"
-                android:layout_margin="@dimen/dp_5"
-                android:inputType="numberPassword"
-                android:layout_marginBottom="5dp"
-                android:layout_gravity="center"
+                android:layout_marginEnd="8dp"
+                android:gravity="center"
+                android:background="@drawable/bg_afb4b6_round"
                 android:textColor="@color/black"
-                android:textSize="@dimen/sp_42"
-                android:gravity="center"/>
+                android:textSize="20sp"
+                android:paddingTop="6dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tv_pass3"
+                app:layout_constraintEnd_toStartOf="@id/tv_pass5" />
 
-<!--            <View-->
-<!--                android:layout_width="@dimen/dp_line"-->
-<!--                android:layout_height="match_parent"-->
-<!--                android:background="@color/grayc4"/>-->
-            <!--=======5==========-->
             <TextView
                 android:id="@+id/tv_pass5"
-                android:background="@drawable/bg_afb4b6_round"
-                android:layout_width="40dp"
+                android:layout_width="0dp"
                 android:layout_height="54dp"
-                android:layout_margin="@dimen/dp_5"
-                android:inputType="numberPassword"
-                android:layout_marginBottom="5dp"
-                android:layout_gravity="center"
+                android:layout_marginEnd="8dp"
+                android:gravity="center"
+                android:background="@drawable/bg_afb4b6_round"
                 android:textColor="@color/black"
-                android:textSize="@dimen/sp_42"
-                android:gravity="center"/>
+                android:textSize="20sp"
+                android:paddingTop="6dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tv_pass4"
+                app:layout_constraintEnd_toStartOf="@id/tv_pass6" />
 
-<!--            <View-->
-<!--                android:layout_width="@dimen/dp_line"-->
-<!--                android:layout_height="match_parent"-->
-<!--                android:background="@color/grayc4"/>-->
-            <!--=========6=======-->
             <TextView
                 android:id="@+id/tv_pass6"
-                android:background="@drawable/bg_afb4b6_round"
-                android:layout_width="40dp"
+                android:layout_width="0dp"
                 android:layout_height="54dp"
-                android:layout_margin="@dimen/dp_5"
-                android:inputType="numberPassword"
-                android:layout_marginBottom="5dp"
-                android:layout_gravity="center"
+                android:layout_marginEnd="16dp"
+                android:gravity="center"
+                android:background="@drawable/bg_afb4b6_round"
                 android:textColor="@color/black"
-                android:textSize="@dimen/sp_42"
-                android:gravity="center"/>
-        </LinearLayout>
+                android:textSize="20sp"
+                android:paddingTop="6dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tv_pass5"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>
         <!--==============forget=================-->
         <RelativeLayout

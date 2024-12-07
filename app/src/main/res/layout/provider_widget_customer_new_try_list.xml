@@ -6,7 +6,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="#F16E0D"
     android:paddingBottom="@dimen/dp_20">
 
     <LinearLayout
@@ -26,7 +25,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingVertical="@dimen/dp_4"
-            android:src="@mipmap/icon_customer_new_try_title" />
+            android:src="@mipmap/icon_customer_new_try_title"
+            android:visibility="gone"/>
+        <TextView
+            android:id="@+id/tv_customer_new_try"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="新人尝鲜价"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:textSize="@dimen/sp_20"/>
         <ImageView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

@@ -512,6 +512,9 @@ public class PlatformHomeFragment extends BaseFragment {
         }
     }
 
+    /**
+     * 获取/切换地址后，才可以请求首页组件和送达时间
+     */
     private void requestHomeData() {
         getDeliveryTime();
         getWidgetsInfo(true);
@@ -551,14 +554,9 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     @Override
-    public void onSupportInvisible() {
-        super.onSupportInvisible();
-    }
-
-    @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
-        //doApplyPermissions();
+        EventBus.getDefault().register(this);
         mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
         mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
             @Override
@@ -582,10 +580,7 @@ public class PlatformHomeFragment extends BaseFragment {
         });
         imagePopup = new ImagePopup(getContext());
         initRecyclerView();
-
-        //这里加载一下，可以让导航栏显示
-        //getWidgetsInfo(false);
-
+        //根据定位获取店铺，positioner
         if (locationEnable() && isGpsOPen(getContext())) {
             rl_new_location.setVisibility(View.GONE);
             homePageLocation(true);
@@ -597,22 +592,10 @@ public class PlatformHomeFragment extends BaseFragment {
                 rl_new_location.findViewById(R.id.tv_location_open).performClick();
                 PreferenceUtil.putBoolean(getContext(), "first_come", false);
             }
-
-//            city_name.setText("深圳印力中心");
-//            city_name_style_A.setText("深圳印力中心");
-//            getPositioner();
             homePageLocation(true);
-            //positioning_failed.setVisibility(View.VISIBLE);
-            //ly_positioning_instructions.setVisibility(View.VISIBLE);
-//            getWidgetsInfo(true);
-
         }
-
         // 接口请求 - 站内更新
         updataAPKData();
-
-        EventBus.getDefault().register(this);
-
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -622,18 +605,12 @@ public class PlatformHomeFragment extends BaseFragment {
             }
         }, 3000);
 
-
         if (AccountHelper.getInstance().isLogin()) {
-            hoverWindow();
+            //hoverWindow();
             mPushViewModel.bindUser(this);
         }
-        /*if(AccountHelper.getInstance().isLogin()){
-            listJoinTheme();
-        }*/
-
     }
 
-    private boolean refresh = true;
     /**
      * 初始化列表和刷新控件
      */
@@ -655,7 +632,6 @@ public class PlatformHomeFragment extends BaseFragment {
             public void onRefresh(@NonNull RefreshLayout refreshLayout) {
                 super.onRefresh(refreshLayout);
                 //上拉刷新，获取首页组件
-                refresh = true;
                 getWidgetsInfo(true);
                 mRefreshLy.finishRefresh(1500);
             }
@@ -664,7 +640,6 @@ public class PlatformHomeFragment extends BaseFragment {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
                 super.onLoadMore(refreshLayout);
-                refresh = false;
                 mCmsHomeAdapter.load(lastCmsTypeNum);
                 //加载更多,加载更多商品
                 mRefreshLy.finishLoadMore(1000);
@@ -800,15 +775,6 @@ public class PlatformHomeFragment extends BaseFragment {
         return false;
     }
 
-//    public void showAddressSelectPop() {
-//        SelectAddressPopup selectAddressPopup = new SelectAddressPopup(getContext());
-//        selectAddressPopup.setOnSelectAddressListener(() -> {
-//            //定位成功，再次加载，同时让recycleView显示出来
-//            getWidgetsInfo(true);
-//        });
-//        selectAddressPopup.showPopupWindow();
-//    }
-
     public void startLocationByEnable() {
         //定位权限开启后,重新获取地址
         if (ShareInfo.getInstance().hasAddress() && !ShareInfo.getInstance().isDefaultLocation()) {
@@ -903,49 +869,6 @@ public class PlatformHomeFragment extends BaseFragment {
         return EasyPermissions.hasPermissions(getContext(), readPhoneStatePermissions());
     }
 
-//    private LocationManager.LocationHandler getLocationHandlerListener() {
-//        return new LocationManager.LocationHandler() {
-//            @Override
-//            public void onLocationManagerAddressChange() {
-//                Log.v("sdaa", "0001onLocationManagerAddressChange==");
-////                city_name.setText(R.string.str_locating);
-////                city_name_style_A.setText(R.string.str_locating);
-////
-////                ShareInfo info = ShareInfo.getInstance();
-////                if (info.getLocationError() == LocationManager.ERROR_NOT) {
-////                    /*city_name.setText(info.getCity());
-////                    city_name_style_A.setText(info.getCity());*/
-////                    //定位成功，再次加载，同时让recycleView显示出来
-////                    //getWidgetsInfo(true);
-////                } else {
-////                    city_name.setText(R.string.str_locate_fail);
-////                    city_name_style_A.setText(R.string.str_locate_fail);
-////                }
-////                if (city_name_style_A != null) {
-////                    city_name_style_A.setText(ShareInfo.getInstance().getAddress());
-////                }
-////                setRlNewLocationVisible();
-////
-////                getPositioner();
-//            }
-//
-//            @Override
-//            public void onLocationManagerStart() {
-//                if (LocationManager.getInstance().shouldCallAddressChange()) {
-//                    //city_name.setText(R.string.str_locating);
-//                    //city_name_style_A.setText(R.string.str_locating);
-//                }
-//            }
-//
-//            @Override
-//            public void onLocationManagerFinish() {
-//                if (AccountHelper.getInstance().isLogin()) {
-//                    collectAreaInfo();
-//                }
-//            }
-//        };
-//    }
-
     /**
      * 开启定位是否显示
      */
@@ -953,32 +876,10 @@ public class PlatformHomeFragment extends BaseFragment {
         rl_new_location.setVisibility(manualCloseLocationTip || (locationEnable() && isGpsOPen(getContext())) ? View.GONE : View.VISIBLE);
     }
 
-//    private void collectAreaInfo() {
-//        if (closeApi) {
-//            return;
-//        }
-//        Map<String, Object> map = new HashMap<>();
-//        LatLng latLng = ShareInfo.getInstance().getLatLng();
-//        if (latLng != null) {
-//            map.put("longitude", latLng.longitude);
-//            map.put("latitude", latLng.latitude);
-//        }
-//        map.put("areaCode", ShareInfo.getInstance().getAreaCode());
-//        map.put("areaName", ShareInfo.getInstance().getAreaName());
-//        RetrofitClient.getInstance()
-//                .getNewApiService()
-//                .collectAreaInfo(map)
-//                .subscribeOn(Schedulers.io())
-//                .observeOn(AndroidSchedulers.mainThread())
-//                .subscribe(result -> {
-//                }, throwable -> {
-//                });
-//    }
 
     @Override
     public void onDestroy() {
         super.onDestroy();
-//        LocationManager.getInstance().removeHandler(mLocationHandler);
         EventBus.getDefault().unregister(this);
     }
 
@@ -1073,345 +974,15 @@ public class PlatformHomeFragment extends BaseFragment {
         return true;
     }
 
-    private void hoverWindow() {
-        if (closeApi) {
-            return;
-        }
-        RetrofitClient.getInstance().getNewApiService()
-                .hoverWindow()
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    if (result == null || result.getData() == null
-                            || result.getData().size() == 0) {
-                        return;
-                    }
-
-                    HoverWindowBean.Data linkData = result.getData().get(0);
-                    String imageUrl = linkData.getImgUrl();
-                    String linkUrl = linkData.getJumpLink();
-                    long id = linkData.getId();
-
-                    final boolean[] isClosePopup = new boolean[1];
-                    ImagePopup adImagePopup = new ImagePopup(getContext());
-                    adImagePopup.setImg(imageUrl, v -> {
-                        if (v.getId() == R.id.iv_image) {
-                            closeHoverWindow(id);
-                            isClosePopup[0] = true;
-                            WidgetPopupHelper widgetPopupHelper = new WidgetPopupHelper((BaseFragment) getParentFragment());
-                            widgetPopupHelper.linkJump(linkUrl);
-                            if (adImagePopup != null) {
-                                adImagePopup.dismiss();
-                            }
-                        }
-                    });
-                    Glide.with(getContext()).load(imageUrl).into(iv_hover_Window_small_picture);
-                    adImagePopup.setOnDismissListener(new BasePopupWindow.OnDismissListener() {
-                        @Override
-                        public void onDismiss() {
-                            if (!isClosePopup[0]) {
-                                if (iv_hover_Window_small_picture.getVisibility() != View.VISIBLE) {
-                                    iv_hover_Window_small_picture.setVisibility(View.VISIBLE);
-                                }
-                            } else {
-                                if (iv_hover_Window_small_picture.getVisibility() != View.VISIBLE) {
-                                    iv_hover_Window_small_picture.setVisibility(View.GONE);
-                                }
-                            }
-                        }
-                    });
-                    iv_hover_Window_small_picture.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View view) {
-                            iv_hover_Window_small_picture.setVisibility(View.GONE);
-                            adImagePopup.showPopupWindow();
-                        }
-                    });
-                    if (!adImagePopup.isShowing()) {
-                        adImagePopup.showPopupWindow();
-                    }
-                }, throwable -> {
-                });
-    }
-
-    private void closeHoverWindow(long id) {
-        if (closeApi) {
-            return;
-        }
-        RetrofitClient.getInstance().getNewApiService()
-                .closeHoverWindow(id)
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                }, throwable -> {
-                });
-    }
-
-
-    /**
-     * 接口请求 - 首页悬浮活动按钮弹窗查询数据
-     */
-    @SuppressLint("CheckResult")
-    private void promotionQueryPromotionPackageInfo() {
-        if (closeApi) {
-            return;
-        }
-
-        Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "3000");
-
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .promotionQueryPromotionPackageInfo(options)
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-
-                    if (result != null
-                            && !TextUtils.isEmpty(result.getSmallImageUrl())
-                            && !TextUtils.isEmpty(result.getBigImageUrl())) {
-
-                        mActiveSmallIV.setVisibility(View.GONE);
-
-
-                        imagePopup.setImg(result.getBigImageUrl(), v -> {
-                            if (v.getId() == R.id.iv_image) {
-
-                                if (!AccountHelper.getInstance().isLogin()) {
-                                    // 未登录则跳转登录
-                                    AccountHelper.getInstance().doLoginIfNeed(PlatformHomeFragment.this, (currentFragment) -> {
-                                        // 首页悬浮活动按钮弹窗 - 点击领券
-                                        PromotionPackageInfoForLogin();
-                                    });
-                                } else {
-                                    promotionReceiveCouponPackage(result.getId());
-                                }
-
-                            } else if (v.getId() == R.id.ll_all) {
-
-                            }
-                        });
-
-                        if (!imagePopup.isShowing()) {
-                            imagePopup.showPopupWindow();
-                        }
-
-                        imagePopup.setOnDismissListener(new BasePopupWindow.OnDismissListener() {
-                            @Override
-                            public void onDismiss() {
-                                if (mActiveSmallIV.getVisibility() != View.VISIBLE) {
-                                    ShareInfo info = ShareInfo.getInstance();
-                                    info.setClickCouponPopup(true);
-                                    mActiveSmallIV.setVisibility(View.VISIBLE);
-                                }
-                            }
-                        });
-
-
-                        Glide.with(getContext()).load(result.getSmallImageUrl()).into(mActiveSmallIV);
-                        mActiveSmallIV.setOnClickListener(new View.OnClickListener() {
-                            @Override
-                            public void onClick(View view) {
-//                                imagePopup = new ImagePopup(getContext())
-//                                        .setImg(result.getBigImageUrl(), v -> {
-//                                            // 未登录则跳转登录
-//                                            if (v.getId() == R.id.iv_image) {
-//                                                if (mActiveSmallIV.getVisibility() != View.VISIBLE) {
-//                                                    mActiveSmallIV.setVisibility(View.VISIBLE);
-//                                                }
-//
-//                                                if (!AccountHelper.getInstance().isLogin()) {
-//                                                    // 未登录则跳转登录
-//                                                    AccountHelper.getInstance().doLoginIfNeed(PlatformHomeFragment.this, (currentFragment) -> {
-//                                                        // 首页悬浮活动按钮弹窗 - 点击领券
-//                                                        PromotionPackageInfoForLogin();
-//                                                    });
-//                                                }else {
-//                                                    promotionReceiveCouponPackage(result.getId());
-//                                                }
-//                                            } else if (v.getId() == R.id.ll_all) {
-//                                                if (mActiveSmallIV.getVisibility() != View.VISIBLE) {
-//                                                    mActiveSmallIV.setVisibility(View.VISIBLE);
-//                                                }
-//                                            }
-//                                        });
-//
-                                mActiveSmallIV.setVisibility(View.GONE);
-                                imagePopup.showPopupWindow();
-
-
-                            }
-                        });
-                    } else {
-                        mActiveSmallIV.setVisibility(View.GONE);
-                    }
-
-                }, throwable -> {
-                    mActiveSmallIV.setVisibility(View.GONE);
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
-    private void listJoinTheme() {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .listJoinTheme()
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-
-                    String imageUrl = "";
-                    int themeId = 0;
-                    if (result != null && result.getData() != null && !result.getData().isEmpty()) {
-                        imageUrl = result.getData().get(0).getBigImgurl();
-                        themeId = result.getData().get(0).getThemeId();
-                    }
-                    if (StringUtil.isEmpty(imageUrl)) {
-                        return;
-                    }
-
-                    ImagePopup joinImagePopup = new ImagePopup(getContext());
-                    int finalThemeId = themeId;
-                    joinImagePopup.setImg(imageUrl, v -> {
-                        if (v.getId() == R.id.iv_image) {
-                            mktCustomRecevie(finalThemeId);
-                            if (joinImagePopup != null) {
-                                joinImagePopup.dismiss();
-                            }
-                        }
-                    });
-
-                    if (!joinImagePopup.isShowing()) {
-                        joinImagePopup.showPopupWindow();
-                    }
-
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
-    public void mktCustomRecevie(int themeId) {
-        showLoading();
-        Map<String, Object> option = new HashMap<>();
-        List themeIds = new ArrayList<>();
-        themeIds.add(0, themeId);
-        option.put("themeIds", themeIds);
-        RetrofitClient.getInstance().getNewApiService()
-                .mktCustomRecevie(option)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    DialogUtil.dismissLoadingDialog();
-                    if (result != null && "0".equals(result.getCode())) {
-                        ToastUtil.alert(getContext(), result.getData());
-                    }
-                }, throwable -> {
-                    DialogUtil.dismissLoadingDialog();
-                    Timber.e(throwable);
-                    ToastUtil.alert(getContext(), throwable.getMessage());
-                });
-
-    }
-
-    /**
-     * 接口请求 - 首页悬浮活动按钮弹窗查询数据
-     */
-    @SuppressLint("CheckResult")
-    private void PromotionPackageInfoForLogin() {
-        if (closeApi) {
-            return;
-        }
-
-        Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "3000");
-
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .promotionQueryPromotionPackageInfo(options)
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-
-                    if (result.getId() != 0) {
-                        promotionReceiveCouponPackage(result.getId());
-                    }
-
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
-    /**
-     * 接口请求 - 首页悬浮活动按钮弹窗 - 点击领券
-     */
-    @SuppressLint("CheckResult")
-    private void promotionReceiveCouponPackage(long id) {
-        if (closeApi) {
-            return;
-        }
-
-        Map<String, Object> options = new HashMap<>();
-        options.put("couponPackageId", id);
-
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .promotionReceiveCouponPackage(id)
-//                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-
-                    if (imagePopup != null) {
-                        imagePopup.dismiss();
-                    }
-                    if (result.isSuccessful()) {
-                        ToastUtil.alertCenter(getContext(), "领取成功，请至券包查看");
-                        if (mActiveSmallIV != null) {
-                            mActiveSmallIV.setVisibility(View.GONE);
-                        }
-                    } else {
-                        ToastUtil.alertCenter(getContext(), "领取失败，请稍后重试");
-                    }
-
-                }, throwable -> {
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
     /**
      * 获取首页组件
      */
     @SuppressLint("CheckResult")
     private void getWidgetsInfo(boolean loading) {
-//        double longitude = 114.0295;
-//        double latitude = 22.609875;
-//        String areaCode = "440309";
         String cityCode = ShareInfo.getInstance().getCityCode();
-//        if (cityCode == null) {
-//            cityCode = "";
-//        }
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
-//        if (latLng != null) {
-//            longitude = latLng.longitude;
-//            latitude = latLng.latitude;
-//        }
-//        if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
-//            areaCode = SysGlobal.getAreaCode();
-//        }
-
         String positioner = ShareInfo.getInstance().getPositioner();
-//        if (positioner == null || positioner.isEmpty()) {
-//            positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
-//        }
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
             //TODO 加载兜底图
             mCmsHomeAdapter.setEmptyView(getEmptyView());
@@ -1737,30 +1308,9 @@ public class PlatformHomeFragment extends BaseFragment {
         }
     }
 
-    private SimpleMultiPurposeListener getRefreshListener() {
-        return new SimpleMultiPurposeListener() {
-            @Override
-            public void onRefresh(@NonNull RefreshLayout refreshLayout) {
-                super.onRefresh(refreshLayout);
-                getWidgetsInfo(true);
-            }
-
-            @Override
-            public void onStateChanged(@NonNull RefreshLayout refreshLayout, @NonNull RefreshState oldState, @NonNull RefreshState newState) {
-                super.onStateChanged(refreshLayout, oldState, newState);
-                switch (newState) {
-                    case PullDownToRefresh:
-                        //mSearchBarLy.setVisibility(View.GONE);
-                        break;
-                    case PullDownCanceled:
-                    case RefreshFinish:
-                        //mSearchBarLy.setVisibility(View.VISIBLE);
-                        break;
-                }
-            }
-        };
-    }
-
+    /**
+     * 滚动到特定item
+     */
     private void smoothMoveToPosition(RecyclerView recyclerView, int postion) {
         int firstItem = recyclerView.getChildLayoutPosition(recyclerView.getChildAt(0));
         int lastItem = recyclerView.getChildLayoutPosition(recyclerView.getChildAt(recyclerView.getChildCount() - 1));
@@ -2043,36 +1593,6 @@ public class PlatformHomeFragment extends BaseFragment {
         return newBm;
     }
 
-    private void getQrCodeConfig() {
-        if (closeApi) {
-            return;
-        }
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getQrCodeConfig("4")
-                .map(new ResultCodeTransformFunction<>())
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    if (result != null) {
-                        if (!AccountHelper.getInstance().isLogin() && "1".equals(result.getActivityCode())) {
-                            Gson gson = new Gson();
-                            ActivityCodeMessageBean activityCodeMessageBean = gson.fromJson(result.getUrl(), ActivityCodeMessageBean.class);
-                            loginMessage.setText(activityCodeMessageBean.getDesc());
-                            tvCategoryName.setText(activityCodeMessageBean.getButton());
-                            rl_new_user_login.setVisibility(View.VISIBLE);
-                        } else {
-                            rl_new_user_login.setVisibility(View.GONE);
-                        }
-                    } else {
-                        rl_new_user_login.setVisibility(View.GONE);
-                    }
-                }, throwable -> {
-                });
-    }
-
-
     /**
      * 获取获取预计送达时间
      */
@@ -2122,6 +1642,10 @@ public class PlatformHomeFragment extends BaseFragment {
                 }, throwable -> {
                 });
     }
+
+    /**
+     * 兜底图
+     */
     private YJGEmptyView getEmptyView(){
         if (emptyView == null){
             emptyView = new YJGEmptyView(getContext());
@@ -2133,6 +1657,280 @@ public class PlatformHomeFragment extends BaseFragment {
             });
         }
         return emptyView;
+    }
+    /*----------------------无用方法（暂时）--------------------------*/
+    private void getQrCodeConfig() {
+        if (closeApi) {
+            return;
+        }
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getQrCodeConfig("4")
+                .map(new ResultCodeTransformFunction<>())
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    if (result != null) {
+                        if (!AccountHelper.getInstance().isLogin() && "1".equals(result.getActivityCode())) {
+                            Gson gson = new Gson();
+                            ActivityCodeMessageBean activityCodeMessageBean = gson.fromJson(result.getUrl(), ActivityCodeMessageBean.class);
+                            loginMessage.setText(activityCodeMessageBean.getDesc());
+                            tvCategoryName.setText(activityCodeMessageBean.getButton());
+                            rl_new_user_login.setVisibility(View.VISIBLE);
+                        } else {
+                            rl_new_user_login.setVisibility(View.GONE);
+                        }
+                    } else {
+                        rl_new_user_login.setVisibility(View.GONE);
+                    }
+                }, throwable -> {
+                });
+    }
+    private void hoverWindow() {
+        if (closeApi) {
+            return;
+        }
+        RetrofitClient.getInstance().getNewApiService()
+                .hoverWindow()
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    if (result == null || result.getData() == null
+                            || result.getData().size() == 0) {
+                        return;
+                    }
+
+                    HoverWindowBean.Data linkData = result.getData().get(0);
+                    String imageUrl = linkData.getImgUrl();
+                    String linkUrl = linkData.getJumpLink();
+                    long id = linkData.getId();
+
+                    final boolean[] isClosePopup = new boolean[1];
+                    ImagePopup adImagePopup = new ImagePopup(getContext());
+                    adImagePopup.setImg(imageUrl, v -> {
+                        if (v.getId() == R.id.iv_image) {
+                            closeHoverWindow(id);
+                            isClosePopup[0] = true;
+                            WidgetPopupHelper widgetPopupHelper = new WidgetPopupHelper((BaseFragment) getParentFragment());
+                            widgetPopupHelper.linkJump(linkUrl);
+                            if (adImagePopup != null) {
+                                adImagePopup.dismiss();
+                            }
+                        }
+                    });
+                    Glide.with(getContext()).load(imageUrl).into(iv_hover_Window_small_picture);
+                    adImagePopup.setOnDismissListener(new BasePopupWindow.OnDismissListener() {
+                        @Override
+                        public void onDismiss() {
+                            if (!isClosePopup[0]) {
+                                if (iv_hover_Window_small_picture.getVisibility() != View.VISIBLE) {
+                                    iv_hover_Window_small_picture.setVisibility(View.VISIBLE);
+                                }
+                            } else {
+                                if (iv_hover_Window_small_picture.getVisibility() != View.VISIBLE) {
+                                    iv_hover_Window_small_picture.setVisibility(View.GONE);
+                                }
+                            }
+                        }
+                    });
+                    iv_hover_Window_small_picture.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            iv_hover_Window_small_picture.setVisibility(View.GONE);
+                            adImagePopup.showPopupWindow();
+                        }
+                    });
+                    if (!adImagePopup.isShowing()) {
+                        adImagePopup.showPopupWindow();
+                    }
+                }, throwable -> {
+                });
+    }
+    private void closeHoverWindow(long id) {
+        if (closeApi) {
+            return;
+        }
+        RetrofitClient.getInstance().getNewApiService()
+                .closeHoverWindow(id)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                }, throwable -> {
+                });
+    }
+    /**
+     * 接口请求 - 首页悬浮活动按钮弹窗查询数据
+     */
+    @SuppressLint("CheckResult")
+    private void promotionQueryPromotionPackageInfo() {
+        if (closeApi) {
+            return;
+        }
+
+        Map<String, Object> options = new HashMap<>();
+        options.put("companyId", "3000");
+
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .promotionQueryPromotionPackageInfo(options)
+                .map(new ResultCodeTransformFunction<>())
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+
+                    if (result != null
+                            && !TextUtils.isEmpty(result.getSmallImageUrl())
+                            && !TextUtils.isEmpty(result.getBigImageUrl())) {
+
+                        mActiveSmallIV.setVisibility(View.GONE);
+
+
+                        imagePopup.setImg(result.getBigImageUrl(), v -> {
+                            if (v.getId() == R.id.iv_image) {
+
+                                if (!AccountHelper.getInstance().isLogin()) {
+                                    // 未登录则跳转登录
+                                    AccountHelper.getInstance().doLoginIfNeed(PlatformHomeFragment.this, (currentFragment) -> {
+                                        // 首页悬浮活动按钮弹窗 - 点击领券
+                                        PromotionPackageInfoForLogin();
+                                    });
+                                } else {
+                                    promotionReceiveCouponPackage(result.getId());
+                                }
+
+                            } else if (v.getId() == R.id.ll_all) {
+
+                            }
+                        });
+
+                        if (!imagePopup.isShowing()) {
+                            imagePopup.showPopupWindow();
+                        }
+
+                        imagePopup.setOnDismissListener(new BasePopupWindow.OnDismissListener() {
+                            @Override
+                            public void onDismiss() {
+                                if (mActiveSmallIV.getVisibility() != View.VISIBLE) {
+                                    ShareInfo info = ShareInfo.getInstance();
+                                    info.setClickCouponPopup(true);
+                                    mActiveSmallIV.setVisibility(View.VISIBLE);
+                                }
+                            }
+                        });
+
+
+                        Glide.with(getContext()).load(result.getSmallImageUrl()).into(mActiveSmallIV);
+                        mActiveSmallIV.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View view) {
+//                                imagePopup = new ImagePopup(getContext())
+//                                        .setImg(result.getBigImageUrl(), v -> {
+//                                            // 未登录则跳转登录
+//                                            if (v.getId() == R.id.iv_image) {
+//                                                if (mActiveSmallIV.getVisibility() != View.VISIBLE) {
+//                                                    mActiveSmallIV.setVisibility(View.VISIBLE);
+//                                                }
+//
+//                                                if (!AccountHelper.getInstance().isLogin()) {
+//                                                    // 未登录则跳转登录
+//                                                    AccountHelper.getInstance().doLoginIfNeed(PlatformHomeFragment.this, (currentFragment) -> {
+//                                                        // 首页悬浮活动按钮弹窗 - 点击领券
+//                                                        PromotionPackageInfoForLogin();
+//                                                    });
+//                                                }else {
+//                                                    promotionReceiveCouponPackage(result.getId());
+//                                                }
+//                                            } else if (v.getId() == R.id.ll_all) {
+//                                                if (mActiveSmallIV.getVisibility() != View.VISIBLE) {
+//                                                    mActiveSmallIV.setVisibility(View.VISIBLE);
+//                                                }
+//                                            }
+//                                        });
+//
+                                mActiveSmallIV.setVisibility(View.GONE);
+                                imagePopup.showPopupWindow();
+
+
+                            }
+                        });
+                    } else {
+                        mActiveSmallIV.setVisibility(View.GONE);
+                    }
+
+                }, throwable -> {
+                    mActiveSmallIV.setVisibility(View.GONE);
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+    /**
+     * 接口请求 - 首页悬浮活动按钮弹窗查询数据
+     */
+    @SuppressLint("CheckResult")
+    private void PromotionPackageInfoForLogin() {
+        if (closeApi) {
+            return;
+        }
+
+        Map<String, Object> options = new HashMap<>();
+        options.put("companyId", "3000");
+
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .promotionQueryPromotionPackageInfo(options)
+                .map(new ResultCodeTransformFunction<>())
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+
+                    if (result.getId() != 0) {
+                        promotionReceiveCouponPackage(result.getId());
+                    }
+
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+    /**
+     * 接口请求 - 首页悬浮活动按钮弹窗 - 点击领券
+     */
+    @SuppressLint("CheckResult")
+    private void promotionReceiveCouponPackage(long id) {
+        if (closeApi) {
+            return;
+        }
+
+        Map<String, Object> options = new HashMap<>();
+        options.put("couponPackageId", id);
+
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .promotionReceiveCouponPackage(id)
+//                .map(new ResultCodeTransformFunction<>())
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+
+                    if (imagePopup != null) {
+                        imagePopup.dismiss();
+                    }
+                    if (result.isSuccessful()) {
+                        ToastUtil.alertCenter(getContext(), "领取成功，请至券包查看");
+                        if (mActiveSmallIV != null) {
+                            mActiveSmallIV.setVisibility(View.GONE);
+                        }
+                    } else {
+                        ToastUtil.alertCenter(getContext(), "领取失败，请稍后重试");
+                    }
+
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                });
     }
 
 }

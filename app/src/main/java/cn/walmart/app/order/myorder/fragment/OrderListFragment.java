@@ -289,28 +289,23 @@ public class OrderListFragment extends BaseFragment {
             }
             @Override
             public void onSHOrder(OrderListEntity item, int position) {
-
                 ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(item.orderCode));
             }
             @Override
             public void onImageClick(int itempos) {
                 String orderId = mAdapter.getItem(itempos).orderCode;
+                //{"code":"0","message":"成功","data":[2412060000049858],"success":true}
              ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
-
-                //     ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance("2412050000028111"));
+               // ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance("2412060000049858"));
             }
             @Override
             public void onLookInvoiceClick(OrderListEntity item) {//查看开票
                 ((SupportFragment) getParentFragment()).start(LookInvoiceFragment.newInstance(item.orderCode, ""));
-
             }
-
             @Override
             public void onOpenInvoiceClick(OrderListEntity item) {//再次开票
                 ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode,"2"));
-
             }
-
             @Override
             public void onMore() {
 
@@ -332,6 +327,7 @@ public class OrderListFragment extends BaseFragment {
                 mAdapter.setNewData(data);
                 return;
             }
+
             mAdapter.addData(data);
             mAdapter.loadMoreEnd();
 
@@ -838,6 +834,7 @@ public class OrderListFragment extends BaseFragment {
         if (viewModel == null) {
             return;
         }
+        Log.d("===params==","=="+params.toString());
         viewModel.getOrderList(OrderListFragment.this, params, loading);
 
     }
@@ -1300,7 +1297,7 @@ public class OrderListFragment extends BaseFragment {
                 });
     }
 
-    private boolean isCheckedAdd;
+    private boolean isCheckedAdd=true;
     @SuppressLint("CheckResult")
     private void showCancelDialog(String orderNo, List<CancelOrderReason> list) {
         orderCode=orderNo;

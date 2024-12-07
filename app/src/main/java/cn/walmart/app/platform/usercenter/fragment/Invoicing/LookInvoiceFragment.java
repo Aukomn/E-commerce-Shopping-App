@@ -18,6 +18,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.platform.usercenter.bean.LookInvoiceData;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.StateButton;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -55,6 +56,8 @@ public class LookInvoiceFragment extends BaseFragment {
     TextView tv_PhoneNum;
     @BindView(R.id.tv_email)
     TextView tv_email;
+    @BindView(R.id.commit_btn)
+    StateButton commit_btn;
 
     public static LookInvoiceFragment newInstance(String param1, String param2) {
         LookInvoiceFragment fragment = new LookInvoiceFragment();
@@ -104,7 +107,6 @@ public class LookInvoiceFragment extends BaseFragment {
                 break;
             case R.id.commit_btn:
                 start(LookInvoicingFragment.newInstance(imageUrl+"", ""));
-
                 break;
         }
     }
@@ -142,6 +144,7 @@ public class LookInvoiceFragment extends BaseFragment {
                 break;
             case 1:
                 tv_invoiceStuta.setText("已开票");
+                commit_btn.setVisibility(View.VISIBLE);
                 break;
             case 2:
                 tv_invoiceStuta.setText("有售后");
