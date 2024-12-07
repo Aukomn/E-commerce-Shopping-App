@@ -21,9 +21,9 @@ public class ReviewsViewModel extends HyperBaseViewModel {
 
     public final MutableLiveData<ArrayList<ReviewsData>> reviewsList = new MutableLiveData<>();
 
-    public void fetchCommonList(String goodsId, int key, int limit, int page, Long tagId, String tagName) {
+    public void fetchCommonList(String goodsId, int key, int limit, int page, Long tagId, String tagName, int sortBy) {
         showLoading();
-        Disposable subscribe = getCommonList(goodsId, key, limit, page, tagId, tagName)
+        Disposable subscribe = getCommonList(goodsId, key, limit, page, tagId, tagName, sortBy)
                 .subscribe(
                         it -> {
                             dismissLoading();
@@ -41,7 +41,7 @@ public class ReviewsViewModel extends HyperBaseViewModel {
                 );
     }
 
-    public Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(String goodsId, int key, int limit, int page, Long tagId, String tagName) {
+    public Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(String goodsId, int key, int limit, int page, Long tagId, String tagName, int sortBy) {
         Map<String, Object> params = new ArrayMap<>();
         if (tagId != null) params.put("evaluateTagId", tagId);
         if (tagName != null) params.put("evaluateTagName", tagName);
@@ -50,7 +50,7 @@ public class ReviewsViewModel extends HyperBaseViewModel {
         params.put("key", key);
         params.put("page", page);
         params.put("limit", limit);
-        params.put("sortBy", 0);
+        params.put("sortBy", sortBy);
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getCommonList(params)
