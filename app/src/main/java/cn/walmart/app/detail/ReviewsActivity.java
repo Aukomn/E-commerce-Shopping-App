@@ -151,7 +151,7 @@ public class ReviewsActivity extends HyperBaseActivity {
         int position = binding.flex.getChildCount();
         FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
         TextView tag = (TextView) getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flex, false);
-        tag.setText(String.format(Locale.getDefault(), "%s(%d+)", tagName.trim(), it.getCount()));
+        tag.setText(String.format(Locale.getDefault(), "%s(%d)", tagName.trim(), it.getCount()));
         params.bottomMargin = getResources().getDimensionPixelSize(R.dimen.dp_12);
         params.setMarginEnd(getResources().getDimensionPixelSize(R.dimen.dp_12));
         tag.setLayoutParams(params);
