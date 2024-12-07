@@ -2336,7 +2336,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             return;
         }
         if (couponListAdapter == null){
-            couponListAdapter = new UserMoneyCardListAdapter((ArrayList<MoneyCardItemBean>) data);
+            couponListAdapter = new UserMoneyCardListAdapter(null);
             couponListAdapter.setOnItemChildClickListener((adapter, view, position) -> {
                 switch (view.getId()) {
                     case R.id.ll_coupon_item:

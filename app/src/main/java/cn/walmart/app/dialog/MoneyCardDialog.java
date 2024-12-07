@@ -86,7 +86,7 @@ public class MoneyCardDialog extends BaseDialog {
             return;
         }
         if (couponListAdapter == null){
-            couponListAdapter = new UserMoneyCardListAdapter(data);
+            couponListAdapter = new UserMoneyCardListAdapter(null);
             ticketRecycler.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
             ticketRecycler.setAdapter(couponListAdapter);
         }
