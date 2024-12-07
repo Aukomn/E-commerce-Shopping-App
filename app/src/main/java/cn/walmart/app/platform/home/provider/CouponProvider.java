@@ -32,13 +32,16 @@ import cn.walmart.app.platform.home.bean.ImmediatelyColorBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
+import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
+import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimeUtils;
 import cn.walmart.app.utils.WidgetsSkipHelper;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalSpaceItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 import java.util.ArrayList;
@@ -61,6 +64,8 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
     ImmediatelyColorBean immediatelyColor;
     private int rowCouponNum; //  每行优惠券个数
     private String TAG = this.getClass().getSimpleName();
+    private BaseViewHolderExt mHelper;
+    private String mModuleId;
 
     public CouponProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
@@ -78,8 +83,10 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
+        this.mHelper = helper;
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
         final TemplateVariableBean templateVariableBean = module.getTemplateVariable();
+        this.mModuleId = String.valueOf(module.getId());
         /*//标题字体颜色,背景
         CouponTitleColorBean couponTitleColor = templateVariableBean.getTitleColor();
         couponColor = templateVariableBean.getCouponColor();
@@ -111,7 +118,10 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         }*/
 
 //        getCoupons(couponColor, immediatelyColor, templateVariableBean.getDisplayType(), module.getId(), helper);
-
+        if(!StringUtil.isEmpty(templateVariableBean.getBgColor())){
+            helper.getView(R.id.ly_item).setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
+        }
+//        templateVariableBean.getBgColor();
         helper.setText(R.id.tv_section_name, templateVariableBean.getCustomName())
                 .setOnClickListener(R.id.tv_section_more, v -> {
 //                    WidgetsSkipHelper widgetsSkipHelper = new WidgetsSkipHelper(mFragment);
@@ -120,6 +130,23 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         if(module.getTemplateVariable() != null){
             rowCouponNum = module.getTemplateVariable().getRowCouponNum();
         }
+//        rowCouponNum = 2;
+        List<CouponInfo.CouponItem> listObj = new ArrayList<>();
+        for (int i = 0; i < 2; i++) {
+            CouponInfo.CouponItem couponItem = new CouponInfo.CouponItem();
+            couponItem.setTitle("法拉利500优惠券");
+            couponItem.setId(24112500);
+            couponItem.setFaceValue("88");
+            couponItem.setCustomSubTitle("新人优惠券哦");
+            couponItem.setUseLimit(109);
+            couponItem.setUseLimit(9);
+//            couponItem.setStartTime(1733112000000);
+//            couponItem.setEndTime(1735228799000);
+            couponItem.setCouponStatus(1+i);
+            couponItem.setCustomTitle("超大优惠券");
+            listObj.add(couponItem);
+        }
+//        setCouponAdapter(listObj,helper);
         getCouponInfoById(String.valueOf(module.getId()),helper);
     }
 
@@ -171,10 +198,10 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                     baseViewHolderExt.setText(R.id.tv_coupon_receive, "去使用");
                 }
 
-                baseViewHolderExt.setText(R.id.tv_coupons_amount, getFormatAmount(listObj.getFaceValue() ))
-                        .setText(R.id.tv_coupon_limit, listObj.getTitle())
-                        .setText(R.id.tv_sub_title,listObj.getDescZh())
-                        .setGone(R.id.tv_sub_title,!StringUtil.isEmpty(listObj.getDescZh()))
+                baseViewHolderExt.setText(R.id.tv_coupons_amount,listObj.getFaceValue())
+                        .setText(R.id.tv_coupon_limit, String.format(mContext.getString(R.string.coupon_title),listObj.getUseLimit()))
+                        .setText(R.id.tv_sub_title,listObj.getCustomSubTitle())
+                        .setGone(R.id.tv_sub_title,!StringUtil.isEmpty(listObj.getCustomSubTitle()))
                         .setText(R.id.tv_coupon_tag,listObj.getCustomTitle())
 //                        .setGone(R.id.tv_coupon_tag,!StringUtil.isEmpty(listObj.getCustomTitle()))
                         .setOnClickListener(R.id.tv_coupon_receive, v -> {
@@ -199,23 +226,25 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                 } else if (listObj.getStatus() == 2) {
                     baseViewHolderExt.setText(R.id.tv_coupon_receive, "去使用");
                 }
+
                 baseViewHolderExt.setText(R.id.tv_coupons_amount, getFormatAmount(listObj.getFaceValue()))
-                        .setText(R.id.tv_coupon_limit, listObj.getTitle())
-                        .setText(R.id.tv_sub_title,listObj.getDescZh())
-                        .setGone(R.id.tv_sub_title,!StringUtil.isEmpty(listObj.getDescZh()))
+                        .setText(R.id.tv_coupon_limit, String.format(mContext.getString(R.string.coupon_title),listObj.getUseLimit()))
+                        .setText(R.id.tv_sub_title,listObj.getCustomSubTitle())
+                        .setGone(R.id.tv_sub_title,!StringUtil.isEmpty(listObj.getCustomSubTitle()))
                         .setText(R.id.tv_coupon_tag,listObj.getCustomTitle())
-//                        .setGone(R.id.tv_coupon_tag,!StringUtil.isEmpty(listObj.getCustomTitle()))
-                        .setText(R.id.tv_start_end_date,listObj.getStartTime()+"-"+listObj.getEndTime())
+                        .setGone(R.id.tv_coupon_tag,!StringUtil.isEmpty(listObj.getCustomTitle()))
+                        .setText(R.id.tv_start_end_date, DateUtil.timestampToDate(listObj.getStartTime())
+                                +"-"+DateUtil.timestampToDate(listObj.getEndTime()))
                         .setOnClickListener(R.id.tv_coupon_receive, v -> {
-                            if(listObj.getStatus() == 1){  //  去领取
+                            if(listObj.getCouponStatus() == 1){  //  去领取
                                 getCouponIfLogin1(String.valueOf(listObj.getId()));
-                            }else if(listObj.getStatus() == 2) {  //  去使用
+                            }else if(listObj.getCouponStatus() == 2) {  //  去使用
                                 toCouponGoods(listObj.getId()+"",listObj.getType()+"",
                                         listObj.getTitle(),listObj.getDescZh());
                             }
                         });
-                baseViewHolderExt.getView(R.id.tv_coupon_tag).setVisibility(StringUtil.isEmpty(listObj.getCustomTitle())
-                        ?View.INVISIBLE:View.VISIBLE);
+//                baseViewHolderExt.getView(R.id.tv_coupon_tag).setVisibility(StringUtil.isEmpty(listObj.getCustomTitle())
+//                        ?View.INVISIBLE:View.VISIBLE);
             }
         };
         if (rowCouponNum == 1) {
@@ -230,10 +259,11 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             recyclerView.setAdapter(oneAdapter);
         } else {
             recyclerView.setLayoutManager(new GridLayoutManager(mContext, 2));
-            recyclerView.addItemDecoration(new HorizontalDividerItemDecoration.Builder(mContext)
-                    .sizeResId(R.dimen.dp_7)
-                    .colorResId(R.color.color_transparent)
-                    .build());
+            recyclerView.addItemDecoration(new HorizontalSpaceItemDecoration(DisplayUtil.dip2px(mContext,3f)));
+//            recyclerView.addItemDecoration(new HorizontalDividerItemDecoration.Builder(mContext)
+//                    .size(50)
+//                    .colorResId(R.color.color_transparent)
+//                    .build());
             recyclerView.setAdapter(twoAdapter);
         }
     }
@@ -299,7 +329,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                     helper.setText(R.id.get_coupon,"去使用");
                 }*/
 
-                    helper.setText(R.id.coupon_amount, getFormatAmount(item.getCouponAmount() + ""))
+                    helper.setText(R.id.coupon_amount, getFormatAmount1(item.getCouponAmount() + ""))
                             .setText(R.id.use_rule_desc_money, item.getUseRuleDesc())
                             .setOnClickListener(R.id.get_coupon, v -> {
                                 getCouponIfLogin(item);
@@ -388,12 +418,17 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                 .subscribe(result -> {
                     if (result.isSuccessful()) {
                         mFragment.showToast("领取成功");
+                        reFreshCouponList();
                     } else {
                         mFragment.showToast(!StringUtil.isEmpty(result.getMsg())?result.getMsg():"领取失败");
                     }
-
                 }, throwable -> {
                 });
+    }
+
+    // 重新拉取优惠券
+    private void reFreshCouponList(){
+        getCouponInfoById(mModuleId,mHelper);
     }
 
     public void getCoupon(CmsCouponBean.ListObj item) {
@@ -419,6 +454,13 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
     //金额富文本
     public CharSequence getFormatAmount(String amount) {
         SpannableStringBuilder builder = new SpannableStringBuilder("￥" + amount);
+        RelativeSizeSpan span = new RelativeSizeSpan(0.7f);
+        builder.setSpan(span, 0, 1, Spanned.SPAN_EXCLUSIVE_INCLUSIVE);
+        return builder;
+    }
+
+    public CharSequence getFormatAmount1(String amount) {
+        SpannableStringBuilder builder = new SpannableStringBuilder(amount);
         RelativeSizeSpan span = new RelativeSizeSpan(0.7f);
         builder.setSpan(span, 0, 1, Spanned.SPAN_EXCLUSIVE_INCLUSIVE);
         return builder;

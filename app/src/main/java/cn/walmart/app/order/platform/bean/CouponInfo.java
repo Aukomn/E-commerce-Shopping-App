@@ -17,9 +17,9 @@ public class CouponInfo {
 
         private String title;
 
-        private String startTime;
+        private long startTime;
 
-        private String endTime;
+        private long endTime;
 
         // 促销状态 0 未审核 1 待审核 2未开始 3 审核不通过 4 进行中 5 已结束 6 已关闭
         private int status;
@@ -65,19 +65,19 @@ public class CouponInfo {
             this.title = title;
         }
 
-        public String getStartTime() {
+        public long getStartTime() {
             return startTime;
         }
 
-        public void setStartTime(String startTime) {
+        public void setStartTime(long startTime) {
             this.startTime = startTime;
         }
 
-        public String getEndTime() {
+        public long getEndTime() {
             return endTime;
         }
 
-        public void setEndTime(String endTime) {
+        public void setEndTime(long endTime) {
             this.endTime = endTime;
         }
 

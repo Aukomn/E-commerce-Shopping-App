@@ -2,6 +2,8 @@ package cn.walmart.app.platform.home.provider;
 
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Matrix;
@@ -51,6 +53,7 @@ import java.util.List;
 import java.util.Map;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
@@ -58,6 +61,9 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.TabSelectEvent;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.LoginActivity;
+import cn.walmart.app.login.fragment.LoginBaseActivity;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllKindsTabAdapter;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
@@ -122,7 +128,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     private BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> mGoodsAdapter;
     private RecyclerView recommendGoodsRV;
 
-    static final int PAGE_SIZE = 6;
+    static final int PAGE_SIZE = 10;
     private int mPageNum = 1;
     //  是否可以加载下一页商品数据
     private boolean canLoadMore;
@@ -587,10 +593,10 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         Map<String, Object> params = new ArrayMap<>();
         params.put("moduleId", moduleId);
         params.put("positioner", positioner);
-        params.put("pageType", 1);
-        params.put("areaCode", SysGlobal.getAreaCode());
-        params.put("longitude", longitude);
-        params.put("latitude", latitude);
+//        params.put("pageType", 1);
+//        params.put("areaCode", SysGlobal.getAreaCode());
+//        params.put("longitude", longitude);
+//        params.put("latitude", latitude);
         params.put("currentPage", mPageNum);
         params.put("itemsPerPage", PAGE_SIZE);
         if(mPageNum > 1){
@@ -884,8 +890,21 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                                     widgetsGoodsCommonsHelper.clickItem(item);
                                 }).setOnClickListener(R.id.add, v -> {
-                                    WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                    widgetsGoodsCommonsHelper.addCartNew(item);
+                                    if(AccountHelper.getInstance().isLogin()){
+                                        WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                                        widgetsGoodsCommonsHelper.addCartNew(item);
+                                    }else {
+                                        // 暂时使用 Activity 跳转（Fragment）
+                                        final Activity activity = App.getInstance().getTopActivity();
+                                        //防止连点两次登录
+                                        if (activity instanceof LoginBaseActivity) {
+                                            return ;
+                                        }
+                                        if (activity != null) {
+                                            activity.startActivity(new Intent(activity, LoginActivity.class));
+                                        }
+                                    }
+
                                 });
 
                     } catch (Exception e) {
