@@ -173,7 +173,10 @@ public class CategoryFragment extends BaseFragment {
             if (params.getField() == null || params.getField().equals(FieldType.SALE_NUM)) {
                 sortBy = SortType.DEFAULT;
             }
-            binding.filterView.showPriceView(sortBy, params.getPriceRange(), (fieldType, sortType, priceRange) -> {
+            binding.filterView.showPriceView(sortBy, params.getPriceRange(), (closeClick, fieldType, sortType, priceRange) -> {
+                if (closeClick) {
+                    return;
+                }
                 params.firstPage();
                 params.setField(FieldType.PRICE);
                 params.setSortBy(sortType);

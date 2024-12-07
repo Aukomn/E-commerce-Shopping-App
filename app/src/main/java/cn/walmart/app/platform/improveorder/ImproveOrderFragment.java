@@ -367,6 +367,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 break;
             case R.id.filter_deliverType:
                 filterView.clear();
+                cb_sort_saleNum.setChecked(false);
+                cb_price.setChecked(false);
                 int defaultDeliverCode = searchViewModel.defaultDelivery.getValue().deliveryCode;
                 if (params.getDeliveryCode() != defaultDeliverCode) {
                     params.setDeliveryCode(defaultDeliverCode);
@@ -379,15 +381,19 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 resetAndGetImproveData();
                 break;
             case R.id.sort_saleNum:
+                cb_sort_saleNum.setChecked(true);
+                cb_price.setChecked(false);
                 String text = sort_saleNum_name.getText().toString();
-                filterView.showImproveSortView(text, (name, fieldType, sortType) -> {
+                filterView.showImproveSortView(text, (closeClick, name, fieldType, sortType) -> {
+                    if (closeClick) {
+                        cb_sort_saleNum.setChecked(false);
+                        return;
+                    }
                     sort_saleNum_name.setText(name);
                     if (fieldType.equals(FieldType.SALE_NUM)) {
                         sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                        cb_sort_saleNum.setChecked(false);
                     } else {
                         sort_saleNum_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                        cb_sort_saleNum.setChecked(true);
                     }
 
                     params.setField(fieldType);
@@ -397,16 +403,20 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 });
                 break;
             case R.id.filter_price:
-                filterView.showImprovePriceView(params.getPriceRange(), (name, priceRange) -> {
+                cb_sort_saleNum.setChecked(false);
+                cb_price.setChecked(true);
+                filterView.showImprovePriceView(params.getPriceRange(), (closeClick, name, priceRange) -> {
+                    if (closeClick) {
+                        cb_price.setChecked(false);
+                        return;
+                    }
                     params.setPriceRange(priceRange);
                     params.firstPage();
 
                     if (name.equals("全部")) {
                         name = "价格区间";
-                        cb_price.setChecked(false);
                         filter_price_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
                     } else {
-                        cb_price.setChecked(true);
                         filter_price_name.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
                     }
                     filter_price_name.setText(name);

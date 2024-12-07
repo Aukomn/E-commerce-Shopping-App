@@ -48,6 +48,7 @@ public class FilterView extends LinearLayout {
         clear();
         if (currentTab.equals("showPriceView")) {
             currentTab = "clear";
+            callback.callback(true, "", 0, "");
             return;
         }
         currentTab = "showPriceView";
@@ -115,7 +116,7 @@ public class FilterView extends LinearLayout {
 
         findViewById(R.id.btn_done).setOnClickListener(view1 -> {
             if (callback != null) {
-                callback.callback(FieldType.PRICE, type.get(), getPriceRange(etLow, etHigh));
+                callback.callback(false, FieldType.PRICE, type.get(), getPriceRange(etLow, etHigh));
             }
             currentTab = "clear";
             clear();
@@ -225,6 +226,7 @@ public class FilterView extends LinearLayout {
         clear();
         if (currentTab.equals("showImprovePriceView")) {
             currentTab = "clear";
+            callback.callback(true, "", "");
             return;
         }
         currentTab = "showImprovePriceView";
@@ -286,7 +288,7 @@ public class FilterView extends LinearLayout {
                 adapter.getData().get(i).isSelected = false;
                 adapter.notifyItemChanged(i);
             }
-            callback.callback("全部", "0,");
+            callback.callback(false, "全部", "0,");
             currentTab = "clear";
             clear();
         });
@@ -334,10 +336,10 @@ public class FilterView extends LinearLayout {
         TextView btnDone = findViewById(R.id.btn_done);
         btnDone.setOnClickListener(v -> {
             if (mPosition.get() == -1) {
-                callback.callback("自定义区间", getPriceRange(etLow, etHigh));
+                callback.callback(false, "自定义区间", getPriceRange(etLow, etHigh));
             } else {
                 PriceFilterAdapter.PriceRangeChoice priceRangeChoice = adapter.getItem(mPosition.get());
-                callback.callback(priceRangeChoice.name, priceRangeChoice.priceRange);
+                callback.callback(false, priceRangeChoice.name, priceRangeChoice.priceRange);
             }
             currentTab = "clear";
             clear();
@@ -350,6 +352,7 @@ public class FilterView extends LinearLayout {
         clear();
         if (currentTab.equals("showImproveSortView")) {
             currentTab = "clear";
+            callback.callback(true, "", "", 0);
             return;
         }
         currentTab = "showImproveSortView";
@@ -389,17 +392,17 @@ public class FilterView extends LinearLayout {
         mRadioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
             switch (checkedId) {
                 case R.id.btn_sale_num:
-                    callback.callback(textSale, FieldType.SALE_NUM, SortType.DEC);
+                    callback.callback(false, textSale, FieldType.SALE_NUM, SortType.DEC);
                     currentTab = "clear";
                     clear();
                     break;
                 case R.id.btn_price_low_to_high:
-                    callback.callback(textPriceLowToHigh, FieldType.PRICE, SortType.ASC);
+                    callback.callback(false, textPriceLowToHigh, FieldType.PRICE, SortType.ASC);
                     currentTab = "clear";
                     clear();
                     break;
                 case R.id.btn_price_high_to_low:
-                    callback.callback(textPriceHighToLow, FieldType.PRICE, SortType.DEC);
+                    callback.callback(false, textPriceHighToLow, FieldType.PRICE, SortType.DEC);
                     currentTab = "clear";
                     clear();
                     break;
@@ -538,15 +541,15 @@ public class FilterView extends LinearLayout {
     }
 
     public interface FilterSortCallback {
-        void callback(String name, String fieldType, int sortType);
+        void callback(boolean closeClick, String name, String fieldType, int sortType);
     }
 
     public interface FilterPriceCallback {
-        void callback(String name, String priceRange);
+        void callback(boolean closeClick, String name, String priceRange);
     }
 
     public interface FilterSortAndPriceCallback {
-        void callback(String fieldType, int sortType, String priceRange);
+        void callback(boolean closeClick, String fieldType, int sortType, String priceRange);
     }
 
 }
