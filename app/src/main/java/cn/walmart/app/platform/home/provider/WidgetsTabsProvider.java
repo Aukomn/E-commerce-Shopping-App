@@ -546,7 +546,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
                     LogUtils.d(TAG,"moduleId=="+moduleId);
                     getGoods(mhelper,String.valueOf(moduleId),true);
-//                    EventBus.getDefault().post(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,String.valueOf(moduleId)));
+                    EventBus.getDefault().post(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,curTabPos));
                     switch (tabStyle) {
                         case 0:
                             WidgetsSkipHelper widgetsSkipHelper = new WidgetsSkipHelper(mFragment);
