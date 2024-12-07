@@ -32,6 +32,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.ContextCompat;
+import androidx.core.widget.TextViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
@@ -40,6 +42,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.amap.api.maps2d.model.LatLng;
+import com.blankj.utilcode.util.CollectionUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.CircleCrop;
 import com.bumptech.glide.request.RequestOptions;
@@ -1671,6 +1674,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 if(entity.getMpId() == obj.mpId){
                     obj.stockNum = (double)entity.getStockNum();
                     obj.salePriceWithTax = entity.getSalePriceWithTax();
+                    obj.marketPrice = entity.getLivePrice();
                     obj.unit = entity.getUnit();
                     targetList.set(targetNum,obj);
                     Log.d(TAG,"stockNum:"+obj.stockNum+":price:"+obj.salePriceWithTax);
@@ -1743,12 +1747,12 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     try {
                         //促销id
                         ImageView ivSendType = helper.getView(R.id.iv_send_type);
-                        int resId = getResID(item.typeOfProduct) ;
-                        if(resId != -1){
-                            ivSendType.setImageResource(resId);
-                            ivSendType.setVisibility(View.VISIBLE);
-                        }else {
-                            ivSendType.setVisibility(View.GONE);
+                        TextView tv_send_type =  helper.getView(R.id.tv_send_type);
+                        if(null != item.deliveryTags){
+                            if(0 < item.deliveryTags.size()){
+                                /*setDeliveryLabel(ivSendType,item.deliveryTags.get(0));*/
+                                setDeliveryLabel(tv_send_type,item.deliveryTags);
+                            }
                         }
 
                         // scipt 角标图片
@@ -1823,10 +1827,16 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                             helper.setGone(R.id.tv_failure_state_bg, true);
                         }
                         LogUtils.d(TAG,"salePriceWithTax memberPrice hermesPrice:"+item.salePriceWithTax);
-                        TextView tvPrice2 = helper.getView(R.id.tv_price2);
-                        tvPrice2.setVisibility(View.VISIBLE);
-                        helper.setTextFormatPriceStrickout2(R.id.tv_price2, PriceUtils.zHuan2(realPrice));
-                        tvPrice2.setPaintFlags(tvPrice2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+                        if(null != item.marketPrice){
+                            if(!"".equals(item.marketPrice)&& !"null".equals(item.marketPrice)){
+                                double marketPrice = item.marketPrice;
+                                TextView tvPrice2 = helper.getView(R.id.tv_price2);
+                                tvPrice2.setVisibility(View.VISIBLE);
+                                helper.setTextFormatPriceStrickout2(R.id.tv_price2, PriceUtils.zHuan2(marketPrice));
+                                tvPrice2.setPaintFlags(tvPrice2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+                            }
+                        }
+
 
                     } catch (Exception e) {
                         e.printStackTrace();
@@ -1895,6 +1905,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             listObj.setFrontCategorySet(!"null".equals(entityParam.deliveryTags)
                     && null != entityParam.deliveryTags
                     ?entityParam.deliveryTags.toString():"");
+
             listObj.setH5DetailUrl(!"null".equals(entityParam.url60x60)
                     && null != entityParam.url60x60
                     ?entityParam.url60x60.toString():"");
@@ -2096,6 +2107,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         }
         return listObj;
     }
+
+
     //改变bitmap尺寸的方法
     public Bitmap zoomImg(Bitmap bm, int newWidth, int newHeight) {
         // 获得图片的宽高
@@ -2394,6 +2407,61 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         LogUtils.d(TAG,"首页商品列表: onCartNumberEvent");
         if(mCatList != null  && !mCatList.isEmpty()){
             getGoodsCount(mCatList);
+        }
+    }
+
+    private void setDeliveryLabel(ImageView imageView, String type) {
+        imageView.setVisibility(View.VISIBLE);
+        Log.d(TAG,"配送方式"+type);
+        switch (type) {//1-极速达 2-准时达 3-全城配
+            case "极速达":
+                imageView.setImageResource(R.drawable.ic_order_fast_access);
+                break;
+            case "准时达":
+                imageView.setImageResource(R.mipmap.mine_half_day_delivery);
+                break;
+            case "全城配":
+                imageView.setImageResource(R.drawable.ic_citywide_delivery);
+                break;
+            default:
+                imageView.setImageResource(R.drawable.ic_order_fast_access);
+                break;
+        }
+    }
+    private void setDeliveryLabel(TextView textView, List<String> deliveryTags) {
+        if (CollectionUtils.isEmpty(deliveryTags)) {
+            textView.setVisibility(View.INVISIBLE);
+            return;
+        }
+
+        textView.setVisibility(View.VISIBLE);
+
+        switch (deliveryTags.get(0)) {
+            case "极速达":
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagFastDelivery);
+                textView.setText(R.string.fast_delivery);
+                textView.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.bg_line_7f0071dc_r3));
+                break;
+            case "准时达":
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagHalfDayDelivery);
+                textView.setText(R.string.half_day_delivery);
+                textView.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.bg_line_7f54b92a_r3));
+                break;
+            case "全城配":
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagCityWideDelivery);
+                textView.setText(R.string.city_wide_delivery);
+                textView.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.bg_line_7f8e360d_r3));
+                break;
+            case "沃选购":
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagWalCertificated);
+                textView.setText(R.string.wal_certificated);
+                textView.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.bg_line_7ff16e0d_r3));
+                break;
+            case "全球购":
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagGlobalPurchasing);
+                textView.setText(R.string.global_purchasing);
+                textView.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.bg_line_7f6a00b4_r3));
+                break;
         }
     }
 }

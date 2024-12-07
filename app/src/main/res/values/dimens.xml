@@ -55,6 +55,7 @@
     <dimen name="dp_127">127dp</dimen>
     <dimen name="dp_136">136dp</dimen>
     <dimen name="dp_200">200dp</dimen>
+    <dimen name="dp_205">205dp</dimen>
     <dimen name="dp_193">193dp</dimen>
     <dimen name="dp_250">250dp</dimen>
     <dimen name="dp_300">300dp</dimen>
