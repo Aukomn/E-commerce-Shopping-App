@@ -177,7 +177,7 @@ public class DeliveryTimeListDialog extends BaseDialog {
             @Override
             public void onClick(View view) {
                 if(checkTimeItem == null){
-                    fragment.showToast("清选择时间");
+                    fragment.showToast("请选择时间");
                     return;
                 }
                 callBack.onCallBack(checkTimeItem);
