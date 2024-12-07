@@ -1,5 +1,7 @@
 package cn.walmart.app.platform.usercenter.fragment;
 
+import static cn.walmart.app.utils.StringUtil.floatToString;
+
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Color;
@@ -493,10 +495,10 @@ public class MoneyCardFragment extends BaseFragment {
             //顶部优惠券总信息
             if (cardBean.getIsSave() == 1) {
                 tvHave1.setText("本月累计已省");
-                tvHaveValue.setText("" + cardBean.getOrderMoney());
+                tvHaveValue.setText(floatToString(cardBean.getOrderMoney()));
             } else {
                 tvHave1.setText("本月最高可省");
-                tvHaveValue.setText("" + cardBean.getTotalMoney());
+                tvHaveValue.setText(floatToString(cardBean.getTotalMoney()));
             }
             if (cardBean.getCurrentDetail() != null) {
                 if (status == 1 || status == 2) {//未过期
@@ -548,10 +550,10 @@ public class MoneyCardFragment extends BaseFragment {
             }
             cardNo = applyInfo.getNo();
             moneyCardRuleStr = applyInfo.getInformation();
-            tvCardPriceRealBottom.setText("" + applyInfo.getReceiveValue());
-            tvCardPriceBottom.setText("¥" + applyInfo.getCrossedPrice());
-            tvCardPriceReal.setText("" + applyInfo.getReceiveValue());
-            tvCardPrice.setText("¥" + applyInfo.getCrossedPrice());
+            tvCardPriceRealBottom.setText(floatToString(applyInfo.getReceiveValue()));
+            tvCardPriceBottom.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
+            tvCardPriceReal.setText(floatToString(applyInfo.getReceiveValue()));
+            tvCardPrice.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
         }
         if (currentInfo != null) {
             if (currentInfo.getBackgroundUrl()!= null && !currentInfo.getBackgroundUrl().isEmpty()){
@@ -619,7 +621,7 @@ public class MoneyCardFragment extends BaseFragment {
                 helper.setText(R.id.tvTag, "");
             }
             helper.setText(R.id.tvCardPrice, item.getFaceValue());
-            helper.setText(R.id.tvCardNotice, "满" + item.getUseLimit() + "元可用");
+            helper.setText(R.id.tvCardNotice, "满" + floatToString(item.getUseLimit()) + "元可用");
             String cardType = "";
             if (item.getCouponScope() == 2) {
                 cardType = "全场券";

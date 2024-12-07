@@ -733,6 +733,12 @@ public class StringUtil {
         }
         return sb.toString();
     }
-
+    public static String floatToString(float f){
+        String str = String.valueOf(f);
+        if (str.endsWith(".0")){
+            str = str.substring(0,str.length()-2);
+        }
+        return str;
+    }
 
 }

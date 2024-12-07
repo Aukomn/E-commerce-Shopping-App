@@ -81,19 +81,7 @@ public class MoneyCardDialog extends BaseDialog {
      */
     private void bindBuyCouponAction(List<MoneyCardItemBean> data) {
         if (data == null){
-            data = new ArrayList<>();
-            MoneyCardItemBean data1 = new MoneyCardItemBean();
-            data1.setFaceValue("5");
-            data1.setUseLimit(69);
-            MoneyCardItemBean data2 = new MoneyCardItemBean();
-            data2.setFaceValue("7");
-            data2.setUseLimit(89);
-            MoneyCardItemBean data3 = new MoneyCardItemBean();
-            data3.setFaceValue("12");
-            data3.setUseLimit(119);
-            data.add(data1);
-            data.add(data2);
-            data.add(data3);
+            return;
         }
         if (couponListAdapter == null){
             couponListAdapter = new UserMoneyCardListAdapter((ArrayList<MoneyCardItemBean>) data);

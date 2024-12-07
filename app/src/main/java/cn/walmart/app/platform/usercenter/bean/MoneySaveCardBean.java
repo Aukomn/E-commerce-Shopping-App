@@ -18,8 +18,8 @@ public class MoneySaveCardBean implements Serializable {
      * expirationDays : null
      */
 
-    public int orderMoney;
-    public int totalMoney;
+    public float orderMoney;
+    public float totalMoney;
     public Object totalPoint;
     public MoneyCardInfoBean currentDetail;
     public MoneyCardInfoBean toApplyDetail;
@@ -29,19 +29,19 @@ public class MoneySaveCardBean implements Serializable {
     public int couponTotalNum;
     public String expirationDays;
 
-    public int getOrderMoney() {
+    public float getOrderMoney() {
         return orderMoney;
     }
 
-    public void setOrderMoney(int orderMoney) {
+    public void setOrderMoney(float orderMoney) {
         this.orderMoney = orderMoney;
     }
 
-    public int getTotalMoney() {
+    public float getTotalMoney() {
         return totalMoney;
     }
 
-    public void setTotalMoney(int totalMoney) {
+    public void setTotalMoney(float totalMoney) {
         this.totalMoney = totalMoney;
     }
 
@@ -130,8 +130,8 @@ public class MoneySaveCardBean implements Serializable {
         public long id;
         public String no;
         public int receiveType;
-        public int receiveValue;
-        public int crossedPrice;
+        public float receiveValue;
+        public float crossedPrice;
         public String information;
         public String description;
         public String name;
@@ -142,6 +142,22 @@ public class MoneySaveCardBean implements Serializable {
         public String receiveStartTime;
         public String receiveEndTime;
         public String realExpirationTime;//有效期
+
+        public float getReceiveValue() {
+            return receiveValue;
+        }
+
+        public void setReceiveValue(float receiveValue) {
+            this.receiveValue = receiveValue;
+        }
+
+        public float getCrossedPrice() {
+            return crossedPrice;
+        }
+
+        public void setCrossedPrice(float crossedPrice) {
+            this.crossedPrice = crossedPrice;
+        }
 
         public String getRealExpirationTime() {
             return realExpirationTime;
@@ -173,22 +189,6 @@ public class MoneySaveCardBean implements Serializable {
 
         public void setReceiveType(int receiveType) {
             this.receiveType = receiveType;
-        }
-
-        public int getReceiveValue() {
-            return receiveValue;
-        }
-
-        public void setReceiveValue(int receiveValue) {
-            this.receiveValue = receiveValue;
-        }
-
-        public int getCrossedPrice() {
-            return crossedPrice;
-        }
-
-        public void setCrossedPrice(int crossedPrice) {
-            this.crossedPrice = crossedPrice;
         }
 
         public String getInformation() {

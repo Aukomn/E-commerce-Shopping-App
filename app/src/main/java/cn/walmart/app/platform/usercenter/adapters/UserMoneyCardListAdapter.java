@@ -1,5 +1,7 @@
 package cn.walmart.app.platform.usercenter.adapters;
 
+import static cn.walmart.app.utils.StringUtil.floatToString;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -30,7 +32,7 @@ public class UserMoneyCardListAdapter extends BaseQuickAdapter<MoneyCardItemBean
         }
 
         helper.setText(R.id.tv_coupon_value, item.getFaceValue());
-        helper.setText(R.id.tv_coupon_notice, "满" + item.getUseLimit() + "元可用");
+        helper.setText(R.id.tv_coupon_notice, "满" + floatToString(item.getUseLimit()) + "元可用");
         helper.addOnClickListener(R.id.ll_coupon_item);
 
     }
