@@ -189,6 +189,7 @@
                             android:layout_marginRight="@dimen/dp_12"
                             android:background="@drawable/shape_border_red_co_34"
                             android:gravity="center"
+                            android:visibility="gone"
                             android:textColor="@color/color_ed220b"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -216,9 +217,9 @@
                     android:id="@+id/lila4"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/dp_127"
-                    android:visibility="gone"
                     android:background="@mipmap/bg_coupon_item2"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    android:visibility="gone">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/con41"
@@ -370,6 +371,7 @@
                             android:layout_marginRight="@dimen/dp_12"
                             android:background="@drawable/shape_border_red_co_34"
                             android:gravity="center"
+                            android:visibility="gone"
                             android:textColor="@color/color_ed220b"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -507,12 +509,12 @@
                     android:id="@+id/tv_diejiashuoming"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-
                     android:layout_marginTop="14dp"
                     android:text="叠加说明"
                     android:textColor="@color/color_111314"
                     android:textSize="16dp"
                     android:textStyle="bold"
+                    android:visibility="gone"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/view2" />
 
@@ -521,10 +523,10 @@
                     android:id="@+id/tv_diejiashuoming_content"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-
                     android:layout_marginTop="4dp"
                     android:textColor="@color/color_5c6163"
                     android:textSize="@dimen/sp_14"
+                    android:visibility="gone"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_diejiashuoming"
                     tools:text="这里显示配送方式说明，这里显示使用须知，这里显示使用须知，这里显示使用须知，这里显示使用须知，这里显示使用须知，这里显示使用须知，这里显示使用须知，这里显示使用须知。，全球购可用、二层B01、三层C01" />
@@ -536,6 +538,7 @@
                     android:layout_height="@dimen/dp_1_half"
                     android:layout_marginTop="@dimen/dp_12"
                     android:background="@color/color_e3e5e6"
+                    android:visibility="gone"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_diejiashuoming_content" />
 
