@@ -119,7 +119,21 @@
             app:layout_constraintEnd_toStartOf="@+id/tv_login_sms_code"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_login_phone_code_tips" />
-
+        <TextView
+            android:id="@+id/tv_code_error"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="66dp"
+            android:text="验证码有误"
+            android:textColor="#ED220B"
+            android:textSize="13sp"
+            android:visibility="gone"
+            android:paddingTop="@dimen/dp_40"
+            android:paddingBottom="@dimen/dp_10"
+            android:layout_marginTop="@dimen/dp_5"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/edit_phone_sms_code"
+           />
         <TextView
             android:id="@+id/tv_login_sms_code"
             android:layout_width="90dp"

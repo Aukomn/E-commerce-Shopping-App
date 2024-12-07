@@ -1757,7 +1757,14 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                 setDeliveryLabel(tv_send_type,item.deliveryTags);
                             }
                         }
-
+                        LogUtils.d(TAG,"salePriceWithTax memberPrice hermesPrice:"+item.salePriceWithTax);
+                        if(0 != item.marketPrice){
+                            TextView tvPrice2 = helper.getView(R.id.tv_price22);
+                            tvPrice2.setVisibility(View.VISIBLE);
+                            helper.setTextFormatPriceStrickout2(R.id.tv_price22, PriceUtils.zHuan2(item.marketPrice));
+                            tvPrice2.setPaintFlags(tvPrice2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+                            LogUtils.d(TAG,"salePriceWithTax memberPrice hermesPrice:"+item.marketPrice);
+                        }
                         // scipt 角标图片
                         List<CategoryProductEntity.ScriptsDTO> scriptBeans = item.scripts;
                         if(scriptBeans != null && !scriptBeans.isEmpty()){
@@ -1829,16 +1836,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                             helper.setGone(R.id.tv_failure_state, true);
                             helper.setGone(R.id.tv_failure_state_bg, true);
                         }
-                        LogUtils.d(TAG,"salePriceWithTax memberPrice hermesPrice:"+item.salePriceWithTax);
-                        if(null != item.marketPrice){
-                            if(!"".equals(item.marketPrice)&& !"null".equals(item.marketPrice)){
-                                double marketPrice = item.marketPrice;
-                                TextView tvPrice2 = helper.getView(R.id.tv_price2);
-                                tvPrice2.setVisibility(View.VISIBLE);
-                                helper.setTextFormatPriceStrickout2(R.id.tv_price2, PriceUtils.zHuan2(marketPrice));
-                                tvPrice2.setPaintFlags(tvPrice2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-                            }
-                        }
+
 
 
                     } catch (Exception e) {

@@ -6,6 +6,7 @@ import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.TextView;
 
@@ -46,6 +47,8 @@ public class DiyAddressTagDialog extends BaseDialog {
     @Override
     protected void initView() {
         super.initView();
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
         cancel = findViewById(R.id.cancel);
         confirm = findViewById(R.id.confirm);
         View.OnClickListener onClickListener = new View.OnClickListener() {
@@ -95,7 +98,7 @@ public class DiyAddressTagDialog extends BaseDialog {
                 }
             }
         });
-
+        et_content.requestFocus();
     }
 
     public interface OnSuccessListener {

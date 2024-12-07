@@ -398,6 +398,7 @@
                         android:textSize="@dimen/sp_12"
                         tools:text="￥5880.00" />
 
+
                 </LinearLayout>
 
                 <RelativeLayout
@@ -429,7 +430,17 @@
                 </RelativeLayout>
 
             </LinearLayout>
-
+            <TextView
+                android:id="@+id/tv_price22"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:lines="1"
+                android:paddingLeft="@dimen/dp_8"
+                android:paddingRight="@dimen/dp_8"
+                android:textColor="@color/color_999999"
+                android:textSize="@dimen/sp_12"
+                android:visibility="visible"
+                tools:text="￥5880.00" />
             <include layout="@layout/share_amount_view" />
         </LinearLayout>
 

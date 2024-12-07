@@ -16,6 +16,7 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.gson.Gson;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.FindDateStatusUtil;
 import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
 
 public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrderBean.DataDTO, BaseViewHolder> {
@@ -38,10 +39,15 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             ConstraintLayout ctl_apply=baseViewHolder.getView(R.id.ctl_apply);
             TextView tv_pick_time = baseViewHolder.getView(R.id.tv_pick_time);
             TextView tv_hint = baseViewHolder.getView(R.id.tv_hint);
-            Log.v("--->tv_pick_time","getType="+dataDTO.getType()+",getArriveStoreStartTime="+dataDTO.getArriveStoreStartTime()+",getGoodsReturnType="+dataDTO.getGoodsReturnType());
             if(dataDTO.getType()==3&&!TextUtils.isEmpty(dataDTO.getArriveStoreStartTime())&&dataDTO.getGoodsReturnType().equals("1")){
                 tv_pick_time.setVisibility(View.VISIBLE);
                 tv_hint.setVisibility(View.VISIBLE);
+//                boolean isnow=  FindDateStatusUtil.isNow(FindDateStatusUtil.getTomorrow(dataDTO.getArriveStoreStartTime()));
+//                if(isnow){
+//                    tv_pick_time.setText("今天"+dataDTO.getArriveStoreStartTime().split(" ")[1]+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]);
+//                }else {
+//                    tv_pick_time.setText("明天"+dataDTO.getArriveStoreStartTime().split(" ")[1]+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]);
+//                }
                 tv_pick_time.setText(dataDTO.getArriveStoreStartTime()+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]);
             }else {
                 tv_pick_time.setVisibility(View.GONE);
@@ -58,7 +64,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 pic_ry.setAdapter(storeAfterListSonAdapter);
                 storeAfterListSonAdapter.setNewData(dataDTO.getReturnProduct());
                 pic_ry.setVisibility(View.VISIBLE);
-                Log.v("--->getReturnProduct","size");
+
                 if(dataDTO.getReturnProduct().size() > 1){
                     tv_goods_name.setVisibility(View.GONE);
                 }else {
@@ -91,25 +97,33 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                         tv_state.setTextColor(baseViewHolder.itemView.getContext().getColor(R.color.color_ed220b));
                     } else if(dataDTO.getReturnStatusStr().equals("未通过审核")){
                         tv_state.setTextColor(baseViewHolder.itemView.getContext().getColor(R.color.color_ed220b));
-                    }
-                    else {
+                    } else {
                         tv_state.setTextColor(baseViewHolder.itemView.getContext().getColor(R.color.color_111314));
                     }
                 }
             }
+            Log.v("--->getReturnStatus","getReturnStatus="+dataDTO.getReturnStatus()+",getReturnStatusStr="+dataDTO.getReturnStatusStr());
             if(dataDTO.getReturnStatus()==4000){
-                tv_apply.setText("取消申请");
-                tv_apply.setVisibility(View.VISIBLE);
-                ctl_apply.setVisibility(View.VISIBLE);
-            }else  if(dataDTO.getReturnStatus()==4020||dataDTO.getReturnStatus()==4041||dataDTO.getReturnStatus()==9000){
+                tv_apply.setVisibility(View.GONE);
+                ctl_apply.setVisibility(View.GONE);
+            }else  if(dataDTO.getReturnStatus()==4020){
                 tv_apply.setText("重新申请");
                 tv_apply.setVisibility(View.VISIBLE);
                 ctl_apply.setVisibility(View.VISIBLE);
-            }else {
+                tv_pick_time.setVisibility(View.GONE);
+                tv_hint.setVisibility(View.GONE);
+            }else if (dataDTO.getReturnStatus()==4041){
+                tv_apply.setText("重新申请");
+                tv_apply.setVisibility(View.VISIBLE);
+                ctl_apply.setVisibility(View.VISIBLE);
+            }else if (dataDTO.getReturnStatus()==9000){
+                tv_apply.setText("重新申请");
+                tv_apply.setVisibility(View.VISIBLE);
+                ctl_apply.setVisibility(View.VISIBLE);
+            } else {
                 tv_apply.setVisibility(View.GONE);
                 ctl_apply.setVisibility(View.GONE);
             }
-
             baseViewHolder.addOnClickListener(R.id.tv_apply);
             baseViewHolder.addOnClickListener(R.id.pic_ly);
         } catch (Exception e) {

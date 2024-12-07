@@ -22,7 +22,7 @@
                 android:id="@+id/tv_refund"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="14sp"
+
                 android:layout_marginTop="12dp"
                 android:text="我要退款(无需退货)"
                 android:textColor="@color/color_111314"
@@ -66,7 +66,6 @@
                 android:id="@+id/tv_refund_return"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="14sp"
                 android:layout_marginTop="12dp"
                 android:text="我要退货退款"
                 android:textColor="@color/color_111314"

@@ -79,8 +79,8 @@ public class MoneyCardFragment extends BaseFragment {
     ImageView ivBg;
     @BindView(R.id.ivBack)
     ImageView ivBack;
-    @BindView(R.id.ivSale)
-    ImageView ivSale;
+    @BindView(R.id.tvSale)
+    TextView tvSale;
     @BindView(R.id.ivSaleBottom)
     ImageView ivSaleBottom;
     @BindView(R.id.tvRule)
@@ -214,13 +214,14 @@ public class MoneyCardFragment extends BaseFragment {
 
     private void initAdapter(List<MoneyCardItemBean> list) {
         LinearLayoutManager lm = null;
-        if (list.size() > 8){
+        /*if (list.size() > 8){
             lm = new GridLayoutManager(this.requireContext(), 2, RecyclerView.HORIZONTAL, false);
         }else if (list.size() > 4){
             lm = new GridLayoutManager(this.requireContext(), 4);
         }else {
             lm = new LinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false);
-        }
+        }*/
+        lm = new GridLayoutManager(this.requireContext(), 4);
         rvList.setLayoutManager(lm);
         if (status == 0) {
             mAdapter = new CouponListAdapter(R.layout.item_money_card_list_no);
@@ -479,7 +480,12 @@ public class MoneyCardFragment extends BaseFragment {
         if (status == 0 ||status == 4) {//未开卡,已过期30天以上
             ivBg.setImageResource(R.mipmap.bg_money_card_top_no);
             ivNoBg.setVisibility(View.VISIBLE);
-            ivSale.setVisibility(View.VISIBLE);
+            tvSale.setVisibility(View.VISIBLE);
+            if (cardBean.getToApplyDetail()!= null && cardBean.getToApplyDetail().getTag() != null){
+                tvSale.setText(cardBean.getToApplyDetail().getTag());
+            }else {
+                tvSale.setText("特惠低价");
+            }
             ivSaleBottom.setVisibility(View.VISIBLE);
             tvTip.setVisibility(View.GONE);
             tvTipBottom.setVisibility(View.GONE);
@@ -516,7 +522,7 @@ public class MoneyCardFragment extends BaseFragment {
                 llLogin.setVisibility(View.VISIBLE);
                 clBuy.setVisibility(View.VISIBLE);
                 clBottomBuy.setVisibility(View.VISIBLE);
-                ivSale.setVisibility(View.GONE);
+                tvSale.setVisibility(View.GONE);
                 ivSaleBottom.setVisibility(View.GONE);
                 tvTip.setVisibility(View.VISIBLE);
                 tvTipBottom.setVisibility(View.VISIBLE);
