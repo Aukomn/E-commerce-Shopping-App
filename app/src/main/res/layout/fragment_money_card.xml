@@ -205,6 +205,7 @@
                     android:paddingTop="@dimen/dp_8"
                     app:layout_constraintTop_toBottomOf="@id/tvMoneyCardSlogan"
                     app:spanCount="2"
+                    android:layout_marginHorizontal="@dimen/dp_8"
                     android:orientation="horizontal"
                     app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"/>
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -246,12 +247,16 @@
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"/>
-                        <ImageView
-                            android:id="@+id/ivSale"
+                        <TextView
+                            android:id="@+id/tvSale"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:src="@mipmap/icon_sale_price"
-                            android:visibility="gone"
+                            android:background="@drawable/shape_ed220b_r6_lb2"
+                            android:visibility="visible"
+                            android:text="特惠低价"
+                            android:textSize="@dimen/sp_12"
+                            android:textColor="@color/white"
+                            android:paddingHorizontal="@dimen/dp_4"
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintEnd_toEndOf="@id/lineTip"/>
                         <TextView
@@ -259,7 +264,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/shape_ed220b_r6_lb2"
-                            android:visibility="gone"
+                            android:visibility="visible"
                             android:text="您已过期，请及时续费"
                             android:textSize="@dimen/sp_12"
                             android:textColor="@color/white"

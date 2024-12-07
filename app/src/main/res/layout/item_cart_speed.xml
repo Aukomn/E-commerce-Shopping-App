@@ -47,10 +47,13 @@
         <TextView
             android:id="@+id/tv_freightStatus"
             android:layout_width="wrap_content"
+
+            android:layout_toRightOf="@id/tv_deliveryDesc"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
+
             android:layout_marginLeft="6dp"
-            android:gravity="center"
+            android:gravity="center|right"
             android:layout_centerVertical="true"
             android:layout_marginRight="@dimen/dp_8"
             android:text="已包邮"

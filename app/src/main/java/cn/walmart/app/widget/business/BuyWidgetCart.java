@@ -224,6 +224,8 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
                 //etInput.setText("" + inputValue);
                 onNumberInput();
             } else if (inventory < mBuyMax) {
+//                icPlus.setColorFilter(Color.RED); // 将图片颜色设置为红色
+
                 //库存不足
                 warningForInventory();
             } else {

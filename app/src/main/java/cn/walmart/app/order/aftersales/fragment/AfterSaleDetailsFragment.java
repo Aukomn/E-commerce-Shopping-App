@@ -328,7 +328,12 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     tv_apply.setVisibility(View.VISIBLE);
                                     tv_arrivestorestarttime.setVisibility(View.GONE);
                                 }
+                              if(orderdetailreturnBean.getData().getType()==2){
+                                  ctl_pick_time.setVisibility(View.GONE);
+                              }
+                                if(orderdetailreturnBean.getData().getType()==2){
 
+                                }
                                 tv_returnstatusstr.setText(orderdetailreturnBean.getData().getReturnStatusNote());
                                 tv_returnstatusnote.setText(orderdetailreturnBean.getData().getReturnStatusStr());
                                 if (!orderdetailreturnBean.getData().getReturnProduct().isEmpty() && orderdetailreturnBean.getData().getReturnProduct().size() > 0) {
@@ -348,7 +353,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 }
                                 afterSaleDetailsAdapter.setNewData(returnProductList1);
                                 tv_ordercreatetime.setText(orderdetailreturnBean.getData().getOrderCreateTime());
-                                tv_ordercode.setText(Html.fromHtml(orderdetailreturnBean.getData().getOrderCode() + "<font color='#0787F3'>" + "     复制" + "</font>"));
+                                tv_ordercode.setText(Html.fromHtml(orderdetailreturnBean.getData().getOrderCode() +"  "+ "<font color='#0787F3'>" + "复制" + "</font>"));
                                 tv_ordercode.setOnLongClickListener(new View.OnLongClickListener() {
                                     @Override
                                     public boolean onLongClick(View view) {
@@ -357,7 +362,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     }
                                 });
 
-                                tv_returncode.setText(Html.fromHtml(orderdetailreturnBean.getData().getReturnCode() + "<font color='#0787F3'>" + "     复制" + "</font>"));
+                                tv_returncode.setText(Html.fromHtml(orderdetailreturnBean.getData().getReturnCode()+"  " + "<font color='#0787F3'>" + "复制" + "</font>"));
                                 tv_returncode.setOnLongClickListener(new View.OnLongClickListener() {
                                     @Override
                                     public boolean onLongClick(View view) {
@@ -511,10 +516,12 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String reuslt = responseBody.string();
+                            Log.v("--->storeInfo","storeInfo="+reuslt);
                             StoreInfoBean storeInfoBean = JSON.parseObject(reuslt, StoreInfoBean.class);
                             if (storeInfoBean.getCode().equals("0")) {
                                 tv_detailAddress.setText(storeInfoBean.getData().getDetailAddress());
                                 contactMobileNo = storeInfoBean.getData().getContactMobileNo();
+                                tv_storeid.setText(storeInfoBean.getData().getStoreName());
                             }
 
                         } catch (Exception e) {
