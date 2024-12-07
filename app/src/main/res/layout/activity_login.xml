@@ -89,6 +89,7 @@
             app:layout_constraintStart_toEndOf="@id/tv_login_phone_code_tips" />
 
         <View
+            android:id="@+id/view_mobile_line"
             android:layout_width="0dp"
             android:layout_height="0.5dp"
             android:layout_marginStart="24dp"
@@ -99,12 +100,24 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/edit_phone_number" />
 
+        <TextView
+            android:id="@+id/tv_mobile_error"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="手机号格式有误"
+            android:textColor="#ED220B"
+            android:textSize="13sp"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@id/edit_phone_number"
+            app:layout_constraintTop_toBottomOf="@id/view_mobile_line" />
+
         <cn.walmart.app.widget.SeaEditText
             android:id="@+id/edit_phone_sms_code"
             android:layout_width="0dp"
             android:layout_height="24dp"
             android:layout_marginStart="24dp"
-            android:layout_marginTop="40dp"
+            android:layout_marginTop="18dp"
             android:layout_marginEnd="12dp"
             android:background="@null"
             android:hint="请输入短信验证码"
@@ -118,22 +131,8 @@
             app:clear_icon="@drawable/ic_login_clear"
             app:layout_constraintEnd_toStartOf="@+id/tv_login_sms_code"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tv_login_phone_code_tips" />
-        <TextView
-            android:id="@+id/tv_code_error"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="66dp"
-            android:text="验证码有误"
-            android:textColor="#ED220B"
-            android:textSize="13sp"
-            android:visibility="gone"
-            android:paddingTop="@dimen/dp_40"
-            android:paddingBottom="@dimen/dp_10"
-            android:layout_marginTop="@dimen/dp_5"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/edit_phone_sms_code"
-           />
+            app:layout_constraintTop_toBottomOf="@id/tv_mobile_error" />
+
         <TextView
             android:id="@+id/tv_login_sms_code"
             android:layout_width="90dp"
@@ -147,6 +146,7 @@
             app:layout_constraintEnd_toEndOf="parent" />
 
         <View
+            android:id="@+id/view_sms_code_line"
             android:layout_width="0dp"
             android:layout_height="0.5dp"
             android:layout_marginStart="24dp"
@@ -157,12 +157,24 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/edit_phone_sms_code" />
 
+        <TextView
+            android:id="@+id/tv_sms_code_error"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="验证码有误"
+            android:textColor="#ED220B"
+            android:textSize="13sp"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@id/edit_phone_sms_code"
+            app:layout_constraintTop_toBottomOf="@id/view_sms_code_line" />
+
         <cn.walmart.app.widget.SeaEditText
             android:id="@+id/edit_phone_invite_code"
             android:layout_width="0dp"
             android:layout_height="24dp"
             android:layout_marginStart="24dp"
-            android:layout_marginTop="40dp"
+            android:layout_marginTop="18dp"
             android:layout_marginEnd="24dp"
             android:background="@null"
             android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
@@ -177,7 +189,7 @@
             app:clear_icon="@drawable/ic_login_clear"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/edit_phone_sms_code" />
+            app:layout_constraintTop_toBottomOf="@id/tv_sms_code_error" />
 
         <View
             android:layout_width="0dp"
