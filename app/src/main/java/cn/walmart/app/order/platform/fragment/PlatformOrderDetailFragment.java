@@ -508,7 +508,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 checkRefundNum(orderCode);
                 break;
             case R.id.btn_apply_after_sales:
-                start(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
+                startWithPop(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
                 //申请售后
 //                if (isJdStore) {
 //                    getReturnDetailByOrderCode(false);
@@ -724,7 +724,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 break;
             case R.id.tv_shenqingshou://申请售后
-                start(ApplySaleListsFragment.newInstance(orderId));
+                startWithPop(ApplySaleListsFragment.newInstance(orderId));
 
                 break;
             case R.id.tv_shanchudingdan://删除订单

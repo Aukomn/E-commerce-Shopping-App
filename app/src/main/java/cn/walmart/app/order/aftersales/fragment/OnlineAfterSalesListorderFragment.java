@@ -56,7 +56,6 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         binding = FragmentOnlineAftersaleslistorderBinding.bind(view);
-
         binding.recyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
         afterSalesListorderAdapter=new OnLineAfterSalesListorderAdapter();
         dataDTOList=new ArrayList<>();
@@ -92,7 +91,13 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
         afterSalesListorderAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-        //     ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTOList.get(i).getReturnCode().toString()));
+           ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTOList.get(i).getId().toString()));
+            }
+        });
+        afterSalesListorderAdapter.setOnClickItem(new OnLineAfterSalesListorderAdapter.OnClickItem() {
+            @Override
+            public void onClick(int fatpostion, int sonpositon) {
+                ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTOList.get(fatpostion).getId()+""));
             }
         });
         afterSalesListorderAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
@@ -107,12 +112,10 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                         if(dataDTO.getReturnStatus()==4000){
                             getMyorderdetailreturncancel(dataDTO.getId()+"");
                         }
-                    }else if (view.getId()==R.id.cl_itemOnclick){
+                    }else if (view.getId()==R.id.pic_ly){
                         ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTO.getId()+""));
-
-                    }
-                    if (view.getId() == R.id.tv_pick_time) {
-
+                    }else if (view.getId() == R.id.pic_ly) {
+                        ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTO.getId()+""));
                     }
                 }catch (Exception e){
                     e.printStackTrace();

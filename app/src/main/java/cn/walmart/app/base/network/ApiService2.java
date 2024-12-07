@@ -2763,7 +2763,8 @@ public interface ApiService2 {
      * 筛选列表
      */
     @GET("search/frontapi/search/filterCriteria")
-    Observable<BaseReq<FilterEntity>> getFilterList();
+    Observable<BaseReq<FilterEntity>> getFilterList(
+            @Query("positioner") String positioner);
 
     /**
      * 查询促销凑单信息
@@ -2842,6 +2843,7 @@ public interface ApiService2 {
             @Query("itemsPerPage") int itemsPerPage,
             @Query("sequenceId") int sequenceId
     );
+
     @GET("cms-web/frontapi/common/module/product/get")
     Observable<ResultCode<GoodModuleDataBean>> getProductHome(@QueryMap Map<String, Object> params);
 
@@ -2852,6 +2854,7 @@ public interface ApiService2 {
             @Query("currentPage") int currentPage,
             @Query("itemsPerPage") int itemsPerPage
     );
+
     @POST("frontier-trade-web/frontapi/checkout/initorder/post")
     Observable<HttpResponse<String>> initordernew(
             @Body Map<String, String> options

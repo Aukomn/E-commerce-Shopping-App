@@ -35,7 +35,8 @@ public class CategoryViewModel extends BaseViewModel {
     public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
 
     public final MutableLiveData<Boolean> addCartSuccess = new MutableLiveData<>();
-    public int isHaveNext;// //#0无数据  1有数据，可翻页
+    public int isHaveNext = 0;// //#0无数据  1有数据，可翻页
+    public int isNewProduct = 0;// //#0当前列表   1新的标签
 //    public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
 
     public void getCateList(BaseFragment context) { //获取分类列表
@@ -116,9 +117,13 @@ public class CategoryViewModel extends BaseViewModel {
                             if (resp.dataList.isEmpty()) {
                                 categoryProduct.postValue(Collections.emptyList());
                             } else {
-                                List<CategoryProductEntity> list = categoryProduct.getValue();
-                                list.addAll(resp.dataList);
-                                getProductsPrice(context, list);
+                                if (isNewProduct == 1) {
+                                    getProductsPrice(context, resp.dataList);
+                                } else {
+                                    List<CategoryProductEntity> list = categoryProduct.getValue();
+                                    list.addAll(resp.dataList);
+                                    getProductsPrice(context, list);
+                                }
                             }
                         } else {
                             categoryProduct.postValue(Collections.emptyList());
@@ -196,7 +201,7 @@ public class CategoryViewModel extends BaseViewModel {
     public void getFilter(BaseFragment context) {  //筛选列表
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getFilterList()
+                .getFilterList(ShareInfo.getInstance().getPositioner())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())

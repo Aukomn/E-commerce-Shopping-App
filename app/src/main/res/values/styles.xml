@@ -33,7 +33,7 @@
     </style>
 
     <style name="splashTheme_start" parent="Theme.AppCompat.Light.NoActionBar">
-        <!--        <item name="android:windowBackground">@mipmap/launcher</item>-->
+       <item name="android:windowBackground">@mipmap/launcher</item>
         <item name="android:windowTranslucentNavigation">true</item>
         <item name="android:windowTranslucentStatus">true</item>
         <item name="android:windowFullscreen">true</item>
@@ -61,7 +61,6 @@
         <item name="android:height">@dimen/long_btn_height</item>
         <item name="android:textSize">@dimen/long_btn_textSize</item>
     </style>-->
-
     <!--角标-->
     <style name="badge_value">
         <item name="badge_fill_color">@color/color_ff101b</item>

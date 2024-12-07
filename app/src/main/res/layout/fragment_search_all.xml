@@ -75,7 +75,6 @@
                 android:layout_weight="1" />
         </LinearLayout>
 
-
         <RelativeLayout
             android:id="@+id/goto_cart_layout"
             android:layout_width="wrap_content"
@@ -110,7 +109,7 @@
 
     <include
         android:id="@+id/overall_choice_title_search"
-        layout="@layout/choice_screen" />
+        layout="@layout/include_filter_layout" />
 
     <include
         android:id="@+id/overall_choice_title_guess_like"

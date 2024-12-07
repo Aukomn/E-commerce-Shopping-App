@@ -32,6 +32,7 @@ import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.JsonHelper;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.tabBar.TabLayout;
@@ -41,6 +42,7 @@ public class CategoryFragment extends BaseFragment {
     private FragmentCategoryBinding binding;
     private CategoryViewModel mViewModel;
 
+    private String categoryId = "";
     private boolean showBack = false;
     private boolean isFirst = true;
     private final CategoryProductReq params = new CategoryProductReq();
@@ -75,6 +77,15 @@ public class CategoryFragment extends BaseFragment {
         return new CategoryFragment();
     }
 
+    public static CategoryFragment newInstance2(boolean showBack, String categoryId) {
+        CategoryFragment fragment = new CategoryFragment();
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("showBack", showBack);
+        bundle.putString("categoryId", categoryId);
+        fragment.setArguments(bundle);
+        return new CategoryFragment();
+    }
+
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_category;
@@ -88,6 +99,10 @@ public class CategoryFragment extends BaseFragment {
             return;
         }
         showBack = bundle.getBoolean("showBack");
+        categoryId = bundle.getString("categoryId");
+        if (StringUtil.isEmpty(categoryId)) {
+            categoryId = "";
+        }
     }
 
     @Override
@@ -154,7 +169,7 @@ public class CategoryFragment extends BaseFragment {
 
         binding.btnPrice.setOnClickListener(v -> {
             binding.cbPrice.setChecked(true);
-            int sortBy = params.getSortBy() != null ? params.getSortBy() : SortType.DEFAULT;
+            Integer sortBy = params.getSortBy() != null ? params.getSortBy() : SortType.DEFAULT;
             if (params.getField() == null || params.getField().equals(FieldType.SALE_NUM)) {
                 sortBy = SortType.DEFAULT;
             }
@@ -222,6 +237,7 @@ public class CategoryFragment extends BaseFragment {
 
         primaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             //  刷新二级分类列表、三级分类列表 、 商品列表数据
+            mViewModel.isNewProduct = 1;
             for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
                 primaryCategoryAdapter.getData().get(i).setChecked(i == position);
                 primaryCategoryAdapter.notifyItemChanged(i);
@@ -245,6 +261,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvSecondaryCategory.setItemAnimator(null);
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            mViewModel.isNewProduct = 1;
             //   刷新三级分类列表、商品列表
             for (int i = 0; i < secondaryCategoryAdapter.getData().size(); i++) {
                 secondaryCategoryAdapter.getData().get(i).setSelected(i == position);
@@ -301,6 +318,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvThreeCategory.setItemAnimator(null);
         binding.rvThreeCategory.setAdapter(threeCategoryAdapter);
         threeCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            mViewModel.isNewProduct = 1;
             //  刷新商品数据
             for (int i = 0; i < threeCategoryAdapter.getData().size(); i++) {
                 threeCategoryAdapter.getData().get(i).setSelected(i == position);
@@ -358,9 +376,11 @@ public class CategoryFragment extends BaseFragment {
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
 
                 if (mViewModel.isHaveNext == 1) {
+                    mViewModel.isNewProduct = 0;
                     loadMoreData(productAdapter.getData().get(productAdapter.getItemCount() - 1).categoryId, 0);
                     return;
                 }
+                mViewModel.isNewProduct = 1;
                 // 和下拉刷新相反，加载下一分类
                 // 有三级分类的情况
                 if (!threeCategoryAdapter.getData().isEmpty()) {
@@ -465,6 +485,7 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private void refresh(@NonNull RefreshLayout refreshLayout) {
+        mViewModel.isNewProduct = 1;
         // 下拉刷新时，加载前一个三级分类数据，如果没有三级分类或者三级分类已加载完，
         // 就加载二级分类前一个类的数据（此时三级分类默认加载第一个）
         //如果二级分类加载完就加载一级分类前一个分类的数据
@@ -623,10 +644,23 @@ public class CategoryFragment extends BaseFragment {
         mViewModel.categoryData.observe(getViewLifecycleOwner(), data -> {
             List<CategoryEntity.CategoryList> list = data.getCategoryList();
             if (!ObjectUtils.isEmpty(list)) {
-                firstIndex = 0;
-                params.setFirstFrontCateIds(String.valueOf(list.get(firstIndex).getId()));
+
+                if (!StringUtil.isEmpty(categoryId)) {
+                    for (int i = 0; i < list.size(); i++) {
+                        if (categoryId.equals(list.get(i).getId())) {
+                            firstIndex = i;
+                            updateFirstData();
+                        }
+                    }
+                    params.setFirstFrontCateIds(String.valueOf(list.get(firstIndex).getId()));
+                    mViewModel.getNextLevelCateList(CategoryFragment.this, list.get(firstIndex).getId());
+                } else {
+                    firstIndex = 0;
+                    params.setFirstFrontCateIds(String.valueOf(list.get(firstIndex).getId()));
+                    mViewModel.getNextLevelCateList(CategoryFragment.this, list.get(firstIndex).getId());
+                }
                 primaryCategoryAdapter.setNewData(list);
-                mViewModel.getNextLevelCateList(CategoryFragment.this, list.get(0).getId());
+
             }
         });
 

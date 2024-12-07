@@ -30,24 +30,15 @@
             android:textSize="@dimen/sp_18" />
 
     </RelativeLayout>
-
- <com.scwang.smartrefresh.layout.SmartRefreshLayout
-     android:id="@+id/smartrefreshlayout"
-     android:layout_width="match_parent"
-     android:layout_height="0dp"
-     android:layout_weight="1">
-     <androidx.recyclerview.widget.RecyclerView
-         android:id="@+id/rv_order_list"
-         android:layout_width="match_parent"
-         android:layout_height="match_parent"
-         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
- </com.scwang.smartrefresh.layout.SmartRefreshLayout>
-
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_order_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
      <androidx.constraintlayout.widget.ConstraintLayout
          android:id="@+id/ctl_enter"
          android:layout_width="match_parent"
          android:layout_height="wrap_content">
-
          <RelativeLayout
              app:layout_constraintRight_toRightOf="parent"
              app:layout_constraintTop_toTopOf="parent"

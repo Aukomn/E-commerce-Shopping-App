@@ -86,6 +86,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
+import cn.walmart.app.order.aftersales.dialog.ApplySaleOrderReasonDialog1;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.order.o2ohome.adapter.ChooseAfterSalesAdapter;
@@ -542,7 +543,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     }
 
     private void showCancelDialog(String orderNo, List<CancelOrderReason> list) {
-        ApplySaleOrderReasonDialog.newInstance(getContext(), list)
+        ApplySaleOrderReasonDialog1.newInstance(getContext(), list)
                 .setOnCheckListener(item -> {
                     tv_select_reason.setText(item.value);
                     cancelOrderReason = item;
