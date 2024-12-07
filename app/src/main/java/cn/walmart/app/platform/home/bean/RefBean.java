@@ -27,7 +27,17 @@ public class RefBean {
     private String storeName;
     private int volume4sale;
     private long categoryId;
+    private String categoryCode;
     private String channelCode;
+
+    public String getCategoryCode() {
+        return categoryCode;
+    }
+
+    public void setCategoryCode(String categoryCode) {
+        this.categoryCode = categoryCode;
+    }
+
     public void setMpName(String mpName) {
         this.mpName = mpName;
     }

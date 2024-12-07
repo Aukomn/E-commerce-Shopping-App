@@ -532,7 +532,7 @@ public class WidgetsGoodsCommonsHelper {
                         mFragment.showToast("加入购物车成功");
                         EventBus.getDefault().post(new CartNumberEvent());
                     } else {
-                        mFragment.showToast("加入购物车失败");
+                        mFragment.showToast(result.getMessage());
                     }
                 }, throwable -> {
                     mFragment.showToast("加入购物车失败");

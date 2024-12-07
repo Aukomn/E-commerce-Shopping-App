@@ -10,6 +10,7 @@ import java.util.List;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.event.CategoryEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
@@ -69,6 +70,13 @@ public class LinkDataUtil {
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                         .setIndex(MainFragment.TAB_INDEX_DISCOVER));
+                List<RefBean> categoryRef = bean.getRef();
+                if (categoryRef != null && categoryRef.size()>0){
+                    CategoryEvent categoryEvent = new CategoryEvent();
+                    String categoryCode = categoryRef.get(0).getCategoryCode();
+                    categoryEvent.setCategoryId(categoryCode);
+                    EventBus.getDefault().post(categoryEvent);
+                }
                 break;
             case "6"://营销页
                 String pageName = bean.getData();
@@ -106,7 +114,7 @@ public class LinkDataUtil {
                 EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
-                        .setIndex(MainFragment.TAB_INDEX_MEMBER_CODE));
+                        .setIndex(MainFragment.TAB_INDEX_DISCOVER));
                 break;
             case "购物车":
                 AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
