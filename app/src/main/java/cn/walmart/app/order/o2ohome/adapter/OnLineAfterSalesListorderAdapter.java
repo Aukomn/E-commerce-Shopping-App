@@ -76,6 +76,9 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             }
             if(!TextUtils.isEmpty(dataDTO.getApplyTime())){
                 tv_applyTime.setText("申请时间:"+dataDTO.getApplyTime());
+                tv_applyTime.setVisibility(View.VISIBLE);
+            }else {
+                tv_applyTime.setVisibility(View.INVISIBLE);
             }
             if(!TextUtils.isEmpty(dataDTO.getTypeStr())){
                 TextView tv_type = baseViewHolder.getView(R.id.tv_type);
