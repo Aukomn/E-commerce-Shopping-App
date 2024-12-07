@@ -311,7 +311,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     itemdeleteList.add(item);
                 }
                 if (itemdeleteList.isEmpty()) {
-                    ToastUtil.alertCenter(getContext(), "您还没有勾选商品哦");
+                    ToastUtil.alertCenter(getContext(), "请先选择商品");
                     return;
                 }
                 // 编辑 - 底部删除
