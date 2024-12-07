@@ -190,8 +190,10 @@ public class LoginActivity extends HyperBaseActivity {
                             } else {
                                 assert result != null;
                                 if (result.getCode().equals("010019")) {
-                                    showToast("验证码输入错误，请重新输入");
+                                    /*showToast("验证码输入错误，请重新输入");*/
+                                    binding.tvCodeError.setVisibility(View.VISIBLE);
                                 } else {
+                                    binding.tvCodeError.setVisibility(View.GONE);
                                     showToast(result.getMessage());
                                 }
                             }

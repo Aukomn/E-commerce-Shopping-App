@@ -318,6 +318,7 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
 //                        showToast("登陆成功");
                     } else if (loginResult.getCode().equals("010019")) {
                         showToast("验证码输入错误，请重新输入");
+                        tv_code_error.setVisibility(View.VISIBLE);
                     } else {
                         showToast(loginResult.getMessage());
                     }
