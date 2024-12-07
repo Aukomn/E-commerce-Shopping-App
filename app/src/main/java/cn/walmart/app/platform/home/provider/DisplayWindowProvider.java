@@ -32,6 +32,7 @@ import com.youth.banner.listener.OnPageChangeListener;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 
 import cn.walmart.app.LinkDataUtil;
@@ -146,10 +147,11 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                     .subscribe(result -> {
                         if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
                             List<CategoryProductsPriceEntity> productsPrice = result.getData();
-                            for (CategoryProductsPriceEntity entity : productsPrice) {
-                                String id = String.valueOf(entity.getMpId());
-                                for (GoodModuleDataBean.ListObj obj : list) {
-                                    if (obj.getMpId().equals(id)) {
+                            for (GoodModuleDataBean.ListObj obj : list) {
+                                String id = obj.getMpId();
+                                for (CategoryProductsPriceEntity entity : productsPrice) {
+                                    String id2 = String.valueOf(obj.getMpId());
+                                    if (id2.equals(id)) {
                                         double price = getRealPirce(entity.salePriceWithTax, String.valueOf(entity.memberPrice), String.valueOf(entity.hermesPrice));
                                         obj.setPrice(String.valueOf(price));
                                         break;
@@ -185,26 +187,29 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             }
             index = i;
         }
+        ArrayList<Integer> mapKeys = new ArrayList<Integer>(map.keySet());
         //动态添加view
         for (int i = 0; i < map.size(); i++) {
+            int key = mapKeys.get(i);
+            List<GoodModuleDataBean.ListObj> moduleData = map.get(key);
             if (moduleType == 1) {
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
                 lp.setMargins(8, 8, 8, 0);
-                llProvider.addView(setWindowView2(magicCubes.get(i), map.get(i),radiusStyle,radius), lp);
+                llProvider.addView(setWindowView2(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
             } else if (moduleType == 2) {
-                if (i == 0) {
+                if (i == 0 && key == 0) {
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
                     lp.setMargins(8, 8, 8, 0);
-                    llProvider.addView(setWindowView2(magicCubes.get(i), map.get(i),radiusStyle,radius), lp);
+                    llProvider.addView(setWindowView2(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
                 } else {
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
                     lp.setMargins(8, 8, 8, 0);
-                    llProvider.addView(setWindowView1(magicCubes.get(i), map.get(i),radiusStyle,radius), lp);
+                    llProvider.addView(setWindowView1(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
                 }
             } else {
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
                 lp.setMargins(8, 8, 8, 0);
-                llProvider.addView(setWindowView1(magicCubes.get(i), map.get(i),radiusStyle,radius), lp);
+                llProvider.addView(setWindowView1(magicCubes.get(i), moduleData,radiusStyle,radius), lp);
             }
         }
         //补全权重
@@ -216,16 +221,25 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 llProvider.addView(new View(mFragment.requireContext()), lp);
             }
         }else if (moduleType == 2){
+            boolean isHaveFirst = mapKeys.contains(0);//判断1大2小，是否已有1大
             int last = 3 - map.size();
             for (int i =0;i<last;i++){
-                LinearLayout.LayoutParams lp;
                 if (last == 3 && i == 0){
-                    lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
+                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
+                    lp.setMargins(8, 8, 8, 0);
+                    llProvider.addView(new View(mFragment.requireContext()), lp);
                 }else {
-                    lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+                    if (isHaveFirst){
+                        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+                        lp.setMargins(8, 8, 8, 0);
+                        llProvider.addView(new View(mFragment.requireContext()), lp);
+                    }else {
+                        isHaveFirst = true;
+                        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2f);
+                        lp.setMargins(8, 8, 8, 0);
+                        llProvider.addView(new View(mFragment.requireContext()), lp);
+                    }
                 }
-                lp.setMargins(8, 8, 8, 0);
-                llProvider.addView(new View(mFragment.requireContext()), lp);
             }
         }else {
             int last = 4-map.size();
