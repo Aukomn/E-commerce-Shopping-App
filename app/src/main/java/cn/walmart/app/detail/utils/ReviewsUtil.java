@@ -31,7 +31,7 @@ public class ReviewsUtil {
         binding.tvReviewsUser.setText(data.getMobile());
         binding.tvReviewsGood.setVisibility(data.getUp() != null && "true".equals(data.getUp()) ? View.VISIBLE : View.GONE);
         binding.viewReviewLine.setVisibility(data.getUp() != null && "true".equals(data.getUp()) ? View.VISIBLE : View.GONE);
-        binding.tvReviewsDateLocation.setText(String.format(Locale.getDefault(), "%s 发布于 %s", data.getCreateTime(), data.getCityName()));
+        binding.tvReviewsDateLocation.setText(String.format(Locale.getDefault(), "%s 发布于 %s", data.getCreateTime(), TextUtils.isEmpty(data.getCityName()) ? "***" : data.getCityName()));
         if (!isDetail && !TextUtils.isEmpty(data.getMpAttr())) {
             binding.tvReviewsBuy.setVisibility(View.VISIBLE);
             binding.tvReviewsBuy.setText(String.format(Locale.getDefault(), "已购 %s", data.getMpAttr()));
