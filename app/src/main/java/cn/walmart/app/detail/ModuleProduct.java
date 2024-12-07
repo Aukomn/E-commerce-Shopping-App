@@ -201,7 +201,13 @@ public class ModuleProduct {
                                 params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
                             }
                             view.setLayoutParams(params);
-                            binding.flCouponLayout.addView(view);
+                            if (binding.flCouponLayout.getChildCount() > 1 && i == 0) {
+                                binding.flCouponLayout.addView(view, 1);
+                            } else if (binding.flCouponLayout.getChildCount() > 3 && i == 1) {
+                                binding.flCouponLayout.addView(view, 3);
+                            } else {
+                                binding.flCouponLayout.addView(view);
+                            }
                         }
                     }
                 }

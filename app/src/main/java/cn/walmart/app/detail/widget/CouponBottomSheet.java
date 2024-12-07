@@ -100,7 +100,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
 
             if (respCouponTag.getOptionTagList() != null && !respCouponTag.getOptionTagList().isEmpty()) {
                 binding.groupPromotionsTag2.setVisibility(View.VISIBLE);
-                String bodyDesc = String.join(",", respCouponTag.getOptionTagList().stream().map(CouponTag::getTagDesc).collect(Collectors.toList()));
+                String bodyDesc = String.join("，", respCouponTag.getOptionTagList().stream().map(CouponTag::getTagDesc).collect(Collectors.toList()));
                 binding.tvGoodsCouponPromotionsBody2.setText(bodyDesc);
             } else {
                 binding.groupPromotionsTag2.setVisibility(View.GONE);
