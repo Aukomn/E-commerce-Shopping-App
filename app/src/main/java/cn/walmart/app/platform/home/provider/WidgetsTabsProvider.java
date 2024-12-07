@@ -619,6 +619,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         }
                         return;
                     }
+                    canLoadMore = result.isHasMore();
                     //分类
 //                    if(refreshCate) setCategory(helper, result.getNavCategoryList());
                     //获取价格再一起显示
@@ -892,7 +893,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                 }).setOnClickListener(R.id.add, v -> {
                                     if(AccountHelper.getInstance().isLogin()){
                                         WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                        widgetsGoodsCommonsHelper.addCartNew(item);
+                                        widgetsGoodsCommonsHelper.addCartInHomeTabs(item);
                                     }else {
                                         // 暂时使用 Activity 跳转（Fragment）
                                         final Activity activity = App.getInstance().getTopActivity();
@@ -923,20 +924,15 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 //            mGoodsAdapter.setNewData(listObj);
         }
 
-        if (listObj.size() >= PAGE_SIZE) {
-            canLoadMore = true;
+        if(canLoadMore){
             mPageNum++;
-//            helper.setGone(R.id.load_tips, true);
-//            if (!StringUtil.isEmpty(pageBgColor)) {
-//                helper.setBackgroundColor(R.id.load_tips, Color.parseColor(pageBgColor));
-//            }
-        } else {
-            canLoadMore = false;
-//            helper.setGone(R.id.load_tips, false);
-//            if (isLastWidgets) {
-//                helper.setGone(R.id.load_end_view, true);
-//            }
         }
+//        if (listObj.size() >= PAGE_SIZE) {
+//            canLoadMore = true;
+//            mPageNum++;
+//        } else {
+//            canLoadMore = false;
+//        }
 
         if(recommendGoodsRV == null){
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);

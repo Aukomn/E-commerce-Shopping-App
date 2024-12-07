@@ -33,6 +33,7 @@ import cn.walmart.app.platform.goods.event.RefreshCartInfo;
 import cn.walmart.app.platform.home.bean.MinPurchaseQtyBean;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -517,6 +518,42 @@ public class WidgetsGoodsCommonsHelper {
         AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(
                 0, 1, item.getMpId()
         );
+        params.detail = req;
+        params.positioner = ShareInfo.getInstance().getPositioner();
+        mFragment.showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .addCart2(params)
+                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    mFragment.hideLoading();
+                    if(result.isSuccess()){
+                        mFragment.showToast("加入购物车成功");
+                        EventBus.getDefault().post(new CartNumberEvent());
+                    } else {
+                        mFragment.showToast(result.getMessage());
+                    }
+                }, throwable -> {
+                    mFragment.showToast("加入购物车失败");
+                    ToastUtil.alertCenter(mFragment.getContext(), throwable.getMessage());
+                });
+    }
+
+    /**
+     * 首页商品分栏加车
+     * @param item
+     */
+    public void addCartInHomeTabs(GoodModuleDataBean.ListObj item) {
+        AddCartReq params = AddCartReq.getParams();
+        int itemType = 0;
+        //  hermesType=1400,加车时itemType=8
+        if(item != null && item.getPricedData() != null && !StringUtil.isEmpty(item.getPricedData().getHermesType())
+        && TextUtils.equals(item.getPricedData().getHermesType(),"1400")){
+            itemType = 8;
+        }
+        AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(itemType, 1, item.getMpId());
         params.detail = req;
         params.positioner = ShareInfo.getInstance().getPositioner();
         mFragment.showLoading();
