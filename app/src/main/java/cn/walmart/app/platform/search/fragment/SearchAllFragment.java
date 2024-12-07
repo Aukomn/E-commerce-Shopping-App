@@ -278,8 +278,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 cb_price.setChecked(false);
                 String text = tv_sale_num.getText().toString();
                 filterView.showImproveSortView(text, (closeClick, name, fieldType, sortType) -> {
+                    cb_sort_saleNum.setChecked(false);
                     if (closeClick) {
-                        cb_sort_saleNum.setChecked(false);
                         return;
                     }
                     tv_sale_num.setText(name);
@@ -300,8 +300,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 cb_sort_saleNum.setChecked(false);
                 cb_price.setChecked(true);
                 filterView.showImprovePriceView(params.getPriceRange(), (closeClick, name, priceRange) -> {
+                    cb_price.setChecked(false);
                     if (closeClick) {
-                        cb_price.setChecked(false);
                         return;
                     }
                     params.setPriceRange(priceRange);

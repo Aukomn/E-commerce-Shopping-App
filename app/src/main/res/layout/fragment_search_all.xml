@@ -116,6 +116,11 @@
         layout="@layout/search_item_guess_like"
         android:visibility="gone" />
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.8dp"
+        android:background="@color/color_e3e5e6" />
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">

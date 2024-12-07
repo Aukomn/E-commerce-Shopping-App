@@ -21,9 +21,9 @@ public class ReviewsViewModel extends HyperBaseViewModel {
 
     public final MutableLiveData<ArrayList<ReviewsData>> reviewsList = new MutableLiveData<>();
 
-    public void fetchCommonList(String goodsId, int limit, int page) {
+    public void fetchCommonList(String goodsId, int key, int limit, int page, Long tagId, String tagName) {
         showLoading();
-        Disposable subscribe = getCommonList(goodsId, limit, page)
+        Disposable subscribe = getCommonList(goodsId, key, limit, page, tagId, tagName)
                 .subscribe(
                         it -> {
                             dismissLoading();
@@ -41,11 +41,13 @@ public class ReviewsViewModel extends HyperBaseViewModel {
                 );
     }
 
-    public Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(String goodsId, int limit, int page) {
+    public Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(String goodsId, int key, int limit, int page, Long tagId, String tagName) {
         Map<String, Object> params = new ArrayMap<>();
+        if (tagId != null) params.put("evaluateTagId", tagId);
+        if (tagName != null) params.put("evaluateTagName", tagName);
         params.put("mpId", goodsId);
         params.put("commentType", 0);
-        params.put("key", 0);
+        params.put("key", key);
         params.put("page", page);
         params.put("limit", limit);
         params.put("sortBy", 0);

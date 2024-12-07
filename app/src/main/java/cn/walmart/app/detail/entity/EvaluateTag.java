@@ -9,6 +9,8 @@ public class EvaluateTag implements Parcelable {
     private Long evaluateTagId;
     private String evaluateTagName;
     private Integer count;
+    private int position;
+
 
     public Long getKey() {
         return key;
@@ -42,6 +44,13 @@ public class EvaluateTag implements Parcelable {
         this.count = count;
     }
 
+    public int getPosition() {
+        return position;
+    }
+
+    public void setPosition(int position) {
+        this.position = position;
+    }
 
     @Override
     public int describeContents() {
@@ -54,13 +63,7 @@ public class EvaluateTag implements Parcelable {
         dest.writeValue(this.evaluateTagId);
         dest.writeString(this.evaluateTagName);
         dest.writeValue(this.count);
-    }
-
-    public void readFromParcel(Parcel source) {
-        this.key = (Long) source.readValue(Long.class.getClassLoader());
-        this.evaluateTagId = (Long) source.readValue(Long.class.getClassLoader());
-        this.evaluateTagName = source.readString();
-        this.count = (Integer) source.readValue(Integer.class.getClassLoader());
+        dest.writeInt(this.position);
     }
 
     public EvaluateTag() {
@@ -71,9 +74,10 @@ public class EvaluateTag implements Parcelable {
         this.evaluateTagId = (Long) in.readValue(Long.class.getClassLoader());
         this.evaluateTagName = in.readString();
         this.count = (Integer) in.readValue(Integer.class.getClassLoader());
+        this.position = in.readInt();
     }
 
-    public static final Parcelable.Creator<EvaluateTag> CREATOR = new Parcelable.Creator<EvaluateTag>() {
+    public static final Creator<EvaluateTag> CREATOR = new Creator<EvaluateTag>() {
         @Override
         public EvaluateTag createFromParcel(Parcel source) {
             return new EvaluateTag(source);

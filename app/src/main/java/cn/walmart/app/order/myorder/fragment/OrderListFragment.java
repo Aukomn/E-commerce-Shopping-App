@@ -273,7 +273,7 @@ public class OrderListFragment extends BaseFragment {
 //                cancelOrder(item.orderCode, true);
                 if(!TextUtils.isEmpty(item.parentOrderCode)&&!item.parentOrderCode.equals("0")){
                     if(item.orderStatus==1010){
-                        getGoodList(item.parentOrderCode,true);//合并支付
+                        getGoodList(item.parentOrderCode,false);//合并支付
                     }else {
                         getCancelReason(item.orderCode);
                     }
