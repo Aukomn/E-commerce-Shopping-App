@@ -1157,7 +1157,7 @@ public class WalmartCheckoutBean implements Parcelable {
         private String shareCombineProductOriginalAmount;
         private List<String> combinationGroupList;
         private double productOriginalAmount;
-        private int returnPolicy;
+        private int returnPolicy = -1;
         public void setReturnPolicy(int returnPolicy) {
             this.returnPolicy = returnPolicy;
         }
