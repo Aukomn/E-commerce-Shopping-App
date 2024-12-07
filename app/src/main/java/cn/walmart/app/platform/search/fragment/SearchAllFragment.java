@@ -274,24 +274,21 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             case R.id.sort_saleNum_name:
                 // 销量
                 String text = tv_sale_num.getText().toString();
-                filterView.showImproveSortView(text, new FilterView.FilterSortCallback() {
-                    @Override
-                    public void callback(String name, String fieldType, int sortType) {
-
-                        tv_sale_num.setText(name);
-                        if (fieldType.equals(FieldType.SALE_NUM)) {
-                            tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
-                            cb_sort_saleNum.setChecked(false);
-                        } else {
-                            tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
-                            cb_sort_saleNum.setChecked(true);
-                        }
-                        params.setField(fieldType);
-                        params.setSortBy(sortType);
-                        resetDataAndMode();
-                        params.firstPage();
-                        search(true);
+                filterView.showImproveSortView(text, (name, fieldType, sortType) -> {
+                    tv_sale_num.setText(name);
+                    if (fieldType.equals(FieldType.SALE_NUM)) {
+                        tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                        cb_sort_saleNum.setChecked(false);
+                    } else {
+                        tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                        cb_sort_saleNum.setChecked(true);
                     }
+
+                    params.setField(fieldType);
+                    params.setSortBy(sortType);
+                    resetDataAndMode();
+                    params.firstPage();
+                    search(true);
                 });
                 break;
             case R.id.filter_price_name:

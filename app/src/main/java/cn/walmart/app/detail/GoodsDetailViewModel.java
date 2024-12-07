@@ -111,11 +111,17 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                             serial.hermesPrice = priceEntity.hermesPrice;
                                             serial.stockNum = priceEntity.stockNum;
                                         });
-                                        StandardUI standardUI = new StandardUI();
-                                        standardUI.mpId = String.valueOf(it.getFirst().productVO.id);
-                                        standardUI.init(it.getFirst().serialList);
-                                        it.setSeventh(standardUI);
-                                        return Observable.just(it);
+                                        try {
+                                            StandardUI standardUI = new StandardUI();
+                                            standardUI.mpId = String.valueOf(it.getFirst().productVO.id);
+                                            standardUI.init(it.getFirst().serialList);
+                                            it.setSeventh(standardUI);
+                                            return Observable.just(it);
+                                        } catch (Exception e) {
+                                            Timber.e(e);
+                                            showToast(e.getMessage());
+                                            return Observable.just(it);
+                                        }
                                     }
                                     return Observable.error(new RuntimeException(priceItem.getMessage()));
                                 }

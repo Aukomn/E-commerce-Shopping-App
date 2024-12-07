@@ -132,7 +132,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                             SpannableString spannableString = new SpannableString("  " + couponTag.getTitle());
                             Drawable drawable = ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.ic_goods_coupon_card_tag);
                             if (drawable != null) {
-                                drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight() + 6);
+                                drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
                                 ImageSpan imageSpan = new ImageSpan(drawable, ImageSpan.ALIGN_BOTTOM);
                                 spannableString.setSpan(imageSpan, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                             }
@@ -206,8 +206,8 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                                         .start(ImproveOrderFragment.newInstancePromotion(
                                                         String.valueOf(couponTag.getId()),
                                                         String.valueOf(couponTag.getType()),
-                                                        couponTag.getTagName(),
-                                                        "满" + couponTag.getUseLimit() + "可用"
+                                                        null,
+                                                        null
                                                 )
                                         );
                             }

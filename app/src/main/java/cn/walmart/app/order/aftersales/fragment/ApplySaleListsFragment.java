@@ -23,9 +23,6 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 
-import com.scwang.smartrefresh.layout.SmartRefreshLayout;
-import com.scwang.smartrefresh.layout.api.RefreshLayout;
-import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
 import com.shuyu.gsyvideoplayer.utils.FileUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -77,8 +74,7 @@ public class ApplySaleListsFragment extends BaseFragment {
     ApplySaleListAdapter applySaleListAdapter;
     ApplySaleListFinshAdapter applySaleListFinshAdapter;
     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList;
-    @BindView(R.id.smartrefreshlayout)
-    SmartRefreshLayout smartrefreshlayout;
+    View foot_applysalelists;
     RecyclerView salefinshrecyclerview;
     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList;
    String storeId="";
@@ -122,7 +118,7 @@ public class ApplySaleListsFragment extends BaseFragment {
         applySaleListAdapter = new ApplySaleListAdapter();
         mOrderListRV.setLayoutManager(new LinearLayoutManager(getContext()));
         mOrderListRV.setAdapter(applySaleListAdapter);
-        View foot_applysalelists = LayoutInflater.from(requireContext()).inflate(R.layout.foot_applysalelists, null);
+        foot_applysalelists = LayoutInflater.from(requireContext()).inflate(R.layout.foot_applysalelists, null);
         applySaleListAdapter.addFooterView(foot_applysalelists);
         salefinshrecyclerview = foot_applysalelists.findViewById(R.id.salefinshrecyclerview);
         salefinshrecyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -232,19 +228,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                 go_pay.setText("确定(" + selectList.size() + ")");
             }
         });
-        smartrefreshlayout.setEnableLoadMore(false);
-        smartrefreshlayout.setOnRefreshListener(new OnRefreshListener() {
-            @Override
-            public void onRefresh(@NonNull RefreshLayout refreshLayout) {
-                smartrefreshlayout.postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        smartrefreshlayout.finishRefresh();
-                    }
-                }, 1000);
 
-            }
-        });
         go_pay.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -319,6 +303,12 @@ public class ApplySaleListsFragment extends BaseFragment {
                             }
                             applySaleListAdapter.setNewData(itemsDTOList);
                             applySaleListFinshAdapter.setNewData(salefinshList);
+                            if(salefinshList.size()>0){
+                                foot_applysalelists.setVisibility(View.VISIBLE);
+                            }else {
+                                foot_applysalelists.setVisibility(View.GONE);
+                            }
+
                         }
                     } catch (Exception e) {
                         e.printStackTrace();

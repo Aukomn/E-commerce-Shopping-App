@@ -13,6 +13,43 @@ public class ListBean {
     private boolean open;
     private String icon;
     private String text;
+    boolean showMark;
+    String markColor;
+    String markImg;
+    String markTitle;
+
+    public boolean isShowMark() {
+        return showMark;
+    }
+
+    public void setShowMark(boolean showMark) {
+        this.showMark = showMark;
+    }
+
+    public String getMarkColor() {
+        return markColor;
+    }
+
+    public void setMarkColor(String markColor) {
+        this.markColor = markColor;
+    }
+
+    public String getMarkImg() {
+        return markImg;
+    }
+
+    public void setMarkImg(String markImg) {
+        this.markImg = markImg;
+    }
+
+    public String getMarkTitle() {
+        return markTitle;
+    }
+
+    public void setMarkTitle(String markTitle) {
+        this.markTitle = markTitle;
+    }
+
     public void setText(String text) {
         this.text = text;
     }

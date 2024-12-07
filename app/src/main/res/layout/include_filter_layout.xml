@@ -15,12 +15,11 @@
         <ImageView
             android:id="@+id/filter_deliverType_name"
             android:layout_width="wrap_content"
-            android:layout_height="match_parent"
+            android:layout_height="16dp"
             android:layout_gravity="center"
-            android:drawablePadding="3dp"
             android:gravity="center_vertical"
-            android:textColor="@color/color_5c6163"
-            android:textSize="14sp" />
+            android:scaleType="centerInside"
+            android:src="@drawable/text_jisuda_unselected" />
 
     </LinearLayout>
 
