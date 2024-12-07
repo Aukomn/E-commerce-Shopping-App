@@ -1625,7 +1625,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 }
             });
             buyWidget.setOnChangeValueListener((value, position) -> {
-
+                if (itemListBean.getItemType() == 8 && itemListBean.getNum() <= value && value == 2) {
+                    ToastUtil.alertCenter(getContext(), getString(R.string.cart_newcomer_people_price_more));
+                    return;
+                }
                 ItemNumList itemNumList = new ItemNumList(itemListBean.getItemId(), value);
                 updateGoodNum(itemNumList, value);
             });

@@ -108,6 +108,9 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
         findViewById(R.id.iv_close).setOnClickListener(view12 -> {
             AnnulAccountDialog.this.dismiss();
         });
+        countDownTimerButton.setClickBeffor("获取验证码");
+        countDownTimerButton.setClickAfter("s");
+        countDownTimerButton.setTextColor("#2C68FF");
         countDownTimerButton.setOnClickListener(this);
         findViewById(R.id.bt_annul).setOnClickListener(this);
         ed_annul.addTextChangedListener(new TextWatcher() {
@@ -155,7 +158,7 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
         switch (v.getId()) {
             case R.id.count_down_text:
 
-
+//                countDownTimerButton.setStartTimerFlag(false);
                 getSmsCode();
                 break;
             case R.id.bt_annul:
@@ -170,10 +173,8 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
 
     public void countDown() {
         countDownTimerButton.setStartTimerFlag(true);
-        countDownTimerButton.setClickBeffor("获取验证码");
-        countDownTimerButton.setClickAfter("s");
-        countDownTimerButton.setTextColor("#2C68FF");
-        countDownTimerButton.startTimer();
+
+//        countDownTimerButton.startTimer();
     }
 
     @SuppressLint("CheckResult")
