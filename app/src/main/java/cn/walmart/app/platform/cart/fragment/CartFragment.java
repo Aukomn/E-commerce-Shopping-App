@@ -281,7 +281,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.color_f6f7fb)
                 .init();
-        tv_cart_locate.setText(ShareInfo.getInstance().getAddress());
+        tv_cart_locate.setText(ShareInfo.getInstance().getAddress(true));
         if (!AccountHelper.getInstance().isLogin() && !isToLogin) {
             AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
                 //getShopcarInfo();
@@ -1173,7 +1173,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         //这里应该不用加了，onSupportVisible里面有，每次进这个界面就会刷新
         //getShopcarInfo();
         if (tv_cart_locate != null) {
-            tv_cart_locate.setText(ShareInfo.getInstance().getAddress());
+            tv_cart_locate.setText(ShareInfo.getInstance().getAddress(true));
             Log.d("购物车页面", ShareInfo.getInstance().getAddress());
         }
     }

@@ -394,7 +394,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         } else {
             ll_delivery_info.setVisibility(View.GONE);
         }
-        String address = ShareInfo.getInstance().getAddress();
+        String address = ShareInfo.getInstance().getAddress(true);
         if (!TextUtils.isEmpty(address) && !ShareInfo.getInstance().isDefaultLocation()) {
             ll_current_address.setVisibility(View.VISIBLE);
             tv_shipping_address.setText(address);
@@ -621,7 +621,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             int position = helper.getLayoutPosition();
             helper.setText(R.id.tv_location_poi, Html.fromHtml(position == 0
                             ? "<font color='#5C6163'>[当前位置]</font>" + item.poiItem.getTitle() : item.poiItem.getTitle()))
-                    .setText(R.id.tv_location_detail, item.poiItem.getSnippet());
+                    .setText(R.id.tv_location_detail, item.getProvinceName() + item.getCityName() + item.getAdName() + item.poiItem.getSnippet());
         }
     }
 
@@ -677,7 +677,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             if (TextUtils.isEmpty(detailAddress)) return "";
             String[] arrs = detailAddress.split(" ");
             if (arrs.length >= 3) {
-                return arrs[1];
+                return arrs[1] + arrs[2];
             }
             return "";
         }

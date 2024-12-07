@@ -62,7 +62,7 @@ public class AddressSearchItem extends RelativeLayout {
                 poiItemTitle = poiItemTitle.replace(searchKey, "<font color='#0787F3'>" + searchKey + "</font>");
             }
             mNameTextView.setText(Html.fromHtml(poiItemTitle));
-            mAddressTextView.setText(mPoiInfo.poiItem.getSnippet());
+            mAddressTextView.setText(mPoiInfo.getProvinceName() + mPoiInfo.getCityName() + mPoiInfo.getAdName() + mPoiInfo.poiItem.getSnippet());
             mDistanceTextView.setText(mPoiInfo.distance);
 
             mNameTextView.setTextColor(mPoiInfo.support ? ContextCompat.getColor(getContext(), R.color.color_333333) : Color

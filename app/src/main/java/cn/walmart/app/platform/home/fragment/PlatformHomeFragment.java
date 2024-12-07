@@ -1691,7 +1691,7 @@ public class PlatformHomeFragment extends BaseFragment {
                             } else if (day == 1) {
                                 sb.append("明天");
                             } else if (day == 2) {
-                                sb.append("后天天");
+                                sb.append("后天");
                             } else {
                                 String date = DateUtil.getAfterTime(day, "MM月dd日");
                                 sb.append(date);
