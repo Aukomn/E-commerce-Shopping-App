@@ -1,6 +1,4 @@
 package cn.walmart.app.order.aftersales.fragment;
-
-import android.Manifest;
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.util.Log;
@@ -9,50 +7,33 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.CheckBox;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
-
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.alibaba.fastjson.JSON;
-import com.blankj.utilcode.util.GsonUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
-
-import com.shuyu.gsyvideoplayer.utils.FileUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-
 import butterknife.BindView;
 import cn.walmart.app.R;
-import cn.walmart.app.base.FileWriteUtils;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
-import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.order.o2ohome.adapter.ApplySaleListAdapter;
 import cn.walmart.app.order.o2ohome.adapter.ApplySaleListFinshAdapter;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.BigDecimalUtils;
-import cn.walmart.app.utils.FileUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import kotlinx.coroutines.flow.Flow;
-import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
-
-
 //选择退货商品
 public class ApplySaleListsFragment extends BaseFragment {
     @BindView(R.id.rv_order_list)
@@ -61,14 +42,13 @@ public class ApplySaleListsFragment extends BaseFragment {
     ImageView iv_goback;
     @BindView(R.id.go_pay)
     TextView go_pay;
-
     @BindView(R.id.cb_item_choice)
     CheckBox cb_item_choice;
     @BindView(R.id.tv_select_all)
     TextView tv_select_all;
 
     @BindView(R.id.ctl_enter)
-    ConstraintLayout ctl_enter;
+    RelativeLayout ctl_enter;
 
     String orderCode = "";
     ApplySaleListAdapter applySaleListAdapter;
@@ -267,7 +247,6 @@ public class ApplySaleListsFragment extends BaseFragment {
                 .subscribe(result -> {
                     try {
                         String results = result.string();
-
                         MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
                         if (myorderdetailOrderBean.getCode().equals("0")) {
                             storeId=myorderdetailOrderBean.getData().getStoreId();

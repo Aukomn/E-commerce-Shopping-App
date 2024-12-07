@@ -28,6 +28,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.alibaba.fastjson.JSON;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
@@ -43,6 +44,7 @@ import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -60,12 +62,14 @@ import cn.walmart.app.order.aftersales.fragment.AfterSalesDetailFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyAfterSaleFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplyRefundFragment;
 import cn.walmart.app.order.aftersales.fragment.ApplySaleListsFragment;
+import cn.walmart.app.order.aftersales.fragment.ChooseAfterSalesFragment;
 import cn.walmart.app.order.aftersales.fragment.OrderRelationAfterSalesListFragment;
 import cn.walmart.app.order.aftersales.fragment.RefundDetailFragment;
 import cn.walmart.app.order.myorder.OrderAdapter;
 import cn.walmart.app.order.myorder.OrderViewModel;
 import cn.walmart.app.order.myorder.TipsClass;
 import cn.walmart.app.order.myorder.bean.ExtFieldBean;
+import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.myorder.bean.OrderListEntity;
 import cn.walmart.app.order.myorder.bean.OrderReq;
@@ -101,6 +105,8 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -202,7 +208,7 @@ public class OrderListFragment extends BaseFragment {
             params.firstPage();
             getOrderList(false);
         });
-        YJGEmptyView yjgEmptyView= new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER);
+        YJGEmptyView yjgEmptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_ORDER);
         mAdapter.setEmptyView(yjgEmptyView);
         mAdapter.setLoadMoreView(new YJGLoadMoreView());
         mAdapter.setEnableLoadMore(true);
@@ -223,34 +229,90 @@ public class OrderListFragment extends BaseFragment {
                     .setPageType(TabBarEvent.PAGE_HOME)
                     .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                     .setIndex(MainFragment.TAB_INDEX_HOME));
-            ((SupportFragment) getParentFragment()).popTo(MainFragment.class,false);
+            ((SupportFragment) getParentFragment()).popTo(MainFragment.class, false);
 
 
         });
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             // TODO 进入订单详情
-             String orderId = mAdapter.getItem(i).orderCode;
-         ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
+            String orderId = mAdapter.getItem(i).orderCode;
+            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
 
 
         });
         mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
             @Override
             public void goPay(OrderListEntity item, int position) {
-                if(!TextUtils.isEmpty(item.parentOrderCode)&&!item.parentOrderCode.equals("0")){
-                    if(item.orderStatus==1010){
-                        getGoodList(item.parentOrderCode,true);//合并支付
-                    }else {
+
+            }
+
+            @Override
+            public void goMakeInvoice(OrderListEntity item, int position) {
+
+            }
+
+            @Override
+            public void buyAgain(OrderListEntity item, int position) {
+
+            }
+
+            @Override
+            public void onCommon(OrderListEntity item, int position) {
+
+            }
+
+            @Override
+            public void onCancel(OrderListEntity item, int position) {
+
+            }
+
+            @Override
+            public void onRemoveOrder(OrderListEntity item, int position) {
+
+            }
+
+            @Override
+            public void onSHOrder(OrderListEntity item, int position) {
+
+            }
+
+            @Override
+            public void onImageClick(int itempos) {
+
+            }
+
+            @Override
+            public void onLookInvoiceClick(OrderListEntity item) {
+
+            }
+
+            @Override
+            public void onOpenInvoiceClick(OrderListEntity item) {
+
+            }
+
+            @Override
+            public void onMore() {
+
+            }
+        });
+        mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
+            @Override
+            public void goPay(OrderListEntity item, int position) {
+                if (!TextUtils.isEmpty(item.parentOrderCode) && !item.parentOrderCode.equals("0")) {
+                    if (item.orderStatus == 1010) {
+                        getGoodList(item.parentOrderCode, true);//合并支付
+                    } else {
                         showPaymentPopup(item.orderCode, item.paymentAmount, true);
                     }
-                }else {
+                } else {
                     showPaymentPopup(item.orderCode, item.paymentAmount, true);
                 }
             }
 
             @Override
             public void goMakeInvoice(OrderListEntity item, int position) {
-                ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode,"1"));
+                ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode, "1"));
 
             }
 
@@ -264,7 +326,7 @@ public class OrderListFragment extends BaseFragment {
 //                String orderId = item.orderCode;
                 String orderId = mAdapter.getItem(position).orderCode;
 
-                ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, item.storeId+""));
+                ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, item.storeId + ""));
 
             }
 
@@ -320,10 +382,10 @@ public class OrderListFragment extends BaseFragment {
         mOrderListRV.setAdapter(mAdapter);
         viewModel.orderList.observe(getViewLifecycleOwner(), data -> {
             if (params.getCurrentPage() == 1) {
-                if(mRefreshLy!=null){
-                mRefreshLy.finishRefresh();
-                mRefreshLy.finishLoadMore();
-            }
+                if (mRefreshLy != null) {
+                    mRefreshLy.finishRefresh();
+                    mRefreshLy.finishLoadMore();
+                }
                 mAdapter.setNewData(data);
                 return;
             }
@@ -333,12 +395,12 @@ public class OrderListFragment extends BaseFragment {
 
         });
 
-
     }
 
-    private List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS=new ArrayList<>();
+    private List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS = new ArrayList<>();
+
     //再次购买
-    private void getCartAgainPay(String orderCode){
+    private void getCartAgainPay(String orderCode) {
         Map<String, Object> option = new HashMap<>();
         option.put("orderCode", orderCode);
         AddCartReq.AddressReq params = AddCartReq.createAddress();
@@ -356,41 +418,43 @@ public class OrderListFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    Log.d("=====result==","=="+result.data.itemList.size());
+                    Log.d("=====result==", "==" + result.data.itemList.size());
                     hideLoading();
                     if (result != null && result.code.equals("0")) {
-                        if(result.data.itemList!=null&&result.data.itemList.size()>0){
+                        if (result.data.itemList != null && result.data.itemList.size() > 0) {
                             itemListDTOS.clear();
                             itemListDTOS.addAll(result.data.itemList);
                             ShowCarPayDialog(itemListDTOS);
-                        }else {
+                        } else {
                             ShowDialogShopNull();
                         }
-                    }else {
+                    } else {
                         ShowDialogShopNull();
                     }
                 }, throwable -> {
                     hideLoading();
                     ShowDialogShopNull();
-                    Log.e("=====resultgetMessage==","=="+throwable.getMessage());
+                    Log.e("=====resultgetMessage==", "==" + throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
+
     private PopupWindow popupWindowCard;
     private int isxuanzheShop;
+
     //再次购买
-    private void ShowCarPayDialog(List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS){
-        if(popupWindowCard!=null){
-            if(popupWindowCard.isShowing()){
+    private void ShowCarPayDialog(List<ReturnAgainCartDataBean.DataDTO.ItemListDTO> itemListDTOS) {
+        if (popupWindowCard != null) {
+            if (popupWindowCard.isShowing()) {
                 return;
             }
         }
-        isxuanzheShop=0;
+        isxuanzheShop = 0;
         View inflateCard = View.inflate(getActivity(), R.layout.show_activity_carlayout, null);
         popupWindowCard = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
 //        if(itemListDTOS.size()>=4){
-            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 520, getResources().getDisplayMetrics());
-            popupWindowCard.setHeight(heightInPx);
+        int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 520, getResources().getDisplayMetrics());
+        popupWindowCard.setHeight(heightInPx);
 //        }
         popupWindowCard.setFocusable(true);
         popupWindowCard.setOutsideTouchable(true);

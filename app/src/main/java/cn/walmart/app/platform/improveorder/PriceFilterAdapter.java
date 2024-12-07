@@ -12,7 +12,7 @@ import cn.walmart.app.R;
 
 public class PriceFilterAdapter extends BaseQuickAdapter<PriceFilterAdapter.PriceRangeChoice, BaseViewHolder> {
     public PriceFilterAdapter() {
-        super(R.layout.item_three_category);
+        super(R.layout.item_filter_deliver_item);
     }
 
     @Override

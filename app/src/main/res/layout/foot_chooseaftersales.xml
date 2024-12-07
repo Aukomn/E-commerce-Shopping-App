@@ -208,8 +208,7 @@
                     android:layout_width="300dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-
-                    android:text="没收到或与门店协商同意不退货只退款"
+                    android:text="配送员上门取货，取货地址为订单收货地址"
                     android:textColor="@color/color_111314"
                     android:textSize="12sp"
                     app:layout_constraintLeft_toLeftOf="@+id/tv_refund_return"

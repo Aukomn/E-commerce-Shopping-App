@@ -134,6 +134,10 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             }
         }
         SeaEditText etRemark = helper.getView(R.id.et_remark);
+        String note = item.getNote();
+        if(!StringUtil.isEmpty(note)){
+            etRemark.setText(note);
+        }
         etRemark.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {

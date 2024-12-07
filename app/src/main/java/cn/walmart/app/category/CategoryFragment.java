@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -127,67 +128,67 @@ public class CategoryFragment extends BaseFragment {
         setProductList();
 
         // 急速達
-        binding.btnVeryFastAccess.setOnClickListener(v -> {
-
+        binding.filterDeliverType.setOnClickListener(v -> {
             binding.filterView.clear();
-
-            //极速达
-            if (params.getDeliveryCode() != 1) {
-                params.setDeliveryCode(1);
+            binding.sortSaleNumNameCheckBox.setChecked(false);
+            binding.filterPriceNameCheckBox.setChecked(false);
+            // TODO int defaultDeliverCode = viewModel.defaultDelivery.getValue().deliveryCode;
+            int defaultDeliverCode = 1;
+            if (params.getDeliveryCode() != defaultDeliverCode) {
+                params.setDeliveryCode(defaultDeliverCode);
+                refreshDeliverImageText(defaultDeliverCode, true);
             } else {
                 params.setDeliveryCode(0);
+                refreshDeliverImageText(defaultDeliverCode, false);
             }
             params.firstPage();
             getProducts();
-
         });
 
-        //銷量
-        binding.btnSalesVolume.setOnClickListener(v -> {
-
-            binding.filterView.clear();
-            //销量
-            if (params.getField() == null) {
-                params.setSortBy(SortType.ASC);
-                params.setField(FieldType.SALE_NUM);
-            } else if (params.getField().equals(FieldType.SALE_NUM)) {
-                params.setField(FieldType.PRICE);
-                params.setSortBy(SortType.DEFAULT);
-            } else {
-                params.setSortBy(SortType.ASC);
-                params.setField(FieldType.SALE_NUM);
-            }
-            params.firstPage();
-            getProducts();
-
-
-        });
-
-        binding.btnPrice.setOnClickListener(v -> {
-            binding.cbPrice.setChecked(true);
-            Integer sortBy = params.getSortBy() != null ? params.getSortBy() : SortType.DEFAULT;
-            if (params.getField() == null || params.getField().equals(FieldType.SALE_NUM)) {
-                sortBy = SortType.DEFAULT;
-            }
-            binding.filterView.showPriceView(sortBy, params.getPriceRange(), (closeClick, fieldType, sortType, priceRange) -> {
+        // 排序
+        binding.sortSaleNum.setOnClickListener(v -> {
+            binding.sortSaleNumNameCheckBox.setChecked(true);
+            binding.filterPriceNameCheckBox.setChecked(false);
+            String text = binding.sortSaleNumName.getText().toString();
+            binding.filterView.showImproveSortView(text, (closeClick, name, fieldType, sortType) -> {
+                binding.sortSaleNumNameCheckBox.setChecked(false);
                 if (closeClick) {
                     return;
                 }
-                params.firstPage();
-                params.setField(FieldType.PRICE);
+                binding.sortSaleNumName.setText(name);
+                if (fieldType.equals(FieldType.SALE_NUM)) {
+                    binding.sortSaleNumName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                } else {
+                    binding.sortSaleNumName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                }
+
+                params.setField(fieldType);
                 params.setSortBy(sortType);
-                params.setPriceRange(priceRange);
+                params.firstPage();
                 getProducts();
             });
         });
 
-        binding.btnFilter.setOnClickListener(v -> {
-            if (filterList.isEmpty()) {
-                return;
-            }
-            binding.filterView.showDeliverView(filterList, (name, deliverCode) -> {
+        // 价格区间
+        binding.filterPrice.setOnClickListener(v -> {
+            binding.sortSaleNumNameCheckBox.setChecked(false);
+            binding.filterPriceNameCheckBox.setChecked(true);
+            binding.filterView.showImprovePriceView(params.getPriceRange(), (closeClick, name, priceRange) -> {
+                binding.filterPriceNameCheckBox.setChecked(false);
+                if (closeClick) {
+                    return;
+                }
+                params.setPriceRange(priceRange);
+                if (name.equals("全部")) {
+                    name = "价格区间";
+                    binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                } else {
+                    binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                }
+                binding.filterPriceName.setText(name);
+
                 params.firstPage();
-                params.setDeliveryCode(deliverCode);
+                params.setPriceRange(priceRange);
                 getProducts();
             });
         });
@@ -201,6 +202,31 @@ public class CategoryFragment extends BaseFragment {
 
         binding.btnReload.setOnClickListener(v -> refresh(binding.refreshLayout));
 
+    }
+    private void refreshDeliverImageText(int defaultDeliverCode, boolean selected) {
+        switch (defaultDeliverCode) {
+            case 1:
+                if (selected) {
+                    binding.filterDeliverTypeName.setImageResource(R.drawable.text_jisuda_selected);
+                } else {
+                    binding.filterDeliverTypeName.setImageResource(R.drawable.text_jisuda_unselected);
+                }
+                break;
+            case 2:
+                if (selected) {
+                    binding.filterDeliverTypeName.setImageResource(R.drawable.text_zhunshida_selected);
+                } else {
+                    binding.filterDeliverTypeName.setImageResource(R.drawable.text_zhunshida_unselected);
+                }
+                break;
+            case 3:
+                if (selected) {
+                    binding.filterDeliverTypeName.setImageResource(R.drawable.text_quanchengpei_selected);
+                } else {
+                    binding.filterDeliverTypeName.setImageResource(R.drawable.text_quanchengpei_unselected);
+                }
+                break;
+        }
     }
 
     private void setPrimary() {

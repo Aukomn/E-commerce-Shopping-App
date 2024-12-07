@@ -41,9 +41,7 @@ public class FilterView extends LinearLayout {
         removeAllViews();
     }
 
-    /**
-     * 只在分类页面有
-     */
+    @Deprecated
     public void showPriceView(int priceSortBy, String priceRange, FilterSortAndPriceCallback callback) {
         clear();
         if (currentTab.equals("showPriceView")) {

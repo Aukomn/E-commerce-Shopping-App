@@ -3,6 +3,8 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:background="@drawable/shape_reviews_tag_bg"
+    android:clickable="true"
+    android:focusable="true"
     android:paddingStart="12dp"
     android:paddingTop="4dp"
     android:paddingEnd="12dp"
