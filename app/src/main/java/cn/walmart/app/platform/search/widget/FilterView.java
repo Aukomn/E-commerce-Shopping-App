@@ -36,10 +36,6 @@ public class FilterView extends LinearLayout {
     public static final String SORT_PRICE_FROM_HIGH_TO_LOW = "价格从高到低";
     public static final String SORT_PRICE_FROM_LOW_TO_HIGH = "价格从低到高";
 
-    public static final String SORT_DEFAULT_SHORT = "综合";
-    public static final String SORT_SALE_NUM_FROM_HIGH_TO_LOW_SHORT = "销量";
-    public static final String SORT_PRICE_SHORT = "价格";
-
     public String currentTab = "clear";
 
     public FilterView(Context context, @Nullable AttributeSet attrs) {
@@ -371,16 +367,6 @@ public class FilterView extends LinearLayout {
         if (!hasDefault) {
             view.findViewById(R.id.btn_default).setVisibility(GONE);
         }
-        switch (currentLabel) {
-            case SORT_DEFAULT:
-                break;
-            case SORT_SALE_NUM_FROM_HIGH_TO_LOW:
-                break;
-            case SORT_PRICE_FROM_HIGH_TO_LOW:
-                break;
-            case SORT_PRICE_FROM_LOW_TO_HIGH:
-                break;
-        }
         if (currentLabel == null || currentLabel.equals(textDefault)) {
             if (hasDefault) {
                 ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(true);
@@ -444,35 +430,6 @@ public class FilterView extends LinearLayout {
             }
         });
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
-    }
-
-    public String transShort(String labelText) {
-        switch (labelText) {
-            case SORT_DEFAULT:
-                return SORT_DEFAULT_SHORT;
-            case SORT_SALE_NUM_FROM_HIGH_TO_LOW:
-                return SORT_SALE_NUM_FROM_HIGH_TO_LOW_SHORT;
-            case SORT_PRICE_FROM_HIGH_TO_LOW:
-            case SORT_PRICE_FROM_LOW_TO_HIGH:
-                return SORT_PRICE_SHORT;
-            default:
-                return SORT_DEFAULT;
-        }
-    }
-
-    public String transLong(String labelText) {
-        switch (labelText) {
-            case SORT_DEFAULT_SHORT:
-                return SORT_DEFAULT;
-            case SORT_SALE_NUM_FROM_HIGH_TO_LOW_SHORT:
-                return SORT_SALE_NUM_FROM_HIGH_TO_LOW;
-            case SORT_PRICE_FROM_HIGH_TO_LOW_SHORT:
-                return SORT_PRICE_FROM_HIGH_TO_LOW;
-            case SORT_PRICE_FROM_LOW_TO_HIGH_SHORT:
-                return SORT_PRICE_FROM_LOW_TO_HIGH;
-            default:
-                return SORT_DEFAULT;
-        }
     }
 
     @Deprecated
