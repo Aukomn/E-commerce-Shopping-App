@@ -24,6 +24,7 @@ public class RefBean {
     private double price;
     private long mmpId;
     private int stockNum;
+    private String id;
     private String storeName;
     private int volume4sale;
     private long categoryId;
@@ -57,6 +58,14 @@ public class RefBean {
     }
     public String getChannel() {
         return channel;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     public void setType(int type) {

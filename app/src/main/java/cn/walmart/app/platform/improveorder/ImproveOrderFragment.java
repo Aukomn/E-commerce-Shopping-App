@@ -46,8 +46,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
 
     private static final String EXTRA_TYPE = "EXTRA_TYPE";//11运费推荐，8满减+优惠
     private static final String EXTRA_STORE_ID = "EXTRA_STORE_ID";
-    private static final String EXTRA_TAG_NAME = "EXTRA_TAG_NAME";
-    private static final String EXTRA_TAG_DESC = "EXTRA_TAG_DESC";
     private static final String EXTRA_STORE_LIST = "EXTRA_STORE_LIST";//11必传
     private static final String EXTRA_THIRD_FRONT_CATE_IDS = "EXTRA_THIRD_FRONT_CATE_IDS";//11必传
     private static final String EXTRA_PROMOTION_ID = "EXTRA_PROMOTION_ID";//8必传
@@ -60,19 +58,15 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         Bundle bundle = new Bundle();
 
         // 运费凑单
-//        bundle.putString(EXTRA_TYPE, "11");
-//        bundle.putString(EXTRA_STORE_ID, "2410160000000308");
-//        bundle.putString(EXTRA_STORE_LIST, "");
-//        bundle.putString(EXTRA_TAG_NAME, "运费凑单");
-//        bundle.putString(EXTRA_TAG_DESC, "满多少元免运费好呢？");
-//        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
+        bundle.putString(EXTRA_TYPE, "11");
+        bundle.putString(EXTRA_STORE_ID, "");
+        bundle.putString(EXTRA_STORE_LIST, "");
+        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
 
         // 活动凑单
-        bundle.putString(EXTRA_TYPE, "8");
-        bundle.putString(EXTRA_PROMOTION_ID, "901020017840003");
-        bundle.putString(EXTRA_PROMOTION_TYPE, "1000");
-        bundle.putString(EXTRA_TAG_NAME, "测试标签");
-        bundle.putString(EXTRA_TAG_DESC, "测试描述满199送 iPhone16 Pro Max 1T");
+//        bundle.putString(EXTRA_TYPE, "8");
+//        bundle.putString(EXTRA_PROMOTION_ID, "901020017840003");
+//        bundle.putString(EXTRA_PROMOTION_TYPE, "1000");
 
         fragment.setArguments(bundle);
         return fragment;
@@ -98,8 +92,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "11");
         bundle.putString(EXTRA_STORE_ID, storeId);
-        bundle.putString(EXTRA_TAG_NAME, deliverName);
-        bundle.putString(EXTRA_TAG_DESC, deliverDesc);
         bundle.putString(EXTRA_STORE_LIST, "");
         bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, thirdCateId.toString());
         fragment.setArguments(bundle);
@@ -112,8 +104,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         bundle.putString(EXTRA_TYPE, "8");
         bundle.putString(EXTRA_PROMOTION_ID, promotionId);
         bundle.putString(EXTRA_PROMOTION_TYPE, promotionType);
-        bundle.putString(EXTRA_TAG_NAME, tagName);
-        bundle.putString(EXTRA_TAG_DESC, tagDesc);
         fragment.setArguments(bundle);
         return fragment;
     }
@@ -286,25 +276,40 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             params.detail = req;
             detailsViewModel.addCart(ImproveOrderFragment.this, params);
         });
-        refreshPageData();
         resetAndGetImproveData();
         searchViewModel.getFilter(this);
         detailsViewModel.getCartCount(this);
+
+        improveViewModel.improveEntity.observe(getViewLifecycleOwner(), improveEntity -> {
+            refreshPageData(improveEntity);
+        });
+        if (improveType.equals("8")) {
+            improveViewModel.getImproveEntityPromotion(this, promotionId, promotionType, false);
+        } else if (improveType.equals("11")) {
+            improveViewModel.getImproveEntityDeliverFee(this, storeId, false);
+        }
     }
 
     private String tagDialogTitle;
     private String tagDialogBold;
     private String tagDialogContent;
 
-    private void refreshPageData() {
-        String tagName = getArguments().getString(EXTRA_TAG_NAME);
-        String tagDesc = getArguments().getString(EXTRA_TAG_DESC);
-        improve_type.setText(tagName);
-        improve_desc.setText(tagDesc);
+    private void refreshPageData(ImproveEntity data) {
+        if (data.tag == null || data.tag.isEmpty()) {
+            improve_type.setVisibility(View.GONE);
+        } else {
+            improve_type.setVisibility(View.VISIBLE);
+            improve_type.setText(data.tag);
+        }
+        if (data.tagDesc == null || data.tagDesc.isEmpty()) {
+            improve_desc.setText("");
+        } else {
+            improve_desc.setText(data.tagDesc);
+        }
         switch (improveType) {
             case "11":
                 tagDialogTitle = "运费优惠说明";
-                tagDialogBold = "运费，" + tagDesc;
+                tagDialogBold = "运费" + data.deliverAmount + "元，" + improve_desc.getText().toString();
                 tagDialogContent = "实际运费优惠，以订单结算页结果为准。";
                 break;
             case "8":
@@ -319,33 +324,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     tagDialogContent = "按参加促销的所有商品计算优惠。";
                 }
                 break;
-        }
-        improveViewModel.improveEntity.observe(getViewLifecycleOwner(), data -> {
-            if (tagName == null || tagName.isEmpty()) {
-                if (data.tag == null || data.tag.isEmpty()) {
-                    improve_type.setVisibility(View.GONE);
-                } else {
-                    improve_type.setVisibility(View.VISIBLE);
-                    improve_type.setText(data.tag);
-                }
-            }
-            if (tagDesc == null || tagDesc.isEmpty()) {
-                if (data.tag == null) {
-                    improve_desc.setText("");
-                } else {
-                    improve_desc.setText(data.tagDesc);
-                }
-            }
-            if (improveType.equals("11")) {
-                tagDialogBold = "运费" + data.deliverAmount + "元，" + improve_desc.getText().toString();
-            }
-        });
-        if (improveType.equals("8")) {
-            if (tagName == null || tagName.isEmpty()) {
-                improveViewModel.getImproveEntityPromotion(this, promotionId, promotionType, false);
-            }
-        } else if (improveType.equals("11")) {
-            improveViewModel.getImproveEntityDeliverFee(this, storeId, false);
         }
     }
 
