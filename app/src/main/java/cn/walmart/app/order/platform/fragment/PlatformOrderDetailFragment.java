@@ -209,6 +209,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     LinearLayout ll_gouwukaView;
     @BindView(R.id.tv_gouwuka)
     TextView tv_gouwuka;
+    @BindView(R.id.ly_cuxiao)
+    LinearLayout ly_cuxiao;
     @BindView(R.id.tv_cuxiao)
     TextView tv_cuxiao;
     @BindView(R.id.tv_add_comment)
@@ -2223,6 +2225,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         tv_apple_peisong.setText(span1);//配送费
         //ll_gouwukaView.setVisibility(View.VISIBLE);
         //tv_gouwuka.setText("");//购物卡
+        Log.d("=====配送费=","==="+result.getOrderShareAmount().getAmountShareDeliveryFee());
+
         Log.d("=====包装费=","==="+result.getOrderShareAmount().getAmountSharePackaging());
         if (!TextUtils.isEmpty(result.getOrderShareAmount().getAmountSharePackaging())) {
             SpannableString span3 = StringUtil.changTVsize("￥" + result.getOrderShareAmount().getAmountSharePackaging(), 0.83f);//包装费不显示负号
@@ -2239,8 +2243,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             helper.setGone(R.id.ly_shop_coupons, false);
         }
 
-        SpannableString span4 = StringUtil.changTVsize("-￥" + result.getOrderPromotionDiscount(), 0.83f);
+        SpannableString span4 = StringUtil.changTVsize("-￥" + result.getOrderShareAmount().getAmountSharePromotion(), 0.83f);
         tv_cuxiao.setText(span4);
+
         SpannableString span6;
         SpannableString span2 = StringUtil.changTVsize("￥" + result.getProductAmount(), 0.83f);
         helper.setText(R.id.tv_zonge, span2);
@@ -2290,7 +2295,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             ll_pay_type.setVisibility(View.VISIBLE);
         }
 
-        helper.setGone(R.id.ly_cuxiao, result.getOrderPromotionDiscount() != 0);
 //        shopPhone.addAll(result.getTelPhones());
         shopKfId = result.getCsTekGroupId();
 

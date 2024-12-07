@@ -1786,7 +1786,7 @@ public class OrderListBean {
         private int pmUsedMoney;
         private int pmPaidByAccount;
         private int pmGiftCardAmount;
-        private int amountShareDeliveryFee;
+        private double amountShareDeliveryFee;
         private String amountSharePackaging;
         private String extField1;
         private String extField2;
@@ -1885,11 +1885,11 @@ public class OrderListBean {
             this.pmGiftCardAmount = pmGiftCardAmount;
         }
 
-        public int getAmountShareDeliveryFee() {
+        public double getAmountShareDeliveryFee() {
             return amountShareDeliveryFee;
         }
 
-        public void setAmountShareDeliveryFee(int amountShareDeliveryFee) {
+        public void setAmountShareDeliveryFee(double amountShareDeliveryFee) {
             this.amountShareDeliveryFee = amountShareDeliveryFee;
         }
 
