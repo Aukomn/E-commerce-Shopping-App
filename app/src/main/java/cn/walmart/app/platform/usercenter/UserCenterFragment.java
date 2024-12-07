@@ -2247,7 +2247,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         //开卡状态 0.未开过卡 1.未过期  2.即将过期（7天内） 3.已过期30天内  4.已过期30天以上
         if (!isLogin) {
             mTvMoneyCard.setTextColor(getResources().getColor(R.color.white));
-            mTvMoneyCard.setText("注册即送超值省钱卡 每月可用12张券");
+            mTvMoneyCard.setText("注册即送超值省钱卡 每月可用" + cardBean.getCouponTotalNum() + "张券");
             mTvMoneyCard.setBackground(null);
         } else {
             int cardStatus = cardBean.getCardStatus();
