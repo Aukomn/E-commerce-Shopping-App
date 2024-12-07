@@ -185,10 +185,12 @@
                         android:layout_toRightOf="@+id/goods_img"
                         android:background="@drawable/shape_new_people_price"
                         android:gravity="bottom"
-
+                        android:visibility="gone"
+android:paddingLeft="@dimen/dp_1"
+                        android:paddingRight="@dimen/dp_1"
                         android:text=""
                         android:textColor="@color/white"
-                        android:textSize="10sp" />
+                        android:textSize="12sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
