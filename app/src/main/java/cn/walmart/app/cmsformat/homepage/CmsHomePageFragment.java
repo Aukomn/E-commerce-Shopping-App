@@ -1318,13 +1318,14 @@ public class CmsHomePageFragment extends HomeShopBaseFragment implements Locatio
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
+                Log.d(CmsHomePageFragment.class.getName(),"状态:"+newState);
             }
 
             @RequiresApi(api = Build.VERSION_CODES.O)
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                 super.onScrolled(recyclerView, dx, dy);
-
+                Log.d(CmsHomePageFragment.class.getName(),"状态:"+dx+":"+dy);
                 totalDy = Math.max(0, totalDy + dy);
 
                 // TabBar 回到顶部

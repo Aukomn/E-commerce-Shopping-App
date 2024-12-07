@@ -79,6 +79,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.cmsformat.homepage.CmsHomePageFragment;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
@@ -1337,6 +1338,7 @@ public class PlatformHomeFragment extends BaseFragment {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
                 super.onScrollStateChanged(recyclerView, newState);
+                Log.d(PlatformHomeFragment.class.getName(),"状态:"+newState);
                 if (mShouldScroll && RecyclerView.SCROLL_STATE_IDLE == newState) {
                     LogUtil.d("PlatformHome", "onScrollStateChanged  SCROLL_STATE_IDLE and ShouldScroll");
                     mShouldScroll = false;
@@ -1348,6 +1350,7 @@ public class PlatformHomeFragment extends BaseFragment {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                 super.onScrolled(recyclerView, dx, dy);
+       /*         Log.d(PlatformHomeFragment.class.getName(),"状态:"+dx+":"+dy);
                 if (dy == 0) {
                     totalDy = 0;
                 } else {
@@ -1381,7 +1384,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     }
                 } else {
                     if (layoutCategoryFilter != null) layoutCategoryFilter.setVisibility(View.GONE);
-                }
+                }*/
 
             }
         };
