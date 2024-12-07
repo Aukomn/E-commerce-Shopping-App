@@ -349,6 +349,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     TextView iv_split_order_tips;
     @BindView(R.id.tv_wechat_icon)
     TextView tv_wechat_icon;
+    @BindView(R.id.tv_address_type)
+    TextView tv_address_type;
     @BindView(R.id.iv_pay_type_icon)
     ImageView iv_pay_type_icon;
     private List<String> cartIds;
@@ -1681,8 +1683,21 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             tvMobile.setText(receiver.getMobile());
             tvConsignee.setText(receiver.getUserName());
             String detailAddress = receiver.getDetailAddress();
-            tv_distribute_num.setText(receiver.getCityName());
-            tvDistributeAddress.setText(detailAddress);
+            if (!TextUtils.isEmpty(receiver.getAddressLabel())) {
+                tv_address_type.setVisibility(View.VISIBLE);
+                tv_address_type.setText(receiver.getAddressLabel());
+            } else {
+                tv_address_type.setVisibility(View.GONE);
+            }
+            tv_distribute_num.setText(receiver.getProvinceName() + receiver.getCityName() + receiver.getRegionName());
+            String detail = detailAddress;
+            if (detailAddress != null) {
+                String[] arrs = detailAddress.split(" ");
+                if (arrs != null && arrs.length >= 3) {
+                    detail = arrs[1] + arrs[2];
+                }
+            }
+            tvDistributeAddress.setText(detail);
         } else {
             tvAdd.setVisibility(View.VISIBLE);
             rlDistributeAddressInfo.setVisibility(View.GONE);
