@@ -142,6 +142,15 @@ public class MoneySaveCardBean implements Serializable {
         public String receiveStartTime;
         public String receiveEndTime;
         public String realExpirationTime;//有效期
+        public String tag;
+
+        public String getTag() {
+            return tag;
+        }
+
+        public void setTag(String tag) {
+            this.tag = tag;
+        }
 
         public float getReceiveValue() {
             return receiveValue;
