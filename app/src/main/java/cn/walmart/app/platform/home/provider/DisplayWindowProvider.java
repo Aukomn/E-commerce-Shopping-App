@@ -584,18 +584,4 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         // 应用动画到View
         view.startAnimation(animationSet);
     }
-
-    /**
-     * 获取 圆角背景图
-     */
-    private Drawable setRadiusBackground(String color, float topL, float bottomL, float topR, float bottomR) {
-        GradientDrawable shapeDrawable = new GradientDrawable();
-        // 设置形状为矩形
-        shapeDrawable.setShape(GradientDrawable.RECTANGLE);
-        // 设置背景颜色
-        shapeDrawable.setColor(Color.parseColor(color));
-        // 创建一个圆角数组，分别表示左上、右上、右下和左下的圆角半径
-        shapeDrawable.setCornerRadii(new float[]{topL, topR, bottomL, bottomR});
-        return shapeDrawable;
-    }
 }

@@ -16,10 +16,13 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
+import androidx.core.content.ContextCompat;
+import androidx.core.widget.TextViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.amap.api.maps2d.model.LatLng;
+import com.blankj.utilcode.util.CollectionUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
@@ -182,7 +185,11 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             }else {
                 tv_goods_count.setVisibility(View.GONE);
             }
-
+            TextView tv_send_type_new = holder.getView(R.id.tv_send_type_new);
+            if(0 != item.getDeliveryType()){
+                    /*setDeliveryLabel(ivSendType,item.deliveryTags.get(0));*/
+                    setDeliveryLabel(tv_send_type_new,item.getDeliveryType());
+            }
             double realPrice = 0;
             if(null != item.getPrice()){
                 if(!"".equals(item.getPrice())){
@@ -614,6 +621,45 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         LogUtils.d(TAG,"首页商品列表: onCartNumberEvent2");
         if(mCatList != null  && !mCatList.isEmpty()){
             getGoodsCount(mCatList);
+        }
+    }
+    private void setDeliveryLabel(TextView textView, int deliveryTags) {
+        if (0 == deliveryTags) {
+            textView.setVisibility(View.GONE);
+            return;
+        }
+        // 1:极速达
+        //2:准时达
+        //3:全城配
+        //4:全球购
+        textView.setVisibility(View.VISIBLE);
+
+        switch (deliveryTags) {
+            case 1:
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagFastDelivery);
+                textView.setText(R.string.fast_delivery);
+                textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f0071dc_r3));
+                break;
+            case 2:
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagHalfDayDelivery);
+                textView.setText(R.string.half_day_delivery);
+                textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f54b92a_r3));
+                break;
+            case 3:
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagCityWideDelivery);
+                textView.setText(R.string.city_wide_delivery);
+                textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f8e360d_r3));
+                break;
+            case 4:
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagWalCertificated);
+                textView.setText(R.string.wal_certificated);
+                textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7ff16e0d_r3));
+                break;
+            default:
+                TextViewCompat.setTextAppearance(textView, R.style.ProductItemSalesTagGlobalPurchasing);
+                textView.setText(R.string.global_purchasing);
+                textView.setBackground(ContextCompat.getDrawable(mContext, R.drawable.bg_line_7f6a00b4_r3));
+                break;
         }
     }
 }

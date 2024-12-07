@@ -145,6 +145,10 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                         b.setName(bean.getName());
                         b.setIcon(bean.getImg());
                         b.setLink(bean.getLink());
+                        b.setShowMark(bean.isShowMark());
+                        b.setMarkTitle(bean.getMarkTitle());
+                        b.setMarkColor(bean.getMarkColor());
+                        b.setMarkImg(bean.getMarkImg());
                         if (!TextUtils.isEmpty(fontColor)){
                             b.setFontColor(fontColor);
                         }
