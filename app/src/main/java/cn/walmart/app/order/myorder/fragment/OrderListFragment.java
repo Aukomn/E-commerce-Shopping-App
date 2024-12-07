@@ -273,7 +273,7 @@ public class OrderListFragment extends BaseFragment {
 //                cancelOrder(item.orderCode, true);
                 if(!TextUtils.isEmpty(item.parentOrderCode)&&!item.parentOrderCode.equals("0")){
                     if(item.orderStatus==1010){
-                        getGoodList(item.parentOrderCode,true);//合并支付
+                        getGoodList(item.parentOrderCode,false);//合并支付
                     }else {
                         getCancelReason(item.orderCode);
                     }
@@ -981,10 +981,10 @@ public class OrderListFragment extends BaseFragment {
                 TextView tv_count=holder.getTextView(R.id.tv_count);
                 TextView tv_price=holder.getTextView(R.id.tv_price);
                 int num=0;
-                double shifu=0;
+//                double shifu=0;
                 for (int i=0;i<orders.get(position).getItems().size();i++){
                     num=num+orders.get(position).getItems().get(i).getProductItemNum();
-                    shifu=shifu+orders.get(position).getItems().get(i).getProductItemAmount();
+//                    shifu=shifu+orders.get(position).getItems().get(i).getProductItemAmount();
                 }
                 if(position==0){
                     iv_delivery_type.setVisibility(View.VISIBLE);
@@ -993,7 +993,7 @@ public class OrderListFragment extends BaseFragment {
                 }
 //                iv_delivery_type.setVisibility(View.VISIBLE);
                 tv_count.setText("共"+num+"件");
-                SpannableString span6 = StringUtil.changTVsize("￥" + shifu, 0.7f);
+                SpannableString span6 = StringUtil.changTVsize("￥" + orders.get(position).getPaymentAmount(), 0.7f);
                 tv_price.setText(span6);
 
                 rv_pictureView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));

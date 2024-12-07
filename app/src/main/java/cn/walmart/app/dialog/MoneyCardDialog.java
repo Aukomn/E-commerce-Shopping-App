@@ -36,6 +36,7 @@ public class MoneyCardDialog extends BaseDialog {
     ImageView ivAvatar;
     TextView tvUserName;
     TextView tvCardNum;
+    TextView tvSlogan;
     RecyclerView ticketRecycler;
 
     private UserMoneyCardListAdapter couponListAdapter;
@@ -54,6 +55,7 @@ public class MoneyCardDialog extends BaseDialog {
         tvCardNum = findViewById(R.id.tvCardNum);
         tvUserName = findViewById(R.id.tvUserName);
         ivAvatar = findViewById(R.id.ivAvatar);
+        tvSlogan = findViewById(R.id.money_saving_card_login);
         UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
         String avatar = userInfoBean.getHeadPicUrl();
         //String userName = userInfoBean.getNickname();
@@ -81,22 +83,10 @@ public class MoneyCardDialog extends BaseDialog {
      */
     private void bindBuyCouponAction(List<MoneyCardItemBean> data) {
         if (data == null){
-            data = new ArrayList<>();
-            MoneyCardItemBean data1 = new MoneyCardItemBean();
-            data1.setFaceValue("5");
-            data1.setUseLimit(69);
-            MoneyCardItemBean data2 = new MoneyCardItemBean();
-            data2.setFaceValue("7");
-            data2.setUseLimit(89);
-            MoneyCardItemBean data3 = new MoneyCardItemBean();
-            data3.setFaceValue("12");
-            data3.setUseLimit(119);
-            data.add(data1);
-            data.add(data2);
-            data.add(data3);
+            return;
         }
         if (couponListAdapter == null){
-            couponListAdapter = new UserMoneyCardListAdapter((ArrayList<MoneyCardItemBean>) data);
+            couponListAdapter = new UserMoneyCardListAdapter(data);
             ticketRecycler.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
             ticketRecycler.setAdapter(couponListAdapter);
         }
@@ -107,6 +97,7 @@ public class MoneyCardDialog extends BaseDialog {
 
     public MoneyCardDialog setData(MoneySaveCardBean cardBean){
         tvCardNum.setText(""+cardBean.getTotalMoney());
+        tvSlogan.setText("注册即送超值省钱卡 每月可用" + cardBean.getCouponTotalNum() + "张券");
         bindBuyCouponAction(cardBean.currentDetail.getInterests());
         return this;
     }

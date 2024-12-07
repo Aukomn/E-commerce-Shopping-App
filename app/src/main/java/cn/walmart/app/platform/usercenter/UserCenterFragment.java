@@ -1,6 +1,7 @@
 package cn.walmart.app.platform.usercenter;
 
 import static cn.walmart.app.qrcode.fragment.QRCodeScanFragment.TYPE_UNKNOWN;
+import static cn.walmart.app.utils.StringUtil.floatToString;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -100,8 +101,10 @@ import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.dialog.CornerRound;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.PictureEntityEvent;
+import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.group.fragment.PartnerHomePageFragment;
 import cn.walmart.app.group.fragment.PartnerHomePageNewFragment;
+import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.MemberCashCouponBean;
 import cn.walmart.app.login.bean.MemberInfoBean;
@@ -2281,11 +2284,11 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     clCardNum.setVisibility(View.VISIBLE);
                     if (isSave == 1){
                         tvCardNumTitle.setText("本月已省");
-                        tvCardNum.setText(""+cardBean.getOrderMoney());
+                        tvCardNum.setText(floatToString(cardBean.getOrderMoney()));
                         tvCardNumUnit.setText("元");
                     }else {
                         tvCardNumTitle.setText("当前可用");
-                        tvCardNum.setText(""+cardBean.getCanUsedCouponNum());
+                        tvCardNum.setText(floatToString(cardBean.getCanUsedCouponNum()));
                         tvCardNumUnit.setText("张");
                     }
                     break;
@@ -2330,19 +2333,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
      */
     private void bindBuyCouponAction(List<MoneyCardItemBean> data) {
         if (data == null){
-            data = new ArrayList<>();
-            MoneyCardItemBean data1 = new MoneyCardItemBean();
-            data1.setFaceValue("5");
-            data1.setUseLimit(69);
-            MoneyCardItemBean data2 = new MoneyCardItemBean();
-            data2.setFaceValue("7");
-            data2.setUseLimit(89);
-            MoneyCardItemBean data3 = new MoneyCardItemBean();
-            data3.setFaceValue("12");
-            data3.setUseLimit(119);
-            data.add(data1);
-            data.add(data2);
-            data.add(data3);
+            return;
         }
         if (couponListAdapter == null){
             couponListAdapter = new UserMoneyCardListAdapter((ArrayList<MoneyCardItemBean>) data);
@@ -2462,6 +2453,13 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 textView.setText(R.string.global_purchasing);
                 textView.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.bg_line_7f6a00b4_r3));
                 break;
+        }
+    }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onLogoutSuccess(UserEvent userEvent) {
+        if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {//登出
+            //退出登录,清除当前配送地址,
+            mTvMoneyCard.setText("注册即送超值省钱卡 每月可用12张券");
         }
     }
 }

@@ -155,6 +155,7 @@ public class OrderListBean {
         private int refundingNum;
         //已售后数量
         private int refundedNum;
+        private String returnPolicy;
 
         private int minPurchaserTurn;//起订量开关：0-关，1-开
         private int multiple;//是否倍量：0-否，1-是
@@ -178,6 +179,14 @@ public class OrderListBean {
 
         public void setEvaluateTagNamesDTOList(List<ShopBiaoQianDataBean.evaluateTagNamesDTO> evaluateTagNamesDTOList) {
             this.evaluateTagNamesDTOList = evaluateTagNamesDTOList;
+        }
+
+        public String getReturnPolicy() {
+            return returnPolicy;
+        }
+
+        public void setReturnPolicy(String returnPolicy) {
+            this.returnPolicy = returnPolicy;
         }
 
         public List<LocalMedia> getSelectList() {
@@ -1777,7 +1786,7 @@ public class OrderListBean {
         private int pmUsedMoney;
         private int pmPaidByAccount;
         private int pmGiftCardAmount;
-        private int amountShareDeliveryFee;
+        private double amountShareDeliveryFee;
         private String amountSharePackaging;
         private String extField1;
         private String extField2;
@@ -1876,11 +1885,11 @@ public class OrderListBean {
             this.pmGiftCardAmount = pmGiftCardAmount;
         }
 
-        public int getAmountShareDeliveryFee() {
+        public double getAmountShareDeliveryFee() {
             return amountShareDeliveryFee;
         }
 
-        public void setAmountShareDeliveryFee(int amountShareDeliveryFee) {
+        public void setAmountShareDeliveryFee(double amountShareDeliveryFee) {
             this.amountShareDeliveryFee = amountShareDeliveryFee;
         }
 
@@ -2316,6 +2325,9 @@ public class OrderListBean {
         private String serviceTimeStart;
         private String expectArrivalStartTime;
         private String expectArrivalEndTime;
+        private String expectArrivalTimeStr;
+
+
         private String deductType;
         private double deductAmount;
         private String paymentChannelStr;
@@ -3163,6 +3175,14 @@ public class OrderListBean {
 
         public void setExpectArrivalStartTime(String expectArrivalStartTime) {
             this.expectArrivalStartTime = expectArrivalStartTime;
+        }
+
+        public String getExpectArrivalTimeStr() {
+            return expectArrivalTimeStr;
+        }
+
+        public void setExpectArrivalTimeStr(String expectArrivalTimeStr) {
+            this.expectArrivalTimeStr = expectArrivalTimeStr;
         }
 
         public String getExpectArrivalEndTime() {

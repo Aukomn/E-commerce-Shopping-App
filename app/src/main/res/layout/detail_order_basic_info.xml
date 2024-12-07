@@ -218,6 +218,7 @@
 
         </LinearLayout>
         <LinearLayout
+            android:id="@+id/ll_JYdanhao"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
             android:gravity="center_vertical"
@@ -338,8 +339,6 @@
             android:id="@+id/ly_invoice"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
-            
-            
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -368,6 +367,7 @@
             android:id="@+id/ly_remarks"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
+            android:visibility="gone"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 

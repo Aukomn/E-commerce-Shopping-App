@@ -84,7 +84,7 @@ public class AboutFragment extends BaseFragment {
                 bumpProtocolPage(1004);
                 break;
             case R.id.rel6:
-                bumpProtocolPage(1004);
+                bumpProtocolPage(1006);
                 break;
             case R.id.rel7:
                 bumpProtocolPage(1002);

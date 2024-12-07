@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
@@ -21,6 +23,13 @@ public class ServiceDialog extends BottomDialog {
     @Override
     protected View createContentView() {
         View view= LayoutInflater.from(activity).inflate(R.layout.dialog_service,null);
+        TextView cancel = view.findViewById(R.id.cancel);
+        cancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dismiss();
+            }
+        });
         return view;
     }
 }

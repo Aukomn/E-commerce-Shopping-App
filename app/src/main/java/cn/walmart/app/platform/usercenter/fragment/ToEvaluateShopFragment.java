@@ -493,6 +493,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }else {
                     ll_pingjiaView.setVisibility(View.GONE);
                 }
+
                 if(orderlist.get(position).getTypePJ()!=null&&orderlist.get(position).getTypePJ().equals("1")){
                     et_pingjia.setHint("我哪里做的不好，你一定要告诉我！");
                 }else {
@@ -503,6 +504,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     @Override
                     public void onClick(View view) {
                         orderlist.get(position).setTypePJ("1");
+                        et_pingjia.setText("");
+
 //                        et_pingjia.setHint("我哪里做的不好，你一定要告诉我！");
                         getShopBiaoQian(position,"1",recy_PJBQView);
                         notifyItemChanged(position);
@@ -512,6 +515,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     @Override
                     public void onClick(View view) {
                         orderlist.get(position).setTypePJ("0");
+                        et_pingjia.setText("");
                         getShopBiaoQian(position ,"0",recy_PJBQView);
                         notifyItemChanged(position);
 
@@ -612,7 +616,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     }
                 }
                 if(QiShouBQ==0){
-                    showToast("请完成服务评价"+QiShouBQ);
+                    showToast("请完成服务评价");
                     return;
                 }
                 int SJBQ=0;
@@ -622,7 +626,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     }
                 }
                 if(SJBQ==0){
-                    showToast("请完成服务评价"+SJBQ);
+                    showToast("请完成服务评价");
                     return;
                 }
 //                if(orderlist.size()>0){
@@ -684,6 +688,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
             userMPCommentListDTO.mainMpId=orderlist.get(i).getStoreMpId();
             userMPCommentListDTO.soItemId=orderlist.get(i).getSoItemId();
             userMPCommentListDTO.type=orderlist.get(i).getTypePJ();
+            userMPCommentListDTO.mainOrderCode=mParam1;
+
 
             List<CommentNewAddBean.UserMPCommentListDTO.MpcPicListDTO> mpcPicListDTOS=new ArrayList<>();
             if(orderlist.get(i).getSelectList()!=null){

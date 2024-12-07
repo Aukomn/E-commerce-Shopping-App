@@ -53,7 +53,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="@dimen/dp_12"
-            android:text="个性化推荐"
+            android:text="个性化推荐已开启"
             android:textColor="@color/color_323638"
             android:textSize="14sp" />
 

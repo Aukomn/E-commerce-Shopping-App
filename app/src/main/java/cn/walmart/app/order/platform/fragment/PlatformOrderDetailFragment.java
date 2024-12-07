@@ -209,6 +209,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     LinearLayout ll_gouwukaView;
     @BindView(R.id.tv_gouwuka)
     TextView tv_gouwuka;
+    @BindView(R.id.ly_cuxiao)
+    LinearLayout ly_cuxiao;
     @BindView(R.id.tv_cuxiao)
     TextView tv_cuxiao;
     @BindView(R.id.tv_add_comment)
@@ -298,6 +300,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     CardView cardview_more;
     @BindView(R.id.tv_ZaiCiOpen)
     TextView tv_ZaiCiOpen;
+    @BindView(R.id.tv_shenqingshou)
+    TextView tv_shenqingshou;
     @BindView(R.id.btn_MoreOrBtn)
     StateButton btn_MoreOrBtn;
     @BindView(R.id.btn_GouPingJBtn)
@@ -1447,6 +1451,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }else {
                     ll_ShopView.setVisibility(View.VISIBLE);
                 }
+
                 switch (ordersList.get(position).getExtField1()){//1-极速达 2-准时达 3-全城配
                         case "1":
                             iv_delivery_type.setImageResource(R.drawable.ic_order_fast_access);
@@ -1527,7 +1532,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             public void onScrollChange(NestedScrollView v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
                 // 这里可以添加你的逻辑代码
                 // 例如，检查scrollY值来判断NestedScrollView是否滑动到顶部或底部
-                if (scrollY == 0) {
+                if (scrollY <=50) {
                     StatusTopBar(true);
                     ly_title_bar.setBackgroundColor(Color.parseColor("#00000000"));
                     // NestedScrollView滑动到了顶部
@@ -1892,10 +1897,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 TextView tv_count=holder.getTextView(R.id.tv_count);
                 TextView tv_price=holder.getTextView(R.id.tv_price);
                 int num=0;
-                double shifu=0;
+//                double shifu=0;
                 for (int i=0;i<orders.get(position).getItems().size();i++){
                     num=num+orders.get(position).getItems().get(i).getProductItemNum();
-                    shifu=shifu+orders.get(position).getItems().get(i).getProductItemAmount();
+//                    shifu=shifu+orders.get(position).getItems().get(i).getProductItemAmount();
 
                 }
                 if(position==0){
@@ -1905,7 +1910,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }
 //                iv_delivery_type.setVisibility(View.VISIBLE);
                 tv_count.setText("共"+num+"件");
-                SpannableString span6 = StringUtil.changTVsize("￥" + shifu, 0.7f);
+                SpannableString span6 = StringUtil.changTVsize("￥" + orders.get(position).getPaymentAmount(), 0.7f);
                 tv_price.setText(span6);
 
                 rv_pictureView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
@@ -2034,13 +2039,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             binding.actionBtns.btnImmediatelyPayment.setVisibility(View.GONE);
         }
 
-        if(result.operations.canCancel.display){
+        if(result.operations.canCancel.display){//取消订单
             binding.actionBtns.btnCancelOrder.setVisibility(View.VISIBLE);
         }else {
             binding.actionBtns.btnCancelOrder.setVisibility(View.GONE);
         }
 
-        if(result.operations.canRecart.display){
+        if(result.operations.canRecart.display){//再次购买
             binding.actionBtns.btnBuyAgain.setVisibility(View.VISIBLE);
         }else {
             binding.actionBtns.btnBuyAgain.setVisibility(View.GONE);
@@ -2056,26 +2061,32 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             binding.actionBtns.btnOpenFP.setVisibility(View.GONE);
         }
 
-        if(result.operations.canAfterSale.display){
+        if(result.operations.canAfterSale.display){//申请售后
             binding.actionBtns.btnApplyAfterSales.setVisibility(View.VISIBLE);
         }else {
             binding.actionBtns.btnApplyAfterSales.setVisibility(View.GONE);
         }
-        if(result.operations.canImmediatelyEvaluate.display){
-            binding.actionBtns.btnImmediatelyRate.setVisibility(View.GONE);
-        }else {
-            binding.actionBtns.btnImmediatelyRate.setVisibility(View.GONE);
-        }
+//        if(result.operations.canImmediatelyEvaluate.display){//去评价
+//            binding.actionBtns.btnImmediatelyRate.setVisibility(View.GONE);
+//        }else {
+//            binding.actionBtns.btnImmediatelyRate.setVisibility(View.GONE);
+//        }
 
-        if(result.operations.canImmediatelyEvaluate.display){
+        if(result.operations.canImmediatelyEvaluate.display){//去评价
             btn_GouPingJBtn.setVisibility(View.VISIBLE);
         }else {
             btn_GouPingJBtn.setVisibility(View.GONE);
         }
-        if(result.operations.canDelete.display){
+        if(result.operations.canDelete.display){//删除订单
             binding.actionBtns.btnDeleteOrder.setVisibility(View.VISIBLE);
         }else {
             binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
+        }
+
+        if(result.operations.canReorderInvoice.display){//再次开票
+            tv_ZaiCiOpen.setVisibility(View.VISIBLE);
+        }else {
+            tv_ZaiCiOpen.setVisibility(View.GONE);
         }
 
         Log.d("===getExtField7==","=="+result.getExtField7());
@@ -2118,50 +2129,48 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
         if(result.getOrderStatus()==1999){
            btn_MoreOrBtn.setVisibility(View.VISIBLE);
-            if(result.operations.canReorderInvoice.display){
+            if(result.operations.canReorderInvoice.display){//再次开票
                 tv_ZaiCiOpen.setVisibility(View.VISIBLE);
             }else {
                 tv_ZaiCiOpen.setVisibility(View.GONE);
             }
+            if(result.operations.canAfterSale.display){//申请售后
+                tv_shenqingshou.setVisibility(View.VISIBLE);
+            }else {
+                tv_shenqingshou.setVisibility(View.GONE);
+            }
+
             binding.actionBtns.btnApplyAfterSales.setVisibility(View.GONE);
             binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
-
+//            tv_shanchudingdan
+            if(result.operations.canDelete.display){//删除订单
+                tv_shanchudingdan.setVisibility(View.VISIBLE);
+            }else {
+                tv_shanchudingdan.setVisibility(View.GONE);
+            }
         }else if(result.getOrderStatus()==1050){
             binding.actionBtns.btnOpenFP.setVisibility(View.GONE);
-//            binding.actionBtns.btnBuyAgain.setVisibility(View.VISIBLE);
-//            btn_MoreOrBtn.setVisibility(View.VISIBLE);
+        }else if(result.getOrderStatus()==1060){
+            ll_peisongXQ.setVisibility(View.VISIBLE);
+            map_Newview.setVisibility(View.VISIBLE);
+            btn_MoreOrBtn.setVisibility(View.GONE);
 //            if(result.operations.canReorderInvoice.display){
 //                tv_ZaiCiOpen.setVisibility(View.VISIBLE);
 //            }else {
 //                tv_ZaiCiOpen.setVisibility(View.GONE);
 //            }
-//            tv_shanchudingdan.setVisibility(View.GONE);
-        }else if(result.getOrderStatus()==1060){
-            ll_peisongXQ.setVisibility(View.VISIBLE);
-            map_Newview.setVisibility(View.VISIBLE);
-            btn_MoreOrBtn.setVisibility(View.GONE);
-            if(result.operations.canReorderInvoice.display){
-                tv_ZaiCiOpen.setVisibility(View.VISIBLE);
-            }else {
-                tv_ZaiCiOpen.setVisibility(View.GONE);
-            }
-            binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
-            binding.actionBtns.btnApplyAfterSales.setVisibility(View.GONE);
-            if(result.operations.canDelete.display){
-                tv_shanchudingdan.setVisibility(View.VISIBLE);
-            }else {
-                tv_shanchudingdan.setVisibility(View.GONE);
-            }
+//            binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
+//            binding.actionBtns.btnApplyAfterSales.setVisibility(View.GONE);
+//            if(result.operations.canDelete.display){
+//                tv_shanchudingdan.setVisibility(View.VISIBLE);
+//            }else {
+//                tv_shanchudingdan.setVisibility(View.GONE);
+//            }
         }else {
 
             btn_MoreOrBtn.setVisibility(View.GONE);
         }
 
-        if (!TextUtils.isEmpty(result.getExpectArrivalStartTime())) {
-            binding.viewDelivery.tvDeliveryTime.setText("预计送达时间：" + result.getExpectArrivalEndTime());
-        } else {
-            binding.viewDelivery.tvDeliveryTime.setText("预计送达时间：暂无");
-        }
 
 //        binding.viewDelivery.tvCreateTime.setText(result.getOrderCreateTimeStr());
 
@@ -2183,7 +2192,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         if(!TextUtils.isEmpty(result.getPayNo())){
             binding.viewOrderInfo.tvOderJYDH.setText(""+result.getPayNo());
         }else {
-            binding.viewOrderInfo.tvOderJYDH.setVisibility(View.GONE);
+            binding.viewOrderInfo.llJYdanhao.setVisibility(View.GONE);
         }
         if(!TextUtils.isEmpty(result.getOrderReceiveDateStr())){
             binding.viewOrderInfo.tvQRSHTime.setText(""+result.getOrderReceiveDateStr());
@@ -2216,6 +2225,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         tv_apple_peisong.setText(span1);//配送费
         //ll_gouwukaView.setVisibility(View.VISIBLE);
         //tv_gouwuka.setText("");//购物卡
+        Log.d("=====配送费=","==="+result.getOrderShareAmount().getAmountShareDeliveryFee());
+
         Log.d("=====包装费=","==="+result.getOrderShareAmount().getAmountSharePackaging());
         if (!TextUtils.isEmpty(result.getOrderShareAmount().getAmountSharePackaging())) {
             SpannableString span3 = StringUtil.changTVsize("￥" + result.getOrderShareAmount().getAmountSharePackaging(), 0.83f);//包装费不显示负号
@@ -2232,8 +2243,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             helper.setGone(R.id.ly_shop_coupons, false);
         }
 
-        SpannableString span4 = StringUtil.changTVsize("-￥" + result.getOrderPromotionDiscount(), 0.83f);
+        SpannableString span4 = StringUtil.changTVsize("-￥" + result.getOrderShareAmount().getAmountSharePromotion(), 0.83f);
         tv_cuxiao.setText(span4);
+
         SpannableString span6;
         SpannableString span2 = StringUtil.changTVsize("￥" + result.getProductAmount(), 0.83f);
         helper.setText(R.id.tv_zonge, span2);
@@ -2282,27 +2294,18 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }else {
             ll_pay_type.setVisibility(View.VISIBLE);
         }
-        tv_invoice.setText(ordersBean.getInvoiceTitleContent() + "\n" + ordersBean.getTaxpayerIdentificationCode());
-
-        helper.setGone(R.id.ly_cuxiao, result.getOrderPromotionDiscount() != 0);
 
 //        shopPhone.addAll(result.getTelPhones());
-
         shopKfId = result.getCsTekGroupId();
 
-
+        tv_invoice.setText(ordersBean.getInvoiceTitleContent() + "\n" + ordersBean.getTaxpayerIdentificationCode());
         if (TextUtils.isEmpty(ordersBean.getInvoiceTitleContent())) {
             ly_invoice.setVisibility(View.GONE);
         } else {
             ly_invoice.setVisibility(View.VISIBLE);
         }
 
-        if (TextUtils.isEmpty(ordersBean.getOrderRemarkUser())) {
-            ly_remarkNew.setVisibility(View.GONE);
-        } else {
-            ly_remarkNew.setVisibility(View.VISIBLE);
-            tv_remarkNew.setText(ordersBean.getOrderRemarkUser());
-        }
+
 
 
 //        if (result.getProductOperateType().getIconText().equals("到家") || result.getProductOperateType().getIconText().equals("外卖")) {
@@ -2321,8 +2324,15 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //            helper.setGone(R.id.ll_sd_time, false);
 //            helper.setGone(R.id.ll_peisong, true);
 //        }
-
+        if (TextUtils.isEmpty(ordersBean.getOrderRemarkUser())) {
+            ly_remarkNew.setVisibility(View.VISIBLE);
+        } else {
+            ly_remarkNew.setVisibility(View.VISIBLE);
+            tv_remarkNew.setText(ordersBean.getOrderRemarkUser());
+        }
         if(result.getOrderSource()==19){
+            ly_remarkNew.setVisibility(View.GONE);
+
             //  //orderStatus: 1010待支付  1050待发货  1060已发货  1070待评价 1999已完成 9000已取消
             binding.viewDelivery.rootLayout.setVisibility(View.GONE);
             binding.viewAddress.llAddressView.setVisibility(View.GONE);
@@ -2354,10 +2364,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         }else {
             if(result.getOrderStatus()==1050||result.getOrderStatus()==1060||result.getOrderStatus()==1999){
-//                binding.viewDelivery.tvDeliveryTime.setText("商品已送达：" + result.getOrderReceiveDateStr());
-                binding.viewDelivery.tvDeliveryTime.setText("预计送达时间：" + result.getExpectArrivalEndTime());
+                binding.viewDelivery.tvDeliveryTime.setText("" + result.getExpectArrivalTimeStr());
                 if(result.getOrderStatus()==1999){
-                    binding.viewDelivery.tvDeliveryTime.setText("商品已送达：" + result.getOrderReceiveDateStr());
+                    binding.viewDelivery.tvDeliveryTime.setText("商品已送达" );
                     binding.viewDelivery.tvStateOrder.setText("已为您放在指定位置");
                 }else {
                     binding.viewDelivery.tvStateOrder.setText("商品揽收中");
@@ -3238,7 +3247,18 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             TextView tv_ShouHouShop=helper.getView(R.id.tv_ShouHouShop);
 
             RatioImageView iv_picture=helper.getView(R.id.iv_picture);
-
+            TextView tv_qiqtianwuliyou=helper.getView(R.id.tv_qiqtianwuliyou);
+            Log.d("====","ReturnPolicy=="+item.getReturnPolicy());
+            if(!TextUtils.isEmpty(item.getReturnPolicy())){
+                tv_qiqtianwuliyou.setVisibility(View.VISIBLE);
+                if(item.getReturnPolicy().equals("0")){
+                    tv_qiqtianwuliyou.setText("不支持7天无理由退货");
+                }else  if(item.getReturnPolicy().equals("1")){
+                    tv_qiqtianwuliyou.setText("支持7天无理由退货");
+                }
+            }else {
+                tv_qiqtianwuliyou.setVisibility(View.GONE);
+            }
             if(detailInfo.getOrderSource()==19){
                 iv_picture.setImageResource(R.mipmap.shengqianka_image);
             }else {

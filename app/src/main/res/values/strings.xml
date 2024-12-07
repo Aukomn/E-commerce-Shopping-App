@@ -51,7 +51,7 @@
     <string name="str_discount">%s折</string>
     <string name="str_rush_to_purchase">立即抢购</string>
     <string name="str_already_end">已经到底了！</string>
-    <string name="str_login_register">登录/注册</string>
+    <string name="str_login_register">登录/注册 ></string>
     <string name="str_vip">贵宾会员</string>
     <string name="str_rebate_vouchers">返利券</string>
     <string name="str_gift_card">电子购物卡</string>
@@ -263,5 +263,5 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="unnul_phone">将 %1$s所绑定的账号注销</string>
     <string name="unnul_dialog_phone">已发送短信验证码到手机\n %1$s</string>
-
+    <string name="coupon_title">满%1$d元可用</string>
 </resources>

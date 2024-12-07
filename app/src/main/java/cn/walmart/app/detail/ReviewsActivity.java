@@ -1,12 +1,15 @@
 package cn.walmart.app.detail;
 
+import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -17,6 +20,7 @@ import com.gyf.immersionbar.ImmersionBar;
 
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.activity.HyperBaseActivity;
@@ -32,8 +36,11 @@ public class ReviewsActivity extends HyperBaseActivity {
     private ActivityReviewsBinding binding;
     private ReviewsViewModel viewModel;
     private BaseQuickAdapter<ReviewsData, BaseViewHolder> adapter;
-    private final int limit = 20;
+    private final int limit = 10;
+    private int key = 0;
     private int page = 1;
+    private Long tagId;
+    private String tagName;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -68,9 +75,10 @@ public class ReviewsActivity extends HyperBaseActivity {
     private void initViewModel() {
         viewModel = new ViewModelProvider(this).get(ReviewsViewModel.class);
         viewModel.reviewsList.observe(this, it -> {
-            if (it.isEmpty() || it.size() != limit) {
+            if (it.size() != limit) {
                 binding.srlRefresh.setEnableLoadMore(false);
             }
+            binding.recycler.setVisibility(it.isEmpty() ? View.GONE : View.VISIBLE);
             binding.srlRefresh.finishLoadMore();
             int position = adapter.getData().size();
             adapter.addData(it);
@@ -94,25 +102,69 @@ public class ReviewsActivity extends HyperBaseActivity {
     private void initData() {
         ArrayList<EvaluateTag> it = getIntentData2();
         if (!it.isEmpty()) {
-            for (int i = 0; i < it.size(); i++) {
-                if (it.get(i).getKey() != null && it.get(i).getKey() == 4) {
-                    FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
-                    TextView tag = (TextView) getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flex, false);
-                    tag.setText(String.format(Locale.getDefault(), "%s(%d+)", it.get(i).getEvaluateTagName().trim(), it.get(i).getCount()));
-                    params.bottomMargin = getResources().getDimensionPixelSize(R.dimen.dp_12);
-                    params.setMarginEnd(getResources().getDimensionPixelSize(R.dimen.dp_12));
-                    tag.setLayoutParams(params);
-                    binding.flex.addView(tag);
-                }
+            it.stream().filter(obj -> obj.getKey() == 0).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "全部")));
+            it.stream().filter(obj -> obj.getKey() == 2).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "图片")));
+            it.stream().filter(obj -> obj.getKey() == 3).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "好评")));
+            it.stream().filter(obj -> obj.getKey() == 4).collect(Collectors.toList()).forEach(obj -> binding.flex.addView(createTag(obj, obj.getEvaluateTagName())));
+            setStyle(it.get(0));
+        }
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    private void setStyle(EvaluateTag tag) {
+        for (int i = 0; i < binding.flex.getChildCount(); i++) {
+            TextView childAt = (TextView) binding.flex.getChildAt(i);
+            if (i == tag.getPosition()) {
+                childAt.setTextColor(0xff0787F3);
+                childAt.setBackground(ContextCompat.getDrawable(this, R.drawable.shape_reviews_tag_bg));
+            } else {
+                childAt.setTextColor(0xff323638);
+                childAt.setBackground(ContextCompat.getDrawable(this, R.drawable.shape_reviews_tag_normal_bg));
             }
         }
-        viewModel.fetchCommonList(getGoodsId(), limit, page);
+        page = 1;
+        tagId = null;
+        tagName = null;
+        switch (tag.getPosition()) {
+            case 0:
+                key = 0;
+                break;
+            case 1:
+                key = 2;
+                break;
+            case 2:
+                key = 3;
+                break;
+            default:
+                key = 0;
+                tagId = tag.getEvaluateTagId();
+                tagName = tag.getEvaluateTagName();
+                break;
+        }
+        viewModel.fetchCommonList(getGoodsId(), key, limit, page, tagId, tagName);
+        binding.srlRefresh.setEnableLoadMore(true);
+        adapter.getData().clear();
+        adapter.notifyDataSetChanged();
+    }
+
+    private View createTag(EvaluateTag it, String tagName) {
+        int position = binding.flex.getChildCount();
+        FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
+        TextView tag = (TextView) getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flex, false);
+        tag.setText(String.format(Locale.getDefault(), "%s(%d+)", tagName.trim(), it.getCount()));
+        params.bottomMargin = getResources().getDimensionPixelSize(R.dimen.dp_12);
+        params.setMarginEnd(getResources().getDimensionPixelSize(R.dimen.dp_12));
+        tag.setLayoutParams(params);
+        it.setPosition(position);
+        tag.setOnClickListener(v -> setStyle(((EvaluateTag) v.getTag())));
+        tag.setTag(it);
+        return tag;
     }
 
     private void initListener() {
         binding.ivBack.setOnClickListener(v -> finish());
         binding.srlRefresh.setEnableRefresh(false);
-        binding.srlRefresh.setOnLoadMoreListener(refreshLayout -> viewModel.fetchCommonList(getGoodsId(), limit, page));
+        binding.srlRefresh.setOnLoadMoreListener(refreshLayout -> viewModel.fetchCommonList(getGoodsId(), key, limit, page, tagId, tagName));
     }
 
 }
