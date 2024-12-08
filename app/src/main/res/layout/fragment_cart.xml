@@ -185,7 +185,7 @@
                         android:drawablePadding="2dp"
                         android:gravity="center"
                         android:text="去凑单"
-                        android:textColor="#ED220B"
+                        android:textColor="#FF5C6163"
                         android:textSize="@dimen/sp_12" />
                 </RelativeLayout>
 

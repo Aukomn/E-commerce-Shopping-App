@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import butterknife.BindView;
 import cn.walmart.app.R;
+import cn.walmart.app.base.FileWriteUtils;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
@@ -247,6 +248,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                 .subscribe(result -> {
                     try {
                         String results = result.string();
+                     //   FileWriteUtils.writeTxtToFile(results);
                         MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
                         if (myorderdetailOrderBean.getCode().equals("0")) {
                             storeId=myorderdetailOrderBean.getData().getStoreId();

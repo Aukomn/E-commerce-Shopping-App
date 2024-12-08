@@ -517,7 +517,7 @@ public class PlatformHomeFragment extends BaseFragment {
         }
 
         if (ShareInfo.getInstance().isPositionerInited()) {
-            if (isHomeModel || mCmsHomeAdapter==null || mCmsHomeAdapter.getData().isEmpty()) {
+            if (mCmsHomeAdapter==null || mCmsHomeAdapter.getData().isEmpty()) {
                 requestHomeData();
             }
         }

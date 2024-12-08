@@ -507,6 +507,8 @@ public class SingleSmallProvider extends BaseItemProvider<PlatformPageMultiItem,
                         helper.setGone(R.id.tv_failure_state, true);
                         helper.setGone(R.id.tv_failure_state_bg, true);
                         tv_rush_purchase.setText("已售完");
+                        helper.getView(R.id.tv_rush_purchase).setEnabled(false);
+                        helper.getView(R.id.tv_rush_purchase).setBackgroundColor(0xFFD0EFC6);
                     }
 
                     if(item.getGoodsDistance() != null){

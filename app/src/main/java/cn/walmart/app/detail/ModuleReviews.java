@@ -31,6 +31,7 @@ public class ModuleReviews {
 
     private void initViewModel() {
         viewModel.evaluateList.observe(fragment, it -> {
+            binding.flReviewsLayout.removeAllViews();
             if (it != null && !it.isEmpty()) {
                 binding.flReviewsLayout.setVisibility(View.VISIBLE);
                 for (int i = 0; i < it.size(); i++) {
@@ -48,7 +49,6 @@ public class ModuleReviews {
                 }
             } else {
                 binding.flReviewsLayout.setVisibility(View.GONE);
-                binding.flReviewsLayout.removeAllViews();
             }
         });
         viewModel.reviewsList.observe(fragment, it -> {

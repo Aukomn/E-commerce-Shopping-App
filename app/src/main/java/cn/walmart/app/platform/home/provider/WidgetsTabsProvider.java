@@ -864,6 +864,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         } else {
                             helper.setGone(R.id.tv_failure_state, true);
                             helper.setGone(R.id.tv_failure_state_bg, true);
+                            helper.getView(R.id.add).setEnabled(false);
+                            helper.getView(R.id.add).setAlpha(0.4f);
                         }
                         //  计算出展示价格
                         double realPrice = getRealPirce(item.getPricedData().getSalePriceWithTax(),item.getPricedData().getMemberPrice(),

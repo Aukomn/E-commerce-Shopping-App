@@ -147,10 +147,10 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                     .subscribe(result -> {
                         if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
                             List<CategoryProductsPriceEntity> productsPrice = result.getData();
-                            for (GoodModuleDataBean.ListObj obj : list) {
+                            for (GoodModuleDataBean.ListObj obj : list) {//商品列表匹配价格
                                 String id = obj.getMpId();
                                 for (CategoryProductsPriceEntity entity : productsPrice) {
-                                    String id2 = String.valueOf(obj.getMpId());
+                                    String id2 = String.valueOf(entity.getMpId());
                                     if (id2.equals(id)) {
                                         double price = getRealPirce(entity.salePriceWithTax, String.valueOf(entity.memberPrice), String.valueOf(entity.hermesPrice));
                                         obj.setPrice(String.valueOf(price));

@@ -414,7 +414,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }
-            listJoinTheme();
+            //listJoinTheme();
             //查询能购买的券
 //            listWalletCoupon();
         } else {
@@ -1722,6 +1722,13 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                             }
                         }else{
                             tv_goods_count.setVisibility(View.GONE);
+                        }
+
+                        if(0 > item.stockNum){
+                            helper.getView(R.id.add).setEnabled(false);
+                            helper.getView(R.id.add).setAlpha(0.4f);
+                            helper.getView(R.id.tv_failure_state).setVisibility(View.VISIBLE);
+                            helper.getView(R.id.tv_failure_state_bg).setVisibility(View.VISIBLE);
                         }
 
                     double realPrice =item.salePriceWithTax == null ? 0 : item.salePriceWithTax;
