@@ -31,12 +31,21 @@ public class ReleasePageBean {
     private String backTopJson;
 
     private String bgColor;
+    private String bgImg;
 
     private String displayTitle;
 
     private String sharePosters;
 
     private String shareImg;
+
+    public String getBgImg() {
+        return bgImg;
+    }
+
+    public void setBgImg(String bgImg) {
+        this.bgImg = bgImg;
+    }
 
     public String getSharePosters() {
         return sharePosters;
