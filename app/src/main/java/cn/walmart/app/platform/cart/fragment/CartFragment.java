@@ -639,6 +639,34 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
     }
 
+    private boolean getAllCheckState() {
+        try {
+            if (cartBean != null) {
+                int totalNum = 0;
+                int checkNum = 0;
+                for (int i = 0; i < cartBean.getCartStoreList().size(); i++) {
+                    for (int k = 0; k < cartBean.getCartStoreList().get(i).getCartStoreHermesList().size(); k++) {
+                        totalNum += cartBean.getCartStoreList().get(i).getCartStoreHermesList().get(k).getItemList().size();
+                        for (int m = 0; m < cartBean.getCartStoreList().get(i).getCartStoreHermesList().get(k).getItemList().size(); m++) {
+                            if (cartBean.getCartStoreList().get(i).getCartStoreHermesList().get(k).getItemList().get(m).getChecked() == 1) {
+                                checkNum += 1;
+                            }
+                        }
+                    }
+
+                }
+                if (totalNum != 0) {
+                    if (totalNum == checkNum) {
+                        return true;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return cb_item_choice.isChecked();
+    }
+
     private List<ItemList> getItemList(int index) {
         List<ItemList> itemList = new ArrayList<>();
         if (mList == null || mList.size() <= 0) {
@@ -906,7 +934,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                     mRefreshLy.finishRefresh();
                     DialogUtil.dismissYJGLoadingDialog();
-                    mCouonDec="";
+                    mCouonDec = "";
                     checkedList.clear();
                     unCheckedList.clear();
                     Log.e("购物车", "firstItemAdapter==null");
@@ -942,7 +970,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             rl_invalid.setVisibility(View.GONE);
                             llCartNoMore.setVisibility(View.GONE);
                         }
-
+                        cb_item_choice.setChecked(getAllCheckState());
                         firstItemAdapter = new FirstItemAdapter(mList);
                         rvListOne.setAdapter(firstItemAdapter);
 
@@ -956,7 +984,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                     buy_coupon_cart.setText("去凑单");
                                 }
                                 ticket_rl.setVisibility(View.VISIBLE);
-                                mCouonDec=!TextUtils.isEmpty(hermesBean.getDesc())?hermesBean.getDesc():"";
+                                mCouonDec = !TextUtils.isEmpty(hermesBean.getDesc()) ? hermesBean.getDesc() : "";
                                 ticket_type.setText(!TextUtils.isEmpty(hermesBean.getTagName()) ? hermesBean.getTagName() : "");
                                 tv_cart_coupon_title.setText(!TextUtils.isEmpty(hermesBean.getTips()) ? hermesBean.getTips() : "");
 
@@ -1009,7 +1037,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     mRefreshLy.finishRefresh();
                     firstItemAdapter.replaceData(new ArrayList<>());
                     resetScrollHeight();
-                    mCouonDec="";
+                    mCouonDec = "";
 
 
                     Timber.e(throwable, throwable.getMessage());
@@ -1049,26 +1077,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
             }
         });
-    }
-
-    private boolean getAllCheckState() {
-        try {
-
-//            if (checkedList != null && checkedList.size() > 0) {
-//                if (cartBean != null) {
-//                    for (int i = 0; i < cartBean; i++) {
-//
-//                    }
-//                    if (cartBean != null && cartBean.getCartSummary() != null
-//                            && cartBean.getCartSummary().getTotalNum() == checkedList.size()) {
-//                        return true;
-//                    }
-//                }
-//            }
-        } catch (NullPointerException e) {
-            e.printStackTrace();
-        }
-        return false;
     }
 
 
