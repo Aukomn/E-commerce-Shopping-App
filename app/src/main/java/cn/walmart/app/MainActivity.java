@@ -109,6 +109,9 @@ public class MainActivity extends BaseActivity {
         if (getIntent().getData() != null) {
             data = getIntent().getData().toString();
         }
+        if (getIntent().getData() != null && getIntent().getStringExtra("shareCode") != null) {
+            CacheUtil.savePrefs(App.getInstance(), "shareCode", getIntent().getStringExtra("shareCode"));
+        }
         //获取fcm/oppo/小米/vivo/魅族/荣耀 平台附带的jpush信息
         if (TextUtils.isEmpty(data) && getIntent().getExtras() != null) {
             data = getIntent().getExtras().getString("JMessageExtra");

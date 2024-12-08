@@ -24,6 +24,7 @@ import android.webkit.WebHistoryItem;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -43,12 +44,16 @@ import org.greenrobot.eventbus.ThreadMode;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.File;
 import java.net.URISyntaxException;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
+import androidx.fragment.app.Fragment;
 import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -56,15 +61,22 @@ import cn.walmart.app.bean.JsRO;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryFragment;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
+import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
+import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.home.bean.LinkBean;
+import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
 import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
+import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.popup.OpenVipPaymentPopup;
 import cn.walmart.app.widget.MyWebView;
@@ -78,6 +90,8 @@ import timber.log.Timber;
 public class H5WebFragment extends BaseFragment {
     private String url;
     private String mPayCallback;
+
+    private LocationManager.LocationHandler mLocationHandler;
 
     public static H5WebFragment getInstance(String url) {
         H5WebFragment h5MapFragment = new H5WebFragment();
@@ -225,7 +239,8 @@ public class H5WebFragment extends BaseFragment {
 //            {"type":"memberCode"}  //跳转到会员码
 //            {"type":"shareFriend",data":{"picData":"","type":""}}  // 微信分享picData:图片地址， type: "0" 微信对话框；  “1”  微信朋友圈
 //            {"type":"GoCategoryFragment",data":{"picData":"","type":""}}  // 微信分享picData:图片地址， type: "0" 微信对话框；  “1”  微信朋友圈
-
+//            {"type":"getut",data":{"callback":"getut"}}
+//            {"type":"getlocation",data":{"callback":"getlocation"}}
 
             try {
                 switch (result.getType()) {
@@ -250,7 +265,6 @@ public class H5WebFragment extends BaseFragment {
                         break;
                     case JsRO.TYPE_GO_DETAILS:
                         String mpId = result.getData().getString("mpId");
-//                        start(GoodsDetailFragment.newInstance(mpId));
                         GoodsDetailFragment.startFragment(this, String.valueOf(mpId));
                         break;
                     case JsRO.TYPE_PHONE_INFO:
@@ -270,7 +284,7 @@ public class H5WebFragment extends BaseFragment {
                         startWithPop(new MemberCodeFragment());
                         break;
                     case JsRO.TYPE_SHARE_FRIEND:
-                        String picData = result.getData().getString("picData");
+                        String picData = result.getData().getString("poster");
                         String type = result.getData().getString("type");
                         sharePic(picData, type);
                         break;
@@ -284,12 +298,23 @@ public class H5WebFragment extends BaseFragment {
                         popTo(CategoryFragment.class, false);
 
                         break;
-                    case JsRO.TYPE_DOWNLOAD_IMAGE://下载
-
+                    case JsRO.TYPE_GET_SAVEPOSTERIMAGE://下载
+                        downloadImage(result.getData().getString("poster"));
                         break;
                     case JsRO.TYPE_GET_LOCATION://定位
-//                        getLocation(result.getData().getString("callback"));
-
+                        getLocation(result.getData().getString("callback"));
+                        break;
+                    case JsRO.TYPE_GET_UT://获取ut
+                        getUT(result.getData().getString("callback"));
+                        break;
+                    case JsRO.TYPE_GET_STOREIDSANDUT://获取storeIdsAndut
+                        getStoreIdsAndUT(result.getData().getString("callback"));
+                        break;
+                    case JsRO.TYPE_GET_ACTIONRESULT://获取storeIdsAndut
+                        getActionResult(result.getData().getString("actionResult"));
+                        break;
+                    case JsRO.TYPE_GO_PROMOTIONLIST://获取storeIdsAndut
+                        intentCoudan(result.getData().getString("promotionId"), result.getData().getString("promotionType"));
                         break;
                     case JsRO.TYPE_SHARE_LINK://其他连接
 
@@ -302,28 +327,112 @@ public class H5WebFragment extends BaseFragment {
         });
     }
 
-    private void getLocation(String callback) {
+    private void intentCoudan(String promotionId, String promotionType) {
+        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType));
+    }
+
+    private void getUT(String callback) {
         JSONObject result = new JSONObject();
         try {
-            result.put("deviceId", deviceId);
-            result.put("deviceName", deviceName);
-            result.put("simCardCount", simCardCount);
-            result.put("macAddr", macAddr);
-            result.put("lbs", lbs);
+            result.put("ut", AccountHelper.getInstance().getToken());
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }
-        String info = result.toString();
-        if (StringUtil.isEmpty(callback)) {
-            callback = "window.payTradeInfo";
-        }
-        //调用js
-        evaluateJavascript(callback + "(" + info + ")");
+        evaluateJavascript(callback + "(" + result + ")");
+
     }
+
+    private void getStoreIdsAndUT(String callback) {
+        JSONObject result = new JSONObject();
+        try {
+            result.put("storeIds", getRestordIds());
+            result.put("ut", AccountHelper.getInstance().getToken());
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        evaluateJavascript(callback + "(" + result + ")");
+
+    }
+
+    private void getActionResult(String action) {
+        if (action.equals("050483")) {
+            showToast("活动不存在");
+        } else if (action.equals("050808")) {
+            showToast("当前门店不适用此抽奖活动");
+        } else if (action.equals("050809")) {
+            showToast("您未在活动门店内，打卡失败");
+        } else if (action.equals("050810")) {
+            showToast("发放优惠券失败");
+        } else if (action.equals("050811")) {
+            showToast("已达到活动每日打卡上限");
+        } else if (action.equals("050812")) {
+            showToast("已达到活动最大打卡上限");
+        }
+    }
+
+//050483 活动不存在
+//050808 当前门店不适用此抽奖活动
+//050809 您未在活动门店内，打卡失败
+//050810 发放优惠券失败
+//050811 已达到活动每日打卡上限
+//050812 已达到活动最大打卡上限
+
+    private void downloadImage(String sharePicUrl) {
+        Bitmap bitmap = Base64ToImage.getBase64ToImage(sharePicUrl);
+        GetBitmapUtil.saveImageToGallery(bitmap);
+        ToastUtils.show("保存到相册成功");
+    }
+
+    private void getLocation(String callback) {
+
+        LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener(callback));
+        LocationManager.getInstance().startLocation(false, new LocationManager.LocationPermissionHandler() {
+            @Override
+            public Fragment getFragment() {
+                return null;
+            }
+        });
+
+    }
+
+    private LocationManager.LocationHandler getLocationHandlerListener(final String callback) {
+        return new LocationManager.LocationHandler() {
+            @Override
+            public void onLocationManagerAddressChange() {
+            }
+
+            @Override
+            public void onLocationManagerStart() {
+                if (LocationManager.getInstance().shouldCallAddressChange()) {
+                }
+            }
+
+            @Override
+            public void onLocationManagerFinish() {
+                DialogUtil.dismissLoadingDialog();
+                if (LocationManager.getInstance().getError() == LocationManager.ERROR_NOT) {
+                    ShareInfo info = ShareInfo.getInstance();
+
+                    JSONObject result = new JSONObject();
+                    try {
+                        result.put("lat", info.getLatLng().latitude);
+                        result.put("lng", info.getLatLng().longitude);
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+                    evaluateJavascript(callback + "(" + result + ")");
+
+                } else {
+                    showToast("定位失败");
+                }
+            }
+        };
+    }
+
 
     private void sharePic(String picData, String type) {
         if (!StringUtil.isEmpty(picData) && picData.startsWith("http")) {
-            setSharedImageURL(picData);
+            setSharedImageURL(picData, type);
             return;
         }
         String s = picData.replace("data:image/png;base64,", "");
@@ -332,11 +441,11 @@ public class H5WebFragment extends BaseFragment {
         ShareWXHelper.getInstance().shareImage(getContext(), (StringUtil.isEmpty(type) || type.equals("0")) ? SendMessageToWX.Req.WXSceneSession : SendMessageToWX.Req.WXSceneTimeline, decodedByte);
     }
 
-    public void setSharedImageURL(String sharedImageURL) {
+    public void setSharedImageURL(String sharedImageURL, String type) {
         Glide.with(getContext()).asBitmap().load(sharedImageURL).into(new SimpleTarget<Bitmap>() {
             @Override
             public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                ShareWXHelper.getInstance().shareImage(getContext(), SendMessageToWX.Req.WXSceneSession, resource);
+                ShareWXHelper.getInstance().shareImage(getContext(), (StringUtil.isEmpty(type) || type.equals("0")) ? SendMessageToWX.Req.WXSceneSession : SendMessageToWX.Req.WXSceneTimeline, resource);
             }
         });
     }
@@ -439,6 +548,22 @@ public class H5WebFragment extends BaseFragment {
         return true;
     }
 
+    public String getRestordIds() {
+        String storeIds = "";
+        if (ShareInfo.getInstance().existShopInfos()) {
+            List<StoreIdTypeBean> shopInfos = ShareInfo.getInstance().getStoreIdTypeList();
+            if (shopInfos != null && shopInfos.size() > 0) {
+                storeIds = shopInfos.get(0).getStoreId() + "";
+            }
+//            for (StoreIdTypeBean info : shopInfos) {
+//                storeIds += info.getStoreId() + ",";
+//            }
+        }
+//        if (!StringUtil.isEmpty(storeIds)) {
+//            storeIds = storeIds.substring(0, storeIds.length() - 1);
+//        }
+        return storeIds;
+    }
 
     protected WebViewClient mWebViewClient = new WebViewClient() {
         @Override
@@ -455,6 +580,7 @@ public class H5WebFragment extends BaseFragment {
         @Override
         public void onPageStarted(WebView view, String url, Bitmap favicon) {
         }
+
 
         //当前url是否可以打开
         private boolean shouldOpenURL(WebView view, String url) {

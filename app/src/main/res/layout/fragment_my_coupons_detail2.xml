@@ -411,8 +411,6 @@
                     android:id="@+id/tv_shiyongmendian"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-
-
                     android:layout_marginTop="14dp"
                     android:text="适用门店"
                     android:textColor="@color/color_111314"
@@ -453,7 +451,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:ellipsize="end"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:textColor="@color/color_5c6163"
                     android:textSize="@dimen/sp_14"
                     app:layout_constraintStart_toStartOf="parent"

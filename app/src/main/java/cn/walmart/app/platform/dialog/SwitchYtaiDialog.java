@@ -70,7 +70,8 @@ public class SwitchYtaiDialog extends NewBaseDialog {
     @NonNull
     @Override
     public View getContentView(AppBaseContainer parent) {
-        parent.setBackgroundColor(Color.WHITE);
+        parent.setBackgroundResource(R.drawable.mn_shape_white_7_top);
+//        parent.setBackgroundColor(Color.WHITE);
         View view = LayoutInflater.from(mContext).inflate(R.layout.dialog_trans_type, parent, false);
 
         //关闭
