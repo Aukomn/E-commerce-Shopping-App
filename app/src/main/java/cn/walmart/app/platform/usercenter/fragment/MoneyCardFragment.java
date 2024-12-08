@@ -8,6 +8,8 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Message;
 import android.util.Log;
 import android.view.View;
 import android.webkit.WebSettings;
@@ -232,8 +234,8 @@ public class MoneyCardFragment extends BaseFragment {
                 public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                     //去使用，跳转到优惠券凑单页
                     MoneyCardItemBean bean = mAdapter.getData().get(i);
-                    if (bean.getCouponStatus().equals("0")){
-                       mFragment.start(ImproveOrderFragment.newInstancePromotion(bean.getHermesId(),String.valueOf(bean.getHermesType()),bean.getTag(),"满" + bean.getUseLimit() + "元可用"));
+                    if (bean.getCouponStatus().equals("0")) {
+                        mFragment.start(ImproveOrderFragment.newInstancePromotion(bean.getHermesId(), String.valueOf(bean.getHermesType())));
                     }
                 }
             });
@@ -278,6 +280,11 @@ public class MoneyCardFragment extends BaseFragment {
     }
 
     /**
+     * 注册成功轮询
+     */
+    Handler mHandler = new Handler(){};
+
+    /**
      * 获取省钱卡信息
      */
     @SuppressLint("CheckResult")
@@ -285,17 +292,37 @@ public class MoneyCardFragment extends BaseFragment {
         showLoading();
         String positioner = ShareInfo.getInstance().getPositioner();
         if (positioner == null) {
-            positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
-            //positioner = "";
+            //positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
+            positioner = "";
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMoneySaveCardList(positioner)
+                .getMoneySaveCardList(positioner,1)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
+                    if (isRegister){
+                        if (result.getCurrentDetail() != null){
+                            isRegister = false;
+                            //弹出获得赠送省钱卡信息
+                            showMoneyCardInfoDialog(result);
+                        }else {
+                            if (round<3){
+                                mHandler.postDelayed(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        getMoneySaveCardInfo();
+                                        round++;
+                                    }
+                                },2000);
+                            }else {
+                                isRegister = false;
+                                mFragment.showToast("省钱卡到帐中，请稍后查看");
+                            }
+                        }
+                    }
                     setPageView(result);
                     hideLoading();
                 }, throwable -> {
@@ -303,6 +330,21 @@ public class MoneyCardFragment extends BaseFragment {
                     Timber.e(throwable, throwable.getMessage());
                     hideLoading();
                 });
+    }
+    private void showMoneyCardInfoDialog(MoneySaveCardBean bean){
+        if (dialog == null) {
+            dialog = new MoneyCardDialog(requireActivity()).setData(bean)
+                    .withNextClick(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            //跳转个人中心
+                            pop();
+                        }
+                    });
+        }
+        if (!dialog.isShowing()) {
+            dialog.show();
+        }
     }
 
     /**
@@ -544,10 +586,10 @@ public class MoneyCardFragment extends BaseFragment {
         String desc = "";//省钱卡描述
         List<MoneyCardItemBean> list = new ArrayList<>();//优惠券列表数据
         if (applyInfo != null) {
-            if (applyInfo.getBackgroundUrl()!= null && !applyInfo.getBackgroundUrl().isEmpty()){
+            if (applyInfo.getBackgroundUrl() != null && !applyInfo.getBackgroundUrl().isEmpty()) {
                 backgroundUrl = applyInfo.getBackgroundUrl();
             }
-            if (applyInfo.getUnbuyBackgroundUrl()!= null && !applyInfo.getUnbuyBackgroundUrl().isEmpty()){
+            if (applyInfo.getUnbuyBackgroundUrl() != null && !applyInfo.getUnbuyBackgroundUrl().isEmpty()) {
                 unBackgroundUrl = applyInfo.getUnbuyBackgroundUrl();
             }
             list = applyInfo.getInterests();
@@ -569,23 +611,6 @@ public class MoneyCardFragment extends BaseFragment {
                 unBackgroundUrl = currentInfo.getUnbuyBackgroundUrl();
             }
             list = currentInfo.getInterests();
-            if (isRegister) {
-                isRegister = false;
-                //弹出省钱卡信息弹窗
-                if (dialog == null) {
-                    dialog = new MoneyCardDialog(requireActivity()).setData(cardBean)
-                            .withNextClick(new View.OnClickListener() {
-                                @Override
-                                public void onClick(View v) {
-                                    //跳转个人中心
-                                    pop();
-                                }
-                            });
-                }
-                if (!dialog.isShowing()) {
-                    dialog.show();
-                }
-            }
         }
         Glide.with(requireContext()).load(unBackgroundUrl).into(ivNoBg);
         Glide.with(requireContext()).load(backgroundUrl).into(ivHaveBg);
@@ -709,10 +734,12 @@ public class MoneyCardFragment extends BaseFragment {
      */
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onRegisterSuccess(MoneyCardEvent event) {
+        Log.e("省钱卡注册赠送流程","收到注册成功通知");
         //轮询刷新3次，弹出获取弹窗
         isRegister = true;
         round = 0;
-        loopCardInfo();
+        //loopCardInfo();
+        getMoneySaveCardInfo();
     }
 
     /**
@@ -728,6 +755,13 @@ public class MoneyCardFragment extends BaseFragment {
                 service.shutdownNow();
             }
         }, 0, 2, TimeUnit.SECONDS);
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+
+
+            }
+        }).start();
     }
 
     @Override

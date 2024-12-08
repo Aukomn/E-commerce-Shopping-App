@@ -214,16 +214,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 
     @BindView(R.id.ly_banner)
     Banner lyBanner;
-
-
     @BindView(R.id.iv_message)
     ImageView iv_message;
-
-    @BindView(R.id.iv_message_a)
-    ImageView iv_message_a;
-
-    @BindView(R.id.ly_birthday_bar)
-    LinearLayout ly_birthday_bar;
     @BindView(R.id.user_name)
     TextView userName;
     @BindView(R.id.money_saving_card_login)
@@ -268,6 +260,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     CardView cvUserCenterAd;
     @BindView(R.id.ly_user_center_ad)
     Banner lyUserCenterAd;
+    @BindView(R.id.clCardView)
+    ConstraintLayout clCardView;
 
 
     private String czz;
@@ -287,15 +281,14 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     private boolean mShouldScroll;
     private int mToPostion;
 
-    @OnClick({R.id.iv_message, R.id.ly_birthday_bar,
+    @OnClick({R.id.iv_message,
             R.id.tv_check_orders, R.id.ly_pre_payment,
             R.id.ly_pre_distribution, R.id.ly_distribution, R.id.ly_consumed_order, R.id.ly_refund_after_sales
             , R.id.tv_login_or_register, R.id.coupon_ly, R.id.iv_avatar, R.id.ly_about, R.id.ly_card, R.id.ly_pre_service,
-            R.id.iv_message_a, R.id.ly_receive_address})
+             R.id.ly_receive_address})
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_message:
-            case R.id.iv_message_a:
                 // 右上角 - 消息中心
                 startMessageIfLogin();
                 break;
@@ -378,9 +371,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 }
                 break;
 
-            case R.id.ly_birthday_bar:
+            /*case R.id.ly_birthday_bar:
                 ((SupportFragment) getParentFragment()).start(BirthdayBenefitsFragment.newInstance(birthdayImageUrl, birthdayThemeId));
-                break;
+                break;*/
 
         }
     }
@@ -2240,7 +2233,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMoneySaveCardList(positioner)
+                .getMoneySaveCardList(positioner,0)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -2257,6 +2250,12 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
      *
      */
     private void setMoneySaveCard(MoneySaveCardBean cardBean) {
+        if (cardBean.getCurrentDetail() == null && cardBean.getToApplyDetail() == null){
+            clCardView.setVisibility(View.GONE);
+            return;
+        }else {
+            clCardView.setVisibility(View.VISIBLE);
+        }
         ivRight.setVisibility(View.GONE);
         llCardDesc.setVisibility(View.VISIBLE);
         clCardNum.setVisibility(View.GONE);

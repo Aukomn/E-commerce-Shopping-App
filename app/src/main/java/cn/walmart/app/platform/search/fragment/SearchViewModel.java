@@ -6,6 +6,7 @@ import android.util.ArrayMap;
 import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
+import com.sobot.chat.camera.util.DeviceUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.ArrayList;
@@ -68,7 +69,8 @@ public class SearchViewModel extends BaseViewModel {
         if (isRecommended) {
             map = params.getRecommendedParams();
         } else {
-            map = params.getSearchParams();
+            String deviceId = DeviceUtil.getDeviceId(context.getContext());
+            map = params.getSearchParams(deviceId);
         }
 
         RetrofitClient.getInstance()

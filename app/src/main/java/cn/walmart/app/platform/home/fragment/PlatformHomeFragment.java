@@ -20,6 +20,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -179,9 +180,6 @@ public class PlatformHomeFragment extends BaseFragment {
     @BindView(R.id.iv_scan)
     ImageView iv_scan;
 
-    @BindView(R.id.iv_scan_style_A)
-    ImageView iv_scan_style_A;
-
     @BindView(R.id.ly_message)
     RelativeLayout ly_message;
 
@@ -257,6 +255,10 @@ public class PlatformHomeFragment extends BaseFragment {
 
     @BindView(R.id.iv_tab_arrow)
     AppCompatImageView ivTabArrow;
+    @BindView(R.id.bgHomeTop)
+    ImageView bgHomeTop;
+    @BindView(R.id.ly_search_style_A)
+    LinearLayout ly_search_style_A;
 
     QuickPopup mFullScreenPlayerPopup;
 
@@ -346,17 +348,17 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     @SuppressLint("WrongConstant")
-    @OnClick({R.id.iv_scan, R.id.iv_scan_style_A, R.id.ly_search, R.id.ly_search_style_A,
+    @OnClick({R.id.iv_scan, R.id.ly_search, R.id.ly_search_style_A,
             R.id.ly_message, R.id.ly_message_style_A, R.id.tv_location_open,
             R.id.city_name, R.id.city_name_style_A, R.id.location_view_close,
             R.id.iv_location_icon_style_A, R.id.tvDeliveryTime,
             R.id.tv_select_location, R.id.tv_open_positioning, R.id.rl_new_user_login, R.id.iv_tab_arrow})
     public void onClick(View view) {
         switch (view.getId()) {
-            case R.id.iv_scan:
+            /*case R.id.iv_scan:
             case R.id.iv_scan_style_A:
                 ((SupportFragment) getParentFragment()).start(QRCodeScanFragment.newInstance(TYPE_UNKNOWN).setBaseFragment(this));
-                break;
+                break;*/
             case R.id.ly_search:
             case R.id.ly_search_style_A:
                 ((SupportFragment) getParentFragment()).start(PlatformSearchFragment.newInstance("platformHome"));
@@ -453,41 +455,6 @@ public class PlatformHomeFragment extends BaseFragment {
 
     PermissionExplainPopup permissionExplainPopup;
 
-//    public void checkCity() {
-//        startActivityForResult(new Intent(getContext(), SelectCityActivity.class), REQUEST_CODE_SELECT_CITY);
-//    }
-
-//    @Override
-//    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-//        super.onActivityResult(requestCode, resultCode, data);
-//        if (resultCode == Activity.RESULT_OK) {
-//            switch (requestCode) {
-//                case REQUEST_CODE_SELECT_CITY:
-//
-//                    ShareInfo info = ShareInfo.getInstance();
-//                    city_name.setText(info.getCity());
-//                    city_name_style_A.setText(info.getCity());
-//
-//                    break;
-//                case REQUEST_CODE_OPEN_GPS:
-//                    positioning_failed.setVisibility(View.GONE);
-//                    ly_positioning_instructions.setVisibility(View.GONE);
-//                    homePageLocation();
-//                    break;
-//            }
-//        } else {
-//            switch (requestCode) {
-//                case REQUEST_CODE_OPEN_GPS:
-//                    if (isGpsOPen(getContext())) {
-//                        homePageLocation();
-//                        positioning_failed.setVisibility(View.GONE);
-//                        ly_positioning_instructions.setVisibility(View.GONE);
-//                    }
-//                    break;
-//            }
-//        }
-//    }
-
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_platform_home;
@@ -514,14 +481,14 @@ public class PlatformHomeFragment extends BaseFragment {
     public void onSupportVisible() {
         super.onSupportVisible();
 
-        ImmersionBar.with(this).titleBar(R.id.ly_search_bar_style_A).statusBarColor("#0787F3").init();
+        ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#0787F3").init();
         if (!StringUtil.isEmpty(statusBarColor)) {
-            ImmersionBar.with(this).titleBar(R.id.ly_search_bar_style_A).statusBarColor(statusBarColor).init();
+            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();
         }
         if (statusBarStyle == 1) {
-            ImmersionBar.with(this).titleBar(R.id.ly_search_bar_style_A).init();
+            ImmersionBar.with(this).titleBar(R.id.titleBar).init();
         } else if (statusBarStyle == 2) {
-            ImmersionBar.with(this).titleBar(R.id.ly_search_bar).init();
+            ImmersionBar.with(this).titleBar(R.id.titleBar).init();
         }
 
         if (isHomeModel) {
@@ -536,7 +503,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 mActiveSmallIV.setVisibility(View.GONE);
             }
 
-            getQrCodeConfig();
+            //getQrCodeConfig();
 
             if (city_name_style_A != null && !StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
                 city_name_style_A.setText(ShareInfo.getInstance().getAddress());
@@ -1068,12 +1035,18 @@ public class PlatformHomeFragment extends BaseFragment {
                         positioning_failed.setVisibility(View.GONE);
                     }
                     //背景颜色
-                    String bgColor = ReleasePageBeans.getBgColor();
+                    String bgImg = ReleasePageBeans.getBgImg();
+                    if (bgImg == null || bgImg.isEmpty()){
+                        bgHomeTop.setBackgroundColor(Color.parseColor("#0787f3"));
+                    }else {
+                        Glide.with(getContext()).load(bgImg).into(bgHomeTop);
+                    }
+                    /*String bgColor = ReleasePageBeans.getBgColor();
                     if (!StringUtil.isEmpty(bgColor)) {
                         rl_home_bg.setBackgroundColor(Color.parseColor(bgColor));
                         ((HomeRefreshHeader) mRefreshLy.getRefreshHeader()).setBgColor(bgColor);
                         mRefreshLy.setBackgroundColor(Color.parseColor(bgColor));
-                    }
+                    }*/
                     final List<PlatformPageMultiItem> multiItems = transformDataForProvider(ReleasePageBeans);
                     if (multiItems == null || multiItems.size() == 0) {
                         mCmsHomeAdapter.setEmptyView(getEmptyView());
@@ -1117,6 +1090,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 }
                 itemIds.add(module.getId());
                 final String widgets_type = module.getTemplateCode();
+
                 Log.v("accv2", "widgets_type==5" + widgets_type);
                 //功能导航(金刚区)img-text-nav, 橱窗组件 showcase, 商品推荐组件 goods-recommend, 商品模块组件 goods,
                 // 商品分栏组件 tabs, 热区图组件 img-map, 优惠券组件 coupon
@@ -1227,7 +1201,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     }
                 });
                 statusBarStyle = style;
-                ImmersionBar.with(this).titleBar(R.id.ly_search_bar_style_A).init();
+                ImmersionBar.with(this).titleBar(R.id.titleBar).init();
             }
 
             if (backgroundBean != null && !hasBackgroundImg) {
@@ -1235,94 +1209,32 @@ public class PlatformHomeFragment extends BaseFragment {
                 String color = backgroundBean.getColor();
                 if (!StringUtil.isEmpty(color)) {
                     statusBarColor = color;
-                    ImmersionBar.with(this).titleBar(R.id.ly_search_bar_style_A).statusBarColor(color).init();
+                    ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(color).init();
                     mSearchBarLy_style_A.setBackgroundColor(Color.parseColor(color));
                 } else {
-                    ImmersionBar.with(this).titleBar(R.id.ly_search_bar_style_A).statusBarColor("#ffffff").init();
+                    ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#ffffff").init();
                 }
             }
 
             if (!StringUtil.isEmpty(searchIcon)) {
                 //Glide.with(getContext()).load(urlSwitch(searchIcon)).into(tv_search_icon_style_A);
             }
-            if (!StringUtil.isEmpty(scanIcon)) {
+            /*if (!StringUtil.isEmpty(scanIcon)) {
                 Glide.with(getContext()).load(urlSwitch(scanIcon)).into(iv_scan_style_A);
-            }
+            }*/
             if (!StringUtil.isEmpty(locationIcon)) {
                 Glide.with(getContext()).load(urlSwitch(locationIcon)).into(iv_location_icon_style_A);
             }
             if (!StringUtil.isEmpty(downIcon)) {
                 Glide.with(getContext()).load(urlSwitch(downIcon)).into(iv_down_icon_style_A);
             }
-            /*if (!StringUtil.isEmpty(newsIcon)) {
-                Glide.with(getContext()).load(urlSwitch(newsIcon)).into(iv_message_style_A);
-            }*/
             if (rightIconList != null && rightIconList.size() > 0) {
                 Glide.with(getContext()).load(urlSwitch(rightIconList.get(0).getImg())).into(iv_message_style_A);
             }
-
             if (!StringUtil.isEmpty(searchTxt)) {
                 search_tips_style_A.setText(searchTxt);
             }
-            //ly_message_style_A.setVisibility(btnShow.getDisplayNews() ? View.VISIBLE : View.GONE);
-            iv_scan_style_A.setVisibility(View.GONE);
-            //ly_location_style_A.setVisibility(btnShow.getDisplayLocation() ? View.VISIBLE : View.GONE);
-
-        } else if (style == 2) {
-            mSearchBarLy.setVisibility(View.VISIBLE);
-            mSearchBarLy_style_A.setVisibility(View.VISIBLE);
-
-            boolean hasBackgroundImg = false;
-            String backgroundImg = templateVariable.getBackgroundImg();
-            if (!StringUtil.isEmpty(backgroundImg)) {
-                hasBackgroundImg = true;
-                Glide.with(this).asBitmap().load(backgroundImg).into(new SimpleTarget<Bitmap>() {
-                    @Override
-                    public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                        Drawable drawable = new BitmapDrawable(resource);
-                        mSearchBarLy.setBackground(drawable);
-                    }
-                });
-                statusBarStyle = style;
-                ImmersionBar.with(this).titleBar(R.id.ly_search_bar).init();
-            }
-
-            if (backgroundBean != null && !hasBackgroundImg) {
-                String color = backgroundBean.getColor();
-                if (!StringUtil.isEmpty(color)) {
-                    statusBarColor = color;
-                    ImmersionBar.with(this).titleBar(R.id.ly_search_bar).statusBarColor(color).init();
-                    mSearchBarLy.setBackgroundColor(Color.parseColor(color));
-                } else {
-                    ImmersionBar.with(this).titleBar(R.id.ly_search_bar).statusBarColor("#ffffff").init();
-                }
-            }
-
-            if (!StringUtil.isEmpty(searchIcon)) {
-                Glide.with(getContext()).load(urlSwitch(searchIcon)).into(tv_search_icon);
-            }
-
-            if (!StringUtil.isEmpty(scanIcon)) {
-                Glide.with(getContext()).load(urlSwitch(scanIcon)).into(iv_scan);
-            }
-
-            if (!StringUtil.isEmpty(locationIcon)) {
-                Glide.with(getContext()).load(urlSwitch(locationIcon)).into(iv_location_icon);
-            }
-            if (!StringUtil.isEmpty(downIcon)) {
-                Glide.with(getContext()).load(urlSwitch(downIcon)).into(iv_down_icon);
-            }
-            if (!StringUtil.isEmpty(newsIcon)) {
-                Glide.with(getContext()).load(urlSwitch(newsIcon)).into(iv_message);
-            }
-
-            if (!StringUtil.isEmpty(searchTxt)) {
-                search_tips.setText(searchTxt);
-            }
-
-            /*ly_message.setVisibility(btnShow.getDisplayNews() ? View.VISIBLE : View.GONE);
-            iv_scan.setVisibility(btnShow.getDisplayScan() ? View.VISIBLE : View.GONE);
-            ly_location.setVisibility(btnShow.getDisplayLocation() ? View.VISIBLE : View.GONE);*/
+            //iv_scan_style_A.setVisibility(View.GONE);
         }
     }
 
@@ -1428,6 +1340,13 @@ public class PlatformHomeFragment extends BaseFragment {
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
                         .setHolderStatus(totalDy > screenHeight));
+                /*if (totalDy < 100){
+                    int searchWidth = ly_search_style_A.getWidth() - dy;
+                    ViewGroup.LayoutParams layoutParams = ly_search_style_A.getLayoutParams();
+                    layoutParams.width = searchWidth;
+                    ly_search_style_A.setLayoutParams(layoutParams);
+                }*/
+
 
                 View lastChildView = recyclerView.getLayoutManager().getChildAt(recyclerView.getLayoutManager().getChildCount() - 1);
                 int lastChildBottom = lastChildView.getBottom();

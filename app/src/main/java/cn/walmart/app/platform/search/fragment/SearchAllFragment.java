@@ -223,6 +223,13 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     }
 
     @Override
+    public void onLazyInitView(@Nullable Bundle savedInstanceState) {
+        super.onLazyInitView(savedInstanceState);
+        tv_sale_num.setText("综合");
+        tv_price.setText("筛选");
+    }
+
+    @Override
     public void onDestroy() {
         super.onDestroy();
         EventBus.getDefault().unregister(this);
@@ -277,12 +284,19 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 cb_sort_saleNum.setChecked(true);
                 cb_price.setChecked(false);
                 String text = tv_sale_num.getText().toString();
+                if (text.equals("综合")) {
+                    text = FilterView.SORT_DEFAULT;
+                }
                 filterView.showImproveSortView(true, text, (closeClick, name, fieldType, sortType) -> {
                     cb_sort_saleNum.setChecked(false);
                     if (closeClick) {
                         return;
                     }
-                    tv_sale_num.setText(name);
+                    if (name.equals(FilterView.SORT_DEFAULT)) {
+                        tv_sale_num.setText("综合");
+                    } else {
+                        tv_sale_num.setText(name);
+                    }
                     if (fieldType == null) {
                         tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
                     } else {
@@ -311,7 +325,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     } else {
                         tv_price.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
                     }
-                    tv_price.setText(name);
+//                    tv_price.setText(name);
 
                     resetDataAndMode();
                     params.firstPage();

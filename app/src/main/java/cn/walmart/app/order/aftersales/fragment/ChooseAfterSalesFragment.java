@@ -38,11 +38,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.blankj.utilcode.util.GsonUtils;
-import com.blankj.utilcode.util.NetworkUtils;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 
+import com.huawei.hms.framework.common.NetworkUtil;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
@@ -54,6 +54,7 @@ import com.luck.picture.lib.basic.PictureSelector;
 import com.luck.picture.lib.config.PictureConfig;
 import com.luck.picture.lib.config.SelectMimeType;
 import com.luck.picture.lib.entity.LocalMedia;
+import com.shuyu.gsyvideoplayer.utils.NetworkUtils;
 import com.sobot.chat.api.apiUtils.GsonUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -217,10 +218,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 for (int kkk = 0; kkk < supportedReturnTypes.size(); kkk++) {
                     if (supportedReturnTypes.get(kkk).getType().equals("2")) {
                         Map map = JSONObject.parseObject(supportedReturnTypes.get(kkk).getProportionMap(), Map.class);
-                        Log.v("--->selectresultlist", "map.size()=" + map.size());
-                        if (map.size() == 0) {
-
-                        } else {
+                        if (map.size()> 0) {
                             String[] splits = supportedReturnTypes.get(kkk).getProportionMap().split(",");
                             for (int iii = 0; iii < splits.length; iii++) {
                                 MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean proportionDTO3 = new MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean();
@@ -237,15 +235,17 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                         }
                     }
                 }
+
                 selectresultlist.get(index).setProportionlist(proportionBeanList);
+
                 for (int kkk = 0; kkk < selectresultlist.get(index).getSupportedReturnTypes().size(); kkk++) {
+                    Log.v("--->selectresultlist", "getSupportedReturnTypes="+selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType());
                     if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
                         selectresultlist.get(index).setTotalAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice(), selectresultlist.get(index).getApplynum()).toString());
                     }
                 }
+                Log.v("--->selectresultlist", "2");
             }
-
-
 
             tv_apply.setText("提交申请(" + selectresultlist.size() + ")");
             chooseAfterSalesAdapter.setNewData(selectresultlist);
@@ -254,6 +254,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
             for (int index = 0; index < selectresultlist.size(); index++) {
                 addresult = BigDecimalUtils.add1(addresult, selectresultlist.get(index).getTotalAmount()).toString();
             }
+            Log.v("--->selectresultlist", "6");
             tvPrice.setText("¥ " + addresult);
             chooseAfterSalesAdapter.setChoosepercent(new ChooseAfterSalesAdapter.Choosepercent() {
                 @Override
@@ -261,14 +262,13 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     addresult = "0";
                     for (int index = 0; index < selectresultlist.size(); index++) {
                         addresult = BigDecimalUtils.add1(addresult, selectresultlist.get(index).getTotalAmount()).toString();
-
                     }
                     tvPrice.setText("¥ " + addresult);
                 }
             });
         } catch (Exception e) {
             e.printStackTrace();
-            Log.v("--->selectlist", "itemList=" + e.getMessage());
+
         }
 
         View head_chooseaftersales = LayoutInflater.from(requireContext()).inflate(R.layout.head_chooseaftersales, null);
@@ -305,6 +305,10 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         selectPicAdapter.setOnItem(new SelectPicAdapter.OnItemClick() {
             @Override
             public void Click(int position) {
+                if(!NetworkUtils.isConnected(requireContext())){
+                    ToastUtils.show(R.string.network_errormsg);
+                    return;
+                }
                 if (TextUtils.isEmpty(returnPicList.get(position))) {
                     addImage();
                 }
@@ -370,6 +374,11 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         tv_apply.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if(!NetworkUtils.isConnected(requireContext())){
+                    ToastUtils.show(R.string.network_errormsg);
+                    return;
+                }
+
                 if (type.isEmpty()) {
                     ToastUtils.show("请选择退款方式");
                     return;
@@ -456,12 +465,20 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         tv_phone.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if(!NetworkUtils.isConnected(requireContext())){
+                    ToastUtils.show(R.string.network_errormsg);
+                    return;
+                }
                doContractService(contactMobileNo);
             }
         });
         tv_select_reason.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if(!NetworkUtils.isConnected(requireContext())){
+                    ToastUtils.show(R.string.network_errormsg);
+                    return;
+                }
                 getCancelReason(getArguments().getString(EXTRA_ORDER_CODE));
             }
         });
@@ -469,8 +486,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         getmyorderdetailOrderCode();
     }
     @SuppressLint("CheckResult")
-    public void storeInfo()
-    {
+    public void storeInfo() {
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -482,8 +498,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     Log.d("=====STOREID==", "==" + new Gson().toJson(result.data));
                     hideLoading();
                     if (result != null && result.code.equals("0")) {
-
-                        tv_store_address.setText("门店地址:" + result.data.detailAddress);
+                        tv_store_address.setText("门店地址:" + result.data.provinceName+result.data.cityName+result.data.regionName+ result.data.detailAddress+ result.data.storeName);
                         contactMobileNo = result.data.contactMobileNo;
                     }
                 }, throwable -> {
@@ -592,7 +607,6 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
                         HashMap<String, String> map = new HashMap<>();
                         map.put("file", str);
-
                         Log.v("accv", "photoBase64==" + photoBase64);
                         return RetrofitClient.getInstance().getNewApiService()
                                 .putStringWithForm(map)
