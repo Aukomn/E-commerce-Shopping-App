@@ -288,6 +288,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         } else if (improveType.equals("11")) {
             improveViewModel.getImproveEntityDeliverFee(this, storeId, false);
         }
+        sort_saleNum_name.setText(FilterView.SORT_SALE_NUM_FROM_HIGH_TO_LOW);
     }
 
     private String tagDialogTitle;
