@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:layout_width="@dimen/dp_104"
     android:layout_height="@dimen/dp_205"
@@ -18,13 +19,29 @@
         app:cardElevation="@dimen/dp_0"
         app:cardUseCompatPadding="true"
         android:background="@drawable/bg_new_customer_item_picture">
-        <ImageView
-            android:id="@+id/iv_home_new_customer_shopping"
-            android:layout_width="@dimen/dp_104"
-            android:layout_height="@dimen/dp_104"
-            android:scaleType="fitXY"
-            android:src="@mipmap/girl_avatar"
-            android:background="@drawable/bg_home_new_customer_adapter_view_image"/>
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:id="@+id/iv_home_new_customer_shopping"
+                android:layout_width="@dimen/dp_104"
+                android:layout_height="@dimen/dp_104"
+                android:scaleType="fitXY"
+                android:src="@mipmap/girl_avatar"
+                android:background="@drawable/bg_home_new_customer_adapter_view_image"/>
+
+            <TextView
+                android:id="@+id/tv_new_customer_failure_state"
+                android:layout_width="@dimen/dp_104"
+                android:layout_height="@dimen/dp_104"
+                android:background="#99000000"
+                android:gravity="center"
+                android:text="已售完"
+                android:textColor="@color/color_white"
+                android:textSize="15sp"
+                android:visibility="gone"
+                />
+        </RelativeLayout>
 
     </androidx.cardview.widget.CardView>
     <RelativeLayout

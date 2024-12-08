@@ -185,6 +185,14 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             }else {
                 tv_goods_count.setVisibility(View.GONE);
             }
+            if(null != item.getPricedData()){
+                if(0 > item.getPricedData().getStockNum()){
+                    helper.getView(R.id.add).setEnabled(false);
+                    helper.getView(R.id.add).setAlpha(0.4f);
+                    helper.getView(R.id.tv_new_customer_failure_state).setVisibility(View.VISIBLE);
+                }
+            }
+
             TextView tv_send_type_new = holder.getView(R.id.tv_send_type_new);
             if(0 != item.getDeliveryType()){
                     /*setDeliveryLabel(ivSendType,item.deliveryTags.get(0));*/

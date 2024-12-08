@@ -125,6 +125,30 @@ public class TemplateVariableBean {
     private int bgStyle;// 背景样式 1是背景色 2是背景图
 
     private int rowCouponNum;  // 每行券个数
+    /**
+     * 展示/隐藏商品角标;
+     * (仅控制: 右上角、左上角
+     * 位置标签)
+     * 商品角标
+     * 否
+     * 开关
+     * #默认隐藏
+     * #后台演示页面显示固定参考效果，前台根据已添
+     * 加商品的商品角标展示准确数值
+     */
+    private boolean showCorner;
+    /**
+     * 展示/隐藏营销标签(控制:满促、优惠券标签)
+     * 新人价标签当用户是新人时默认展示，不通过本选
+     * 项控制;
+     * 营销标签
+     * 否
+     * 开关
+     * #默认隐藏
+     * #后台演示页面显示固定参考效果，前台根据已添
+     * 加商品的商品标签展示准确数值
+     */
+    private boolean showHermesLabel;
 
     private List<MagicCubesBean> magicCubes;
 
@@ -963,5 +987,21 @@ public class TemplateVariableBean {
 
     public void setRowCouponNum(int rowCouponNum) {
         this.rowCouponNum = rowCouponNum;
+    }
+
+    public boolean isShowCorner() {
+        return showCorner;
+    }
+
+    public void setShowCorner(boolean showCorner) {
+        this.showCorner = showCorner;
+    }
+
+    public boolean isShowHermesLabel() {
+        return showHermesLabel;
+    }
+
+    public void setShowHermesLabel(boolean showHermesLabel) {
+        this.showHermesLabel = showHermesLabel;
     }
 }
