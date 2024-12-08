@@ -251,6 +251,14 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     private DeliveryTimeListDialog timeListDialog;
     private Map<Long, WalmartCheckoutBean.EstimateTimeList> checkedMap = new HashMap<>();
     private void showDeliveryTime(List<WalmartCheckoutBean.EstimateDateTimeList> estimateDateTimeList, WalmartCheckoutBean item) {
+        WalmartCheckoutBean.DeliveryMode deliveryMode = item.getDeliveryMode();
+        if(deliveryMode != null){
+            WalmartCheckoutBean.EstimateTimeList estimateTime = new WalmartCheckoutBean.EstimateTimeList();
+            estimateTime.setBeginTime(deliveryMode.getEstimateStartTime());
+            estimateTime.setEndTime(deliveryMode.getEstimateEndTime());
+            estimateTime.setEstimateDate(deliveryMode.getEstimateDate());
+            checkedMap.put(item.getOrderId(), estimateTime);
+        }
         timeListDialog = new DeliveryTimeListDialog(fragment.getContext(), fragment, checkedMap);
         timeListDialog.setOrderId(item.getOrderId());
         timeListDialog.setTimeData(estimateDateTimeList);
@@ -263,7 +271,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                 }
                 callBackListener.onItemClick(data, item);
                 Log.v("dsasasss","=="+item.getOrderId());
-                checkedMap.put(item.getOrderId(), data);
+                //checkedMap.put(item.getOrderId(), data);
             }
         });
         if (!timeListDialog.isShowing()) {

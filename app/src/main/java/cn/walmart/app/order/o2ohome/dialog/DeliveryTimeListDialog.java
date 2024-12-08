@@ -215,7 +215,7 @@ public class DeliveryTimeListDialog extends BaseDialog {
                     hashMap.put(optionalBean.getEstimateDateStr(), optionalBean.getEstimateTimeList());
                     for (WalmartCheckoutBean.EstimateTimeList estimateTimeList : optionalBean.getEstimateTimeList()){
                         estimateTimeList.setEstimateDate(optionalBean.getEstimateDateStr());
-                        //比较一下，选中之前的选中状态
+                        //比较一下，选中状态
                         if(checkedEstimateTime != null){
                             if (WalmartCheckoutBean.EstimateTimeList.areFieldsEqual(checkedEstimateTime, estimateTimeList)) {
                                 estimateTimeList.setSelected(true);
@@ -225,9 +225,14 @@ public class DeliveryTimeListDialog extends BaseDialog {
                 }
             }
         }
+        //找一下左边选中的位置
+        if(checkedEstimateTime != null){
+            String estimateDate = checkedEstimateTime.getEstimateDate();
+            selectTodayItem = catalogueList.indexOf(estimateDate);
+        }
         catalogueAdapter.setNewData(catalogueList);
-        if (catalogueList.size() > 0 && hashMap.containsKey(catalogueList.get(0))) {
-            catalogueContentAdapter.setNewData(hashMap.get(catalogueList.get(0)));
+        if (catalogueList.size() > 0 && hashMap.containsKey(catalogueList.get(selectTodayItem))) {
+            catalogueContentAdapter.setNewData(hashMap.get(catalogueList.get(selectTodayItem)));
         }
     }
 
