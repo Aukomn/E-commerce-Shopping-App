@@ -33,6 +33,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.gyf.immersionbar.ImmersionBar;
 import com.mcxtzhang.swipemenulib.SwipeMenuLayout;
+import com.nostra13.universalimageloader.utils.L;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -639,28 +640,53 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
     }
 
-    private boolean getAllCheckState() {
-        try {
-            if (cartBean != null) {
-                int totalNum = 0;
-                int checkNum = 0;
-                for (int i = 0; i < cartBean.getCartStoreList().size(); i++) {
-                    for (int k = 0; k < cartBean.getCartStoreList().get(i).getCartStoreHermesList().size(); k++) {
-                        totalNum += cartBean.getCartStoreList().get(i).getCartStoreHermesList().get(k).getItemList().size();
-                        for (int m = 0; m < cartBean.getCartStoreList().get(i).getCartStoreHermesList().get(k).getItemList().size(); m++) {
-                            if (cartBean.getCartStoreList().get(i).getCartStoreHermesList().get(k).getItemList().get(m).getChecked() == 1) {
-                                checkNum += 1;
-                            }
-                        }
-                    }
+    boolean[] state;
 
+    private boolean getAllCheckState(int size, int position, boolean isChecked) {
+        try {
+//            int totalNum = 0;
+//            int checkNum = 0;
+
+//            if (firstItemAdapter != null) {
+//                totalNum = size;
+            state[position] = isChecked;
+
+//            }
+            for (int s = 0; s < size; s++) {
+                if (!state[s]) {
+                    return false;
                 }
-                if (totalNum != 0) {
-                    if (totalNum == checkNum) {
-                        return true;
-                    }
-                }
+
             }
+            return true;
+//            L.e("YAN" + "totalNum" + totalNum + "checkNum=" + checkNum);
+//
+//            if (totalNum != 0) {
+//                if (totalNum == checkNum) {
+//                    L.e("YAN" + "totalNum" + totalNum + "checkNum=" + checkNum);
+//                    return true;
+//                }
+//            }
+//            if (cartBean != null) {
+//                int totalNum = 0;
+//                int checkNum = 0;
+//                for (int i = 0; i < cartBean.getCartStoreList().size(); i++) {
+//                    for (int k = 0; k < cartBean.getCartStoreList().get(i).getCartStoreHermesList().size(); k++) {
+//                        totalNum += cartBean.getCartStoreList().get(i).getCartStoreHermesList().get(k).getItemList().size();
+//                        for (int m = 0; m < cartBean.getCartStoreList().get(i).getCartStoreHermesList().get(k).getItemList().size(); m++) {
+//                            if (cartBean.getCartStoreList().get(i).getCartStoreHermesList().get(k).getItemList().get(m).getChecked() == 1) {
+//                                checkNum += 1;
+//                            }
+//                        }
+//                    }
+//
+//                }
+//                if (totalNum != 0) {
+//                    if (totalNum == checkNum) {
+//                        return true;
+//                    }
+//                }
+//            }
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -970,10 +996,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             rl_invalid.setVisibility(View.GONE);
                             llCartNoMore.setVisibility(View.GONE);
                         }
-                        cb_item_choice.setChecked(getAllCheckState());
+
                         firstItemAdapter = new FirstItemAdapter(mList);
                         rvListOne.setAdapter(firstItemAdapter);
-
+                        state = new boolean[mList.size()];
                         if (result.getHermesList() != null && result.getHermesList().size() > 0) {
                             NewCartBean.HermesBean hermesBean = result.getHermesList().get(0);
 
@@ -1002,13 +1028,13 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         } else {
                             ticket_rl.setVisibility(View.GONE);
                         }
+
                     } catch (NullPointerException |
                              ArrayIndexOutOfBoundsException e) {
                         ticket_rl.setVisibility(View.GONE);
 
                         e.printStackTrace();
                     }
-
 
                     if (mList == null || mList.size() == 0) {
                         DialogUtil.dismissYJGLoadingDialog();
@@ -1357,7 +1383,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             recyclerView.setAdapter(adapter);
 //            adapter.setNewData(itemListBeanList);
             adapter.notifyDataSetChanged();
-            CheckBox checkBox = baseViewHolder.getView(R.id.cb_item_choice);
+            CheckBox checkBox = baseViewHolder.getView(R.id.cb_item_choice_fir);
             int checkNum = 0;
             for (int i = 0; i < itemListBeanList.size(); i++) {
                 if (itemListBeanList.get(i).getChecked() == 1) {
@@ -1371,12 +1397,14 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             }
 //            int position = baseViewHolder.getBindingAdapterPosition();
             int position = baseViewHolder.getAdapterPosition();
+            cb_item_choice.setChecked(getAllCheckState(getData().size(), position, checkNum == itemListBeanList.size()));
 
             checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
                 @Override
                 public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                     //店铺全选
                     doChoiceAll(position, isChecked);
+
                 }
             });
 
