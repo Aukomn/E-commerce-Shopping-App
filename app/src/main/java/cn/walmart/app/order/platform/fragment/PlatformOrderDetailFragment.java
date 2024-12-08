@@ -294,6 +294,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     LinearLayout ll_LookMoreShopList;
     @BindView(R.id.ll_peisongXQ)
     ConstraintLayout ll_peisongXQ;
+    @BindView(R.id.tv_delivery_details)
+    TextView tv_delivery_details;
     @BindView(R.id.recy_StoreView)
     RecyclerView recy_StoreView;
     @BindView(R.id.cardview_more)
@@ -451,7 +453,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             , R.id.btn_apply_refund, R.id.btn_apply_after_sales, R.id.btn_refund_detail, R.id.btn_immediately_rate, R.id.btn_add_rate, R.id.user_protocol,
             R.id.btn_delivery_check, R.id.btn_logistics_track, R.id.btn_confirm_order, R.id.ll_right, R.id.tv_order_code_copy, R.id.ll_right_sun, R.id.order_detail_phone_linear, R.id.order_detail_wecht_linear,
             R.id.order_detail_red_package_fragment, R.id.order_detail_red_package_close, R.id.fr_lucky, R.id.btn_sun_order, R.id.tv_more_details
-    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.ll_peisongXQ,R.id.btn_OpenFP,R.id.btn_LookInvoice,R.id.iv_kefuBtn,R.id.btn_MoreOrBtn
+    ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.tv_delivery_details,R.id.btn_OpenFP,R.id.btn_LookInvoice,R.id.iv_kefuBtn,R.id.btn_MoreOrBtn
     ,R.id.tv_shanchudingdan,R.id.tv_shenqingshou,R.id.tv_ZaiCiOpen,R.id.btn_GouPingJBtn})
     void onClick(View view) {
         switch (view.getId()) {
@@ -703,7 +705,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 }
                 break;
-            case R.id.ll_peisongXQ://配送详情
+            case R.id.tv_delivery_details://配送详情
                 start(DistributionFragment.newInstance(orderId,extField1));
                 break;
             case R.id.btn_OpenFP://开发票
@@ -2131,12 +2133,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //            marker.setTitle("商家已接单");
 //            marker.showInfoWindow();
 //        }
-        if(result.getOrderStatus()==1010){
-            binding.tvTips.setText("后订单关闭,请及时付款");
-        }else {
-            tw_activeNew_timer.setVisibility(View.GONE);
-            binding.tvTips.setText(result.headerVO.statusDescribe+"");
-        }
+
         if(result.operations.canShowInvoice.display) {//查看发票
             tv_invoice.setText("已开票");
             ly_invoice.setVisibility(View.VISIBLE);
@@ -2347,7 +2344,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             ly_remarkNew.setVisibility(View.VISIBLE);
         } else {
             ly_remarkNew.setVisibility(View.VISIBLE);
-            tv_remarkNew.setText(ordersBean.getOrderRemarkUser());
+            tv_remarkNew.setText(ordersBean.getOrderRemarkUser()+"");
         }
         if(result.getOrderSource()==19){
             ly_remarkNew.setVisibility(View.GONE);
@@ -2394,6 +2391,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     getNewDataList();
                 }else {
                     getetLogisticInfoType();
+                    ordergetLogisticInfo();
                 }
                 binding.viewDelivery.rootLayout.setVisibility(View.VISIBLE);
             }
@@ -2630,12 +2628,19 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 helper.setText(R.id.tv_phone_home, mobile.substring(0, 3) + "****" + mobile.substring(7, 11));
             }
         }
-
+//        if(result.getOrderStatus()==1010){
+//            binding.tvTips.setText("后订单关闭,请及时付款");
+//        }else {
+//            tw_activeNew_timer.setVisibility(View.GONE);
+//            binding.tvTips.setText(result.headerVO.statusDescribe+"");
+//        }
         if (result.getOrderStatus() == 1010) {
             TimerWidget mPaymentTimeoutLy = helper.getView(R.id.tw_active_timer);
 //            String endTime = result.getCountDownEndTimeStr();
             String endTime = result.headerVO.countDownEndTimeStr+"";
             Log.d("====endTime==","=="+endTime);
+            binding.tvTips.setText(result.headerVO.statusDescribe+"");
+
             if (!TextUtils.isEmpty(endTime)) {
                 long longEndTime = DateUtil.timestampFromTime(endTime, DateUtil.DateFormatYMdHms);
                 mPaymentTimeoutLy.start(longEndTime - System.currentTimeMillis());
@@ -2659,9 +2664,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 mPaymentTimeoutLy.allShowZero();
             }
 
-            helper.setGone(R.id.tw_active_timer, true);
         } else {
-            helper.setGone(R.id.tw_active_timer, false);
+            tw_activeNew_timer.setVisibility(View.GONE);
+            binding.tvTips.setText(result.headerVO.statusDescribe+"");
         }
 
         //信息
@@ -2786,6 +2791,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .subscribe(result -> {
                     hideLoading();
                     if (result != null && result.code.equals("0")) {
+
                         tv_peisongren_desc.setText("配送员："+result.data.courierName);
                         phonePS=result.data.courierPhone;
                         if(result.data.longitude>0){
@@ -2800,7 +2806,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                             aMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(result.data.latitude,
                                     result.data.longitude), 15));
                         }
-
                         if(!TextUtils.isEmpty(result.data.courierName)){
                             ll_user_info_PS.setVisibility(View.VISIBLE);
                         }else {
@@ -2812,8 +2817,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                             ll_lianxiPhone.setVisibility(View.GONE);
                         }
                         if(!TextUtils.isEmpty(result.data.latestUpdateTime)){
+                            tv_create_time.setVisibility(View.VISIBLE);
                             tv_create_time.setText(""+result.data.latestUpdateTime);
+                        }else {
+                            tv_create_time.setVisibility(View.GONE);
                         }
+
 
                     }
                 }, throwable -> {
@@ -2821,6 +2830,33 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //                    showToast(throwable.getMessage());
                 });
     }
+    private void ordergetLogisticInfo() {
+        HashMap<String, Object> map = new HashMap<>();
+        map.put("orderCode",orderId);
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .ordergetLogisticInfo(map)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    hideLoading();
+                    Log.d("==极速达===","444=="+result.data.deliveryCompanyName);
+                    if (result != null && result.code.equals("0")) {
+                        if(result.data.detailVOList.size()>0){
+                            tv_delivery_details.setVisibility(View.VISIBLE);
+                        }else {
+                            tv_delivery_details.setVisibility(View.GONE);
+                        }
+                    }
+                }, throwable -> {
+
+                    hideLoading();
+                });
+
+    }
+
     private void getNewDataList() {
         HashMap<String, Object> map = new HashMap<>();
         map.put("orderCode", orderId);
@@ -2836,18 +2872,24 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     Log.d("====物流信息=2=",""+result);
                     if (result != null && result.code.equals("0")) {
                         tv_peisongren_desc.setText("快递公司："+result.data.orderInfoDelivery.deliverySheetCompanyName);
-//                        if(result.data.logisticsStatusLogs.size()>=0){
-//                            ll_peisongXQ.setEnabled(true);
-//                        }else {
-//                            ll_peisongXQ.setEnabled(false);
-//                        }
-                        if(!TextUtils.isEmpty(result.data.orderInfoDelivery.deliverySheetCompanyName)){
+                        if(result.data.logisticsStatusLogs.size()>0){
+                            tv_delivery_details.setVisibility(View.VISIBLE);
                             ll_user_info_PS.setVisibility(View.VISIBLE);
                         }else {
                             ll_user_info_PS.setVisibility(View.GONE);
+                            tv_delivery_details.setVisibility(View.GONE);
                         }
+
+//                        if(!TextUtils.isEmpty(phonePS)){
+//                            ll_lianxiPhone.setVisibility(View.VISIBLE);
+//                        }else {
+                            ll_lianxiPhone.setVisibility(View.GONE);
+//                        }
                         if(!TextUtils.isEmpty(result.data.latestUpdateTime)){
+                            tv_create_time.setVisibility(View.VISIBLE);
                             tv_create_time.setText(""+result.data.latestUpdateTime);
+                        }else {
+                            tv_create_time.setVisibility(View.GONE);
                         }
 
                     } else {
@@ -2919,7 +2961,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .setRightText("确认删除")
                 .withRightClick(v -> {
                     showLoading();
-
                     Map<String, Object> body = new ArrayMap<>();
                     body.put("orderCode", orderNo);
                     RetrofitClient.getInstance()

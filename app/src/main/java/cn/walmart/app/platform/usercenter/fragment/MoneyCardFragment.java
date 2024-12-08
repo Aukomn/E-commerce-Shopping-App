@@ -755,6 +755,13 @@ public class MoneyCardFragment extends BaseFragment {
                 service.shutdownNow();
             }
         }, 0, 2, TimeUnit.SECONDS);
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+
+
+            }
+        }).start();
     }
 
     @Override
