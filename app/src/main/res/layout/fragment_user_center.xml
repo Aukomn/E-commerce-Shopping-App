@@ -15,7 +15,12 @@
         android:fadingEdge="none"
         app:elevation="0dp">
     </com.google.android.material.appbar.AppBarLayout>-->
-
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout
+        android:id="@+id/ly_user_center_goods_shopping_pull_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/color_f7f7f7"
+        app:srlReboundDuration="600">
         <androidx.core.widget.NestedScrollView
             android:id="@+id/nsl_user_center"
             android:layout_width="match_parent"
@@ -405,4 +410,5 @@
             </LinearLayout>
 
         </androidx.core.widget.NestedScrollView>
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

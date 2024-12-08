@@ -450,6 +450,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
+        refreshLayout.setEnableLoadMore(false);
         refreshLayout.setOnLoadMoreListener(this);
         refreshLayout.setOnRefreshListener(this);
         refreshLayout.setRefreshFooter(new DefaultRefreshFooter(getContext()));
@@ -726,6 +727,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(memberInfoBean -> {
+                    hideLoading();
                     DialogUtil.dismissLoadingDialog();
 
                     AccountHelper.getInstance().setMemberInfo(memberInfoBean);
@@ -734,7 +736,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 }, throwable -> {
                     DialogUtil.dismissLoadingDialog();
                     Log.v("accc", "333==" + throwable.getMessage());
-
+                    hideLoading();
                     //是否是团长
                     getCheckCaptain();
 
@@ -1474,11 +1476,14 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 .map(new ResultCodeTransformFunction<>())
                 .compose(HttpSchedulers.applySchedulers())
                 .subscribe(MsgCountBean -> {
+                    hideLoading();
                     iv_message.setImageResource(R.mipmap.iv_message_black);
                     badgeView.setVisibility(MsgCountBean.getUnReadMsgCount() > 0 ? View.VISIBLE : View.GONE);
 //                    iv_message.setImageResource(MsgCountBean.getUnReadMsgCount() > 0 ? R.mipmap.unread_msg_icon : R.mipmap.iv_message_black);
 //                    iv_message_a.setImageResource(MsgCountBean.getUnReadMsgCount() > 0 ? R.mipmap.unread_msg_white_icon : R.mipmap.ic_message_white);
                 }, throwable -> {
+                    hideLoading();
+
                     DialogUtil.dismissYJGLoadingDialog();
                     Timber.e(throwable, throwable.getMessage());
                 });
@@ -1569,11 +1574,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         if (isShowLoading) {
             showLoading();
         }
-        if (isLoadMore) {
-            page++;
-        } else {
-            page = 1;
-        }
         //默认深圳北站
         double longitude = 114.0295;
         double latitude = 22.609875;
@@ -1602,10 +1602,13 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    this.hideLoading();
+                    hideLoading();
+                    page++;
                     if(result == null || result.productList == null || result.productList.isEmpty()){
                         if(mGoodsAdapter != null){
-                            mGoodsAdapter.setNewData(null);
+                            page--;
+                            mGoodsAdapter.notifyDataSetChanged();
+                            checkFinishComplete();
                         }
                         return;
                     }
@@ -1629,10 +1632,13 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                         mGoodsAdapter.notifyDataSetChanged();
                     }*/
                     mGoodsAdapter.notifyDataSetChanged();
+                    bindData(result.productList);
                 }, throwable -> {
                     Log.v("daasssaa", "==" + throwable.getMessage());
                     DialogUtil.dismissYJGLoadingDialog();
                     Timber.e(throwable, throwable.getMessage());
+                    hideLoading();
+                    checkFinishComplete();
                 });
     }
 
@@ -1860,8 +1866,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         }
         recommendGoodsRV.setAdapter(mGoodsAdapter);
         recommendGoodsRV.setItemViewCacheSize(20);
-        /*recommendGoodsRV.setHasFixedSize(true);*/
-        /*recommendGoodsRV.setNestedScrollingEnabled(false);*/
 
     }
     private GoodModuleDataBean.ListObj categoryProductEntityToListObj(CategoryProductEntity entityParam){
@@ -2357,7 +2361,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 
     @Override
     public void onLoadMore(@NonNull @NotNull RefreshLayout refreshLayout) {
-        getGoodsShoppingAction(false, true);
+        getGoodsShoppingAction(false, false);
     }
     private void bindData(List<CategoryProductEntity> itemList) {
         refreshLayout.finishRefresh();//完成刷新
