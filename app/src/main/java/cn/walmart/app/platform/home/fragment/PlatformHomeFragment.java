@@ -1107,8 +1107,9 @@ public class PlatformHomeFragment extends BaseFragment {
                 } else if ("goods".equals(widgets_type)) {//商品模块组件 一行两列商品
                     PlatformPageMultiItem platformPageMultiItem = null;
                     if (module.getTemplateVariable() != null) {
-                        /*if (null != module.getTemplateVariable().getTitleText() && "新人尝鲜价".equals(module.getTemplateVariable().getTitleText())) {*/
+                        if (null != module.getTemplateVariable().getTitleText() && "新人尝鲜价".equals(module.getTemplateVariable().getTitleText())) {
                             platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
+                        }
                     } else {
                         if (id == module.getId()) {//带分页
                             platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2, module);

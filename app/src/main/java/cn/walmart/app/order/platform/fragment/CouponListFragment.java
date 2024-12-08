@@ -3,7 +3,11 @@ package cn.walmart.app.order.platform.fragment;
 import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.Spannable;
+import android.text.SpannableString;
 import android.text.TextUtils;
+import android.text.style.DynamicDrawableSpan;
+import android.text.style.ImageSpan;
 import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
@@ -393,18 +397,30 @@ public class CouponListFragment extends BaseFragment {
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.CouponList item) {
 
+            if (item.getInterestsCoupon() == 1) {
+                //创建SpannableString对象
+                SpannableString string = new SpannableString(item.getTitle());
+                //创建ImageSpan对象
+                ImageSpan imageSpan2 = new ImageSpan(mContext, R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
+                //给SpannableString对象设置ImageSpan
+                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_INCLUSIVE_INCLUSIVE);
+                helper.setText(R.id.tv_coupons_title, string);
+            } else {
+                helper.setText(R.id.tv_coupons_title, item.getTitle());
+            }
+
             //是否选中
             helper.setVisible(R.id.cb_item_choice, item.getIsAvailable() == 1);
             CheckBox checkBox = helper.getView(R.id.cb_item_choice);
             checkBox.setChecked(item.getChecked() == 1);//1为选中
-            helper.setText(R.id.tv_coupons_title, item.getTitle());
+            //helper.setText(R.id.tv_coupons_title, item.getTitle());
             helper.setText(R.id.tv_coupons_time, formatData(item));
             helper.setText(R.id.tv_coupons_face, item.getFaceValue() + "");
             if (item.getUseLimit() != 0) {
                 helper.setText(R.id.tv_coupons_rule, String.format("满%s可用", item.getUseLimit()));
-                helper.setVisible(R.id.tv_coupons_rule, false);
-            } else {
                 helper.setVisible(R.id.tv_coupons_rule, true);
+            } else {
+                helper.setVisible(R.id.tv_coupons_rule, false);
             }
             if (item.getAppCanUse() && item.getStoreCanUse()) {
                 helper.setText(R.id.tv_coupons_use, "APP可用 | 门店可用");
@@ -485,7 +501,7 @@ public class CouponListFragment extends BaseFragment {
             if (diff > 24 * 60 * 60 * 1000) {
                 return "明天到期";
             }
-            return "仅剩" + DateUtil.formatSeconds((int) diff);
+            return "仅剩" + DateUtil.hasFormatSeconds((int) diff);
         }
 
         private boolean isEffective(WalmartCheckoutBean.CouponList item) {

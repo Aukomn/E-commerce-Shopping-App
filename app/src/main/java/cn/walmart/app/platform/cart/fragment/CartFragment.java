@@ -83,6 +83,7 @@ import cn.walmart.app.platform.cart.bean.ItemList;
 import cn.walmart.app.platform.cart.bean.ItemNumList;
 import cn.walmart.app.platform.cart.bean.NewCartBean;
 import cn.walmart.app.platform.cart.model.CartListBean;
+import cn.walmart.app.platform.dialog.CouponDecDialog;
 import cn.walmart.app.platform.dialog.DiscountDetailsDialog;
 import cn.walmart.app.platform.dialog.SwitchYtaiDialog;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
@@ -134,6 +135,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //    RelativeLayout rlBotAllDel;
     @BindView(R.id.tv_cart_coupon_title)
     TextView tv_cart_coupon_title;
+    @BindView(R.id.couon_dec)
+    ImageView couon_dec;
     @BindView(R.id.ticket_type)
     TextView ticket_type;
     @BindView(R.id.tv_cart_locate)
@@ -292,7 +295,26 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         }
     }
 
-    @OnClick({R.id.iv_goback, R.id.ll_cart_locate, R.id.buy_coupon_cart, R.id.go_pay, R.id.btn_invalid_delete, R.id.show_more_invalid, R.id.cb_edit, R.id.pay_detail})
+    CouponDecDialog dialog;
+
+    private void showCouponDecDialog() {
+        if (TextUtils.isEmpty(mCouonDec)) {
+            return;
+        }
+        dialog = new CouponDecDialog(getContext(), mCouonDec);
+        dialog.setCanceledOnTouchOutside(true);
+        dialog.setCancelable(true);
+
+        if (!dialog.isShowing()) {
+            dialog.show();
+        }
+    }
+
+
+    //优惠券描述
+    String mCouonDec;
+
+    @OnClick({R.id.iv_goback, R.id.ll_cart_locate, R.id.buy_coupon_cart, R.id.go_pay, R.id.couon_dec, R.id.btn_invalid_delete, R.id.show_more_invalid, R.id.cb_edit, R.id.pay_detail})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
@@ -302,6 +324,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 } else {
                     pop();
                 }
+                break;
+            case R.id.couon_dec:
+                //优惠券描述
+                showCouponDecDialog();
                 break;
             case R.id.cb_edit:
                 List<ItemList> itemdeleteList = new ArrayList<>();
@@ -880,7 +906,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                     mRefreshLy.finishRefresh();
                     DialogUtil.dismissYJGLoadingDialog();
-
+                    mCouonDec="";
                     checkedList.clear();
                     unCheckedList.clear();
                     Log.e("购物车", "firstItemAdapter==null");
@@ -925,13 +951,15 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                             if (hermesBean != null) {
                                 if (hermesBean.isSatisfy() && hermesBean.isSatisfyLimit()) {
-                                    buy_coupon_cart.setVisibility(View.GONE);
+                                    buy_coupon_cart.setText("去逛逛");
                                 } else {
-                                    buy_coupon_cart.setVisibility(View.VISIBLE);
+                                    buy_coupon_cart.setText("去凑单");
                                 }
                                 ticket_rl.setVisibility(View.VISIBLE);
+                                mCouonDec=!TextUtils.isEmpty(hermesBean.getDesc())?hermesBean.getDesc():"";
                                 ticket_type.setText(!TextUtils.isEmpty(hermesBean.getTagName()) ? hermesBean.getTagName() : "");
-                                tv_cart_coupon_title.setText(!TextUtils.isEmpty(hermesBean.getTagDesc()) ? hermesBean.getTagDesc() : "");
+                                tv_cart_coupon_title.setText(!TextUtils.isEmpty(hermesBean.getTips()) ? hermesBean.getTips() : "");
+
                             } else {
                                 ticket_rl.setVisibility(View.GONE);
                             }
@@ -980,8 +1008,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     cartBean = new NewCartBean();
                     mRefreshLy.finishRefresh();
                     firstItemAdapter.replaceData(new ArrayList<>());
-
                     resetScrollHeight();
+                    mCouonDec="";
 
 
                     Timber.e(throwable, throwable.getMessage());
@@ -1224,7 +1252,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     tv_freightStatus.setText(!TextUtils.isEmpty(cartStoreListBean.getFreightDesc()) ? cartStoreListBean.getFreightDesc() + " " : "");
                     tv_freightStatus.setClickable(false);
 
-                    tv_freightStatus.setVisibility(!TextUtils.isEmpty(cartStoreListBean.getFreightDesc())?View.VISIBLE:View.GONE);
+                    tv_freightStatus.setVisibility(!TextUtils.isEmpty(cartStoreListBean.getFreightDesc()) ? View.VISIBLE : View.GONE);
                 } else {
                     tv_freightStatus.setText(!TextUtils.isEmpty(cartStoreListBean.getFreightDesc()) ? cartStoreListBean.getFreightDesc() + " >" : "");
                     tv_freightStatus.setClickable(true);
@@ -1236,7 +1264,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 @Override
                 public void onClick(View v) {
                     try {
-                        if (cartStoreListBean.getFreightStatus() != 0&& cartStoreListBean.getFreightStatus() != 2 && cartStoreListBean.getFreightCategoryList() != null) {
+                        if (cartStoreListBean.getFreightStatus() != 0 && cartStoreListBean.getFreightStatus() != 2 && cartStoreListBean.getFreightCategoryList() != null) {
                             //活动传100,优惠券200
                             start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), cartStoreListBean.getFreightCategoryList()));
                         }

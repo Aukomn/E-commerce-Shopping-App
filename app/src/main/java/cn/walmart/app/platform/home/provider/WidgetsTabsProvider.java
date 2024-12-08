@@ -38,6 +38,7 @@ import com.amap.api.maps2d.model.LatLng;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.target.SimpleTarget;
+import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.MultipleItemRvAdapter;
@@ -807,8 +808,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                 }else if(beans.getDisplayType() == 2){  //  右上
                                     ImageView ivRightTop = helper.getView(R.id.right_top_icon);
                                     if(!StringUtil.isEmpty(beans.getScriptIconUrl())){
-                                        ivRightTop.setVisibility(View.VISIBLE);
                                         Glide.with(mContext).load(beans.getScriptIconUrl()).into(ivRightTop);
+                                        ivRightTop.setVisibility(View.VISIBLE);
                                     }else {
                                         ivRightTop.setVisibility(View.GONE);
                                     }
@@ -826,7 +827,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                                     @Override
                                                     public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
                                                         BitmapDrawable drawable = new BitmapDrawable(mContext.getResources(), resource);
-                                                        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+                                                        drawable.setBounds(0, 0, ScreenUtil.dp2px(drawable.getMinimumWidth()), ScreenUtil.dp2px(15f));
                                                         CenteredImageSpan centeredImageSpan = new CenteredImageSpan(drawable);
                                                         spannableString1.append(" ");  // 添加一个空格占位，便于图片显示位置调整
                                                         spannableString1.setSpan(centeredImageSpan, spannableString1.length() - 1, spannableString1.length(), 0);
@@ -857,13 +858,17 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         }
                         helper.setGone(R.id.icon, false);
                         helper.setGone(R.id.ping_fen,false);
-
+                        ImageView ivAdd = helper.getView(R.id.add);
                         if (item.getPricedData().getStockNum() > 0) {
                             helper.setGone(R.id.tv_failure_state, false);
                             helper.setGone(R.id.tv_failure_state_bg, false);
+                            helper.getView(R.id.add).setEnabled(true);
+                            Glide.with(mContext).load(R.mipmap.add_cart).into(ivAdd);
                         } else {
                             helper.setGone(R.id.tv_failure_state, true);
                             helper.setGone(R.id.tv_failure_state_bg, true);
+                            helper.getView(R.id.add).setEnabled(false);
+                            Glide.with(mContext).load(R.mipmap.add_cart_gray).into(ivAdd);
                         }
                         //  计算出展示价格
                         double realPrice = getRealPirce(item.getPricedData().getSalePriceWithTax(),item.getPricedData().getMemberPrice(),

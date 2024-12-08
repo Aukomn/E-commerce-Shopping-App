@@ -252,6 +252,7 @@ public static class HermesBean implements Serializable {
     public boolean satisfy;
     public boolean satisfyLimit;
     public String tips;
+    public String desc;
     public int hasGift;
     public int hasExchange;
     public List<Long> storeMpIds;
@@ -334,6 +335,14 @@ public static class HermesBean implements Serializable {
 
     public void setHasExchange(int hasExchange) {
         this.hasExchange = hasExchange;
+    }
+
+    public String getDesc() {
+        return desc;
+    }
+
+    public void setDesc(String desc) {
+        this.desc = desc;
     }
 
     public List<Long> getStoreMpIds() {

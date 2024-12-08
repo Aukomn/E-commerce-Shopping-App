@@ -609,7 +609,9 @@ public class ServiceOrderDetailFragment extends BaseFragment {
      * @param needPaymentAmount 支付金额
      */
     private void showPaymentPopup(String orderCode, double needPaymentAmount, boolean isRecharge) {
-        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), isRecharge, this);
+//        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), isRecharge, this);
+        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), (BaseFragment) getParentFragment(),orderCode,needPaymentAmount+"");
+
         mPaymentPopup.setOnPaymentListener(() -> {
             //付款成功，刷新列表
             getDetailInfo();

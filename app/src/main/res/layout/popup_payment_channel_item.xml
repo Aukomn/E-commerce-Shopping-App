@@ -25,13 +25,9 @@
         android:layout_height="wrap_content"
         android:layout_alignParentRight="true"
         android:layout_centerVertical="true"
-        android:layout_marginRight="16dp"
-        android:button="@drawable/select_check_btn"
+        android:button="@drawable/pay_tick_selector"
         android:clickable="false"
-        android:gravity="center"
-        android:scaleType="center"
-        tools:text=" " />
-
+        android:padding="12dp" />
     <LinearLayout
         android:id="@+id/ll_zhifun"
         android:layout_width="wrap_content"

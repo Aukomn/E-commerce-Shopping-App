@@ -1,10 +1,21 @@
 package cn.walmart.app.platform.usercenter.bean;
 
+import android.net.Uri;
+
 public class LocalMedia {
     private long id;
 
     private String path;
     private String type;
+    private Uri UriPath;
+
+    public Uri getUriPath() {
+        return UriPath;
+    }
+
+    public void setUriPath(Uri uriPath) {
+        UriPath = uriPath;
+    }
 
     public String getType() {
         return type;

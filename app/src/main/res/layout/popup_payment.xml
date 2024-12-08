@@ -94,7 +94,7 @@
             android:id="@+id/btn_immediately_payment"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:enabled="false"
+            android:enabled="true"
             android:minHeight="0dp"
             android:paddingTop="@dimen/dp_12"
             android:paddingBottom="@dimen/dp_12"

@@ -1331,7 +1331,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
      * @param needPaymentAmount 支付金额
      */
     private void showPaymentPopup(String orderCode, double needPaymentAmount, boolean isRecharge) {
-        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), isRecharge, this);
+//        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), isRecharge, this);
+        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), (BaseFragment) getParentFragment(),orderCode,needPaymentAmount+"");
+
         mPaymentPopup.setOnPaymentListener(() -> {
             //付款成功，刷新列表
             getGoodList();
@@ -1545,11 +1547,15 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 // 例如，检查scrollY值来判断NestedScrollView是否滑动到顶部或底部
                 if (scrollY <=50) {
                     StatusTopBar(true);
-                    ly_title_bar.setBackgroundColor(Color.parseColor("#00000000"));
+                    if(ly_title_bar!=null){
+                        ly_title_bar.setBackgroundColor(Color.parseColor("#00000000"));
+                    }
                     // NestedScrollView滑动到了顶部
                 }else {
                     StatusTopBar(false);
-                    ly_title_bar.setBackgroundColor(Color.parseColor("#F3F5F6"));
+                    if(ly_title_bar!=null){
+                        ly_title_bar.setBackgroundColor(Color.parseColor("#F3F5F6"));
+                    }
 
                 }
 

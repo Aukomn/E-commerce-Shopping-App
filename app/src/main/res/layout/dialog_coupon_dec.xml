@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/shape_bg_white_top_co_12"
+    android:maxHeight="400dp"
+    android:minHeight="200dp"
+    android:orientation="vertical">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/dp_20"
+        android:layout_marginTop="@dimen/dp_12"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="优惠券说明"
+            android:textColor="@color/main_tv_color"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/iv_close"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_alignParentRight="true"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:src="@mipmap/close_x_black" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/dialog_dec_tv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center|left"
+        android:layout_marginHorizontal="@dimen/dp_20"
+        android:text="业态适用文案以后台上传显示为准，当前文案仅为示意效果。
+一、大贸全通用： &quot;极速达/准时达/全城配商品适用；全球购商品不适用&quot;
+二、(概率比较小)大贸不全通用：3个大贸业态里面的组合，如&quot;极速达/准时达商品适用&quot;
+三、仅全球购可用：&quot;仅全球购商品适用&quot;"
+        android:textColor="#ff323638"
+        android:textSize="14sp" />
+
+
+</LinearLayout>
