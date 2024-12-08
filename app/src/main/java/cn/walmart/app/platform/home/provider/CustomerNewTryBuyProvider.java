@@ -295,7 +295,6 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         }
                         return;
                     }
-
                     //更新数据到适配器上
                     Map<String, Integer> cartCountMap = new HashMap<>();
                     // 获取值的集合的迭代器
