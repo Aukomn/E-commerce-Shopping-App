@@ -1358,7 +1358,7 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMoneySaveCardList(positioner)
+                .getMoneySaveCardList(positioner,0)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
