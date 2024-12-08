@@ -75,7 +75,7 @@ import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
-import cn.walmart.app.platform.home.widget.StaggeredDividerItemDecoration;
+import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
@@ -626,7 +626,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 //                        helper.setGone(R.id.load_tips, false);
                         if(mPageNum == 1 && mGoodsAdapter != null){
                             mGoodsAdapter.setNewData(null);
-                            recommendGoodsRV.invalidateItemDecorations();
                         }
                         return;
                     }
@@ -713,7 +712,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                 if(cartCountMap.get(key) != null){
                                     entity.setQuantityInCart(cartCountMap.get(key).intValue());
                                     mGoodsAdapter.notifyItemChanged(i);
-                                    recommendGoodsRV.invalidateItemDecorations();
                                 }
                             }
                         }
@@ -938,8 +936,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             } else {
                 int start = mGoodsAdapter.getData().size();
                 mGoodsAdapter.addData(listObj);
-                mGoodsAdapter.notifyItemRangeChanged(start,listObj.size());
-                recommendGoodsRV.invalidateItemDecorations();
+                mGoodsAdapter.notifyItemRangeInserted(start,listObj.size());
             }
             mCatList.addAll(listObj);
 //            mGoodsAdapter.setNewData(listObj);

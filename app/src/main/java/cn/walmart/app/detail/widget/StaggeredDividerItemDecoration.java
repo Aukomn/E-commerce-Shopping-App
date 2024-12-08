@@ -1,4 +1,4 @@
-package cn.walmart.app.platform.home.widget;
+package cn.walmart.app.detail.widget;
 
 import android.content.res.Resources;
 import android.graphics.Canvas;
@@ -36,49 +36,17 @@ public class StaggeredDividerItemDecoration extends RecyclerView.ItemDecoration 
             return;
         }
 
-        StaggeredGridLayoutManager staggeredLayoutManager = (StaggeredGridLayoutManager) layoutManager;
         StaggeredGridLayoutManager.LayoutParams lp = (StaggeredGridLayoutManager.LayoutParams) view.getLayoutParams();
-        int spanIndex = lp.getSpanIndex();
-        int spanCount = staggeredLayoutManager.getSpanCount();
-        int position = parent.getChildAdapterPosition(view);
-        int itemCount = state.getItemCount();
 
-        // No dividers for single-item scenarios or empty lists
-        if (itemCount <= 1) {
+        if (state.getItemCount() <= 1) {
             return;
         }
 
-        // Horizontal divider (above the item)
-        if (!lp.isFullSpan()) {
-            // Change here: set full dividerHeight
-            outRect.top = dividerHeight;
-            outRect.bottom = dividerHeight;
-        }
+        outRect.left = dividerHeight / 2;
+        outRect.right = dividerHeight / 2;
+        outRect.top = dividerHeight / 2;
+        outRect.bottom = dividerHeight / 2;
 
-        // Vertical divider (left and right of the item)
-        if (!lp.isFullSpan()) {
-            if (spanIndex == 0) {
-                // First column, only add right divider
-                outRect.right = dividerHeight / 2;
-            } else if (spanIndex == spanCount - 1) {
-                // Last column, only add left divider
-                outRect.left = dividerHeight / 2;
-            } else {
-                // Middle columns, add both left and right dividers
-                outRect.left = dividerHeight / 2;
-                outRect.right = dividerHeight / 2;
-            }
-        }
-
-        // Special handling for the first row
-        if (isFirstRow(position, spanIndex, spanCount)) {
-            outRect.top = 0;
-        }
-
-        // Special handling for the last row
-        if (isLastRow(position, itemCount, spanCount, staggeredLayoutManager)) {
-            outRect.bottom = 0;
-        }
     }
 
     @Override
@@ -98,32 +66,45 @@ public class StaggeredDividerItemDecoration extends RecyclerView.ItemDecoration 
             StaggeredGridLayoutManager.LayoutParams lp = (StaggeredGridLayoutManager.LayoutParams) child.getLayoutParams();
             int position = parent.getChildAdapterPosition(child);
 
-            // Horizontal divider (above the item)
-            // Change here: draw half the height
-            if (!lp.isFullSpan() && !isFirstRow(position, lp.getSpanIndex(), spanCount)) {
+            if (!isFirstRow(position, spanCount)) {
                 c.drawRect(
-                        child.getLeft() - (lp.getSpanIndex() > 0 ? dividerHeight / 2f : 0f),
-                        child.getTop() - dividerHeight ,
-                        child.getRight() + (lp.getSpanIndex() < spanCount - 1 ? dividerHeight / 2f : 0f),
-                        child.getTop(),
+                        child.getLeft() - dividerHeight / 2f,
+                        child.getTop() - dividerHeight,
+                        child.getRight() + dividerHeight / 2f,
+                        child.getTop() - dividerHeight / 2f,
                         dividerPaint
                 );
             }
 
-            // Vertical divider (left of the item)
-            if (!lp.isFullSpan() && lp.getSpanIndex() > 0) {
+            if (!isLastRow(position, state.getItemCount(), spanCount, staggeredLayoutManager)) {
                 c.drawRect(
                         child.getLeft() - dividerHeight / 2f,
-                        child.getTop() - (isFirstRow(position, lp.getSpanIndex(), spanCount) ? 0f : dividerHeight),
-                        child.getLeft() - dividerHeight / 2f + dividerHeight,
-                        child.getBottom(),
+                        child.getBottom() + dividerHeight / 2f,
+                        child.getRight() + dividerHeight / 2f,
+                        child.getBottom() + dividerHeight,
                         dividerPaint
                 );
             }
+
+            c.drawRect(
+                    child.getLeft() - dividerHeight / 2f,
+                    child.getTop() - (isFirstRow(position, spanCount) ? 0 : dividerHeight / 2f),
+                    child.getLeft(),
+                    child.getBottom() + (isLastRow(position, state.getItemCount(), spanCount, staggeredLayoutManager) ? 0 : dividerHeight / 2f),
+                    dividerPaint
+            );
+
+            c.drawRect(
+                    child.getRight(),
+                    child.getTop() - (isFirstRow(position, spanCount) ? 0 : dividerHeight / 2f),
+                    child.getRight() + dividerHeight / 2f,
+                    child.getBottom() + (isLastRow(position, state.getItemCount(), spanCount, staggeredLayoutManager) ? 0 : dividerHeight / 2f),
+                    dividerPaint
+            );
         }
     }
 
-    private boolean isFirstRow(int position, int spanIndex, int spanCount) {
+    private boolean isFirstRow(int position, int spanCount) {
         return position < spanCount;
     }
 
