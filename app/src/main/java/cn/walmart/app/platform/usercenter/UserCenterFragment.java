@@ -391,7 +391,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         Log.v("---》UserCenterFragment","onSupportVisible");
         mFragment = this;
         if (!AccountHelper.getInstance().isLogin()) {
-            ImmersionBar.with(this).titleBar(R.id.top_layout).init();
+            //ImmersionBar.with(this).titleBar(R.id.top_layout).init();
             mLoginWithRegisterTV.setClickable(true);
         }
 
