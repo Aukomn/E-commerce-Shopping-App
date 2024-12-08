@@ -368,7 +368,12 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 filterView.clear();
                 cb_sort_saleNum.setChecked(false);
                 cb_price.setChecked(false);
-                int defaultDeliverCode = searchViewModel.defaultDelivery.getValue().deliveryCode;
+                int defaultDeliverCode;
+                if (searchViewModel.defaultDelivery.getValue() == null) {
+                    defaultDeliverCode = 1;
+                } else {
+                    defaultDeliverCode = searchViewModel.defaultDelivery.getValue().deliveryCode;
+                }
                 if (params.getDeliveryCode() != defaultDeliverCode) {
                     params.setDeliveryCode(defaultDeliverCode);
                     refreshDeliverImageText(defaultDeliverCode, true);
