@@ -331,11 +331,12 @@ public class CategoryFragment extends BaseFragment {
                 binding.lilaThree.setVisibility(View.GONE);
                 threeCategoryAdapter.setNewData(null);
                 long id = secondaryCategoryAdapter.getItem(position).getId();
-                params.setNavCategoryIds(id);
                 params.firstPage();
                 params.setSecondFrontCateIds(String.valueOf(id));
 
                 if (id == 0) {
+                    params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
+                    params.setSearchRequestType(4);
                     List<String> thirdFrontCateIdList = new ArrayList<>();
                     if (secondaryCategoryAdapter.getData() != null && secondaryCategoryAdapter.getData().size() > 0) {
                         for (SecondaryCategoryEntity item : secondaryCategoryAdapter.getData()) {
@@ -351,8 +352,12 @@ public class CategoryFragment extends BaseFragment {
                         }
                     }
                     params.setThirdFrontCateIdList(thirdFrontCateIdList);
+                } else {
+                    if (threeCategoryAdapter.getData() != null && threeCategoryAdapter.getData().size() > 0) {
+                        params.setNavCategoryIds(threeCategoryAdapter.getItem(0).getId());
+                        params.setSearchRequestType(5);
+                    }
                 }
-
                 getProducts();
                 return;
             }
@@ -380,6 +385,7 @@ public class CategoryFragment extends BaseFragment {
             long id = threeCategoryAdapter.getItem(position).getId();
             params.setNavCategoryIds(id);
             params.firstPage();
+            params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
             params.setThirdFrontCateIds(String.valueOf(id));
             threeIndex = position;
             getProducts();
@@ -430,17 +436,50 @@ public class CategoryFragment extends BaseFragment {
 
                 if (mViewModel.isHaveNext == 1) {
                     mViewModel.isNewProduct = 0;
-                    loadMoreData(productAdapter.getData().get(productAdapter.getItemCount() - 1).categoryId, 0);
+
+                    params.nextPage();
+
+                    if (secondIndex == 0) {
+                        long id = primaryCategoryAdapter.getItem(firstIndex).getId();
+                        params.setNavCategoryIds(id);
+                        params.setSearchRequestType(4);
+                        params.setFirstFrontCateIds(String.valueOf(id));
+//                        params.setSecondFrontCateIds("0");
+//                        params.setThirdFrontCateIds("0");
+                        params.setSequenceId(mViewModel.sequenceId);
+                    } else {
+                        if (threeCategoryAdapter.getData() != null && threeCategoryAdapter.getData().size() > 0) {
+                            long id = threeCategoryAdapter.getItem(threeIndex).getId();
+                            params.setNavCategoryIds(id);
+                            params.setSearchRequestType(5);
+                            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                            params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+                            params.setThirdFrontCateIds(String.valueOf(id));
+                            params.setSequenceId(mViewModel.sequenceId);
+                        }
+                    }
+                    getProducts();
+//                    loadMoreData(productAdapter.getData().get(productAdapter.getItemCount() - 1).categoryId, 0);
                     return;
                 }
+                params.setSequenceId("");
+                params.firstPage();
                 mViewModel.isNewProduct = 1;
                 // 和下拉刷新相反，加载下一分类
                 // 有三级分类的情况
                 if (!threeCategoryAdapter.getData().isEmpty()) {
                     if (threeIndex < threeCategoryAdapter.getData().size() - 1) {
                         threeIndex += 1;
+
                         updateThreeData();
-                        loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+                        long id = threeCategoryAdapter.getItem(threeIndex).getId();
+                        params.setNavCategoryIds(id);
+                        params.setSearchRequestType(5);
+                        params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                        params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+                        params.setThirdFrontCateIds(String.valueOf(id));
+                        getProducts();
+//                        loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
                         return;
                     }
 
@@ -448,23 +487,47 @@ public class CategoryFragment extends BaseFragment {
                         secondIndex += 1;
                         updateSecondData();
                         threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
-                        if (!threeCategoryAdapter.getData().isEmpty()) {
+
+                        if (secondIndex == 0) {
+                            threeIndex = -1;
+                            long id = primaryCategoryAdapter.getItem(firstIndex).getId();
+                            List<String> thirdFrontCateIdList = new ArrayList<>();
+                            if (secondaryCategoryAdapter.getData() != null && secondaryCategoryAdapter.getData().size() > 0) {
+                                for (SecondaryCategoryEntity item : secondaryCategoryAdapter.getData()) {
+                                    if (item.getChildren() != null && item.getChildren().size() > 0) {
+                                        for (SecondaryCategoryEntity item1 : item.getChildren()) {
+                                            thirdFrontCateIdList.add(item1.getId() + "");
+                                        }
+                                    } else {
+                                        if (item.getId() != 0) {
+                                            thirdFrontCateIdList.add(item.getId() + "");
+                                        }
+                                    }
+                                }
+                            }
+                            params.setThirdFrontCateIdList(thirdFrontCateIdList);
+                            params.setNavCategoryIds(id);
+                            params.setSearchRequestType(4);
+                            params.setFirstFrontCateIds(String.valueOf(id));
+                            params.setSecondFrontCateIds("");
+                            binding.lilaThree.setVisibility(View.GONE);
+                        } else {
                             threeIndex = 0;
                             updateThreeData();
                             binding.lilaThree.setVisibility(View.VISIBLE);
-                            loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
-                            return;
-                        } else {
-                            binding.lilaThree.setVisibility(View.GONE);
+                            if (threeCategoryAdapter.getData() != null && threeCategoryAdapter.getData().size() > 0) {
+                                long id = threeCategoryAdapter.getItem(threeIndex).getId();
+                                params.setNavCategoryIds(id);
+                                params.setSearchRequestType(5);
+                                params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                                params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+                                params.setThirdFrontCateIds(String.valueOf(id));
+                            }
                         }
-                        threeIndex = -1;
-                        loadMoreData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
+                        getProducts();
+//                        loadMoreData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
                         return;
                     }
-//                    threeIndex = -1;
-//                    secondIndex = -1;
-//                    threeCategoryAdapter.setNewData(null);
-//                    secondaryCategoryAdapter.setNewData(null);
                     if (firstIndex < primaryCategoryAdapter.getData().size() - 1) {
                         firstIndex += 1;
                         updateFirstData();
@@ -472,7 +535,6 @@ public class CategoryFragment extends BaseFragment {
                         mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
                         return;
                     } else {
-//                        binding.refreshLayout.finishRefresh();
                         binding.refreshLayout.finishLoadMore();
                         return;
                     }
@@ -488,13 +550,15 @@ public class CategoryFragment extends BaseFragment {
                             binding.lilaThree.setVisibility(View.VISIBLE);
                             threeIndex = 0;
                             updateThreeData();
-                            loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+                            getProducts();
+//                            loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
                             return;
                         } else {
                             binding.lilaThree.setVisibility(View.GONE);
                         }
                         threeIndex = -1;
-                        loadMoreData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
+                        getProducts();
+//                        loadMoreData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
                         return;
                     }
 
@@ -562,7 +626,6 @@ public class CategoryFragment extends BaseFragment {
                 mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
 
             } else {
-                //TODO
                 refreshLayout.finishRefresh();
                 return;
             }
@@ -574,17 +637,27 @@ public class CategoryFragment extends BaseFragment {
             if (secondIndex > 0) {
                 secondIndex -= 1;
                 updateSecondData();
+                params.firstPage();
                 threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
                 if (!threeCategoryAdapter.getData().isEmpty()) {
                     binding.lilaThree.setVisibility(View.VISIBLE);
                     threeIndex = threeCategoryAdapter.getData().size() - 1;
                     updateThreeData();
-                    refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
-                    return;
+                    long id = threeCategoryAdapter.getItem(threeIndex).getId();
+                    params.setNavCategoryIds(id);
+                    params.setSearchRequestType(5);
+                    params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                    params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+                    params.setThirdFrontCateIds(String.valueOf(id));
                 } else {
                     binding.lilaThree.setVisibility(View.GONE);
+                    params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
+                    params.setSearchRequestType(4);
+                    params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                    params.setThirdFrontCateIds("");
                 }
-                refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
+
+                getProducts();
                 return;
             }
             if (firstIndex > 0) {
@@ -615,23 +688,68 @@ public class CategoryFragment extends BaseFragment {
     private void refreshThird() {
         threeIndex -= 1;
         updateThreeData();
-        refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+//        refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+        long id = threeCategoryAdapter.getItem(threeIndex).getId();
+        params.setNavCategoryIds(id);
+        params.setSearchRequestType(5);
+        params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+        params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+        params.setThirdFrontCateIds(String.valueOf(id));
+        getProducts();
     }
 
     private void refreshSecondary() {
         secondIndex -= 1;
         updateSecondData();
-        threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
-        if (!threeCategoryAdapter.getData().isEmpty()) {
+        if (secondIndex == 0) {
+            threeCategoryAdapter.setNewData(null);
+            params.firstPage();
+            threeIndex = -1;
+            List<String> thirdFrontCateIdList = new ArrayList<>();
+            if (secondaryCategoryAdapter.getData() != null && secondaryCategoryAdapter.getData().size() > 0) {
+                for (SecondaryCategoryEntity item : secondaryCategoryAdapter.getData()) {
+                    if (item.getChildren() != null && item.getChildren().size() > 0) {
+                        for (SecondaryCategoryEntity item1 : item.getChildren()) {
+                            thirdFrontCateIdList.add(item1.getId() + "");
+                        }
+                    } else {
+                        if (item.getId() != 0) {
+                            thirdFrontCateIdList.add(item.getId() + "");
+                        }
+                    }
+                }
+            }
+            params.setThirdFrontCateIdList(thirdFrontCateIdList);
+
+            params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
+            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+            params.setSearchRequestType(4);
+            binding.lilaThree.setVisibility(View.GONE);
+
+        } else if (!threeCategoryAdapter.getData().isEmpty()) {
             threeIndex = threeCategoryAdapter.getData().size() - 1;
             updateThreeData();
-            refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
-            return;
+//            refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+
+
+            long id = threeCategoryAdapter.getItem(threeIndex).getId();
+            params.setNavCategoryIds(id);
+            params.setSearchRequestType(5);
+            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+            params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+            params.setThirdFrontCateIds(String.valueOf(id));
         } else {
+            threeIndex = -1;
+            params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
+            params.setSearchRequestType(4);
+            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+            params.setThirdFrontCateIds("");
+            params.setSecondFrontCateIds("");
             binding.lilaThree.setVisibility(View.GONE);
         }
-        threeIndex = -1;
-        refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
+        getProducts();
+
+//        refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
     }
 
     @Override
@@ -650,7 +768,7 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private void getProducts() {
-        Log.d(CategoryFragment.class.getName(), "get product with param:" + JsonHelper.parseObj2Json(params));
+//        Log.d(CategoryFragment.class.getName(), "get product with param:" + JsonHelper.parseObj2Json(params));
         mViewModel.getProducts(CategoryFragment.this, params);
     }
 
@@ -772,6 +890,7 @@ public class CategoryFragment extends BaseFragment {
                     }
                 }
                 params.setThirdFrontCateIdList(thirdFrontCateIdList);
+                params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
                 getProducts();
             } else {
                 binding.lilaThree.setVisibility(View.VISIBLE);
@@ -813,8 +932,11 @@ public class CategoryFragment extends BaseFragment {
             }
             threeIndex = 0;
             params.setNavCategoryIds(data.get(threeIndex).getId());
-            params.firstPage();
+            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+            params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
             params.setThirdFrontCateIds(String.valueOf(data.get(threeIndex).getId()));
+            params.firstPage();
+            params.setSearchRequestType(5);
             getProducts();
         }
         threeCategoryAdapter.setNewData(data);
