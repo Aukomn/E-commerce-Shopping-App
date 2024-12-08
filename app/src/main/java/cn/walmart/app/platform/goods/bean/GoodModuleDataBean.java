@@ -18,6 +18,16 @@ public class GoodModuleDataBean {
     private int total;
     private int totalPage;
 
+    private boolean hasMore;
+
+    public boolean isHasMore() {
+        return hasMore;
+    }
+
+    public void setHasMore(boolean hasMore) {
+        this.hasMore = hasMore;
+    }
+
     public void setListObj(List<ListObj> listObj) {
         this.listObj = listObj;
     }

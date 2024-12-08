@@ -9,8 +9,9 @@
 
     <ImageView
         android:id="@+id/ivIcon"
-        android:layout_width="@dimen/dp_50"
+        android:layout_width="@dimen/dp_58"
         android:layout_height="@dimen/dp_50"
+        android:paddingHorizontal="@dimen/dp_4"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@mipmap/app_icon" />

@@ -531,7 +531,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     private void editAddress(AddressListItem info) {
         if (info != null) {
             AddressInfo addressInfo = AddressInfo.buildAddressInfo(info);
-            startForResult(AddressEditFragment.newInstance(addressInfo), EDIT_ADDRESS);
+            startForResult(AddressEditFragment.newInstance(addressInfo, formCheckout), EDIT_ADDRESS);
         } else {
             startForResult(AddressEditFragment.newInstance(null), EDIT_ADDRESS);
         }

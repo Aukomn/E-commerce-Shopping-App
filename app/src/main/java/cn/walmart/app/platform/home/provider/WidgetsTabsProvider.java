@@ -3,6 +3,7 @@ package cn.walmart.app.platform.home.provider;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -31,6 +32,7 @@ import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearSmoothScroller;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
@@ -80,6 +82,7 @@ import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetsSkipHelper;
+import cn.walmart.app.widget.CenterSmoothScroller;
 import cn.walmart.app.widget.CenteredImageSpan;
 import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
@@ -456,6 +459,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         @SuppressLint("NotifyDataSetChanged")
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, ThreeColumnsTitle cate) {
+
             try {
                 ImageView tabIcon = helper.getView(R.id.iv_tab_icon);
                 TextView tvTitle = helper.getView(R.id.tv_category_title);
@@ -482,6 +486,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             refreshThreeColumns(cate);
                             if(mAllKindsAdapter != null){
                                 mAllKindsAdapter.notifyDataSetChanged();
+
                             }
                         });
 
@@ -541,7 +546,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
                     LogUtils.d(TAG,"moduleId=="+moduleId);
                     getGoods(mhelper,String.valueOf(moduleId),true);
-//                    EventBus.getDefault().post(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,String.valueOf(moduleId)));
+                    EventBus.getDefault().post(new TabSelectEvent(this,TabSelectEvent.EVENT_TYPE_CHANGED,curTabPos));
                     switch (tabStyle) {
                         case 0:
                             WidgetsSkipHelper widgetsSkipHelper = new WidgetsSkipHelper(mFragment);
@@ -575,6 +580,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         curTabPos = index;
         mPageNum = 1;
         canLoadMore = false;
+        smoothScrollToPos(index);
     }
 
     //获取商品
@@ -619,6 +625,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         }
                         return;
                     }
+                    canLoadMore = result.isHasMore();
                     //分类
 //                    if(refreshCate) setCategory(helper, result.getNavCategoryList());
                     //获取价格再一起显示
@@ -892,7 +899,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                 }).setOnClickListener(R.id.add, v -> {
                                     if(AccountHelper.getInstance().isLogin()){
                                         WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                        widgetsGoodsCommonsHelper.addCartNew(item);
+                                        widgetsGoodsCommonsHelper.addCartInHomeTabs(item);
                                     }else {
                                         // 暂时使用 Activity 跳转（Fragment）
                                         final Activity activity = App.getInstance().getTopActivity();
@@ -923,20 +930,15 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 //            mGoodsAdapter.setNewData(listObj);
         }
 
-        if (listObj.size() >= PAGE_SIZE) {
-            canLoadMore = true;
+        if(canLoadMore){
             mPageNum++;
-//            helper.setGone(R.id.load_tips, true);
-//            if (!StringUtil.isEmpty(pageBgColor)) {
-//                helper.setBackgroundColor(R.id.load_tips, Color.parseColor(pageBgColor));
-//            }
-        } else {
-            canLoadMore = false;
-//            helper.setGone(R.id.load_tips, false);
-//            if (isLastWidgets) {
-//                helper.setGone(R.id.load_end_view, true);
-//            }
         }
+//        if (listObj.size() >= PAGE_SIZE) {
+//            canLoadMore = true;
+//            mPageNum++;
+//        } else {
+//            canLoadMore = false;
+//        }
 
         if(recommendGoodsRV == null){
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
@@ -1299,5 +1301,14 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         }
     }
 
-
+    private void smoothScrollToPos(int pos){
+        if (pos!= RecyclerView.NO_POSITION) {
+            CenterSmoothScroller scroller = new CenterSmoothScroller(mCategoryFilterRV.getContext());
+            scroller.setTargetPosition(pos);
+            RecyclerView.LayoutManager layoutManager = mCategoryFilterRV.getLayoutManager();
+            if (layoutManager instanceof RecyclerView.SmoothScroller.ScrollVectorProvider) {
+                layoutManager.startSmoothScroll(scroller);
+            }
+        }
+    }
 }

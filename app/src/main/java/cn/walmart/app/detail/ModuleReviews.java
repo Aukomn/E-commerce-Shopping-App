@@ -38,7 +38,7 @@ public class ModuleReviews {
                         FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                         params.setFlexShrink(0);
                         TextView tag = (TextView) fragment.getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flReviewsLayout, false);
-                        tag.setText(String.format(Locale.getDefault(), "%s(%d+)", it.get(i).getEvaluateTagName().trim(), it.get(i).getCount()));
+                        tag.setText(String.format(Locale.getDefault(), "%s(%d)", it.get(i).getEvaluateTagName().trim(), it.get(i).getCount()));
                         if (binding.flReviewsLayout.getChildCount() > 0) {
                             params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
                         }
@@ -53,7 +53,7 @@ public class ModuleReviews {
         });
         viewModel.reviewsList.observe(fragment, it -> {
             if (it.getData() != null && !it.getData().isEmpty()) {
-                binding.tvReviewsCount.setText(String.format(Locale.getDefault(), "(%d+)", it.getTotal()));
+                binding.tvReviewsCount.setText(String.format(Locale.getDefault(), "(%d)", it.getTotal()));
                 ReviewsUtil.reviewMapping(binding.layoutReviewsItem, it.getData().get(0), true);
             }
         });

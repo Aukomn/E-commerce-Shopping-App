@@ -37,6 +37,7 @@ public class ReviewsActivity extends HyperBaseActivity {
     private ReviewsViewModel viewModel;
     private BaseQuickAdapter<ReviewsData, BaseViewHolder> adapter;
     private final int limit = 10;
+    private int sortBy = 0;
     private int key = 0;
     private int page = 1;
     private Long tagId;
@@ -110,7 +111,7 @@ public class ReviewsActivity extends HyperBaseActivity {
         }
     }
 
-    @SuppressLint("NotifyDataSetChanged")
+
     private void setStyle(EvaluateTag tag) {
         for (int i = 0; i < binding.flex.getChildCount(); i++) {
             TextView childAt = (TextView) binding.flex.getChildAt(i);
@@ -122,7 +123,6 @@ public class ReviewsActivity extends HyperBaseActivity {
                 childAt.setBackground(ContextCompat.getDrawable(this, R.drawable.shape_reviews_tag_normal_bg));
             }
         }
-        page = 1;
         tagId = null;
         tagName = null;
         switch (tag.getPosition()) {
@@ -141,17 +141,15 @@ public class ReviewsActivity extends HyperBaseActivity {
                 tagName = tag.getEvaluateTagName();
                 break;
         }
-        viewModel.fetchCommonList(getGoodsId(), key, limit, page, tagId, tagName);
         binding.srlRefresh.setEnableLoadMore(true);
-        adapter.getData().clear();
-        adapter.notifyDataSetChanged();
+        fetch();
     }
 
     private View createTag(EvaluateTag it, String tagName) {
         int position = binding.flex.getChildCount();
         FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
         TextView tag = (TextView) getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flex, false);
-        tag.setText(String.format(Locale.getDefault(), "%s(%d+)", tagName.trim(), it.getCount()));
+        tag.setText(String.format(Locale.getDefault(), "%s(%d)", tagName.trim(), it.getCount()));
         params.bottomMargin = getResources().getDimensionPixelSize(R.dimen.dp_12);
         params.setMarginEnd(getResources().getDimensionPixelSize(R.dimen.dp_12));
         tag.setLayoutParams(params);
@@ -164,7 +162,29 @@ public class ReviewsActivity extends HyperBaseActivity {
     private void initListener() {
         binding.ivBack.setOnClickListener(v -> finish());
         binding.srlRefresh.setEnableRefresh(false);
-        binding.srlRefresh.setOnLoadMoreListener(refreshLayout -> viewModel.fetchCommonList(getGoodsId(), key, limit, page, tagId, tagName));
+        binding.srlRefresh.setOnLoadMoreListener(refreshLayout -> viewModel.fetchCommonList(getGoodsId(), key, limit, page, tagId, tagName, sortBy));
+        binding.tvSortDefault.setOnClickListener(v -> {
+            if (sortBy == 0) return;
+            binding.tvSortDefault.setTextColor(0xff111314);
+            binding.tvSortTime.setTextColor(0xff888e91);
+            sortBy = 0;
+            fetch();
+        });
+        binding.tvSortTime.setOnClickListener(v -> {
+            if (sortBy == 1) return;
+            binding.tvSortDefault.setTextColor(0xff888e91);
+            binding.tvSortTime.setTextColor(0xff111314);
+            sortBy = 1;
+            fetch();
+        });
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    private void fetch() {
+        page = 1;
+        adapter.getData().clear();
+        adapter.notifyDataSetChanged();
+        viewModel.fetchCommonList(getGoodsId(), key, limit, page, tagId, tagName, sortBy);
     }
 
 }
