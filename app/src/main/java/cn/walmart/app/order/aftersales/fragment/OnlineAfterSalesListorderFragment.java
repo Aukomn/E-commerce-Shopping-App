@@ -118,9 +118,8 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                 try {
                     if (view.getId() == R.id.tv_apply) {
                         if(dataDTO.getReturnStatus()==4020||dataDTO.getReturnStatus()==4041||dataDTO.getReturnStatus()==9000){
-
-                            getmyorderdetailOrderCode(dataDTO.getOrderCode());
-                      //      ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(dataDTO.getOrderCode(), false));
+                            //        getmyorderdetailOrderCode(dataDTO.getOrderCode());
+                           ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(dataDTO.getOrderCode(), false));
                         }
                         if(dataDTO.getReturnStatus()==4000){
                             getMyorderdetailreturncancel(dataDTO.getId()+"");

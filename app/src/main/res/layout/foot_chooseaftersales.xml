@@ -227,43 +227,44 @@
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/tv_refund_return" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ctl_update_address"
                 android:layout_width="match_parent"
-                android:layout_marginRight="16dp"
+                android:layout_height="wrap_content"
                 android:layout_marginLeft="16dp"
                 android:layout_marginTop="8dp"
-                android:id="@+id/ctl_update_address"
-                android:background="@drawable/shape_f3f5f6_8"
-                android:layout_height="wrap_content">
+                android:layout_marginRight="16dp"
+                android:background="@drawable/shape_f3f5f6_8">
 
                 <TextView
-                    app:layout_constraintLeft_toLeftOf="parent"
-                     android:layout_marginTop="8dp"
-                    android:text="姓名电话"
-                    android:textSize="14sp"
-                    android:textColor="@color/color_111314"
-                    android:textStyle="bold"
-                    app:layout_constraintTop_toTopOf="parent"
                     android:id="@+id/tv_name_phone"
                     android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
                     android:layout_marginRight="8dp"
+                    android:text="姓名电话"
+                    android:textColor="@color/color_111314"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    android:layout_height="wrap_content"/>
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    app:layout_constraintLeft_toLeftOf="parent"
-                    android:text="地址"
-                    android:textSize="14sp"
-                    android:textColor="@color/color_111314"
-                    android:textStyle="bold"
-                    app:layout_constraintTop_toBottomOf="@+id/tv_name_phone"
                     android:id="@+id/tv_address"
                     android:layout_width="0dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginRight="8dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
                     android:layout_marginBottom="8dp"
+                    android:text="地址"
+                    android:textColor="@color/color_111314"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    android:layout_height="wrap_content"/>
+                    app:layout_constraintTop_toBottomOf="@+id/tv_name_phone" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
