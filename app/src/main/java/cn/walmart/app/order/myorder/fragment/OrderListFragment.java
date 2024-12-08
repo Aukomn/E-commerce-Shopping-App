@@ -243,62 +243,6 @@ public class OrderListFragment extends BaseFragment {
         mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
             @Override
             public void goPay(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void goMakeInvoice(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void buyAgain(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void onCommon(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void onCancel(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void onRemoveOrder(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void onSHOrder(OrderListEntity item, int position) {
-
-            }
-
-            @Override
-            public void onImageClick(int itempos) {
-
-            }
-
-            @Override
-            public void onLookInvoiceClick(OrderListEntity item) {
-
-            }
-
-            @Override
-            public void onOpenInvoiceClick(OrderListEntity item) {
-
-            }
-
-            @Override
-            public void onMore() {
-
-            }
-        });
-        mAdapter.setOnActionListener(new OrderAdapter.OnActionListener() {
-            @Override
-            public void goPay(OrderListEntity item, int position) {
                 if (!TextUtils.isEmpty(item.parentOrderCode) && !item.parentOrderCode.equals("0")) {
                     if (item.orderStatus == 1010) {
                         getGoodList(item.parentOrderCode, true);//合并支付
@@ -356,9 +300,7 @@ public class OrderListFragment extends BaseFragment {
             @Override
             public void onImageClick(int itempos) {
                 String orderId = mAdapter.getItem(itempos).orderCode;
-                //{"code":"0","message":"成功","data":[2412060000049858],"success":true}
              ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(orderId, false));
-               // ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance("2412060000049858"));
             }
             @Override
             public void onLookInvoiceClick(OrderListEntity item) {//查看开票
@@ -497,6 +439,7 @@ public class OrderListFragment extends BaseFragment {
                     showToast("请选择加入购物车的商品");
                     return;
                 }
+                isIntentCat=true;
                 addCart();
             }
         });
@@ -666,7 +609,7 @@ public class OrderListFragment extends BaseFragment {
         popupWindowNull.showAtLocation(getActivity().findViewById(R.id.ly_pull_refresh),
                 Gravity.CENTER, 0, 0);
     }
-
+    private boolean isIntentCat;
     public void addCart() {
         showLoading();
         AddCartReq params = AddCartReq.getParams();
@@ -694,6 +637,14 @@ public class OrderListFragment extends BaseFragment {
                             showToast("已有"+isxuanzheShop+"件商品加入购物车");
                         }else {
                             showToast("已有"+isxuanzheShopAdd+"件商品加入购物车");
+
+                        }
+                        if(isIntentCat){//再次购买 加入购物车时跳转购物车
+                            EventBus.getDefault().post(new TabBarEvent()
+                                    .setPageType(TabBarEvent.PAGE_HOME)
+                                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                                    .setIndex(MainFragment.TAB_INDEX_CART));
+                            ((SupportFragment) getParentFragment()).popTo(MainFragment.class, false);
 
                         }
                         if(popupWindowCard!=null){
@@ -1387,7 +1338,7 @@ public class OrderListFragment extends BaseFragment {
                                 .subscribe(result -> {
                                     hideLoading();
                                     EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
-                                    showToast(""+result.getMessage());
+//                                    showToast(""+result.getMessage());
                                 }, throwable -> {
                                     hideLoading();
                                     Timber.e(throwable, throwable.getMessage());

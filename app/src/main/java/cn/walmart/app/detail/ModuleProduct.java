@@ -176,6 +176,7 @@ public class ModuleProduct {
                 binding.groupGoodsCoupon.setVisibility(View.VISIBLE);
                 for (RespCouponTag respCouponTag : it) {
                     if (respCouponTag.getCouponTagList() != null && !respCouponTag.getCouponTagList().isEmpty()) {
+                        binding.tvGoodsLook.setText("去领取");
                         for (int i = 0; i < respCouponTag.getCouponTagList().size(); i++) {
                             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                             params.setFlexShrink(0);
@@ -191,6 +192,11 @@ public class ModuleProduct {
                         }
                     }
                     if (respCouponTag.getOptionTagList() != null && !respCouponTag.getOptionTagList().isEmpty()) {
+                        if (binding.flCouponLayout.getChildCount() > 0) {
+                            binding.tvGoodsLook.setText("去领取 / 去看看");
+                        } else {
+                            binding.tvGoodsLook.setText("去看看");
+                        }
                         for (int i = 0; i < respCouponTag.getOptionTagList().size(); i++) {
                             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                             params.setFlexShrink(0);
@@ -201,7 +207,13 @@ public class ModuleProduct {
                                 params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
                             }
                             view.setLayoutParams(params);
-                            binding.flCouponLayout.addView(view);
+                            if (binding.flCouponLayout.getChildCount() > 1 && i == 0) {
+                                binding.flCouponLayout.addView(view, 1);
+                            } else if (binding.flCouponLayout.getChildCount() > 3 && i == 1) {
+                                binding.flCouponLayout.addView(view, 3);
+                            } else {
+                                binding.flCouponLayout.addView(view);
+                            }
                         }
                     }
                 }
@@ -269,20 +281,24 @@ public class ModuleProduct {
         viewModel.goodsDelivery.observe(fragment, it -> {
             if (it != null && it.getDeliveryday() != null) {
                 if (it.getDeliveryday() == 0) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 今天 %s 送达，具体以您在结算页选择的配送时间而定",
-                            it.getDeliveryStartTime()
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 %s - %s 送达，具体以您在结算页选择的配送时间而定",
+                            it.getDeliveryStartTime(), it.getDeliveryEndTime()
                     ));
                 } else if (it.getDeliveryday() == 1) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 明天 %s 送达，具体以您在结算页选择的配送时间而定", it.getDeliveryStartTime()));
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 明天 %s - %s 送达，具体以您在结算页选择的配送时间而定",
+                            it.getDeliveryStartTime(), it.getDeliveryEndTime()
+                    ));
                 } else if (it.getDeliveryday() == 2) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 后天 %s 送达，具体以您在结算页选择的配送时间而定", it.getDeliveryStartTime()));
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 后天 %s - %s 送达，具体以您在结算页选择的配送时间而定",
+                            it.getDeliveryStartTime(), it.getDeliveryEndTime()
+                    ));
                 } else {
                     binding.tvGoodsTimeTips.setText(
                             String.format(Locale.getDefault(),
-                                    "预计最快 %s %s 送达，具体以您在结算页选择的配送时间而定",
+                                    "预计最快 %s %s - %s 送达，具体以您在结算页选择的配送时间而定",
                                     DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
                                             DateUtil.DateFormatMd),
-                                    it.getDeliveryStartTime()
+                                    it.getDeliveryStartTime(), it.getDeliveryEndTime()
                             )
                     );
                 }

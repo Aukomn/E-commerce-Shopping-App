@@ -35,6 +35,7 @@ import cn.walmart.app.event.CategoryEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.platform.search.widget.FilterView;
 import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.StringUtil;
@@ -150,13 +151,41 @@ public class CategoryFragment extends BaseFragment {
             binding.sortSaleNumNameCheckBox.setChecked(true);
             binding.filterPriceNameCheckBox.setChecked(false);
             String text = binding.sortSaleNumName.getText().toString();
-            binding.filterView.showImproveSortView(text, (closeClick, name, fieldType, sortType) -> {
+            switch (text) {
+                case "综合":
+                    text = FilterView.SORT_DEFAULT;
+                    break;
+                case "销量":
+                    text = FilterView.SORT_SALE_NUM_FROM_HIGH_TO_LOW;
+                    break;
+                case "价格":
+                    switch (params.getSortBy()) {
+                        case 0:
+                            text = FilterView.SORT_PRICE_FROM_LOW_TO_HIGH;
+                            break;
+                        case 1:
+                            text = FilterView.SORT_PRICE_FROM_HIGH_TO_LOW;
+                            break;
+                    }
+            }
+            binding.filterView.showImproveSortView(true, text, (closeClick, name, fieldType, sortType) -> {
                 binding.sortSaleNumNameCheckBox.setChecked(false);
                 if (closeClick) {
                     return;
                 }
-                binding.sortSaleNumName.setText(name);
-                if (fieldType.equals(FieldType.SALE_NUM)) {
+                switch (name) {
+                    case FilterView.SORT_DEFAULT:
+                        binding.sortSaleNumName.setText("综合");
+                        break;
+                    case FilterView.SORT_SALE_NUM_FROM_HIGH_TO_LOW:
+                        binding.sortSaleNumName.setText("销量");
+                        break;
+                    case FilterView.SORT_PRICE_FROM_LOW_TO_HIGH:
+                    case FilterView.SORT_PRICE_FROM_HIGH_TO_LOW:
+                        binding.sortSaleNumName.setText("价格");
+                        break;
+                }
+                if (fieldType == null) {
                     binding.sortSaleNumName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
                 } else {
                     binding.sortSaleNumName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
@@ -180,12 +209,10 @@ public class CategoryFragment extends BaseFragment {
                 }
                 params.setPriceRange(priceRange);
                 if (name.equals("全部")) {
-                    name = "价格区间";
                     binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
                 } else {
                     binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
                 }
-                binding.filterPriceName.setText(name);
 
                 params.firstPage();
                 params.setPriceRange(priceRange);
@@ -203,6 +230,7 @@ public class CategoryFragment extends BaseFragment {
         binding.btnReload.setOnClickListener(v -> refresh(binding.refreshLayout));
 
     }
+
     private void refreshDeliverImageText(int defaultDeliverCode, boolean selected) {
         switch (defaultDeliverCode) {
             case 1:

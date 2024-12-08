@@ -204,8 +204,7 @@
                     android:paddingVertical="@dimen/dp_1"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/sp_10"
-                    android:visibility="gone"
-                    tools:text="九江市" />
+                    android:visibility="gone" />
 
                 <ImageView
                     android:id="@+id/iv_down_icon_style_A"

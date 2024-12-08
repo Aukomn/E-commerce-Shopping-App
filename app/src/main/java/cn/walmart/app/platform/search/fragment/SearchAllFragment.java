@@ -277,13 +277,13 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 cb_sort_saleNum.setChecked(true);
                 cb_price.setChecked(false);
                 String text = tv_sale_num.getText().toString();
-                filterView.showImproveSortView(text, (closeClick, name, fieldType, sortType) -> {
+                filterView.showImproveSortView(true, text, (closeClick, name, fieldType, sortType) -> {
                     cb_sort_saleNum.setChecked(false);
                     if (closeClick) {
                         return;
                     }
                     tv_sale_num.setText(name);
-                    if (fieldType.equals(FieldType.SALE_NUM)) {
+                    if (fieldType == null) {
                         tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
                     } else {
                         tv_sale_num.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));

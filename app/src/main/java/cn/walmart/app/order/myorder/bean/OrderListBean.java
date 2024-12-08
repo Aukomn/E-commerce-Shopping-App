@@ -795,6 +795,7 @@ public class OrderListBean {
         private String endDeliverGoodTime;
         private String selfPositionName;
 
+
         public String getId() {
             return id;
         }
@@ -2368,6 +2369,15 @@ public class OrderListBean {
         private int isDeductPackingFee;
         private String orderReceiveDateStr;
         private String payNo;
+        private String orderRemarkUser;
+
+        public String getOrderRemarkUser() {
+            return orderRemarkUser;
+        }
+
+        public void setOrderRemarkUser(String orderRemarkUser) {
+            this.orderRemarkUser = orderRemarkUser;
+        }
 
         public String getPayNo() {
             return payNo;

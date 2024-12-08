@@ -122,6 +122,7 @@ import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetPopupHelper;
 import cn.walmart.app.widget.AllkindTabsPopuWinsow;
 import cn.walmart.app.widget.BadgeValueTextView;
+import cn.walmart.app.widget.CenterSmoothScroller;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
@@ -1581,8 +1582,22 @@ public class PlatformHomeFragment extends BaseFragment {
                 final ThreeColumnsTitle cateInfo = mAllCateS.get(i);
                 String title = cateInfo.getTitle();
                 cateInfo.setCheck(cate.getTitle().equals(title));
+                if(cate.getTitle().equals(title)){
+                    smoothScrollToPos(i);
+                }
             }
             mTabAdapter.notifyDataSetChanged();
+        }
+    }
+
+    private void smoothScrollToPos(int pos){
+        if (pos!= RecyclerView.NO_POSITION) {
+            CenterSmoothScroller scroller = new CenterSmoothScroller(rv_category_filter.getContext());
+            scroller.setTargetPosition(pos);
+            RecyclerView.LayoutManager layoutManager = rv_category_filter.getLayoutManager();
+            if (layoutManager instanceof RecyclerView.SmoothScroller.ScrollVectorProvider) {
+                layoutManager.startSmoothScroll(scroller);
+            }
         }
     }
 
@@ -1692,7 +1707,7 @@ public class PlatformHomeFragment extends BaseFragment {
                             } else if (day == 1) {
                                 sb.append("明天");
                             } else if (day == 2) {
-                                sb.append("后天天");
+                                sb.append("后天");
                             } else {
                                 String date = DateUtil.getAfterTime(day, "MM月dd日");
                                 sb.append(date);

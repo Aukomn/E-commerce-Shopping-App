@@ -384,7 +384,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 cb_sort_saleNum.setChecked(true);
                 cb_price.setChecked(false);
                 String text = sort_saleNum_name.getText().toString();
-                filterView.showImproveSortView(text, (closeClick, name, fieldType, sortType) -> {
+                filterView.showImproveSortView(false, text, (closeClick, name, fieldType, sortType) -> {
                     if (closeClick) {
                         cb_sort_saleNum.setChecked(false);
                         return;

@@ -255,6 +255,7 @@
             android:id="@+id/ly_promotion1"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
+            android:visibility="gone"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 

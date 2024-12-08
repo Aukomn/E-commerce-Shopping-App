@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="8dp"
-    android:layout_marginTop="@dimen/dp_8"
+
     android:background="#ffffff"
 
     android:orientation="vertical"
@@ -30,7 +30,7 @@
                 android:layout_height="wrap_content"
 
                 android:layout_marginTop="@dimen/dp_6"
-                android:visibility="visible">
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/tv_manjian"
@@ -92,7 +92,7 @@
                     android:layout_height="wrap_content"
                     android:layout_alignLeft="@id/cb_item_choice"
                     android:layout_alignTop="@id/cb_item_choice"
-                    android:layout_alignBottom="@id/pri_lin"
+                    android:layout_alignBottom="@id/pri_lin1"
                     android:layout_marginLeft="10dp"
                     android:layout_marginTop="@dimen/dp_17"
                     android:background="@color/color_eeeeee"
@@ -185,10 +185,12 @@
                         android:layout_toRightOf="@+id/goods_img"
                         android:background="@drawable/shape_new_people_price"
                         android:gravity="bottom"
-
+                        android:visibility="gone"
+android:paddingLeft="@dimen/dp_1"
+                        android:paddingRight="@dimen/dp_1"
                         android:text=""
                         android:textColor="@color/white"
-                        android:textSize="10sp" />
+                        android:textSize="12sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -281,8 +283,8 @@
                     app:contentTextSize="@dimen/sp_12"
                     app:contentWidth="@dimen/dp_36"
                     app:editable="false"
-                    app:leftResources="@mipmap/ic_cart_subtract_gray_cart"
-                    app:rightResources="@mipmap/ic_cart_add_red_cart" />
+                    app:leftResources="@mipmap/ic_cart_subtract_black"
+                    app:rightResources="@mipmap/ic_cart_add_black" />
             </RelativeLayout>
         </LinearLayout>
 

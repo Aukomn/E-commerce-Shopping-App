@@ -37,7 +37,7 @@
             android:layout_gravity="center"
             android:drawablePadding="3dp"
             android:gravity="center_vertical"
-            android:text="销量从高到低"
+            android:text="综合排序"
             android:textColor="@color/color_5c6163"
             android:textSize="14sp" />
 

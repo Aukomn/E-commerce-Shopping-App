@@ -171,12 +171,12 @@ public class CategoryProductReq {
         params.put("preview", 1);
         if (field != null) {
             params.put("field", field);
+            if (sortBy != null) {
+                params.put("sortBy", sortBy);
+            }
         } else {
             params.put("field", FieldType.SALE_NUM);
             params.put("sortBy", SortType.ASC);
-        }
-        if (sortBy != null) {
-            params.put("sortBy", sortBy);
         }
 
         params.put("searchRequestType", searchRequestType);
@@ -272,9 +272,9 @@ public class CategoryProductReq {
         params.put("preview", 1);
         if (field != null) {
             params.put("field", field);
-        }
-        if (sortBy != null) {
-            params.put("sortBy", sortBy);
+            if (sortBy != null) {
+                params.put("sortBy", sortBy);
+            }
         }
         boolean isRecommend = "0".equals(secondFrontCateIds.get(0));
         params.put("searchRequestType", isRecommend ? 4 : 5);
@@ -319,9 +319,9 @@ public class CategoryProductReq {
         params.put("preview", 1);
         if (field != null) {
             params.put("field", field);
-        }
-        if (sortBy != null) {
-            params.put("sortBy", sortBy);
+            if (sortBy != null) {
+                params.put("sortBy", sortBy);
+            }
         }
 
 //        String positioner = ShareInfo.getInstance().getPositioner();

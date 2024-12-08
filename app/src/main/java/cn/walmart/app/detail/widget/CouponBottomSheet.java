@@ -27,7 +27,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import java.util.Calendar;
 import java.util.Locale;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.coupon.fragment.MyCouponDetail2Fragment;
@@ -89,19 +88,37 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
 
             RespCouponTag respCouponTag = it.get(0);
 
-            if (respCouponTag.getSingleTagList() != null && !respCouponTag.getSingleTagList().isEmpty()) {
+            if (respCouponTag.getSingleTagList() != null
+                    && !respCouponTag.getSingleTagList().isEmpty()
+                    && respCouponTag.getSingleTagList().get(0).getType() != null
+                    && respCouponTag.getSingleTagList().get(0).getType() == 1400
+            ) {
                 binding.groupPromotionsTag1.setVisibility(View.VISIBLE);
                 CouponTag couponTag = respCouponTag.getSingleTagList().get(0);
-                binding.tvGoodsCouponPromotionsTag1.setText(couponTag.getTagName());
-                binding.tvGoodsCouponPromotionsBody1.setText(couponTag.getTagDesc());
+                String bodyDesc = couponTag.getTagDesc();
+                binding.tvGoodsCouponPromotionsBody1.setText(bodyDesc);
             } else {
                 binding.groupPromotionsTag1.setVisibility(View.GONE);
             }
 
             if (respCouponTag.getOptionTagList() != null && !respCouponTag.getOptionTagList().isEmpty()) {
                 binding.groupPromotionsTag2.setVisibility(View.VISIBLE);
-                String bodyDesc = String.join(",", respCouponTag.getOptionTagList().stream().map(CouponTag::getTagDesc).collect(Collectors.toList()));
+                CouponTag couponTag = respCouponTag.getOptionTagList().get(0);
+                String bodyDesc = couponTag.getTagDesc();
                 binding.tvGoodsCouponPromotionsBody2.setText(bodyDesc);
+                binding.tvGoodsCouponPromotionsBody2.setOnClickListener(v -> {
+                    if (getParentFragment() != null) {
+                        dismiss();
+                        ((SupportFragment) getParentFragment())
+                                .start(ImproveOrderFragment.newInstancePromotion(
+                                                String.valueOf(couponTag.getId()),
+                                                String.valueOf(couponTag.getType()),
+                                                null,
+                                                null
+                                        )
+                                );
+                    }
+                });
             } else {
                 binding.groupPromotionsTag2.setVisibility(View.GONE);
             }

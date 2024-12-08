@@ -118,9 +118,14 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         }*/
 
 //        getCoupons(couponColor, immediatelyColor, templateVariableBean.getDisplayType(), module.getId(), helper);
-        if(!StringUtil.isEmpty(templateVariableBean.getBgColor())){
-            helper.getView(R.id.ly_item).setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
+        try{
+            if(!StringUtil.isEmpty(templateVariableBean.getBgColor()) && templateVariableBean.getBgColor().startsWith("#")){
+                helper.getView(R.id.ly_item).setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
+
 //        templateVariableBean.getBgColor();
         helper.setText(R.id.tv_section_name, templateVariableBean.getCustomName())
                 .setOnClickListener(R.id.tv_section_more, v -> {
@@ -132,7 +137,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         }
 //        rowCouponNum = 2;
         List<CouponInfo.CouponItem> listObj = new ArrayList<>();
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < 1; i++) {
             CouponInfo.CouponItem couponItem = new CouponInfo.CouponItem();
             couponItem.setTitle("法拉利500优惠券");
             couponItem.setId(24112500);
@@ -188,7 +193,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
     private void setCouponAdapter(List<CouponInfo.CouponItem> listObj,BaseViewHolderExt helper){
         RecyclerView recyclerView = helper.getView(R.id.rv_recommendation_coupon);
         final BaseQuickAdapter twoAdapter = new BaseQuickAdapter<CouponInfo.CouponItem, BaseViewHolderExt>(
-                R.layout.fragment_new_user_more_coupon_item,listObj.subList(0,2)){
+                R.layout.fragment_new_user_more_coupon_item,listObj.size() == 1 ?listObj.subList(0,1):listObj.subList(0,2)){
 
             @Override
             protected void convert(@NonNull BaseViewHolderExt baseViewHolderExt, CouponInfo.CouponItem listObj) {
@@ -221,9 +226,9 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 
             @Override
             protected void convert(@NonNull BaseViewHolderExt baseViewHolderExt, CouponInfo.CouponItem listObj) {
-                if (listObj.getStatus() == 1) {  //  未领取
+                if (listObj.getCouponStatus() == 1) {  //  未领取
                     baseViewHolderExt.setText(R.id.tv_coupon_receive, "立即领取");
-                } else if (listObj.getStatus() == 2) {
+                } else if (listObj.getCouponStatus() == 2) {
                     baseViewHolderExt.setText(R.id.tv_coupon_receive, "去使用");
                 }
 

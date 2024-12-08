@@ -19,7 +19,7 @@
         android:gravity="start|center_vertical"
         android:lineSpacingMultiplier="1.17"
         android:maxLines="2"
-        android:text="地址"
+        android:text=""
         android:textColor="@color/main_tv_color"
         android:textSize="16sp"
         android:textStyle="bold" />
@@ -33,7 +33,7 @@
         android:layout_marginBottom="12dp"
         android:ellipsize="end"
         android:maxLines="1"
-        android:text="张三"
+        android:text=""
         android:textColor="@color/color_5c6163"
         android:textSize="14sp" />
 
@@ -46,7 +46,7 @@
         android:layout_toRightOf="@id/name"
         android:ellipsize="end"
         android:maxLines="1"
-        android:text="13293898323"
+        android:text=""
         android:textColor="@color/color_5c6163"
         android:textSize="14sp" />
 
