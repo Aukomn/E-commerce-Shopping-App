@@ -501,7 +501,7 @@ public class CouponListFragment extends BaseFragment {
             if (diff > 24 * 60 * 60 * 1000) {
                 return "明天到期";
             }
-            return "仅剩" + DateUtil.formatSeconds((int) diff);
+            return "仅剩" + DateUtil.hasFormatSeconds((int) diff);
         }
 
         private boolean isEffective(WalmartCheckoutBean.CouponList item) {
