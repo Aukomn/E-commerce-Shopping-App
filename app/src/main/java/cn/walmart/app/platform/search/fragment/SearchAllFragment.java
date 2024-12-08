@@ -268,7 +268,12 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 filterView.clear();
                 cb_sort_saleNum.setChecked(false);
                 cb_price.setChecked(false);
-                int defaultDeliverCode = viewModel.defaultDelivery.getValue().deliveryCode;
+                int defaultDeliverCode;
+                if (viewModel.defaultDelivery.getValue() == null) {
+                    defaultDeliverCode = 1;
+                } else {
+                    defaultDeliverCode = viewModel.defaultDelivery.getValue().deliveryCode;
+                }
                 if (params.getDeliveryCode() != defaultDeliverCode) {
                     params.setDeliveryCode(defaultDeliverCode);
                     refreshDeliverImageText(defaultDeliverCode, true);

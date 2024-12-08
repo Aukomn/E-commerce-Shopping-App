@@ -35,6 +35,7 @@ import cn.walmart.app.event.CategoryEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
+import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.widget.FilterView;
 import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.JsonHelper;
@@ -47,6 +48,7 @@ import me.yokeyword.fragmentation.SupportFragment;
 public class CategoryFragment extends BaseFragment {
     private FragmentCategoryBinding binding;
     private CategoryViewModel mViewModel;
+    private SearchViewModel searchViewModel;
 
     private String categoryCode = "";
     private boolean showBack = false;
@@ -70,8 +72,6 @@ public class CategoryFragment extends BaseFragment {
     private int threeIndex = -1;
     // 最后一页
 //    private boolean lastPage = false;
-
-    private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
 
     private Long addItemId;
 
@@ -133,8 +133,13 @@ public class CategoryFragment extends BaseFragment {
             binding.filterView.clear();
             binding.sortSaleNumNameCheckBox.setChecked(false);
             binding.filterPriceNameCheckBox.setChecked(false);
-            // TODO int defaultDeliverCode = viewModel.defaultDelivery.getValue().deliveryCode;
-            int defaultDeliverCode = 1;
+
+            int defaultDeliverCode;
+            if (searchViewModel.defaultDelivery.getValue() == null) {
+                defaultDeliverCode = 1;
+            } else {
+                defaultDeliverCode = searchViewModel.defaultDelivery.getValue().deliveryCode;
+            }
             if (params.getDeliveryCode() != defaultDeliverCode) {
                 params.setDeliveryCode(defaultDeliverCode);
                 refreshDeliverImageText(defaultDeliverCode, true);
@@ -647,6 +652,7 @@ public class CategoryFragment extends BaseFragment {
             mViewModel.getCateList(this);
             isFirst = false;
         }
+        searchViewModel.getFilter(CategoryFragment.this);
     }
 
     private void getProducts() {
@@ -693,6 +699,11 @@ public class CategoryFragment extends BaseFragment {
         super.onActivityCreated(savedInstanceState);
 
         mViewModel = new ViewModelProvider(this).get(CategoryViewModel.class);
+        searchViewModel = new ViewModelProvider(this).get(SearchViewModel.class);
+
+        searchViewModel.defaultDelivery.observe(getViewLifecycleOwner(), data -> {
+            refreshDeliverImageText(data.deliveryCode, false);
+        });
 
         mViewModel.categoryData.observe(getViewLifecycleOwner(), data -> {
             List<CategoryEntity.CategoryList> list = data.getCategoryList();
@@ -801,9 +812,6 @@ public class CategoryFragment extends BaseFragment {
                 binding.refreshLayout.finishLoadMore();
             }
         });
-
-        mViewModel.filterData.observe(getViewLifecycleOwner(), data -> this.filterList = data);
-        mViewModel.getFilter(this);
     }
 
     private void setThreeCategoryData(List<SecondaryCategoryEntity> data) {
