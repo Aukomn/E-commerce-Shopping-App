@@ -220,8 +220,9 @@ public class CategoryProductReq {
         return params;
     }
 
-    public Map<String, Object> getSearchParams() {
+    public Map<String, Object> getSearchParams(String deviceId) {
         Map<String, Object> params = createMapSearch();
+        params.put("guid", deviceId);
         params.put("keyword", keyword);
         params.put("searchRequestType", 3);
         params.put("is_point_mp", 0);
