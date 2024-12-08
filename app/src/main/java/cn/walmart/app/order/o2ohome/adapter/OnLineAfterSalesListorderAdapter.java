@@ -1,5 +1,6 @@
 package cn.walmart.app.order.o2ohome.adapter;
 
+import android.content.Intent;
 import android.os.Build;
 import android.text.TextUtils;
 import android.util.Log;
@@ -31,7 +32,11 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
     @Override
     protected void convert(@NonNull BaseViewHolder baseViewHolder, AfterOrderBean.DataDTO dataDTO) {
         try {
+
             TextView tv_applyTime = baseViewHolder.getView(R.id.tv_applyTime);
+            ConstraintLayout ctl_address = baseViewHolder.getView(R.id.ctl_address);
+            ctl_address.setVisibility(View.GONE);
+            TextView tv_store_address = baseViewHolder.getView(R.id.tv_store_address);
             TextView tv_apply = baseViewHolder.getView(R.id.tv_apply);
             TextView tv_money = baseViewHolder.getView(R.id.tv_money);
             TextView tv_state = baseViewHolder.getView(R.id.tv_state);
@@ -112,6 +117,22 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 ctl_apply.setVisibility(View.VISIBLE);
                 tv_pick_time.setVisibility(View.GONE);
                 tv_hint.setVisibility(View.GONE);
+            }else  if(dataDTO.getReturnStatus()==4030){
+                 if(dataDTO.getType()==3&&dataDTO.getGoodsReturnType().equals("1")&&!TextUtils.isEmpty(dataDTO.getArriveStoreStartTime())){
+                     tv_hint.setVisibility(View.GONE);
+                     tv_pick_time.setVisibility(View.VISIBLE);
+                     tv_pick_time.setText("请尽快前往门店退货");
+                     ctl_address.setVisibility(View.VISIBLE);
+                     tv_store_address.setText(dataDTO.getAddress());
+                     tv_apply.setText("去订单");
+                     if(TextUtils.isEmpty(dataDTO.getAddress())){
+                         Intent intent=new Intent("storeaddress");
+                         intent.putExtra("storeaddress",dataDTO.getStoreId()+"");
+                         intent.putExtra("position",baseViewHolder.getLayoutPosition());
+                         baseViewHolder.itemView.getContext().sendBroadcast(intent);
+                     }
+
+                 }
             }else if (dataDTO.getReturnStatus()==4041){
                 tv_apply.setText("重新申请");
                 tv_apply.setVisibility(View.VISIBLE);
@@ -126,6 +147,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             }
             baseViewHolder.addOnClickListener(R.id.tv_apply);
             baseViewHolder.addOnClickListener(R.id.pic_ly);
+            baseViewHolder.addOnClickListener(R.id.tv_apply);
         } catch (Exception e) {
             e.printStackTrace();
         }

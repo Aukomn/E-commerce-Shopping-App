@@ -2198,6 +2198,16 @@ public class MyorderdetailOrderBean {
 
                     private String proportionMap;
 
+                    private  String returnSuccessItemNum;
+
+                    public String getReturnSuccessItemNum() {
+                        return returnSuccessItemNum;
+                    }
+
+                    public void setReturnSuccessItemNum(String returnSuccessItemNum) {
+                        this.returnSuccessItemNum = returnSuccessItemNum;
+                    }
+
                     public String getProportionMap() {
                         return proportionMap;
                     }
