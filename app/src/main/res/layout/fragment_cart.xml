@@ -113,8 +113,8 @@
             android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
             android:layout_gravity="right|center_vertical"
-            android:button="@null"
             android:layout_marginRight="2dp"
+            android:button="@null"
             android:gravity="center_vertical|right"
             android:padding="8dp"
             android:text="删除"
@@ -156,13 +156,15 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-                        android:layout_marginLeft="10dp"
-                        android:background="@drawable/shape_4dp_ticket_red_all"
-                        android:paddingHorizontal="2dp"
+                        android:layout_marginLeft="8dp"
                         android:paddingVertical="2dp"
                         android:text="通用券"
-                        android:textColor="@color/white"
-                        android:textSize="12sp" />
+                        android:background="@drawable/shape_3dp_manjian"
+                        android:gravity="bottom"
+                        android:paddingHorizontal="@dimen/dp_4"
+
+                        android:textColor="#FFED220B"
+                        android:textSize="11sp"/>
 
                     <TextView
                         android:id="@+id/tv_cart_coupon_title"
@@ -172,8 +174,18 @@
                         android:layout_marginLeft="@dimen/dp_4"
                         android:layout_toRightOf="@+id/ticket_type"
                         android:text=""
+
+
                         android:textColor="@color/main_tv_color"
                         android:textSize="12sp" />
+
+                    <ImageView
+                        android:id="@+id/couon_dec"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+android:layout_marginHorizontal="@dimen/dp_4"                        android:layout_toRightOf="@id/tv_cart_coupon_title"
+                        android:src="@mipmap/icon_cart_tip" />
 
                     <TextView
                         android:id="@+id/buy_coupon_cart"
@@ -181,10 +193,12 @@
                         android:layout_height="@dimen/dp_45"
                         android:layout_alignParentRight="true"
                         android:layout_marginRight="8dp"
-                        android:drawableRight="@mipmap/cart_coupon_more"
+
                         android:drawablePadding="2dp"
                         android:gravity="center"
                         android:text="去凑单"
+                        android:drawableRight="@mipmap/person_info_arrow"
+
                         android:textColor="#FF5C6163"
                         android:textSize="@dimen/sp_12" />
                 </RelativeLayout>
