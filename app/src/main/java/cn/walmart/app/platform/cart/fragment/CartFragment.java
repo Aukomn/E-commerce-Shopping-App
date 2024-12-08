@@ -852,15 +852,16 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      */
     protected void notLocationDialog() {
         notLocationDialog = new PromptNewPopup(getContext())
-                .setContent("为确保准确配送服务 \n请选择收货地址或新增地址")
+                .setTitle("您还没有添加配送地址")
 
-                .setLeftText("新增地址")
-                .setRightText("选择地址")
+                .setLeftText("取消")
+                .setRightText("去添加")
                 .withRightClick(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
                         notLocationDialog.dismiss();
-                        ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+//                        ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+                        ((SupportFragment) getParentFragment()).start(AddressEditFragment.newInstance(null));
 
 //                        getShopcarInfo();
                     }
@@ -871,7 +872,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             notLocationDialog.dismiss();
                         }
 //                        startForResult(AddressEditFragment.newInstance(null), 1001);
-                        ((SupportFragment) getParentFragment()).start(AddressEditFragment.newInstance(null));
+//                        ((SupportFragment) getParentFragment()).start(AddressEditFragment.newInstance(null));
 
 //                        getShopcarInfo();
                     }
