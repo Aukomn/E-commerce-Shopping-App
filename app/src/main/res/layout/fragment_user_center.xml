@@ -15,6 +15,13 @@
         android:fadingEdge="none"
         app:elevation="0dp">
     </com.google.android.material.appbar.AppBarLayout>-->
+    <com.scwang.smartrefresh.layout.SmartRefreshLayout
+        android:id="@+id/ly_user_center_goods_shopping_pull_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/color_f7f7f7"
+        android:visibility="visible"
+        app:srlReboundDuration="600">
 
         <androidx.core.widget.NestedScrollView
             android:id="@+id/nsl_user_center"
@@ -25,9 +32,7 @@
             android:overScrollMode="never"
             android:scrollbars="none"
             app:layout_scrollFlags="scroll">
-
-
-        <RelativeLayout
+            <RelativeLayout
 
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -337,14 +342,8 @@
 
                         </TextView>
                     </LinearLayout>
-                     <com.scwang.smartrefresh.layout.SmartRefreshLayout
-                       android:id="@+id/ly_user_center_goods_shopping_pull_refresh"
-                       android:layout_width="match_parent"
-                       android:layout_height="match_parent"
-                       android:background="@color/color_f7f7f7"
-                        android:visibility="gone"
-                       app:srlReboundDuration="600">
-                </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+
+
                     <include layout="@layout/user_center_goods_shopping" />
 
                     <androidx.cardview.widget.CardView
@@ -375,8 +374,6 @@
 
             </LinearLayout>
         </RelativeLayout>
-
-
         </androidx.core.widget.NestedScrollView>
-
+    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
