@@ -175,8 +175,9 @@ public class CategoryProductReq {
                 params.put("sortBy", sortBy);
             }
         } else {
+            // 默认按销量从高到低
             params.put("field", FieldType.SALE_NUM);
-            params.put("sortBy", SortType.ASC);
+            params.put("sortBy", SortType.DEC);
         }
 
         params.put("searchRequestType", searchRequestType);
@@ -220,8 +221,9 @@ public class CategoryProductReq {
         return params;
     }
 
-    public Map<String, Object> getSearchParams() {
+    public Map<String, Object> getSearchParams(String deviceId) {
         Map<String, Object> params = createMapSearch();
+        params.put("guid", deviceId);
         params.put("keyword", keyword);
         params.put("searchRequestType", 3);
         params.put("is_point_mp", 0);

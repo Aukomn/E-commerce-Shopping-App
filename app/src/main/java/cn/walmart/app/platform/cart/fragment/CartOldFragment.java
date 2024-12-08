@@ -1402,7 +1402,7 @@ public class CartOldFragment extends BaseFragment implements LocationManager.Loc
                                 @Override
                                 public void onClick(View v) {
                                     start(ImproveOrderFragment.newInstancePromotion(
-                                            "" + hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(), hermesBean.getTagDesc()));
+                                            "" + hermesBean.getHermesId(), hermesBean.getType() + ""));
 
                                 }
                             });
@@ -1944,8 +1944,7 @@ public class CartOldFragment extends BaseFragment implements LocationManager.Loc
                     try {
                         if (cartStoreListBean.getFreightStatus() != 0 && cartStoreListBean.getFreightCategoryList() != null) {
                             //活动传100,优惠券200
-                            start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), "运费凑单",
-                                    cartStoreListBean.getFreightDesc(), cartStoreListBean.getFreightCategoryList()));
+                            start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), cartStoreListBean.getFreightCategoryList()));
                         }
                     } catch (NullPointerException e) {
                         e.printStackTrace();
@@ -2170,7 +2169,7 @@ public class CartOldFragment extends BaseFragment implements LocationManager.Loc
                         return;
                     }
                     //活动传100,优惠券200
-                    start(ImproveOrderFragment.newInstancePromotion("" + hermesListBean.getHermesId(), hermesListBean.getType() + "", hermesListBean.getTagName(), hermesListBean.getTagDesc()));
+                    start(ImproveOrderFragment.newInstancePromotion("" + hermesListBean.getHermesId(), hermesListBean.getType() + ""));
                 }
             });
 

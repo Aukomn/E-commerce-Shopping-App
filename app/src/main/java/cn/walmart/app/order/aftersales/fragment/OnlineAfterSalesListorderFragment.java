@@ -1,5 +1,6 @@
 package cn.walmart.app.order.aftersales.fragment;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -9,13 +10,15 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.alibaba.fastjson.JSON;
-import com.blankj.utilcode.util.ToastUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 import com.shuyu.gsyvideoplayer.utils.NetworkUtils;
+import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -32,14 +35,18 @@ import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
 import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeDialog;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeResultDialog;
+import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.o2ohome.adapter.OnLineAfterSalesListorderAdapter;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
+import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.utils.BigDecimalUtils;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
 import okhttp3.ResponseBody;
+import timber.log.Timber;
 
 //网购订单
 //取消申请： returnStatus   4000   (根据oms返回的取货结果为“取货失败”则展示 待确认)
@@ -103,11 +110,16 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
         afterSalesListorderAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
             @Override
             public void onItemChildClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+                if(!NetworkUtils.isConnected(requireContext())){
+                    ToastUtils.show(R.string.network_errormsg);
+                    return;
+                }
                 AfterOrderBean.DataDTO dataDTO = dataDTOList.get(i);
                 try {
                     if (view.getId() == R.id.tv_apply) {
                         if(dataDTO.getReturnStatus()==4020||dataDTO.getReturnStatus()==4041||dataDTO.getReturnStatus()==9000){
-                            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(dataDTO.getOrderCode(), false));
+                            //        getmyorderdetailOrderCode(dataDTO.getOrderCode());
+                           ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(dataDTO.getOrderCode(), false));
                         }
                         if(dataDTO.getReturnStatus()==4000){
                             getMyorderdetailreturncancel(dataDTO.getId()+"");
@@ -138,7 +150,66 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
     protected int getLayoutId() {
         return R.layout.fragment_online_aftersaleslistorder;
     }
+    String storeId;
+    @SuppressLint("CheckResult")
+    public void getmyorderdetailOrderCode(String orderdetailCode) {
+        List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList=new ArrayList<>();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getmyorderdetailOrderCode(orderdetailCode, "fdpimcsro")
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    try {
+                        String results = result.string();
+                        MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
+                        if (myorderdetailOrderBean.getCode().equals("0")) {
+                            storeId=myorderdetailOrderBean.getData().getStoreId();
+                            List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO>  ordersDTOItems = myorderdetailOrderBean.getData().getOrders().get(0).getItems();
+                            for(int index=0;index<ordersDTOItems.size();index++){
+                                if(ordersDTOItems.get(index).getSupportedReturnTypes().isEmpty()){
 
+                                }else {
+                                    List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO> supportedReturnTypes = ordersDTOItems.get(index).getSupportedReturnTypes();
+                                    for(int kkk=0;kkk<supportedReturnTypes.size();kkk++){
+                                        if(supportedReturnTypes.get(kkk).getType().equals("2")){
+                                            itemsDTOList.add(ordersDTOItems.get(index));
+                                            if(BigDecimalUtils.compareBig1(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum(),"0")){
+                                                ordersDTOItems.get(index).setApplynum(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum());
+
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            for(int index=0;index<itemsDTOList.size();index++){
+                                List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO> supportedReturnTypes = itemsDTOList.get(index).getSupportedReturnTypes();
+                                for(int kkk=0;kkk<supportedReturnTypes.size();kkk++){
+                                    BigDecimal bigDecimal = new BigDecimal(supportedReturnTypes.get(kkk).getAvailableReturnProductItemNum()).setScale(0, RoundingMode.DOWN);
+                                    itemsDTOList.get(index).setApplynum(bigDecimal.toString());
+                                }
+                            }
+                            if(itemsDTOList.size()==1){
+                                if(BigDecimalUtils.compareBig2(itemsDTOList.get(0).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum(),"1")==0){
+                                    ((SupportFragment) getParentFragment()).start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList),storeId));
+                                }else {
+                                    ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(orderdetailCode));
+                                }
+                            }else {
+                                ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(orderdetailCode));
+                            }
+
+                        }
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        Log.v("--->Exception","getMessage="+e.getMessage());
+                    }
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+
+                });
+    }
     public void myreverseordercenterquerylist() {
         RetrofitClient.getInstance()
                 .getNewApiService()

@@ -114,12 +114,20 @@ public class LoginActivity extends HyperBaseActivity {
             @Override
             public void afterTextChanged(Editable s) {
                 binding.btnLogin.setEnabled(s.length() == 11 && Objects.requireNonNull(binding.editPhoneSmsCode.getText()).length() == 6);
+                if (s.length() == 11) {
+                    binding.tvMobileError.setVisibility(StringUtil.isMoile(s.toString()) ? View.GONE : View.VISIBLE);
+                } else {
+                    binding.tvMobileError.setVisibility(View.GONE);
+                }
             }
         });
         binding.editPhoneSmsCode.addTextChangedListener(new OnSimpleTextWatcher() {
             @Override
             public void afterTextChanged(Editable s) {
                 binding.btnLogin.setEnabled(s.length() == 6 && Objects.requireNonNull(binding.editPhoneNumber.getText()).length() == 11);
+                if (binding.tvSmsCodeError.getVisibility() == View.VISIBLE) {
+                    binding.tvSmsCodeError.setVisibility(View.GONE);
+                }
             }
         });
     }
@@ -182,18 +190,15 @@ public class LoginActivity extends HyperBaseActivity {
                                 if (binding.groupRegister.getVisibility() == View.VISIBLE) {
                                     showToast("绑定成功");
                                 }
-                                if (result.getData().getIsNew()){
+                                if (result.getData().getIsNew()) {
                                     EventBus.getDefault().post(new MoneyCardEvent());
                                 }
-//                                PushUtils.setNoticeAndZD(this);
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
                             } else {
                                 assert result != null;
                                 if (result.getCode().equals("010019")) {
-                                    /*showToast("验证码输入错误，请重新输入");*/
-                                    binding.tvCodeError.setVisibility(View.VISIBLE);
+                                    binding.tvSmsCodeError.setVisibility(View.VISIBLE);
                                 } else {
-                                    binding.tvCodeError.setVisibility(View.GONE);
                                     showToast(result.getMessage());
                                 }
                             }
@@ -336,10 +341,10 @@ public class LoginActivity extends HyperBaseActivity {
                     String phoneCode = Objects.requireNonNull(binding.editPhoneSmsCode.getText()).toString();
                     Map<String, Object> options = new HashMap<>();
                     String positioner = ShareInfo.getInstance().getPositioner();
-                    if (positioner == null){
-                        positioner= "";
+                    if (positioner == null) {
+                        positioner = "";
                     }
-                    options.put("positioner",positioner);
+                    options.put("positioner", positioner);
                     options.put("mobile", mobile);
                     options.put("captchas", phoneCode);
                     options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
@@ -426,10 +431,10 @@ public class LoginActivity extends HyperBaseActivity {
                 .flatMap(it -> {
                     Map<String, Object> options = new HashMap<>();
                     String positioner = ShareInfo.getInstance().getPositioner();
-                    if (positioner == null){
-                        positioner= "";
+                    if (positioner == null) {
+                        positioner = "";
                     }
-                    options.put("positioner",positioner);
+                    options.put("positioner", positioner);
                     options.put("captchas", Objects.requireNonNull(binding.editPhoneSmsCode.getText()).toString());
                     options.put("mobile", RSAEncryption.getRSAEncryption(
                             it.getData().getVersion(),

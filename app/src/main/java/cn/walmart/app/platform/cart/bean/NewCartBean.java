@@ -1187,7 +1187,7 @@ public class PlatformSummaryHermesBean implements Serializable {
                 private boolean useVipPrice;
                 private Object vipPrice;
                 private String estimatePrice;
-                private Object hermesPrice;
+                private String hermesPrice;
                 private Object orderStartNum;
                 private Object orderMultipleNum;
                 private Object combineType;
@@ -1368,11 +1368,11 @@ public class PlatformSummaryHermesBean implements Serializable {
                     this.estimatePrice = estimatePrice;
                 }
 
-                public Object getHermesPrice() {
+                public String getHermesPrice() {
                     return hermesPrice;
                 }
 
-                public void setHermesPrice(Object hermesPrice) {
+                public void setHermesPrice(String hermesPrice) {
                     this.hermesPrice = hermesPrice;
                 }
 

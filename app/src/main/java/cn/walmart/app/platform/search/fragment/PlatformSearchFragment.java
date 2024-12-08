@@ -737,7 +737,11 @@ public class PlatformSearchFragment extends BaseFragment {
     //============搜索历史相关代码
 
     private void getSearchHistory() {
-        _getSearchHistoryListFromServerAndRefreshUI();
+        if (AccountHelper.getInstance().isLogin()) {
+            _getSearchHistoryListFromServerAndRefreshUI();
+        } else {
+            _getSearchHistoryListFromLocalAndRefreshUI();
+        }
     }
 
     private void clearSearchHistory() {

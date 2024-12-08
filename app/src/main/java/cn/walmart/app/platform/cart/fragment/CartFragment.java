@@ -772,7 +772,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      */
     protected void notLocationDialog() {
         notLocationDialog = new PromptNewPopup(getContext())
-                .setContent("选择收获地址")
+                .setContent("为确保准确配送服务 \n请选择收货地址或新增地址")
 
                 .setLeftText("新增地址")
                 .setRightText("选择地址")
@@ -939,7 +939,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 @Override
                                 public void onClick(View v) {
                                     start(ImproveOrderFragment.newInstancePromotion(
-                                            "" + hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(), hermesBean.getTagDesc()));
+                                            "" + hermesBean.getHermesId(), hermesBean.getType() + ""));
 
                                 }
                             });
@@ -967,7 +967,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
-                        totalPrice.setText(PriceTextUtil.changTVsize((result.getCartSummary().getTotalOriginalAmount() - result.getCartSummary().getTotalDiscountAmount()) + ""));
+                        totalPrice.setText(PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2((result.getCartSummary().getTotalOriginalAmount() - result.getCartSummary().getTotalDiscountAmount()) + "")));
                         discount_money.setText("已减¥" + MoneyTextUtils.toMoney2(result.getCartSummary().getTotalDiscountAmount()));
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
@@ -1219,14 +1219,16 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 tv_freightStatus.setVisibility(View.VISIBLE);
                 tv_freightStatus.setClickable(false);
             } else {
-                if (cartStoreListBean.getFreightStatus() == 0) {
+                if (cartStoreListBean.getFreightStatus() == 0 || cartStoreListBean.getFreightStatus() == 2) {
                     //NEW-0-未命中减免规则，无需凑单；1-命中减免规则但未满金额，需要凑单 2-命中减免规则且达到金额，已减运费，无需凑单；3-还命中下一级减免规则，可继续凑单
-                    tv_freightStatus.setText("");
+                    tv_freightStatus.setText(!TextUtils.isEmpty(cartStoreListBean.getFreightDesc()) ? cartStoreListBean.getFreightDesc() + " " : "");
                     tv_freightStatus.setClickable(false);
-                    tv_freightStatus.setVisibility(View.GONE);
+
+                    tv_freightStatus.setVisibility(!TextUtils.isEmpty(cartStoreListBean.getFreightDesc())?View.VISIBLE:View.GONE);
                 } else {
                     tv_freightStatus.setText(!TextUtils.isEmpty(cartStoreListBean.getFreightDesc()) ? cartStoreListBean.getFreightDesc() + " >" : "");
                     tv_freightStatus.setClickable(true);
+
                     tv_freightStatus.setVisibility(View.VISIBLE);
                 }
             }
@@ -1234,10 +1236,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 @Override
                 public void onClick(View v) {
                     try {
-                        if (cartStoreListBean.getFreightStatus() != 0 && cartStoreListBean.getFreightCategoryList() != null) {
+                        if (cartStoreListBean.getFreightStatus() != 0&& cartStoreListBean.getFreightStatus() != 2 && cartStoreListBean.getFreightCategoryList() != null) {
                             //活动传100,优惠券200
-                            start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), "运费凑单",
-                                    cartStoreListBean.getFreightDesc(), cartStoreListBean.getFreightCategoryList()));
+                            start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), cartStoreListBean.getFreightCategoryList()));
                         }
                     } catch (NullPointerException e) {
                         e.printStackTrace();
@@ -1461,6 +1462,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 cuxiao_line_down.setVisibility(View.GONE);
                 rl_manjian.setVisibility(View.GONE);
             }
+            tv_one_price.setVisibility(itemListBean.getItemType() == 8 ? View.VISIBLE : View.GONE);
             tv_one_price.setText(itemListBean.getItemType() == 8 ? "新人价" : "");
             max_price.setVisibility(TextUtils.isEmpty(itemListBean.getMax()) ? View.GONE : View.VISIBLE);
             max_price.setText(!TextUtils.isEmpty(itemListBean.getMax()) ? "限购" + itemListBean.getMax() + "件" : "");
@@ -1480,8 +1482,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     }
                     //活动传100,优惠券200
                     start(ImproveOrderFragment.newInstancePromotion("" + hermesListBean.get(baseViewHolder.getAdapterPosition()).getHermesId(),
-                            hermesListBean.get(baseViewHolder.getAdapterPosition()).getType() + "",
-                            hermesListBean.get(baseViewHolder.getAdapterPosition()).getTagName(), hermesListBean.get(baseViewHolder.getAdapterPosition()).getTagDesc()));
+                            hermesListBean.get(baseViewHolder.getAdapterPosition()).getType() + ""));
                 }
             });
 
@@ -1550,15 +1551,23 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             Glide.with(getContext()).load(itemListBean.getPicUrl()).into(pic);
             baseViewHolder.setText(R.id.goods_des, itemListBean.getChineseName());
             if (!TextUtils.isEmpty(itemListBean.getEstimatePrice())) {
-                baseViewHolder.setText(R.id.price, PriceTextUtil.changTVsize(itemListBean.getEstimatePrice() + ""));
+                baseViewHolder.setText(R.id.price, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(itemListBean.getEstimatePrice()) + ""));
                 price.setVisibility(View.VISIBLE);
                 price_tip.setVisibility(View.VISIBLE);
+                baseViewHolder.getView(R.id.pri_lin).setVisibility(View.VISIBLE);
             } else {
                 price.setVisibility(View.GONE);
+                baseViewHolder.getView(R.id.pri_lin).setVisibility(View.GONE);
+
                 price_tip.setVisibility(View.GONE);
             }
-            baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(itemListBean.getPrice() + ""));
+            try {
+                baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(Double.min(itemListBean.getPrice(), !TextUtils.isEmpty(itemListBean.getHermesPrice()) ? Double.parseDouble(itemListBean.getHermesPrice()) : itemListBean.getPrice()) + "")));
+            } catch (Exception e) {
+                baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(itemListBean.getPrice()) + ""));
 
+                e.printStackTrace();
+            }
             buyWidget.setCurrentNumber(itemListBean.getNum());
             CheckBox cb_all_cart_type_choice = baseViewHolder.getView(R.id.cb_item_choice);
             Log.i(TAG, "isChecked=getChecked" + itemListBean.getChecked());
@@ -1625,10 +1634,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 }
             });
             buyWidget.setOnChangeValueListener((value, position) -> {
-                if (itemListBean.getItemType() == 8 && itemListBean.getNum() <= value && value == 2) {
-                    ToastUtil.alertCenter(getContext(), getString(R.string.cart_newcomer_people_price_more));
-                    return;
-                }
+//                if (itemListBean.getItemType() == 8 && itemListBean.getNum() <= value && value == 2) {
+//                    ToastUtil.alertCenter(getContext(), getString(R.string.cart_newcomer_people_price_more));
+//                    return;
+//                }
                 ItemNumList itemNumList = new ItemNumList(itemListBean.getItemId(), value);
                 updateGoodNum(itemNumList, value);
             });

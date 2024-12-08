@@ -112,9 +112,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                         ((SupportFragment) getParentFragment())
                                 .start(ImproveOrderFragment.newInstancePromotion(
                                                 String.valueOf(couponTag.getId()),
-                                                String.valueOf(couponTag.getType()),
-                                                null,
-                                                null
+                                                String.valueOf(couponTag.getType())
                                         )
                                 );
                     }
@@ -222,9 +220,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                                 ((SupportFragment) getParentFragment())
                                         .start(ImproveOrderFragment.newInstancePromotion(
                                                         String.valueOf(couponTag.getId()),
-                                                        String.valueOf(couponTag.getType()),
-                                                        null,
-                                                        null
+                                                        String.valueOf(couponTag.getType())
                                                 )
                                         );
                             }

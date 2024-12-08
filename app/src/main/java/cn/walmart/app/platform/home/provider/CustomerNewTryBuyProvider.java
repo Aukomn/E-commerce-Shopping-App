@@ -226,7 +226,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             TextView tvPrice2 = holder.getView(R.id.tv_new_customer_go_shopping_target_price);
             tvPrice2.setVisibility(View.VISIBLE);
             if(null != item.getMarketPrice()){
-                if(!"".equals(item.getMarketPrice())){
+                if(!"".equals(item.getMarketPrice()) && !"0".equals(item.getMarketPrice())){
                     double marketPrice = Double.parseDouble(item.getMarketPrice());
                     holder.setTextFormatPriceStrickout2(R.id.tv_new_customer_go_shopping_target_price, PriceUtils.zHuan2(marketPrice)  +unit);
                 }
@@ -295,7 +295,6 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                         }
                         return;
                     }
-
                     //更新数据到适配器上
                     Map<String, Integer> cartCountMap = new HashMap<>();
                     // 获取值的集合的迭代器
@@ -388,7 +387,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 if((entity.getMpId()+"").equals(obj.getMpId())){
                     obj.setStockNum(entity.getStockNum()+"");
                     obj.setPrice(entity.getSalePriceWithTax()+"");
-                    obj.setMarketPrice(entity.getLivePrice()+"");
+                    obj.setMarketPrice(entity.getMarketPrice()+"");
                     obj.setContentType(entity.getUnit()+"");
                     targetList.set(targetNum,obj);
                     Log.d(TAG,"stockNum:"+obj.getStockNum()+":price:"+obj.getPrice());

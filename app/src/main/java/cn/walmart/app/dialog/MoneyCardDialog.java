@@ -1,5 +1,7 @@
 package cn.walmart.app.dialog;
 
+import static cn.walmart.app.utils.StringUtil.floatToString;
+
 import android.app.Activity;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -96,7 +98,7 @@ public class MoneyCardDialog extends BaseDialog {
     }
 
     public MoneyCardDialog setData(MoneySaveCardBean cardBean){
-        tvCardNum.setText(""+cardBean.getTotalMoney());
+        tvCardNum.setText(floatToString(cardBean.getTotalMoney()));
         tvSlogan.setText("注册即送超值省钱卡 每月可用" + cardBean.getCouponTotalNum() + "张券");
         bindBuyCouponAction(cardBean.currentDetail.getInterests());
         return this;
