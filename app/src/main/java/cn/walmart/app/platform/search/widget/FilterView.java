@@ -119,7 +119,11 @@ public class FilterView extends LinearLayout {
 
         findViewById(R.id.btn_done).setOnClickListener(view1 -> {
             if (callback != null) {
-                callback.callback(false, FieldType.PRICE, type.get(), getPriceRange(etLow, etHigh));
+                if (inputError(etLow, etHigh)) {
+                    callback.callback(true, null, 0, null);
+                } else {
+                    callback.callback(false, FieldType.PRICE, type.get(), getPriceRange(etLow, etHigh));
+                }
             }
             currentTab = "clear";
             clear();
@@ -339,7 +343,11 @@ public class FilterView extends LinearLayout {
         TextView btnDone = findViewById(R.id.btn_done);
         btnDone.setOnClickListener(v -> {
             if (mPosition.get() == -1) {
-                callback.callback(false, "自定义区间", getPriceRange(etLow, etHigh));
+                if (inputError(etLow, etHigh)) {
+                    callback.callback(true, null, null);
+                } else {
+                    callback.callback(false, "自定义区间", getPriceRange(etLow, etHigh));
+                }
             } else {
                 PriceFilterAdapter.PriceRangeChoice priceRangeChoice = adapter.getItem(mPosition.get());
                 callback.callback(false, priceRangeChoice.name, priceRangeChoice.priceRange);
@@ -502,6 +510,15 @@ public class FilterView extends LinearLayout {
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
 
+    private boolean inputError(EditText min, EditText max) {
+        String lowStr = min.getText().toString().trim();
+        String highStr = max.getText().toString().trim();
+        if (lowStr.isEmpty() && highStr.isEmpty()) {
+            return true;
+        }
+        return false;
+    }
+
     private String getPriceRange(EditText min, EditText max) {
         float low = 0;
         float high = 0;
@@ -518,7 +535,6 @@ public class FilterView extends LinearLayout {
         } else {
             return low + "," + high;
         }
-
     }
 
     private void resumePriceRange(String priceRange, EditText min, EditText max) {

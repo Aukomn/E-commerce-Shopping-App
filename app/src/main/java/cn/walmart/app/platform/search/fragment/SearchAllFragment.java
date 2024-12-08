@@ -252,7 +252,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         return max;
     }
 
-    @OnClick({R.id.btn_back, R.id.ll_key, R.id.goto_cart_layout, R.id.et_key, R.id.filter_deliverType_name, R.id.sort_saleNum_name, R.id.filter_price_name})
+    @OnClick({R.id.btn_back, R.id.ll_key, R.id.goto_cart_layout, R.id.et_key, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.btn_back:
@@ -264,7 +264,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 start(CartContainerFragment.newInstance());
 //                start(ImproveOrderFragment.newInstance(null));
                 break;
-            case R.id.filter_deliverType_name:
+            case R.id.filter_deliverType:
                 filterView.clear();
                 cb_sort_saleNum.setChecked(false);
                 cb_price.setChecked(false);
@@ -285,7 +285,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 params.firstPage();
                 search(true);
                 break;
-            case R.id.sort_saleNum_name:
+            case R.id.sort_saleNum:
                 cb_sort_saleNum.setChecked(true);
                 cb_price.setChecked(false);
                 String text = tv_sale_num.getText().toString();
@@ -315,7 +315,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     search(true);
                 });
                 break;
-            case R.id.filter_price_name:
+            case R.id.filter_price:
                 cb_sort_saleNum.setChecked(false);
                 cb_price.setChecked(true);
                 filterView.showImprovePriceView(params.getPriceRange(), (closeClick, name, priceRange) -> {
