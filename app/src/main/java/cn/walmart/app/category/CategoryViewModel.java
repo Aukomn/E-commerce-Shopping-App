@@ -80,8 +80,10 @@ public class CategoryViewModel extends BaseViewModel {
 
                         String str = result.getData().get(String.valueOf(cateId));
                         SecondaryCategoryEntity entity = GsonUtils.fromJson(str, SecondaryCategoryEntity.class);
-                        for (SecondaryCategoryEntity child : entity.getChildren()) {
-                            child.setSelected(false);
+                        if (entity.getChildren() != null){
+                            for (SecondaryCategoryEntity child : entity.getChildren()) {
+                                child.setSelected(false);
+                            }
                         }
 
                         SecondaryCategoryEntity recommend = new SecondaryCategoryEntity();
