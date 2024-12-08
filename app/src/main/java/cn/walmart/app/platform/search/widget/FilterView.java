@@ -296,6 +296,8 @@ public class FilterView extends LinearLayout {
                 adapter.notifyItemChanged(i);
             }
             callback.callback(false, "全部", "0,");
+            etLow.clearFocus();
+            etHigh.clearFocus();
             currentTab = "clear";
             clear();
         });
@@ -352,11 +354,18 @@ public class FilterView extends LinearLayout {
                 PriceFilterAdapter.PriceRangeChoice priceRangeChoice = adapter.getItem(mPosition.get());
                 callback.callback(false, priceRangeChoice.name, priceRangeChoice.priceRange);
             }
+            etLow.clearFocus();
+            etHigh.clearFocus();
             currentTab = "clear";
             clear();
         });
 
-        findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
+        findViewById(R.id.gray_cover).setOnClickListener(v -> {
+            etLow.clearFocus();
+            etHigh.clearFocus();
+            currentTab = "clear";
+            clear();
+        });
     }
 
     public void showImproveSortView(boolean hasDefault, String currentLabel, FilterSortCallback callback) {
