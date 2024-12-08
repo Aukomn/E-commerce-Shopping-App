@@ -142,7 +142,7 @@ public class ImproveViewModel extends BaseViewModel {
                         if (result.getData() != null) {
                             JSONObject jsonObject = JSON.parseObject(result.getData());
                             ImproveEntity entity = new ImproveEntity();
-                            entity.tag = "运费凑单";
+                            entity.tag = jsonObject.getString("freightTag");
                             entity.tagDesc = jsonObject.getString("freightDesc");
                             entity.deliverAmount = jsonObject.getDouble("freight");
                             improveEntity.setValue(entity);
