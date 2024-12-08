@@ -3156,7 +3156,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                                 .subscribe(result -> {
                                     Log.d("====","==取消=="+result.getMessage()+"=="+result.getData());
                                     hideLoading();
-                                    //showToast(""+result.getMessage());
+                                    if(!isCheckedAdd){
+                                        showToast(""+result.getMessage());
+                                    }
                                     getGoodList();
                                 }, throwable -> {
                                     hideLoading();

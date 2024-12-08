@@ -223,10 +223,31 @@ public class PaymentMethodPopup extends BasePopupWindow {
 
         mImmediatelyPaymentBtn = findViewById(R.id.btn_immediately_payment);
         mImmediatelyPaymentBtn.setOnClickListener(onClickListener);
+        if(walmartCheckoutBean!=null){
+            List<PayGatewayListBean.PayGatewayList> payGatewayList = walmartCheckoutBean.getPayGatewayList();
+            setPaymentChannelVOList(PayGatewayInfo.getInstance().getPayGatewayListNew(payGatewayList, false, false));
+        }else {
+            getPayGatewayNew("0",orderCode,"1");
+        }
 
-        List<PayGatewayListBean.PayGatewayList> payGatewayList = walmartCheckoutBean.getPayGatewayList();
-        setPaymentChannelVOList(PayGatewayInfo.getInstance().getPayGatewayListNew(payGatewayList, false, false));
-
+    }
+    public void getPayGatewayNew(String isOverseas,String orderCode,String activityPlatform) {
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getPayGatewayWalmart("0", orderCode, "1")
+                .map(new ResultCodeTransformFunction<>())
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    Log.d("====getMessage==","=="+result.toString());
+                    mRechargeChannelItemAdapter.setNewData(PayGatewayInfo.getInstance().getPayGatewayList(result, false, true));
+                    if(!result.getCode().equals("0")){
+                        mFragment.showToast(""+result.getMessage());
+                    }
+                }, throwable -> {
+//                    mFragment.showToast(""+throwable.getMessage());
+                    Timber.e(throwable, throwable.getMessage());
+                });
     }
 
     public void setPaymentChannelVOList(List<PaymentChannelVO> paymentChannelVOList) {
