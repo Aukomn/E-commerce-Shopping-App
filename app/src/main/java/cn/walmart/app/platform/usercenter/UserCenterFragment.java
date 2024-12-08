@@ -414,7 +414,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }
-            listJoinTheme();
+            //listJoinTheme();
             //查询能购买的券
 //            listWalletCoupon();
         } else {
