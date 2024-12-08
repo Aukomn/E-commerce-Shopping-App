@@ -939,7 +939,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 @Override
                                 public void onClick(View v) {
                                     start(ImproveOrderFragment.newInstancePromotion(
-                                            "" + hermesBean.getHermesId(), hermesBean.getType() + "", hermesBean.getTagName(), hermesBean.getTagDesc()));
+                                            "" + hermesBean.getHermesId(), hermesBean.getType() + ""));
 
                                 }
                             });
@@ -1238,8 +1238,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     try {
                         if (cartStoreListBean.getFreightStatus() != 0&& cartStoreListBean.getFreightStatus() != 2 && cartStoreListBean.getFreightCategoryList() != null) {
                             //活动传100,优惠券200
-                            start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), "",
-                                    "", cartStoreListBean.getFreightCategoryList()));
+                            start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), cartStoreListBean.getFreightCategoryList()));
                         }
                     } catch (NullPointerException e) {
                         e.printStackTrace();
@@ -1483,8 +1482,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     }
                     //活动传100,优惠券200
                     start(ImproveOrderFragment.newInstancePromotion("" + hermesListBean.get(baseViewHolder.getAdapterPosition()).getHermesId(),
-                            hermesListBean.get(baseViewHolder.getAdapterPosition()).getType() + "",
-                            hermesListBean.get(baseViewHolder.getAdapterPosition()).getTagName(), hermesListBean.get(baseViewHolder.getAdapterPosition()).getTagDesc()));
+                            hermesListBean.get(baseViewHolder.getAdapterPosition()).getType() + ""));
                 }
             });
 

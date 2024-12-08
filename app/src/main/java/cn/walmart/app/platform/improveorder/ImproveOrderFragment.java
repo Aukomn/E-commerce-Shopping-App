@@ -75,7 +75,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     /**
      * 运费凑单
      */
-    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, String deliverName, String deliverDesc, long[] thirdCateIds) {
+    public static ImproveOrderFragment newInstanceDeliverFee(String storeId, long[] thirdCateIds) {
         StringBuilder thirdCateId = new StringBuilder();
         if (thirdCateIds != null && thirdCateIds.length > 0) {
             for (long cateId : thirdCateIds) {
@@ -84,9 +84,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             }
         } else {
             LogUtils.e("Alex", "cateIds参数有误");
-        }
-        if (deliverName == null || deliverName.isEmpty()) {
-            deliverName = "运费凑单";
         }
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
@@ -98,7 +95,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         return fragment;
     }
 
-    public static ImproveOrderFragment newInstancePromotion(String promotionId, String promotionType, String tagName, String tagDesc) {
+    public static ImproveOrderFragment newInstancePromotion(String promotionId, String promotionType) {
         ImproveOrderFragment fragment = new ImproveOrderFragment();
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_TYPE, "8");

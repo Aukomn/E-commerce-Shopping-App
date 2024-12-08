@@ -285,8 +285,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 
     private void toCouponGoods(String promotionId, String promotionType, String tagName, String tagDesc){
 //        优惠券凑单
-        mFragment.start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType,
-                tagName, tagDesc));
+        mFragment.start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType));
     }
 
     private void getCoupons(CouponColorBean couponColor, ImmediatelyColorBean immediatelyColor, int displayType, long id, BaseViewHolderExt helper) {
