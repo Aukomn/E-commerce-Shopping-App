@@ -58,15 +58,15 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         Bundle bundle = new Bundle();
 
         // 运费凑单
-        bundle.putString(EXTRA_TYPE, "11");
-        bundle.putString(EXTRA_STORE_ID, "");
-        bundle.putString(EXTRA_STORE_LIST, "");
-        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
+//        bundle.putString(EXTRA_TYPE, "11");
+//        bundle.putString(EXTRA_STORE_ID, "");
+//        bundle.putString(EXTRA_STORE_LIST, "");
+//        bundle.putString(EXTRA_THIRD_FRONT_CATE_IDS, "2411130000000571");
 
         // 活动凑单
-//        bundle.putString(EXTRA_TYPE, "8");
-//        bundle.putString(EXTRA_PROMOTION_ID, "901020017840003");
-//        bundle.putString(EXTRA_PROMOTION_TYPE, "1000");
+        bundle.putString(EXTRA_TYPE, "8");
+        bundle.putString(EXTRA_PROMOTION_ID, "903002241207005");
+        bundle.putString(EXTRA_PROMOTION_TYPE, "4600");
 
         fragment.setArguments(bundle);
         return fragment;
