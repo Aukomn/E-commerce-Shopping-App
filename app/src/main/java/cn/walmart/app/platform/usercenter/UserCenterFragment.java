@@ -22,6 +22,7 @@ import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -38,10 +39,7 @@ import androidx.core.widget.TextViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
-import androidx.viewpager2.widget.ViewPager2;
 
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
 import com.amap.api.maps2d.model.LatLng;
 import com.blankj.utilcode.util.CollectionUtils;
 import com.bumptech.glide.Glide;
@@ -104,7 +102,6 @@ import cn.walmart.app.event.PictureEntityEvent;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.group.fragment.PartnerHomePageFragment;
 import cn.walmart.app.group.fragment.PartnerHomePageNewFragment;
-import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.MemberCashCouponBean;
 import cn.walmart.app.login.bean.MemberInfoBean;
@@ -122,10 +119,10 @@ import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.Link;
 import cn.walmart.app.platform.home.bean.PictureListBean;
-import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
-import cn.walmart.app.platform.home.bean.ReleasePageBean;
-import cn.walmart.app.platform.home.bean.TemplateVariableBean;
+import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
+import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
+import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.platform.usercenter.adapters.RecommendationItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserCeneterServiceNavItemAdapter;
@@ -137,7 +134,6 @@ import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
 import cn.walmart.app.platform.usercenter.bean.PlatformPageMultiItemAdUser;
 import cn.walmart.app.platform.usercenter.bean.ReleaseUserBeanPageBean;
 import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
-import cn.walmart.app.platform.usercenter.fragment.BirthdayBenefitsFragment;
 import cn.walmart.app.platform.usercenter.fragment.CardRechargeFragment;
 import cn.walmart.app.platform.usercenter.fragment.CommentCenterFragment;
 import cn.walmart.app.platform.usercenter.fragment.HelpCenterFragment;
@@ -164,8 +160,6 @@ import cn.walmart.app.utils.WidgetJumpHelper;
 import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.CenteredImageSpan;
 import cn.walmart.app.widget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import cn.walmart.app.widget.refresh.DefaultRefreshFooter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -1692,17 +1686,22 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     R.layout.fragment_new_home_goods_two_columns_item3, listObj) {
                 @Override
                 protected void convert(@NonNull BaseViewHolderExt helper, CategoryProductEntity item) {
+                    int screenWidth = ScreenUtils.getScreenWidthNew();
+                    int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
                     ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
-                    Glide.with(mFragment).asBitmap().load(item.picUrl).
-                            into(new SimpleTarget<Bitmap>() {
+                    Glide.with(mFragment).asBitmap().load(item.picUrl).into(new SimpleTarget<Bitmap>() {
                         @Override
                         public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                            ConstraintLayout.LayoutParams layoutParams = (ConstraintLayout.LayoutParams) imageView.getLayoutParams();
-                            layoutParams.dimensionRatio = resource.getWidth()+":"+resource.getHeight();
-                            imageView.setLayoutParams(layoutParams);
+                            int width = resource.getWidth();
+                            int height = resource.getHeight();
                             CardView cardView = helper.getView(R.id.card);
                             if (cardView != null) {
-                                imageView.setImageBitmap(resource);
+                                ViewGroup.LayoutParams params = cardView.getLayoutParams();
+                                params.width = itemWidth;
+                                params.height =(int)(((float)itemWidth) / width * height);
+                                cardView.setLayoutParams(params);
+                                resource = zoomImg(resource, params.width, params.height);
+                                Glide.with(imageView).load(resource).into(imageView);
                             }
                         }
                     });
@@ -1851,11 +1850,14 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         staggeredGridLayoutManager.scrollToPositionWithOffset(0,0);
         recommendGoodsRV.setLayoutManager(staggeredGridLayoutManager);
         if (recommendGoodsRV.getItemDecorationCount() == 0) {
-            recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(getContext())
-                    .horSize(getContext().getResources().getDimensionPixelSize(R.dimen.dp_8))
-                    .verSize(getContext().getResources().getDimensionPixelSize(R.dimen.dp_8))
-                    .showLastDivider(false)
-                    .build());
+//            recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(getContext())
+//                    .horSize(getContext().getResources().getDimensionPixelSize(R.dimen.dp_8))
+//                    .verSize(getContext().getResources().getDimensionPixelSize(R.dimen.dp_8))
+//                    .showLastDivider(false)
+//                    .build());
+            recommendGoodsRV.addItemDecoration(
+                    new StaggeredDividerItemDecoration(8,0x00000000)
+            );
         }
         recommendGoodsRV.setAdapter(mGoodsAdapter);
         recommendGoodsRV.setItemViewCacheSize(20);
