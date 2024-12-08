@@ -56,8 +56,8 @@ public class ReviewsUtil {
                 ImageView view = baseViewHolder.getView(R.id.iv_image);
                 Glide.with(view)
                         .load(s)
-                        .placeholder(R.drawable.ic_goods_detail_default_svg)
-                        .error(R.drawable.ic_goods_detail_default_svg)
+                        .placeholder(R.drawable.ic_goods_commit_default)
+                        .error(R.drawable.ic_goods_commit_default)
                         .into(view);
             }
         });
