@@ -5,6 +5,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -43,21 +44,27 @@ import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.sobot.chat.utils.ToastUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+import com.zhihu.matisse.Matisse;
+import com.zhihu.matisse.MimeType;
+import com.zhihu.matisse.internal.entity.CaptureStrategy;
 
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
+import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.event.OrderEvent;
+import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.order.comment.bean.AddCommentGoodsBean;
 import cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView;
 import cn.walmart.app.order.myorder.NoScrollLayoutManager;
+import cn.walmart.app.order.myorder.bean.ImageLocalMedia;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.platform.usercenter.bean.CommentAddBean;
@@ -72,6 +79,7 @@ import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.KeyboardUtils;
+import cn.walmart.app.utils.NewGlideEngine;
 import cn.walmart.app.utils.UrlUtils;
 import cn.walmart.app.widget.StateButton;
 import io.reactivex.Observable;
@@ -91,6 +99,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -184,6 +194,9 @@ public class ToEvaluateShopFragment extends BaseFragment {
         if (getArguments() != null) {
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
+        }
+        if (!EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().register(this);
         }
         initView();
     }
@@ -409,7 +422,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 String sss=content2.substring(0,200);
                                 et_pingjia.setText(sss);
                                 orderlist.get(position).setContentPJ(sss);
-                                tv_wordText.setText(""+content.length()+"/200");
+                                tv_wordText.setText(""+sss.length()+"/200");
                                 ToastUtil.showToast(getActivity(),"评价字数超出范围");
                                 return;
                             }else {
@@ -473,7 +486,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                             iv_imageshow.setVisibility(View.VISIBLE);
                             iv_remove.setVisibility(View.VISIBLE);
                             Glide.with(mContext)
-                                    .load(orderlist.get(position).getSelectList().get(position3).getPath()+"")
+                                    .load(orderlist.get(position).getSelectList().get(position3).getPath())
                                     .apply(GlideUtils.circleCrop(8))
                                     .into(iv_imageshow);
                             tv_Addimage.setVisibility(View.GONE);
@@ -491,7 +504,37 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 imageSelPosinfather=position;
                                 imageSelPosinson=position3;
                                 if(position3<6){
-                                    addImage();
+//                                    addImage();
+                                    Dexter.withActivity(getActivity())
+                                            .withPermissions(
+                                                    Manifest.permission.CAMERA,
+                                                    Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                                                    Manifest.permission.READ_EXTERNAL_STORAGE)
+                                            .withListener(new BaseMultiplePermissionsListener() {
+                                                @Override
+                                                public void onPermissionsChecked(MultiplePermissionsReport report) {
+                                                    super.onPermissionsChecked(report);
+                                                    if (report.areAllPermissionsGranted()) {
+                                                        Matisse.from(getActivity())
+                                                                .choose(MimeType.ofImage(), false)
+                                                                .countable(true)
+                                                                .capture(true)//相机是否使用
+                                                                .theme(R.style.Matisse_Dracula)
+                                                                .captureStrategy(new CaptureStrategy(true, "cn.walmart.app.fileprovider", "test"))
+                                                                .maxSelectable(7- orderlist.get(position).getSelectList().size())
+                                                                .restrictOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+                                                                .thumbnailScale(0.85f)
+                                                                .imageEngine(new NewGlideEngine())
+                                                                .showSingleMediaType(true)
+                                                                .originalEnable(true)
+                                                                .maxOriginalSize(1)
+                                                                .autoHideToolbarOnSingleTap(true)
+                                                                .forResult(Constant.CHOOSE_REQUEST);
+
+                                                    }
+                                                }
+                                            })
+                                            .check();
                                 }else {
                                     showToast("最多选择6张图片");
                                 }
@@ -563,7 +606,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
         options.put("flag", "fdpimcsro");
         options.put("orderCode", mParam1);
         options.put("platformId", 3);
-        showLoading();
+//        showLoading();
         RetrofitClient.getInstance().getNewApiService()
                 .getOrderDetails(options)
                 .map(new ResultCodeTransformFunction<>())
@@ -698,12 +741,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     showToast("请完成服务评价");
                     return;
                 }
-//                if(orderlist.size()>0){
-//                    if(TextUtils.isEmpty(orderlist.get(0).getContentPJ())){
-//                        showToast("请输入评价内容");
-//                        return;
-//                    }
-//                }
 
                 commitPG();
                 break;
@@ -839,7 +876,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.d("===Tag=","===="+result.code);
                     List<ShopBiaoQianDataBean.evaluateTagNamesDTO> evaluateTagNamesDTOS=new ArrayList<>();
                     if (result != null && result.code==0) {
                         evaluateTagNamesDTOS.clear();
@@ -869,6 +905,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                             @Override
                             public int getLayoutId(int viewType) {
                                 return R.layout.recy_shoppingjia_shop_item_layout;
+
                             }
                             @Override
                             public void onBind(BaseViewHolder holder2, int position2) {
@@ -898,7 +935,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
                         };
                         recyclerView.setAdapter(BaseRVAdapterSP);
-                        Log.d("===Tag2=","===="+evaluateTagNamesDTOS.size());
 //                        baseRVAdapterAll.notifyDataSetChanged();
 
                     }
@@ -961,23 +997,45 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void updateRecyImage(ImageLocalMedia event) {
+       if(event!=null&&event.isImageShow()){
+           List<LocalMedia> localList=event.getSelectList();
+           Log.d("====回掉==","=333="+localList.size());
+           for (int img=0;img<localList.size();img++) {
+               doUploadPhoto(localList.get(img).getUriPath(),img);
+           }
+           for (int i = 0; i < orderlist.get(imageSelPosinfather).getSelectList().size(); i++) {
+               LocalMedia localMedia2 = orderlist.get(imageSelPosinfather).getSelectList().get(i);
+               localList.add(localMedia2);
+           }
+           orderlist.get(imageSelPosinfather).getSelectList().clear();
+           orderlist.get(imageSelPosinfather).getSelectList().addAll(localList);
+//           baseRVAdapterImage.notifyItemChanged(imageSelPosinson);
+//           baseRVAdapterAll.notifyItemChanged(imageSelPosinfather);
+       }
+    }
+    private List<String> mCurrentSelectedPath = new ArrayList<>();//图片集合
+
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode == Activity.RESULT_OK) {
-            switch (requestCode) {
-                case REQUEST_CODE_TAKE_PHOTO:
-                case REQUEST_CODE_CHOICE_PHOTO:
-                    if (data != null) {
-                        photoUri = data.getData();
-                    }
-                    doUploadPhoto(photoUri);
-                    break;
-            }
+            Log.d("====回掉==","==111=="+mCurrentSelectedPath.size());
+
+//            switch (requestCode) {
+//                case REQUEST_CODE_TAKE_PHOTO:
+//                case REQUEST_CODE_CHOICE_PHOTO:
+//                    if (data != null) {
+//                        photoUri = data.getData();
+//                    }
+////                    doUploadPhoto(photoUri);
+//                    break;
+//            }
         }
     }
     @SuppressLint("CheckResult")
-    private void doUploadPhoto(Uri photoUri) {
+    private void doUploadPhoto(Uri photoUri,int imgposinon) {
         DialogUtil.showLoadingDialog(getContext());
         Observable.just(photoUri)
                 .flatMap(new Function<Uri, Observable<GetUrlPicBean>>() {
@@ -1010,21 +1068,21 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(uploadVO -> {
                     DialogUtil.dismissLoadingDialog();
-                    List<LocalMedia> localList=new ArrayList<>();
+//                    List<LocalMedia> localList=new ArrayList<>();
                     final String uploadVOUrl = uploadVO.getUrl();
                     Log.d("===uploadVOUrl==","=="+uploadVOUrl);
-                    LocalMedia localMedia=new  LocalMedia();
-                    localMedia.setType("img");
-                    localMedia.setPath(uploadVOUrl);
-                    localList.add(localMedia);
-                    for (int i = 0; i < orderlist.get(imageSelPosinfather).getSelectList().size(); i++) {
-                        LocalMedia localMedia2 = orderlist.get(imageSelPosinfather).getSelectList().get(i);
-                        localList.add(localMedia2);
-
-                    }
-
-                    orderlist.get(imageSelPosinfather).getSelectList().clear();
-                    orderlist.get(imageSelPosinfather).getSelectList().addAll(localList);
+//                    LocalMedia localMedia=new  LocalMedia();
+//                    localMedia.setType("img");
+//                    localMedia.setPath(uploadVOUrl);
+//                    localList.add(localMedia);
+//                    for (int i = 0; i < orderlist.get(imageSelPosinfather).getSelectList().size(); i++) {
+//                        LocalMedia localMedia2 = orderlist.get(imageSelPosinfather).getSelectList().get(i);
+//                        localMedia2.setPath(uploadVOUrl);
+//                        localList.add(localMedia2);
+//                    }
+//                    Log.d("====img===",imgposinon+"==="+imgposinon+"=="+uploadVOUrl);
+                    orderlist.get(imageSelPosinfather).getSelectList().get(imgposinon).setType("img");
+                    orderlist.get(imageSelPosinfather).getSelectList().get(imgposinon).setPath(uploadVOUrl);
                     baseRVAdapterImage.notifyItemChanged(imageSelPosinson);
                     baseRVAdapterAll.notifyItemChanged(imageSelPosinfather);
                 }, throwable -> {

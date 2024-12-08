@@ -13,10 +13,14 @@ import androidx.annotation.Nullable;
 import com.chinapay.mobilepayment.global.ResultInfo;
 import com.chinapay.mobilepayment.utils.Utils;
 import com.tencent.bugly.crashreport.CrashReport;
+import com.zhihu.matisse.Matisse;
 
 import org.greenrobot.eventbus.EventBus;
 
 //import cn.jpush.android.api.JPushInterface;
+import java.util.ArrayList;
+import java.util.List;
+
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
@@ -25,6 +29,8 @@ import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyEmptyFragment;
+import cn.walmart.app.order.myorder.bean.ImageLocalMedia;
+import cn.walmart.app.platform.usercenter.bean.LocalMedia;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -122,12 +128,32 @@ public class MainActivity extends BaseActivity {
         }
     }
 
+    private List<String> mCurrentSelectedPath = new ArrayList<>();//图片集合
+    private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (data == null || data.getExtras() == null) {
             return;
         }
+        if(requestCode==Constant.CHOOSE_REQUEST){
+            ImageLocalMedia imageLocalMedia= new ImageLocalMedia(true);
+            List<LocalMedia> localList=new ArrayList<>();
+            mCurrentSelectedPath = Matisse.obtainPathResult(data);
+            mCurrentSelecteduri=Matisse.obtainResult(data);
+            Log.d("====回掉==","=222="+mCurrentSelecteduri.size());
+            for (Uri uripath : mCurrentSelecteduri) {
+                LocalMedia localMedia=new  LocalMedia();
+                localMedia.setUriPath(uripath);
+                localMedia.setPath(uripath.getPath());
+                localList.add(localMedia);
+            }
+            imageLocalMedia.setSelectList(localList);
+            EventBus.getDefault().post(imageLocalMedia);
+
+        }
+
         String pay_result = data.getExtras().getString("pay_result");
         if ("success".equalsIgnoreCase(pay_result)) {
             EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_SUCCESS));

@@ -298,7 +298,8 @@
             android:name="androidx.core.content.FileProvider"
             android:authorities="cn.walmart.app.fileprovider"
             android:exported="false"
-            android:grantUriPermissions="true">
+            android:grantUriPermissions="true"
+            tools:node="replace">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />

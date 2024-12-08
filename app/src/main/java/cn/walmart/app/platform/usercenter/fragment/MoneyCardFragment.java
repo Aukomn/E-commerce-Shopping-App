@@ -495,7 +495,9 @@ public class MoneyCardFragment extends BaseFragment {
      * @param needPaymentAmount 需要支付的金钱
      */
     private void showPaymentPopup(String orderCode, double needPaymentAmount) {
-        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), false, (BaseFragment) getParentFragment());
+//        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), false, (BaseFragment) getParentFragment());
+        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), (BaseFragment) getParentFragment(),orderCode,needPaymentAmount+"");
+
         mPaymentPopup.setOnPaymentListener(() -> {
 
         });

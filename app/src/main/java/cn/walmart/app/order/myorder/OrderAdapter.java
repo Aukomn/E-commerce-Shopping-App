@@ -293,7 +293,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             holder.getView(R.id.btn_lookInvoice).setVisibility(View.GONE);
         }
 
-        if(item.operations.canImmediatelyEvaluate.display){
+        if(item.operations.canImmediatelyEvaluate.display){//评价
             holder.getView(R.id.btn_evaluate).setVisibility(View.VISIBLE);
         }else {
             holder.getView(R.id.btn_evaluate).setVisibility(View.GONE);

@@ -271,7 +271,6 @@ public class OrderListFragment extends BaseFragment {
             public void onCommon(OrderListEntity item, int position) {
 //                String orderId = item.orderCode;
                 String orderId = mAdapter.getItem(position).orderCode;
-
                 ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, item.storeId + ""));
 
             }
@@ -337,7 +336,6 @@ public class OrderListFragment extends BaseFragment {
 
             mAdapter.addData(data);
             mAdapter.loadMoreEnd();
-
         });
 
     }
@@ -1083,7 +1081,7 @@ public class OrderListFragment extends BaseFragment {
      * @param needPaymentAmount 需要支付的金钱
      */
     private void showPaymentPopup(String orderCode, double needPaymentAmount, boolean isRecharge) {
-        mPaymentPopup = new PaymentPopup(getContext(), isRecharge, (BaseFragment) getParentFragment());
+        mPaymentPopup = new PaymentPopup(getContext(), (BaseFragment) getParentFragment(),orderCode,needPaymentAmount+"");
         mPaymentPopup.setOnPaymentListener(() -> {
             Log.d("===支付==","===");
             //付款成功，刷新列表
