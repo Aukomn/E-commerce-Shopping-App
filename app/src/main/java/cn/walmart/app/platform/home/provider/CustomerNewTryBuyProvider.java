@@ -39,6 +39,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -50,6 +51,7 @@ import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
+import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
@@ -136,6 +138,12 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 }
             }
         }
+        helper.getView(R.id.tvMore).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                LinkDataUtil.setLinkClick(mFragment,item.getModuleListBean().getTemplateVariable().getLink());
+            }
+        });
         getGoods(helper,item.getModuleListBean().getId());
     }
 
@@ -298,6 +306,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 .subscribe(result -> {
                     mFragment.hideLoading();
                     if(result == null || result.getListObj() == null){
+                        helper.getView(R.id.ly_shop_floor).setVisibility(View.GONE);
                         if(customerNewTryBuyViewAdapter != null){
                             customerNewTryBuyViewAdapter.setNewData(null);
                         }
