@@ -1,7 +1,6 @@
 package cn.walmart.app.platform.home.adapter;
 
 import android.os.Build;
-import android.util.Log;
 import android.widget.TextView;
 
 import androidx.annotation.RequiresApi;
@@ -14,7 +13,6 @@ import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
 import cn.walmart.app.platform.home.provider.BannerProvider;
 import cn.walmart.app.platform.home.provider.BlankSpaceProvider;
-import cn.walmart.app.platform.home.provider.BulletinProvider;
 import cn.walmart.app.platform.home.provider.Cdata0Provider;
 import cn.walmart.app.platform.home.provider.Cdata10Provider;
 import cn.walmart.app.platform.home.provider.Cdata1Provider;
@@ -31,16 +29,13 @@ import cn.walmart.app.platform.home.provider.CouponProvider;
 import cn.walmart.app.platform.home.provider.CustomerNewTryBuyProvider;
 import cn.walmart.app.platform.home.provider.DefaultProvider;
 import cn.walmart.app.platform.home.provider.DisplayWindowProvider;
-import cn.walmart.app.platform.home.provider.FuncBannerProvider;
 import cn.walmart.app.platform.home.provider.HeatMapProvider;
 import cn.walmart.app.platform.home.provider.LianShengGroupPagingProvider;
-import cn.walmart.app.platform.home.provider.LianShengGroupProvider;
 import cn.walmart.app.platform.home.provider.MainNavigationProvider;
 import cn.walmart.app.platform.home.provider.MultiPicProvider;
 import cn.walmart.app.platform.home.provider.NavSearchProviderStyle1;
 import cn.walmart.app.platform.home.provider.NavSearchProviderStyle2;
 import cn.walmart.app.platform.home.provider.NearbyShopsPagingProvider;
-import cn.walmart.app.platform.home.provider.NearbyShopsProvider;
 import cn.walmart.app.platform.home.provider.RectangleShopPagingProvider;
 import cn.walmart.app.platform.home.provider.RectangleShopProvider;
 import cn.walmart.app.platform.home.provider.RichTextProvider;

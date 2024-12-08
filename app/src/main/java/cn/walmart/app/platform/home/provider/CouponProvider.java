@@ -118,13 +118,13 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         }*/
 
 //        getCoupons(couponColor, immediatelyColor, templateVariableBean.getDisplayType(), module.getId(), helper);
-        try{
+        /*try{
             if(!StringUtil.isEmpty(templateVariableBean.getBgColor()) && templateVariableBean.getBgColor().startsWith("#")){
                 helper.getView(R.id.ly_item).setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
-        }
+        }*/
 
 //        templateVariableBean.getBgColor();
         helper.setText(R.id.tv_section_name, templateVariableBean.getCustomName())
@@ -233,7 +233,8 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                 }
 
                 baseViewHolderExt.setText(R.id.tv_coupons_amount, getFormatAmount(listObj.getFaceValue()))
-                        .setText(R.id.tv_coupon_limit, String.format(mContext.getString(R.string.coupon_title),listObj.getUseLimit()))
+                        //.setText(R.id.tv_coupon_limit, String.format(mContext.getString(R.string.coupon_title),listObj.getUseLimit()))
+                        .setText(R.id.tv_coupon_limit, listObj.getTitle())
                         .setText(R.id.tv_sub_title,listObj.getCustomSubTitle())
                         .setGone(R.id.tv_sub_title,!StringUtil.isEmpty(listObj.getCustomSubTitle()))
                         .setText(R.id.tv_coupon_tag,listObj.getCustomTitle())
