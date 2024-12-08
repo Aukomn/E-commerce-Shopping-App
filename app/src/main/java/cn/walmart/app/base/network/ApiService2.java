@@ -3039,9 +3039,11 @@ public interface ApiService2 {
     @GET("ouser-web/frontapi/common/entryTerms/get")
     Observable<ResultCode<ShuiFeiContent>> getEntryTermNew(@Query("entryType") String entryType);
 
-    //省钱卡
+    //省钱卡 detail 是否是详情页，1 是，0 否
     @GET("/crm-web/frontapi/myequitycardcenter/card/list")
-    Observable<ResultCode<MoneySaveCardBean>> getMoneySaveCardList(@Query("positioner") String positioner);
+    Observable<ResultCode<MoneySaveCardBean>> getMoneySaveCardList(
+            @Query("positioner") String positioner,
+            @Query("detail")int detail);
 
     //缺货提醒
     @POST("frontier-trade-web/frontapi/checkout/user/leakGood/update")

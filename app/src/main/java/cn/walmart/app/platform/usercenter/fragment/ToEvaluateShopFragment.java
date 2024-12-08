@@ -19,6 +19,7 @@ import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.util.ArrayMap;
 import android.util.Base64;
 import android.util.Log;
 import android.util.TypedValue;
@@ -52,10 +53,13 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.event.OrderEvent;
+import cn.walmart.app.launcher.ProtocolDetailActivity;
+import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.order.comment.bean.AddCommentGoodsBean;
 import cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView;
 import cn.walmart.app.order.myorder.NoScrollLayoutManager;
 import cn.walmart.app.order.myorder.bean.OrderListBean;
+import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.platform.usercenter.bean.CommentAddBean;
 import cn.walmart.app.platform.usercenter.bean.CommentNewAddBean;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
@@ -63,6 +67,7 @@ import cn.walmart.app.platform.usercenter.bean.LocalMedia;
 import cn.walmart.app.platform.usercenter.bean.SATISFACTIONDataBean;
 import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
 import cn.walmart.app.platform.usercenter.layoutmanage.FlowLayoutManager;
+import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.GlideUtils;
@@ -71,6 +76,7 @@ import cn.walmart.app.utils.UrlUtils;
 import cn.walmart.app.widget.StateButton;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Function;
 import io.reactivex.schedulers.Schedulers;
 import razerdp.basepopup.QuickPopupBuilder;
@@ -97,6 +103,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 /**
  * A simple {@link Fragment} subclass.
  * Use the {@link ToEvaluateShopFragment#newInstance} factory method to
@@ -132,6 +139,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
     RecyclerView reccy_SJMYDView;
     @BindView(R.id.ll_serviceView)
     LinearLayout ll_serviceView;
+    @BindView(R.id.ll_pjguize)
+    LinearLayout ll_pjguize;
     private static final int REQUEST_CODE_TAKE_PHOTO = 1;
     private static final int REQUEST_CODE_CHOICE_PHOTO = 2;
     Uri photoUri;
@@ -257,6 +266,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
         NoScrollLayoutManager layoutManager = new NoScrollLayoutManager(getActivity());
         layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
         recyclerEvaluate.setLayoutManager(layoutManager);
+//        recyclerEvaluate.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
+
         recyclerEvaluate.setHasFixedSize(true);
         setRecyCommotView();
         reccy_QSMYDView.setLayoutManager(new FlowLayoutManager());
@@ -334,7 +345,9 @@ public class ToEvaluateShopFragment extends BaseFragment {
         };
         reccy_SJMYDView.setAdapter(baseRVAdapterSJ);
         int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, ll_serviceView.getHeight(), getResources().getDisplayMetrics());
-        ll_serviceView.getLayoutParams().height = heightInPx+30;
+        int heightInPx2 = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, ll_pjguize.getHeight(), getResources().getDisplayMetrics());
+
+        ll_serviceView.getLayoutParams().height = heightInPx+heightInPx2+30;
         ll_serviceView.requestLayout();
 
         getGoodList();
@@ -424,7 +437,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         return false;
                     }
                 });
-                recy_PJBQView.setLayoutManager(new FlowLayoutManager());
+//                recy_PJBQView.setLayoutManager(new FlowLayoutManager());
+                recy_PJBQView.setLayoutManager(new GridLayoutManager(getActivity(),4,LinearLayoutManager.VERTICAL,false));
                 recy_PJBQView.setHasFixedSize(true);
                 getShopBiaoQian(position,orderlist.get(position).getTypePJ(),recy_PJBQView);
                 RecyclerView recy_imageView=holder.getView(R.id.recy_imageView);
@@ -578,13 +592,54 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
+    private void OnBackDialog(){
+        new PromptNewPopup(getContext())
+                .setTitle("确认退出评价吗？已编辑的内容将自动清空")
+                .setLeftText("残忍离开")
+                .setRightText("继续评价")
+                .withLeftClick(v->{
+                    pop();
+                })
+                .withRightClick(v -> {
+                })
+                .showPopupWindow();
+    }
+    private void bumpProtocolPage(int protocolId) {
+        showLoading();
+        Disposable subscribe = fetchProtocol(protocolId)
+                .subscribe(
+                        result -> {
+                            hideLoading();
+                            if (result == null || result.isEmpty()) {
+                                showToast("获取评价规则失败");
+                                return;
+                            }
+                            Intent intent = new Intent(getActivity(), ProtocolDetailActivity.class);
+                            intent.putExtra("detail", result.get(0));
+                            startActivity(intent);
+                        }, throwable -> {
+                            Timber.e(throwable);
+                            showToast(throwable.getMessage());
+                            hideLoading();
+                        }
+                );
+    }
 
-    @OnClick({R.id.iv_goback,R.id.tv_NMPingJ,R.id.commit_btn,R.id.btn_yijianHP})
+    private Observable<List<EntryTerm>> fetchProtocol(int protocolId) {
+        return RetrofitClient.getInstance().getNewApiService()
+                .getEntryTermsList(1, 1, new int[]{protocolId})
+                .map(new ResultCodeTransformFunction<>())
+                .timeout(5, TimeUnit.SECONDS)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread());
+    }
+    @OnClick({R.id.iv_goback,R.id.tv_NMPingJ,R.id.commit_btn,R.id.btn_yijianHP,R.id.ll_pingjiaGZ})
     public void OnEvenView(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
-                pop();
 
+                OnBackDialog();
                 break;
             case R.id.btn_yijianHP:
                 shop_QSscore.setScore(5);
@@ -607,6 +662,10 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }else {
                     tv_NMPingJ.setSelected(true);
                 }
+                break;
+            case R.id.ll_pingjiaGZ:
+                showToast("评价规则后台还未配置");
+//                bumpProtocolPage(1002);
                 break;
             case R.id.commit_btn:
                 for (int i=0;i<orderlist.size();i++){
@@ -650,6 +709,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 break;
         }
     }
+
     private void commitPG(){
         CommentNewAddBean commentNewAddBean=new CommentNewAddBean();
         commentNewAddBean.orderCode=mParam1;
@@ -808,21 +868,13 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         BaseRVAdapter BaseRVAdapterSP=new BaseRVAdapter(getActivity(),evaluateTagNamesDTOS) {
                             @Override
                             public int getLayoutId(int viewType) {
-                                return R.layout.recy_shoppingjia_item_layout;
+                                return R.layout.recy_shoppingjia_shop_item_layout;
                             }
                             @Override
                             public void onBind(BaseViewHolder holder2, int position2) {
                                 TextView tv_shuxing=holder2.getTextView(R.id.tv_shuxing);
                                 tv_shuxing.setText(evaluateTagNamesDTOS.get(position2).evaluateTagNames);
-//                        if(orderlist.get(position).getTypePJ().equals("0")){
-//                            if(position2<3){
-//                                evaluateTagNamesDTOS.get(position2).setSelect(true);
-//                            }
-//                            iv_pingjiaHP.setImageResource(R.mipmap.pingjia_haoping_icons);
-//                            iv_pingjiaCP.setImageResource(R.mipmap.chaping_icons);
-//                        }else if(orderlist.get(position).getTypePJ().equals("1")){
-//                            evaluateTagNamesDTOS.get(position2).setSelect(false);
-//                        }
+
                                 if(evaluateTagNamesDTOS.get(position2).isSelect()){
                                     tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
                                     tv_shuxing.setTextColor(Color.parseColor("#0787F3"));

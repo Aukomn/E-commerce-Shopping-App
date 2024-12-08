@@ -105,10 +105,10 @@
                         android:showDividers="middle|end">
                         <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="@dimen/dp_30"
                             android:layout_marginTop="@dimen/dp_9"
                             android:gravity="center_vertical"
-                            android:paddingLeft="44dp"
+                            android:paddingLeft="40dp"
                             android:orientation="horizontal">
                             <cn.walmart.app.widget.timber.TimerWidget
                                 android:id="@+id/tw_activeNew_timer"

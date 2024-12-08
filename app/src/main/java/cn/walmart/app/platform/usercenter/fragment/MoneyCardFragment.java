@@ -297,7 +297,7 @@ public class MoneyCardFragment extends BaseFragment {
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMoneySaveCardList(positioner)
+                .getMoneySaveCardList(positioner,1)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -755,6 +755,13 @@ public class MoneyCardFragment extends BaseFragment {
                 service.shutdownNow();
             }
         }, 0, 2, TimeUnit.SECONDS);
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+
+
+            }
+        }).start();
     }
 
     @Override
