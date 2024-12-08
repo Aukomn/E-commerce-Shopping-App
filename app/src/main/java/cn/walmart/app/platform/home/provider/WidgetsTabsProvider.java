@@ -3,7 +3,6 @@ package cn.walmart.app.platform.home.provider;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -21,6 +20,7 @@ import android.util.ArrayMap;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -30,9 +30,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearSmoothScroller;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
@@ -75,6 +73,9 @@ import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TabsBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
+import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
+import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
+import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
@@ -84,7 +85,6 @@ import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetsSkipHelper;
 import cn.walmart.app.widget.CenterSmoothScroller;
 import cn.walmart.app.widget.CenteredImageSpan;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -110,6 +110,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     CustomerNewTryBuyProvider customerNewTryBuyProvider;
     CmsTabHomeAdapter cmsTabHomeAdapter;
 
+
+
     //页签挂件id
     long tabId;
 
@@ -130,6 +132,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     //  商品列表adapter
     private BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> mGoodsAdapter;
     private RecyclerView recommendGoodsRV;
+
+    private StaggeredGridLayoutManager layoutManager;
 
     static final int PAGE_SIZE = 10;
     private int mPageNum = 1;
@@ -701,15 +705,16 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     }
 
                     if (result.isSuccess() && !cartCountMap.isEmpty()) {
-                        for (GoodModuleDataBean.ListObj entity : mCatList) {
+                        for (int i = 0; i < mCatList.size(); i++) {
+                            GoodModuleDataBean.ListObj entity =  mCatList.get(i);
                             String key = entity.getMpId();
                             if (cartCountMap.containsKey(key)) {
                                 if(cartCountMap.get(key) != null){
                                     entity.setQuantityInCart(cartCountMap.get(key).intValue());
+                                    mGoodsAdapter.notifyItemChanged(i);
                                 }
                             }
                         }
-                        mGoodsAdapter.notifyDataSetChanged();
                     }
                 }, throwable -> {
                     ToastUtil.alertCenter(mFragment.requireContext(), throwable.getMessage());
@@ -733,18 +738,23 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     //  减去左右两边边距及itemDecepetion设置的间距
 //                    int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
 //                    LogUtils.d(TAG,"homepage CardView itemWidth=="+itemWidth);
-
+                    int screenWidth = ScreenUtils.getScreenWidthNew();
+                    int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
                     try {
                         ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
                         Glide.with(mFragment).asBitmap().load(item.getPicUrl()).into(new SimpleTarget<Bitmap>() {
                             @Override
                             public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                                ConstraintLayout.LayoutParams layoutParams = (ConstraintLayout.LayoutParams) imageView.getLayoutParams();
-                                layoutParams.dimensionRatio = resource.getWidth()+":"+resource.getHeight();
-                                imageView.setLayoutParams(layoutParams);
+                                int width = resource.getWidth();
+                                int height = resource.getHeight();
                                 CardView cardView = helper.getView(R.id.card);
                                 if (cardView != null) {
-                                    imageView.setImageBitmap(resource);
+                                    ViewGroup.LayoutParams params = cardView.getLayoutParams();
+                                    params.width = itemWidth;
+                                    params.height =(int)(((float)itemWidth) / width * height);
+                                    cardView.setLayoutParams(params);
+                                    resource = zoomImg(resource, params.width, params.height);
+                                    Glide.with(imageView).load(resource).into(imageView);
                                 }
                             }
                         });
@@ -926,7 +936,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 mGoodsAdapter.setNewData(listObj);
                 mCatList.clear();
             } else {
+                int start = mGoodsAdapter.getData().size();
                 mGoodsAdapter.addData(listObj);
+                mGoodsAdapter.notifyItemRangeInserted(start,listObj.size());
             }
             mCatList.addAll(listObj);
 //            mGoodsAdapter.setNewData(listObj);
@@ -944,22 +956,23 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
         if(recommendGoodsRV == null){
             recommendGoodsRV = helper.getView(R.id.rv_recommendation_goods);
-            recommendGoodsRV.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
+            layoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
+            recommendGoodsRV.setLayoutManager(layoutManager);
             if (recommendGoodsRV.getItemDecorationCount() == 0) {
                 // 创建并添加ItemDecoration来设置间距
 //                int spacing = DisplayUtil.dip2px(mContext,8);  // 间距大小，可根据实际需求调整
 //                boolean includeEdge = true;  // 是否包含边缘间距，按需选择
 //                recommendGoodsRV.addItemDecoration(new StaggeredGridSpacingItemDecoration(2, spacing, includeEdge));
 
-                recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(mContext)
-                        .horSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
-                        .verSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
-                        .showLastDivider(false)
-                        .build());
+//                recommendGoodsRV.addItemDecoration(new GridItemDecoration.Builder(mContext)
+//                        .horSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
+//                        .verSize(mContext.getResources().getDimensionPixelSize(R.dimen.dp_8))
+//                        .showLastDivider(false)
+//                        .build());
 
-//                recommendGoodsRV.addItemDecoration(
-//                        new SpacesItemDecoration((int) (mContext.getResources().getDisplayMetrics().density * 8))
-//                );
+                recommendGoodsRV.addItemDecoration(
+                        new StaggeredDividerItemDecoration(8,0x00000000)
+                );
 
             }
             recommendGoodsRV.addOnScrollListener(new RecyclerView.OnScrollListener() {

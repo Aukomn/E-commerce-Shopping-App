@@ -175,8 +175,9 @@ public class CategoryProductReq {
                 params.put("sortBy", sortBy);
             }
         } else {
+            // 默认按销量从高到低
             params.put("field", FieldType.SALE_NUM);
-            params.put("sortBy", SortType.ASC);
+            params.put("sortBy", SortType.DEC);
         }
 
         params.put("searchRequestType", searchRequestType);

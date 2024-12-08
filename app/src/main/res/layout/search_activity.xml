@@ -293,7 +293,7 @@
                     android:layout_height="56dp"
                     android:background="@color/color_e3e5e6"
                     android:gravity="center"
-                    android:text="猜你喜欢"
+                    android:text="为你推荐"
                     android:textColor="@color/color_111314"
                     android:textSize="@dimen/sp_14"
                     android:visibility="gone"

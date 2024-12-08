@@ -552,12 +552,13 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     }
                 }, throwable -> {
                     hideLoading();
-                    Log.v("--->getCancelReason", "" + throwable.getMessage());
+
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
 
     private void showCancelDialog(String orderNo, List<CancelOrderReason> list) {
+        Log.v("--->CancelOrderReason","CancelOrderReason="+new Gson().toJson(list));
         ApplySaleOrderReasonDialog1.newInstance(getContext(), list)
                 .setOnCheckListener(item -> {
                     tv_select_reason.setText(item.value);

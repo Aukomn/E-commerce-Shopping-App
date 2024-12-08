@@ -21,6 +21,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -37,6 +38,7 @@ public class CategoryViewModel extends BaseViewModel {
     public final MutableLiveData<Boolean> addCartSuccess = new MutableLiveData<>();
     public int isHaveNext = 0;// //#0无数据  1有数据，可翻页
     public int isNewProduct = 0;// //#0当前列表   1新的标签
+    public String sequenceId = "";
 //    public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
 
     public void getCateList(BaseFragment context) { //获取分类列表
@@ -113,20 +115,26 @@ public class CategoryViewModel extends BaseViewModel {
                         if (!ObjectUtils.isEmpty(result) && result.getData().containsKey(body.getNavCategoryIds())) {
                             String str = result.getData().get(body.getNavCategoryIds());
                             CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
-                            isHaveNext = resp.isHaveNext;
-                            if (resp.dataList.isEmpty()) {
-                                categoryProduct.postValue(Collections.emptyList());
+
+                            if (isNewProduct == 1 && !resp.dataList.isEmpty()) {
+                                getProductsPrice(context, resp.dataList);
                             } else {
-                                if (isNewProduct == 1) {
-                                    getProductsPrice(context, resp.dataList);
-                                } else {
+                                if (!resp.dataList.isEmpty()) {
                                     List<CategoryProductEntity> list = categoryProduct.getValue();
                                     list.addAll(resp.dataList);
                                     getProductsPrice(context, list);
+                                } else {
+                                    refreshOrLoadMore.setValue(true);
+                                    isHaveNext = 0;
+                                    sequenceId = "";
                                 }
                             }
+                            isHaveNext = resp.isHaveNext;
+                            sequenceId = StringUtil.isEmpty(resp.sequenceId) ? "" : resp.sequenceId;
                         } else {
                             categoryProduct.postValue(Collections.emptyList());
+                            isHaveNext = 0;
+                            sequenceId = "";
                         }
                     } else {
                         categoryProduct.postValue(null);

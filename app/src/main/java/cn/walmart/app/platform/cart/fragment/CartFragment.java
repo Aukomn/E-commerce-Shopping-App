@@ -925,13 +925,13 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                             if (hermesBean != null) {
                                 if (hermesBean.isSatisfy() && hermesBean.isSatisfyLimit()) {
-                                    buy_coupon_cart.setVisibility(View.GONE);
+                                    buy_coupon_cart.setText("去逛逛");
                                 } else {
-                                    buy_coupon_cart.setVisibility(View.VISIBLE);
+                                    buy_coupon_cart.setText("去凑单");
                                 }
                                 ticket_rl.setVisibility(View.VISIBLE);
                                 ticket_type.setText(!TextUtils.isEmpty(hermesBean.getTagName()) ? hermesBean.getTagName() : "");
-                                tv_cart_coupon_title.setText(!TextUtils.isEmpty(hermesBean.getTagDesc()) ? hermesBean.getTagDesc() : "");
+                                tv_cart_coupon_title.setText(!TextUtils.isEmpty(hermesBean.getTips()) ? hermesBean.getTips() : "");
                             } else {
                                 ticket_rl.setVisibility(View.GONE);
                             }
