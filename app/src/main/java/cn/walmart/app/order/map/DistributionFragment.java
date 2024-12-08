@@ -422,7 +422,7 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                                 .apply(GlideUtils.circleCrop(8))
                                 .into(iv_logoKDGS);
                         _tv_kuaidiGS.setText("快递公司："+result.data.orderInfoDelivery.deliverySheetCompanyName);
-                        tv_order_code.setText(""+result.data.orderInfoDelivery.deliverySupplierId);
+                        tv_order_code.setText(""+result.data.orderInfoDelivery.deliveryId);
 
                         logisticsStatusLogsDTOS.clear();
                         logisticsStatusLogsDTOS.addAll(result.data.logisticsStatusLogs);

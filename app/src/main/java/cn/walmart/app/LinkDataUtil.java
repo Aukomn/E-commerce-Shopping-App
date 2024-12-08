@@ -52,10 +52,12 @@ public class LinkDataUtil {
                 break;
             case "2"://商品详情
                 List<RefBean> ref = bean.getRef();
-                long mpId = ref.get(0).getMpId();
-                //跳转
+                if(ref!=null&&ref.size()>0){
+                    long mpId = ref.get(0).getMpId();
+                    //跳转
 //                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
-                GoodsDetailFragment.startFragment(mFragment, String.valueOf(mpId));
+                    GoodsDetailFragment.startFragment(mFragment, String.valueOf(mpId));
+                }
                 break;
             case "3"://搜索(关键字)
                 String key = bean.getData();
@@ -93,11 +95,13 @@ public class LinkDataUtil {
             case "7"://任务组（不清楚是什么）
                 break;
             case "8"://加车动作
-                long mpId1 = bean.getRef().get(0).getMpId();
-                WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                GoodModuleDataBean.ListObj item = new GoodModuleDataBean.ListObj();
-                item.setMpId(String.valueOf(mpId1));
-                widgetsGoodsCommonsHelper.addCartNew(item);
+                if(bean.getRef()!=null&&bean.getRef().size()>0){
+                    long mpId1 = bean.getRef().get(0).getMpId();
+                    WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                    GoodModuleDataBean.ListObj item = new GoodModuleDataBean.ListObj();
+                    item.setMpId(String.valueOf(mpId1));
+                    widgetsGoodsCommonsHelper.addCartNew(item);
+                }
                 break;
             default:
                 mFragment.showToast("不知道的跳转类型");

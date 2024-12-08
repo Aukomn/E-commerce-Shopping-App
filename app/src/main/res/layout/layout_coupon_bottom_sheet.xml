@@ -62,6 +62,7 @@
             android:layout_height="18dp"
             android:background="@drawable/coupon_bottom_sheet_tag_shape"
             android:gravity="center"
+            android:text="新人价"
             android:textColor="#ED220B"
             android:textSize="11sp"
             app:layout_constraintBottom_toBottomOf="@id/tv_goods_coupon_promotions_body1"
@@ -102,6 +103,7 @@
             android:ellipsize="end"
             android:textColor="#323638"
             android:textSize="13sp"
+            app:drawableEndCompat="@drawable/ic_goods_detail_arrow_black_14"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/tv_goods_coupon_promotions_tag2"
             app:layout_constraintTop_toTopOf="@id/tv_goods_coupon_promotions_tag2" />

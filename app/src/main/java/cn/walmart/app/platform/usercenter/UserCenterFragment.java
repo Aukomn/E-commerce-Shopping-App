@@ -1677,7 +1677,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 if(entity.getMpId() == obj.mpId){
                     obj.stockNum = (double)entity.getStockNum();
                     obj.salePriceWithTax = entity.getSalePriceWithTax();
-                    obj.marketPrice = entity.getLivePrice();
+                    obj.marketPrice = (double)entity.getMarketPrice();
                     obj.unit = entity.getUnit();
                     targetList.set(targetNum,obj);
                     Log.d(TAG,"stockNum:"+obj.stockNum+":price:"+obj.salePriceWithTax);

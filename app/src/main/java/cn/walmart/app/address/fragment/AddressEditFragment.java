@@ -88,6 +88,7 @@ public class AddressEditFragment extends BaseFragment {
     public static final String IS_DELETE_CURRENT_LOCATION = "com.yijiago.IS_DELETE_CURRENT_LOCATION";
     //店铺id
     public static final String SHOP_ID = "shopId";
+    public static final String IS_CHECKOUT = "isCheckout";
     private static final String DIY_NAME = "自定义";
     String shopId;
 
@@ -139,10 +140,17 @@ public class AddressEditFragment extends BaseFragment {
     private AddressInfo resultInfo;
     private ListPopup nameListPopup;
     private ListPopup locationPopup;
+    /** 是否可删除地址 */
+    private boolean isCheckout;
 
     public static AddressEditFragment newInstance(@Nullable AddressInfo addressInfo) {
+        return newInstance(addressInfo, false);
+    }
+
+    public static AddressEditFragment newInstance(@Nullable AddressInfo addressInfo, boolean isCheckout) {
         final Bundle bundle = new Bundle();
         bundle.putParcelable(EDIT_ADDRESS_INFO, addressInfo);
+        bundle.putBoolean(IS_CHECKOUT, isCheckout);
 
         AddressEditFragment YJGAddressEditFragment = new AddressEditFragment();
         YJGAddressEditFragment.setArguments(bundle);
@@ -150,20 +158,21 @@ public class AddressEditFragment extends BaseFragment {
         return YJGAddressEditFragment;
     }
 
-    public static AddressEditFragment newInstance(@Nullable AddressInfo addressInfo, boolean isSaveLocation) {
-        final Bundle bundle = new Bundle();
-        bundle.putParcelable(EDIT_ADDRESS_INFO, addressInfo);
-        bundle.putBoolean(IS_SAVE_LOCATION, isSaveLocation);
-
-        AddressEditFragment YJGAddressEditFragment = new AddressEditFragment();
-        YJGAddressEditFragment.setArguments(bundle);
-
-        return YJGAddressEditFragment;
-    }
+//    public static AddressEditFragment newInstance(@Nullable AddressInfo addressInfo, boolean isSaveLocation) {
+//        final Bundle bundle = new Bundle();
+//        bundle.putParcelable(EDIT_ADDRESS_INFO, addressInfo);
+//        bundle.putBoolean(IS_SAVE_LOCATION, isSaveLocation);
+//
+//        AddressEditFragment YJGAddressEditFragment = new AddressEditFragment();
+//        YJGAddressEditFragment.setArguments(bundle);
+//
+//        return YJGAddressEditFragment;
+//    }
 
     public static AddressEditFragment newInstance(String shopId, boolean isCheckout) {
         final Bundle bundle = new Bundle();
         bundle.putString(SHOP_ID, shopId);
+        bundle.putBoolean(IS_CHECKOUT, isCheckout);
 
         AddressEditFragment YJGAddressEditFragment = new AddressEditFragment();
         YJGAddressEditFragment.setArguments(bundle);
@@ -294,6 +303,7 @@ public class AddressEditFragment extends BaseFragment {
 
         final Bundle arguments = getArguments();
         if (arguments != null) {
+            isCheckout = getArguments().getBoolean(IS_CHECKOUT);
             mAddressInfo = getArguments().getParcelable(EDIT_ADDRESS_INFO);
             isSaveLocation = getArguments().getBoolean(IS_SAVE_LOCATION, true);
             shopId = getArguments().getString(SHOP_ID);
@@ -333,7 +343,11 @@ public class AddressEditFragment extends BaseFragment {
             }
         });
         mTitleTV.setText(mAddressInfo != null ? "编辑收货地址" : "新增收货地址");
-        delete_btn.setVisibility(mAddressInfo != null ? View.VISIBLE : View.GONE);
+        if (!isCheckout) {
+            delete_btn.setVisibility(mAddressInfo != null ? View.VISIBLE : View.GONE);
+        } else {
+            delete_btn.setVisibility(View.GONE);
+        }
         mFemaleTextView.setSelected(true);
         if (mAddressInfo != null) {
             addressLocation.setVisibility(View.GONE);
