@@ -368,7 +368,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             quantityInCart.setVisibility(View.GONE);
         }
 
-        holder.getView(R.id.btn_add).setOnClickListener(view -> {
+        holder.getView(R.id.add_cart_layout).setOnClickListener(view -> {
             if (shoppingListener != null) {
                 shoppingListener.onClick(item, holder.getLayoutPosition());
             }
