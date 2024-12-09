@@ -10,6 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager.widget.ViewPager;
 
+import com.amap.api.maps2d.model.LatLng;
 import com.gyf.immersionbar.ImmersionBar;
 
 import org.greenrobot.eventbus.EventBus;
@@ -26,12 +27,14 @@ import java.util.Objects;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.databinding.FragmentOrderBinding;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.flutter.HyperFlutterActivity;
+import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
 import cn.walmart.app.platform.MainFragment;
@@ -164,7 +167,11 @@ public class OrderFragment extends BaseFragment {
 
     private void startToShopOrder(String mobile, String uid, String token) {
         FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_ORDER);
-        engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=" + uid + "&mobile=0" + "&token=" + token);
+        LatLng latLng = ShareInfo.getInstance().getLatLng();
+        if (latLng == null) {
+            latLng = LocationAddressInfo.buildDefault().latLng;
+        }
+        engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=" + uid + "&mobile=0" + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude);
         engine.getDartExecutor()
                 .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("order"));
         Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_ORDER)
