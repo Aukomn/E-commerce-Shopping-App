@@ -1096,7 +1096,6 @@ public class PlatformHomeFragment extends BaseFragment {
                 if ("img-text-nav".equals(widgets_type)) {// 功能导航
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_FUNC_BANNER, module));
                 } else if ("tabs".equals(widgets_type)) {//页签
-                    tabIndex = i;
                     PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_TABS, module);
                     if (id == module.getId()) {
                         platformPageMultiItem.setIsLastWidgets(true);
@@ -1348,16 +1347,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 }*/
 
 
-                View lastChildView = recyclerView.getLayoutManager().getChildAt(recyclerView.getLayoutManager().getChildCount() - 1);
-                int lastChildBottom = lastChildView.getBottom();
-                int recyclerBottom = recyclerView.getBottom() - recyclerView.getPaddingBottom();
-                int lastPosition = recyclerView.getLayoutManager().getPosition(lastChildView);
-
-                if (lastChildBottom == recyclerBottom && lastPosition == recyclerView.getLayoutManager().getItemCount() - 1) {
-                    //滑动到底部,通知去加载   改位mRefreshLy，loadmore时发送加载通知
-                    //mCmsHomeAdapter.load(lastCmsTypeNum);
-                }
-
+                //判断页签组件导航是否滚动到顶部
                 final LinearLayoutManager linearLayoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
                 final int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();
                 if (firstVisibleItemPosition == recyclerView.getLayoutManager().getItemCount() - 1 && lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS) {
@@ -1543,7 +1533,20 @@ public class PlatformHomeFragment extends BaseFragment {
     //登录登出需要刷新首页，更新团长状态
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLoginSuccess(LoginSuccessEvent loginSuccessEvent) {
-        getWidgetsInfo(true, type, id);
+        //根据定位获取店铺，positioner
+        if (locationEnable() && isGpsOPen(getContext())) {
+            rl_new_location.setVisibility(View.GONE);
+            homePageLocation(true);
+        } else {
+            rl_new_location.setVisibility(View.VISIBLE);
+            //自动弹位置授权
+            boolean isFirstCome = PreferenceUtil.getBoolean(getContext(), "first_come", true);
+            if (isFirstCome) {
+                rl_new_location.findViewById(R.id.tv_location_open).performClick();
+                PreferenceUtil.putBoolean(getContext(), "first_come", false);
+            }
+            homePageLocation(true);
+        }
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)

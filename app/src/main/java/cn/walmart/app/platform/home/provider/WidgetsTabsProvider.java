@@ -12,10 +12,12 @@ import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
+import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.TextPaint;
 import android.text.style.AbsoluteSizeSpan;
+import android.text.style.RelativeSizeSpan;
 import android.util.ArrayMap;
 import android.util.Log;
 import android.view.Gravity;
@@ -874,11 +876,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         double realPrice = getRealPirce(item.getPricedData().getSalePriceWithTax(),item.getPricedData().getMemberPrice(),
                                 item.getPricedData().getHermesPrice());
                         TextView tvPrice2 = helper.getView(R.id.tv_price2);
-                        if(realPrice < item.getPricedData().getMarketPrice()){
-                            int price2 = item.getPricedData().getMarketPrice();
+                        if(!StringUtil.isEmpty(item.getPricedData().getStrikeThroughPrice())){
                             tvPrice2.setVisibility(View.VISIBLE);
-                            helper.setTextFormatPriceStrickout2(R.id.tv_price2, PriceUtils.zHuan2(price2));
-                            tvPrice2.setPaintFlags(tvPrice2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+                            helper.setTextFormatPriceStrickout2(R.id.tv_price2, item.getPricedData().getStrikeThroughPrice());
                         }else {
                             tvPrice2.setVisibility(View.GONE);
                         }
@@ -996,13 +996,14 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     }
 
     private SpannableString getPrice(String price) {
-        SpannableString spanColor = new SpannableString(price);
-        if(!StringUtil.isEmpty(price) && price.contains(".")){
-            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.indexOf("."), 0);
-        }else {
-            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.length(), 0);
+        SpannableString spanStr = new SpannableString(price);
+        if(!StringUtil.isEmpty(price) && price.contains("¥")){
+            spanStr.setSpan(new RelativeSizeSpan(0.67f), price.indexOf("¥") ,price.indexOf("¥")+1 , Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
-        return spanColor;
+        if(!StringUtil.isEmpty(price) && price.contains(".")){
+            spanStr.setSpan(new RelativeSizeSpan(0.67f), price.indexOf(".") , price.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return spanStr;
     }
 
     /**
