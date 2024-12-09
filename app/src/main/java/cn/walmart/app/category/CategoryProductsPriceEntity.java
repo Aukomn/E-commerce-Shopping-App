@@ -18,6 +18,8 @@ public class CategoryProductsPriceEntity implements Serializable {
     public Double hermesPrice;
     // 会员价
     public Double memberPrice;
+    // 划线价
+    public Double strikeThroughPrice;
 
     public Long hermesId;
     public Integer hermesType;// 1400 新人价。1500秒杀价
