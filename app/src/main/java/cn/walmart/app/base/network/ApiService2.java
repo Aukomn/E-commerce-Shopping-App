@@ -122,7 +122,6 @@ import cn.walmart.app.order.o2ohome.model.JiJiBaoBean;
 import cn.walmart.app.order.o2ohome.model.SubmitOrderBean;
 import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
 import cn.walmart.app.order.platform.bean.CancelReasonResp;
-import cn.walmart.app.order.platform.bean.CancelReasonResp1;
 import cn.walmart.app.order.platform.bean.CancellationBean;
 import cn.walmart.app.order.platform.bean.CouponInfo;
 import cn.walmart.app.order.platform.bean.DeliveryAddressBean;
@@ -3043,7 +3042,7 @@ public interface ApiService2 {
     @GET("/crm-web/frontapi/myequitycardcenter/card/list")
     Observable<ResultCode<MoneySaveCardBean>> getMoneySaveCardList(
             @Query("positioner") String positioner,
-            @Query("detail")int detail);
+            @Query("detail") int detail);
 
     //缺货提醒
     @POST("frontier-trade-web/frontapi/checkout/user/leakGood/update")
@@ -3059,7 +3058,7 @@ public interface ApiService2 {
      * 获取消息未读接口
      */
     @GET("/social-web/frontapi/mynewscenter/msg/summary/get")
-    Observable<BaseReq<List<UnreadMsg>>> getUnreadMsgList(@QueryName int status, @QueryName int reType);
+    Observable<BaseReq<List<UnreadMsg>>> getUnreadMsgList(@Query("status") int status, @Query("reType") int reType);
 
     /**
      * 获取消息未读总数量
