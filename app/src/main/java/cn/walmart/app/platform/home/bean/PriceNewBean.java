@@ -71,9 +71,19 @@ public class PriceNewBean {
         private String presell;
         private double livePrice;
 
+        private String strikeThroughPrice; // NEW:划线价（null则不展示）
+
         private List<CouponTag> couponTagList;  // 优惠券list
 
         private String unit;  //  销售计量单位
+
+        public String getStrikeThroughPrice() {
+            return strikeThroughPrice;
+        }
+
+        public void setStrikeThroughPrice(String strikeThroughPrice) {
+            this.strikeThroughPrice = strikeThroughPrice;
+        }
 
         public List<CouponTag> getCouponTagList() {
             return couponTagList;

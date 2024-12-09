@@ -361,7 +361,7 @@
                         android:layout_height="wrap_content"
                         android:lines="1"
                         android:textColor="@color/color_ff1621"
-                        android:textSize="@dimen/sp_16"
+                        android:textSize="@dimen/sp_24"
                         android:textStyle="bold"
                         tools:text="￥ 5880.00" />
 
@@ -371,6 +371,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="@dimen/dp_4"
                         android:lines="1"
+                        android:layout_marginTop="@dimen/dp_3"
                         android:textColor="#ffc9cdcf"
                         android:textSize="@dimen/sp_14"
                         android:tooltipText="/份" />
@@ -384,7 +385,7 @@
                         android:paddingRight="@dimen/dp_8"
                         android:textColor="@color/color_999999"
                         android:textSize="@dimen/sp_12"
-                        tools:text="￥5880.00" />
+                        tools:text="5880.00" />
 
 
                 </LinearLayout>
@@ -440,7 +441,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="@dimen/dp_8"
         android:visibility="gone"
         tools:visibility="visible">
 
