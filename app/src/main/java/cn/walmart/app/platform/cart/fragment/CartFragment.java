@@ -33,6 +33,7 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.gyf.immersionbar.ImmersionBar;
 import com.mcxtzhang.swipemenulib.SwipeMenuLayout;
+import com.nostra13.universalimageloader.utils.L;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -639,6 +640,59 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
     }
 
+    boolean[] state;
+
+    private boolean getAllCheckState(int size, int position, boolean isChecked) {
+        try {
+//            int totalNum = 0;
+//            int checkNum = 0;
+
+//            if (firstItemAdapter != null) {
+//                totalNum = size;
+            state[position] = isChecked;
+
+//            }
+            for (int s = 0; s < size; s++) {
+                if (!state[s]) {
+                    return false;
+                }
+
+            }
+            return true;
+//            L.e("YAN" + "totalNum" + totalNum + "checkNum=" + checkNum);
+//
+//            if (totalNum != 0) {
+//                if (totalNum == checkNum) {
+//                    L.e("YAN" + "totalNum" + totalNum + "checkNum=" + checkNum);
+//                    return true;
+//                }
+//            }
+//            if (cartBean != null) {
+//                int totalNum = 0;
+//                int checkNum = 0;
+//                for (int i = 0; i < cartBean.getCartStoreList().size(); i++) {
+//                    for (int k = 0; k < cartBean.getCartStoreList().get(i).getCartStoreHermesList().size(); k++) {
+//                        totalNum += cartBean.getCartStoreList().get(i).getCartStoreHermesList().get(k).getItemList().size();
+//                        for (int m = 0; m < cartBean.getCartStoreList().get(i).getCartStoreHermesList().get(k).getItemList().size(); m++) {
+//                            if (cartBean.getCartStoreList().get(i).getCartStoreHermesList().get(k).getItemList().get(m).getChecked() == 1) {
+//                                checkNum += 1;
+//                            }
+//                        }
+//                    }
+//
+//                }
+//                if (totalNum != 0) {
+//                    if (totalNum == checkNum) {
+//                        return true;
+//                    }
+//                }
+//            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return cb_item_choice.isChecked();
+    }
+
     private List<ItemList> getItemList(int index) {
         List<ItemList> itemList = new ArrayList<>();
         if (mList == null || mList.size() <= 0) {
@@ -798,15 +852,16 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      */
     protected void notLocationDialog() {
         notLocationDialog = new PromptNewPopup(getContext())
-                .setContent("为确保准确配送服务 \n请选择收货地址或新增地址")
+                .setTitle("您还没有添加配送地址")
 
-                .setLeftText("新增地址")
-                .setRightText("选择地址")
+                .setLeftText("取消")
+                .setRightText("去添加")
                 .withRightClick(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
                         notLocationDialog.dismiss();
-                        ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+//                        ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+                        ((SupportFragment) getParentFragment()).start(AddressEditFragment.newInstance(null));
 
 //                        getShopcarInfo();
                     }
@@ -817,7 +872,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             notLocationDialog.dismiss();
                         }
 //                        startForResult(AddressEditFragment.newInstance(null), 1001);
-                        ((SupportFragment) getParentFragment()).start(AddressEditFragment.newInstance(null));
+//                        ((SupportFragment) getParentFragment()).start(AddressEditFragment.newInstance(null));
 
 //                        getShopcarInfo();
                     }
@@ -906,7 +961,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                     mRefreshLy.finishRefresh();
                     DialogUtil.dismissYJGLoadingDialog();
-                    mCouonDec="";
+                    mCouonDec = "";
                     checkedList.clear();
                     unCheckedList.clear();
                     Log.e("购物车", "firstItemAdapter==null");
@@ -945,7 +1000,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
                         firstItemAdapter = new FirstItemAdapter(mList);
                         rvListOne.setAdapter(firstItemAdapter);
-
+                        state = new boolean[mList.size()];
                         if (result.getHermesList() != null && result.getHermesList().size() > 0) {
                             NewCartBean.HermesBean hermesBean = result.getHermesList().get(0);
 
@@ -956,7 +1011,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                     buy_coupon_cart.setText("去凑单");
                                 }
                                 ticket_rl.setVisibility(View.VISIBLE);
-                                mCouonDec=!TextUtils.isEmpty(hermesBean.getDesc())?hermesBean.getDesc():"";
+                                mCouonDec = !TextUtils.isEmpty(hermesBean.getDesc()) ? hermesBean.getDesc() : "";
                                 ticket_type.setText(!TextUtils.isEmpty(hermesBean.getTagName()) ? hermesBean.getTagName() : "");
                                 tv_cart_coupon_title.setText(!TextUtils.isEmpty(hermesBean.getTips()) ? hermesBean.getTips() : "");
 
@@ -966,7 +1021,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                             buy_coupon_cart.setOnClickListener(new View.OnClickListener() {
                                 @Override
                                 public void onClick(View v) {
-                                    start(ImproveOrderFragment.newInstancePromotion(
+                                    ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
                                             "" + hermesBean.getHermesId(), hermesBean.getType() + ""));
 
                                 }
@@ -974,13 +1029,13 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         } else {
                             ticket_rl.setVisibility(View.GONE);
                         }
+
                     } catch (NullPointerException |
                              ArrayIndexOutOfBoundsException e) {
                         ticket_rl.setVisibility(View.GONE);
 
                         e.printStackTrace();
                     }
-
 
                     if (mList == null || mList.size() == 0) {
                         DialogUtil.dismissYJGLoadingDialog();
@@ -1009,7 +1064,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     mRefreshLy.finishRefresh();
                     firstItemAdapter.replaceData(new ArrayList<>());
                     resetScrollHeight();
-                    mCouonDec="";
+                    mCouonDec = "";
 
 
                     Timber.e(throwable, throwable.getMessage());
@@ -1049,26 +1104,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
             }
         });
-    }
-
-    private boolean getAllCheckState() {
-        try {
-
-//            if (checkedList != null && checkedList.size() > 0) {
-//                if (cartBean != null) {
-//                    for (int i = 0; i < cartBean; i++) {
-//
-//                    }
-//                    if (cartBean != null && cartBean.getCartSummary() != null
-//                            && cartBean.getCartSummary().getTotalNum() == checkedList.size()) {
-//                        return true;
-//                    }
-//                }
-//            }
-        } catch (NullPointerException e) {
-            e.printStackTrace();
-        }
-        return false;
     }
 
 
@@ -1266,7 +1301,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     try {
                         if (cartStoreListBean.getFreightStatus() != 0 && cartStoreListBean.getFreightStatus() != 2 && cartStoreListBean.getFreightCategoryList() != null) {
                             //活动传100,优惠券200
-                            start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), cartStoreListBean.getFreightCategoryList()));
+                            ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstanceDeliverFee("" + cartStoreListBean.getStoreId(), cartStoreListBean.getFreightCategoryList()));
                         }
                     } catch (NullPointerException e) {
                         e.printStackTrace();
@@ -1349,7 +1384,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             recyclerView.setAdapter(adapter);
 //            adapter.setNewData(itemListBeanList);
             adapter.notifyDataSetChanged();
-            CheckBox checkBox = baseViewHolder.getView(R.id.cb_item_choice);
+            CheckBox checkBox = baseViewHolder.getView(R.id.cb_item_choice_fir);
             int checkNum = 0;
             for (int i = 0; i < itemListBeanList.size(); i++) {
                 if (itemListBeanList.get(i).getChecked() == 1) {
@@ -1363,12 +1398,14 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             }
 //            int position = baseViewHolder.getBindingAdapterPosition();
             int position = baseViewHolder.getAdapterPosition();
+            cb_item_choice.setChecked(getAllCheckState(getData().size(), position, checkNum == itemListBeanList.size()));
 
             checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
                 @Override
                 public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                     //店铺全选
                     doChoiceAll(position, isChecked);
+
                 }
             });
 
@@ -1509,7 +1546,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         return;
                     }
                     //活动传100,优惠券200
-                    start(ImproveOrderFragment.newInstancePromotion("" + hermesListBean.get(baseViewHolder.getAdapterPosition()).getHermesId(),
+                    ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion("" + hermesListBean.get(baseViewHolder.getAdapterPosition()).getHermesId(),
                             hermesListBean.get(baseViewHolder.getAdapterPosition()).getType() + ""));
                 }
             });

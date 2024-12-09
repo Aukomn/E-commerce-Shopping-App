@@ -35,8 +35,8 @@ public class ApplySaleListAdapter extends BaseQuickAdapter<MyorderdetailOrderBea
                   tv_food_introduce.setText(itemsDTO.productCname);
                   MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO supportedReturnTypesDTO=  itemsDTO.getSupportedReturnTypes().get(0);
                   tv_price.setText(itemsDTO.getProductPriceSale());
-                   if(BigDecimalUtils.compareBig1(supportedReturnTypesDTO.getReturnedApplyReturnAmount(),"0")){
-                       tv_applyreturnamount.setText("已售后"+new BigDecimal(supportedReturnTypesDTO.getReturnedApplyReturnAmount()).setScale( 0, BigDecimal.ROUND_DOWN).toString()+"件");
+                   if(BigDecimalUtils.compareBig1(supportedReturnTypesDTO.getReturnedReturnProductItemNum(),"0")){
+                       tv_applyreturnamount.setText("已售后"+new BigDecimal(supportedReturnTypesDTO.getReturnedReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString()+"件");
                        tv_applyreturnamount.setVisibility(View.VISIBLE);
                    }else {
                        tv_applyreturnamount.setVisibility(View.GONE);

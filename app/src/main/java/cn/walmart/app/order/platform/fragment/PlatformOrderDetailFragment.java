@@ -1331,16 +1331,34 @@ public class PlatformOrderDetailFragment extends BaseFragment {
      * @param needPaymentAmount 支付金额
      */
     private void showPaymentPopup(String orderCode, double needPaymentAmount, boolean isRecharge) {
-//        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), isRecharge, this);
-        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), (BaseFragment) getParentFragment(),orderCode,needPaymentAmount+"");
+        getPayGatewayNew(orderCode,needPaymentAmount);
 
-        mPaymentPopup.setOnPaymentListener(() -> {
-            //付款成功，刷新列表
-            getGoodList();
-        });
-        mPaymentPopup.setOrderNoWithPaymentAmount(orderCode, needPaymentAmount);
-        mPaymentPopup.showPopupWindow();
     }
+    public void getPayGatewayNew(String orderCode,double needPaymentAmount) {
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getPayGatewayWalmart("0", orderCode, "1")
+                .map(new ResultCodeTransformFunction<>())
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    PaymentPopup  mPaymentPopup = new PaymentPopup(getContext(),result, this,orderCode,needPaymentAmount+"");
+                    mPaymentPopup.setOnPaymentListener(() -> {
+                        //付款成功，刷新列表
+                        getGoodList();
+                    });
+                    mPaymentPopup.showPopupWindow();
+                    if(!result.getCode().equals("0")){
+                        showToast(""+result.getMessage());
+                    }
+                    hideLoading();
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
 
     /**
      * 退款详情 - 请求 售后列表
@@ -2199,6 +2217,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         binding.viewAddress.tvUserName.setText(result.getGoodReceiverName());
         binding.viewAddress.tvUserPhone.setText(result.getGoodReceiverMobile());
+        Log.d("====tvUserAddress==","=="+result.getFullGoodReceiverAddress());
         binding.viewAddress.tvUserAddress.setText(result.getFullGoodReceiverAddress());
         binding.viewOrderInfo.tvPayType.setText(result.getPaymentChannelStr());
         binding.viewOrderInfo.tvPayTime.setText(result.getOrderPaymentTimeStr());
@@ -2391,7 +2410,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     binding.viewDelivery.tvDeliveryTime.setText("商品已送达" );
                     binding.viewDelivery.tvStateOrder.setText("已为您放在指定位置");
                 }else {
-                    binding.viewDelivery.tvStateOrder.setText("商品配送中");
+                    if(result.getOrderStatus()==1050){
+                        binding.viewDelivery.tvStateOrder.setText("商品揽收中");
+
+                    }else if(result.getOrderStatus()==1060){
+                        binding.viewDelivery.tvStateOrder.setText("商品配送中");
+
+                    }
                 }
                 if(extField1.equals("3")){//全城配
                     getNewDataList();
@@ -2415,22 +2440,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
 
 
-//        helper.setGone(R.id.ly_promotion, !TextUtils.isEmpty(result.getPaymentChannelStr()));
-//        if (!TextUtils.isEmpty(result.getPaymentChannelStr())) {
-//            helper.setText(R.id.tv_pay_type, result.getPaymentChannelStr());
-//            helper.setText(R.id.tv_promotion1, "￥" + result.getPaymentChannelAmount());
-//            helper.getView(R.id.ly_promotion1).setVisibility(View.GONE);
-//        } else {
-//            helper.getView(R.id.ly_promotion1).setVisibility(View.GONE);
-//            helper.getView(R.id.tv_promotion1).setVisibility(View.GONE);
-//        }
-
-//        if (result.getOrderStatusStr().contains("待付款")) {
-//            helper.setText(R.id.tv_sfje_tips, "剩余应支付金额");
-//        } else {
-//            helper.setText(R.id.tv_sfje_tips, "实付金额");
-//        }
-
         if ("5".equals(extField4)) {
             helper.setGone(R.id.tv_label_pickup, true);
             if ("24".equals(ordersBean.getOrderDeliveryMethodId())) {
@@ -2452,17 +2461,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         helper.setGone(R.id.iv_next_icon, result.getOrderSource() != 6);
 
-        /*helper.setGone(R.id.ll_picking_up_goods_instructions, "5".equals(extField4)
-                && "24".equals(ordersBean.getOrderDeliveryMethodId())
-                && result.getOrderStatusStr().contains("待付款"));
-        if(ll_picking_up_goods_instructions.getVisibility() == View.VISIBLE){
-            FrameLayout.LayoutParams mLayoutParams = new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
-            mLayoutParams.setMargins(0, 0, 0, DensityUtils.dip2px(getContext(), 78));
-            ns_info.setLayoutParams(mLayoutParams);
-        } else {
 
-        }*/
 
         //自提
         if ("24".equals(ordersBean.getOrderDeliveryMethodId())) {
@@ -3084,6 +3083,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     hideLoading();
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
                         showCancelDialog(orderNo, result.getData().getCancelReasonList());
+                    }else {
+                        showToast(""+result.getMessage());
                     }
                 }, throwable -> {
                     hideLoading();
@@ -3156,7 +3157,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                                 .subscribe(result -> {
                                     Log.d("====","==取消=="+result.getMessage()+"=="+result.getData());
                                     hideLoading();
-                                    //showToast(""+result.getMessage());
+                                    if(!isCheckedAdd){
+                                        showToast(""+result.getMessage());
+                                    }
                                     getGoodList();
                                 }, throwable -> {
                                     hideLoading();

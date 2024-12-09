@@ -41,14 +41,14 @@
                     android:layout_width="25dp"
                     android:layout_height="25dp"
                     android:scaleType="fitXY"
-                    android:src="@mipmap/ic_avatar_normal" />
+                    android:src="@mipmap/app_icon" />
 
             </androidx.cardview.widget.CardView>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="联盛九江快乐城店"
+            android:text="快乐城店"
             android:textSize="15sp"
             android:layout_marginLeft="12dp"
             android:layout_gravity="center_vertical"

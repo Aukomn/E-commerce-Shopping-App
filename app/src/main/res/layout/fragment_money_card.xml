@@ -59,7 +59,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            tools:ignore="WebViewLayout">
+            tools:ignore="WebViewLayout"
+            android:descendantFocusability="blocksDescendants">
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/clTop"
                 android:layout_width="match_parent"
@@ -205,7 +206,7 @@
                     android:paddingTop="@dimen/dp_8"
                     app:layout_constraintTop_toBottomOf="@id/tvMoneyCardSlogan"
                     app:spanCount="2"
-                    android:layout_marginHorizontal="@dimen/dp_8"
+                    android:paddingHorizontal="@dimen/dp_8"
                     android:orientation="horizontal"
                     app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"/>
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -381,6 +382,7 @@
                 android:id="@+id/webDesc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:clickable="false"
                 android:nestedScrollingEnabled="false"
                 android:background="@color/white"/>
             <!--<View

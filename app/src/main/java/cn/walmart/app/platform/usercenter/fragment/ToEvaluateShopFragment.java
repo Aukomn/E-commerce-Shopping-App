@@ -265,7 +265,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }
                 for (int i=0;i<satisfactionDataBeanListSJ.size();i++){
                     satisfactionDataBeanListSJ.get(i).setSelect(false);
-
                 }
                 baseRVAdapterSJ.notifyDataSetChanged();
                 if(score>0){
@@ -707,8 +706,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }
                 break;
             case R.id.ll_pingjiaGZ:
-                showToast("评价规则后台还未配置");
-//                bumpProtocolPage(1002);
+//                showToast("评价规则后台还未配置");
+                bumpProtocolPage(1007);
                 break;
             case R.id.commit_btn:
                 for (int i=0;i<orderlist.size();i++){
@@ -786,7 +785,11 @@ public class ToEvaluateShopFragment extends BaseFragment {
         List<CommentNewAddBean.UserMPCommentListDTO> userMPCommentListDTOS=new ArrayList<>();
         for (int i=0;i<orderlist.size();i++){
             CommentNewAddBean.UserMPCommentListDTO userMPCommentListDTO=new CommentNewAddBean.UserMPCommentListDTO();
-            userMPCommentListDTO.content=""+orderlist.get(i).getContentPJ();
+            if(!TextUtils.isEmpty(orderlist.get(i).getContentPJ())){
+                userMPCommentListDTO.content=""+orderlist.get(i).getContentPJ();
+            }else {
+                userMPCommentListDTO.content="用户默认五星好评";
+            }
             if(tv_NMPingJ.isSelected()){
                 userMPCommentListDTO.isHideUserName=0;
             }else {

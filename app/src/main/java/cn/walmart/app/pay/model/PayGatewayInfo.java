@@ -57,7 +57,7 @@ public class PayGatewayInfo {
             }
 
             PaymentChannelVO paymentChannelVO = new PaymentChannelVO();
-            paymentChannelVO.setApp_id(payGatewayItem.getPaymentGateway());
+            paymentChannelVO.setApp_id(payGatewayItem.getPayChannel());
             paymentChannelVO.setPayChannel(payGatewayItem.getPayChannel());
             paymentChannelVO.setPaymentConfigId(payGatewayItem.getPaymentConfigId());
             paymentChannelVO.setApp_display_name(payGatewayItem.getPaymentThirdparty());

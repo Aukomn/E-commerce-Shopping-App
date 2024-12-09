@@ -81,7 +81,8 @@ public abstract class BaseMsgFragment extends BaseFragment {
         tipView.setText(getTip());
         mAdapter.setEmptyView(emptyView);
 
-        mViewBinding.msgList.setAdapter(mAdapter);
+//        mViewBinding.msgList.setAdapter(mAdapter);
+        mAdapter.bindToRecyclerView(mViewBinding.msgList);
         LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
         mViewBinding.msgList.setLayoutManager(layoutManager);
         mViewBinding.msgList.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
@@ -105,17 +106,20 @@ public abstract class BaseMsgFragment extends BaseFragment {
         });
 
         mAdapter.setUpFetchEnable(true);
-        mAdapter.setUpFetchListener(() -> mViewModel.getMsgPage(getFragment(), 1, getMsgType()));
+        mAdapter.setUpFetchListener(() -> {
+//            mViewModel.getMsgPage(getFragment(), 1, getMsgType());
+            mAdapter.setUpFetching(false);
+        });
 
         mAdapter.setEnableLoadMore(true);
-        mAdapter.setOnLoadMoreListener(() -> mViewBinding.msgList.post(() -> {
+        mAdapter.setOnLoadMoreListener(() -> {
             if (mCurrentPageNo < mTotalPage) {
                 mAdapter.setUpFetching(true);
                 mViewModel.getMsgPage(this, mCurrentPageNo + 1, getMsgType());
             } else {
                 mAdapter.loadMoreEnd();
             }
-        }), mViewBinding.msgList);
+        }, mViewBinding.msgList);
     }
 
     @Override
@@ -135,6 +139,8 @@ public abstract class BaseMsgFragment extends BaseFragment {
                 } else if (mCurrentPageNo < mTotalPage) {
                     mAdapter.addData(orderVO.data);
                     mAdapter.loadMoreComplete();
+                } else {
+                    mAdapter.loadMoreEnd(false);
                 }
 
             } else {

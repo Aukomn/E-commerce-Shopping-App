@@ -122,7 +122,6 @@ import cn.walmart.app.order.o2ohome.model.JiJiBaoBean;
 import cn.walmart.app.order.o2ohome.model.SubmitOrderBean;
 import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
 import cn.walmart.app.order.platform.bean.CancelReasonResp;
-import cn.walmart.app.order.platform.bean.CancelReasonResp1;
 import cn.walmart.app.order.platform.bean.CancellationBean;
 import cn.walmart.app.order.platform.bean.CouponInfo;
 import cn.walmart.app.order.platform.bean.DeliveryAddressBean;
@@ -281,7 +280,6 @@ import retrofit2.http.PartMap;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 import retrofit2.http.QueryMap;
-import retrofit2.http.QueryName;
 import retrofit2.http.Url;
 
 /**
@@ -1629,7 +1627,7 @@ public interface ApiService2 {
     Observable<BaseReq<CancelReasonResp>> getCancelReason(@Body Map<String, Object> params);
 
     @POST("/oms-api/public/config/listMulti")
-    Observable<BaseReq<CancelReasonResp1>> getCancelReason1(@Body Map<String, Object> params);
+    Observable<ResponseBody> getCancelReason1(@Body Map<String, Object> params);
 
     //取消订单
     @POST("/oms-api/frontapi/myorder/order/cancel/update")
@@ -3043,7 +3041,7 @@ public interface ApiService2 {
     @GET("/crm-web/frontapi/myequitycardcenter/card/list")
     Observable<ResultCode<MoneySaveCardBean>> getMoneySaveCardList(
             @Query("positioner") String positioner,
-            @Query("detail")int detail);
+            @Query("detail") int detail);
 
     //缺货提醒
     @POST("frontier-trade-web/frontapi/checkout/user/leakGood/update")
@@ -3059,7 +3057,7 @@ public interface ApiService2 {
      * 获取消息未读接口
      */
     @GET("/social-web/frontapi/mynewscenter/msg/summary/get")
-    Observable<BaseReq<List<UnreadMsg>>> getUnreadMsgList(@QueryName int status, @QueryName int reType);
+    Observable<BaseReq<List<UnreadMsg>>> getUnreadMsgList(@Query("status") int status, @Query("reType") int reType);
 
     /**
      * 获取消息未读总数量
@@ -3071,8 +3069,8 @@ public interface ApiService2 {
      * 获取消息列表
      */
     @GET("/social-web/frontapi/mynewscenter/msg/info/list")
-    Observable<BaseReq<MsgPage>> getMsgPage(@QueryName int pageNo, @QueryName int pageSize,
-                                            @QueryName int messageType, @QueryName boolean isUpdate);
+    Observable<BaseReq<MsgPage>> getMsgPage(@Query("pageNo") int pageNo, @Query("pageSize") int pageSize,
+                                            @Query("messageType") int messageType, @Query("isUpdate") boolean isUpdate);
 
     /**
      * 全部消息已读-清除未读消息
