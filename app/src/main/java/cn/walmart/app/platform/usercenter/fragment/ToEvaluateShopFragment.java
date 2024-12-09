@@ -265,7 +265,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }
                 for (int i=0;i<satisfactionDataBeanListSJ.size();i++){
                     satisfactionDataBeanListSJ.get(i).setSelect(false);
-
                 }
                 baseRVAdapterSJ.notifyDataSetChanged();
                 if(score>0){
@@ -707,8 +706,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }
                 break;
             case R.id.ll_pingjiaGZ:
-                showToast("评价规则后台还未配置");
-//                bumpProtocolPage(1002);
+//                showToast("评价规则后台还未配置");
+                bumpProtocolPage(1007);
                 break;
             case R.id.commit_btn:
                 for (int i=0;i<orderlist.size();i++){

@@ -2217,6 +2217,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         binding.viewAddress.tvUserName.setText(result.getGoodReceiverName());
         binding.viewAddress.tvUserPhone.setText(result.getGoodReceiverMobile());
+        Log.d("====tvUserAddress==","=="+result.getFullGoodReceiverAddress());
         binding.viewAddress.tvUserAddress.setText(result.getFullGoodReceiverAddress());
         binding.viewOrderInfo.tvPayType.setText(result.getPaymentChannelStr());
         binding.viewOrderInfo.tvPayTime.setText(result.getOrderPaymentTimeStr());
@@ -2409,7 +2410,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     binding.viewDelivery.tvDeliveryTime.setText("商品已送达" );
                     binding.viewDelivery.tvStateOrder.setText("已为您放在指定位置");
                 }else {
-                    binding.viewDelivery.tvStateOrder.setText("商品配送中");
+                    if(result.getOrderStatus()==1050){
+                        binding.viewDelivery.tvStateOrder.setText("商品揽收中");
+
+                    }else if(result.getOrderStatus()==1060){
+                        binding.viewDelivery.tvStateOrder.setText("商品配送中");
+
+                    }
                 }
                 if(extField1.equals("3")){//全城配
                     getNewDataList();
@@ -3076,6 +3083,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     hideLoading();
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
                         showCancelDialog(orderNo, result.getData().getCancelReasonList());
+                    }else {
+                        showToast(""+result.getMessage());
                     }
                 }, throwable -> {
                     hideLoading();
