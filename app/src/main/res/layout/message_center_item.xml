@@ -24,7 +24,7 @@
             android:layout_centerVertical="true"
             android:layout_marginLeft="11dp"
             android:layout_marginRight="12dp"
-            android:src="@mipmap/ic_message_customer_service" />
+            android:src="@mipmap/app_icon" />
 
         <RelativeLayout
             android:layout_width="match_parent"
