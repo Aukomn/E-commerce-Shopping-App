@@ -286,6 +286,17 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
      * 价格
      */
     private void setPrice(TextView textView, CategoryProductEntity item) {
+        Double firstPriceDouble = item.hermesPrice != null && item.hermesPrice > 0
+                ? item.hermesPrice
+                : item.salePriceWithTax;
+
+        if (firstPriceDouble == null) {
+            textView.setVisibility(View.INVISIBLE);
+            return;
+        } else {
+            textView.setVisibility(View.VISIBLE);
+        }
+
         SpanUtils spanUtils = SpanUtils.with(textView);
 
         spanUtils.append(mContext.getString(R.string.price_unit))
@@ -293,7 +304,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 .setForegroundColor(Color.parseColor("#ED220B"))
                 .setBold();
 
-        String firstPrice = String.valueOf(item.hermesPrice != null && item.hermesPrice > 0 ? item.hermesPrice : item.salePriceWithTax);
+        String firstPrice = String.valueOf(firstPriceDouble);
         String[] prices = firstPrice.split("\\.");
         spanUtils.append(prices[0])
                 .setFontSize(ConvertUtils.sp2px(14))
