@@ -144,6 +144,7 @@ public class SearchViewModel extends BaseViewModel {
                                     item.marketPrice = priceEntity.marketPrice;
                                     item.hermesPrice = priceEntity.hermesPrice;
                                     item.memberPrice = priceEntity.memberPrice;
+                                    item.strikeThroughPrice = priceEntity.strikeThroughPrice;
                                     item.unit = priceEntity.unit;
 
                                     item.stockNum = priceEntity.stockNum;

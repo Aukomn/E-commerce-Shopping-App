@@ -25,6 +25,7 @@ import androidx.annotation.Nullable;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
+import com.sobot.chat.camera.util.DeviceUtil;
 import com.tencent.mm.opensdk.modelmsg.SendAuth;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
@@ -57,6 +58,7 @@ import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.launcher.bean.SignEntry;
 import cn.walmart.app.launcher.bean.SignEntryResponse;
+import cn.walmart.app.login.bean.DeviceInfo;
 import cn.walmart.app.login.bean.EncryptionBean;
 import cn.walmart.app.login.bean.LoginResult;
 import cn.walmart.app.login.bean.LoginUTBean;
@@ -64,7 +66,6 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.bean.WXAccessTokenBean;
 import cn.walmart.app.login.bean.WXLoginResultBean;
 import cn.walmart.app.utils.CacheUtil;
-//import cn.walmart.app.utils.PushUtils;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
@@ -183,8 +184,11 @@ public class LoginActivity extends HyperBaseActivity {
                     }.getType());
                     if (entries != null && it != null && it.getSuccess()) {
                         return signEntry(entries).flatMap(result -> Observable.just(it));
-                    } else {
+                    }
+                    if (it != null) {
                         return Observable.just(it);
+                    } else {
+                        return Observable.error(new RuntimeException("未知错误"));
                     }
                 })
                 .subscribe(result -> {
@@ -195,14 +199,7 @@ public class LoginActivity extends HyperBaseActivity {
                                 if (result.getData().getIsNew()) {
                                     EventBus.getDefault().post(new MoneyCardEvent());
                                 }
-                                //提前保存用户手机号，防止返回个人中心没有及时更新，不显示用户手机号
-                                UserInfoBean userInfoBean = new UserInfoBean();
-                                UserInfoBean.UserInfo userInfo = new UserInfoBean.UserInfo();
-                                String phoneNumber = phone.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
-                                userInfo.setMobile(phoneNumber);
-                                UserInfoBean.Data data = new UserInfoBean.Data();
-                                data.setUserInfo(userInfo);
-                                userInfoBean.setData(data);
+                                UserInfoBean userInfoBean = getUserInfoBean(phone);
                                 AccountHelper.getInstance().setUserInfo(userInfoBean);
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
                                 EventBus.getDefault().post(new LoginSuccessEvent(new String("refreshAction"), null));
@@ -221,6 +218,18 @@ public class LoginActivity extends HyperBaseActivity {
                             hideLoading();
                         }
                 );
+    }
+
+    @NonNull
+    private static UserInfoBean getUserInfoBean(String phone) {
+        UserInfoBean userInfoBean = new UserInfoBean();
+        UserInfoBean.UserInfo userInfo = new UserInfoBean.UserInfo();
+        String phoneNumber = phone.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+        userInfo.setMobile(phoneNumber);
+        UserInfoBean.Data data = new UserInfoBean.Data();
+        data.setUserInfo(userInfo);
+        userInfoBean.setData(data);
+        return userInfoBean;
     }
 
     private void fetchSmsCode(View view) {
@@ -314,7 +323,7 @@ public class LoginActivity extends HyperBaseActivity {
     private void initPrivacyText() {
         textSpannable(
                 binding.tvLoginPrivacy,
-                "我已认真阅读并同意沃尔玛《隐私政策》、《用户服务协议》并授权沃尔玛使用该账号信息",
+                "我已认真阅读并同意沃尔玛《隐私政策》和《用户服务协议》并授权沃尔玛使用该账号信息",
                 new String[]{"《隐私政策》", "《用户服务协议》"},
                 new View.OnClickListener[]{
                         view -> {
@@ -361,7 +370,7 @@ public class LoginActivity extends HyperBaseActivity {
                     options.put("mobile", mobile);
                     options.put("captchas", phoneCode);
                     options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
-                    options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
+                    options.put("deviceInfo", getDeviceInfo());
                     return RetrofitClient.getInstance()
                             .getNewApiService()
                             .updateLogin(options)
@@ -429,7 +438,7 @@ public class LoginActivity extends HyperBaseActivity {
                     Map<String, Object> options = new HashMap<>();
                     options.put("openId", it.getOpenid());
                     options.put("token", it.getAccess_token());
-                    options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
+                    options.put("deviceInfo", getDeviceInfo());
                     return RetrofitClient.getInstance()
                             .getNewApiService()
                             .appLoginWXNew(options)
@@ -456,7 +465,7 @@ public class LoginActivity extends HyperBaseActivity {
                     ));
                     options.put("unionLoginId", unionLoginId);
                     options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
-                    options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
+                    options.put("deviceInfo", getDeviceInfo());
                     return RetrofitClient.getInstance()
                             .getNewApiService()
                             .bindUnionMobileNew(options)
@@ -464,6 +473,20 @@ public class LoginActivity extends HyperBaseActivity {
                             .subscribeOn(Schedulers.io())
                             .observeOn(AndroidSchedulers.mainThread());
                 });
+    }
+
+    private String getDeviceInfo() {
+        return new Gson().toJson(
+                new DeviceInfo(
+                        DeviceUtil.getAndroidOsVersion(),
+                        DeviceUtil.getBrand(),
+                        DeviceUtil.getModel(),
+                        ShareInfo.getInstance().getProvinceName() +
+                                ShareInfo.getInstance().getCityName() +
+                                ShareInfo.getInstance().getAreaName() +
+                                ShareInfo.getInstance().getAddress()
+                )
+        );
     }
 
     private void showTipsDialog(int source) {

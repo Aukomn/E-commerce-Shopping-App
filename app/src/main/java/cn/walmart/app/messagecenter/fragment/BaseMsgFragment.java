@@ -2,6 +2,7 @@ package cn.walmart.app.messagecenter.fragment;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -105,19 +106,10 @@ public abstract class BaseMsgFragment extends BaseFragment {
             onClickMsg(item);
         });
 
-        mAdapter.setUpFetchEnable(true);
-        mAdapter.setUpFetchListener(() -> {
-//            mViewModel.getMsgPage(getFragment(), 1, getMsgType());
-            mAdapter.setUpFetching(false);
-        });
-
-        mAdapter.setEnableLoadMore(true);
         mAdapter.setOnLoadMoreListener(() -> {
             if (mCurrentPageNo < mTotalPage) {
                 mAdapter.setUpFetching(true);
                 mViewModel.getMsgPage(this, mCurrentPageNo + 1, getMsgType());
-            } else {
-                mAdapter.loadMoreEnd();
             }
         }, mViewBinding.msgList);
     }
@@ -129,15 +121,19 @@ public abstract class BaseMsgFragment extends BaseFragment {
         mViewModel = new ViewModelProvider(this).get(MsgCentreViewModel.class);
 
         mViewModel.msgPageLiveData.observe(this, orderVO -> {
+            mAdapter.setUpFetching(false);
+
             if (orderVO.succeed) {
                 mCurrentPageNo = orderVO.pageNo;
                 mTotalPage = orderVO.totalPage;
 
                 if (mCurrentPageNo == 1) {
-                    mAdapter.setUpFetching(false);
                     mAdapter.setNewData(orderVO.data);
-                } else if (mCurrentPageNo < mTotalPage) {
+                } else {
                     mAdapter.addData(orderVO.data);
+                }
+
+                if (mCurrentPageNo < mTotalPage) {
                     mAdapter.loadMoreComplete();
                 } else {
                     mAdapter.loadMoreEnd(false);
@@ -146,8 +142,6 @@ public abstract class BaseMsgFragment extends BaseFragment {
             } else {
                 if (orderVO.targetPageNo > 1) {
                     mAdapter.loadMoreFail();
-                } else {
-                    mAdapter.setUpFetching(false);
                 }
             }
         });

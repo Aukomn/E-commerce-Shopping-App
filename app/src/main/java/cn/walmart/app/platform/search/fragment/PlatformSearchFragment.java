@@ -803,7 +803,7 @@ public class PlatformSearchFragment extends BaseFragment {
         Log.i("Alex", "clearSearchHistoryListFromServer");
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .deleteSearchHistoryList(50, 0, DeviceUtil.getDeviceId(getContext()))
+                .deleteSearchHistoryList(10, 0, DeviceUtil.getDeviceId(getContext()))
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())

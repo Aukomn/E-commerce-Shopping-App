@@ -1577,7 +1577,9 @@ public class PlatformHomeFragment extends BaseFragment {
         if (event.getType() == TabSelectEvent.EVENT_SHOW_TAB_WINDOW) {
             showAllKindTabsWindow(event.getAllCates());
         } else if (event.getType() == TabSelectEvent.EVENT_TYPE_CHANGED) {
-            refreshThreeColumns(mAllCateS.get(event.getPos()));
+            if(mAllCateS != null && !mAllCateS.isEmpty()){
+                refreshThreeColumns(mAllCateS.get(event.getPos()));
+            }
         }
     }
 
