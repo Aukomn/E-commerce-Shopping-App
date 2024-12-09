@@ -72,7 +72,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                 String endTime = item.countDownEndTimeStr+"";
             if (!TextUtils.isEmpty(endTime)) {
                 long longEndTime = DateUtil.timestampFromTime(endTime, DateUtil.DateFormatYMdHms);
-                Log.d("====EndTimeStr=","=="+longEndTime);
+                Log.d("====EndTimeStr=","=11="+longEndTime);
                 if(longEndTime - System.currentTimeMillis()<=0){
                     tw_active_timer.setVisibility(View.GONE);
                 }else {
@@ -83,7 +83,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                     @Override
                     public void onEnd(TimerWidget cv) {
                         tw_active_timer.setVisibility(View.GONE);
-                        Log.d("====EndTimeStr=","=="+longEndTime);
+                        Log.d("====EndTimeStr=","=22="+longEndTime);
 //                        onActionListener.onCancel(item,holder.getLayoutPosition());
                         EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, item.orderCode));
                     }

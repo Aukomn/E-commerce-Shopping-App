@@ -2,6 +2,8 @@ package cn.walmart.app.order.myorder.fragment;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
@@ -44,6 +46,11 @@ import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
+import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
+import com.tencent.mm.opensdk.modelmsg.WXMediaMessage;
+import com.tencent.mm.opensdk.modelmsg.WXWebpageObject;
+import com.tencent.mm.opensdk.openapi.IWXAPI;
+import com.tencent.mm.opensdk.openapi.WXAPIFactory;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
@@ -78,6 +85,7 @@ import cn.walmart.app.order.platform.bean.CancelOrderReason;
 import cn.walmart.app.order.platform.bean.ReturnAgainCartDataBean;
 import cn.walmart.app.order.platform.dialog.CancelOrderReasonDialog;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
+import cn.walmart.app.pay.model.PayGatewayInfo;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.usercenter.fragment.Invoicing.InvoicingNewFragment;
@@ -187,7 +195,6 @@ public class OrderListFragment extends BaseFragment {
         super.onDestroy();
         TipsClass.position = 0;
     }
-
     @Override
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         super.onLazyInitViewExt(savedInstanceState);
@@ -1081,20 +1088,39 @@ public class OrderListFragment extends BaseFragment {
      * @param needPaymentAmount 需要支付的金钱
      */
     private void showPaymentPopup(String orderCode, double needPaymentAmount, boolean isRecharge) {
-        mPaymentPopup = new PaymentPopup(getContext(), (BaseFragment) getParentFragment(),orderCode,needPaymentAmount+"");
-        mPaymentPopup.setOnPaymentListener(() -> {
-            Log.d("===支付==","===");
-            //付款成功，刷新列表
-            //mOrderItemAdapter.notifyDataSetChanged();
-//            page = 1;
-            params.firstPage();
-            params.setOrderStatus(orderTradeType);
-            getOrderList(true);
-        });
-        payOrder = orderCode;
-        mPaymentPopup.setOrderNoWithPaymentAmount(orderCode, needPaymentAmount);
-        mPaymentPopup.showPopupWindow();
+        getPayGatewayNew(orderCode,needPaymentAmount);
+
     }
+    public void getPayGatewayNew(String orderCode,double needPaymentAmount) {
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getPayGatewayWalmart("0", orderCode, "1")
+                .map(new ResultCodeTransformFunction<>())
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    mPaymentPopup = new PaymentPopup(getContext(),result, (BaseFragment) getParentFragment(),orderCode,needPaymentAmount+"");
+                    mPaymentPopup.setOnPaymentListener(() -> {
+                        Log.d("===支付==","===");
+                        params.firstPage();
+                        params.setOrderStatus(orderTradeType);
+                        getOrderList(true);
+                    });
+                    payOrder = orderCode;
+//                    mPaymentPopup.setOrderNoWithPaymentAmount(orderCode, needPaymentAmount);
+                    mPaymentPopup.showPopupWindow();
+                    if(!result.getCode().equals("0")){
+                        showToast(""+result.getMessage());
+                    }
+                   hideLoading();
+                }, throwable -> {
+                    hideLoading();
+                    showToast("系统异常："+throwable.getMessage());
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
 
     /**
      * 拨打电话
@@ -1831,6 +1857,7 @@ public class OrderListFragment extends BaseFragment {
     @SuppressLint("CheckResult")
     public void getmyorderdetailOrderCode(String orderdetailCode) {
         List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList=new ArrayList<>();
+        List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList=new ArrayList<>();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getmyorderdetailOrderCode(orderdetailCode, "fdpimcsro")
@@ -1846,7 +1873,7 @@ public class OrderListFragment extends BaseFragment {
                             List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO>  ordersDTOItems = myorderdetailOrderBean.getData().getOrders().get(0).getItems();
                             for(int index=0;index<ordersDTOItems.size();index++){
                                 if(ordersDTOItems.get(index).getSupportedReturnTypes().isEmpty()){
-
+                                    salefinshList.add(ordersDTOItems.get(index));
                                 }else {
                                     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO> supportedReturnTypes = ordersDTOItems.get(index).getSupportedReturnTypes();
                                     for(int kkk=0;kkk<supportedReturnTypes.size();kkk++){
@@ -1854,7 +1881,7 @@ public class OrderListFragment extends BaseFragment {
                                             itemsDTOList.add(ordersDTOItems.get(index));
                                             if(BigDecimalUtils.compareBig1(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum(),"0")){
                                                 ordersDTOItems.get(index).setApplynum(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum());
-
+                                                salefinshList.add(ordersDTOItems.get(index));
                                             }
                                         }
                                     }
@@ -1869,7 +1896,11 @@ public class OrderListFragment extends BaseFragment {
                             }
                             if(itemsDTOList.size()==1){
                                 if(BigDecimalUtils.compareBig2(itemsDTOList.get(0).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum(),"1")==0){
-                                    ((SupportFragment) getParentFragment()).start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList),storeId));
+                                    if(salefinshList.size()==0){
+                                        ((SupportFragment) getParentFragment()).start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList),storeId));
+                                    }else {
+                                        ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(orderdetailCode));
+                                    }
                                 }else {
                                     ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(orderdetailCode));
                                 }
@@ -1887,4 +1918,6 @@ public class OrderListFragment extends BaseFragment {
 
                 });
     }
+
+
 }
