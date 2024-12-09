@@ -12,6 +12,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -396,6 +397,9 @@ public class CouponListFragment extends BaseFragment {
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.CouponList item) {
+
+            LinearLayout fl_root = helper.getView(R.id.fl_root);
+            fl_root.setAlpha(item.getIsAvailable() == 1 ? 1f : 0.3f);
 
             if (item.getInterestsCoupon() == 1) {
                 //创建SpannableString对象

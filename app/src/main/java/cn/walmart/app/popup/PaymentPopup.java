@@ -300,6 +300,10 @@ public class PaymentPopup extends BasePopupWindow {
                 cb_item_choice.setEnabled(true);
                 cb_item_choice.setClickable(true);
             }
+            if(helper.getLayoutPosition()==0){
+                choiceOuterChannel = item;
+                item.setChoice(true);
+            }
             cb_item_choice.setChecked(item.isChoice());
             helper.loadImage(R.id.iv_logo, getContext(), item.getImg())
                     .setText(R.id.tv_promotion_msg, item.getMsg())
