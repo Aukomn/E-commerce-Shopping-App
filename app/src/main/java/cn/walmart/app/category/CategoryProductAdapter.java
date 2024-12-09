@@ -331,33 +331,14 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                     .setForegroundColor(Color.parseColor("#AFB4B6"));
         }
 
-        final Double secondPrice = getSecondPrice(item.marketPrice, item.salePriceWithTax, item.hermesPrice);
-        if (secondPrice != null) {
-            spanUtils.append(String.valueOf(secondPrice))
+        if (item.strikeThroughPrice != null) {
+            spanUtils.append(String.valueOf(item.strikeThroughPrice))
                     .setFontSize(ConvertUtils.sp2px(12))
                     .setForegroundColor(Color.parseColor("#AFB4B6"))
                     .setStrikethrough();
         }
 
         spanUtils.create();
-    }
-
-    private Double getSecondPrice(Double marketPrice, Double salePriceWithTax, Double hermesPrice) {
-        if (hermesPrice != null && hermesPrice > 0) {
-            if (salePriceWithTax != null && marketPrice != null) {
-                return salePriceWithTax > marketPrice
-                        ? salePriceWithTax : marketPrice;
-            } else if (salePriceWithTax != null) {
-                return salePriceWithTax;
-            } else if (marketPrice != null) {
-                return marketPrice;
-            }
-
-        } else if (salePriceWithTax != null && marketPrice != null && salePriceWithTax < marketPrice) {
-            return marketPrice;
-        }
-
-        return null;
     }
 
     private void setAction(BaseViewHolder holder, CategoryProductEntity item) {
