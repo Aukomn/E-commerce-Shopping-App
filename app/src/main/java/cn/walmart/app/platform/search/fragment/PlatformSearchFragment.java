@@ -85,6 +85,8 @@ public class PlatformSearchFragment extends BaseFragment {
     public static final String SEARCH_HINT = "searchHint";
     public static final String IS_NEW_UI = "isNewUi";
 
+    private static final int REQUEST_CODE = 1028;
+
     @BindView(R.id.et_keyword)
     EditText mKeywordET;
 
@@ -537,6 +539,7 @@ public class PlatformSearchFragment extends BaseFragment {
      *
      * @param keyword 搜索关键词
      */
+
     private void doSearch(String keyword) {
         if (TextUtils.isEmpty(keyword)) {
             return;
@@ -549,7 +552,7 @@ public class PlatformSearchFragment extends BaseFragment {
         appendSearchHistoryToLocal(keyword);
 
         ISupportFragment preFragment = getPreFragment();
-        start(SearchAllFragment.newInstance(keyword));
+        startForResult(SearchAllFragment.newInstance(keyword), REQUEST_CODE);
 //        start(GoodsDetailFragment.newInstance("2411130000008703"));
 
         // 跳转搜索结果页
@@ -769,6 +772,17 @@ public class PlatformSearchFragment extends BaseFragment {
                     Timber.e(throwable, throwable.getMessage());
                     showToast(throwable.getMessage());
                 });
+    }
+
+    @Override
+    public void onFragmentResult(int requestCode, int resultCode, Bundle data) {
+        super.onFragmentResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_CODE && resultCode == RESULT_OK && data != null) {
+            boolean clearKeyword = data.getBoolean(SearchAllFragment.RESULT_CLEAR_KEYWORD);
+            if (clearKeyword) {
+                mKeywordET.setText("");
+            }
+        }
     }
 
     /**

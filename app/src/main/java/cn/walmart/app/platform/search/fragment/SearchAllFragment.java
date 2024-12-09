@@ -252,9 +252,18 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         return max;
     }
 
-    @OnClick({R.id.btn_back, R.id.ll_key, R.id.goto_cart_layout, R.id.et_key, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})
+
+    public static final String RESULT_CLEAR_KEYWORD = "RESULT_CLEAR_KEYWORD";
+
+    @OnClick({R.id.btn_back, R.id.ll_key, R.id.ll_clear, R.id.goto_cart_layout, R.id.et_key, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})
     void onClick(View view) {
         switch (view.getId()) {
+            case R.id.ll_clear:
+                Bundle bundle = new Bundle();
+                bundle.putBoolean(RESULT_CLEAR_KEYWORD, true);
+                setFragmentResult(RESULT_OK, bundle);
+                pop();
+                break;
             case R.id.btn_back:
             case R.id.ll_key:
             case R.id.et_key:
