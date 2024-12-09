@@ -159,7 +159,7 @@
                 android:lines="1"
                 android:paddingTop="@dimen/dp_8"
                 android:paddingBottom="@dimen/dp_8"
-                android:text="待收获"
+                android:text="待收货"
                 android:textColor="#FF323638"
                 android:textSize="@dimen/sp_12" />
 
