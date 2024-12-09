@@ -3133,4 +3133,13 @@ public interface ApiService2 {
     //售后上门取件时间
     @POST("/oms-api/frontapi/myreverseordercenter/edit/arriveStoreTime/update")
     Observable<ResponseBody> arriveStoreTimeupdate(@Body Map<String, Object> options);
+
+
+    //全城配查询物流轨迹
+    @GET("/oms-api/frontapi/myorderlogistics/order/logistics/getLogisticInfo")
+    Observable<ResponseBody> getLogisticInfo(@QueryMap Map<String, Object> options);
+
+    //极速达、半日达物流轨迹详情
+    @GET("/oms-api/frontapi/myorderlogistics/order/logistics/get")
+    Observable<ResponseBody> orderlogistics(@QueryMap Map<String, Object> options);
 }

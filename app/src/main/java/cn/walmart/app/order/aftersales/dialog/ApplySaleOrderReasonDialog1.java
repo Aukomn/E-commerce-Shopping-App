@@ -24,7 +24,7 @@ import cn.walmart.app.order.platform.bean.CancelOrderReason;
 public class ApplySaleOrderReasonDialog1 extends Dialog {
     private final DialogCancelOrderReason1Binding binding = DialogCancelOrderReason1Binding.inflate(LayoutInflater.from(getContext()));
     private CancelOrderReason reason;
-    public ApplySaleOrderReasonDialog1(@NonNull Context context, List<CancelOrderReason> list) {
+    public ApplySaleOrderReasonDialog1(@NonNull Context context, List<CancelOrderReason> list,String returnReason) {
         super(context, R.style.custom_dialog2);
         setContentView(binding.getRoot());
         setCancelable(false);
@@ -41,6 +41,11 @@ public class ApplySaleOrderReasonDialog1 extends Dialog {
         binding.btnClose.setOnClickListener(view -> dismiss());
         CancelOrderReasonAdapter mAdapter = new CancelOrderReasonAdapter();
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
+        for(int indx=0;indx<list.size();indx++){
+            if(list.get(indx).code.equals(returnReason)){
+                list.get(indx).isCheck=true;
+            }
+        }
         mAdapter.setNewData(list);
 
         binding.recyclerView.setAdapter(mAdapter);
@@ -72,7 +77,7 @@ public class ApplySaleOrderReasonDialog1 extends Dialog {
         return this;
     }
 
-    public static ApplySaleOrderReasonDialog1 newInstance(Context context, List<CancelOrderReason> list) {
-        return new ApplySaleOrderReasonDialog1(context, list);
+    public static ApplySaleOrderReasonDialog1 newInstance(Context context, List<CancelOrderReason> list,String returnReason) {
+        return new ApplySaleOrderReasonDialog1(context, list,returnReason);
     }
 }

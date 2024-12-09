@@ -710,6 +710,15 @@ public class OrderdetailreturnBean {
             private Double availableReturnProductAmount;
 
             private String proportion;
+            private String productProportion;
+
+            public String getProductProportion() {
+                return productProportion;
+            }
+
+            public void setProductProportion(String productProportion) {
+                this.productProportion = productProportion;
+            }
 
             public String getProportion() {
                 return proportion;

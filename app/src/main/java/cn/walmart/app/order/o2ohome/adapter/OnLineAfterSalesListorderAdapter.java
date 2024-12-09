@@ -16,23 +16,29 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.gson.Gson;
 
+import java.math.BigDecimal;
+
 import cn.walmart.app.R;
 import cn.walmart.app.base.FindDateStatusUtil;
 import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
+import cn.walmart.app.utils.BigDecimalUtils;
 
 public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrderBean.DataDTO, BaseViewHolder> {
     public OnLineAfterSalesListorderAdapter() {
         super(R.layout.item_onlineaftersaleslistorder);
     }
+
     OnClickItem onClickItem;
-    public void setOnClickItem(  OnClickItem onClickItem){
-        this.onClickItem=onClickItem;
+
+    public void setOnClickItem(OnClickItem onClickItem) {
+        this.onClickItem = onClickItem;
     }
+
     //tv_state tv_id
     @Override
     protected void convert(@NonNull BaseViewHolder baseViewHolder, AfterOrderBean.DataDTO dataDTO) {
         try {
-
+        Log.v("--->AfterOrderBean","AfterOrderBean="+new Gson().toJson(dataDTO));
             TextView tv_applyTime = baseViewHolder.getView(R.id.tv_applyTime);
             ConstraintLayout ctl_address = baseViewHolder.getView(R.id.ctl_address);
             ctl_address.setVisibility(View.GONE);
@@ -41,10 +47,15 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             TextView tv_money = baseViewHolder.getView(R.id.tv_money);
             TextView tv_state = baseViewHolder.getView(R.id.tv_state);
             TextView tv_number = baseViewHolder.getView(R.id.tv_number);
-            ConstraintLayout ctl_apply=baseViewHolder.getView(R.id.ctl_apply);
+            ConstraintLayout ctl_apply = baseViewHolder.getView(R.id.ctl_apply);
             TextView tv_pick_time = baseViewHolder.getView(R.id.tv_pick_time);
             TextView tv_hint = baseViewHolder.getView(R.id.tv_hint);
-            if(dataDTO.getType()==3&&!TextUtils.isEmpty(dataDTO.getArriveStoreStartTime())&&dataDTO.getGoodsReturnType().equals("1")){
+            String result="0";
+            for(int index=0;index<dataDTO.getReturnProduct().size();index++){
+                result= BigDecimalUtils.add1(result,dataDTO.getReturnProduct().get(index).getProductItemNum()+"").setScale( 0, BigDecimal.ROUND_DOWN).toString();
+            }
+            tv_number.setText("共" + result + "件");
+            if (dataDTO.getType() == 3 && !TextUtils.isEmpty(dataDTO.getArriveStoreStartTime()) && dataDTO.getGoodsReturnType().equals("1")) {
                 tv_pick_time.setVisibility(View.VISIBLE);
                 tv_hint.setVisibility(View.VISIBLE);
 //                boolean isnow=  FindDateStatusUtil.isNow(FindDateStatusUtil.getTomorrow(dataDTO.getArriveStoreStartTime()));
@@ -53,16 +64,16 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
 //                }else {
 //                    tv_pick_time.setText("明天"+dataDTO.getArriveStoreStartTime().split(" ")[1]+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]);
 //                }
-                tv_pick_time.setText(dataDTO.getArriveStoreStartTime()+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]);
-            }else {
+                tv_pick_time.setText(dataDTO.getArriveStoreStartTime() + "-" + dataDTO.getArriveStoreEndTime().split(" ")[1]);
+            } else {
                 tv_pick_time.setVisibility(View.GONE);
                 tv_hint.setVisibility(View.GONE);
             }
             TextView tv_goods_name = baseViewHolder.getView(R.id.tv_goods_name);
 
             RecyclerView pic_ry = baseViewHolder.getView(R.id.pic_ry);
-            tv_number.setText("共"+dataDTO.getReturnProduct().size()+"件");
-            tv_money.setText("¥"+dataDTO.getApplyUnionReturnAmount());
+
+            tv_money.setText("¥" + dataDTO.getApplyUnionReturnAmount());
             if (!dataDTO.getReturnProduct().isEmpty() && dataDTO.getReturnProduct().size() > 0) {
                 pic_ry.setLayoutManager(new LinearLayoutManager(baseViewHolder.itemView.getContext(), LinearLayoutManager.HORIZONTAL, false));
                 StoreAfterListSonAdapter storeAfterListSonAdapter = new StoreAfterListSonAdapter();
@@ -70,89 +81,93 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 storeAfterListSonAdapter.setNewData(dataDTO.getReturnProduct());
                 pic_ry.setVisibility(View.VISIBLE);
 
-                if(dataDTO.getReturnProduct().size() > 1){
+                if (dataDTO.getReturnProduct().size() > 1) {
                     tv_goods_name.setVisibility(View.GONE);
-                }else {
+                } else {
                     tv_goods_name.setVisibility(View.VISIBLE);
                     tv_goods_name.setText(dataDTO.getReturnProduct().get(0).getProductCname());
                 }
                 storeAfterListSonAdapter.setOnItemClickListener(new OnItemClickListener() {
                     @Override
                     public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                        onClickItem.onClick(baseViewHolder.getLayoutPosition(),i);
+                        onClickItem.onClick(baseViewHolder.getLayoutPosition(), i);
                     }
                 });
             } else {
                 pic_ry.setVisibility(View.GONE);
             }
-            if(!TextUtils.isEmpty(dataDTO.getApplyTime())){
-                tv_applyTime.setText("申请时间:"+dataDTO.getApplyTime());
+            if (!TextUtils.isEmpty(dataDTO.getApplyTime())) {
+                tv_applyTime.setText("申请时间:" + dataDTO.getApplyTime());
                 tv_applyTime.setVisibility(View.VISIBLE);
-            }else {
+            } else {
                 tv_applyTime.setVisibility(View.INVISIBLE);
             }
-            if(!TextUtils.isEmpty(dataDTO.getTypeStr())){
+            if (!TextUtils.isEmpty(dataDTO.getTypeStr())) {
                 TextView tv_type = baseViewHolder.getView(R.id.tv_type);
                 tv_type.setText(dataDTO.getTypeStr());
             }
-            if(!TextUtils.isEmpty(dataDTO.getReturnStatusStr())){
+            if (!TextUtils.isEmpty(dataDTO.getReturnStatusStr())) {
                 tv_state.setText(dataDTO.getReturnStatusStr());
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    if(dataDTO.getReturnStatusStr().equals("未成功取货")){
+                    if (dataDTO.getReturnStatusStr().equals("未成功取货")) {
                         tv_state.setTextColor(baseViewHolder.itemView.getContext().getColor(R.color.color_ed220b));
-                    } else if(dataDTO.getReturnStatusStr().equals("未通过审核")){
+                    } else if (dataDTO.getReturnStatusStr().equals("未通过审核")) {
                         tv_state.setTextColor(baseViewHolder.itemView.getContext().getColor(R.color.color_ed220b));
                     } else {
                         tv_state.setTextColor(baseViewHolder.itemView.getContext().getColor(R.color.color_111314));
                     }
                 }
             }
-            Log.v("--->getReturnStatus","getReturnStatus="+dataDTO.getReturnStatus()+",getReturnStatusStr="+dataDTO.getReturnStatusStr());
-            if(dataDTO.getReturnStatus()==4000){
+            Log.v("--->getReturnStatus", "getReturnStatus=" + dataDTO.getReturnStatus() + ",getReturnStatusStr=" + dataDTO.getReturnStatusStr());
+            if (dataDTO.getReturnStatus() == 4000) {
                 tv_apply.setVisibility(View.GONE);
                 ctl_apply.setVisibility(View.GONE);
-            }else  if(dataDTO.getReturnStatus()==4020){
-                tv_apply.setText("重新申请");
-                tv_apply.setVisibility(View.VISIBLE);
-                ctl_apply.setVisibility(View.VISIBLE);
-                tv_pick_time.setVisibility(View.GONE);
-                tv_hint.setVisibility(View.GONE);
-            }else  if(dataDTO.getReturnStatus()==4030){
-                 if(dataDTO.getType()==3&&dataDTO.getGoodsReturnType().equals("1")&&!TextUtils.isEmpty(dataDTO.getArriveStoreStartTime())){
-                     tv_hint.setVisibility(View.GONE);
-                     tv_pick_time.setVisibility(View.VISIBLE);
-                     tv_pick_time.setText("请尽快前往门店退货");
-                     ctl_address.setVisibility(View.VISIBLE);
-                     tv_store_address.setText(dataDTO.getAddress());
-                     tv_apply.setText("去订单");
-                     if(TextUtils.isEmpty(dataDTO.getAddress())){
-                         Intent intent=new Intent("storeaddress");
-                         intent.putExtra("storeaddress",dataDTO.getStoreId()+"");
-                         intent.putExtra("position",baseViewHolder.getLayoutPosition());
-                         baseViewHolder.itemView.getContext().sendBroadcast(intent);
-                     }
+            }else if (dataDTO.getReturnStatus() == 4010) {
+                 tv_apply.setVisibility(View.GONE);
+                } else if (dataDTO.getReturnStatus() == 4020) {
+                    tv_apply.setText(R.string.immediate_order);
+                    tv_apply.setVisibility(View.VISIBLE);
+                    ctl_apply.setVisibility(View.VISIBLE);
+                    tv_pick_time.setVisibility(View.GONE);
+                    tv_hint.setVisibility(View.GONE);
+                } else if (dataDTO.getReturnStatus() == 4030) {
+                     tv_apply.setVisibility(View.GONE);
+                    if (dataDTO.getType() == 3 && dataDTO.getGoodsReturnType().equals("1") && !TextUtils.isEmpty(dataDTO.getArriveStoreStartTime())) {
+                        tv_hint.setVisibility(View.GONE);
+                        tv_pick_time.setVisibility(View.VISIBLE);
+                        tv_pick_time.setText("请尽快前往门店退货");
+                        ctl_address.setVisibility(View.VISIBLE);
+                        tv_store_address.setText(dataDTO.getAddress());
+                        tv_apply.setText("去订单");
+                        if (TextUtils.isEmpty(dataDTO.getAddress())) {
+                            Intent intent = new Intent("storeaddress");
+                            intent.putExtra("storeaddress", dataDTO.getStoreId() + "");
+                            intent.putExtra("position", baseViewHolder.getLayoutPosition());
+                            baseViewHolder.itemView.getContext().sendBroadcast(intent);
+                        }
 
-                 }
-            }else if (dataDTO.getReturnStatus()==4041){
-                tv_apply.setText("重新申请");
-                tv_apply.setVisibility(View.VISIBLE);
-                ctl_apply.setVisibility(View.VISIBLE);
-            }else if (dataDTO.getReturnStatus()==9000){
-                tv_apply.setText("重新申请");
-                tv_apply.setVisibility(View.VISIBLE);
-                ctl_apply.setVisibility(View.VISIBLE);
-            } else {
-                tv_apply.setVisibility(View.GONE);
-                ctl_apply.setVisibility(View.GONE);
+                    }
+                } else if (dataDTO.getReturnStatus() == 4041) {
+                    tv_apply.setText(R.string.immediate_order);
+                    tv_apply.setVisibility(View.VISIBLE);
+                    ctl_apply.setVisibility(View.VISIBLE);
+                } else if (dataDTO.getReturnStatus() == 9000) {
+                    tv_apply.setText(R.string.immediate_order);
+                    tv_apply.setVisibility(View.VISIBLE);
+                    ctl_apply.setVisibility(View.VISIBLE);
+
+                } else {
+                    tv_apply.setVisibility(View.GONE);
+                    ctl_apply.setVisibility(View.GONE);
+                }
+                baseViewHolder.addOnClickListener(R.id.tv_apply);
+                baseViewHolder.addOnClickListener(R.id.pic_ly);
+                baseViewHolder.addOnClickListener(R.id.tv_apply);
+            } catch(Exception e){
+                e.printStackTrace();
             }
-            baseViewHolder.addOnClickListener(R.id.tv_apply);
-            baseViewHolder.addOnClickListener(R.id.pic_ly);
-            baseViewHolder.addOnClickListener(R.id.tv_apply);
-        } catch (Exception e) {
-            e.printStackTrace();
+        }
+        public interface OnClickItem {
+            public void onClick(int fatpostion, int sonpositon);
         }
     }
-    public interface  OnClickItem{
-        public void onClick(int fatpostion,int sonpositon);
-    }
-}

@@ -51,6 +51,8 @@ public class CategoryPopup {
             popupWindow.dismiss();
 
         });
+
+        binding.emptyArea.setOnClickListener(v -> popupWindow.dismiss());
     }
 
     public static void showAllThreeCategory(Context context, View view, List<SecondaryCategoryEntity> data, ThreeCategoryCallback callback) {
@@ -78,6 +80,7 @@ public class CategoryPopup {
             callback.callback(adapter.getItem(i), i);
             popupWindow.dismiss();
         });
+        binding.emptyArea.setOnClickListener(v -> popupWindow.dismiss());
     }
 
     public static void showPriceSort(Context context, View view, PriceSortCallback callback) {
