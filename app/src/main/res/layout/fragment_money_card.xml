@@ -59,7 +59,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            tools:ignore="WebViewLayout">
+            tools:ignore="WebViewLayout"
+            android:descendantFocusability="blocksDescendants">
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/clTop"
                 android:layout_width="match_parent"
@@ -381,6 +382,7 @@
                 android:id="@+id/webDesc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:clickable="false"
                 android:nestedScrollingEnabled="false"
                 android:background="@color/white"/>
             <!--<View

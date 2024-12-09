@@ -78,9 +78,11 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryProductEntity;
+import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
+import cn.walmart.app.detail.entity.CouponTag;
 import cn.walmart.app.dialog.CornerRound;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.PictureEntityEvent;
@@ -765,6 +767,21 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     obj.salePriceWithTax = entity.getSalePriceWithTax();
                     obj.marketPrice = (double)entity.getMarketPrice();
                     obj.unit = entity.getUnit();
+
+
+                    List<PriceNewBean.Data.CouponTag> couponTagList = entity.getCouponTagList();
+                    if(null != couponTagList){
+                        PriceNewBean.Data.CouponTag couponTagTemp = couponTagList.get(i);
+                        if(null != couponTagTemp){
+                            CategoryProductsPriceEntity.CouponTag couponTag = new CategoryProductsPriceEntity.CouponTag();
+                            couponTag.tagDesc = (couponTagTemp.getTagDesc());
+                            couponTag.type = couponTagTemp.getType();
+                            couponTag.isInterestCard = couponTagTemp.getIsInterestCard();
+                            List<CategoryProductsPriceEntity.CouponTag> couponTagArrayList = new ArrayList<>();
+                            couponTagArrayList.add(i,couponTag);
+                            obj.couponTagList = couponTagArrayList;
+                        }
+                    }
                     targetList.set(targetNum,obj);
                     Log.d(TAG,"stockNum:"+obj.stockNum+":price:"+obj.salePriceWithTax);
                 }
@@ -823,7 +840,28 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                             helper.getView(R.id.tv_failure_state).setVisibility(View.VISIBLE);
                             helper.getView(R.id.tv_failure_state_bg).setVisibility(View.VISIBLE);
                         }
-
+                    if(item.couponTagList != null && !item.couponTagList.isEmpty()){
+                        CategoryProductsPriceEntity.CouponTag couponTagTemp = item.couponTagList.get(0);
+                        if(couponTagTemp.type == 3500 || couponTagTemp.type == 4600){//  4600和3500是优惠券
+                            if(couponTagTemp.isInterestCard == 1){  //  省钱卡优惠券
+                                helper.setGone(R.id.ll_coupon_save,true);
+                                helper.setGone(R.id.ll_coupon_common,false);
+                                helper.setText(R.id.tv_coupon_save_discout_info,couponTagTemp.tagDesc);
+                            }else {  //  普通优惠券
+                                helper.setGone(R.id.ll_coupon_common,true);
+                                helper.setGone(R.id.ll_coupon_save,false);
+                                helper.setText(R.id.tv_coupon_common_discout_info,couponTagTemp.tagDesc);
+                            }
+                        } else {  // 其余促销券
+                            helper.setGone(R.id.ll_coupon_common,true);
+                            helper.setGone(R.id.ll_coupon_save,false);
+                            helper.setGone(R.id.tv_coupon_common_pre_tag,false);
+                            helper.setText(R.id.tv_coupon_common_discout_info,couponTagTemp.tagDesc);
+                        }
+                    }else {
+                        helper.setGone(R.id.ll_coupon_save,false);
+                        helper.setGone(R.id.ll_coupon_common,false);
+                    }
                     double realPrice =item.salePriceWithTax == null ? 0 : item.salePriceWithTax;
                     helper.setText(R.id.tv_recommend_goods_price, "¥" + PriceUtils.zHuan2(realPrice))
                                 .setGone(R.id.tv_goods_sub_title, !StringUtil.isEmpty(item.subtitle))
@@ -832,8 +870,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                 .setText(R.id.tv_goods_unit, "/"+item.unit) //  销售单位
 
                             .setOnClickListener(R.id.rl_top_view, v -> {
-                                WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper((BaseFragment) getParentFragment());
-                                widgetsGoodsCommonsHelper.clickItem(categoryProductEntityToListObj(item));
+                                WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                                widgetsGoodsCommonsHelper.clickItemAction(categoryProductEntityToListObj(item));
                             }).setOnClickListener(R.id.add, v -> {
                                 if (!AccountHelper.getInstance().isLogin()) {
                                     // 登录/注册
@@ -845,6 +883,24 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 
                             });
 
+                    if(item.couponTagList != null && !item.couponTagList.isEmpty()) {
+                        CategoryProductsPriceEntity.CouponTag couponTAGItem = item.couponTagList.get(0);
+                        if (couponTAGItem.type == 3500 || couponTAGItem.type == 4600) {//  4600和3500是优惠券
+                            if (couponTAGItem.isInterestCard == 1) {  //  省钱卡优惠券
+                                helper.setGone(R.id.ll_coupon_save, true);
+                                helper.setGone(R.id.ll_coupon_common, false);
+                                helper.setText(R.id.tv_coupon_save_discout_info, couponTAGItem.tagDesc);
+                            } else {  //  普通优惠券
+                                helper.setGone(R.id.ll_coupon_common, true);
+                                helper.setGone(R.id.ll_coupon_save, false);
+                                helper.setText(R.id.tv_coupon_common_discout_info, couponTAGItem.tagDesc);
+                            }
+                        } else {  // 其余促销券
+                            helper.setGone(R.id.ll_coupon_save, false);
+                            helper.setGone(R.id.ll_coupon_common, false);
+                        }
+                    }
+
                     try {
                         //促销id
                         ImageView ivSendType = helper.getView(R.id.iv_send_type);
@@ -855,6 +911,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                 setDeliveryLabel(tv_send_type,item.deliveryTags);
                             }
                         }
+
+
+
                         LogUtils.d(TAG,"salePriceWithTax memberPrice hermesPrice:"+item.salePriceWithTax);
                         if(0 != item.marketPrice){
                             TextView tvPrice2 = helper.getView(R.id.tv_price22);
