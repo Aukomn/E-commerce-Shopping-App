@@ -49,16 +49,16 @@ public class YJGEmptyView extends RelativeLayout {
 
     public static final EmptyType TYPE_GROUP_SALE_ORDER = new EmptyType(R.mipmap.img_empty_no_group_sale, "您还没有分销订单");
 
-    public static final EmptyType TYPE_COMMENT_NO_EVALUATE = new EmptyType(R.mipmap.icon_empty_no_comment, "暂无待评价的商品");
+    public static final EmptyType TYPE_COMMENT_NO_EVALUATE = new EmptyType(R.mipmap.img_empty_not_found, "暂无待评价的商品");
 
-    public static final EmptyType TYPE_COMMENT_EVALUATED = new EmptyType(R.mipmap.icon_empty_no_comment, "暂无已评价商品");
+    public static final EmptyType TYPE_COMMENT_EVALUATED = new EmptyType(R.mipmap.img_empty_not_found, "暂无已评价商品");
 
     public static final EmptyType TYPE_USED_COUPONS = new EmptyType(R.mipmap.icon_no_coupon, "暂无已使用的券");
 
     public static final EmptyType TYPE_EXPARI_COUPONS = new EmptyType(R.mipmap.icon_no_coupon, "暂无已过期的券");
 
-    public static final EmptyType TYPE_NO_NOTIFY = new EmptyType(R.mipmap.icon_empty_no_comment, "暂时没有新的通知");
-    public static final EmptyType TYPE_NO_MESSAGE = new EmptyType(R.mipmap.icon_empty_no_comment, "暂时没有新的消息");
+    public static final EmptyType TYPE_NO_NOTIFY = new EmptyType(R.mipmap.img_empty_not_found, "暂时没有新的通知");
+    public static final EmptyType TYPE_NO_MESSAGE = new EmptyType(R.mipmap.img_empty_not_found, "暂时没有新的消息");
     public static final EmptyType TYPE_NO_SHOP = new EmptyType(R.mipmap.img_empty_no_shop, "当前定位暂无服务门店");
 
     public static final EmptyType TYPE_COLLECTION_GOODS = new EmptyType(R.mipmap.img_empty_no_collection, "对不起，没有找到相应的商品");

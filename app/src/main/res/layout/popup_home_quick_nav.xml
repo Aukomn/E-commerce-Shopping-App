@@ -55,7 +55,7 @@
         <ImageView
             android:layout_width="@dimen/dp_18"
             android:layout_height="@dimen/dp_18"
-            android:src="@mipmap/home_white2"
+            android:src="@mipmap/me_white"
             app:tint="@color/color_white" />
 
         <TextView
@@ -63,7 +63,7 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:paddingLeft="@dimen/dp_8"
-            android:text="我的易佳"
+            android:text="我的"
             android:textColor="@color/color_white"
             android:textSize="@dimen/sp_13" />
 

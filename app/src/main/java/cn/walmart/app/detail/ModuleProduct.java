@@ -176,7 +176,6 @@ public class ModuleProduct {
                 binding.groupGoodsCoupon.setVisibility(View.VISIBLE);
                 for (RespCouponTag respCouponTag : it) {
                     if (respCouponTag.getCouponTagList() != null && !respCouponTag.getCouponTagList().isEmpty()) {
-                        binding.tvGoodsLook.setText("去领取");
                         for (int i = 0; i < respCouponTag.getCouponTagList().size(); i++) {
                             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                             params.setFlexShrink(0);
@@ -192,11 +191,6 @@ public class ModuleProduct {
                         }
                     }
                     if (respCouponTag.getOptionTagList() != null && !respCouponTag.getOptionTagList().isEmpty()) {
-                        if (binding.flCouponLayout.getChildCount() > 0) {
-                            binding.tvGoodsLook.setText("去领取 / 去看看");
-                        } else {
-                            binding.tvGoodsLook.setText("去看看");
-                        }
                         for (int i = 0; i < respCouponTag.getOptionTagList().size(); i++) {
                             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                             params.setFlexShrink(0);

@@ -54,7 +54,7 @@
                 android:layout_width="45dp"
                 android:layout_height="45dp"
                 android:scaleType="fitXY"
-                android:src="@mipmap/ic_avatar_normal" />
+                android:src="@mipmap/app_icon" />
 
         </androidx.cardview.widget.CardView>
 
