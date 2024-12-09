@@ -406,6 +406,7 @@ public class CategoryFragment extends BaseFragment {
                         .showLastDivider()
                         .build()
         );
+        binding.rvProduct.setItemAnimator(null);
         productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
 //        binding.rvProduct.setAdapter(productAdapter);
         productAdapter.bindToRecyclerView(binding.rvProduct);
