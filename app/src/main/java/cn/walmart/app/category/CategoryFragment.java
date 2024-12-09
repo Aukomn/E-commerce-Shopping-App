@@ -321,7 +321,7 @@ public class CategoryFragment extends BaseFragment {
 
     private void setSecondary() {
         //binding.rvSecondaryCategory.setLayoutManager(new LinearLayoutManager(requireContext()));
-        rvSecondLayoutManager =new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL,false);
+        rvSecondLayoutManager =new CenterLinearLayoutManager(requireContext());
         binding.rvSecondaryCategory.setLayoutManager(rvSecondLayoutManager);
         binding.rvSecondaryCategory.setItemAnimator(null);
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
@@ -386,12 +386,12 @@ public class CategoryFragment extends BaseFragment {
 //        flexboxLayoutManager.setAlignItems(AlignItems.STRETCH);
 //        flexboxLayoutManager.setJustifyContent(JustifyContent.FLEX_START);
 //        binding.rvThreeCategory.setLayoutManager(new LinearLayoutManager(requireContext()));
-        CenterLinearLayoutManager mCenterLayoutManager =new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL,false);
-        binding.rvThreeCategory.setLayoutManager(mCenterLayoutManager);
+        rvThirdLayoutManager =new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL,false);
+        binding.rvThreeCategory.setLayoutManager(rvThirdLayoutManager);
         binding.rvThreeCategory.setItemAnimator(null);
         binding.rvThreeCategory.setAdapter(threeCategoryAdapter);
         threeCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
-            mCenterLayoutManager.smoothScrollToPosition(binding.rvThreeCategory, new RecyclerView.State(), position);
+            rvThirdLayoutManager.smoothScrollToPosition(binding.rvThreeCategory, new RecyclerView.State(), position);
             mViewModel.isNewProduct = 1;
             //  刷新商品数据
             for (int i = 0; i < threeCategoryAdapter.getData().size(); i++) {
