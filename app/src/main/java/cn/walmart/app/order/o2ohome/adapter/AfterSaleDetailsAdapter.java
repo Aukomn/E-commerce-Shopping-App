@@ -44,10 +44,9 @@ public class AfterSaleDetailsAdapter extends BaseQuickAdapter<OrderdetailreturnB
                  if(BigDecimalUtils.compareBig2(itemsDTO.getProportion(),"1")==0){
                      tv_proportion.setVisibility(View.INVISIBLE);
                  }else {
-                     tv_proportion.setText("退款比例:"+BigDecimalUtils.multiply1(itemsDTO.getProportion(),"100")+"%");
+                     tv_proportion.setText("退款比例:"+BigDecimalUtils.multiply1(itemsDTO.getProductProportion(),"100")+"%");
                      tv_proportion.setVisibility(View.VISIBLE);
                  }
-
              }
          }catch (Exception e){
              e.printStackTrace();

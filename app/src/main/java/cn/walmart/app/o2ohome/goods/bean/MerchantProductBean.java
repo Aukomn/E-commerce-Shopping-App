@@ -89,6 +89,7 @@ public class MerchantProductBean {
         public Double price;
         public Double marketPrice;
         public Double hermesPrice;
+        public Double strikeThroughPrice;
         public String hermesPriceTag;
         public Integer hermesType;
         public Double minPrice;

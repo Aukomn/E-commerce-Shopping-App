@@ -39,6 +39,7 @@ import cn.walmart.app.coupon.bean.CouponUseRecordBean;
 import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.coupon.bean.MyCouponDetailBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
+import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.search.fragment.classify.CouponGoodsFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.StringUtil;
@@ -232,23 +233,23 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         }
 
         tv_shiyongxuzhi_content.setText(item.getDescZh());
-        if (item.getIsInterestCard() == "1") {
+        if (item.getIsInterestCard().equals("1")) {
             if (TextUtils.isEmpty(item.getInterestCardTag())) {
                 //创建SpannableString对象
-                SpannableString string = new SpannableString(item.getTitle());
+                SpannableString string = new SpannableString("  " + item.getTitle());
                 //创建ImageSpan对象
                 ImageSpan imageSpan2 = new ImageSpan(getActivity(), couponType.equals("-1") ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
                 //给SpannableString对象设置ImageSpan
-                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_INCLUSIVE_INCLUSIVE);
+                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                 tv_coupons_title.setText(string);
                 tv_coupons_title2.setText(string);
             } else {
                 //创建SpannableString对象
-                SpannableString string = new SpannableString(item.getTitle());
+                SpannableString string = new SpannableString("  " + item.getTitle());
                 //创建ImageSpan对象
                 ImageSpan imageSpan2 = new ImageSpan(getActivity(), couponType.equals("-1") ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
                 //给SpannableString对象设置ImageSpan
-                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_INCLUSIVE_INCLUSIVE);
+                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                 tv_coupons_title.setText(string);
                 tv_coupons_title2.setText(string);
             }
@@ -344,20 +345,23 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                 tv_shiyong.setText("去使用");
                 tv_shiyong2.setText("去使用");
 
-                if (TextUtils.isEmpty(item.getUnusableReasons())) {
-                    lila1.setVisibility(View.VISIBLE);
-                    lila2.setVisibility(View.GONE);
 
-                    tv_shiyong.setOnClickListener(this);
-                    tv_shiyong2.setOnClickListener(this);
-
-                    tv_shiyong.setBackgroundResource(R.drawable.shape_border_red_co_34);
+                if (item.getUnusableReasons() != null && item.getUnusableReasons().size() > 0) {
+                    String unusableReasons = "";
+                    for (String str : item.getUnusableReasons()) {
+                        unusableReasons += str + ",";
+                    }
+                    if (!TextUtils.isEmpty(unusableReasons)) {
+                        unusableReasons = unusableReasons.substring(0, unusableReasons.length() - 1);
+                    }
+                    lila2.setVisibility(View.VISIBLE);
+                    lila1.setVisibility(View.GONE);
+                    tv_tishi2.setText(unusableReasons);
 
                 } else {
-                    lila1.setVisibility(View.GONE);
-                    lila2.setVisibility(View.VISIBLE);
-                    tv_shiyong2.setText(item.getUnusableReasons());
-                    tv_shiyong2.setBackgroundResource(R.drawable.shape_border_c9cdcf2_co_34);
+                    lila1.setVisibility(View.VISIBLE);
+                    lila2.setVisibility(View.GONE);
+                    tv_shiyong2.setText("");
                 }
             }
 
@@ -369,7 +373,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                 tv_coupons_type2.setBackgroundResource(R.drawable.bg_coupon_type_one);
             }
             //省钱卡显示
-            if (item.getIsInterestCard() == "1") {
+            if (item.getIsInterestCard().equals("1")) {
                 RoundedCorners roundedCorners = new RoundedCorners(6);
                 RoundedCorners roundedCorners2 = new RoundedCorners(6);
                 RequestOptions options = RequestOptions.bitmapTransform(roundedCorners);

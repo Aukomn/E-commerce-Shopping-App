@@ -4,6 +4,7 @@ import static cn.walmart.app.utils.BitmapUtils.zoomImg;
 import static cn.walmart.app.utils.StringUtil.floatToString;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
@@ -85,7 +86,9 @@ import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.detail.entity.CouponTag;
 import cn.walmart.app.dialog.CornerRound;
 import cn.walmart.app.event.CartNumberEvent;
+import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.PictureEntityEvent;
+import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
@@ -1267,6 +1270,23 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         return listObj;
     }
 
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onLoginSuccess(LoginSuccessEvent event) {
+        if(null != event){
+            if ("refreshAction".equals(event.getToken())){
+                    try {
+                        UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
+                        String mobile = userInfoBean.getMobile();
+                        String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+                        mLoginWithRegisterTV.setText(phoneNumber);
+                        mLoginWithRegisterTV.setClickable(false);
+                    } catch (NullPointerException e) {
+                        e.printStackTrace();
+                        mFragment.showToast(e.toString());
+                    }
+            }
+        }
+    }
 
     /**
      *
@@ -1400,6 +1420,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             int isSave = cardBean.getIsSave();//是否省钱 1.已省  0：未省
             switch (cardStatus){
                 case 0:
+                case 4:
                     //已登录
                     mTvMoneyCard.setText("立即开通");
                     mTvMoneyCard.setTextColor(getResources().getColor(R.color.color_683300));
@@ -1424,7 +1445,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     break;
                 case 2:
                 case 3:
-                case 4:
                     mTvMoneyCard.setTextColor(getResources().getColor(R.color.color_683300));
                     mTvMoneyCard.setText("立即续费");
                     mTvMoneyCard.setBackground(getResources().getDrawable(R.mipmap.icon_goto_open_card));

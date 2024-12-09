@@ -131,12 +131,14 @@ public class ApplySaleListsFragment extends BaseFragment {
                     }
                     applySaleListAdapter.notifyItemChanged(position);
                     List<String> selectList = new ArrayList<>();
+                    String totalresult="0";
                     for (int index = 0; index < itemsDTOList.size(); index++) {
                         if (itemsDTOList.get(index).getChecked().equals("1")) {
+                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
                             selectList.add(itemsDTOList.get(index).getChecked());
                         }
                     }
-                    go_pay.setText("确定(" + selectList.size() + ")");
+                    go_pay.setText("确定(" +totalresult.toString() + ")");
                     if (itemsDTOList.size() == selectList.size()) {
                         cb_item_choice.setChecked(true);
                     } else {
@@ -148,6 +150,15 @@ public class ApplySaleListsFragment extends BaseFragment {
                         itemsDTOList.get(position).setApplynum(BigDecimalUtils.sub(itemsDTOList.get(position).getApplynum(), "1").toString());
                     }
                     applySaleListAdapter.notifyItemChanged(position);
+                    String totalresult="0";
+                    for (int index = 0; index < itemsDTOList.size(); index++) {
+                        if (itemsDTOList.get(index).getChecked().equals("1")) {
+                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                        }
+                    }
+                    go_pay.setText("确定(" + totalresult + ")");
+
+
                 }
 
                 if (view.getId() == R.id.iv_add) {
@@ -155,6 +166,13 @@ public class ApplySaleListsFragment extends BaseFragment {
                         itemsDTOList.get(position).setApplynum(BigDecimalUtils.add(itemsDTOList.get(position).getApplynum(), "1").toString());
                     }
                     applySaleListAdapter.notifyItemChanged(position);
+                    String totalresult="0";
+                    for (int index = 0; index < itemsDTOList.size(); index++) {
+                        if (itemsDTOList.get(index).getChecked().equals("1")) {
+                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                        }
+                    }
+                    go_pay.setText("确定(" + totalresult + ")");
                 }
             }
         });
@@ -177,13 +195,14 @@ public class ApplySaleListsFragment extends BaseFragment {
                 }
                 applySaleListAdapter.notifyDataSetChanged();
                 List<String> selectList = new ArrayList<>();
+                String totalresult="0";
                 for (int index = 0; index < itemsDTOList.size(); index++) {
                     if (itemsDTOList.get(index).getChecked().equals("1")) {
+                        totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
                         selectList.add(itemsDTOList.get(index).getChecked());
                     }
                 }
-
-                go_pay.setText("确定(" + selectList.size() + ")");
+                go_pay.setText("确定(" + totalresult + ")");
             }
         });
 
@@ -206,13 +225,15 @@ public class ApplySaleListsFragment extends BaseFragment {
                 }
                 applySaleListAdapter.notifyDataSetChanged();
                 List<String> selectList = new ArrayList<>();
+                String totalresult="0";
                 for (int index = 0; index < itemsDTOList.size(); index++) {
                     if (itemsDTOList.get(index).getChecked().equals("1")) {
+                        totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
                         selectList.add(itemsDTOList.get(index).getChecked());
                     }
                 }
 
-                go_pay.setText("确定(" + selectList.size() + ")");
+                go_pay.setText("确定(" + totalresult + ")");
             }
         });
 
@@ -255,7 +276,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                     try {
                         String results = result.string();
                         Log.v("--->getNewApiService", results);
-                        FileWriteUtils.writeTxtToFile(results);
+                       // FileWriteUtils.writeTxtToFile(results);
                         MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
                         if (myorderdetailOrderBean.getCode().equals("0")) {
                             storeId = myorderdetailOrderBean.getData().getStoreId();

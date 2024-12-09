@@ -202,6 +202,7 @@ public class LoginActivity extends HyperBaseActivity {
                                 UserInfoBean userInfoBean = getUserInfoBean(phone);
                                 AccountHelper.getInstance().setUserInfo(userInfoBean);
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
+                                EventBus.getDefault().post(new LoginSuccessEvent(new String("refreshAction"), null));
                             } else {
                                 assert result != null;
                                 if (result.getCode().equals("010019")) {
@@ -275,6 +276,7 @@ public class LoginActivity extends HyperBaseActivity {
     public void onLoginSuccess(LoginSuccessEvent event) {
         AccountHelper.getInstance().login(null, event.getToken());
         EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGIN));
+
         setResult(Activity.RESULT_OK);
         finish();
     }

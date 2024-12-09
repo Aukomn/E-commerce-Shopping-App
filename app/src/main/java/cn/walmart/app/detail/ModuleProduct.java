@@ -124,11 +124,10 @@ public class ModuleProduct {
 
             AmountUtil.formatAmount(binding.tvGoodsPrice, it.hermesPrice != null && it.hermesPrice > 0 ? it.hermesPrice : it.price);
 
-            Double secondPrice = getSecondPrice(it.price, it.marketPrice, it.hermesPrice);
             binding.tvGoodsLinePrice.setVisibility(View.GONE);
-            if (secondPrice != null) {
+            if (it.strikeThroughPrice != null && it.strikeThroughPrice > 0) {
                 binding.tvGoodsLinePrice.setVisibility(View.VISIBLE);
-                binding.tvGoodsLinePrice.setText(String.format(Locale.getDefault(), "¥%.2f", secondPrice));
+                binding.tvGoodsLinePrice.setText(String.format(Locale.getDefault(), "¥%.2f", it.strikeThroughPrice));
                 binding.tvGoodsLinePrice.setPaintFlags(binding.tvGoodsLinePrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
             }
 
@@ -301,19 +300,6 @@ public class ModuleProduct {
                 binding.tvGoodsTimeTips.setVisibility(View.GONE);
             }
         });
-    }
-
-    private Double getSecondPrice(Double price, Double marketPrice, Double hermesPrice) {
-        if (hermesPrice != null && hermesPrice > 0) {
-            if (price != null && marketPrice != null) {
-                return price > marketPrice ? price : marketPrice;
-            } else if (price != null) {
-                return price;
-            } else return marketPrice;
-        } else if (price < marketPrice) {
-            return marketPrice;
-        }
-        return null;
     }
 
     private void startToImageActivity(ArrayList<GoodsBannerBean> list) {
