@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.view.View;
@@ -39,6 +40,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -50,6 +52,7 @@ import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
+import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
@@ -61,6 +64,7 @@ import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.CenteredImageSpan;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -136,6 +140,12 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 }
             }
         }
+        helper.getView(R.id.tvMore).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                LinkDataUtil.setLinkClick(mFragment,item.getModuleListBean().getTemplateVariable().getLink());
+            }
+        });
         getGoods(helper,item.getModuleListBean().getId());
     }
 
@@ -216,10 +226,23 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     unit = "/"+ item.getContentType();
                 }
             }
-            holder .setText(R.id.tv_new_customer_go_shopping_real_price, getPrice("" + PriceUtils.zHuan2(realPrice)))
-                    .setGone(R.id.tv_home_new_customer_address, !StringUtil.isEmpty(mpName))
-                    .setText(R.id.tv_home_new_customer_address, "           "+mpName)
-                    .setOnClickListener(R.id.ll_new_customer_item, v -> {
+            if ("1400".equals(item.getHermesType())){//是否有新人价标签
+                holder.setVisible(R.id.iv_new_customer_notice_flag, true);
+                holder.setGone(R.id.tv_home_new_customer_address, !StringUtil.isEmpty(mpName));
+                //holder.setText(R.id.tv_home_new_customer_address, "           "+mpName);
+                SpannableStringBuilder spannableString1 = new SpannableStringBuilder("");
+                spannableString1.append(" ");  // 添加一个空格占位，便于图片显示位置调整
+                CenteredImageSpan centeredImageSpan = new CenteredImageSpan(mContext.getResources().getDrawable(R.mipmap.icon_home_new_customer_notice));
+                spannableString1.setSpan(centeredImageSpan, spannableString1.length() - 1, spannableString1.length(), 0);
+                spannableString1.append(item.getMpName());
+                holder.setText(R.id.tv_home_new_customer_address, spannableString1);
+            }else {
+                holder.setGone(R.id.iv_new_customer_notice_flag, false);
+                holder.setText(R.id.tv_home_new_customer_address, mpName);
+            }
+            holder.setText(R.id.tv_new_customer_go_shopping_real_price, getPrice("" + PriceUtils.zHuan2(realPrice)));
+
+            holder.setOnClickListener(R.id.ll_new_customer_item, v -> {
                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                 widgetsGoodsCommonsHelper.clickItem(categoryProductEntityToListObj(item));
             }).setOnClickListener(R.id.iv_new_customer_add_shopping_to_cart, v -> {
@@ -298,11 +321,13 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 .subscribe(result -> {
                     mFragment.hideLoading();
                     if(result == null || result.getListObj() == null){
+                        helper.getView(R.id.ly_shop_floor).setVisibility(View.GONE);
                         if(customerNewTryBuyViewAdapter != null){
                             customerNewTryBuyViewAdapter.setNewData(null);
                         }
                         return;
                     }
+                    helper.getView(R.id.ly_shop_floor).setVisibility(View.VISIBLE);
                     //更新数据到适配器上
                     Map<String, Integer> cartCountMap = new HashMap<>();
                     // 获取值的集合的迭代器
@@ -397,6 +422,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     obj.setPrice(entity.getSalePriceWithTax()+"");
                     obj.setMarketPrice(entity.getMarketPrice()+"");
                     obj.setContentType(entity.getUnit()+"");
+                    obj.setHermesType(entity.getHermesType());
                     targetList.set(targetNum,obj);
                     Log.d(TAG,"stockNum:"+obj.getStockNum()+":price:"+obj.getPrice());
                 }

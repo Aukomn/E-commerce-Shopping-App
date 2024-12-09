@@ -20,9 +20,12 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
+
+import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
+import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
@@ -134,7 +137,10 @@ public class CountDownProvider extends BaseItemProvider<PlatformPageMultiItem, B
         //跳转
         helper.setOnClickListener(R.id.ly_item, view -> {
             WidgetsSkipHelper widgetsSkipHelper = new WidgetsSkipHelper(mFragment);
-            widgetsSkipHelper.skipFragment(templateVariableBean.getLink());
+            //widgetsSkipHelper.skipFragment(templateVariableBean.getLink());
+
+            LinkBean link = templateVariableBean.getLink();
+            LinkDataUtil.setLinkClick(mFragment,link);
         });
 
     }

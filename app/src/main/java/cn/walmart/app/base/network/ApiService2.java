@@ -1629,7 +1629,7 @@ public interface ApiService2 {
     Observable<BaseReq<CancelReasonResp>> getCancelReason(@Body Map<String, Object> params);
 
     @POST("/oms-api/public/config/listMulti")
-    Observable<BaseReq<CancelReasonResp1>> getCancelReason1(@Body Map<String, Object> params);
+    Observable<ResponseBody> getCancelReason1(@Body Map<String, Object> params);
 
     //取消订单
     @POST("/oms-api/frontapi/myorder/order/cancel/update")

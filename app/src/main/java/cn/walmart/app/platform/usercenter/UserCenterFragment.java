@@ -1739,7 +1739,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                 .setText(R.id.tv_goods_unit, "/"+item.unit) //  销售单位
 
                             .setOnClickListener(R.id.rl_top_view, v -> {
-                                WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                                WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper((BaseFragment) getParentFragment());
                                 widgetsGoodsCommonsHelper.clickItem(categoryProductEntityToListObj(item));
                             }).setOnClickListener(R.id.add, v -> {
                                 if (!AccountHelper.getInstance().isLogin()) {
@@ -1803,7 +1803,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                                     @Override
                                                     public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
                                                         BitmapDrawable drawable = new BitmapDrawable(mContext.getResources(), resource);
-                                                        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+                                                        drawable.setBounds(0, 0, ScreenUtil.dp2px(drawable.getMinimumWidth()), ScreenUtil.dp2px(15f));
                                                         CenteredImageSpan centeredImageSpan = new CenteredImageSpan(drawable);
                                                         spannableString1.append(" ");  // 添加一个空格占位，便于图片显示位置调整
                                                         spannableString1.setSpan(centeredImageSpan, spannableString1.length() - 1, spannableString1.length(), 0);

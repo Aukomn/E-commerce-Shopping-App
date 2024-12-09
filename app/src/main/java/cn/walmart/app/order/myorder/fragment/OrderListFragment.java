@@ -1339,7 +1339,10 @@ public class OrderListFragment extends BaseFragment {
                                 .subscribe(result -> {
                                     hideLoading();
                                     EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, orderNo));
-//                                    showToast(""+result.getMessage());
+                                    if(!isCheckedAdd){
+                                        showToast(""+result.getMessage());
+                                    }
+//
                                 }, throwable -> {
                                     hideLoading();
                                     Timber.e(throwable, throwable.getMessage());

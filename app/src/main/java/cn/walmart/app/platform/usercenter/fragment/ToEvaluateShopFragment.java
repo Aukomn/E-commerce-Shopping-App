@@ -786,7 +786,11 @@ public class ToEvaluateShopFragment extends BaseFragment {
         List<CommentNewAddBean.UserMPCommentListDTO> userMPCommentListDTOS=new ArrayList<>();
         for (int i=0;i<orderlist.size();i++){
             CommentNewAddBean.UserMPCommentListDTO userMPCommentListDTO=new CommentNewAddBean.UserMPCommentListDTO();
-            userMPCommentListDTO.content=""+orderlist.get(i).getContentPJ();
+            if(!TextUtils.isEmpty(orderlist.get(i).getContentPJ())){
+                userMPCommentListDTO.content=""+orderlist.get(i).getContentPJ();
+            }else {
+                userMPCommentListDTO.content="用户默认五星好评";
+            }
             if(tv_NMPingJ.isSelected()){
                 userMPCommentListDTO.isHideUserName=0;
             }else {

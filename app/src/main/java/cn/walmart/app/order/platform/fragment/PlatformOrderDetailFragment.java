@@ -1332,7 +1332,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
      */
     private void showPaymentPopup(String orderCode, double needPaymentAmount, boolean isRecharge) {
 //        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), isRecharge, this);
-        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), (BaseFragment) getParentFragment(),orderCode,needPaymentAmount+"");
+        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), this,orderCode,needPaymentAmount+"");
 
         mPaymentPopup.setOnPaymentListener(() -> {
             //付款成功，刷新列表
@@ -2415,22 +2415,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
 
 
-//        helper.setGone(R.id.ly_promotion, !TextUtils.isEmpty(result.getPaymentChannelStr()));
-//        if (!TextUtils.isEmpty(result.getPaymentChannelStr())) {
-//            helper.setText(R.id.tv_pay_type, result.getPaymentChannelStr());
-//            helper.setText(R.id.tv_promotion1, "￥" + result.getPaymentChannelAmount());
-//            helper.getView(R.id.ly_promotion1).setVisibility(View.GONE);
-//        } else {
-//            helper.getView(R.id.ly_promotion1).setVisibility(View.GONE);
-//            helper.getView(R.id.tv_promotion1).setVisibility(View.GONE);
-//        }
-
-//        if (result.getOrderStatusStr().contains("待付款")) {
-//            helper.setText(R.id.tv_sfje_tips, "剩余应支付金额");
-//        } else {
-//            helper.setText(R.id.tv_sfje_tips, "实付金额");
-//        }
-
         if ("5".equals(extField4)) {
             helper.setGone(R.id.tv_label_pickup, true);
             if ("24".equals(ordersBean.getOrderDeliveryMethodId())) {
@@ -2452,17 +2436,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         helper.setGone(R.id.iv_next_icon, result.getOrderSource() != 6);
 
-        /*helper.setGone(R.id.ll_picking_up_goods_instructions, "5".equals(extField4)
-                && "24".equals(ordersBean.getOrderDeliveryMethodId())
-                && result.getOrderStatusStr().contains("待付款"));
-        if(ll_picking_up_goods_instructions.getVisibility() == View.VISIBLE){
-            FrameLayout.LayoutParams mLayoutParams = new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
-            mLayoutParams.setMargins(0, 0, 0, DensityUtils.dip2px(getContext(), 78));
-            ns_info.setLayoutParams(mLayoutParams);
-        } else {
 
-        }*/
 
         //自提
         if ("24".equals(ordersBean.getOrderDeliveryMethodId())) {
@@ -3156,7 +3130,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                                 .subscribe(result -> {
                                     Log.d("====","==取消=="+result.getMessage()+"=="+result.getData());
                                     hideLoading();
-                                    //showToast(""+result.getMessage());
+                                    if(!isCheckedAdd){
+                                        showToast(""+result.getMessage());
+                                    }
                                     getGoodList();
                                 }, throwable -> {
                                     hideLoading();

@@ -64,6 +64,7 @@ import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
+import cn.walmart.app.pay.fragment.PaymentResultFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
@@ -497,9 +498,8 @@ public class MoneyCardFragment extends BaseFragment {
     private void showPaymentPopup(String orderCode, double needPaymentAmount) {
 //        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), false, (BaseFragment) getParentFragment());
         PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), (BaseFragment) getParentFragment(),orderCode,needPaymentAmount+"");
-
         mPaymentPopup.setOnPaymentListener(() -> {
-
+            startWithPop(PaymentResultFragment.newInstance(orderCode, null, needPaymentAmount+"", true, null));
         });
         mPaymentPopup.setOrderNoWithPaymentAmount(orderCode, needPaymentAmount);
         mPaymentPopup.showPopupWindow();

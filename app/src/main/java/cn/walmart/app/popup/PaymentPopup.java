@@ -140,7 +140,6 @@ public class PaymentPopup extends BasePopupWindow {
                     onPaymentListener.onPaymentSuccess();
                 }
                 mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", true, null));
-
                 ToastUtil.alert(getContext(), "支付成功");
                 break;
             case PayEvent.TYPE_PAY_FAIL:
@@ -308,7 +307,7 @@ public class PaymentPopup extends BasePopupWindow {
     }
     String choiceOuterAppId = "";
     public void getItemCateData() {
-        mFragment.showLoading();
+        DialogUtil.showYJGLoadingDialog(getContext());
         Map<String, Object> options = new HashMap<>();
         final PaymentChannelVO choiceOuterChannel = mRechargeChannelItemAdapter.getChoiceOuterChannel();
         if (choiceOuterChannel != null) {
@@ -327,14 +326,13 @@ public class PaymentPopup extends BasePopupWindow {
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .payAdd(options)
-                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    mFragment.hideLoading();
+                    DialogUtil.dismissYJGLoadingDialog();
                     Log.v("===dsaaaaa==",PaymentChannelVO.TYPE_ALI_PAY+"===daasaaa2=="+choiceOuterAppId);
                     if(PaymentChannelVO.TYPE_ALI_PAY.equals(choiceOuterAppId) ||PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterAppId)){
-                        PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result, mFragment.getActivity(), false);
+                        PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result,getContext(), false);
                     } else if (PaymentChannelVO.TYPE_DD_YL_YSF.equals(choiceOuterAppId)) {
                         Log.v("===dsaaaaa","result=="+result);
                         JSONObject jsonObject = JSONObject.parseObject(result);
@@ -346,7 +344,9 @@ public class PaymentPopup extends BasePopupWindow {
                             //webView.loadUrl(od);
                             checkoutYSFOrderPay(respReserved);
                         } else {
-                            mFragment.showToast("请先安装云闪付APP");
+                            if(mFragment!=null){
+                                mFragment.showToast("请先安装云闪付APP");
+                            }
                             //start(H5WebPaymentFragment.getInstance(od));
                         }
                     } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
@@ -358,18 +358,21 @@ public class PaymentPopup extends BasePopupWindow {
                         if("PAY_SUCCESS".equals(payStatus)){
                             dismiss();
                             if("PAY_SUCCESS".equals(payStatus)){
+                                if(mFragment!=null)
                                 mFragment.showToast(payResult);
                                 mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", true, null));
                             } else {
+                                if(mFragment!=null)
                                 mFragment.showToast(payResult);
                                 mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", false, null, null));
                             }
                         } else {
+                            if(mFragment!=null)
                             mFragment.showToast(payResult);
                         }
                     }
                 }, throwable -> {
-                    mFragment.hideLoading();
+                        DialogUtil.dismissYJGLoadingDialog();
                 });
     }
 
@@ -381,7 +384,7 @@ public class PaymentPopup extends BasePopupWindow {
         //mode 01 测试 00 生产
         intent.putExtra("mode", "00");
         // orderInfo 为 Json 字符串。
-        mFragment.startActivity(intent);
+        getContext().startActivity(intent);
     }
 
     public interface OnPaymentListener {
