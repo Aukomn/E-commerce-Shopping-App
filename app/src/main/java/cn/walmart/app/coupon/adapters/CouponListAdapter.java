@@ -6,7 +6,9 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.DynamicDrawableSpan;
 import android.text.style.ImageSpan;
+import android.view.View;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,7 +23,9 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
+import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 
@@ -41,20 +45,20 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
         if (item.getIsInterestCard() == 1) {
             if (TextUtils.isEmpty(item.getInterestCardTag())) {
                 //创建SpannableString对象
-                SpannableString string = new SpannableString(item.getTitle());
+                SpannableString string = new SpannableString("  " + item.getTitle());
                 //创建ImageSpan对象
                 ImageSpan imageSpan2 = new ImageSpan(mContext, couponType.equals("-1") ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
                 //给SpannableString对象设置ImageSpan
-                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_INCLUSIVE_INCLUSIVE);
+                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                 helper.setText(R.id.tv_coupons_title, string);
                 helper.setText(R.id.tv_coupons_title2, string);
             } else {
                 //创建SpannableString对象
-                SpannableString string = new SpannableString(item.getTitle());
+                SpannableString string = new SpannableString("  " + item.getTitle());
                 //创建ImageSpan对象
                 ImageSpan imageSpan2 = new ImageSpan(mContext, couponType.equals("-1") ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
                 //给SpannableString对象设置ImageSpan
-                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_INCLUSIVE_INCLUSIVE);
+                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                 helper.setText(R.id.tv_coupons_title, string);
                 helper.setText(R.id.tv_coupons_title2, string);
             }
@@ -144,22 +148,44 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                 helper.setGone(R.id.lila2, true);
                 helper.setText(R.id.tv_tishi2, "未到生效日期");
                 helper.setText(R.id.tv_shiyong2, "未生效");
+                TextView tv_shiyong2 = helper.getView(R.id.tv_shiyong2);
+                tv_shiyong2.setOnClickListener(view -> {
+                    ToastUtils.show("未到生效日期");
+                });
                 helper.setTextColorRes(R.id.tv_shiyong2, R.color.color_c9cdcf);
                 helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_c9cdcf2_co_34);
             } else {
                 helper.setText(R.id.tv_shiyong, "去使用");
                 helper.setText(R.id.tv_shiyong2, "去使用");
-                if (TextUtils.isEmpty(item.getUnusableReasons())) {
+                if (item.getUnusableReasons() != null && item.getUnusableReasons().size() > 0) {
+                    String unusableReasons = "";
+                    for (String str : item.getUnusableReasons()) {
+                        unusableReasons += str + ",";
+                    }
+                    if (!TextUtils.isEmpty(unusableReasons)) {
+                        unusableReasons = unusableReasons.substring(0, unusableReasons.length() - 1);
+                    }
+                    helper.setGone(R.id.lila1, false);
+                    helper.setGone(R.id.lila2, true);
+                    helper.setText(R.id.tv_tishi2, unusableReasons);
+                    helper.setTextColorRes(R.id.tv_shiyong, R.color.color_afb4b6);
+                    helper.setTextColorRes(R.id.tv_shiyong2, R.color.color_afb4b6);
+                    TextView tv_shiyong = helper.getView(R.id.tv_shiyong);
+                    TextView tv_shiyong2 = helper.getView(R.id.tv_shiyong2);
+                    String finalUnusableReasons = unusableReasons;
+                    tv_shiyong.setOnClickListener(view -> {
+                        ToastUtils.show(finalUnusableReasons);
+                    });
+                    tv_shiyong2.setOnClickListener(view -> {
+                        ToastUtils.show(finalUnusableReasons);
+                    });
+                    helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_c9cdcf2_co_34);
+                } else {
                     helper.setGone(R.id.lila1, true);
                     helper.setGone(R.id.lila2, false);
                     helper.addOnClickListener(R.id.tv_shiyong);
                     helper.addOnClickListener(R.id.tv_shiyong2);
                     helper.setBackgroundRes(R.id.tv_shiyong, R.drawable.shape_border_red_co_34);
-                } else {
-                    helper.setGone(R.id.lila1, false);
-                    helper.setGone(R.id.lila2, true);
-                    helper.setText(R.id.tv_tishi2, item.getUnusableReasons());
-                    helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_c9cdcf2_co_34);
                 }
             }
 
