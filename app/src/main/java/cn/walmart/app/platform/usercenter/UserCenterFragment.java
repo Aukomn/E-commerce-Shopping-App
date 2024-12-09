@@ -4,7 +4,6 @@ import static cn.walmart.app.utils.BitmapUtils.zoomImg;
 import static cn.walmart.app.utils.StringUtil.floatToString;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
@@ -83,12 +82,9 @@ import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
-import cn.walmart.app.detail.entity.CouponTag;
 import cn.walmart.app.dialog.CornerRound;
 import cn.walmart.app.event.CartNumberEvent;
-import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.PictureEntityEvent;
-import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
@@ -118,7 +114,6 @@ import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
 import cn.walmart.app.platform.usercenter.fragment.CardRechargeFragment;
 import cn.walmart.app.platform.usercenter.fragment.CommentCenterFragment;
 import cn.walmart.app.platform.usercenter.fragment.MoneyCardFragment;
-import cn.walmart.app.platform.usercenter.model.ServiceNavItem;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
@@ -342,7 +337,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 mLoginWithRegisterTV.setClickable(false);
             } catch (NullPointerException e) {
                 e.printStackTrace();
-                mFragment.showToast(e.toString());
             }
             //未读消息
             getMsgCount();
@@ -1268,24 +1262,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             listObj.setMinPrice(!"null".equals(entityParam.memberPrice) && (null != entityParam.memberPrice)?entityParam.memberPrice:0);
         }
         return listObj;
-    }
-
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    public void onLoginSuccess(LoginSuccessEvent event) {
-        if(null != event){
-            if ("refreshAction".equals(event.getToken())){
-                    try {
-                        UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
-                        String mobile = userInfoBean.getMobile();
-                        String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
-                        mLoginWithRegisterTV.setText(phoneNumber);
-                        mLoginWithRegisterTV.setClickable(false);
-                    } catch (NullPointerException e) {
-                        e.printStackTrace();
-                        mFragment.showToast(e.toString());
-                    }
-            }
-        }
     }
 
     /**
