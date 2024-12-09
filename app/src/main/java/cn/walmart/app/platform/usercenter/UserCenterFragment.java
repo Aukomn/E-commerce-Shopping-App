@@ -1420,6 +1420,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             int isSave = cardBean.getIsSave();//是否省钱 1.已省  0：未省
             switch (cardStatus){
                 case 0:
+                case 4:
                     //已登录
                     mTvMoneyCard.setText("立即开通");
                     mTvMoneyCard.setTextColor(getResources().getColor(R.color.color_683300));
@@ -1444,7 +1445,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     break;
                 case 2:
                 case 3:
-                case 4:
                     mTvMoneyCard.setTextColor(getResources().getColor(R.color.color_683300));
                     mTvMoneyCard.setText("立即续费");
                     mTvMoneyCard.setBackground(getResources().getDrawable(R.mipmap.icon_goto_open_card));
