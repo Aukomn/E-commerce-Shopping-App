@@ -6,8 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:visibility="visible"
-    android:paddingBottom="@dimen/dp_20">
+    android:visibility="visible">
 
     <LinearLayout
         android:id="@+id/ly_shop_floor"
@@ -38,18 +37,20 @@
             android:visibility="visible"
             android:textSize="@dimen/sp_20"/>
         <ImageView
+            android:id="@+id/ivQuestion"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="@dimen/dp_7"
             android:src="@mipmap/ic_customer_new_try_help"/>
 
         <TextView
+            android:id="@+id/tvMore"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="更多 >"
             android:textColor="#FFFFFF"
             android:gravity="right"
-            android:layout_gravity="center_horizontal"
+            android:layout_gravity="center"
             android:textSize="@dimen/sp_15"/>
 
     </LinearLayout>

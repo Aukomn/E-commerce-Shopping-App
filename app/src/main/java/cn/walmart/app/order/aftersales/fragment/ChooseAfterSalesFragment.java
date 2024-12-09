@@ -73,6 +73,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
@@ -106,10 +107,13 @@ import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.UrlUtils;
 import io.reactivex.Observable;
+import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Function;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
+import okhttp3.ResponseBody;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import razerdp.util.SimpleAnimationUtils;
@@ -539,25 +543,65 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         params.put("categorys", list);
         params.put("platformId", 3);
         showLoading();
+//        RetrofitClient.getInstance().getNewApiService()
+//                .getCancelReason(params)
+//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(result -> {
+//                    Log.v("--->getCancelReason", "" + new Gson().toJson(result));
+//                    hideLoading();
+//                    List<CancelOrderReason> cancelReasonList = result.getData().getCancelReasonList();
+//
+//                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
+//                        showCancelDialog( result.getData().getCancelReasonList());
+//                    }
+//                }, throwable -> {
+//                    hideLoading();
+//
+//                    Timber.e(throwable, throwable.getMessage());
+//                });
+
         RetrofitClient.getInstance().getNewApiService()
                 .getCancelReason1(params)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    Log.v("--->getCancelReason", "" + new Gson().toJson(result));
-                    hideLoading();
-                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        showCancelDialog(orderNo, result.getData().getCancelReasonList());
-                    }
-                }, throwable -> {
-                    hideLoading();
+                .subscribe(new Observer<ResponseBody>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
 
-                    Timber.e(throwable, throwable.getMessage());
+                    }
+                    @Override
+                    public void onNext(ResponseBody responseBody) {
+                           try {
+                               String result = responseBody.string();
+
+                               org.json.JSONObject jsonObject=new org.json.JSONObject(result);
+                               List<CancelOrderReason> cancelOrderReasonList=new ArrayList<>();
+                               ConcurrentHashMap<String, String> proportionMap  =JSONObject.parseObject(jsonObject.getJSONObject("data").getJSONObject("RETURN_REASON_NEW").toString(), ConcurrentHashMap.class);
+                               for (ConcurrentHashMap.Entry<String, String> entry : proportionMap.entrySet()) {
+                                   cancelOrderReasonList.add(new CancelOrderReason(entry.getKey().toString(), entry.getValue().toString()));
+                               }
+                               cancelOrderReasonList.add(cancelOrderReasonList.get(0));
+                               cancelOrderReasonList.remove(0);
+                               showCancelDialog(cancelOrderReasonList);
+                           }catch (Exception e){
+                               e.printStackTrace();
+                           }
+                    }
+                    @Override
+                    public void onError(Throwable e) {
+
+                    }
+                    @Override
+                    public void onComplete() {
+                    hideLoading();
+                    }
                 });
     }
 
-    private void showCancelDialog(String orderNo, List<CancelOrderReason> list) {
+    private void showCancelDialog(  List<CancelOrderReason> list) {
         Log.v("--->CancelOrderReason","CancelOrderReason="+new Gson().toJson(list));
         ApplySaleOrderReasonDialog1.newInstance(getContext(), list)
                 .setOnCheckListener(item -> {

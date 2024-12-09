@@ -44,6 +44,7 @@ import cn.walmart.app.event.PayEvent;
 
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
 
+import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.dialog.PayPassDialog;
 import cn.walmart.app.pay.dialog.PayPassView;
@@ -140,7 +141,6 @@ public class PaymentPopup extends BasePopupWindow {
                     onPaymentListener.onPaymentSuccess();
                 }
                 mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", true, null));
-
                 ToastUtil.alert(getContext(), "支付成功");
                 break;
             case PayEvent.TYPE_PAY_FAIL:
@@ -176,7 +176,30 @@ public class PaymentPopup extends BasePopupWindow {
             }
         });
 
-        initViews();
+        initViews(null);
+    }
+    public PaymentPopup(Context context,PayGatewayListBean paymentChannelVO, BaseFragment fragment, String orderCode, String orderAmount) {
+        super(context);
+        mFragment = fragment;
+        this.orderCode = orderCode;
+        this.orderAmount = orderAmount;
+        setOutSideDismiss(true);
+        setPopupGravity(Gravity.BOTTOM);
+
+        this.setOnBeforeShowCallback((contentView, anchorView, hasShowAnimate) -> {
+            if (!EventBus.getDefault().isRegistered(PaymentPopup.this)) {
+                EventBus.getDefault().register(PaymentPopup.this);
+            }
+            return true;
+        });
+        this.setOnDismissListener(new OnDismissListener() {
+            @Override
+            public void onDismiss() {
+                EventBus.getDefault().unregister(PaymentPopup.this);
+            }
+        });
+
+        initViews(paymentChannelVO);
     }
     public void setOnPaymentListener(OnPaymentListener onPaymentListener) {
         this.onPaymentListener = onPaymentListener;
@@ -195,7 +218,7 @@ public class PaymentPopup extends BasePopupWindow {
     protected Animation onCreateDismissAnimation() {
         return SimpleAnimationUtils.getTranslateVerticalAnimation(0f, 1.0f, 400);
     }
-    private void initViews() {
+    private void initViews(PayGatewayListBean payGatewayListBean) {
         findViewById(R.id.iv_close).setOnClickListener(onClickListener);
         mPaymentAmountTV = findViewById(R.id.tv_payment_money);
         mPaymentAmountTV.setText(String.format("%s", PriceUtils.formatPrice(orderAmount,false)));
@@ -211,6 +234,9 @@ public class PaymentPopup extends BasePopupWindow {
 
         mImmediatelyPaymentBtn = findViewById(R.id.btn_immediately_payment);
         mImmediatelyPaymentBtn.setOnClickListener(onClickListener);
+        if(payGatewayListBean!=null){
+            mRechargeChannelItemAdapter.setNewData(PayGatewayInfo.getInstance().getPayGatewayList(payGatewayListBean, false, true));
+        }
 
     }
 
@@ -308,7 +334,7 @@ public class PaymentPopup extends BasePopupWindow {
     }
     String choiceOuterAppId = "";
     public void getItemCateData() {
-        mFragment.showLoading();
+        DialogUtil.showYJGLoadingDialog(getContext());
         Map<String, Object> options = new HashMap<>();
         final PaymentChannelVO choiceOuterChannel = mRechargeChannelItemAdapter.getChoiceOuterChannel();
         if (choiceOuterChannel != null) {
@@ -327,14 +353,13 @@ public class PaymentPopup extends BasePopupWindow {
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .payAdd(options)
-                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    mFragment.hideLoading();
+                    DialogUtil.dismissYJGLoadingDialog();
                     Log.v("===dsaaaaa==",PaymentChannelVO.TYPE_ALI_PAY+"===daasaaa2=="+choiceOuterAppId);
                     if(PaymentChannelVO.TYPE_ALI_PAY.equals(choiceOuterAppId) ||PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterAppId)){
-                        PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result, mFragment.getActivity(), false);
+                        PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result,getContext(), false);
                     } else if (PaymentChannelVO.TYPE_DD_YL_YSF.equals(choiceOuterAppId)) {
                         Log.v("===dsaaaaa","result=="+result);
                         JSONObject jsonObject = JSONObject.parseObject(result);
@@ -346,7 +371,9 @@ public class PaymentPopup extends BasePopupWindow {
                             //webView.loadUrl(od);
                             checkoutYSFOrderPay(respReserved);
                         } else {
-                            mFragment.showToast("请先安装云闪付APP");
+                            if(mFragment!=null){
+                                mFragment.showToast("请先安装云闪付APP");
+                            }
                             //start(H5WebPaymentFragment.getInstance(od));
                         }
                     } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
@@ -358,18 +385,25 @@ public class PaymentPopup extends BasePopupWindow {
                         if("PAY_SUCCESS".equals(payStatus)){
                             dismiss();
                             if("PAY_SUCCESS".equals(payStatus)){
-                                mFragment.showToast(payResult);
-                                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", true, null));
+                                if(mFragment!=null){
+                                    mFragment.showToast(payResult);
+                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", true, null));
+
+                                }
                             } else {
-                                mFragment.showToast(payResult);
-                                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", false, null, null));
+                                if(mFragment!=null) {
+                                    mFragment.showToast(payResult);
+                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount + "", false, null, null));
+                                }
                             }
                         } else {
-                            mFragment.showToast(payResult);
+                            if(mFragment!=null){
+                                mFragment.showToast(payResult);
+                            }
                         }
                     }
                 }, throwable -> {
-                    mFragment.hideLoading();
+                        DialogUtil.dismissYJGLoadingDialog();
                 });
     }
 
@@ -381,7 +415,7 @@ public class PaymentPopup extends BasePopupWindow {
         //mode 01 测试 00 生产
         intent.putExtra("mode", "00");
         // orderInfo 为 Json 字符串。
-        mFragment.startActivity(intent);
+        getContext().startActivity(intent);
     }
 
     public interface OnPaymentListener {

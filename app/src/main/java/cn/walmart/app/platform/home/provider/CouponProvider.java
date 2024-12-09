@@ -3,8 +3,11 @@ package cn.walmart.app.platform.home.provider;
 
 import android.annotation.SuppressLint;
 import android.graphics.Color;
+import android.text.Spannable;
+import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.style.AbsoluteSizeSpan;
 import android.text.style.RelativeSizeSpan;
 import android.view.View;
 import android.widget.ImageView;
@@ -36,6 +39,8 @@ import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimeUtils;
 import cn.walmart.app.utils.WidgetsSkipHelper;
@@ -135,7 +140,6 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         if(module.getTemplateVariable() != null){
             rowCouponNum = module.getTemplateVariable().getRowCouponNum();
         }
-//        rowCouponNum = 2;
         List<CouponInfo.CouponItem> listObj = new ArrayList<>();
         for (int i = 0; i < 1; i++) {
             CouponInfo.CouponItem couponItem = new CouponInfo.CouponItem();
@@ -203,7 +207,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                     baseViewHolderExt.setText(R.id.tv_coupon_receive, "去使用");
                 }
 
-                baseViewHolderExt.setText(R.id.tv_coupons_amount,listObj.getFaceValue())
+                baseViewHolderExt.setText(R.id.tv_coupons_amount,getPrice("¥" + PriceUtils.zHuan2String(listObj.getFaceValue())))
                         .setText(R.id.tv_coupon_limit, String.format(mContext.getString(R.string.coupon_title),listObj.getUseLimit()))
                         .setText(R.id.tv_sub_title,listObj.getCustomSubTitle())
                         .setGone(R.id.tv_sub_title,!StringUtil.isEmpty(listObj.getCustomSubTitle()))
@@ -231,10 +235,9 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                 } else if (listObj.getCouponStatus() == 2) {
                     baseViewHolderExt.setText(R.id.tv_coupon_receive, "去使用");
                 }
-
-                baseViewHolderExt.setText(R.id.tv_coupons_amount, getFormatAmount(listObj.getFaceValue()))
+                baseViewHolderExt.setText(R.id.tv_coupons_amount, getPrice("¥" + PriceUtils.zHuan2String(listObj.getFaceValue())))
                         //.setText(R.id.tv_coupon_limit, String.format(mContext.getString(R.string.coupon_title),listObj.getUseLimit()))
-                        .setText(R.id.tv_coupon_limit, listObj.getTitle())
+                        .setText(R.id.tv_coupon_limit, String.format(mContext.getString(R.string.coupon_title),listObj.getUseLimit()))
                         .setText(R.id.tv_sub_title,listObj.getCustomSubTitle())
                         .setGone(R.id.tv_sub_title,!StringUtil.isEmpty(listObj.getCustomSubTitle()))
                         .setText(R.id.tv_coupon_tag,listObj.getCustomTitle())
@@ -272,6 +275,17 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 //                    .build());
             recyclerView.setAdapter(twoAdapter);
         }
+    }
+
+    private SpannableString getPrice(String price) {
+        SpannableString spanStr = new SpannableString(price);
+        if(!StringUtil.isEmpty(price) && price.contains("¥")){
+            spanStr.setSpan(new RelativeSizeSpan(0.56f), price.indexOf("¥") ,price.indexOf("¥")+1 , Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        if(!StringUtil.isEmpty(price) && price.contains(".")){
+            spanStr.setSpan(new RelativeSizeSpan(0.56f), price.indexOf(".") + 1, price.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return spanStr;
     }
 
     public void getCouponIfLogin1(String couponId){
@@ -458,7 +472,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 
     //金额富文本
     public CharSequence getFormatAmount(String amount) {
-        SpannableStringBuilder builder = new SpannableStringBuilder("￥" + amount);
+        SpannableStringBuilder builder = new SpannableStringBuilder("¥" + amount);
         RelativeSizeSpan span = new RelativeSizeSpan(0.7f);
         builder.setSpan(span, 0, 1, Spanned.SPAN_EXCLUSIVE_INCLUSIVE);
         return builder;

@@ -1,7 +1,12 @@
 package cn.walmart.app.order.aftersales.fragment;
 
 import android.annotation.SuppressLint;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 
@@ -33,6 +38,7 @@ import cn.walmart.app.databinding.FragmentOnlineAftersaleslistorderBinding;
 import cn.walmart.app.databinding.FragmentStoreAftersaleslistorderBinding;
 import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
 import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
+import cn.walmart.app.order.aftersales.bean.StoreInfoBean;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeDialog;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeResultDialog;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
@@ -121,6 +127,9 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             //        getmyorderdetailOrderCode(dataDTO.getOrderCode());
                            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(dataDTO.getOrderCode(), false));
                         }
+                        if(dataDTO.getType()==3&&dataDTO.getGoodsReturnType().equals("1")&&!TextUtils.isEmpty(dataDTO.getArriveStoreStartTime())){
+                            ((SupportFragment) getParentFragment()).start(PlatformOrderDetailFragment.newInstance(dataDTO.getOrderCode(), false));
+                        }
                         if(dataDTO.getReturnStatus()==4000){
                             getMyorderdetailreturncancel(dataDTO.getId()+"");
                         }
@@ -135,6 +144,11 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
 
             }
         });
+
+        IntentFilter intentFilter=new IntentFilter();
+        intentFilter.addAction("storeaddress");
+        requireActivity().registerReceiver(broadcastReceiver,intentFilter);
+
         myreverseordercenterquerylist();
     }
     public static final String EXTRA_ORDER_CODE = "orderCodeids";
@@ -219,14 +233,14 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                 .subscribe(new Observer<ResponseBody>() {
                     @Override
                     public void onSubscribe(Disposable d) {
-                        Log.v("--->myreverseord","onSubscribe");
+
                     }
 
                     @Override
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String result = responseBody.string();
-
+                            Log.v("--->myreverseorde",result);
                             AfterOrderBean afterOrderBean  =  JSON.parseObject(result, AfterOrderBean.class);
                             if(afterOrderBean.getCode().equals("0")){
                                 if(!afterOrderBean.getData().isEmpty()&&afterOrderBean.getData().size()>0){
@@ -298,5 +312,62 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     }
                 });
     }
+  BroadcastReceiver broadcastReceiver=new BroadcastReceiver() {
+      @Override
+      public void onReceive(Context context, Intent intent) {
+          try {
+              if(intent.getAction().equals("storeaddress")){
+                 String storeId= intent.getStringExtra("storeaddress");
+                  int  position= intent.getIntExtra("position",0);
+                  storeInfo(storeId,position);
+              }
+          }catch (Exception e){
+              e.printStackTrace();
+          }
 
+      }
+  };
+    public void storeInfo(String storeId,int position) {
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .storeInfo(storeId)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(new Observer<ResponseBody>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
+
+                    }
+
+                    @Override
+                    public void onNext(ResponseBody responseBody) {
+                        try {
+                            String reuslt = responseBody.string();
+                            Log.v("--->storeInfo","storeInfo="+reuslt);
+                            StoreInfoBean storeInfoBean = JSON.parseObject(reuslt, StoreInfoBean.class);
+                            if (storeInfoBean.getCode().equals("0")) {
+                                String address = storeInfoBean.getData().getProvinceName() + storeInfoBean.getData().getCityName() + storeInfoBean.getData().getRegionName() + storeInfoBean.getData().getDetailAddress();
+                                dataDTOList.get(position).setAddress(address);
+                                afterSalesListorderAdapter.notifyItemChanged(position);
+
+//                                contactMobileNo = storeInfoBean.getData().getContactMobileNo();
+//                                tv_storeid.setText(storeInfoBean.getData().getStoreName());
+                            }
+
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+
+                    }
+
+                    @Override
+                    public void onComplete() {
+
+                    }
+                });
+    }
 }

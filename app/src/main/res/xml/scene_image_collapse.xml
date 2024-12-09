@@ -58,17 +58,13 @@
     </ConstraintSet>
 
     <Transition
-        app:clickAction="toggle"
-        app:constraintSetEnd="@+id/end"
-        app:constraintSetStart="@+id/start"
-        app:duration="300"
-        app:motionInterpolator="linear">
+        app:constraintSetStart="@id/start"
+        app:constraintSetEnd="@id/end"
+        app:duration="300">
         <OnSwipe
-            app:autoCompleteMode="spring"
-            app:dragDirection="dragUp"
-            app:onTouchUp="autoComplete"
-            app:touchAnchorId="@+id/recycler"
-            app:touchAnchorSide="top" />
+            app:touchAnchorId="@id/recycler"
+            app:touchAnchorSide="top"
+            app:dragDirection="dragUp" />
     </Transition>
 
 </MotionScene>

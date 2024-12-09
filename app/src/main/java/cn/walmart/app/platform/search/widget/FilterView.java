@@ -361,6 +361,7 @@ public class FilterView extends LinearLayout {
         });
 
         findViewById(R.id.gray_cover).setOnClickListener(v -> {
+            callback.callback(true, null, null);
             etLow.clearFocus();
             etHigh.clearFocus();
             currentTab = "clear";
@@ -446,7 +447,11 @@ public class FilterView extends LinearLayout {
                     break;
             }
         });
-        findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
+        findViewById(R.id.gray_cover).setOnClickListener(v -> {
+            callback.callback(true, null, null, 0);
+            currentTab = "clear";
+            clear();
+        });
     }
 
     @Deprecated

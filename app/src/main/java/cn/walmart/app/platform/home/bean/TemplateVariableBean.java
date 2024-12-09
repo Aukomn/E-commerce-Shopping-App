@@ -64,7 +64,7 @@ public class TemplateVariableBean {
     //private CouponColorBean couponColor;
     private String couponColor;
     private String linkTitle;
-    private Link link;
+    private LinkBean link;
     private String icon;
     private int displayType;
     private String grouponFoolIconUrl;
@@ -621,10 +621,10 @@ public class TemplateVariableBean {
         return linkTitle;
     }
 
-    public void setLink(Link link) {
+    public void setLink(LinkBean link) {
         this.link = link;
     }
-    public Link getLink() {
+    public LinkBean getLink() {
         return link;
     }
 

@@ -89,19 +89,6 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     private void setDeliveryAndCoupon(BaseViewHolder holder, CategoryProductEntity item) {
         setDeliveryLabel(holder.getView(R.id.iv_label_delivery), item.deliveryTags);
 
-//        final List<CategoryProductsPriceEntity.CouponTag> couponTagList = new ArrayList<>();
-//        CategoryProductsPriceEntity.CouponTag couponTagTest = new CategoryProductsPriceEntity.CouponTag();
-//        couponTagTest.isInterestCard = 0;
-//        couponTagTest.tagDesc = "哈哈哈想不到吧";
-//        couponTagList.add(couponTagTest);
-//        item.couponTagList = couponTagList;
-
-//        final List<CategoryProductsPriceEntity.OptionTag> optionTagList = new ArrayList<>();
-//        CategoryProductsPriceEntity.OptionTag optionTagTest = new CategoryProductsPriceEntity.OptionTag();
-//        optionTagTest.tagDesc = "哈哈哈哈";
-//        optionTagList.add(optionTagTest);
-//        item.optionTagList = optionTagList;
-
         // 优惠券和省钱卡
         if (CollectionUtils.isNotEmpty(item.couponTagList)) {
             CategoryProductsPriceEntity.CouponTag couponTag = item.couponTagList.get(0);
@@ -299,6 +286,17 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
      * 价格
      */
     private void setPrice(TextView textView, CategoryProductEntity item) {
+        Double firstPriceDouble = item.hermesPrice != null && item.hermesPrice > 0
+                ? item.hermesPrice
+                : item.salePriceWithTax;
+
+        if (firstPriceDouble == null) {
+            textView.setVisibility(View.INVISIBLE);
+            return;
+        } else {
+            textView.setVisibility(View.VISIBLE);
+        }
+
         SpanUtils spanUtils = SpanUtils.with(textView);
 
         spanUtils.append(mContext.getString(R.string.price_unit))
@@ -306,7 +304,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 .setForegroundColor(Color.parseColor("#ED220B"))
                 .setBold();
 
-        String firstPrice = String.valueOf(item.hermesPrice != null && item.hermesPrice > 0 ? item.hermesPrice : item.salePriceWithTax);
+        String firstPrice = String.valueOf(firstPriceDouble);
         String[] prices = firstPrice.split("\\.");
         spanUtils.append(prices[0])
                 .setFontSize(ConvertUtils.sp2px(14))
@@ -333,33 +331,14 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                     .setForegroundColor(Color.parseColor("#AFB4B6"));
         }
 
-        final Double secondPrice = getSecondPrice(item.marketPrice, item.salePriceWithTax, item.hermesPrice);
-        if (secondPrice != null) {
-            spanUtils.append(String.valueOf(secondPrice))
+        if (item.strikeThroughPrice != null) {
+            spanUtils.append(String.valueOf(item.strikeThroughPrice))
                     .setFontSize(ConvertUtils.sp2px(12))
                     .setForegroundColor(Color.parseColor("#AFB4B6"))
                     .setStrikethrough();
         }
 
         spanUtils.create();
-    }
-
-    private Double getSecondPrice(Double marketPrice, Double salePriceWithTax, Double hermesPrice) {
-        if (hermesPrice != null && hermesPrice > 0) {
-            if (salePriceWithTax != null && marketPrice != null) {
-                return salePriceWithTax > marketPrice
-                        ? salePriceWithTax : marketPrice;
-            } else if (salePriceWithTax != null) {
-                return salePriceWithTax;
-            } else if (marketPrice != null) {
-                return marketPrice;
-            }
-
-        } else if (salePriceWithTax < marketPrice) {
-            return marketPrice;
-        }
-
-        return null;
     }
 
     private void setAction(BaseViewHolder holder, CategoryProductEntity item) {

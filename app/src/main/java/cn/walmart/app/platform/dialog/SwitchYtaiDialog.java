@@ -70,7 +70,7 @@ public class SwitchYtaiDialog extends NewBaseDialog {
     @NonNull
     @Override
     public View getContentView(AppBaseContainer parent) {
-        parent.setBackgroundResource(R.drawable.mn_shape_white_7_top);
+        parent.setBackgroundResource(R.drawable.shape_bg_f6f7fb_top_co_16);
 //        parent.setBackgroundColor(Color.WHITE);
         View view = LayoutInflater.from(mContext).inflate(R.layout.dialog_trans_type, parent, false);
 
@@ -85,10 +85,10 @@ public class SwitchYtaiDialog extends NewBaseDialog {
         switchYtaiAdapter.setOnItemChildClickListener(getOnItemChildClickListener());
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerView.addItemDecoration(new VerticalDividerItemDecoration.Builder(getContext())
-                .colorResId(R.color.color_eeeeee)
-                .sizeResId(R.dimen.dp_1)
+//                .colorResId(R.color.color_eeeeee)
+//                .sizeResId(R.dimen.dp_1)
                 .margin(0, 16)
-                .showLastDivider()
+//                .showLastDivider()
                 .build());
         recyclerView.setAdapter(switchYtaiAdapter);
         return view;

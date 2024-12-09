@@ -265,7 +265,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }
                 for (int i=0;i<satisfactionDataBeanListSJ.size();i++){
                     satisfactionDataBeanListSJ.get(i).setSelect(false);
-
                 }
                 baseRVAdapterSJ.notifyDataSetChanged();
                 if(score>0){
@@ -295,14 +294,20 @@ public class ToEvaluateShopFragment extends BaseFragment {
             @Override
             public void onBind(BaseViewHolder holder, int position) {
                 TextView tv_shuxing=holder.getTextView(R.id.tv_shuxing);
-                tv_shuxing.setText(satisfactionDataBeanListQS.get(position).name);
-                if(satisfactionDataBeanListQS.get(position).isSelect()){
-                    tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
-                    tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
+                if(position<=5){
+                    tv_shuxing.setVisibility(View.VISIBLE);
+                    tv_shuxing.setText(satisfactionDataBeanListQS.get(position).name);
+                    if(satisfactionDataBeanListQS.get(position).isSelect()){
+                        tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
+                        tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
+                    }else {
+                        tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_shuxing_item));
+                        tv_shuxing.setTextColor(Color.parseColor("#111314"));
+                    }
                 }else {
-                    tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_shuxing_item));
-                    tv_shuxing.setTextColor(Color.parseColor("#111314"));
+                    tv_shuxing.setVisibility(View.GONE);
                 }
+
                 tv_shuxing.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
@@ -332,14 +337,20 @@ public class ToEvaluateShopFragment extends BaseFragment {
             @Override
             public void onBind(BaseViewHolder holder, int position) {
                 TextView tv_shuxing=holder.getTextView(R.id.tv_shuxing);
-                tv_shuxing.setText(satisfactionDataBeanListSJ.get(position).name);
-                if(satisfactionDataBeanListSJ.get(position).isSelect()){
-                    tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
-                    tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
+                if(position<=5){
+                    tv_shuxing.setVisibility(View.VISIBLE);
+                    tv_shuxing.setText(satisfactionDataBeanListSJ.get(position).name);
+                    if(satisfactionDataBeanListSJ.get(position).isSelect()){
+                        tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
+                        tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
+                    }else {
+                        tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_shuxing_item));
+                        tv_shuxing.setTextColor(Color.parseColor("#111314"));
+                    }
                 }else {
-                    tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_shuxing_item));
-                    tv_shuxing.setTextColor(Color.parseColor("#111314"));
+                    tv_shuxing.setVisibility(View.GONE);
                 }
+
                 tv_shuxing.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
@@ -685,17 +696,17 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 OnBackDialog();
                 break;
             case R.id.btn_yijianHP:
-                shop_QSscore.setScore(5);
-                logistics_SJscore.setScore(5);
-                logisticsRate=5+"";
-                serviceRate=5+"";
+//                shop_QSscore.setScore(5);
+//                logistics_SJscore.setScore(5);
+//                logisticsRate=5+"";
+//                serviceRate=5+"";
                 for (int i=0;i<orderlist.size();i++){
                     orderlist.get(i).setTypePJ("0");
                 }
                 KeyboardUtils.showSoftInput(editTextInput);
                 baseRVAdapterAll.notifyDataSetChanged();
-                tv_QSMYD.setVisibility(View.VISIBLE);
-                tv_SJMYD.setVisibility(View.VISIBLE);
+//                tv_QSMYD.setVisibility(View.VISIBLE);
+//                tv_SJMYD.setVisibility(View.VISIBLE);
                 reccy_QSMYDView.setVisibility(View.VISIBLE);
                 reccy_SJMYDView.setVisibility(View.VISIBLE);
                 break;
@@ -707,8 +718,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 }
                 break;
             case R.id.ll_pingjiaGZ:
-                showToast("评价规则后台还未配置");
-//                bumpProtocolPage(1002);
+//                showToast("评价规则后台还未配置");
+                bumpProtocolPage(1007);
                 break;
             case R.id.commit_btn:
                 for (int i=0;i<orderlist.size();i++){
@@ -786,7 +797,11 @@ public class ToEvaluateShopFragment extends BaseFragment {
         List<CommentNewAddBean.UserMPCommentListDTO> userMPCommentListDTOS=new ArrayList<>();
         for (int i=0;i<orderlist.size();i++){
             CommentNewAddBean.UserMPCommentListDTO userMPCommentListDTO=new CommentNewAddBean.UserMPCommentListDTO();
-            userMPCommentListDTO.content=""+orderlist.get(i).getContentPJ();
+            if(!TextUtils.isEmpty(orderlist.get(i).getContentPJ())){
+                userMPCommentListDTO.content=""+orderlist.get(i).getContentPJ();
+            }else {
+                userMPCommentListDTO.content="用户默认五星好评";
+            }
             if(tv_NMPingJ.isSelected()){
                 userMPCommentListDTO.isHideUserName=0;
             }else {

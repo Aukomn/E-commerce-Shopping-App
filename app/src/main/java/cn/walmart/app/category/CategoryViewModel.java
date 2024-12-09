@@ -2,6 +2,7 @@ package cn.walmart.app.category;
 
 import android.annotation.SuppressLint;
 import android.util.ArrayMap;
+import android.util.Pair;
 
 import androidx.lifecycle.MutableLiveData;
 
@@ -11,18 +12,22 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
+import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
+import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
@@ -80,7 +85,7 @@ public class CategoryViewModel extends BaseViewModel {
 
                         String str = result.getData().get(String.valueOf(cateId));
                         SecondaryCategoryEntity entity = GsonUtils.fromJson(str, SecondaryCategoryEntity.class);
-                        if (entity.getChildren() != null){
+                        if (entity.getChildren() != null) {
                             for (SecondaryCategoryEntity child : entity.getChildren()) {
                                 child.setSelected(false);
                             }
@@ -119,12 +124,12 @@ public class CategoryViewModel extends BaseViewModel {
                             CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
 
                             if (isNewProduct == 1 && !resp.dataList.isEmpty()) {
-                                getProductsPrice(context, resp.dataList);
+                                getPriceAndCartQuantity(context, resp.dataList);
                             } else {
                                 if (!resp.dataList.isEmpty()) {
                                     List<CategoryProductEntity> list = categoryProduct.getValue();
                                     list.addAll(resp.dataList);
-                                    getProductsPrice(context, list);
+                                    getPriceAndCartQuantity(context, list);
                                 } else {
                                     refreshOrLoadMore.setValue(true);
                                     isHaveNext = 0;
@@ -149,8 +154,103 @@ public class CategoryViewModel extends BaseViewModel {
                 });
     }
 
-    private void getProductsPrice(BaseFragment context, List<CategoryProductEntity> list) {
-        RetrofitClient.getInstance()
+//    private void getProductsPrice(BaseFragment context, List<CategoryProductEntity> list) {
+//        Disposable subscribe = RetrofitClient.getInstance()
+//                .getNewApiService()
+//                .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(),
+//                        ShareInfo.getInstance().getPositioner())
+//                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+//                .timeout(5, TimeUnit.SECONDS)
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribeOn(Schedulers.io())
+//                .subscribe(result -> {
+//                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
+//                        List<CategoryProductsPriceEntity> productsPrice = result.getData();
+//                        for (CategoryProductEntity item : list) {
+//                            for (CategoryProductsPriceEntity priceEntity : productsPrice) {
+//                                if (Objects.equals(item.mpId, priceEntity.mpId)) {
+//                                    item.salePriceWithoutTax = priceEntity.salePriceWithoutTax;
+//                                    item.salePriceWithTax = priceEntity.salePriceWithTax;
+//                                    item.marketPrice = priceEntity.marketPrice;
+//                                    item.hermesPrice = priceEntity.hermesPrice;
+//                                    item.memberPrice = priceEntity.memberPrice;
+//                                    item.unit = priceEntity.unit;
+//
+//                                    item.stockNum = priceEntity.stockNum;
+//                                    item.hermesPriceTag = priceEntity.hermesPriceTag;
+//                                    item.hermesType = priceEntity.hermesType;
+//                                    item.optionTagList = priceEntity.optionTagList;
+//                                    item.couponTagList = priceEntity.couponTagList;
+//                                }
+//                            }
+//                        }
+//                        categoryProduct.setValue(list);
+//                    }
+//                    refreshOrLoadMore.setValue(true);
+//                    hideLoading();
+//                }, throwable -> {
+//                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+//                    hideLoading();
+//                    categoryProduct.setValue(list);
+//                    refreshOrLoadMore.setValue(true);
+//                });
+//    }
+
+    private void getPriceAndCartQuantity(BaseFragment context, List<CategoryProductEntity> list) {
+        Disposable subscribe = Observable.zip(
+                getPrices(context, list), getCartItemQuantity(context, list),
+                (pricesResponse, quantityResponse) -> new Pair<>(pricesResponse.getData(), quantityResponse.getData())
+        ).subscribe(it -> {
+            List<CategoryProductsPriceEntity> prices = it.first;
+            if (ObjectUtils.isNotEmpty(prices)) {
+                for (CategoryProductEntity item : list) {
+                    for (CategoryProductsPriceEntity priceEntity : prices) {
+                        if (Objects.equals(item.mpId, priceEntity.mpId)) {
+                            item.salePriceWithoutTax = priceEntity.salePriceWithoutTax;
+                            item.salePriceWithTax = priceEntity.salePriceWithTax;
+                            item.marketPrice = priceEntity.marketPrice;
+                            item.hermesPrice = priceEntity.hermesPrice;
+                            item.memberPrice = priceEntity.memberPrice;
+                            item.strikeThroughPrice = priceEntity.strikeThroughPrice;
+                            item.unit = priceEntity.unit;
+
+                            item.stockNum = priceEntity.stockNum;
+                            item.hermesPriceTag = priceEntity.hermesPriceTag;
+                            item.hermesType = priceEntity.hermesType;
+                            item.optionTagList = priceEntity.optionTagList;
+                            item.couponTagList = priceEntity.couponTagList;
+                        }
+                    }
+                }
+            }
+
+            Map<String, Integer> quantityMap = it.second;
+            for (CategoryProductEntity entity : list) {
+                if (entity.mpId == null) {
+                    continue;
+                }
+                String key = entity.mpId.toString();
+                if (quantityMap.containsKey(key)) {
+                    entity.quantityInCart = quantityMap.get(key);
+                } else {
+                    entity.quantityInCart = 0;
+                }
+            }
+
+            categoryProduct.setValue(list);
+            refreshOrLoadMore.setValue(true);
+            hideLoading();
+
+        }, throwable -> {
+            ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
+            hideLoading();
+            categoryProduct.setValue(list);
+            refreshOrLoadMore.setValue(true);
+        });
+    }
+
+    private Observable<BaseReq<List<CategoryProductsPriceEntity>>> getPrices(BaseFragment context, List<CategoryProductEntity> list) {
+        return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getProductPrice(getParams(list), ShareInfo.getInstance().getAreaCode(),
                         ShareInfo.getInstance().getPositioner())
@@ -158,36 +258,48 @@ public class CategoryViewModel extends BaseViewModel {
                 .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        List<CategoryProductsPriceEntity> productsPrice = result.getData();
-                        for (CategoryProductEntity item : list) {
-                            for (CategoryProductsPriceEntity priceEntity : productsPrice) {
-                                if (Objects.equals(item.mpId, priceEntity.mpId)) {
-                                    item.salePriceWithoutTax = priceEntity.salePriceWithoutTax;
-                                    item.salePriceWithTax = priceEntity.salePriceWithTax;
-                                    item.marketPrice = priceEntity.marketPrice;
-                                    item.hermesPrice = priceEntity.hermesPrice;
-                                    item.memberPrice = priceEntity.memberPrice;
-                                    item.unit = priceEntity.unit;
-
-                                    item.stockNum = priceEntity.stockNum;
-                                    item.hermesPriceTag = priceEntity.hermesPriceTag;
-                                    item.hermesType = priceEntity.hermesType;
-                                    item.optionTagList = priceEntity.optionTagList;
-                                    item.couponTagList = priceEntity.couponTagList;
-                                }
-                            }
-                        }
-                        categoryProduct.setValue(list);
+                .flatMap(it -> {
+                    if (it.isSuccess()) {
+                        return Observable.just(it);
                     }
-                    refreshOrLoadMore.setValue(true);
-                    hideLoading();
-                }, throwable -> {
-                    ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
-                    hideLoading();
-                    categoryProduct.setValue(list);
-                    refreshOrLoadMore.setValue(true);
+                    return Observable.error(new RuntimeException(it.getMessage()));
+                });
+    }
+
+    private Observable<BaseReq<Map<String, Integer>>> getCartItemQuantity(BaseFragment context, List<CategoryProductEntity> list) {
+        if (!AccountHelper.getInstance().isLogin()) {
+            BaseReq<Map<String, Integer>> response = new BaseReq<>();
+            response.setSuccess(true);
+            response.setData(new HashMap<>());
+            return Observable.just(response);
+        }
+
+        StringBuilder ids = new StringBuilder();
+        for (int i = 0, len = list.size(); i < len; i++) {
+            CategoryProductEntity entity = list.get(i);
+            if (entity.mpId == null) {
+                continue;
+            }
+            if (i != 0) {
+                ids.append(",");
+            }
+            ids.append(entity.mpId);
+        }
+
+        String storePositions = ShareInfo.getInstance().getPositioner();
+
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getCartDetail(1, 1, storePositions, ids.toString())
+                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .flatMap(it -> {
+                    if (it.isSuccess()) {
+                        return Observable.just(it);
+                    }
+
+                    return Observable.error(new RuntimeException(it.getMessage()));
                 });
     }
 
@@ -205,23 +317,6 @@ public class CategoryViewModel extends BaseViewModel {
         }
 
         return builder.toString();
-    }
-
-
-    public void getFilter(BaseFragment context) {  //筛选列表
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getFilterList(ShareInfo.getInstance().getPositioner())
-                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .timeout(5, TimeUnit.SECONDS)
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        filterData.setValue(result.getData().deliveryFilterCriteria);
-                    }
-
-                }, throwable -> filterData.setValue(new ArrayList<>()));
     }
 
     public void addCart(BaseFragment context, String goodsId, int num) {

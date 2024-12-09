@@ -29,6 +29,7 @@ public class CancelOrderReasonDialog extends Dialog {
     private final DialogCancelOrderReasonBinding binding = DialogCancelOrderReasonBinding.inflate(LayoutInflater.from(getContext()));
 
     private CancelOrderReason reason;
+    private boolean isCheckAddcat=true;
 
 
     public CancelOrderReasonDialog(@NonNull Context context, List<CancelOrderReason> list) {
@@ -47,30 +48,35 @@ public class CancelOrderReasonDialog extends Dialog {
 //        binding.recyclerView.setLayoutManager(new LinearLayoutManager(context));
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
         mAdapter.setNewData(list);
-        binding.checkboxJC.setChecked(true);
-        binding.checkboxJC.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if(binding.checkboxJC.isChecked()){
-                    binding.checkboxJC.setChecked(false);
-                }else {
-                    binding.checkboxJC.setChecked(true);
-                }
-                if (onCheckListener != null) {
-                    onCheckListener.onISAddCheck(binding.checkboxJC.isChecked());
-                }
-            }
-        });
+//        binding.checkboxJC.setChecked(true);
+//        binding.checkboxJC.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                if(binding.checkboxJC.isChecked()){
+//                    binding.checkboxJC.setChecked(false);
+//                }else {
+//                    binding.checkboxJC.setChecked(true);
+//                }
+//                if (onCheckListener != null) {
+//                    onCheckListener.onISAddCheck(binding.checkboxJC.isChecked());
+//                }
+//            }
+//        });
+        isCheckAddcat=true;
+        binding.checkboxJC.setImageResource(R.drawable.ic_checked);
         binding.llJiangbenbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(binding.checkboxJC.isChecked()){
-                    binding.checkboxJC.setChecked(false);
+                if(isCheckAddcat){
+                    isCheckAddcat=false;
+                    binding.checkboxJC.setImageResource(R.drawable.ic_unchecked);
+
                 }else {
-                    binding.checkboxJC.setChecked(true);
+                    isCheckAddcat=true;
+                    binding.checkboxJC.setImageResource(R.drawable.ic_checked);
                 }
                 if (onCheckListener != null) {
-                    onCheckListener.onISAddCheck(binding.checkboxJC.isChecked());
+                    onCheckListener.onISAddCheck(isCheckAddcat);
                 }
             }
         });

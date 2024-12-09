@@ -2,6 +2,7 @@ package cn.walmart.app.messagecenter.fragment;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -81,7 +82,8 @@ public abstract class BaseMsgFragment extends BaseFragment {
         tipView.setText(getTip());
         mAdapter.setEmptyView(emptyView);
 
-        mViewBinding.msgList.setAdapter(mAdapter);
+//        mViewBinding.msgList.setAdapter(mAdapter);
+        mAdapter.bindToRecyclerView(mViewBinding.msgList);
         LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
         mViewBinding.msgList.setLayoutManager(layoutManager);
         mViewBinding.msgList.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
@@ -104,18 +106,12 @@ public abstract class BaseMsgFragment extends BaseFragment {
             onClickMsg(item);
         });
 
-        mAdapter.setUpFetchEnable(true);
-        mAdapter.setUpFetchListener(() -> mViewModel.getMsgPage(getFragment(), 1, getMsgType()));
-
-        mAdapter.setEnableLoadMore(true);
-        mAdapter.setOnLoadMoreListener(() -> mViewBinding.msgList.post(() -> {
+        mAdapter.setOnLoadMoreListener(() -> {
             if (mCurrentPageNo < mTotalPage) {
                 mAdapter.setUpFetching(true);
                 mViewModel.getMsgPage(this, mCurrentPageNo + 1, getMsgType());
-            } else {
-                mAdapter.loadMoreEnd();
             }
-        }), mViewBinding.msgList);
+        }, mViewBinding.msgList);
     }
 
     @Override
@@ -125,23 +121,27 @@ public abstract class BaseMsgFragment extends BaseFragment {
         mViewModel = new ViewModelProvider(this).get(MsgCentreViewModel.class);
 
         mViewModel.msgPageLiveData.observe(this, orderVO -> {
+            mAdapter.setUpFetching(false);
+
             if (orderVO.succeed) {
                 mCurrentPageNo = orderVO.pageNo;
                 mTotalPage = orderVO.totalPage;
 
                 if (mCurrentPageNo == 1) {
-                    mAdapter.setUpFetching(false);
                     mAdapter.setNewData(orderVO.data);
-                } else if (mCurrentPageNo < mTotalPage) {
+                } else {
                     mAdapter.addData(orderVO.data);
+                }
+
+                if (mCurrentPageNo < mTotalPage) {
                     mAdapter.loadMoreComplete();
+                } else {
+                    mAdapter.loadMoreEnd(false);
                 }
 
             } else {
                 if (orderVO.targetPageNo > 1) {
                     mAdapter.loadMoreFail();
-                } else {
-                    mAdapter.setUpFetching(false);
                 }
             }
         });

@@ -298,7 +298,7 @@
                     android:layout_height="24dp"
                     android:layout_marginLeft="8dp"
                     android:layout_marginRight="8dp"
-                    android:src="@mipmap/ic_ls" />
+                    android:src="@mipmap/app_icon" />
 
                 <TextView
                     android:id="@+id/tv_action_name"
@@ -309,7 +309,7 @@
                     android:ellipsize="end"
                     android:gravity="center_vertical"
                     android:maxLines="1"
-                    tools:text="【年货节】1月12日联盛团快乐城梦洁专场"
+                    tools:text="【年货节】1月12日快乐城梦洁专场"
                     android:textColor="#FFB38344"
                     android:textSize="13sp"
                     android:textStyle="bold" />

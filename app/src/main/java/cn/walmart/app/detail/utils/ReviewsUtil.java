@@ -5,6 +5,7 @@ import android.view.View;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 
 import com.bumptech.glide.Glide;
@@ -29,9 +30,15 @@ public class ReviewsUtil {
         binding.viewReviewLine.setVisibility(View.VISIBLE);
         binding.tvReviewsBody.setText(data.getContent());
         binding.tvReviewsUser.setText(data.getMobile());
-        binding.tvReviewsGood.setVisibility(data.getUp() != null && "true".equals(data.getUp()) ? View.VISIBLE : View.GONE);
-        binding.viewReviewLine.setVisibility(data.getUp() != null && "true".equals(data.getUp()) ? View.VISIBLE : View.GONE);
-        binding.tvReviewsDateLocation.setText(String.format(Locale.getDefault(), "%s 发布于 %s", data.getCreateTime(), TextUtils.isEmpty(data.getCityName()) ? "***" : data.getCityName()));
+
+        binding.tvReviewsGood.setVisibility(data.getUp() != null ? View.VISIBLE : View.GONE);
+        binding.viewReviewLine.setVisibility(data.getUp() != null ? View.VISIBLE : View.GONE);
+        if (data.getUp() != null) {
+            boolean good = "true".equals(data.getUp());
+            binding.tvReviewsGood.setText(good ? "赞了该商品" : "踩了该商品");
+            binding.tvReviewsGood.setTextColor(good ? 0xffffb025 : 0xffc9cdcf);
+            binding.tvReviewsGood.setCompoundDrawablesWithIntrinsicBounds(ContextCompat.getDrawable(binding.tvReviewsGood.getContext(), good ? R.drawable.ic_goods_reviews_good : R.drawable.ic_goods_comment_down), null, null, null);
+        }
         if (!isDetail && !TextUtils.isEmpty(data.getMpAttr())) {
             binding.tvReviewsBuy.setVisibility(View.VISIBLE);
             binding.tvReviewsBuy.setText(String.format(Locale.getDefault(), "已购 %s", data.getMpAttr()));
@@ -39,10 +46,13 @@ public class ReviewsUtil {
             binding.tvReviewsBuy.setVisibility(View.GONE);
             binding.viewReviewLine.setVisibility(View.GONE);
         }
-        if (binding.recycler.getItemDecorationCount() == 0) {
-            binding.recycler.addItemDecoration(new GridSpacingItemDecoration(4, (int) (binding.recycler.getContext().getResources().getDisplayMetrics().density * 6), false));
-        }
         binding.clMiddleLayout.setVisibility(binding.tvReviewsBuy.getVisibility() == View.GONE && binding.tvReviewsGood.getVisibility() == View.GONE ? View.GONE : View.VISIBLE);
+
+        binding.tvReviewsDateLocation.setText(String.format(Locale.getDefault(), "%s 发布于 %s", data.getCreateTime(), TextUtils.isEmpty(data.getCityName()) ? "***" : data.getCityName()));
+
+        if (binding.recycler.getItemDecorationCount() == 0) {
+            binding.recycler.addItemDecoration(new GridSpacingItemDecoration(4, binding.recycler.getContext().getResources().getDimensionPixelSize(R.dimen.dp_6), false));
+        }
         binding.recycler.setLayoutManager(new GridLayoutManager(binding.recycler.getContext(), 4));
         List<String> picUrlList;
         if (isDetail) {

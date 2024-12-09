@@ -38,10 +38,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:drawablePadding="4dp"
-            android:text="赞了该商品"
-            android:textColor="#FFB025"
             android:textSize="12sp"
-            app:drawableStartCompat="@drawable/ic_goods_reviews_good"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
