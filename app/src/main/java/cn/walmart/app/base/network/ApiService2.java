@@ -280,7 +280,6 @@ import retrofit2.http.PartMap;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 import retrofit2.http.QueryMap;
-import retrofit2.http.QueryName;
 import retrofit2.http.Url;
 
 /**
@@ -3070,8 +3069,8 @@ public interface ApiService2 {
      * 获取消息列表
      */
     @GET("/social-web/frontapi/mynewscenter/msg/info/list")
-    Observable<BaseReq<MsgPage>> getMsgPage(@QueryName int pageNo, @QueryName int pageSize,
-                                            @QueryName int messageType, @QueryName boolean isUpdate);
+    Observable<BaseReq<MsgPage>> getMsgPage(@Query("pageNo") int pageNo, @Query("pageSize") int pageSize,
+                                            @Query("messageType") int messageType, @Query("isUpdate") boolean isUpdate);
 
     /**
      * 全部消息已读-清除未读消息
