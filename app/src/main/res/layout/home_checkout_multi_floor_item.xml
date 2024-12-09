@@ -136,7 +136,7 @@
             android:layout_alignParentRight="true"
             android:drawableRight="@mipmap/arrow_dark_big"
             android:drawablePadding="4dp"
-            android:text="家门口"
+            android:text="请选择"
             android:textColor="#ff111314"
             android:textSize="14sp" />
 

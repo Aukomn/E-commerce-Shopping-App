@@ -2305,9 +2305,19 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         options.put("positioner", positioner);
         options.put("orderId", orderId);
         options.put("sessionId", sessionId);
-        options.put("placeCode", checkPlaceItem.getCode());
-        options.put("scopeCode", checkScopeItem.getCode());
-        options.put("enable", true);
+        if(checkPlaceItem == null && checkScopeItem == null){
+            options.put("enable", false);
+        } else {
+            options.put("enable", true);
+        }
+        if(checkPlaceItem != null && checkScopeItem == null){
+            options.put("placeCode", checkPlaceItem.getCode());
+            options.put("scopeCode", "2");
+        }
+        if(checkPlaceItem != null && checkScopeItem != null){
+            options.put("placeCode", checkPlaceItem.getCode());
+            options.put("scopeCode", checkScopeItem.getCode());
+        }
         options.put("activityPlatform", 1);
         options.put("businessType", 1);//普通购物车结算
         HttpObserver<WalmartCheckoutBean> httpObserver = new HttpObserver<WalmartCheckoutBean>(_mActivity) {
