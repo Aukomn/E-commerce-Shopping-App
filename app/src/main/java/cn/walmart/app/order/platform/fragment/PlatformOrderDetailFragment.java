@@ -1331,16 +1331,34 @@ public class PlatformOrderDetailFragment extends BaseFragment {
      * @param needPaymentAmount 支付金额
      */
     private void showPaymentPopup(String orderCode, double needPaymentAmount, boolean isRecharge) {
-//        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), isRecharge, this);
-        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), this,orderCode,needPaymentAmount+"");
+        getPayGatewayNew(orderCode,needPaymentAmount);
 
-        mPaymentPopup.setOnPaymentListener(() -> {
-            //付款成功，刷新列表
-            getGoodList();
-        });
-        mPaymentPopup.setOrderNoWithPaymentAmount(orderCode, needPaymentAmount);
-        mPaymentPopup.showPopupWindow();
     }
+    public void getPayGatewayNew(String orderCode,double needPaymentAmount) {
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getPayGatewayWalmart("0", orderCode, "1")
+                .map(new ResultCodeTransformFunction<>())
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    PaymentPopup  mPaymentPopup = new PaymentPopup(getContext(),result, this,orderCode,needPaymentAmount+"");
+                    mPaymentPopup.setOnPaymentListener(() -> {
+                        //付款成功，刷新列表
+                        getGoodList();
+                    });
+                    mPaymentPopup.showPopupWindow();
+                    if(!result.getCode().equals("0")){
+                        showToast(""+result.getMessage());
+                    }
+                    hideLoading();
+                }, throwable -> {
+                    hideLoading();
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
 
     /**
      * 退款详情 - 请求 售后列表

@@ -1116,7 +1116,7 @@ public class OrderListFragment extends BaseFragment {
                    hideLoading();
                 }, throwable -> {
                     hideLoading();
-                    showToast("系统异常："+throwable.getMessage());
+//                    showToast("系统异常："+throwable.getMessage());
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
