@@ -315,12 +315,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     AutoDismissDialog autoDismissDialog;
 
     private void showAutoDismissDialog() {
-        if (TextUtils.isEmpty(mCouonDec)) {
-            return;
-        }
+
         autoDismissDialog = new AutoDismissDialog(getContext());
-        autoDismissDialog.setCanceledOnTouchOutside(true);
-        autoDismissDialog.setCancelable(true);
+        autoDismissDialog.setCanceledOnTouchOutside(false);
+        autoDismissDialog.setCancelable(false);
 
         if (!autoDismissDialog.isShowing()) {
             autoDismissDialog.show();
