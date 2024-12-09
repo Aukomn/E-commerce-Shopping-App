@@ -16,6 +16,11 @@ import android.widget.RelativeLayout;
  * @author j0d0pdy
  */
 public class AddToCartAnimator {
+
+    public static final String TYPE_CATEGORY = "TYPE_CATEGORY";
+    public static final String TYPE_SEARCH = "TYPE_SEARCH";
+    public static final String TYPE_IMPROVE = "TYPE_IMPROVE";
+
     private final Context context;
     private final ViewGroup rootView;
     private final View cartView;
@@ -33,7 +38,7 @@ public class AddToCartAnimator {
      * @param sourceView        The view where animation starts (e.g., "Add to Cart" button)
      * @param productImageResId Resource ID of the product image to animate
      */
-    public void startAnimation(View sourceView, int productImageResId, Runnable onFinish) {
+    public void startAnimation(View sourceView, int productImageResId, Runnable onFinish, String fromType) {
         // Get the locations on screen
         int[] sourceLocation = new int[2];
         int[] cartLocation = new int[2];
@@ -68,11 +73,23 @@ public class AddToCartAnimator {
         float endX = cartLocation[0];
         float endY = cartLocation[1];
 
-        // Control point for bezier curve (peak of the arc)
         float controlX = (startX + endX) / 2f;
+        float controlY = (startY + endY) / 2f;
 
-        // Adjust this value to change arc height
-        float controlY = Math.min(startY, endY) - 300f;
+        switch (fromType) {
+            case TYPE_CATEGORY:
+                // Control point for bezier curve (peak of the arc)
+                controlX = (startX + endX) / 2f;
+                // Adjust this value to change arc height
+                controlY = Math.min(startY, endY) - 300f;
+                break;
+            case TYPE_SEARCH:
+            case TYPE_IMPROVE:
+                float marginY = Math.abs(startY - endY);
+                controlX = Math.min(startX, endX) - marginY / 2;
+                controlY = (startY + endY) / 2f;
+                break;
+        }
 
         // Create path for curved motion
         Path path = new Path();

@@ -434,7 +434,8 @@ public class CategoryFragment extends BaseFragment {
             addToCartAnimator.startAnimation(
                     Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),
                     R.mipmap.ic_add,
-                    () -> mViewModel.addCart(CategoryFragment.this, String.valueOf(item.mpId), 1)
+                    () -> mViewModel.addCart(CategoryFragment.this, String.valueOf(item.mpId), 1),
+                    AddToCartAnimator.TYPE_CATEGORY
             );
         });
 

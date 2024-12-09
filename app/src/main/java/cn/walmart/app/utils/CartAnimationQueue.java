@@ -34,7 +34,8 @@ public class CartAnimationQueue {
 
         isAnimating = true;
         AnimationItem item = animationQueue.poll();
-        animator.startAnimation(item.sourceView, item.productImageResId, item.onFinish);
+        animator.startAnimation(item.sourceView, item.productImageResId, item.onFinish,
+                AddToCartAnimator.TYPE_CATEGORY);
 
         // Start next animation after delay
         // Delay between animations

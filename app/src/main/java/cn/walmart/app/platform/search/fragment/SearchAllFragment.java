@@ -5,9 +5,9 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -36,6 +36,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -48,9 +49,6 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
-import cn.walmart.app.category.FieldType;
-import cn.walmart.app.category.FilterEntity;
-import cn.walmart.app.category.SortType;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.globalshop.GlobalShopFragment;
@@ -73,6 +71,7 @@ import cn.walmart.app.platform.search.helper.IGoodsCallback;
 import cn.walmart.app.platform.search.widget.CustomDrawerPopupView;
 import cn.walmart.app.platform.search.widget.SortPop;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
+import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.ToastUtil;
@@ -95,6 +94,8 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
     @BindView(R.id.et_key)
     TextView et_key;
+    @BindView(R.id.btn_cart)
+    ImageView btn_cart;
     @BindView(R.id.tv_cart_badge)
     BadgeValueTextView tv_cart_badge;
     @BindView(R.id.recyclerView)
@@ -476,7 +477,17 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
             AddCartReq params = AddCartReq.getParams();
             params.detail = req;
-            detailsViewModel.addCart(SearchAllFragment.this, params);
+//            detailsViewModel.addCart(SearchAllFragment.this, params);
+
+            // 加购物车动画
+            ViewGroup rootView = (ViewGroup) getRootView();
+            AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, btn_cart);
+            addToCartAnimator.startAnimation(
+                    Objects.requireNonNull(mAdapter.getViewByPosition(recyclerView, position, R.id.btn_add)),
+                    R.mipmap.ic_add,
+                    () -> detailsViewModel.addCart(SearchAllFragment.this, params),
+                    AddToCartAnimator.TYPE_SEARCH
+            );
         });
 
         refreshLayout.setEnableRefresh(false);
