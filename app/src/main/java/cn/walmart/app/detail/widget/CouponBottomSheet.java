@@ -19,6 +19,9 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.target.CustomTarget;
+import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
@@ -144,14 +147,25 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                         itemBinding.tvCouponDate.setVisibility(couponTag.getStartTime() != null && couponTag.getEndTime() != null ? View.VISIBLE : View.GONE);
                         if (couponTag.getIsInterestCard() != null && couponTag.getIsInterestCard() == 1) {
 
-                            SpannableString spannableString = new SpannableString("  " + couponTag.getTitle());
-                            Drawable drawable = ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.ic_goods_coupon_card_tag);
-                            if (drawable != null) {
-                                drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-                                ImageSpan imageSpan = new ImageSpan(drawable, ImageSpan.ALIGN_BOTTOM);
-                                spannableString.setSpan(imageSpan, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-                            }
-                            itemBinding.tvCouponTitle.setText(spannableString);
+                            final SpannableString spannableString = new SpannableString("  " + couponTag.getTitle());
+                            Glide.with(Objects.requireNonNull(getContext()))
+                                    .load(R.drawable.ic_goods_coupon_card_tag)
+                                    .into(new CustomTarget<Drawable>() {
+                                        @Override
+                                        public void onResourceReady(@NonNull Drawable drawable, @Nullable Transition<? super Drawable> transition) {
+                                            float aspectRatio = (float) drawable.getIntrinsicWidth() / (float) drawable.getIntrinsicHeight();
+                                            int calculatedWidth = (int) (itemBinding.tvCouponTitle.getLineHeight() * aspectRatio);
+                                            drawable.setBounds(0, 0, calculatedWidth, itemBinding.tvCouponTitle.getLineHeight());
+                                            ImageSpan imageSpan = new ImageSpan(drawable, ImageSpan.ALIGN_BOTTOM);
+                                            spannableString.setSpan(imageSpan,0,1,Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                                            itemBinding.tvCouponTitle.setText(spannableString);
+                                        }
+
+                                        @Override
+                                        public void onLoadCleared(@Nullable Drawable placeholder) {
+                                        }
+                                    });
+
                             itemBinding.ivCouponStartBg.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.ic_goods_coupon_card_bg));
                             itemBinding.tvCouponPrice.setTextColor(0xff014680);
                             itemBinding.tvCouponDesc.setTextColor(0xff014680);
