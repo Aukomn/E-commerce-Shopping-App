@@ -27,6 +27,8 @@ import java.util.Objects;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentGoodsDetailBinding;
 import cn.walmart.app.detail.adapter.BannerVideoHolder;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import me.yokeyword.fragmentation.SupportFragment;
 
@@ -220,7 +222,11 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         });
         binding.fab.setOnClickListener(v -> binding.nestedScrollView.smoothScrollTo(0, productTop));
         binding.btnAddCart.setOnClickListener(v -> {
-            viewModel.addCart(getGoodsId(), 1);
+            if (AccountHelper.getInstance().isLogin()) {
+                viewModel.addCart(getGoodsId(), 1);
+            } else {
+                startActivity(new Intent(getContext(), LoginActivity.class));
+            }
         });
         binding.moduleProduct.banner.addOnPageChangeListener(new OnPageChangeListener() {
             @Override
@@ -356,7 +362,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     public void onDestroyView() {
         super.onDestroyView();
         GSYVideoManager.releaseAllVideos();
-        if(moduleProduct!=null){
+        if (moduleProduct != null) {
             moduleProduct.onDestroyView();
             moduleReviews.onDestroyView();
             moduleFeature.onDestroyView();

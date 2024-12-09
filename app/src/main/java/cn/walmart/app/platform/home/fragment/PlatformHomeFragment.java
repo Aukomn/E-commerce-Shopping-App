@@ -649,7 +649,7 @@ public class PlatformHomeFragment extends BaseFragment {
     private void initRecyclerView() {
         linearLayoutManager = new LinearLayoutManager(getContext());
         mContainerRV.setLayoutManager(linearLayoutManager);
-//        mContainerRV.addOnScrollListener(getOnScrollChangeListener());
+        mContainerRV.addOnScrollListener(getOnScrollChangeListener());
         mContainerRV.setItemViewCacheSize(20);
         mContainerRV.setHasFixedSize(true);
         mContainerRV.setItemAnimator(null);

@@ -47,6 +47,7 @@ import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.cart.fragment.CartFragment;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
@@ -60,7 +61,6 @@ import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.ShakeHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToMemberCodeUtil;
-import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.TabLayout;
 import cn.walmart.app.widget.tabBar.TabWalmartBean;
@@ -160,7 +160,7 @@ public class MainFragment extends BaseFragment {
         if (isNetTab) {
             RetrofitClient.getInstance()
                     .getNewApiService()
-                    .getPageWidget("zh_CN", "22", "", "",0f, 0f, "", null, null, null)
+                    .getPageWidget("zh_CN", "22", "", "", 0f, 0f, "", null, null, null)
                     .map(new ResultCodeTransformFunction<>())
                     .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
@@ -273,7 +273,7 @@ public class MainFragment extends BaseFragment {
                                 AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
                                 AccountHelper.getInstance().getToken());
                     } else {
-                        ToastUtil.alertCenter(getContext(), "请先登录");
+                        startActivity(new Intent(getContext(), LoginActivity.class));
                     }
                     return true;
                 } else if (position == TAB_INDEX_DISCOVER) {
