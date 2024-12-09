@@ -60,6 +60,7 @@ import cn.walmart.app.launcher.bean.SignEntryResponse;
 import cn.walmart.app.login.bean.EncryptionBean;
 import cn.walmart.app.login.bean.LoginResult;
 import cn.walmart.app.login.bean.LoginUTBean;
+import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.bean.WXAccessTokenBean;
 import cn.walmart.app.login.bean.WXLoginResultBean;
 import cn.walmart.app.utils.CacheUtil;
@@ -169,7 +170,8 @@ public class LoginActivity extends HyperBaseActivity {
             showTipsDialog(0);
             return;
         }
-        if (!StringUtil.isMoile(Objects.requireNonNull(binding.editPhoneNumber.getText()).toString())) {
+        String phone = Objects.requireNonNull(binding.editPhoneNumber.getText()).toString();
+        if (!StringUtil.isMoile(phone)) {
             showToast("请输入正确手机号");
             return;
         }
@@ -193,6 +195,15 @@ public class LoginActivity extends HyperBaseActivity {
                                 if (result.getData().getIsNew()) {
                                     EventBus.getDefault().post(new MoneyCardEvent());
                                 }
+                                //提前保存用户手机号，防止返回个人中心没有及时更新，不显示用户手机号
+                                UserInfoBean userInfoBean = new UserInfoBean();
+                                UserInfoBean.UserInfo userInfo = new UserInfoBean.UserInfo();
+                                String phoneNumber = phone.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+                                userInfo.setMobile(phoneNumber);
+                                UserInfoBean.Data data = new UserInfoBean.Data();
+                                data.setUserInfo(userInfo);
+                                userInfoBean.setData(data);
+                                AccountHelper.getInstance().setUserInfo(userInfoBean);
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
                             } else {
                                 assert result != null;
