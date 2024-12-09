@@ -73,6 +73,14 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
         afterSalesListorderAdapter=new OnLineAfterSalesListorderAdapter();
         dataDTOList=new ArrayList<>();
         binding.recyclerview.setAdapter(afterSalesListorderAdapter);
+        binding.tvNodata.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                page=1;
+                dataDTOList.clear();
+                myreverseordercenterquerylist();
+            }
+        });
         binding.smartrefreshlayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
@@ -225,6 +233,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                 });
     }
     public void myreverseordercenterquerylist() {
+        showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .myreverseordercenterquerylist(page + "",limit,orderCodeIds)
@@ -241,7 +250,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                         try {
                             String result = responseBody.string();
                             Log.v("--->myreverseorde",result);
-                            AfterOrderBean afterOrderBean  =  JSON.parseObject(result, AfterOrderBean.class);
+                            AfterOrderBean afterOrderBean  = JSON.parseObject(result, AfterOrderBean.class);
                             if(afterOrderBean.getCode().equals("0")){
                                 if(!afterOrderBean.getData().isEmpty()&&afterOrderBean.getData().size()>0){
                                     dataDTOList.addAll(afterOrderBean.getData());
@@ -250,6 +259,13 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                                     binding.smartrefreshlayout.setEnableLoadMore(false);
                                 }else {
                                     binding.smartrefreshlayout.setEnableLoadMore(true);
+                                }
+                                if(dataDTOList.size()>0){
+                                    binding.smartrefreshlayout.setVisibility(View.VISIBLE);
+                                    binding.tvNodata.setVisibility(View.GONE);
+                                }else {
+                                    binding.smartrefreshlayout.setVisibility(View.GONE);
+                                    binding.tvNodata.setVisibility(View.VISIBLE);
                                 }
                             }
                             afterSalesListorderAdapter.setNewData(dataDTOList);
@@ -261,12 +277,13 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
 
                     @Override
                     public void onError(Throwable e) {
-                        Log.v("--->myreverseord", e.getMessage());
+                        binding.smartrefreshlayout.setVisibility(View.GONE);
+                        binding.tvNodata.setVisibility(View.VISIBLE);
                     }
 
                     @Override
                     public void onComplete() {
-
+                     hideLoading();
                     }
                 });
     }

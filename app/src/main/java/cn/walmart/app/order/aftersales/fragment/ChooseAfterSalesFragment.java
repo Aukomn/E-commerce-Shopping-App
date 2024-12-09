@@ -603,7 +603,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
     private void showCancelDialog(  List<CancelOrderReason> list) {
         Log.v("--->CancelOrderReason","CancelOrderReason="+new Gson().toJson(list));
-        ApplySaleOrderReasonDialog1.newInstance(getContext(), list)
+        ApplySaleOrderReasonDialog1.newInstance(getContext(), list,returnReason)
                 .setOnCheckListener(item -> {
                     tv_select_reason.setText(item.value);
                     cancelOrderReason = item;
