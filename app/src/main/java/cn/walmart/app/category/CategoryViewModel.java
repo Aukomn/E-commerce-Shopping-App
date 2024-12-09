@@ -80,7 +80,7 @@ public class CategoryViewModel extends BaseViewModel {
 
                         String str = result.getData().get(String.valueOf(cateId));
                         SecondaryCategoryEntity entity = GsonUtils.fromJson(str, SecondaryCategoryEntity.class);
-                        if (entity.getChildren() != null){
+                        if (entity.getChildren() != null) {
                             for (SecondaryCategoryEntity child : entity.getChildren()) {
                                 child.setSelected(false);
                             }
@@ -205,23 +205,6 @@ public class CategoryViewModel extends BaseViewModel {
         }
 
         return builder.toString();
-    }
-
-
-    public void getFilter(BaseFragment context) {  //筛选列表
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getFilterList(ShareInfo.getInstance().getPositioner())
-                .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .timeout(5, TimeUnit.SECONDS)
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        filterData.setValue(result.getData().deliveryFilterCriteria);
-                    }
-
-                }, throwable -> filterData.setValue(new ArrayList<>()));
     }
 
     public void addCart(BaseFragment context, String goodsId, int num) {

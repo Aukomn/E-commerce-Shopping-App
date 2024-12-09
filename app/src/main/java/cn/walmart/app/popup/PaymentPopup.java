@@ -44,6 +44,7 @@ import cn.walmart.app.event.PayEvent;
 
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
 
+import cn.walmart.app.order.platform.bean2.PayGatewayListBean;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.pay.dialog.PayPassDialog;
 import cn.walmart.app.pay.dialog.PayPassView;
@@ -175,7 +176,30 @@ public class PaymentPopup extends BasePopupWindow {
             }
         });
 
-        initViews();
+        initViews(null);
+    }
+    public PaymentPopup(Context context,PayGatewayListBean paymentChannelVO, BaseFragment fragment, String orderCode, String orderAmount) {
+        super(context);
+        mFragment = fragment;
+        this.orderCode = orderCode;
+        this.orderAmount = orderAmount;
+        setOutSideDismiss(true);
+        setPopupGravity(Gravity.BOTTOM);
+
+        this.setOnBeforeShowCallback((contentView, anchorView, hasShowAnimate) -> {
+            if (!EventBus.getDefault().isRegistered(PaymentPopup.this)) {
+                EventBus.getDefault().register(PaymentPopup.this);
+            }
+            return true;
+        });
+        this.setOnDismissListener(new OnDismissListener() {
+            @Override
+            public void onDismiss() {
+                EventBus.getDefault().unregister(PaymentPopup.this);
+            }
+        });
+
+        initViews(paymentChannelVO);
     }
     public void setOnPaymentListener(OnPaymentListener onPaymentListener) {
         this.onPaymentListener = onPaymentListener;
@@ -194,7 +218,7 @@ public class PaymentPopup extends BasePopupWindow {
     protected Animation onCreateDismissAnimation() {
         return SimpleAnimationUtils.getTranslateVerticalAnimation(0f, 1.0f, 400);
     }
-    private void initViews() {
+    private void initViews(PayGatewayListBean payGatewayListBean) {
         findViewById(R.id.iv_close).setOnClickListener(onClickListener);
         mPaymentAmountTV = findViewById(R.id.tv_payment_money);
         mPaymentAmountTV.setText(String.format("%s", PriceUtils.formatPrice(orderAmount,false)));
@@ -210,6 +234,9 @@ public class PaymentPopup extends BasePopupWindow {
 
         mImmediatelyPaymentBtn = findViewById(R.id.btn_immediately_payment);
         mImmediatelyPaymentBtn.setOnClickListener(onClickListener);
+        if(payGatewayListBean!=null){
+            mRechargeChannelItemAdapter.setNewData(PayGatewayInfo.getInstance().getPayGatewayList(payGatewayListBean, false, true));
+        }
 
     }
 
@@ -358,17 +385,21 @@ public class PaymentPopup extends BasePopupWindow {
                         if("PAY_SUCCESS".equals(payStatus)){
                             dismiss();
                             if("PAY_SUCCESS".equals(payStatus)){
-                                if(mFragment!=null)
-                                mFragment.showToast(payResult);
-                                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", true, null));
+                                if(mFragment!=null){
+                                    mFragment.showToast(payResult);
+                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", true, null));
+
+                                }
                             } else {
-                                if(mFragment!=null)
-                                mFragment.showToast(payResult);
-                                mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount+"", false, null, null));
+                                if(mFragment!=null) {
+                                    mFragment.showToast(payResult);
+                                    mFragment.startWithPop(PaymentResultFragment.newInstance(orderCode, null, orderAmount + "", false, null, null));
+                                }
                             }
                         } else {
-                            if(mFragment!=null)
-                            mFragment.showToast(payResult);
+                            if(mFragment!=null){
+                                mFragment.showToast(payResult);
+                            }
                         }
                     }
                 }, throwable -> {

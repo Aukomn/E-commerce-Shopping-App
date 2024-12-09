@@ -2,7 +2,6 @@ package cn.walmart.app.category;
 
 import android.graphics.Color;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -29,7 +28,6 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
 import cn.walmart.app.detail.GoodsDetailFragment;
-import cn.walmart.app.event.CartEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.CategoryEvent;
 import cn.walmart.app.login.AccountHelper;
@@ -38,7 +36,6 @@ import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.widget.FilterView;
 import cn.walmart.app.utils.AddToCartAnimator;
-import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;

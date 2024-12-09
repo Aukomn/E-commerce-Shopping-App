@@ -20,7 +20,7 @@
             android:id="@+id/right_item_icon"
             android:layout_width="66dp"
             android:layout_height="66dp"
-            android:src="@mipmap/ic_platform_no" />
+            android:src="@mipmap/app_icon" />
 
         <TextView
             android:id="@+id/right_item_text"

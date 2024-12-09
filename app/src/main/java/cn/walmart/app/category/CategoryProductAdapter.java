@@ -89,19 +89,6 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     private void setDeliveryAndCoupon(BaseViewHolder holder, CategoryProductEntity item) {
         setDeliveryLabel(holder.getView(R.id.iv_label_delivery), item.deliveryTags);
 
-//        final List<CategoryProductsPriceEntity.CouponTag> couponTagList = new ArrayList<>();
-//        CategoryProductsPriceEntity.CouponTag couponTagTest = new CategoryProductsPriceEntity.CouponTag();
-//        couponTagTest.isInterestCard = 0;
-//        couponTagTest.tagDesc = "哈哈哈想不到吧";
-//        couponTagList.add(couponTagTest);
-//        item.couponTagList = couponTagList;
-
-//        final List<CategoryProductsPriceEntity.OptionTag> optionTagList = new ArrayList<>();
-//        CategoryProductsPriceEntity.OptionTag optionTagTest = new CategoryProductsPriceEntity.OptionTag();
-//        optionTagTest.tagDesc = "哈哈哈哈";
-//        optionTagList.add(optionTagTest);
-//        item.optionTagList = optionTagList;
-
         // 优惠券和省钱卡
         if (CollectionUtils.isNotEmpty(item.couponTagList)) {
             CategoryProductsPriceEntity.CouponTag couponTag = item.couponTagList.get(0);

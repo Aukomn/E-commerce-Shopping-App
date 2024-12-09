@@ -179,7 +179,7 @@ public class OpenSuperVipFragment extends BaseFragment {
                         final UserInfoBean userInfo = AccountHelper.getInstance().getUserInfo();
                         if (userInfo != null) {
                             final String avatarUrl = userInfo.getData().getUserInfo().getHeadPicUrl();
-                            Glide.with(getContext()).load(avatarUrl).placeholder(R.mipmap.ic_avatar_action).into(avatar);
+                            Glide.with(getContext()).load(avatarUrl).placeholder(R.mipmap.app_icon).into(avatar);
                         }
                         mobileText.setText(mobile);
                         validTimeText.setText(memberInfoBean.getData().getConsumersPremiumInfoResponseData().get(0).getMaxDate() + "  到期");

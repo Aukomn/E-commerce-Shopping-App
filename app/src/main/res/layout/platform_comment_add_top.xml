@@ -20,7 +20,7 @@
             android:layout_height="50dp"
             android:layout_marginLeft="12.5dp"
             android:scaleType="fitXY"
-            android:src="@mipmap/ic_avatar_normal" />
+            android:src="@mipmap/app_icon" />
 
 
         <TextView
@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_marginLeft="13dp"
-            android:text="联盛九江快乐城店"
+            android:text="快乐城店"
             android:textColor="@color/color_333333"
             android:textSize="15sp"
             android:textStyle="bold" />

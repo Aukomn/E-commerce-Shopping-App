@@ -497,7 +497,7 @@ public class MoneyCardFragment extends BaseFragment {
      */
     private void showPaymentPopup(String orderCode, double needPaymentAmount) {
 //        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), false, (BaseFragment) getParentFragment());
-        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), (BaseFragment) getParentFragment(),orderCode,needPaymentAmount+"");
+        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), MoneyCardFragment.this,orderCode,needPaymentAmount+"");
         mPaymentPopup.setOnPaymentListener(() -> {
             startWithPop(PaymentResultFragment.newInstance(orderCode, null, needPaymentAmount+"", true, null));
         });
