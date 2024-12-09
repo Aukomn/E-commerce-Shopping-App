@@ -4,7 +4,6 @@ import static cn.walmart.app.utils.BitmapUtils.zoomImg;
 import static cn.walmart.app.utils.StringUtil.floatToString;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
@@ -83,12 +82,9 @@ import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
-import cn.walmart.app.detail.entity.CouponTag;
 import cn.walmart.app.dialog.CornerRound;
 import cn.walmart.app.event.CartNumberEvent;
-import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.PictureEntityEvent;
-import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
@@ -118,7 +114,6 @@ import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
 import cn.walmart.app.platform.usercenter.fragment.CardRechargeFragment;
 import cn.walmart.app.platform.usercenter.fragment.CommentCenterFragment;
 import cn.walmart.app.platform.usercenter.fragment.MoneyCardFragment;
-import cn.walmart.app.platform.usercenter.model.ServiceNavItem;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
@@ -215,8 +210,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     Banner lyUserCenterAd;
     @BindView(R.id.clCardView)
     ConstraintLayout clCardView;
-    @BindView(R.id.ll_login_register)
-    LinearLayout ll_login_register;
 
     private UserMoneyCardListAdapter couponListAdapter;
     private BaseQuickAdapter<CategoryProductEntity, BaseViewHolderExt> mGoodsAdapter;
@@ -229,30 +222,16 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             R.id.tv_check_orders, R.id.ly_pre_payment,
             R.id.ly_pre_distribution, R.id.ly_distribution, R.id.ly_consumed_order, R.id.ly_refund_after_sales
             , R.id.tv_login_or_register, R.id.coupon_ly, R.id.iv_avatar, R.id.ly_about, R.id.ly_card, R.id.ly_pre_service,
-             R.id.ly_receive_address,R.id.ll_login_register})
+             R.id.ly_receive_address})
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_message:
                 // 右上角 - 消息中心
                 startMessageIfLogin();
                 break;
-            case R.id.ll_login_register:
-                // 登录/注册
-                /*if(AccountHelper.getInstance().isLogin()){
-                    ((SupportFragment) getParentFragment()).start(new PersonalInfoFragment());
-                }else{
-                    // 登录/注册
-                    AccountHelper.getInstance().doLoginIfNeed(this, null);
-                }*/
-                break;
             case R.id.tv_login_or_register:
-                if(AccountHelper.getInstance().isLogin()){
-                    ((SupportFragment) getParentFragment()).start(new PersonalInfoFragment());
-                }else{
-                    // 登录/注册
-                    AccountHelper.getInstance().doLoginIfNeed(this, null);
-                }
-
+                // 登录/注册
+                AccountHelper.getInstance().doLoginIfNeed(this, null);
                 break;
             case R.id.tv_check_orders:
                 // 查看全部订单 (我的订单)
@@ -349,28 +328,13 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }
-    /*        try {
-                //final String moblie = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
-                if(null != AccountHelper.getInstance().getUserInfo()){
-                    if(null != AccountHelper.getInstance().getUserInfo().getData()){
-                        if(null != AccountHelper.getInstance().getUserInfo().getData().getUserInfo()){
-                            UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
-                            String mobile = userInfoBean.getMobile();
-                            String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
-                            mLoginWithRegisterTV.setText(phoneNumber);
-
-                        }
-                    }
-                }
-
-                *//*mLoginWithRegisterTV.setClickable(false);*//*
-            } catch (NullPointerException e) {
-                e.printStackTrace();
-                mFragment.showToast(e.toString());
-            }*/
             try {
-                final String moblie = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
-                mLoginWithRegisterTV.setText(moblie);
+                //final String moblie = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
+                UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
+                String mobile = userInfoBean.getMobile();
+                String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+                mLoginWithRegisterTV.setText(phoneNumber);
+                mLoginWithRegisterTV.setClickable(false);
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }
@@ -424,7 +388,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         getGoodsShoppingAction(true,false);
         initGoodsShoopingView(null);
         getUserCenterAdInfo();
-
     }
 
     /**
@@ -1299,24 +1262,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             listObj.setMinPrice(!"null".equals(entityParam.memberPrice) && (null != entityParam.memberPrice)?entityParam.memberPrice:0);
         }
         return listObj;
-    }
-
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    public void onLoginSuccess(LoginSuccessEvent event) {
-        if(null != event){
-            if ("refreshAction".equals(event.getToken())){
-                    try {
-                        UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
-                        String mobile = userInfoBean.getMobile();
-                        String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
-                        mLoginWithRegisterTV.setText(phoneNumber);
-                        /*mLoginWithRegisterTV.setClickable(false);*/
-                    } catch (NullPointerException e) {
-                        e.printStackTrace();
-                        mFragment.showToast(e.toString());
-                    }
-            }
-        }
     }
 
     /**
