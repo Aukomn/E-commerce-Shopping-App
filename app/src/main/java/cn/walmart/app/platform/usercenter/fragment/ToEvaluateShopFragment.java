@@ -294,14 +294,20 @@ public class ToEvaluateShopFragment extends BaseFragment {
             @Override
             public void onBind(BaseViewHolder holder, int position) {
                 TextView tv_shuxing=holder.getTextView(R.id.tv_shuxing);
-                tv_shuxing.setText(satisfactionDataBeanListQS.get(position).name);
-                if(satisfactionDataBeanListQS.get(position).isSelect()){
-                    tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
-                    tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
+                if(position<=5){
+                    tv_shuxing.setVisibility(View.VISIBLE);
+                    tv_shuxing.setText(satisfactionDataBeanListQS.get(position).name);
+                    if(satisfactionDataBeanListQS.get(position).isSelect()){
+                        tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
+                        tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
+                    }else {
+                        tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_shuxing_item));
+                        tv_shuxing.setTextColor(Color.parseColor("#111314"));
+                    }
                 }else {
-                    tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_shuxing_item));
-                    tv_shuxing.setTextColor(Color.parseColor("#111314"));
+                    tv_shuxing.setVisibility(View.GONE);
                 }
+
                 tv_shuxing.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
@@ -331,14 +337,20 @@ public class ToEvaluateShopFragment extends BaseFragment {
             @Override
             public void onBind(BaseViewHolder holder, int position) {
                 TextView tv_shuxing=holder.getTextView(R.id.tv_shuxing);
-                tv_shuxing.setText(satisfactionDataBeanListSJ.get(position).name);
-                if(satisfactionDataBeanListSJ.get(position).isSelect()){
-                    tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
-                    tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
+                if(position<=5){
+                    tv_shuxing.setVisibility(View.VISIBLE);
+                    tv_shuxing.setText(satisfactionDataBeanListSJ.get(position).name);
+                    if(satisfactionDataBeanListSJ.get(position).isSelect()){
+                        tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
+                        tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
+                    }else {
+                        tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_shuxing_item));
+                        tv_shuxing.setTextColor(Color.parseColor("#111314"));
+                    }
                 }else {
-                    tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_shuxing_item));
-                    tv_shuxing.setTextColor(Color.parseColor("#111314"));
+                    tv_shuxing.setVisibility(View.GONE);
                 }
+
                 tv_shuxing.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
@@ -684,17 +696,17 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 OnBackDialog();
                 break;
             case R.id.btn_yijianHP:
-                shop_QSscore.setScore(5);
-                logistics_SJscore.setScore(5);
-                logisticsRate=5+"";
-                serviceRate=5+"";
+//                shop_QSscore.setScore(5);
+//                logistics_SJscore.setScore(5);
+//                logisticsRate=5+"";
+//                serviceRate=5+"";
                 for (int i=0;i<orderlist.size();i++){
                     orderlist.get(i).setTypePJ("0");
                 }
                 KeyboardUtils.showSoftInput(editTextInput);
                 baseRVAdapterAll.notifyDataSetChanged();
-                tv_QSMYD.setVisibility(View.VISIBLE);
-                tv_SJMYD.setVisibility(View.VISIBLE);
+//                tv_QSMYD.setVisibility(View.VISIBLE);
+//                tv_SJMYD.setVisibility(View.VISIBLE);
                 reccy_QSMYDView.setVisibility(View.VISIBLE);
                 reccy_SJMYDView.setVisibility(View.VISIBLE);
                 break;
