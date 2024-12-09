@@ -342,7 +342,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 return marketPrice;
             }
 
-        } else if (salePriceWithTax < marketPrice) {
+        } else if (salePriceWithTax != null && marketPrice != null && salePriceWithTax < marketPrice) {
             return marketPrice;
         }
 
