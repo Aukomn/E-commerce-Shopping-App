@@ -50,6 +50,7 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public Double hermesPrice;
     // 会员价
     public Double memberPrice;
+    public Double strikeThroughPrice;
 
     public Double stockNum;
 
