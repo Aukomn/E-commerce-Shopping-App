@@ -98,20 +98,19 @@ public class MyCouponListFragment extends BaseFragment {
         couponsItemAdapter.setLoadMoreView(new YJGLoadMoreView());
         couponsItemAdapter.setEnableLoadMore(false);
         couponsItemAdapter.setOnItemChildClickListener((baseQuickAdapter, view, i) -> {
-            if (view.getId() == R.id.tv_shiyong || view.getId() == R.id.tv_shiyong2) {
+            if (view.getId() == R.id.viewclick13 || view.getId() == R.id.viewclick23 || view.getId() == R.id.viewclick1 || view.getId() == R.id.viewclick2) {
 //                showToast("跳转到优惠券凑单页");
                 MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
                 ((SupportFragment) getParentFragment()).start(ImproveOrderFragment.newInstancePromotion(
                         canUseCouponList.getHermesId() + "", canUseCouponList.getType() + ""));
+            } else if (view.getId() == R.id.viewclick12 || view.getId() == R.id.viewclick22) {
+                MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
+                if (canUseCouponList.getCouponUsageStatus() == 10) {
+                    ((SupportFragment) getParentFragment()).start(MyCouponDetail2Fragment.getInstance(canUseCouponList.getHermesId() + "", canUseCouponList.getCouponId(), couponType));
+                }
             }
         });
-        couponsItemAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
 
-            MyCouponItemBean.DataDTO canUseCouponList = (MyCouponItemBean.DataDTO) baseQuickAdapter.getData().get(i);
-            if (canUseCouponList.getCouponUsageStatus() == 10) {
-                ((SupportFragment) getParentFragment()).start(MyCouponDetail2Fragment.getInstance(canUseCouponList.getHermesId() + "", canUseCouponList.getCouponId(), couponType));
-            }
-        });
         couponsItemAdapter.setOnLoadMoreListener(() -> {
             getCouponListByType(false, true);
         }, rv_coupons_list);
