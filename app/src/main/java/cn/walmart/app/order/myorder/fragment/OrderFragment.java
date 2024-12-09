@@ -8,7 +8,6 @@ import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.viewpager.widget.ViewPager;
 
 import com.amap.api.maps2d.model.LatLng;
 import com.gyf.immersionbar.ImmersionBar;
@@ -36,12 +35,11 @@ import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
-import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
-import io.flutter.Log;
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.embedding.engine.dart.DartExecutor;
@@ -159,7 +157,7 @@ public class OrderFragment extends BaseFragment {
                             AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
                             AccountHelper.getInstance().getToken());
                 } else {
-                    ToastUtil.alertCenter(getContext(), "请先登录");
+                    startActivity(new Intent(getContext(), LoginActivity.class));
                 }
             }
         });
