@@ -2545,19 +2545,19 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         ((ImageView)helper.getView(R.id.ic_icon)).setImageResource(R.mipmap.home_detail_icon);
                         helper.setTextColor(R.id.im_oneCD_code_bar_message, Color.parseColor("#FFFFFF"));
                     }*/
-                    if ("0".equals(extField4)) {
-                        helper.getView(R.id.ll_top).setBackgroundResource(R.drawable.bg_ff2942_top_r12);
-                        ((ImageView) helper.getView(R.id.ic_icon)).setImageResource(R.mipmap.home_detail_icon);
-                        helper.setTextColor(R.id.im_oneCD_code_bar_message, Color.parseColor("#FFFFFF"));
-                    } else if ("5".equals(extField4)) {
-                        helper.getView(R.id.ll_top).setBackgroundResource(R.drawable.bg_ffdd66_top_r12);
-                        ((ImageView) helper.getView(R.id.ic_icon)).setImageResource(R.mipmap.group_detail_icon);
-                        helper.setTextColor(R.id.im_oneCD_code_bar_message, Color.parseColor("#222222"));
-                    } else if (result.getOrderSource() == 6) {
-                        helper.getView(R.id.ll_top).setBackgroundResource(R.drawable.bg_ff9b2e_top_r12);
-                        ((ImageView) helper.getView(R.id.ic_icon)).setImageResource(R.mipmap.points_detail_icon);
-                        helper.setTextColor(R.id.im_oneCD_code_bar_message, Color.parseColor("#FFFFFF"));
-                    }
+//                    if ("0".equals(extField4)) {
+//                        helper.getView(R.id.ll_top).setBackgroundResource(R.drawable.bg_ff2942_top_r12);
+//                        ((ImageView) helper.getView(R.id.ic_icon)).setImageResource(R.mipmap.home_detail_icon);
+//                        helper.setTextColor(R.id.im_oneCD_code_bar_message, Color.parseColor("#FFFFFF"));
+//                    } else if ("5".equals(extField4)) {
+//                        helper.getView(R.id.ll_top).setBackgroundResource(R.drawable.bg_ffdd66_top_r12);
+//                        ((ImageView) helper.getView(R.id.ic_icon)).setImageResource(R.mipmap.group_detail_icon);
+//                        helper.setTextColor(R.id.im_oneCD_code_bar_message, Color.parseColor("#222222"));
+//                    } else if (result.getOrderSource() == 6) {
+//                        helper.getView(R.id.ll_top).setBackgroundResource(R.drawable.bg_ff9b2e_top_r12);
+//                        ((ImageView) helper.getView(R.id.ic_icon)).setImageResource(R.mipmap.points_detail_icon);
+//                        helper.setTextColor(R.id.im_oneCD_code_bar_message, Color.parseColor("#FFFFFF"));
+//                    }
                     /*} else {
                         helper.setGone(R.id.ll_yes_code_tips_tiao, true);
                         helper.setGone(R.id.ll_yes_code_tips, false);

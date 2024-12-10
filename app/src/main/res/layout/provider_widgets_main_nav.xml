@@ -15,113 +15,115 @@
         android:layout_marginStart="@dimen/dp_8"
         android:layout_marginEnd="@dimen/dp_8">
         <RelativeLayout
-            android:id="@+id/rlHeadView"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:background="@drawable/bg_ffb025_top_r12"
-            android:paddingLeft="16dp"
-            android:paddingRight="16dp"
-            android:paddingTop="6dp">
+            android:layout_height="wrap_content">
+            <RelativeLayout
+                android:id="@+id/rlHeadView"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_ffb025_top_r12"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:paddingTop="6dp">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
 
-                <ImageView
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@mipmap/function_top_left_icon" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="12dp"
+                        android:layout_marginLeft="2dp"
+                        android:text="天天低价"
+                        android:textColor="#ffffffff"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@mipmap/function_top_left_icon" />
+                    android:layout_centerHorizontal="true">
 
-                <TextView
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@mipmap/function_top_center_icon" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="12dp"
+                        android:layout_marginLeft="2dp"
+                        android:text="售后无忧"
+                        android:textColor="#ffffffff"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:layout_width="wrap_content"
-                    android:layout_height="12dp"
-                    android:layout_marginLeft="2dp"
-                    android:text="天天低价"
-                    android:textColor="#ffffffff"
-                    android:textSize="10sp" />
-            </LinearLayout>
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@mipmap/function_top_right_icon" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="12dp"
+                        android:layout_marginLeft="2dp"
+                        android:text="最快三十分钟达"
+                        android:textColor="#ffffffff"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/ly_nav"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_centerHorizontal="true">
+                android:background="@drawable/bg_ffffff_r12"
+                android:layout_marginTop="25dp"
+                android:paddingBottom="12dp">
 
                 <ImageView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/iv_navigation_bg"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_big_function"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:src="@mipmap/function_top_center_icon" />
+                    android:paddingTop="@dimen/dp_12"
+                    android:paddingLeft="@dimen/dp_12"
+                    android:orientation="vertical"
+                    android:overScrollMode="never"
+                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                    tools:itemCount="6"
+                    app:spanCount="5"
+                    tools:listitem="@layout/item_widgets_main_nav" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="12dp"
-                    android:layout_marginLeft="2dp"
-                    android:text="售后无忧"
-                    android:textColor="#ffffffff"
-                    android:textSize="10sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentRight="true">
-
-                <ImageView
-                    android:layout_width="wrap_content"
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_small_function"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:src="@mipmap/function_top_right_icon" />
+                    android:layout_below="@id/rv_big_function"
+                    android:paddingLeft="@dimen/dp_12"
+                    android:orientation="horizontal"
+                    android:overScrollMode="never"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:itemCount="2"
+                    tools:listitem="@layout/item_widgets_main_nav_small" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="12dp"
-                    android:layout_marginLeft="2dp"
-                    android:text="最快三十分钟达"
-                    android:textColor="#ffffffff"
-                    android:textSize="10sp" />
-            </LinearLayout>
-
+            </RelativeLayout>
         </RelativeLayout>
-
-        <RelativeLayout
-            android:id="@+id/ly_nav"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_ffffff_r12"
-            android:layout_marginTop="-15dp"
-            android:paddingBottom="12dp">
-
-            <ImageView
-                android:id="@+id/iv_navigation_bg"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="fitXY" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_big_function"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingTop="@dimen/dp_12"
-                android:paddingLeft="@dimen/dp_12"
-                android:orientation="vertical"
-                android:overScrollMode="never"
-                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                tools:itemCount="6"
-                app:spanCount="5"
-                tools:listitem="@layout/item_widgets_main_nav" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_small_function"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/rv_big_function"
-                android:paddingLeft="@dimen/dp_12"
-                android:orientation="horizontal"
-                android:overScrollMode="never"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:itemCount="2"
-                tools:listitem="@layout/item_widgets_main_nav_small" />
-
-        </RelativeLayout>
-
-        <!--<include layout="@layout/lower_spacing" />-->
     </LinearLayout>
 </LinearLayout>
