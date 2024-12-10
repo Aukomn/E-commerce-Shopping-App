@@ -83,6 +83,7 @@ import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.dialog.CornerRound;
+import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.PictureEntityEvent;
 import cn.walmart.app.login.AccountHelper;
@@ -1357,6 +1358,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         if (positioner == null){
             positioner = "";
         }
+        if (positioner.isEmpty()) return;
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getMoneySaveCardList(positioner,0)
@@ -1376,12 +1378,12 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
      *
      */
     private void setMoneySaveCard(MoneySaveCardBean cardBean) {
-     /*   if (cardBean.getCurrentDetail() == null && cardBean.getToApplyDetail() == null){
+        if (cardBean.getCurrentDetail() == null && cardBean.getToApplyDetail() == null){
             clCardView.setVisibility(View.GONE);
             return;
-        }else {*/
+        }else {
             clCardView.setVisibility(View.VISIBLE);
-        /*}*/
+        }
         ivRight.setVisibility(View.GONE);
         llCardDesc.setVisibility(View.VISIBLE);
         clCardNum.setVisibility(View.GONE);
@@ -1475,6 +1477,16 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         couponListAdapter.setNewData(data);
         couponListAdapter.notifyDataSetChanged();
 
+    }
+
+    /**
+     * 退出登录，再次定位后，刷新省钱卡数据
+     */
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onPositionerSuccess(AddressChangeSuccessEvent event) {
+        if (event.getType() == AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS){
+            getMoneySaveCardInfo();
+        }
     }
 
     @Override
