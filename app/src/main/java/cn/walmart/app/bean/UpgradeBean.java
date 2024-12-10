@@ -11,6 +11,5 @@ public class UpgradeBean {
     public String obtainUrl;
     public int updateFlag;
     public int platformType;
-    public String forcedUpdateVersionCode;//强制版本号
 
 }

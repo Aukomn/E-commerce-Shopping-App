@@ -783,31 +783,19 @@ public class PlatformHomeFragment extends BaseFragment {
     private void updataAPKData() {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getUpgrade2(0, "com.walmart.o2o")
+                .getUpgrade2(0, "cn.walmart.o2o")
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     if (result.isSuccessful()) {
-                        String name = "v" + AppUtil.getAppVersionName(getContext());
-                        if (!StringUtil.isEmpty(result.getData().forcedUpdateVersionCode)) {
-                            final int netForcedUpdateVersionCode = StringUtil.parseInt(result.getData().forcedUpdateVersionCode.replace(".", ""));
-                            if (netForcedUpdateVersionCode > ApkUtil.getVersionCode(getContext())) {
-                                result.getData().updateFlag = 1;
-                            }
+                        //更新标志位(0:不更新,1:更新)
+                        if(AppUtil.getAppVersionName(getContext()).equals(result.getData().versionCode)){
+                            return;
                         }
+                        //result.getData().updateFlag = 1;//测试用，让它更新
                         if (result.getData().updateFlag != 0) {
-                            if (name.equals(result.getData().versionCode.concat("v"))) {
-                                if (!name.equals(result.getData().versionCode)) {
-                                    updateAPK(result.getData().obtainUrl, result.getData().describe, result.getData().updateType == 2, result.getData().versionCode, result.getData().forcedUpdateVersionCode);
-                                }
-                            } else {
-                                if (!AppUtil.getAppVersionName(getContext()).equals(result.getData().versionCode)) {
-                                    updateAPK(result.getData().obtainUrl, result.getData().describe, result.getData().updateType == 2, result.getData().versionCode, result.getData().forcedUpdateVersionCode);
-
-                                }
-                            }
+                            updateAPK(result.getData().obtainUrl, result.getData().describe, result.getData().updateType == 2, result.getData().versionCode);
                         }
-
                     }
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
@@ -815,14 +803,9 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
 
-    private void updateAPK(String url, String describe, boolean forcedUpgrade, String versionCode, String forcedUpdateVersionCode) {
+    private void updateAPK(String url, String describe, boolean forcedUpgrade, String versionCode) {
+        //forcedUpgrade = true;//测试用，让它强制更新
         final int netVersion = StringUtil.parseInt(versionCode.replace(".", ""));
-        if (!StringUtil.isEmpty(forcedUpdateVersionCode)) {
-            final int netForcedUpdateVersionCode = StringUtil.parseInt(forcedUpdateVersionCode.replace(".", ""));
-            if (netForcedUpdateVersionCode > ApkUtil.getVersionCode(getContext())) {
-                forcedUpgrade = true;
-            }
-        }
         UpdateConfiguration configuration = new UpdateConfiguration()
                 //输出错误日志
                 .setEnableLog(true)
