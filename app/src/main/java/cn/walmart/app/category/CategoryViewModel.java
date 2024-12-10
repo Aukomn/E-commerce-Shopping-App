@@ -125,27 +125,35 @@ public class CategoryViewModel extends BaseViewModel {
                             String str = result.getData().get(body.getNavCategoryIds());
                             CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
 
-                            if (resp.dataList != null && resp.dataList.size() > 0) {
-                                if (isNewProduct == 1) {
+                            if (isNewProduct == 1) {
+                                if (resp.dataList != null && resp.dataList.size() > 0) {
                                     getPriceAndCartQuantity(context, resp.dataList);
                                 } else {
+                                    categoryProduct.postValue(null);
+                                    refreshOrLoadMore.setValue(true);
+                                }
+                            } else {
+                                if (resp.dataList != null && resp.dataList.size() > 0) {
                                     List<CategoryProductEntity> list = categoryProduct.getValue();
                                     list.addAll(resp.dataList);
                                     getPriceAndCartQuantity(context, list);
+                                } else {
+                                    refreshOrLoadMore.setValue(true);
                                 }
-                            } else {
-                                refreshOrLoadMore.setValue(true);
-                                categoryProduct.postValue(null);
                             }
                             isHaveNext = resp.isHaveNext;
                             sequenceId = StringUtil.isEmpty(resp.sequenceId) ? "" : resp.sequenceId;
+
                         } else {
+                            if (isNewProduct == 1) {
+                                categoryProduct.postValue(null);
+                            }
                             refreshOrLoadMore.setValue(true);
-                            categoryProduct.postValue(Collections.emptyList());
-                            isHaveNext = 0;
-                            sequenceId = "";
                         }
                     } else {
+                        if (isNewProduct == 1) {
+                            categoryProduct.postValue(null);
+                        }
                         refreshOrLoadMore.setValue(true);
                     }
 
