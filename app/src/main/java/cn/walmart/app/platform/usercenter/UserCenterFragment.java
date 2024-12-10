@@ -687,7 +687,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     page++;
                     if(result == null || result.productList == null || result.productList.isEmpty()){
                         if(mGoodsAdapter != null){
-                            page--;
+                            /*page--;*/
                             mGoodsAdapter.notifyDataSetChanged();
                             checkFinishComplete();
                         }
