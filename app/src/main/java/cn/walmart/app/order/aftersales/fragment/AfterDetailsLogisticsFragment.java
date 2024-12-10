@@ -160,11 +160,11 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                 View map_layout_view = LayoutInflater.from(requireActivity()).inflate(R.layout.map_layout_view, null);
                 try {
                     TextView tv1 = map_layout_view.findViewById(R.id.tv1);
-                     tv1.setText(logisticInfoBean.getData().getDistince()+"米");
-                     if(marker.isInfoWindowShown()){
-                         marker.hideInfoWindow();
-                     }
-                      marker.showInfoWindow();
+                    tv1.setText(logisticInfoBean.getData().getDistince()+"米");
+                    if(marker.isInfoWindowShown()){
+                        marker.hideInfoWindow();
+                    }
+                    marker.showInfoWindow();
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
