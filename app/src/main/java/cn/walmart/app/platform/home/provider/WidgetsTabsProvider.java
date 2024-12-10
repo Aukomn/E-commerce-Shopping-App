@@ -733,7 +733,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
         if(mGoodsAdapter == null){
             mGoodsAdapter = new BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt>(
-                    R.layout.fragment_new_home_goods_two_columns_item3, listObj) {
+                    R.layout.item_tabs_recommond_goods, listObj) {
                 @SuppressLint("UseCompatLoadingForDrawables")
                 @Override
                 protected void convert(@NonNull BaseViewHolderExt helper, GoodModuleDataBean.ListObj item) {
@@ -858,8 +858,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             TextView tv_recommend_goods_description = helper.getView(R.id.tv_recommend_goods_description);
                             tv_recommend_goods_description.setText(item.getMpName());
                         }
-                        helper.setGone(R.id.icon, false);
-                        helper.setGone(R.id.ping_fen,false);
+//                        helper.setGone(R.id.icon, false);
+//                        helper.setGone(R.id.ping_fen,false);
                         ImageView ivAdd = helper.getView(R.id.add);
                         if (item.getPricedData().getStockNum() > 0) {
                             helper.setGone(R.id.tv_failure_state, false);

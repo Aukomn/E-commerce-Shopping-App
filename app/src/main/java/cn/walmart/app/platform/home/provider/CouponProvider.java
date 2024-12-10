@@ -6,13 +6,11 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
-import android.text.style.AbsoluteSizeSpan;
 import android.text.style.RelativeSizeSpan;
 import android.view.View;
 import android.widget.ImageView;
@@ -28,7 +26,6 @@ import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
-import com.sobot.chat.utils.TimeUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -39,7 +36,6 @@ import cn.walmart.app.order.platform.bean.CouponInfo;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.CmsCouponBean;
 import cn.walmart.app.platform.home.bean.CouponColorBean;
-import cn.walmart.app.platform.home.bean.CouponTitleColorBean;
 import cn.walmart.app.platform.home.bean.ImmediatelyColorBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
@@ -49,10 +45,7 @@ import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
-import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.TimeUtils;
-import cn.walmart.app.utils.WidgetsSkipHelper;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalSpaceItemDecoration;
@@ -80,6 +73,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
     private String TAG = this.getClass().getSimpleName();
     private BaseViewHolderExt mHelper;
     private String mModuleId;
+    private int mStyle;
 
     public CouponProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
@@ -166,6 +160,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                 });
         if(module.getTemplateVariable() != null){
             rowCouponNum = module.getTemplateVariable().getRowCouponNum();
+            mStyle = module.getTemplateVariable().getStyle();
         }
         List<CouponInfo.CouponItem> listObj = new ArrayList<>();
         for (int i = 0; i < 1; i++) {
@@ -223,8 +218,8 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 
     private void setCouponAdapter(List<CouponInfo.CouponItem> listObj,BaseViewHolderExt helper){
         RecyclerView recyclerView = helper.getView(R.id.rv_recommendation_coupon);
-        final BaseQuickAdapter twoAdapter = new BaseQuickAdapter<CouponInfo.CouponItem, BaseViewHolderExt>(
-                R.layout.fragment_new_user_more_coupon_item,listObj.size() == 1 ?listObj.subList(0,1):listObj.subList(0,2)){
+        final BaseQuickAdapter<CouponInfo.CouponItem, BaseViewHolderExt> twoAdapter = new BaseQuickAdapter<>(
+                R.layout.fragment_new_user_more_coupon_item,listObj){
 
             @Override
             protected void convert(@NonNull BaseViewHolderExt baseViewHolderExt, CouponInfo.CouponItem listObj) {
@@ -252,8 +247,8 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                         ?View.INVISIBLE:View.VISIBLE);
             }
         };
-        final BaseQuickAdapter oneAdapter = new BaseQuickAdapter<CouponInfo.CouponItem, BaseViewHolderExt>(
-                R.layout.fragment_new_user_single_coupon_item,listObj.subList(0,1)){
+        final BaseQuickAdapter<CouponInfo.CouponItem, BaseViewHolderExt> oneAdapter = new BaseQuickAdapter<>(
+                R.layout.fragment_new_user_single_coupon_item,listObj){
 
             @Override
             protected void convert(@NonNull BaseViewHolderExt baseViewHolderExt, CouponInfo.CouponItem listObj) {
@@ -295,7 +290,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             recyclerView.setAdapter(oneAdapter);
         } else {
             recyclerView.setLayoutManager(new GridLayoutManager(mContext, 2));
-            recyclerView.addItemDecoration(new HorizontalSpaceItemDecoration(DisplayUtil.dip2px(mContext,3f)));
+            recyclerView.addItemDecoration(new HorizontalSpaceItemDecoration(DisplayUtil.dip2px(mContext,7f)));
 //            recyclerView.addItemDecoration(new HorizontalDividerItemDecoration.Builder(mContext)
 //                    .size(50)
 //                    .colorResId(R.color.color_transparent)
