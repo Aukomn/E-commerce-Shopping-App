@@ -1236,10 +1236,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                                     WalmartCheckoutBean.SplitOrderInformation splitOrderInformation = new WalmartCheckoutBean.SplitOrderInformation();
                                     List<WalmartCheckoutBean.MpList> mpList = checkoutListItem.getMpList();
                                     splitOrderInformation.mpList = mpList;
-                                    splitOrderInformation.hasNotSupportReturnPolicy = checkoutItem.getHasNotSupportReturnPolicy();
-                                    splitOrderInformation.orderWeight = checkoutItem.getOrderWeight();
-                                    splitOrderInformation.productOriginalAmount = checkoutItem.getProductOriginalAmount();
-                                    splitOrderInformation.num = checkoutItem.getNum();
+                                    splitOrderInformation.hasNotSupportReturnPolicy = checkoutListItem.getHasNotSupportReturnPolicy();
+                                    splitOrderInformation.orderWeight = checkoutListItem.getOrderWeight();
+                                    splitOrderInformation.productOriginalAmount = checkoutListItem.getProductOriginalAmount();
+                                    splitOrderInformation.num = checkoutListItem.getNum();
                                     splitOrderInformation.isSplit = true;
                                     mpListSplitOrder.add(splitOrderInformation);
                                 }
@@ -2244,15 +2244,16 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true, deliveryDesc));
                     break;
                 case PayEvent.TYPE_PAY_FAIL:
+                case PayEvent.TYPE_PAY_CANCEL:
                     //cancelOrder();
                     showToast("支付失败");
                     startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean));
                     break;
-                case PayEvent.TYPE_PAY_CANCEL:
+                /*case PayEvent.TYPE_PAY_CANCEL:
                     EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));
                     startWithPopTo(OrderFragment.newInstance(OrderFragment.TYPE_ALL, false), MainFragment.class, false);
                     showToast("支付取消");
-                    break;
+                    break;*/
             }
         }
     }

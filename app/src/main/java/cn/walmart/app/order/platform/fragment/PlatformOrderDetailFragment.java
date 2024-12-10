@@ -2326,7 +2326,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     helper.setText(R.id.time_remaining, "完成时间：" + result.getOrderCompleteDateStr());
                 }else if (result.getOrderStatusStr().contains("待配送")) {
                     if (!TextUtils.isEmpty(result.getExpectArrivalStartTime())) {
-                        helper.setText(R.id.tv_delivery_time, "预计送达时间："+result.getExpectArrivalStartTime());
                     }
                 }
             }
@@ -2365,11 +2364,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //            helper.setGone(R.id.ll_sd_time, false);
 //            helper.setGone(R.id.ll_peisong, true);
 //        }
-        if (TextUtils.isEmpty(result.getOrderRemarkUser())) {
+        if (!TextUtils.isEmpty(result.getOrderRemarkUser())) {
             ly_remarkNew.setVisibility(View.VISIBLE);
+            tv_remarkNew.setText(ordersBean.getOrderRemarkUser());
         } else {
             ly_remarkNew.setVisibility(View.VISIBLE);
-            tv_remarkNew.setText(ordersBean.getOrderRemarkUser()+"");
         }
         if(result.getOrderSource()==19){
             ly_remarkNew.setVisibility(View.GONE);
@@ -2407,7 +2406,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             if(result.getOrderStatus()==1050||result.getOrderStatus()==1060||result.getOrderStatus()==1999){
                 binding.viewDelivery.tvDeliveryTime.setText("" + result.getExpectArrivalTimeStr());
                 if(result.getOrderStatus()==1999){
-                    binding.viewDelivery.tvDeliveryTime.setText("商品已送达" );
+                    binding.viewDelivery.tvDeliveryTime.setText("商品已送达："+result.getOrderReceiveDateStr());
+
                     binding.viewDelivery.tvStateOrder.setText("已为您放在指定位置");
                 }else {
                     if(result.getOrderStatus()==1050){
@@ -2419,6 +2419,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }
                 }
                 if(extField1.equals("3")){//全城配
+                    binding.viewDelivery.tvStateOrder.setText("订单正在处理配送中，请耐心等待");
                     getNewDataList();
                 }else {
                     getetLogisticInfoType();
@@ -2814,6 +2815,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         if(!TextUtils.isEmpty(result.data.courierName)){
                             ll_user_info_PS.setVisibility(View.VISIBLE);
                         }else {
+                            binding.viewDelivery.tvStateOrder.setText("等待揽收配送");
                             ll_user_info_PS.setVisibility(View.GONE);
                         }
                         if(!TextUtils.isEmpty(phonePS)){

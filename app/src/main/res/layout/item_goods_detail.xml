@@ -30,14 +30,16 @@
                 android:layout_height="wrap_content"
 
                 android:layout_marginTop="@dimen/dp_6"
-                android:visibility="gone">
+                android:visibility="visible">
 
                 <TextView
                     android:id="@+id/tv_manjian"
                     android:layout_width="wrap_content"
+                    android:layout_marginRight="4dp"
                     android:layout_height="wrap_content"
-                    android:layout_alignBottom="@id/tips"
                     android:layout_marginLeft="8dp"
+                    android:layout_centerVertical="true"
+
                     android:background="@drawable/shape_3dp_manjian"
                     android:gravity="bottom"
                     android:paddingHorizontal="@dimen/dp_4"
@@ -50,10 +52,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
-                    android:layout_marginLeft="6dp"
-                    android:layout_toRightOf="@+id/tv_manjian"
-                    android:gravity="center"
-                    android:text="每满2件减10元"
+                    android:layout_toRightOf="@id/tv_manjian"
+                    android:layout_alignTop="@id/tv_manjian"
+                    android:gravity="center|left"
+                    android:layout_marginRight="@dimen/dp_4"
+                    android:layout_toLeftOf="@id/go_coudan"
+                    android:text=""
                     android:textColor="@color/main_tv_color"
                     android:textSize="13sp" />
 

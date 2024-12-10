@@ -226,6 +226,14 @@ public class OrderListFragment extends BaseFragment {
             params.nextPage();
             getOrderList(false);
         });
+        mRefreshLy.setEnableLoadMore(true);
+        mRefreshLy.setOnLoadMoreListener(new OnLoadMoreListener() {
+            @Override
+            public void onLoadMore(RefreshLayout refreshLayout) {
+                params.nextPage();
+                getOrderList(false);
+            }
+        });
         yjgEmptyView.setEmptyActionText("逛一逛");
         yjgEmptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
         yjgEmptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
@@ -332,17 +340,19 @@ public class OrderListFragment extends BaseFragment {
                 .build());
         mOrderListRV.setAdapter(mAdapter);
         viewModel.orderList.observe(getViewLifecycleOwner(), data -> {
+            if (mRefreshLy != null) {
+                mRefreshLy.finishRefresh();
+                mRefreshLy.finishLoadMore();
+            }
             if (params.getCurrentPage() == 1) {
-                if (mRefreshLy != null) {
-                    mRefreshLy.finishRefresh();
-                    mRefreshLy.finishLoadMore();
-                }
                 mAdapter.setNewData(data);
                 return;
+            }else {
+                mAdapter.addData(data);
             }
-
-            mAdapter.addData(data);
-            mAdapter.loadMoreEnd();
+            if(data.size()==0){
+                mAdapter.loadMoreEnd();
+            }
         });
 
     }

@@ -216,7 +216,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             MultiGoodsItemAdapter multiGoodsItemAdapter = new MultiGoodsItemAdapter(productList);
             rv_multi_goods_list.setAdapter(multiGoodsItemAdapter);
             helper.setOnClickListener(R.id.rl_multi_goods_item, v -> {
-                MultiGoodsDetailPopup multiGoodsDetailPopup = new MultiGoodsDetailPopup(fragment.getContext(), productList, orderWeight, interestsIndex);
+                MultiGoodsDetailPopup multiGoodsDetailPopup = new MultiGoodsDetailPopup(fragment.getContext(), productList, orderWeight, interestsIndex, item.isSplit);
                 multiGoodsDetailPopup.showPopupWindow();
             });
         } else if (productList != null && productList.size() > 0) {

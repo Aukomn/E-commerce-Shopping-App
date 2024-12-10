@@ -149,6 +149,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
     RecyclerView reccy_SJMYDView;
     @BindView(R.id.ll_serviceView)
     LinearLayout ll_serviceView;
+    @BindView(R.id.ll_serviceViewAll)
+    LinearLayout ll_serviceViewAll;
     @BindView(R.id.ll_pjguize)
     LinearLayout ll_pjguize;
     private static final int REQUEST_CODE_TAKE_PHOTO = 1;
@@ -371,8 +373,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
         int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, ll_serviceView.getHeight(), getResources().getDisplayMetrics());
         int heightInPx2 = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, ll_pjguize.getHeight(), getResources().getDisplayMetrics());
 
-        ll_serviceView.getLayoutParams().height = heightInPx+heightInPx2+30;
-        ll_serviceView.requestLayout();
+        ll_serviceViewAll.getLayoutParams().height = heightInPx+heightInPx2;
+        ll_serviceViewAll.requestLayout();
 
         getGoodList();
         getShopFWBiaoQian(1);
@@ -800,7 +802,11 @@ public class ToEvaluateShopFragment extends BaseFragment {
             if(!TextUtils.isEmpty(orderlist.get(i).getContentPJ())){
                 userMPCommentListDTO.content=""+orderlist.get(i).getContentPJ();
             }else {
-                userMPCommentListDTO.content="用户默认五星好评";
+                if(orderlist.get(i).getTypePJ().equals("0")){
+                    userMPCommentListDTO.content="用户默认五星好评";
+                }else {
+                    userMPCommentListDTO.content="用户默认五星差评";
+                }
             }
             if(tv_NMPingJ.isSelected()){
                 userMPCommentListDTO.isHideUserName=0;

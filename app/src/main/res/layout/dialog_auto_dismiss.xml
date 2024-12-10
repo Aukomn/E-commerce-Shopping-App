@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content">
 
-    <TextView
-        android:layout_width="match_parent"
+        android:layout_width="311dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:text="商品信息有变化,购物车将刷新"
-        android:layout_marginHorizontal="@dimen/dp_20"
-        android:layout_marginTop="@dimen/dp_12"
-        android:layout_marginBottom="25dp"
-        android:textColor="@color/main_tv_color"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+    android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_ffffff_r12"
+        android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/tv_confim"
-        android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginLeft="@dimen/dp_8"
-        android:layout_marginBottom="20dp"
-        android:layout_weight="1"
-        android:layout_marginHorizontal="@dimen/dp_20"
-        android:background="@drawable/shape_34dp_delete"
-        android:gravity="center"
-        android:textColor="@color/white"
-        android:textSize="@dimen/sp_16"
-        android:textStyle="bold"
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/dp_20"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginBottom="28dp"
+            android:gravity="center"
+            android:text="商品信息有变化，购物车将刷新"
+            android:textColor="@color/main_tv_color"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
-        android:text="确认 (3s)"
-    />
-</LinearLayout>
+        <TextView
+            android:id="@+id/tv_confim"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginHorizontal="@dimen/dp_20"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/shape_34dp_delete"
+            android:gravity="center"
+            android:text="确认 (3s)"
+            android:textColor="@color/white"
+            android:textSize="@dimen/sp_16"
+
+            android:textStyle="bold" />
+    </LinearLayout>
+

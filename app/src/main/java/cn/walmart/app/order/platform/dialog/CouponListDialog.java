@@ -23,6 +23,7 @@ import com.flyco.tablayout.listener.CustomTabEntity;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.sobot.chat.widget.kpswitch.util.StatusBarHeightUtil;
 import cn.walmart.app.R;
+import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.group.widget.NoScrollViewPager;
 import cn.walmart.app.group.widget.NoScrollViewPager2;
@@ -80,10 +81,13 @@ public class CouponListDialog extends DialogFragment {
     //优惠金额
     private double discountAmount;
 
-    public CouponListDialog(Context context, SupportFragment fragment, List<WalmartCheckoutBean.CouponList> couponList, List<String> bestCouponList, double discountAmount) {
+    BaseFragment mFragment;
+
+    public CouponListDialog(Context context, BaseFragment fragment, List<WalmartCheckoutBean.CouponList> couponList, List<String> bestCouponList, double discountAmount) {
         this.couponList = couponList;
         this.bestCouponList = bestCouponList;
         this.discountAmount = discountAmount;
+        this.mFragment = fragment;
         couponsAvailable = new ArrayList<>();
         couponsNoAvailable = new ArrayList<>();
         couponsStatus = new HashMap<>();
@@ -240,6 +244,7 @@ public class CouponListDialog extends DialogFragment {
         for (int i = 0; i < titles.size(); i++) {
             CouponListFragment fragment = CouponListFragment.newInstance(i);
             fragment.setCouponListVOS(i == 0 ? couponsAvailable : couponsNoAvailable);
+            fragment.setBaseFragment(mFragment);
             fragment.setBestCouponList(bestCouponList);
             fragment.setDiscountAmount(discountAmount);
             fragments.add(fragment);
@@ -257,6 +262,10 @@ public class CouponListDialog extends DialogFragment {
     public void setTitleNum(AllCouponPagingBean resultBean){
         mTabLy.getTitleView(0).setText(String.format("可用优惠券（%s）", resultBean.getAvailable().getNumber()+""));
         mTabLy.getTitleView(1).setText(String.format("不可用优惠券（%s张）", resultBean.getNoavailable().getNumber()+""));
+    }
+
+    public void setDismiss(){
+        dismiss();
     }
 
     public double getDiscountAmount(){

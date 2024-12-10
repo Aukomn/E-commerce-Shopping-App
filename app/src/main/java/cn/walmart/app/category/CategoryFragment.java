@@ -269,14 +269,17 @@ public class CategoryFragment extends BaseFragment {
             // 显示全部一级分类
             List<CategoryEntity.CategoryList> data = primaryCategoryAdapter.getData();
             CategoryPopup.showAllPrimaryCategory(requireContext(), binding.llQuery, data, (item, position) -> {
-                firstIndex = position;
-                params.setNavCategoryIds(item.getId());
-                params.firstPage();
-                mViewModel.getNextLevelCateList(CategoryFragment.this, item.getId());
+                rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), position);
                 for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
                     primaryCategoryAdapter.getData().get(i).setChecked(i == position);
                     primaryCategoryAdapter.notifyItemChanged(i);
                 }
+
+                firstIndex = position;
+                params.setNavCategoryIds(item.getId());
+                params.firstPage();
+
+                binding.rvCategory.post(() -> mViewModel.getNextLevelCateList(CategoryFragment.this, item.getId()));
             });
         });
 
@@ -284,7 +287,7 @@ public class CategoryFragment extends BaseFragment {
         layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
         binding.rvCategory.setItemAnimator(null);
         //binding.rvCategory.setLayoutManager(layoutManager);
-        rvFirstLayoutManager =new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL,false);
+        rvFirstLayoutManager = new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false);
         binding.rvCategory.setLayoutManager(rvFirstLayoutManager);
         binding.rvCategory.addItemDecoration(
                 new VerticalDividerItemDecoration.Builder(getContext())
@@ -315,13 +318,12 @@ public class CategoryFragment extends BaseFragment {
             secondaryCategoryAdapter.setNewData(null);
             threeCategoryAdapter.setNewData(null);
             mViewModel.getNextLevelCateList(CategoryFragment.this, id);
-
         });
     }
 
     private void setSecondary() {
         //binding.rvSecondaryCategory.setLayoutManager(new LinearLayoutManager(requireContext()));
-        rvSecondLayoutManager =new CenterLinearLayoutManager(requireContext());
+        rvSecondLayoutManager = new CenterLinearLayoutManager(requireContext());
         binding.rvSecondaryCategory.setLayoutManager(rvSecondLayoutManager);
         binding.rvSecondaryCategory.setItemAnimator(null);
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
@@ -386,7 +388,7 @@ public class CategoryFragment extends BaseFragment {
 //        flexboxLayoutManager.setAlignItems(AlignItems.STRETCH);
 //        flexboxLayoutManager.setJustifyContent(JustifyContent.FLEX_START);
 //        binding.rvThreeCategory.setLayoutManager(new LinearLayoutManager(requireContext()));
-        rvThirdLayoutManager =new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL,false);
+        rvThirdLayoutManager = new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false);
         binding.rvThreeCategory.setLayoutManager(rvThirdLayoutManager);
         binding.rvThreeCategory.setItemAnimator(null);
         binding.rvThreeCategory.setAdapter(threeCategoryAdapter);
@@ -485,7 +487,7 @@ public class CategoryFragment extends BaseFragment {
                 mViewModel.isNewProduct = 1;
                 // 和下拉刷新相反，加载下一分类
                 // 有三级分类的情况
-                if (!threeCategoryAdapter.getData().isEmpty()) {
+                if (threeCategoryAdapter.getData()!= null && threeCategoryAdapter.getData().size()>0) {
                     if (threeIndex < threeCategoryAdapter.getData().size() - 1) {
                         threeIndex += 1;
 
@@ -556,10 +558,12 @@ public class CategoryFragment extends BaseFragment {
                         binding.refreshLayout.finishLoadMore();
                         return;
                     }
+                }else {
+                    binding.lilaThree.setVisibility(View.GONE);
                 }
                 //没有三级分类 有二级分类
 //                threeIndex = -1;
-                if (!secondaryCategoryAdapter.getData().isEmpty()) {
+                if (secondaryCategoryAdapter.getData()!= null && secondaryCategoryAdapter.getData().size()>0) {
                     if (secondIndex < secondaryCategoryAdapter.getData().size() - 1) {
                         secondIndex += 1;
                         updateSecondData();
@@ -923,18 +927,14 @@ public class CategoryFragment extends BaseFragment {
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
             if (data == null || data.isEmpty()) {
-                if (productAdapter.getData().isEmpty()) {
-                    binding.llDefault.setVisibility(View.VISIBLE);
-                }
-                binding.llDefault.setVisibility(View.GONE);
                 productAdapter.getData().clear();
+                binding.llDefault.setVisibility(View.VISIBLE);
                 productAdapter.notifyDataSetChanged();
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();
             } else {
-//                lastPage = data.size() < params.getPageSize();
-                binding.llDefault.setVisibility(View.GONE);
                 productAdapter.setNewData(data);
+                binding.llDefault.setVisibility(View.GONE);
             }
         });
 
@@ -966,41 +966,25 @@ public class CategoryFragment extends BaseFragment {
     private void updateFirstData() {
         for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
             primaryCategoryAdapter.getData().get(i).setChecked(i == firstIndex);
-            primaryCategoryAdapter.notifyItemChanged(i);
-            rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), firstIndex);
-            /*binding.rvCategory.post(new Runnable() {
-                @Override
-                public void run() {
-                    binding.rvCategory.scrollToPosition(firstIndex);
-                }
-            });*/
         }
+        primaryCategoryAdapter.notifyDataSetChanged();
+        rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), firstIndex);
     }
 
     private void updateSecondData() {
         for (int i = 0; i < secondaryCategoryAdapter.getData().size(); i++) {
             secondaryCategoryAdapter.getData().get(i).setSelected(i == secondIndex);
-            secondaryCategoryAdapter.notifyItemChanged(i);
-            binding.rvSecondaryCategory.post(new Runnable() {
-                @Override
-                public void run() {
-                    binding.rvSecondaryCategory.scrollToPosition(secondIndex);
-                }
-            });
         }
+        secondaryCategoryAdapter.notifyDataSetChanged();
+        rvSecondLayoutManager.smoothScrollToPosition(binding.rvSecondaryCategory,new RecyclerView.State(),secondIndex);
     }
 
     private void updateThreeData() {
         for (int i = 0; i < threeCategoryAdapter.getData().size(); i++) {
             threeCategoryAdapter.getData().get(i).setSelected(i == threeIndex);
-            threeCategoryAdapter.notifyItemChanged(i);
-            binding.rvThreeCategory.post(new Runnable() {
-                @Override
-                public void run() {
-                    binding.rvThreeCategory.scrollToPosition(threeIndex);
-                }
-            });
         }
+        threeCategoryAdapter.notifyDataSetChanged();
+        rvThirdLayoutManager.smoothScrollToPosition(binding.rvThreeCategory,new RecyclerView.State(),threeIndex);
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -1018,10 +1002,10 @@ public class CategoryFragment extends BaseFragment {
                     break;
                 }
             }
-            if (id != 0L){
+            if (id != 0L) {
                 params.setFirstFrontCateIds(String.valueOf(id));
                 mViewModel.getNextLevelCateList(CategoryFragment.this, id);
-            }else {
+            } else {
                 showToast("没有该分类");
             }
         }

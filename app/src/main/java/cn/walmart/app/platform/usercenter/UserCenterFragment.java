@@ -250,10 +250,11 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 startOrdersIfLogin(OrderFragment.TYPE_SHIPPING, false);
                 break;
             case R.id.ly_consumed_order:
+                startOrdersIfLogin(OrderFragment.TYPE_WAITE_COMMENT, false);
                 // 待评价
-                AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-                    ((SupportFragment) getParentFragment()).start(new CommentCenterFragment());
-                });
+//                AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+//                    ((SupportFragment) getParentFragment()).start(new CommentCenterFragment());
+//                });
                 break;
             case R.id.ly_refund_after_sales:
                 // 退款/售后
@@ -1375,12 +1376,12 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
      *
      */
     private void setMoneySaveCard(MoneySaveCardBean cardBean) {
-        if (cardBean.getCurrentDetail() == null && cardBean.getToApplyDetail() == null){
+     /*   if (cardBean.getCurrentDetail() == null && cardBean.getToApplyDetail() == null){
             clCardView.setVisibility(View.GONE);
             return;
-        }else {
+        }else {*/
             clCardView.setVisibility(View.VISIBLE);
-        }
+        /*}*/
         ivRight.setVisibility(View.GONE);
         llCardDesc.setVisibility(View.VISIBLE);
         clCardNum.setVisibility(View.GONE);
