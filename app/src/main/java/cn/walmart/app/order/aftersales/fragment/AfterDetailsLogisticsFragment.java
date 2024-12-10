@@ -227,12 +227,10 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                                        e.printStackTrace();
                                    }
                                }
-
                                @Override
                                public void onError(Throwable e) {
 
                                }
-
                                @Override
                                public void onComplete() {
 
