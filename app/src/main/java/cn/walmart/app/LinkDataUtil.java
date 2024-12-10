@@ -10,6 +10,7 @@ import java.util.List;
 
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.CategoryEvent;
 import cn.walmart.app.event.TabBarEvent;
@@ -38,11 +39,11 @@ public class LinkDataUtil {
         //1:外链 2商品详情 3:搜索 4:站内页 5:搜索 6:营销页 7: null 8：加车商品
         switch (bean.getType()) {
             case "1"://外链
-//                String data = bean.getData();
-                String data = "https://h5-qa-happ.walmartmobile.cn/index.html#/pages/activity/lucky-turntable?hermesId=2412080000062741&storeIds=2410170000000004&positioner=2410170000000004-1-0";
+                String data = bean.getData();
+//                String data = "https://h5-qa-happ.walmartmobile.cn/index.html#/pages/activity/lucky-turntable?hermesId=2412080000062741&storeIds=2410170000000004&positioner=2410170000000004-1-0";
                 if (data.contains("/pages/activity/lucky-turntable")) {//大转盘，特殊处理
                     if (AccountHelper.getInstance().isLogin()) {
-                        data += "&ut=" + AccountHelper.getInstance().getToken();
+                        data += "&ut=" + AccountHelper.getInstance().getToken() + "&positioner=" + ShareInfo.getInstance().getPositioner();
                         mFragment.start(H5WebFragment.getInstance(data));
                     } else {
                         goToLogin();
@@ -53,7 +54,7 @@ public class LinkDataUtil {
                 break;
             case "2"://商品详情
                 List<RefBean> ref = bean.getRef();
-                if(ref!=null&&ref.size()>0){
+                if (ref != null && ref.size() > 0) {
                     long mpId = ref.get(0).getMpId();
                     //跳转
 //                mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
@@ -74,7 +75,7 @@ public class LinkDataUtil {
                         .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                         .setIndex(MainFragment.TAB_INDEX_DISCOVER));
                 List<RefBean> categoryRef = bean.getRef();
-                if (categoryRef != null && categoryRef.size()>0){
+                if (categoryRef != null && categoryRef.size() > 0) {
                     CategoryEvent categoryEvent = new CategoryEvent();
                     String categoryCode = categoryRef.get(0).getCategoryCode();
                     categoryEvent.setCategoryId(categoryCode);
@@ -96,7 +97,7 @@ public class LinkDataUtil {
             case "7"://任务组（不清楚是什么）
                 break;
             case "8"://加车动作
-                if(bean.getRef()!=null&&bean.getRef().size()>0){
+                if (bean.getRef() != null && bean.getRef().size() > 0) {
                     long mpId1 = bean.getRef().get(0).getMpId();
                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                     GoodModuleDataBean.ListObj item = new GoodModuleDataBean.ListObj();

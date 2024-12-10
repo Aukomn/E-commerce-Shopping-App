@@ -921,6 +921,8 @@ public class CategoryFragment extends BaseFragment {
                         } else {
                             if (item.getId() != 0) {
                                 thirdFrontCateIdList.add(item.getId() + "");
+                            } else {
+                                threeCategoryAdapter.setNewData(null);
                             }
                         }
                     }
