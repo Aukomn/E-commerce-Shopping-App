@@ -285,7 +285,7 @@ public class WidgetsSkipHelper {
                 mFragment.start(PlatformClassificationContainerFragment.newInstance(true, "3"));
             }
             //精选好货
-            if (appData.contains("promotion/index.html")) {
+            if (appData.contains("promotion/lnvoiceindex.html")) {
                 String pageId = appData.substring(appData.indexOf("id=") + 3, appData.length());
                 mFragment.start(CmsFormatFragment.newInstance(pageId));
             }

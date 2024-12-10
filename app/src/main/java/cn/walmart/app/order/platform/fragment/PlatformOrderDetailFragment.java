@@ -1557,7 +1557,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }
         };
         recy_StoreView.setAdapter(baseRVAdapter);
-        StatusTopBar(true);
         ns_info.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() {
             @Override
             public void onScrollChange(NestedScrollView v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
@@ -2364,9 +2363,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //            helper.setGone(R.id.ll_sd_time, false);
 //            helper.setGone(R.id.ll_peisong, true);
 //        }
+        Log.d("==留言==","=="+ordersBean.getOrderRemarkUser());
         if (!TextUtils.isEmpty(result.getOrderRemarkUser())) {
             ly_remarkNew.setVisibility(View.VISIBLE);
-            tv_remarkNew.setText(ordersBean.getOrderRemarkUser());
+            tv_remarkNew.setText(result.getOrderRemarkUser());
         } else {
             ly_remarkNew.setVisibility(View.VISIBLE);
         }
@@ -2415,8 +2415,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                     }else if(result.getOrderStatus()==1060){
                         binding.viewDelivery.tvStateOrder.setText("商品配送中");
-
                     }
+
                 }
                 if(extField1.equals("3")){//全城配
                     binding.viewDelivery.tvStateOrder.setText("订单正在处理配送中，请耐心等待");
@@ -2815,7 +2815,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         if(!TextUtils.isEmpty(result.data.courierName)){
                             ll_user_info_PS.setVisibility(View.VISIBLE);
                         }else {
-                            binding.viewDelivery.tvStateOrder.setText("等待揽收配送");
                             ll_user_info_PS.setVisibility(View.GONE);
                         }
                         if(!TextUtils.isEmpty(phonePS)){
