@@ -113,7 +113,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
     String goodsReturnType = "";
     String type = "";
     String actualReturnExtField1 = "";
-  ConstraintLayout ctl_address;
+    ConstraintLayout ctl_address;
     View foot_down;
     TextView tv_total_amount;
     OrderdetailreturnBean.DataDTO orderdetailreturnBeandto;
@@ -131,6 +131,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         fragment.setArguments(bundle);
         return fragment;
     }
+
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
@@ -231,7 +232,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                         if (returnStatus.equals("4099")) {
                             start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getOrderCode()));
                         }
-                       if (returnStatus.equals("9000")) {
+                        if (returnStatus.equals("9000")) {
 
                         }
                     }
@@ -289,7 +290,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                         try {
                             String results = responseBody.string();
                             Log.v("--->getMyorderdetail", "onNext:" + results);
-                          // FileWriteUtils.writeTxtToFile(results);
+                            // FileWriteUtils.writeTxtToFile(results);
                             OrderdetailreturnBean orderdetailreturnBean = new Gson().fromJson(results, OrderdetailreturnBean.class);
                             if (orderdetailreturnBean.getCode().equals("0")) {
                                 tv_apply.setVisibility(View.GONE);
@@ -328,9 +329,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     tv_apply.setVisibility(View.VISIBLE);
                                     tv_arrivestorestarttime.setVisibility(View.GONE);
                                 }
-                              if(orderdetailreturnBean.getData().getType()==2){
-                                  ctl_pick_time.setVisibility(View.GONE);
-                              }
+                                if(orderdetailreturnBean.getData().getType()==2){
+                                    ctl_pick_time.setVisibility(View.GONE);
+                                }
                                 tv_returnstatusstr.setText(orderdetailreturnBean.getData().getReturnStatusNote());
                                 tv_returnstatusnote.setText(orderdetailreturnBean.getData().getReturnStatusStr());
                                 if (!orderdetailreturnBean.getData().getReturnProduct().isEmpty() && orderdetailreturnBean.getData().getReturnProduct().size() > 0) {
