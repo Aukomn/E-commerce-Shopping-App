@@ -277,16 +277,31 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 });
                 break;
             case R.id.ly_receive_address:
-                ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(true));
+                if (AccountHelper.getInstance().isLogin()) {
+                    ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(true));
+                }else{
+                    AccountHelper.getInstance().doLoginIfNeed(this, null);
+                }
+
                 break;
             case R.id.ly_about:
-                startAbout();
+                if(AccountHelper.getInstance().isLogin()) {
+                    startAbout();
+                }else{
+                    AccountHelper.getInstance().doLoginIfNeed(this, null);
+                }
+
                 break;
             case R.id.ly_card:
-                new PromptNewPopup(getContext())
-                        .setContent("请前往【微信-礼品卡小程序】管理或绑定礼品卡")
-                        .setRightText("我知道了")
-                        .showPopupWindow();
+                if (AccountHelper.getInstance().isLogin()) {
+                    new PromptNewPopup(getContext())
+                            .setContent("请前往【微信-礼品卡小程序】管理或绑定礼品卡")
+                            .setRightText("我知道了")
+                            .showPopupWindow();
+                }else{
+                    AccountHelper.getInstance().doLoginIfNeed(this, null);
+                }
+
                 break;
             case R.id.ly_pre_service:
                 ServiceDialog serviceDialog = new ServiceDialog(getActivity());
