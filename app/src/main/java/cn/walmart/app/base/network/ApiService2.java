@@ -2963,11 +2963,12 @@ public interface ApiService2 {
      * 获取预计送达时间
      *
      * @param positioner
-     * @param storeId
+     * @param storeId 店铺id 首页传空
      * @return
      */
     @GET("/ouser-web/frontapi/coverage/getDeliveryTime")
-    Observable<ResultCode<GetDeliveryTimeBean>> getDeliveryTime(@Query("positioner") String positioner, @Query("storeId") String storeId);
+    Observable<ResultCode<GetDeliveryTimeBean>> getDeliveryTime(@Query("positioner") String positioner,
+                                                                @Query("storeId") String storeId);
 
     @GET("/ouser-web/frontapi/coverage/getDeliveryTime")
     Observable<BaseReq<GoodsDelivery>> getDeliveryTimeNew(@Query("positioner") String positioner, @Query("storeId") String storeId);
