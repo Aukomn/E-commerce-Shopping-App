@@ -39,7 +39,8 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/tv_section_name"
         android:layout_marginTop="@dimen/dp_8"
-        android:clipChildren="false"
+        android:clipChildren="true"
+        app:cardBackgroundColor="@color/transparent"
         app:cardCornerRadius="@dimen/dp_4"
         app:cardElevation="@dimen/dp_1_half"
         app:cardUseCompatPadding="false">
@@ -50,8 +51,6 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:overScrollMode="never"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            app:spanCount="2"
             tools:listitem="@layout/fragment_new_user_single_coupon_item" />
     </androidx.cardview.widget.CardView>
 
