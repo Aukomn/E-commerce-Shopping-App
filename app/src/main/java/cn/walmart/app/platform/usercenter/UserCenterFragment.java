@@ -624,7 +624,10 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
      * 跳转 - 我的订单
      */
     private void startOrdersIfLogin(int type, boolean isGroup) {
-        ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));
+        AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+            ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));
+        });
+        /*((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));*/
     }
 
     private void startOrdersIfLogin(int type) {
