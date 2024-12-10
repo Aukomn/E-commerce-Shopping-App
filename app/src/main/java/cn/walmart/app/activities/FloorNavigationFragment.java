@@ -227,7 +227,7 @@ public class FloorNavigationFragment extends BaseFragment {
                             }
                         });
                     }else {
-                        nav_bg.setBackgroundResource(R.mipmap.floor_nav_bg);
+//                        nav_bg.setBackgroundResource(R.mipmap.floor_nav_bg);
                     }
                     cmsFloorList();
 

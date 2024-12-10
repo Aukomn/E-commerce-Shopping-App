@@ -2917,13 +2917,13 @@ public class CartOldFragment extends BaseFragment implements LocationManager.Loc
                                 Color.parseColor(bean.getBgColor()));
                         tv_promotion_type.setTextColor(Color.parseColor(bean.getFontColor()));
                         tv_promotion_type.setText(bean.getIconText());*/
-                        if (bean.getGroupType() == 0) {
-                            tv_promotion_type.setBackgroundResource(R.mipmap.cart_ziti_icon);
-                        } else if (bean.getGroupType() == 1) {
-                            tv_promotion_type.setBackgroundResource(R.mipmap.cart_kuaidi_icon);
-                        } else if (bean.getGroupType() == 2) {
-                            tv_promotion_type.setBackgroundResource(R.mipmap.cart_fuwu_icon);
-                        }
+//                        if (bean.getGroupType() == 0) {
+//                            tv_promotion_type.setBackgroundResource(R.mipmap.cart_ziti_icon);
+//                        } else if (bean.getGroupType() == 1) {
+//                            tv_promotion_type.setBackgroundResource(R.mipmap.cart_kuaidi_icon);
+//                        } else if (bean.getGroupType() == 2) {
+//                            tv_promotion_type.setBackgroundResource(R.mipmap.cart_fuwu_icon);
+//                        }
                     } else {
                         tv_promotion_type.setVisibility(View.GONE);
                     }

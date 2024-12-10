@@ -245,22 +245,22 @@ public class DepositCardSelectPopup extends BasePopupWindow {
 
             ImageView cardBackView = helper.getView(R.id.card_select_back);
 
-            int drawable = R.mipmap.entity_cards_default;
-            switch (item.getCardType()) {
-                case DepositCardItemBean.TykList.CARD_TYPE_SAVINGS:
-                    drawable = R.mipmap.entity_cards_0406;
-                    break;
-                case DepositCardItemBean.TykList.CARD_TYPE_COUPON:
-                    drawable = R.mipmap.entity_cards_0407;
-                    break;
-                case DepositCardItemBean.TykList.CARD_TYPE_DISCOUNT:
-                    drawable = R.mipmap.entity_cards_0408;
-                    break;
-                case DepositCardItemBean.TykList.CARD_TYPE_GREEN_SAVINGS:
-                    drawable = R.mipmap.entity_cards_0620;
-                    break;
-            }
-            cardBackView.setImageResource(drawable);
+//            int drawable = R.mipmap.entity_cards_default;
+//            switch (item.getCardType()) {
+//                case DepositCardItemBean.TykList.CARD_TYPE_SAVINGS:
+//                    drawable = R.mipmap.entity_cards_0406;
+//                    break;
+//                case DepositCardItemBean.TykList.CARD_TYPE_COUPON:
+//                    drawable = R.mipmap.entity_cards_0407;
+//                    break;
+//                case DepositCardItemBean.TykList.CARD_TYPE_DISCOUNT:
+//                    drawable = R.mipmap.entity_cards_0408;
+//                    break;
+//                case DepositCardItemBean.TykList.CARD_TYPE_GREEN_SAVINGS:
+//                    drawable = R.mipmap.entity_cards_0620;
+//                    break;
+//            }
+//            cardBackView.setImageResource(drawable);
 
             helper.setImageDrawable(R.id.card_select_image, mContext.getResources().getDrawable(item.canSelect ? (item.isSelect ? R.mipmap.tick_s : R.mipmap.tick_n) : R.mipmap.tick_d))
                     .setOnClickListener(R.id.ly_item,v -> {

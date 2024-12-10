@@ -257,23 +257,23 @@ public class OrderVO {
 
     @DrawableRes
     public int getShopLabelImageRes() {
-        if (is_paybill == 1) {
-            return R.mipmap.ic_label_pay_bill;
-        } else if (is_ser == 1) {
-            return R.mipmap.ic_label_arrive_shop;
-        } else if (ShopType.TYPE_MARKET.equals(getShop_type())) {
-            if (is_ziti == 1) {
-                return R.mipmap.ic_label_markets_pickup;
-            } else {
-                return R.mipmap.ic_label_markets;
-            }
-        } else if (ShopType.TYPE_OVERSEAS.equals(getShop_type()) && (national_ornot == 1 || oversea == 1)) {// national_ornot 快递
-            return R.mipmap.ic_label_overseas;
-        } else if (ShopType.TYPE_SELF.equals(getShop_type())) {
-            return R.mipmap.ic_label_self_run;
-        } else {
+//        if (is_paybill == 1) {
+//            return R.mipmap.ic_label_pay_bill;
+//        } else if (is_ser == 1) {
+//            return R.mipmap.ic_label_arrive_shop;
+//        } else if (ShopType.TYPE_MARKET.equals(getShop_type())) {
+//            if (is_ziti == 1) {
+//                return R.mipmap.ic_label_markets_pickup;
+//            } else {
+//                return R.mipmap.ic_label_markets;
+//            }
+//        } else if (ShopType.TYPE_OVERSEAS.equals(getShop_type()) && (national_ornot == 1 || oversea == 1)) {// national_ornot 快递
+//            return R.mipmap.ic_label_overseas;
+//        } else if (ShopType.TYPE_SELF.equals(getShop_type())) {
+//            return R.mipmap.ic_label_self_run;
+//        } else {
             return 0;
-        }
+//        }
     }
 
     @DrawableRes

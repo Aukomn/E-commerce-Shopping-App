@@ -270,20 +270,20 @@ public class LianShengGroupProvider extends BaseItemProvider<PlatformPageMultiIt
                             DateUtil.getTime(item.getEndDeliveryOrPickUpTime(), 10));
                     helper.setText(R.id.tv_delivery_pick_time, time);
                     helper.setVisible(R.id.tv_delivery_pick_time, true);
-                    iv_tuan_type.setImageResource(R.mipmap.group_kuai_di_icon);
+//                    iv_tuan_type.setImageResource(R.mipmap.group_kuai_di_icon);
                     /*SpanUtils.setCmsGoodsName(mContext, title, tag,
                             "#ffffff", deliveryLabelBgColor, item.getTitle());*/
                 } else if (groupType == 0) {
                     String time = String.format("提货时间：%s-%s", DateUtil.getTime(item.getStartDeliveryOrPickUpTime(), 19),
                             DateUtil.getTime(item.getEndDeliveryOrPickUpTime(), 19));
-                    iv_tuan_type.setImageResource(R.mipmap.group_zi_ti_icon2);
+//                    iv_tuan_type.setImageResource(R.mipmap.group_zi_ti_icon2);
                     helper.setText(R.id.tv_delivery_pick_time, time);
                     helper.setVisible(R.id.tv_delivery_pick_time, true);
                     /*SpanUtils.setCmsGoodsName(mContext, title, tag,
                             "#ffffff", selfPickLabelBgColor, item.getTitle());*/
                 } else if (groupType == 2) {
                     helper.setGone(R.id.tv_delivery_pick_time, false);
-                    iv_tuan_type.setImageResource(R.mipmap.group_sheng_huo_icon);
+//                    iv_tuan_type.setImageResource(R.mipmap.group_sheng_huo_icon);
                     /*SpanUtils.setCmsGoodsName(mContext, title, tag,
                             "#ffffff", serviceLabelBgColor, item.getTitle());*/
                 }

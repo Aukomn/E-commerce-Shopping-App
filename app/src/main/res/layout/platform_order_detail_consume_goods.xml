@@ -18,7 +18,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:drawableLeft="@mipmap/ic_label_arrive_shop"
+
             android:drawableRight="@mipmap/ic_arrow_right_big"
             android:drawablePadding="@dimen/dp_4"
             android:paddingRight="@dimen/dp_4"
