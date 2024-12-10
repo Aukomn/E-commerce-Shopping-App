@@ -144,7 +144,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     private GoodsDetailsViewModel detailsViewModel;
     private CategoryProductReq params = new CategoryProductReq();
     private SearchAdapter mAdapter = new SearchAdapter(new ArrayList<>());
-    private Long addItemId;
     private String improveType;
     private String promotionId;
     private String promotionType;
@@ -238,8 +237,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             }
             tv_cart_badge.setVisibility(View.GONE);
         });
-        detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
-            if (success) {
+        detailsViewModel.addCartGoods.observe(getViewLifecycleOwner(), result -> {
+            if (result.first) {
+                if (result.second == null) {
+                    return;
+                }
                 showToast("已加入购物车");
                 List<CategoryProductEntity> itemList = mAdapter.getData();
                 for (int i = 0, len = itemList.size(); i < len; i++) {
@@ -247,21 +249,44 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     if (entity.mpId == null) {
                         continue;
                     }
-                    if (addItemId.compareTo(entity.mpId) == 0) {
+                    if (entity.mpId == Long.parseLong(result.second.storeMpId)) {
                         if (entity.quantityInCart == null) {
-                            entity.quantityInCart = 1;
+                            entity.quantityInCart = result.second.num;
                         } else {
-                            entity.quantityInCart++;
+                            entity.quantityInCart += result.second.num;
                         }
                         mAdapter.notifyItemChanged(i);
                         break;
                     }
                 }
-                detailsViewModel.getCartCount(ImproveOrderFragment.this);
             } else {
-                showToast("操作失败，请再次尝试");
+                showToast("添加商品失败！");
             }
         });
+//        detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
+//            if (success) {
+//                showToast("已加入购物车");
+//                List<CategoryProductEntity> itemList = mAdapter.getData();
+//                for (int i = 0, len = itemList.size(); i < len; i++) {
+//                    CategoryProductEntity entity = itemList.get(i);
+//                    if (entity.mpId == null) {
+//                        continue;
+//                    }
+//                    if (addItemId.compareTo(entity.mpId) == 0) {
+//                        if (entity.quantityInCart == null) {
+//                            entity.quantityInCart = 1;
+//                        } else {
+//                            entity.quantityInCart++;
+//                        }
+//                        mAdapter.notifyItemChanged(i);
+//                        break;
+//                    }
+//                }
+//                detailsViewModel.getCartCount(ImproveOrderFragment.this);
+//            } else {
+//                showToast("操作失败，请再次尝试");
+//            }
+//        });
 
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             CategoryProductEntity entity = mAdapter.getItem(i);
@@ -271,7 +296,6 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             GoodsDetailFragment.startFragment(this, String.valueOf(entity.mpId));
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
-            addItemId = item.mpId;
             AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
             AddCartReq params = AddCartReq.getParams();
             params.detail = req;
