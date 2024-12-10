@@ -128,7 +128,11 @@ public class CategoryViewModel extends BaseViewModel {
                             CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
 
                             if (isNewProduct == 1 && !resp.dataList.isEmpty()) {
-                                getPriceAndCartQuantity(context, resp.dataList);
+                                if (resp.dataList != null && resp.dataList.size()>0){
+                                    getPriceAndCartQuantity(context, resp.dataList);
+                                }else {
+                                    categoryProduct.postValue(null);
+                                }
                             } else {
                                 if (!resp.dataList.isEmpty()) {
                                     List<CategoryProductEntity> list = categoryProduct.getValue();
@@ -138,6 +142,7 @@ public class CategoryViewModel extends BaseViewModel {
                                     refreshOrLoadMore.setValue(true);
                                     isHaveNext = 0;
                                     sequenceId = "";
+                                    categoryProduct.postValue(null);
                                 }
                             }
                             isHaveNext = resp.isHaveNext;
