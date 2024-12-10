@@ -56,7 +56,6 @@
             android:layout_width="138dp"
             android:layout_height="54dp"
             android:layout_marginRight="12dp"
-            android:background="@mipmap/plus_vip_bg"
             android:orientation="horizontal"
             android:scaleType="fitXY">
 
