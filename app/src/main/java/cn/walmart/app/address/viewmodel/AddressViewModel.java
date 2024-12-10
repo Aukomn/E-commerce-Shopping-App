@@ -15,7 +15,10 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import cn.walmart.app.address.bean.AddressListBean;
 import cn.walmart.app.address.bean.AddressListItem;
@@ -225,12 +228,14 @@ public class AddressViewModel extends BaseViewModel {
                         if (deliveryStoreList != null && deliveryStoreList.size() > 0) {
                             for (HomepageStoreBean.DeliveryStoreList deliveryStore : deliveryStoreList) {
                                 long storeId2 = deliveryStore.getStoreId();
+                                long storeCoverageId = deliveryStore.getStoreCoverageId();
                                 int deliveryType2 = deliveryStore.getDeliveryType();
                                 double storeDistance = deliveryStore.getStoreDistance();
                                 StoreIdTypeBean storeIdTypeBean2 = new StoreIdTypeBean();
                                 storeIdTypeBean2.setStoreId(storeId2);
                                 storeIdTypeBean2.setDeliveryType(deliveryType2);
                                 storeIdTypeBean2.setStoreDistance(storeDistance);
+                                storeIdTypeBean2.setStoreCoverageId(storeCoverageId);
                                 storeIdTypeList.add(storeIdTypeBean2);
                             }
                         }
@@ -240,14 +245,30 @@ public class AddressViewModel extends BaseViewModel {
                 }).subscribe(storeIdTypeList -> {
                     List<String> positioners = new ArrayList<>();
                     String positioner = "";
+                    StringBuffer sids = new StringBuffer();
+                    List<Integer> storeDeliveryTypeList = new ArrayList<>();
+                    Map<Integer,Long> storeCoverageIdMap = new HashMap<>();
                     if (storeIdTypeList != null && storeIdTypeList.size() > 0) {
                         for (StoreIdTypeBean storeIdTypeBean : storeIdTypeList) {
+                            storeDeliveryTypeList.add(storeIdTypeBean.getDeliveryType());
+                            storeCoverageIdMap.put(storeIdTypeBean.getDeliveryType(),storeIdTypeBean.getStoreCoverageId());
                             positioners.add(storeIdTypeBean.getStoreId() + "-" + storeIdTypeBean.getDeliveryType() + "-" + storeIdTypeBean.getStoreDistance());
                         }
                         positioner = String.join(",", positioners);
+                        //升序排序,然后获取storeCoverageId
+                        Collections.sort(storeDeliveryTypeList);
+                        for (int i = 0 ;i<storeDeliveryTypeList.size();i++){
+                            if (i == 0){
+                                sids.append(storeCoverageIdMap.get(storeDeliveryTypeList.get(i)));
+                            }else {
+                                sids.append(",");
+                                sids.append(storeCoverageIdMap.get(storeDeliveryTypeList.get(i)));
+                            }
+                        }
                     }
                     ShareInfo info = ShareInfo.getInstance();
                     info.setPositioner(positioner);
+                    info.setSids(sids.toString());
                     info.setStoreIdTypeList(storeIdTypeList);
                     try {
                         if (locationAddressInfo != null) {
