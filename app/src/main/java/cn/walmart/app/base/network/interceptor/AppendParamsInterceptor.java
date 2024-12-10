@@ -4,7 +4,10 @@ package cn.walmart.app.base.network.interceptor;
 import android.net.Uri;
 import android.util.Log;
 
+import com.tencent.bugly.crashreport.CrashReport;
+
 import cn.walmart.app.base.App;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.utils.CacheUtil;
 
@@ -67,7 +70,7 @@ public class AppendParamsInterceptor implements Interceptor {
             }
         }
 
-        request = request.newBuilder().addHeader("CLIENTTYPE", "android").build();
+        request = request.newBuilder().addHeader("CLIENTTYPE", "android").addHeader("longitude", String.valueOf(ShareInfo.getInstance().getLatLng().longitude)).addHeader("latitude", String.valueOf(ShareInfo.getInstance().getLatLng().latitude)).addHeader("device_id", CrashReport.getDeviceID(App.getInstance())).build();
 
         return chain.proceed(request);
     }
