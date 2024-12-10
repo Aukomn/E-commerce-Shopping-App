@@ -113,9 +113,6 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
             rlHeadView.setVisibility(View.VISIBLE);
         }else {
             rlHeadView.setVisibility(View.GONE);
-            LinearLayout.LayoutParams rlm = (LinearLayout.LayoutParams) ly_nav.getLayoutParams();
-            rlm.setMargins(0,0,0,0);
-            ly_nav.setLayoutParams(rlm);
         }
         //获取字体数据
         String fontColor = data.getColor();
