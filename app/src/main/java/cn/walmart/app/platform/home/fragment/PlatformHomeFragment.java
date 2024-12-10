@@ -1,7 +1,5 @@
 package cn.walmart.app.platform.home.fragment;
 
-import static cn.walmart.app.qrcode.fragment.QRCodeScanFragment.TYPE_UNKNOWN;
-
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -78,7 +76,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.HomeContainerEvent;
@@ -92,7 +89,6 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
 import cn.walmart.app.order.o2ohome.model.MpListBean;
-import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.ActivityCodeMessageBean;
 import cn.walmart.app.platform.home.bean.BackgroundBean;
@@ -106,13 +102,13 @@ import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
 import cn.walmart.app.platform.home.bean.TabsBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
+import cn.walmart.app.platform.home.view.AnimationNestedScrollView;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.popup.CommonPopup;
 import cn.walmart.app.popup.HomeAdPopup;
 import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.push.PushViewModel;
-import cn.walmart.app.qrcode.fragment.QRCodeScanFragment;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.DialogUtil;
@@ -129,7 +125,6 @@ import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
-import cn.walmart.app.widget.refresh.HomeRefreshHeader;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -479,19 +474,11 @@ public class PlatformHomeFragment extends BaseFragment {
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
+        setStatusBarColor();
+        ImmersionBar.with(this).titleBar(R.id.titleBar).init();
 
-        ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#0787F3").init();
-        if (!StringUtil.isEmpty(statusBarColor)) {
-            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();
-        }
-        if (statusBarStyle == 1) {
-            ImmersionBar.with(this).titleBar(R.id.titleBar).init();
-        } else if (statusBarStyle == 2) {
-            ImmersionBar.with(this).titleBar(R.id.titleBar).init();
-        }
 
         if (isHomeModel) {
-
             // 首页悬浮活动按钮弹窗查询
             ShareInfo info = ShareInfo.getInstance();
 
@@ -522,6 +509,13 @@ public class PlatformHomeFragment extends BaseFragment {
             }
         }
 
+    }
+    private void setStatusBarColor(){
+        if (!StringUtil.isEmpty(statusBarColor)) {
+            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();
+        }else {
+            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#0787F3").init();
+        }
     }
 
     /**
@@ -565,6 +559,81 @@ public class PlatformHomeFragment extends BaseFragment {
                     requestHomeData();
                 }
                 break;
+        }
+    }
+    @BindView(R.id.search_sv_view)
+    AnimationNestedScrollView  search_sv_view;
+    @BindView(R.id.ivSearchLocation)
+    ImageView  ivSearchLocation;
+    @BindView(R.id.rl_addresstop)
+    RelativeLayout  rl_addresstop;
+    //搜索框平滑动效
+    private void adimationShow(){
+        ViewGroup.MarginLayoutParams searchLayoutParams = (ViewGroup.MarginLayoutParams)ly_search_style_A.getLayoutParams();
+        ViewGroup.MarginLayoutParams titleLayoutParams = (ViewGroup.MarginLayoutParams)ly_search_style_A.getLayoutParams();
+
+        int LL_SEARCH_MIN_TOP_MARGIN = dp2px(getActivity(), 4.5f);//布局关闭时顶部距离
+        int LL_SEARCH_MAX_TOP_MARGIN = dp2px(getActivity(), 49f);//布局默认展开时顶部距离
+        int LL_SEARCH_MAX_WIDTH = getScreenWidth(getActivity()) - dp2px(getActivity(), 30f);//布局默认展开时的宽度
+//       val LL_SEARCH_MIN_WIDTH = getScreenWidth(this) - dp2px(this, 82f);//布局关闭时的宽度  安 居客的效果的代码
+        int LL_SEARCH_MIN_WIDTH = getScreenWidth(getActivity()) - dp2px(getActivity(), 40f);//布局关闭时的宽度  京东效果
+        int TV_TITLE_MAX_TOP_MARGIN = dp2px(getActivity(), 11.5f);
+        search_sv_view.setOnAnimationScrollListener(new AnimationNestedScrollView.OnAnimationScrollChangeListener() {
+            @Override
+            public void onScrollChanged(Float dy) {
+                float searchLayoutNewTopMargin = LL_SEARCH_MAX_TOP_MARGIN - dy;
+//                var searchLayoutNewWidth: Float =
+//                    LL_SEARCH_MAX_WIDTH - dy * 0.5f //此处 * 1.3f 可以设置搜索框宽度缩放的速率  安 居客的效果的代码
+                float searchLayoutNewWidth = LL_SEARCH_MAX_WIDTH - dy * 1.3f; //此处 * 1.3f 可以设置搜索框宽度缩放的速率  京东效果
+                float titleNewTopMargin = (float) (TV_TITLE_MAX_TOP_MARGIN - dy * 0.5);
+                //处理布局的边界问题
+
+                if (searchLayoutNewWidth < LL_SEARCH_MIN_WIDTH) {
+                    searchLayoutNewWidth = LL_SEARCH_MIN_WIDTH;
+                }
+                if (searchLayoutNewTopMargin < LL_SEARCH_MIN_TOP_MARGIN) {
+                    searchLayoutNewTopMargin = LL_SEARCH_MIN_TOP_MARGIN;
+                    ivSearchLocation.setVisibility(View.VISIBLE);
+                    iv_location_icon_style_A.setVisibility(View.GONE);
+                    setTitlte(true);
+                    mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_F3F5F6));
+                }else {
+//                    setTitlte(false);
+                    setStatusBarColor();
+                    iv_location_icon_style_A.setVisibility(View.VISIBLE);
+                    ivSearchLocation.setVisibility(View.GONE);
+                    mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
+                }
+
+                Float titleAlpha = 255 * titleNewTopMargin / TV_TITLE_MAX_TOP_MARGIN;
+                if (titleAlpha < 0) {
+                    titleAlpha = 0f;
+                }
+                titleLayoutParams.topMargin = (int)titleNewTopMargin;
+                ly_search_style_A.setLayoutParams(titleLayoutParams);
+                searchLayoutParams.topMargin =(int) searchLayoutNewTopMargin;
+                searchLayoutParams.width = (int)searchLayoutNewWidth;
+                ly_search_style_A.setLayoutParams(searchLayoutParams);
+
+            }
+        });
+
+    }
+    private int  dp2px(Context context,Float dpValue ) {
+        if(context==null){
+            return 0;
+        }else {
+            Float scale = context.getResources().getDisplayMetrics().density;
+            float scale2= dpValue * scale + 0.5f;
+            return (int) scale2;
+        }
+
+    }
+    private  int getScreenWidth(Context context) {
+        if(context==null){
+            return 0;
+        }else {
+            return context.getResources().getDisplayMetrics().widthPixels;
         }
     }
 
@@ -624,7 +693,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 //hoverWindow();
                 mPushViewModel.bindUser(this);
             }
-
+            adimationShow();
         } else {
             if (getView() == null) return;
             getView().findViewById(R.id.ly_search_style_A).setVisibility(View.GONE);
@@ -640,7 +709,6 @@ public class PlatformHomeFragment extends BaseFragment {
 
         imagePopup = new ImagePopup(getContext());
         initRecyclerView();
-
     }
 
     /**
