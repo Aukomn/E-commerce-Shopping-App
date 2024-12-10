@@ -1236,10 +1236,10 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                                     WalmartCheckoutBean.SplitOrderInformation splitOrderInformation = new WalmartCheckoutBean.SplitOrderInformation();
                                     List<WalmartCheckoutBean.MpList> mpList = checkoutListItem.getMpList();
                                     splitOrderInformation.mpList = mpList;
-                                    splitOrderInformation.hasNotSupportReturnPolicy = checkoutItem.getHasNotSupportReturnPolicy();
-                                    splitOrderInformation.orderWeight = checkoutItem.getOrderWeight();
-                                    splitOrderInformation.productOriginalAmount = checkoutItem.getProductOriginalAmount();
-                                    splitOrderInformation.num = checkoutItem.getNum();
+                                    splitOrderInformation.hasNotSupportReturnPolicy = checkoutListItem.getHasNotSupportReturnPolicy();
+                                    splitOrderInformation.orderWeight = checkoutListItem.getOrderWeight();
+                                    splitOrderInformation.productOriginalAmount = checkoutListItem.getProductOriginalAmount();
+                                    splitOrderInformation.num = checkoutListItem.getNum();
                                     splitOrderInformation.isSplit = true;
                                     mpListSplitOrder.add(splitOrderInformation);
                                 }
