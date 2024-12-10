@@ -112,8 +112,11 @@ import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.popup.DeliveryTimePopup;
 import cn.walmart.app.popup.OutStockPopup;
+import cn.walmart.app.popup.PaymentTipsPopup;
+import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
@@ -2013,6 +2016,15 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                             notifyDataSetChanged();
                         }
                         refreshSelectedPopupPayment(choiceOuterChannel);
+                    }).setOnClickListener(R.id.tv_promotion_msg, (view) -> {
+                        if(StringUtil.isEmpty(item.getMsgDesc()) && StringUtil.isEmpty(item.getMsgUrl())){
+                            return;
+                        }
+                        new PaymentTipsPopup(getContext())
+                                .setImg(item.getMsgUrl())
+                                .setContent(item.getMsgDesc())
+                                .setRightText("我知道了")
+                                .showPopupWindow();
                     });
         }
 
