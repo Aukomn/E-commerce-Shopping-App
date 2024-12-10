@@ -474,19 +474,11 @@ public class PlatformHomeFragment extends BaseFragment {
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
+        setStatusBarColor();
+        ImmersionBar.with(this).titleBar(R.id.titleBar).init();
 
-        ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#0787F3").init();
-        if (!StringUtil.isEmpty(statusBarColor)) {
-            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();
-        }
-        if (statusBarStyle == 1) {
-            ImmersionBar.with(this).titleBar(R.id.titleBar).init();
-        } else if (statusBarStyle == 2) {
-            ImmersionBar.with(this).titleBar(R.id.titleBar).init();
-        }
 
         if (isHomeModel) {
-
             // 首页悬浮活动按钮弹窗查询
             ShareInfo info = ShareInfo.getInstance();
 
@@ -517,6 +509,13 @@ public class PlatformHomeFragment extends BaseFragment {
             }
         }
 
+    }
+    private void setStatusBarColor(){
+        if (!StringUtil.isEmpty(statusBarColor)) {
+            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();
+        }else {
+            ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#0787F3").init();
+        }
     }
 
     /**
@@ -600,7 +599,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_F3F5F6));
                 }else {
 //                    setTitlte(false);
-                    StatusTopBar(true);
+                    setStatusBarColor();
                     iv_location_icon_style_A.setVisibility(View.VISIBLE);
                     ivSearchLocation.setVisibility(View.GONE);
                     mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
@@ -694,7 +693,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 //hoverWindow();
                 mPushViewModel.bindUser(this);
             }
-
+            adimationShow();
         } else {
             if (getView() == null) return;
             getView().findViewById(R.id.ly_search_style_A).setVisibility(View.GONE);
@@ -710,7 +709,6 @@ public class PlatformHomeFragment extends BaseFragment {
 
         imagePopup = new ImagePopup(getContext());
         initRecyclerView();
-        adimationShow();
     }
 
     /**
