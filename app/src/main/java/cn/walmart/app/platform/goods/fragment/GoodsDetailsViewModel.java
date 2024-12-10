@@ -3,6 +3,7 @@ package cn.walmart.app.platform.goods.fragment;
 import android.annotation.SuppressLint;
 import android.util.ArrayMap;
 import android.util.Log;
+import android.util.Pair;
 
 import androidx.lifecycle.MutableLiveData;
 
@@ -34,6 +35,7 @@ public class GoodsDetailsViewModel extends BaseViewModel {
     public final MutableLiveData<Integer> totalCount = new MutableLiveData<>();
     public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
     public final MutableLiveData<Boolean> addCartSuccess = new MutableLiveData<>();
+    public final MutableLiveData<Pair<Boolean, AddCartReq.GoodsReq>> addCartGoods = new MutableLiveData<>();
 
 
     public void getProductDetails(GoodsDetailFragment context, String productId) {
@@ -118,9 +120,11 @@ public class GoodsDetailsViewModel extends BaseViewModel {
                 .subscribe(result -> {
                     hideLoading();
                     addCartSuccess.setValue(result.isSuccess());
+                    addCartGoods.setValue(new Pair<>(true, params.detail));
                 }, throwable -> {
                     hideLoading();
                     addCartSuccess.setValue(false);
+                    addCartGoods.setValue(new Pair<>(false, params.detail));
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                 });
     }
