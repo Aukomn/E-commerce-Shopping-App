@@ -256,7 +256,7 @@ public class LoginActivity extends HyperBaseActivity {
                                         t -> {
                                         },
                                         () -> {
-                                            binding.tvLoginSmsCode.setText("获取验证码");
+                                            binding.tvLoginSmsCode.setText("重新获取");
                                             binding.tvLoginSmsCode.setTextColor(Color.parseColor("#0787F3"));
                                             binding.tvLoginSmsCode.setOnClickListener(this::fetchSmsCode);
                                         }
