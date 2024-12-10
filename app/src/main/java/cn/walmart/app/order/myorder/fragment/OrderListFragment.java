@@ -283,7 +283,7 @@ public class OrderListFragment extends BaseFragment {
             }
 
             @Override
-            public void onCommon(OrderListEntity item, int position) {
+            public void onCommon(OrderListEntity item, int position) {//去评价
 //                String orderId = item.orderCode;
                 String orderId = mAdapter.getItem(position).orderCode;
                 ((SupportFragment) getParentFragment()).start(ToEvaluateShopFragment.newInstance(orderId, item.storeId + ""));

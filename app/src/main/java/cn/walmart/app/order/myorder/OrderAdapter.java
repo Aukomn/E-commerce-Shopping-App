@@ -309,7 +309,7 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
             holder.getView(R.id.btn_ShenQSH).setVisibility(View.GONE);
         }
         //orderStatus: 1010待支付  1050待发货  1060已发货  1070待评价 1999已完成 9000已取消
-        if(!TextUtils.isEmpty(item.expectArrivalEndTime)){
+        if(!TextUtils.isEmpty(item.expectArrivalTimeStr)){
             tv_yujiTime.setText(item.expectArrivalTimeStr+"");
             if(item.orderStatus==1050||item.orderStatus==1060){
                 tv_yujiTime.setVisibility(View.VISIBLE);

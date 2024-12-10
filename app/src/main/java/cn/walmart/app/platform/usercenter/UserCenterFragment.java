@@ -396,6 +396,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 .statusBarColor(R.color.transparent)
                 .statusBarDarkFont(false)
                 .init();
+
         if(!EventBus.getDefault().isRegistered(this)){
             EventBus.getDefault().register(this);
         }

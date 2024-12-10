@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 
 import com.chinapay.mobilepayment.global.ResultInfo;
 import com.chinapay.mobilepayment.utils.Utils;
+import com.tencent.bugly.crashreport.BuglyLog;
 import com.tencent.bugly.crashreport.CrashReport;
 import com.zhihu.matisse.Matisse;
 
@@ -129,6 +130,7 @@ public class MainActivity extends BaseActivity {
             JiGuangJumpHelper jiGuangJumpHelper = new JiGuangJumpHelper(baseFragment);
             jiGuangJumpHelper.linkJump(data);
         }
+
     }
 
     private List<String> mCurrentSelectedPath = new ArrayList<>();//图片集合

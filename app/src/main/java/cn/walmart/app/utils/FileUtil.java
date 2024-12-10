@@ -55,7 +55,32 @@ public class FileUtil {
         }
         return appFolder;
     }
+    public static boolean hasSDCard() {
+        return Environment.getExternalStorageState().equals(Environment.MEDIA_MOUNTED);
+    }
 
+    public static String getRootFilePath() {
+        if (hasSDCard()) { // filePath:/sdcard/
+            return Environment.getExternalStorageDirectory().getAbsolutePath() + "/";
+        } else { // filePath: /data/data/
+            return Environment.getDataDirectory().getAbsolutePath() + "/data/";
+        }
+    }
+    public static boolean createDirectory(String path) {
+        File dir = new File(path);
+
+        // 使用mkdirs创建多级目录
+        boolean created = dir.mkdirs();
+
+        // 检查目录是否创建成功
+        if (created) {
+            // 目录创建成功的操作
+        } else {
+            // 目录创建失败的操作
+        }
+
+        return created;
+    }
     public static String getCacheFolder(Context context) {
         if (cacheFolder == null) {
             cacheFolder = getAppFolder(context) + ".cache" + File.separator;

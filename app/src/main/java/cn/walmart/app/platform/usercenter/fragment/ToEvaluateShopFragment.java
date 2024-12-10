@@ -57,6 +57,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
@@ -813,6 +814,12 @@ public class ToEvaluateShopFragment extends BaseFragment {
             }else {
                 userMPCommentListDTO.isHideUserName=1;
             }
+            userMPCommentListDTO.areaCode= ShareInfo.getInstance().getAreaCode();
+            userMPCommentListDTO.areaName=ShareInfo.getInstance().getAreaName();
+            userMPCommentListDTO.cityCode=ShareInfo.getInstance().getCityCode();
+            userMPCommentListDTO.cityName=ShareInfo.getInstance().getCityName();
+            userMPCommentListDTO.provinceCode=ShareInfo.getInstance().getProvinceCode();
+            userMPCommentListDTO.provinceName=ShareInfo.getInstance().getProvinceName();
             userMPCommentListDTO.mainMpId=orderlist.get(i).getStoreMpId();
             userMPCommentListDTO.soItemId=orderlist.get(i).getSoItemId();
             userMPCommentListDTO.type=orderlist.get(i).getTypePJ();

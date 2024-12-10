@@ -598,7 +598,6 @@ public class PlatformHomeFragment extends BaseFragment {
                     setTitlte(true);
                     mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_F3F5F6));
                 }else {
-//                    setTitlte(false);
                     setStatusBarColor();
                     iv_location_icon_style_A.setVisibility(View.VISIBLE);
                     ivSearchLocation.setVisibility(View.GONE);

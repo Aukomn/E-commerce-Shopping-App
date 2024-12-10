@@ -7,19 +7,19 @@
     android:layout_height="wrap_content"
     android:layout_marginLeft="8dp"
     android:layout_marginTop="8dp"
-    android:layout_marginBottom="8dp"
-    android:layout_marginRight="8dp">
+    android:layout_marginRight="8dp"
+    android:layout_marginBottom="8dp">
 
     <TextView
         android:id="@+id/tv_section_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="@dimen/dp_5"
         android:layout_alignParentLeft="true"
+        android:layout_marginLeft="@dimen/dp_5"
         android:text="优惠券大福利派送"
         android:textColor="@color/white"
-        android:visibility="visible"
-        android:textSize="@dimen/sp_18" />
+        android:textSize="@dimen/sp_18"
+        android:visibility="visible" />
 
     <TextView
         android:id="@+id/tv_section_more"
@@ -27,32 +27,22 @@
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
         android:layout_marginTop="@dimen/dp_4"
-        android:visibility="gone"
         android:gravity="center_vertical"
         android:text="更多 >"
         android:textColor="@color/white"
         android:textSize="@dimen/sp_13"
+        android:visibility="gone"
         tools:text="查看更多 >" />
 
-    <androidx.cardview.widget.CardView
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_recommendation_coupon"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/tv_section_name"
         android:layout_marginTop="@dimen/dp_8"
-        android:clipChildren="true"
-        app:cardBackgroundColor="@color/transparent"
-        app:cardCornerRadius="@dimen/dp_4"
-        app:cardElevation="@dimen/dp_1_half"
-        app:cardUseCompatPadding="false">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_recommendation_coupon"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:overScrollMode="never"
-            tools:listitem="@layout/fragment_new_user_single_coupon_item" />
-    </androidx.cardview.widget.CardView>
+        android:orientation="horizontal"
+        android:overScrollMode="never"
+        tools:listitem="@layout/fragment_new_user_single_coupon_item" />
 
 </RelativeLayout>
 
