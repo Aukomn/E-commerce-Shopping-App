@@ -103,6 +103,7 @@ import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
+import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.platform.usercenter.adapters.RecommendationItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserCenterNoticeAdAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserMoneyCardListAdapter;
@@ -562,7 +563,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                 }
                             }else if("3".equals(link.getType())){
                                 //图片
-                                Toast.makeText(_mActivity,"配置是图片",Toast.LENGTH_SHORT).show();
+                                /*Toast.makeText(_mActivity,"配置是图片",Toast.LENGTH_SHORT).show();*/
+                                ((SupportFragment) getParentFragment()).start(PlatformSearchFragment.newInstance(TAG));
                             }
                         }
                     }
