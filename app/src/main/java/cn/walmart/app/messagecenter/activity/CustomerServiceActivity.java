@@ -185,7 +185,7 @@ public class CustomerServiceActivity extends BaseActivity {
         //自定义用户料
         Map<String, String> customInfo = new HashMap<>();
         final String token = AccountHelper.getInstance().getToken();
-        customInfo.put("ut",token);
+//        customInfo.put("ut",token);
         info.setParams(customInfo);
         // appkey 必填
         info.setApp_key(Constant.SobotApi.APP_KEY);

@@ -1380,7 +1380,7 @@ public class GoodsDetailFragment extends BaseFragment implements GoodsDetailCall
         options.put("rushPrice", price);
         options.put("goodsSpu", goodsName);
         options.put("page", "pages/goods/pages/index");
-        options.put("ut", AccountHelper.getInstance().getToken());
+//        options.put("ut", AccountHelper.getInstance().getToken());
         String scene = "";
         if (!TextUtils.isEmpty(shareCode)) {
             scene = shareCode + "," + goodsId;

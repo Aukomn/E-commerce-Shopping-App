@@ -326,7 +326,7 @@ public class PartnersPayPopup extends PopupWindow {
         if(/*PaymentChannelVO.TYPE_CZ_YL_WE_CHAT.equals(appId)*/platformId == 1){
             DialogUtil.dismissLoadingDialog();
             //银联微信支付
-            options.put("ut", AccountHelper.getInstance().getToken());
+//            options.put("ut", AccountHelper.getInstance().getToken());
             checkoutCmbWXPay(options);
         }else {
             RetrofitClient.getInstance()

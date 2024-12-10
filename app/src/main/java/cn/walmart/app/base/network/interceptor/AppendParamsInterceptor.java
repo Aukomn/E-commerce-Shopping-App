@@ -31,10 +31,10 @@ public class AppendParamsInterceptor implements Interceptor {
         final HttpUrl.Builder builder = request.url().newBuilder()
                 .addQueryParameter("companyId", "3000");
         if (AccountHelper.getInstance().isLogin()) {
-            final String token = AccountHelper.getInstance().getToken();
+//            final String token = AccountHelper.getInstance().getToken();
 //            builder.addQueryParameter("ut", "11ae1b5c7c7354878a4f788e2e3d5401e");
-            builder.addQueryParameter("ut", token);
-            Log.v("--->token","token="+token);
+//            builder.addQueryParameter("ut", token);
+//            Log.v("--->token","token="+token);
         } else {
             final String sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
             builder.addQueryParameter("sessionId", sessionId);
@@ -51,7 +51,6 @@ public class AppendParamsInterceptor implements Interceptor {
 
             if (AccountHelper.getInstance().isLogin()) {
 
-                final String token = AccountHelper.getInstance().getToken();
 
                 final FormBody.Builder formBodyBuilder = new FormBody.Builder();
 
