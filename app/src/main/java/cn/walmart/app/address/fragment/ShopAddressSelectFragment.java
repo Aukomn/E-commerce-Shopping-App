@@ -51,6 +51,7 @@ import cn.walmart.app.address.permission.ProxyApplyPermissions;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
 import cn.walmart.app.address.widget.AddressTagUtil;
 import cn.walmart.app.address.widget.ShopAddressSearchBar;
+import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.location.CurrentAddressInfo;
@@ -79,7 +80,9 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     //是否从确认订单页跳入
     boolean formCheckout = false;
+    String hideNearby="0";
     public static final String EXTRA_CHECKOUT_TYPE = "formCheckout";
+    public static final String EXTRA_HIDENEARBY_TYPE = "formCheckout";
     private Gson mGson;
 
     public static ShopAddressSelectFragment newInstance(boolean formCheckout) {
@@ -89,7 +92,13 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         fragment.setArguments(bundle);
         return fragment;
     }
-
+    public static ShopAddressSelectFragment newInstance(String formCheckout) {
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_HIDENEARBY_TYPE, formCheckout);
+        ShopAddressSelectFragment fragment = new ShopAddressSelectFragment();
+        fragment.setArguments(bundle);
+        return fragment;
+    }
     public static final int REQUEST_CODE_SELECT_CITY = 1;
     private static final int EDIT_ADDRESS = 2;
     private static final int REQUEST_CODE_OPEN_GPS = 3;
@@ -294,7 +303,10 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         super.onLazyInitView(savedInstanceState);
         if (getArguments() != null) {
             formCheckout = getArguments().getBoolean(EXTRA_CHECKOUT_TYPE);
+            hideNearby = getArguments().getString(EXTRA_HIDENEARBY_TYPE);
         }
+
+
         mProxyApplyPermissions = new ProxyApplyPermissions(this);
         mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
         mAddressViewModel.addressInfosLiveData.observe(this, new Observer<List<AddressListItem>>() {
@@ -339,6 +351,12 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             mSearchBar.setVisibility(View.GONE);
             ll_nearby_addresses.setVisibility(View.GONE);
         }
+        if(!TextUtils.isEmpty(hideNearby)){
+            if(hideNearby.equals("1")){
+                ll_nearby_addresses.setVisibility(View.GONE);
+            }
+        }
+
         city_name = findViewById(R.id.city_name);
         mSearchBar.setTranslucentView(findViewById(R.id.translucent_view));
         mSearchBar.setFragment(this);
@@ -792,6 +810,11 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             if (mPoiInfos != null && mPoiInfos.size() > 0) {
                 if (!formCheckout) {
                     ll_nearby_addresses.setVisibility(View.VISIBLE);
+                    if(!TextUtils.isEmpty(hideNearby)){
+                        if(hideNearby.equals("1")){
+                            ll_nearby_addresses.setVisibility(View.GONE);
+                        }
+                    }
                 }
                 locationListItemAdapter.setNewData(mPoiInfos);
                 if (!StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
@@ -855,6 +878,9 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     }
 
     private void notifyPositioner(LocationAddressInfo locationAddressInfo, CurrentAddressInfo currentAddressInfo, boolean isPop) {
+        Bundle bundle=new Bundle();
+        bundle.putString(Constant.CURRENTADDRESSINFO,new Gson().toJson(currentAddressInfo));
+        setFragmentResult(RESULT_OK,bundle);
         showLoading();
         mIsPop = isPop;
         mAddressViewModel.callAddressChange(this, locationAddressInfo, currentAddressInfo);

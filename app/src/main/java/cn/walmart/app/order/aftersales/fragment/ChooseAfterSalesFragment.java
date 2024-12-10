@@ -31,6 +31,7 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.FileProvider;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -80,6 +81,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AddressInfo;
 import cn.walmart.app.address.fragment.LocationFragment;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
+import cn.walmart.app.address.viewmodel.AddressViewModel;
+import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
@@ -87,8 +90,11 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
+import cn.walmart.app.location.CurrentAddressInfo;
+import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
 import cn.walmart.app.order.aftersales.dialog.ApplySaleOrderReasonDialog1;
+import cn.walmart.app.order.aftersales.dialog.StoreaAddressDialog;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.order.o2ohome.adapter.ChooseAfterSalesAdapter;
@@ -156,7 +162,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     ArrayList<String> returnPicList;
     ConstraintLayout ctl_store_address;
     ConstraintLayout ctl_update_address;
-
+    StoreaAddressDialog storeaAddressDialog;
     TextView tv_store_address;
     TextView tv_phone;
     String contactMobileNo = "";
@@ -165,7 +171,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
     private static final int REQUEST_CODE_TAKE_PHOTO = 1;
     private static final int REQUEST_CODE_CHOICE_PHOTO = 2;
-
+    private AddressViewModel mAddressViewModel;
     Uri photoUri;
 
     @Override
@@ -201,7 +207,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
     @SuppressLint({"CheckResult", "MissingInflatedId"})
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
-
+        storeaAddressDialog=new StoreaAddressDialog(requireContext());
         iv_goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -354,6 +360,12 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
             }
         });
+        ctl_store_address.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                storeaAddressDialog.show();
+            }
+        });
         ly_bottom.setVisibility(View.GONE);
         ctl_refund.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -374,7 +386,12 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 cb_refund_return.setChecked(true);
             }
         });
-
+//        ctl_update_address.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                startForResult(ShopAddressSelectFragment.newInstance("1"),1000);
+//            }
+//        });
         tv_apply.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -486,9 +503,12 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 getCancelReason(getArguments().getString(EXTRA_ORDER_CODE));
             }
         });
+        mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
+
         storeInfo();
         getmyorderdetailOrderCode();
     }
+
     @SuppressLint("CheckResult")
     public void storeInfo() {
         showLoading();
@@ -504,6 +524,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     if (result != null && result.code.equals("0")) {
                         tv_store_address.setText("门店地址:" + result.data.provinceName+result.data.cityName+result.data.regionName+ result.data.detailAddress+ result.data.storeName);
                         contactMobileNo = result.data.contactMobileNo;
+                        storeaAddressDialog.setdata(result.data);
                     }
                 }, throwable -> {
                     hideLoading();
@@ -611,11 +632,28 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     returnReasonId = item.value;
                 }).show();
     }
+    CurrentAddressInfo currentAddressInfo;
 
+//    @Override
+//    public void onFragmentResult(int requestCode, int resultCode, Bundle data) {
+//        super.onFragmentResult(requestCode, resultCode, data);
+//        try {
+//            if(requestCode==1000){
+//                if(!TextUtils.isEmpty(data.getString(Constant.CURRENTADDRESSINFO))){
+//                    currentAddressInfo=     new Gson().fromJson(data.getString(Constant.CURRENTADDRESSINFO),CurrentAddressInfo.class);
+//                    tv_name_phone.setText(currentAddressInfo.deliveryAddressInfo.userName+"  "+currentAddressInfo.deliveryAddressInfo.mobile);
+//                    tv_address.setText(currentAddressInfo.deliveryAddressInfo.detailAddress);
+//                }
+//            }
+//        }catch (Exception e){
+//        }
+//    }
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+
+
         if (resultCode == Activity.RESULT_OK) {
             switch (requestCode) {
                 case REQUEST_CODE_TAKE_PHOTO:
@@ -699,6 +737,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 )
                 .show();
     }
+
 
     private void doTakePhotoWithVerifyPermissions() {
         Dexter.withActivity(getActivity())
