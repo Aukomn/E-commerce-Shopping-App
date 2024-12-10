@@ -216,4 +216,7 @@ public interface Constant {
     }
   String POSITION="POSITION";
     int POSTDELAYED=1500;
+
+    String CURRENTADDRESSINFO="CurrentAddressInfo";
+
 }

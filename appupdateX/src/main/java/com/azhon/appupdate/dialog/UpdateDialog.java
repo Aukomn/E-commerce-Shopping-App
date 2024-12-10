@@ -90,11 +90,11 @@ public class UpdateDialog extends Dialog implements View.OnClickListener, OnDown
         TextView size = view.findViewById(R.id.tv_size);
         TextView description = view.findViewById(R.id.tv_description);
         progressBar = view.findViewById(R.id.np_bar);
-        if (url.endsWith(".apk")) {
+        /*if (url.endsWith(".apk")) {
             progressBar.setVisibility(forcedUpgrade ? View.VISIBLE : View.GONE);
         } else {
             progressBar.setVisibility(View.GONE);
-        }
+        }*/
 
         update = view.findViewById(R.id.btn_update);
         update.setTag(0);
@@ -172,13 +172,9 @@ public class UpdateDialog extends Dialog implements View.OnClickListener, OnDown
                     installApk();
                     return;
                 }
-                if (forcedUpgrade) {
-                    update.setEnabled(false);
-                    update.setText(R.string.background_downloading);
-                } else {
-                    dismiss();
-                }
-
+                update.setEnabled(false);
+                update.setText(R.string.background_downloading);
+                progressBar.setVisibility(View.VISIBLE);
                 context.startService(new Intent(context, DownloadService.class));
             } else {
                 openBrowser(url);

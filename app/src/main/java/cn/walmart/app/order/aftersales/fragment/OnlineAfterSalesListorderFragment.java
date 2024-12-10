@@ -279,6 +279,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     public void onError(Throwable e) {
                         binding.smartrefreshlayout.setVisibility(View.GONE);
                         binding.tvNodata.setVisibility(View.VISIBLE);
+                        hideLoading();
                     }
 
                     @Override

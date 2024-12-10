@@ -100,6 +100,15 @@ public class ShareInfo {
     private List<StoreIdTypeBean> storeIdTypeList;
     /** 店铺和配送拼接 */
     private String positioner;
+    private String sids;
+
+    public String getSids() {
+        return sids;
+    }
+
+    public void setSids(String sids) {
+        this.sids = sids;
+    }
 
     public void setPositioner(String positioner) {
         this.positioner = positioner;

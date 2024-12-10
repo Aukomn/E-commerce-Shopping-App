@@ -56,6 +56,7 @@ public class LogisticInfoBean {
 
         private Object url;
 
+
         private String courierName;
 
         private String deliveryId;
@@ -73,6 +74,16 @@ public class LogisticInfoBean {
         private Object riderDistanceStr;
 
         private Double longitude;
+
+        private String deliveryLogoUrl;
+
+        public String getDeliveryLogoUrl() {
+            return deliveryLogoUrl;
+        }
+
+        public void setDeliveryLogoUrl(String deliveryLogoUrl) {
+            this.deliveryLogoUrl = deliveryLogoUrl;
+        }
 
         public String getDeliveryBusinessId() {
             return deliveryBusinessId;
