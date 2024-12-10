@@ -332,7 +332,11 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         }
 
         if (item.strikeThroughPrice != null) {
-            spanUtils.append(String.valueOf(item.strikeThroughPrice))
+            spanUtils.appendSpace(ConvertUtils.dp2px(2))
+                    .append(mContext.getString(R.string.price_unit))
+                    .setFontSize(ConvertUtils.sp2px(12))
+                    .setForegroundColor(Color.parseColor("#AFB4B6"))
+                    .append(String.valueOf(item.strikeThroughPrice))
                     .setFontSize(ConvertUtils.sp2px(12))
                     .setForegroundColor(Color.parseColor("#AFB4B6"))
                     .setStrikethrough();
