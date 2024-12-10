@@ -161,7 +161,7 @@
                 android:layout_marginRight="8dp"
                 android:scaleType="fitXY"
                 android:layout_marginTop="8dp"
-                android:src="@mipmap/bind_card_demo" />
+               />
 
         </LinearLayout>
 

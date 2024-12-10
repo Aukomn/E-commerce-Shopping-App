@@ -47,6 +47,7 @@ import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.StateButton;
+import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalSpaceItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -162,8 +163,9 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             rowCouponNum = module.getTemplateVariable().getRowCouponNum();
             mStyle = module.getTemplateVariable().getStyle();
         }
+//        rowCouponNum = 1;
         List<CouponInfo.CouponItem> listObj = new ArrayList<>();
-        for (int i = 0; i < 1; i++) {
+        for (int i = 0; i < 4; i++) {
             CouponInfo.CouponItem couponItem = new CouponInfo.CouponItem();
             couponItem.setTitle("法拉利500优惠券");
             couponItem.setId(24112500);
@@ -290,11 +292,11 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             recyclerView.setAdapter(oneAdapter);
         } else {
             recyclerView.setLayoutManager(new GridLayoutManager(mContext, 2));
-            recyclerView.addItemDecoration(new HorizontalSpaceItemDecoration(DisplayUtil.dip2px(mContext,7f)));
-//            recyclerView.addItemDecoration(new HorizontalDividerItemDecoration.Builder(mContext)
-//                    .size(50)
-//                    .colorResId(R.color.color_transparent)
-//                    .build());
+//            recyclerView.addItemDecoration(new HorizontalSpaceItemDecoration(DisplayUtil.dip2px(mContext,7f)));
+            recyclerView.addItemDecoration(new GridItemDecoration.Builder(mContext)
+                    .size(DisplayUtil.dip2px(mContext,7f))
+                    .color(R.color.color_transparent)
+                    .build());
             recyclerView.setAdapter(twoAdapter);
         }
     }

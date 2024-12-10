@@ -209,7 +209,7 @@
                         android:layout_width="169.5dp"
                         android:layout_height="140dp"
                         android:scaleType="centerCrop"
-                        android:src="@mipmap/ic_auth_front" />
+                    />
 
                 </LinearLayout>
 
@@ -226,7 +226,7 @@
                         android:layout_width="169.5dp"
                         android:layout_height="140dp"
                         android:scaleType="centerCrop"
-                        android:src="@mipmap/ic_auth_back" />
+                       />
 
                 </LinearLayout>
 
@@ -285,7 +285,7 @@
                             android:layout_width="80dp"
                             android:layout_height="58.5dp"
                             android:scaleType="centerCrop"
-                            android:src="@mipmap/authentication_icon1" />
+                           />
 
                         <TextView
                             android:layout_width="match_parent"
@@ -309,7 +309,7 @@
                             android:layout_width="80dp"
                             android:layout_height="58.5dp"
                             android:scaleType="centerCrop"
-                            android:src="@mipmap/authentication_icon2" />
+                   />
 
                         <TextView
                             android:layout_width="match_parent"
@@ -333,7 +333,7 @@
                             android:layout_width="80dp"
                             android:layout_height="58.5dp"
                             android:scaleType="centerCrop"
-                            android:src="@mipmap/authentication_icon3" />
+                            />
 
                         <TextView
                             android:layout_width="match_parent"
@@ -357,7 +357,7 @@
                             android:layout_width="80dp"
                             android:layout_height="58.5dp"
                             android:scaleType="centerCrop"
-                            android:src="@mipmap/authentication_icon4" />
+                    />
 
                         <TextView
                             android:layout_width="match_parent"

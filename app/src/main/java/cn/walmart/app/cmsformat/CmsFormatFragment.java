@@ -23,7 +23,6 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.platform.cart.fragment.CartFragment;
 import cn.walmart.app.platform.cate.bena.CategoryIdBean;
-import cn.walmart.app.platform.cate.fragment.PlatformClassificationFragment;
 import cn.walmart.app.platform.home.fragment.NewHomeFragment3;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;
@@ -335,7 +334,7 @@ public class CmsFormatFragment extends BaseFragment {
     private ISupportFragment choiceFragment(String link){
         ISupportFragment fragment;
 
-        if (link.contains("index.html")) {
+        if (link.contains("lnvoiceindex.html")) {
             if (StringUtil.isEmpty(storeId)) {
                 mPageFragment = (CmsHomePageFragment) CmsHomePageFragment.newInstance(pageId, false, showYun);
             }else {

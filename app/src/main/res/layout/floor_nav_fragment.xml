@@ -11,7 +11,7 @@
         android:id="@+id/nav_bg"
         android:layout_width="match_parent"
         android:layout_height="210.5dp"
-        tools:background="@mipmap/floor_nav_bg">
+       >
 
         <LinearLayout
             android:id="@+id/ly_nav"

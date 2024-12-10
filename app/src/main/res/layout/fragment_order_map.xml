@@ -60,8 +60,7 @@
         <ImageView
             android:id="@+id/iv_logoKDGS"
             android:layout_width="@dimen/dp_60"
-            android:layout_height="@dimen/dp_60"
-            android:src="@mipmap/shunfen_icons"/>
+            android:layout_height="@dimen/dp_60" />
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -72,7 +71,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:text="快递公司：顺丰速运"
+                android:text=""
                 android:textColor="#111314"
                 android:textSize="14dp" />
 
@@ -87,7 +86,7 @@
                     android:id="@+id/tv_order_code"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="201606CP08415210"
+                    android:text=""
                     android:textColor="@color/color_111314"
                     android:textSize="@dimen/sp_15" />
 
@@ -97,7 +96,7 @@
                     android:layout_height="wrap_content"
                     android:paddingLeft="8dp"
                     android:paddingRight="8dp"
-                    android:text="复制"
+                    android:text=""
                     android:textSize="@dimen/sp_14"
                     android:textColor="@color/color_111314"
                     android:visibility="visible"/>

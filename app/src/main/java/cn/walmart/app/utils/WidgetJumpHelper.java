@@ -131,7 +131,7 @@ public class WidgetJumpHelper {
                     mFragment.start(PlatformClassificationContainerFragment.newInstance(true, "3"));
                 }
                 //精选好货
-                if (linkUrl.contains("promotion/index.html")) {
+                if (linkUrl.contains("promotion/lnvoiceindex.html")) {
                     String pageId = linkUrl.substring(linkUrl.indexOf("id=") + 3, linkUrl.length());
                     mFragment.start(CmsFormatFragment.newInstance(pageId));
                 }

@@ -38,6 +38,12 @@
     <ImageView
         android:id="@+id/iv_imaggeShow"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="@dimen/dp_300"
+        android:layout_below="@+id/ly_title_bar"/>
+    <WebView
+        android:id="@+id/agentView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/ly_title_bar"/>
 
 </RelativeLayout>
