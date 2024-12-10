@@ -113,20 +113,17 @@ public class AfterSaleDetailsFragment extends BaseFragment {
     String goodsReturnType = "";
     String type = "";
     String actualReturnExtField1 = "";
-
+  ConstraintLayout ctl_address;
     View foot_down;
     TextView tv_total_amount;
     OrderdetailreturnBean.DataDTO orderdetailreturnBeandto;
     ConstraintLayout ctl_pick_time;
     String contactMobileNo = "";
-
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_aftersaledetails;
     }
-
     public static final String EXTRA_CODE = "id";
-
     public static AfterSaleDetailsFragment newInstance(String orderCode) {
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_CODE, orderCode);
@@ -134,7 +131,6 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         fragment.setArguments(bundle);
         return fragment;
     }
-
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
@@ -156,6 +152,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         recyclerview.setAdapter(afterSaleDetailsAdapter);
         View foot_aftersaledetails = LayoutInflater.from(getContext()).inflate(R.layout.foot_aftersaledetails, null);
         View head_aftersaledetails = LayoutInflater.from(getContext()).inflate(R.layout.head_aftersaledetails, null);
+
         tv_ordercreatetime = foot_aftersaledetails.findViewById(R.id.tv_ordercreatetime);
         tv_ordercode = foot_aftersaledetails.findViewById(R.id.tv_ordercode);
         tv_returncode = foot_aftersaledetails.findViewById(R.id.tv_returncode);
@@ -175,6 +172,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         tv_total_amount = foot_down.findViewById(R.id.tv_total_amount);
         foot_down.setVisibility(View.GONE);
         afterSaleDetailsAdapter.addFooterView(foot_down, 0);
+        ctl_address= head_aftersaledetails.findViewById(R.id.ctl_address);
         tv_name_phone = head_aftersaledetails.findViewById(R.id.tv_name_phone);
         tv_consigneeAddress = head_aftersaledetails.findViewById(R.id.tv_consigneeAddress);
         tv_goodsreturntype = head_aftersaledetails.findViewById(R.id.tv_goodsreturntype);
@@ -285,9 +283,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 .subscribe(new Observer<ResponseBody>() {
                     @Override
                     public void onSubscribe(Disposable d) {
-
                     }
-
                     @Override
                     public void onNext(ResponseBody responseBody) {
                         try {
@@ -301,10 +297,15 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 orderdetailreturnBeandto = orderdetailreturnBean.getData();
                                 orderCode = orderdetailreturnBean.getData().getOrderCode();
                                 returnStatus = orderdetailreturnBean.getData().getReturnStatus();
+                                Log.v("--->Myorderdetail","getReturnStatus="+orderdetailreturnBean.getData().getReturnStatus()+",getType="+orderdetailreturnBean.getData().getType()+","+",getGoodsReturnType="+orderdetailreturnBean.getData().getGoodsReturnType());
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4000")) {
                                     tv_apply.setText("取消申请");
                                     tv_arrivestorestarttime.setVisibility(View.GONE);
                                     tv_apply.setVisibility(View.VISIBLE);
+                                    if(orderdetailreturnBean.getData().getType()==1){
+                                        ctl_address.setVisibility(View.GONE);
+                                    }
+
                                 }
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4010")) {
 
