@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
 import android.view.Gravity;
+import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.TextView;
@@ -40,10 +41,18 @@ public class AutoDismissDialog extends Dialog {
             // 设置背景为透明
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
             onConfigure(window);
-        }  super.onCreate(savedInstanceState);    // 获取窗口对象
+        }
+        super.onCreate(savedInstanceState);    // 获取窗口对象
 
         setContentView(R.layout.dialog_auto_dismiss);
         tv_confim = findViewById(R.id.tv_confim);
+        tv_confim.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                handler.removeCallbacks(runnable);
+                dismiss();
+            }
+        });
     }
 
 
