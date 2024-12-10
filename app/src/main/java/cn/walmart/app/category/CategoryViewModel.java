@@ -38,9 +38,7 @@ public class CategoryViewModel extends BaseViewModel {
     public final MutableLiveData<SecondaryCategoryEntity> secondaryCategory = new MutableLiveData<>();
     public final MutableLiveData<List<CategoryProductEntity>> categoryProduct = new MutableLiveData<>(new ArrayList<>());
     public final MutableLiveData<Boolean> refreshOrLoadMore = new MutableLiveData<>();
-    public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
 
-    public final MutableLiveData<Boolean> addCartSuccess = new MutableLiveData<>();
     public int isHaveNext = 0;// //#0无数据  1有数据，可翻页
     public int isNewProduct = 0;// //#0当前列表   1新的标签
     public String sequenceId = "";
@@ -328,18 +326,18 @@ public class CategoryViewModel extends BaseViewModel {
         return builder.toString();
     }
 
-    public void addCart(BaseFragment context, String goodsId, int num) {
-        AddCartReq params = AddCartReq.getParams();
-        params.detail = new AddCartReq.GoodsReq(0, num, goodsId);
-        Disposable subscribe = RetrofitClient.getInstance()
-                .getNewApiService()
-                .addCart2(params)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    addCartSuccess.setValue(result.isSuccess());
-                }, throwable -> {
-                    addCartSuccess.setValue(false);
-                });
-    }
+//    public void addCart(BaseFragment context, String goodsId, int num) {
+//        AddCartReq params = AddCartReq.getParams();
+//        params.detail = new AddCartReq.GoodsReq(0, num, goodsId);
+//        Disposable subscribe = RetrofitClient.getInstance()
+//                .getNewApiService()
+//                .addCart2(params)
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(result -> {
+//                    addCartSuccess.setValue(result.isSuccess());
+//                }, throwable -> {
+//                    addCartSuccess.setValue(false);
+//                });
+//    }
 }
