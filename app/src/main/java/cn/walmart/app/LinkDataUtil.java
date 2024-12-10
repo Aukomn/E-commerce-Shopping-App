@@ -86,6 +86,7 @@ public class LinkDataUtil {
                 String pageId = "";
                 if (bean.getRef() != null && !bean.getRef().isEmpty() && !TextUtils.isEmpty(bean.getRef().get(0).getId())) {
                     pageId = bean.getRef().get(0).getId();
+                    pageName = bean.getRef().get(0).getShareTitle();
                 }
                 if (TextUtils.isEmpty(pageName) || TextUtils.isEmpty(pageId)) {
                     mFragment.showToast("pageName或者pageId为空");
