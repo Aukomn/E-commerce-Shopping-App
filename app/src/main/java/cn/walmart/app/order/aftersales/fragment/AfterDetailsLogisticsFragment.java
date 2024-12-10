@@ -337,7 +337,6 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                     .with(getView(), "权限被拒绝，请授权后使用")
                     .withOpenSettingsButton(R.string.str_opening)
                     .build();
-
             Dexter.withActivity(getActivity())
                     .withPermission(Manifest.permission.CALL_PHONE)
                     .withListener(new CompositePermissionListener(new BasePermissionListener() {
