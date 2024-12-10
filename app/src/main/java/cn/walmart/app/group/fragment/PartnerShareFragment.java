@@ -128,14 +128,14 @@ public class PartnerShareFragment extends BaseFragment {
     }
 
     private void initBitmapList() {
-        mipPicList.add(R.mipmap.partner_share_bg_1);
-        mipPicList.add(R.mipmap.partner_share_bg_2);
-        mipPicList.add(R.mipmap.partner_share_bg_3);
+//        mipPicList.add(R.mipmap.partner_share_bg_1);
+//        mipPicList.add(R.mipmap.partner_share_bg_2);
+//        mipPicList.add(R.mipmap.partner_share_bg_3);
         lyBanner.setVisibility(View.VISIBLE);
         lyBanner.setIndicator(new CircleIndicator(getContext()));
-        BannerItemAdapter mBannerAdapter = new BannerItemAdapter(mipPicList);
-        lyBanner.setAdapter(mBannerAdapter);
-        lyBanner.setBannerGalleryEffect(20, 20, 20);
+//        BannerItemAdapter mBannerAdapter = new BannerItemAdapter(mipPicList);
+//        lyBanner.setAdapter(mBannerAdapter);
+//        lyBanner.setBannerGalleryEffect(20, 20, 20);
     }
 
     public class ExplainListItemAdapter extends BaseQuickAdapter<String, BaseViewHolderExt> {

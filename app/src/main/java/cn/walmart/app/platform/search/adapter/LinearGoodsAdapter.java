@@ -193,29 +193,29 @@ public class LinearGoodsAdapter extends BaseQuickAdapter<GoodsSearchBean.Product
         LinearLayout share_price_linear = holder.getView(R.id.tv_share_linear);
 
 
-        if (bean.isLianSheng()) {
-            iv_recommend_goods_picture_button.setImageResource(R.mipmap.shop_liansheng_group_bg);
-            iv_recommend_goods_fragment.setBackgroundResource(R.drawable.bg_ff4050_kill_group_bg);
-            iv_recommend_goods_picture_button.setVisibility(View.VISIBLE);
-            share_price_linear.setVisibility(View.VISIBLE);
-            shareTitle.setText("团购价 ¥");
-            sharePrice.setText(PriceUtils.zHuan2(bean.getPrice()));
-
-        } else if (bean.isMiaoSha()) {
-
-            iv_recommend_goods_picture_button.setImageResource(R.mipmap.shop_kills_bg);
-            iv_recommend_goods_fragment.setBackgroundResource(R.drawable.bg_ff4050_kill_group_bg);
-            iv_recommend_goods_picture_button.setVisibility(View.VISIBLE);
-            share_price_linear.setVisibility(View.VISIBLE);
-            shareTitle.setText("秒杀价 ¥");
-
-            sharePrice.setText(PriceUtils.zHuan2(bean.getPrice()));
-
-        } else {
+//        if (bean.isLianSheng()) {
+//            iv_recommend_goods_picture_button.setImageResource(R.mipmap.shop_liansheng_group_bg);
+//            iv_recommend_goods_fragment.setBackgroundResource(R.drawable.bg_ff4050_kill_group_bg);
+//            iv_recommend_goods_picture_button.setVisibility(View.VISIBLE);
+//            share_price_linear.setVisibility(View.VISIBLE);
+//            shareTitle.setText("团购价 ¥");
+//            sharePrice.setText(PriceUtils.zHuan2(bean.getPrice()));
+//
+//        } else if (bean.isMiaoSha()) {
+//
+//            iv_recommend_goods_picture_button.setImageResource(R.mipmap.shop_kills_bg);
+//            iv_recommend_goods_fragment.setBackgroundResource(R.drawable.bg_ff4050_kill_group_bg);
+//            iv_recommend_goods_picture_button.setVisibility(View.VISIBLE);
+//            share_price_linear.setVisibility(View.VISIBLE);
+//            shareTitle.setText("秒杀价 ¥");
+//
+//            sharePrice.setText(PriceUtils.zHuan2(bean.getPrice()));
+//
+//        } else {
             iv_recommend_goods_fragment.setBackgroundResource(R.color.transparent);
             iv_recommend_goods_picture_button.setVisibility(View.GONE);
             share_price_linear.setVisibility(View.GONE);
-        }
+//        }
 
 
         //秒杀
