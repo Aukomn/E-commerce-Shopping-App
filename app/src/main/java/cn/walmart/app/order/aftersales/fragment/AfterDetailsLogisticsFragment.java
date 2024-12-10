@@ -233,7 +233,6 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                                }
                                @Override
                                public void onComplete() {
-
                                }
                            }
 
