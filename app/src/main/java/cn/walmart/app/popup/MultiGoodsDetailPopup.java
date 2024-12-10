@@ -39,13 +39,15 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
     TextView tv_total_weight;
     String orderWeight;
     int interestsIndex;
+    public boolean isSplit;//是否拆单
 
-    public MultiGoodsDetailPopup(Context context, List<WalmartCheckoutBean.MpList> productList, String orderWeight, int interestsIndex) {
+    public MultiGoodsDetailPopup(Context context, List<WalmartCheckoutBean.MpList> productList, String orderWeight, int interestsIndex, boolean isSplit) {
         super(context);
         setOutSideDismiss(true);
         this.productList = productList;
         this.orderWeight = orderWeight;
         this.interestsIndex = interestsIndex;
+        this.isSplit = isSplit;
         initView();
     }
 
@@ -70,7 +72,11 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
         recycler_view.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
         recycler_view.setAdapter(detailAdapter);
         if(!StringUtil.isEmpty(orderWeight)){
-            tv_total_weight.setText("包裹"+interestsIndex+"重量约为："+ PriceUtils.zHuan2String2(orderWeight)+"kg");
+            if(isSplit){
+                tv_total_weight.setText("包裹"+interestsIndex+"重量约为："+ PriceUtils.zHuan2String2(orderWeight)+"kg");
+            } else {
+                tv_total_weight.setText("包裹重量约为："+ PriceUtils.zHuan2String2(orderWeight)+"kg");
+            }
         }
     }
 
