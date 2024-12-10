@@ -936,7 +936,7 @@ public class CategoryFragment extends BaseFragment {
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
             if (data == null || data.isEmpty()) {
                 productAdapter.getData().clear();
-                binding.llDefault.setVisibility(View.VISIBLE);
+//                binding.llDefault.setVisibility(View.VISIBLE);
                 productAdapter.notifyDataSetChanged();
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();

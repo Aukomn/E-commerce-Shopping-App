@@ -83,11 +83,11 @@ public class CategoryViewModel extends BaseViewModel {
 
                         String str = result.getData().get(String.valueOf(cateId));
                         SecondaryCategoryEntity entity = GsonUtils.fromJson(str, SecondaryCategoryEntity.class);
-                        if (entity!= null && entity.getChildren() != null) {
+                        if (entity != null && entity.getChildren() != null) {
                             for (SecondaryCategoryEntity child : entity.getChildren()) {
                                 child.setSelected(false);
                             }
-                        }else {
+                        } else {
                             entity = new SecondaryCategoryEntity();
                             List<SecondaryCategoryEntity> child = new ArrayList();
                             entity.setChildren(child);
@@ -125,33 +125,28 @@ public class CategoryViewModel extends BaseViewModel {
                             String str = result.getData().get(body.getNavCategoryIds());
                             CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
 
-                            if (isNewProduct == 1 && !resp.dataList.isEmpty()) {
-                                if (resp.dataList != null && resp.dataList.size()>0){
+                            if (resp.dataList != null && resp.dataList.size() > 0) {
+                                if (isNewProduct == 1) {
                                     getPriceAndCartQuantity(context, resp.dataList);
-                                }else {
-                                    categoryProduct.postValue(null);
-                                }
-                            } else {
-                                if (!resp.dataList.isEmpty()) {
+                                } else {
                                     List<CategoryProductEntity> list = categoryProduct.getValue();
                                     list.addAll(resp.dataList);
                                     getPriceAndCartQuantity(context, list);
-                                } else {
-                                    refreshOrLoadMore.setValue(true);
-                                    isHaveNext = 0;
-                                    sequenceId = "";
-                                    categoryProduct.postValue(null);
                                 }
+                            } else {
+                                refreshOrLoadMore.setValue(true);
+                                categoryProduct.postValue(null);
                             }
                             isHaveNext = resp.isHaveNext;
                             sequenceId = StringUtil.isEmpty(resp.sequenceId) ? "" : resp.sequenceId;
                         } else {
+                            refreshOrLoadMore.setValue(true);
                             categoryProduct.postValue(Collections.emptyList());
                             isHaveNext = 0;
                             sequenceId = "";
                         }
                     } else {
-                        categoryProduct.postValue(null);
+                        refreshOrLoadMore.setValue(true);
                     }
 
                 }, throwable -> {
