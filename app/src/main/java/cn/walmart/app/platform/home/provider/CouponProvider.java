@@ -2,21 +2,30 @@ package cn.walmart.app.platform.home.provider;
 
 
 import android.annotation.SuppressLint;
+import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.text.style.RelativeSizeSpan;
 import android.view.View;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.target.SimpleTarget;
+import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 import com.sobot.chat.utils.TimeUtil;
@@ -123,13 +132,31 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         }*/
 
 //        getCoupons(couponColor, immediatelyColor, templateVariableBean.getDisplayType(), module.getId(), helper);
-        /*try{
+        //  设置控件背景颜色或图片
+        try{
             if(!StringUtil.isEmpty(templateVariableBean.getBgColor()) && templateVariableBean.getBgColor().startsWith("#")){
                 helper.getView(R.id.ly_item).setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
+            }else if(!TextUtils.isEmpty(templateVariableBean.getBgImg())){
+                Glide.with(mContext)
+                        .asBitmap()
+                        .load(templateVariableBean.getBgImg())
+                        .into(new SimpleTarget<Bitmap>() {
+                            @Override
+                            public void onResourceReady(@NonNull Bitmap resource,@Nullable Transition<? super Bitmap> transition) {
+                                int width = resource.getWidth();
+                                int height = resource.getHeight();
+                                LogUtils.d(TAG,"resource size="+width+","+height);
+                                int parentWidth = helper.getView(R.id.ly_item).getWidth();
+                                int parentHeight = helper.getView(R.id.ly_item).getHeight();
+                                LogUtils.d(TAG,"parent first size="+parentWidth+","+parentHeight);
+                                resource = zoomImg(resource, parentWidth,parentHeight);
+                                helper.getView(R.id.ly_item).setBackground(new BitmapDrawable(mContext.getResources(),resource));
+                            }
+                        });
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
-        }*/
+        }
 
 //        templateVariableBean.getBgColor();
         helper.setText(R.id.tv_section_name, templateVariableBean.getCustomName())
@@ -483,6 +510,24 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         RelativeSizeSpan span = new RelativeSizeSpan(0.7f);
         builder.setSpan(span, 0, 1, Spanned.SPAN_EXCLUSIVE_INCLUSIVE);
         return builder;
+    }
+
+    //改变bitmap尺寸的方法
+    public static Bitmap zoomImg(Bitmap bm, int newWidth, int newHeight) {
+        // 获得图片的宽高
+        int width = bm.getWidth();
+        int height = bm.getHeight();
+        // 计算缩放比例
+        float scaleWidth = ((float) newWidth) / width;
+        float scaleHeight = ((float) newHeight) / height;
+        // 取得想要缩放的matrix参数
+        Matrix matrix = new Matrix();
+        //  设置宽高同等比例拉伸或缩放
+//        matrix.postScale(scaleWidth, scaleWidth);
+        matrix.postScale(scaleWidth, scaleHeight);
+        // 得到新的图片
+        Bitmap newbm = Bitmap.createBitmap(bm, 0, 0, width, height, matrix, true);
+        return newbm;
     }
 
 }

@@ -114,18 +114,26 @@
                                 android:src="@mipmap/default_avatar_icon" />
 
                         </androidx.cardview.widget.CardView>
-
-                        <TextView
-                            android:id="@+id/tv_login_or_register"
+                        <LinearLayout
+                            android:id="@+id/ll_login_register"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:orientation="horizontal"
                             android:layout_centerVertical="true"
                             android:layout_marginLeft="@dimen/dp_12"
-                            android:layout_toRightOf="@+id/card"
-                            android:text="@string/str_login_register"
-                            android:textColor="@color/main_tv_color"
-                            android:textSize="@dimen/sp_15"
-                            android:textStyle="bold" />
+                            android:padding="@dimen/dp_10"
+                            android:layout_toRightOf="@+id/card">
+                            <TextView
+                                android:id="@+id/tv_login_or_register"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/str_login_register"
+                                android:textColor="@color/main_tv_color"
+                                android:textSize="@dimen/sp_15"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+
 
                         <TextView
                             android:id="@+id/user_name"

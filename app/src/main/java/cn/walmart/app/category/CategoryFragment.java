@@ -10,6 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.ObjectUtils;
 import com.gyf.immersionbar.ImmersionBar;
@@ -37,6 +38,7 @@ import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.widget.FilterView;
 import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.recyclerView.CenterLinearLayoutManager;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.tabBar.TabLayout;
@@ -71,6 +73,9 @@ public class CategoryFragment extends BaseFragment {
 //    private boolean lastPage = false;
 
     private Long addItemId;
+    private CenterLinearLayoutManager rvFirstLayoutManager;
+    private CenterLinearLayoutManager rvSecondLayoutManager;
+    private CenterLinearLayoutManager rvThirdLayoutManager;
 
     public static CategoryFragment newInstance(boolean showBack) {
         CategoryFragment fragment = new CategoryFragment();
@@ -278,7 +283,9 @@ public class CategoryFragment extends BaseFragment {
         LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
         layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
         binding.rvCategory.setItemAnimator(null);
-        binding.rvCategory.setLayoutManager(layoutManager);
+        //binding.rvCategory.setLayoutManager(layoutManager);
+        rvFirstLayoutManager =new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL,false);
+        binding.rvCategory.setLayoutManager(rvFirstLayoutManager);
         binding.rvCategory.addItemDecoration(
                 new VerticalDividerItemDecoration.Builder(getContext())
                         .color(Color.TRANSPARENT)
@@ -291,6 +298,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvCategory.setAdapter(primaryCategoryAdapter);
 
         primaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), position);
             //  刷新二级分类列表、三级分类列表 、 商品列表数据
             mViewModel.isNewProduct = 1;
             for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
@@ -312,10 +320,13 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private void setSecondary() {
-        binding.rvSecondaryCategory.setLayoutManager(new LinearLayoutManager(requireContext()));
+        //binding.rvSecondaryCategory.setLayoutManager(new LinearLayoutManager(requireContext()));
+        rvSecondLayoutManager =new CenterLinearLayoutManager(requireContext());
+        binding.rvSecondaryCategory.setLayoutManager(rvSecondLayoutManager);
         binding.rvSecondaryCategory.setItemAnimator(null);
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            rvSecondLayoutManager.smoothScrollToPosition(binding.rvSecondaryCategory, new RecyclerView.State(), position);
             mViewModel.isNewProduct = 1;
             //   刷新三级分类列表、商品列表
             for (int i = 0; i < secondaryCategoryAdapter.getData().size(); i++) {
@@ -375,9 +386,12 @@ public class CategoryFragment extends BaseFragment {
 //        flexboxLayoutManager.setAlignItems(AlignItems.STRETCH);
 //        flexboxLayoutManager.setJustifyContent(JustifyContent.FLEX_START);
 //        binding.rvThreeCategory.setLayoutManager(new LinearLayoutManager(requireContext()));
+        rvThirdLayoutManager =new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL,false);
+        binding.rvThreeCategory.setLayoutManager(rvThirdLayoutManager);
         binding.rvThreeCategory.setItemAnimator(null);
         binding.rvThreeCategory.setAdapter(threeCategoryAdapter);
         threeCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            rvThirdLayoutManager.smoothScrollToPosition(binding.rvThreeCategory, new RecyclerView.State(), position);
             mViewModel.isNewProduct = 1;
             //  刷新商品数据
             for (int i = 0; i < threeCategoryAdapter.getData().size(); i++) {
@@ -420,7 +434,8 @@ public class CategoryFragment extends BaseFragment {
             addToCartAnimator.startAnimation(
                     Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),
                     R.mipmap.ic_add,
-                    () -> mViewModel.addCart(CategoryFragment.this, String.valueOf(item.mpId), 1)
+                    () -> mViewModel.addCart(CategoryFragment.this, String.valueOf(item.mpId), 1),
+                    AddToCartAnimator.TYPE_CATEGORY
             );
         });
 
@@ -952,12 +967,13 @@ public class CategoryFragment extends BaseFragment {
         for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
             primaryCategoryAdapter.getData().get(i).setChecked(i == firstIndex);
             primaryCategoryAdapter.notifyItemChanged(i);
-            binding.rvCategory.post(new Runnable() {
+            rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), firstIndex);
+            /*binding.rvCategory.post(new Runnable() {
                 @Override
                 public void run() {
                     binding.rvCategory.scrollToPosition(firstIndex);
                 }
-            });
+            });*/
         }
     }
 
@@ -1002,8 +1018,12 @@ public class CategoryFragment extends BaseFragment {
                     break;
                 }
             }
-            params.setFirstFrontCateIds(String.valueOf(id));
-            mViewModel.getNextLevelCateList(CategoryFragment.this, id);
+            if (id != 0L){
+                params.setFirstFrontCateIds(String.valueOf(id));
+                mViewModel.getNextLevelCateList(CategoryFragment.this, id);
+            }else {
+                showToast("没有该分类");
+            }
         }
     }
 

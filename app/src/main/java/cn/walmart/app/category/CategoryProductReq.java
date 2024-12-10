@@ -247,11 +247,7 @@ public class CategoryProductReq {
         params.put("historyType", 0);
         params.put("preview", 1);
         params.put("keyword", keyword);
-        if (!TextUtils.isEmpty(positioner)) {
-            params.put("positioner", positioner);
-        } else {
-            params.put("positioner", ShareInfo.getInstance().getPositioner());
-        }
+        params.put("positioner", ShareInfo.getInstance().getPositioner());
         if (!TextUtils.isEmpty(sequenceId)) {
             params.put("sequenceId", sequenceId);
         }
