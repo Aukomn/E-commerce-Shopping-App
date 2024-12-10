@@ -685,7 +685,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
 */
         RetrofitClient.getInstance().getNewApiService()
-                .reviewSearch(page, 10, longitude, latitude, areaCode,0, 1, 10, positioner)
+                .reviewSearch(page, 20, longitude, latitude, areaCode,0, 1, 10, positioner)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
