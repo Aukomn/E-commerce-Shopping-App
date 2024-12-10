@@ -83,6 +83,7 @@ import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
+import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.dialog.CornerRound;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
@@ -490,6 +491,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe( result -> {
                     bindAdInfo(result.data);
+
                 }, throwable -> {
                     Timber.e(throwable.getMessage());
                 });
@@ -550,6 +552,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                      if(null != platformPageMultiItem.getModuleListBean()){
                           if(null != platformPageMultiItem.getModuleListBean().getTemplateVariable()){
                               ReleaseUserBeanPageBean.ModuleListBean moduleListBean  = platformPageMultiItem.getModuleListBean();
+
                               if(null != moduleListBean){
                                   pictureListBeans = moduleListBean.getTemplateVariable().getList();
                               }
@@ -570,7 +573,10 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     if(null != pictureEntity.getLink()){
                         Link link = pictureEntity.getLink();
                         if(null != link){
-                            if("1".equals(link.getType())|| "2".equals(link.getType())){
+                            /**
+                             * 跳转类型type： 1.外链  2商品详情  3 关键字（key）搜索页   4 站内页（路由）目前根据名字 5： 分类 6 营销页 7 任务组 8 加车商品 9订单详情 10售后详情
+                             */
+                            if("1".equals(link.getType())){
                                 //跳连接
                                 WidgetJumpHelper widgetJumpHelper = new WidgetJumpHelper((BaseFragment) getParentFragment());
                                 widgetJumpHelper.linkJump(link.getData());
@@ -587,9 +593,25 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 
                                 }
                             }else if("3".equals(link.getType())){
-                                //图片
                                 /*Toast.makeText(_mActivity,"配置是图片",Toast.LENGTH_SHORT).show();*/
                                 ((SupportFragment) getParentFragment()).start(PlatformSearchFragment.newInstance(TAG));
+                            }else if("2".equals(link.getType())){
+                                //商品详情
+                                /*GoodsDetailFragment.startFragment(this, String.valueOf(pictureEntity));*/
+                            }else if("5".equals(link.getType())){
+                                //分类
+
+                            }else if("6".equals(link.getType())){
+                                //营销页
+
+                            }else if("7".equals(link.getType())){
+                                //任务组
+                            }else if("8".equals(link.getType())){
+                                //加车商品
+                            }else if("9".equals(link.getType())){
+                                //订单详情
+                            }else if("10".equals(link.getType())){
+                                //售后详情
                             }
                         }
                     }
