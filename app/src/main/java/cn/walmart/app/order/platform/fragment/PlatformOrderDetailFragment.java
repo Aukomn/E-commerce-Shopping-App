@@ -407,7 +407,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             public void onClick(View view) {
                 if(!TextUtils.isEmpty(detailInfo.getParentOrderCode())&&!detailInfo.getParentOrderCode().equals("0")){
                     if(detailInfo.getOrderStatus()==1010){
-                        getGoodList(detailInfo.getParentOrderCode(),false);//合并支付
+                        getGoodList(detailInfo.getParentOrderCode(),false);//合并取消
                     }else {
                         cancelOrder(detailInfo.getOrderCode(), true);//取消订单
                     }
@@ -1007,14 +1007,20 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     case 2:
                         itemListDTOS.get(position2).isCheckBox=false;
                         tv_shopstatus.setText("无货");
+                        checkbox_shop.setChecked(false);
+
                         break;
                     case 3:
                         itemListDTOS.get(position2).isCheckBox=true;
                         tv_shopstatus.setText("库存紧张");
+                        checkbox_shop.setChecked(true);
+
                         break;
                     case 4:
                         itemListDTOS.get(position2).isCheckBox=false;
                         tv_shopstatus.setText("已失效");
+                        checkbox_shop.setChecked(false);
+
                         break;
                 }
 //                if(itemListDTOS.get(position2).isCheckBox){
@@ -1808,6 +1814,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         options.put("flag", "fdpimcsro");
         options.put("orderCode", orderCode);
         options.put("platformId", 3);
+        Log.d("==参数==","=="+options.toString());
         showLoading();
         RetrofitClient.getInstance().getNewApiService()
                 .getOrderDetails(options)
@@ -1820,20 +1827,35 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     orderList1.clear();
                     orderList2.clear();
                     orderList3.clear();
-                    if(result.getExtField1().equals("1")){
-                        orderList1.addAll(result.getOrders());
-                    }
-                    if(result.getExtField1().equals("2")){
-                        orderList2.addAll(result.getOrders());
-                    }
-                    if(result.getExtField1().equals("3")){
-                        orderList3.addAll(result.getOrders());
+                    if(result.getExtField1()!=null){
+                        if(result.getExtField1().equals("1")){
+                            orderList1.addAll(result.getOrders());
+                        }
+                        if(result.getExtField1().equals("2")){
+                            orderList2.addAll(result.getOrders());
+                        }
+                        if(result.getExtField1().equals("3")){
+                            orderList3.addAll(result.getOrders());
+                        }
+                    }else {
+                        for (int i=0;i<result.getOrders().size();i++){
+                            OrderListBean.Orders orders=result.getOrders().get(i);
+                            if(orders.getExtField1().equals("1")){
+                                orderList1.add(orders);
+                            }
+                            if(orders.getExtField1().equals("2")){
+                                orderList3.add(orders);
+                            }
+                            if(orders.getExtField1().equals("3")){
+                                orderList3.add(orders);
+                            }
+                        }
                     }
                     orderListShow(result,isPayOrcancle);
 
                 }, throwable -> {
                     hideLoading();
-                    showToast("系统异常");
+//                    showToast("系统异常");
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -1935,7 +1957,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 for (int i=0;i<orders.get(position).getItems().size();i++){
                     num=num+orders.get(position).getItems().get(i).getProductItemNum();
 //                    shifu=shifu+orders.get(position).getItems().get(i).getProductItemAmount();
-
                 }
                 if(position==0){
                     iv_delivery_type.setVisibility(View.VISIBLE);
