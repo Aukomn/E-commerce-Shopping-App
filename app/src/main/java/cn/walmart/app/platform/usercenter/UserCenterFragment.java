@@ -517,8 +517,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     }
 
     private void bindAdInfo(ReleaseUserBeanPageBean releasePageBean){
-        cvUserCenterAd.setVisibility(View.VISIBLE);
+        /*cvUserCenterAd.setVisibility(View.VISIBLE);*/
         if (releasePageBean == null || releasePageBean.getModuleList() == null) {
+            cvUserCenterAd.setVisibility(View.GONE);
             return;
         }
         List<PictureListBean>  pictureListBeans = null;
