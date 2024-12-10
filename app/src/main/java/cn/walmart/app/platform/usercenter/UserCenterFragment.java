@@ -235,8 +235,13 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 startMessageIfLogin();
                 break;
             case R.id.tv_login_or_register:
-                // 登录/注册
-                AccountHelper.getInstance().doLoginIfNeed(this, null);
+                if(AccountHelper.getInstance().isLogin()){
+                    ((SupportFragment) getParentFragment()).start(new PersonalInfoFragment());
+                }else{
+                    // 登录/注册
+                    AccountHelper.getInstance().doLoginIfNeed(this, null);
+                }
+
                 break;
             case R.id.tv_check_orders:
                 // 查看全部订单 (我的订单)
@@ -355,7 +360,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 String mobile = userInfoBean.getMobile();
                 String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
                 mLoginWithRegisterTV.setText(phoneNumber);
-                mLoginWithRegisterTV.setClickable(false);
+                /*mLoginWithRegisterTV.setClickable(false);*/
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }
