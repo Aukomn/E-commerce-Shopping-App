@@ -153,6 +153,7 @@
                     android:id="@+id/clCardView"
                     android:layout_width="match_parent"
                     android:layout_height="130dp"
+                    android:visibility="gone"
                     android:layout_marginTop="@dimen/dp_2"
                     android:background="@mipmap/bg_user_center_money_card"
                     android:paddingBottom="@dimen/dp_15">
