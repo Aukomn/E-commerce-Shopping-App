@@ -55,6 +55,7 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.order.comment.model.ImageUploadInfo;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.platform.usercenter.personinfo.PersonInfoBean;
+import cn.walmart.app.popup.CommonPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
@@ -191,10 +192,23 @@ public class PersonalInfoFragment extends BaseFragment {
                 start(new AnnulFragment());
                 break;
             case R.id.logout:
-                AccountHelper.getInstance().emptyLoginData();
-                EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGOUT));
-                Toast.makeText(_mActivity, "已退出登录", Toast.LENGTH_SHORT).show();
-                pop();
+                CommonPopup commonPopup = new CommonPopup(getContext());
+                commonPopup.setTitle("是否确定退出登录");
+                commonPopup.setContent("");
+                commonPopup.setCloseListener(new CommonPopup.OnCloseListener() {
+                    @Override
+                    public void close() {
+
+                    }
+                });
+                View.OnClickListener onClickListener = v -> AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+                    AccountHelper.getInstance().emptyLoginData();
+                    EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGOUT));
+                    Toast.makeText(_mActivity, "已退出登录", Toast.LENGTH_SHORT).show();
+                    pop();
+                });
+                commonPopup.setTopText("确定").withTopClick(onClickListener);
+                commonPopup.showPopupWindow();
                 break;
         }
     }
