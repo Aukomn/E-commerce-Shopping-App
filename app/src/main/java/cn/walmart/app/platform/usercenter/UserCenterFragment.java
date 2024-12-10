@@ -1375,12 +1375,12 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
      *
      */
     private void setMoneySaveCard(MoneySaveCardBean cardBean) {
-        if (cardBean.getCurrentDetail() == null && cardBean.getToApplyDetail() == null){
+     /*   if (cardBean.getCurrentDetail() == null && cardBean.getToApplyDetail() == null){
             clCardView.setVisibility(View.GONE);
             return;
-        }else {
+        }else {*/
             clCardView.setVisibility(View.VISIBLE);
-        }
+        /*}*/
         ivRight.setVisibility(View.GONE);
         llCardDesc.setVisibility(View.VISIBLE);
         clCardNum.setVisibility(View.GONE);
