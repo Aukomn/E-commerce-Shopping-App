@@ -15,6 +15,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.SpannableStringBuilder;
+import android.util.ArrayMap;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
@@ -63,6 +64,7 @@ import org.jetbrains.annotations.NotNull;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -219,6 +221,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     private BaseFragment mFragment;
     private List<CategoryProductEntity> mCatList = new ArrayList<>(); //  商品列表
     private int page = 1;
+    private  HashMap<String,Boolean> flagCartFlagMap = new LinkedHashMap<>();
 
     @OnClick({R.id.iv_message,
             R.id.tv_check_orders, R.id.ly_pre_payment,
@@ -791,12 +794,14 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         return obj;
     }
 
+    int j = 0;
     private void initGoodsShoopingView(List<CategoryProductEntity> listObj){
         if(mGoodsAdapter == null){
             mGoodsAdapter = new BaseQuickAdapter<CategoryProductEntity, BaseViewHolderExt>(
                     R.layout.fragment_new_home_goods_two_columns_item3, listObj) {
                 @Override
                 protected void convert(@NonNull BaseViewHolderExt helper, CategoryProductEntity item) {
+
                     int screenWidth = ScreenUtils.getScreenWidthNew();
                     int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
                     ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
@@ -816,25 +821,30 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                             }
                         }
                     });
-
-                        TextView tv_goods_count = helper.getView(R.id.tv_goods_count);
-                        if(item.quantityInCart != null){
-                            if(item.quantityInCart > 0){
-                                int count = item.quantityInCart;
-                                if(count > 99){
-                                    tv_goods_count.setText("99+");
-                                    tv_goods_count.setVisibility(View.VISIBLE);
-                                }else {
-                                    tv_goods_count.setText(String.valueOf(item.quantityInCart));
-                                    tv_goods_count.setVisibility(View.VISIBLE);
+                    TextView tv_goods_count = helper.getView(R.id.tv_goods_count);
+                    tv_goods_count.setVisibility(View.GONE);
+                    if(flagCartFlagMap != null){
+                        if(flagCartFlagMap.get(item.mpId+"") != null){
+                            if(flagCartFlagMap.get(item.mpId+"")){
+                                if(item.quantityInCart != null){
+                                    if(item.quantityInCart > 0){
+                                        int count = item.quantityInCart;
+                                        if(count > 99){
+                                            tv_goods_count.setText("99+");
+                                            tv_goods_count.setVisibility(View.VISIBLE);
+                                        }else {
+                                            tv_goods_count.setText(String.valueOf(item.quantityInCart));
+                                            tv_goods_count.setVisibility(View.VISIBLE);
+                                        }
+                                    }else {
+                                        tv_goods_count.setVisibility(View.GONE);
+                                    }
+                                }else{
+                                    tv_goods_count.setVisibility(View.GONE);
                                 }
-                            }else {
-                                tv_goods_count.setVisibility(View.GONE);
                             }
-                        }else{
-                            tv_goods_count.setVisibility(View.GONE);
                         }
-
+                    }
                         if(0 > item.stockNum){
                             helper.getView(R.id.add).setEnabled(false);
                             helper.getView(R.id.add).setAlpha(0.4f);
@@ -878,6 +888,24 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                     // 登录/注册
                                     AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
                                 }else{
+                                    flagCartFlagMap.put(item.mpId +"",true);
+                                    if(item.quantityInCart != null){
+                                        if(item.quantityInCart > 0){
+                                            int count = item.quantityInCart;
+                                            if(count > 99){
+                                                tv_goods_count.setText("99+");
+                                                tv_goods_count.setVisibility(View.VISIBLE);
+                                            }else {
+                                                tv_goods_count.setText(String.valueOf(item.quantityInCart));
+                                                tv_goods_count.setVisibility(View.VISIBLE);
+                                            }
+                                        }else {
+                                            tv_goods_count.setVisibility(View.GONE);
+                                        }
+                                    }else{
+                                        tv_goods_count.setVisibility(View.GONE);
+                                    }
+
                                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                                     widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item));
                                 }
@@ -995,11 +1023,10 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                             helper.setGone(R.id.tv_failure_state_bg, true);
                         }
 
-
-
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
+                    j++;
                 }
             };
         }else {

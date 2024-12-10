@@ -5,6 +5,7 @@ import android.net.Uri;
 import android.util.Log;
 
 import cn.walmart.app.base.App;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.utils.CacheUtil;
 
@@ -29,7 +30,8 @@ public class AppendParamsInterceptor implements Interceptor {
 
         // 标准接口请求通用参数
         final HttpUrl.Builder builder = request.url().newBuilder()
-                .addQueryParameter("companyId", "3000");
+                .addQueryParameter("companyId", "3000")
+                .addQueryParameter("sids", ShareInfo.getInstance().getSids());
         if (AccountHelper.getInstance().isLogin()) {
             final String token = AccountHelper.getInstance().getToken();
 //            builder.addQueryParameter("ut", "11ae1b5c7c7354878a4f788e2e3d5401e");
