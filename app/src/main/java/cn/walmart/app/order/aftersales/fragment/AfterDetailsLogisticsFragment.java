@@ -13,6 +13,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -93,6 +94,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
     }
     OrderlogisticsBean orderlogisticsBea;
     MyLocationStyle myLocationStyle;
+    ConstraintLayout ctl_rider;
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_afterdetailslogistics;
@@ -104,20 +106,14 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         mapview.onCreate(savedInstanceState);
         mapviewMap = mapview.getMap();
         mapviewMap.setMapType(AMap.MAP_TYPE_NORMAL);
-        myLocationStyle = new MyLocationStyle();//初始化定位蓝点样式类myLocationStyle.myLocationType(MyLocationStyle.LOCATION_TYPE_LOCATION_ROTATE);//连续定位、且将视角移动到地图中心点，定位点依照设备方向旋转，并且会跟随设备移动。（1秒1次定位）如果不设置myLocationType，默认也会执行此种模式。
-        myLocationStyle.interval(2000); //设置连续定位模式下的定位间隔，只在连续定位模式下生效，单次定位模式下不会生效。单位为毫秒。
+        myLocationStyle = new MyLocationStyle();
+        myLocationStyle.interval(2000);
         myLocationStyle.myLocationType(MyLocationStyle.LOCATION_TYPE_SHOW);
         mapviewMap.getUiSettings().setZoomControlsEnabled(false);
         BitmapDescriptor bitmapDescriptor1 = BitmapDescriptorFactory.fromBitmap(BitmapFactory.decodeResource(getResources(), R.drawable.mylocation_icon));
-
         myLocationStyle.myLocationIcon(bitmapDescriptor1);
-        mapviewMap.setMyLocationStyle(myLocationStyle);//设置定位蓝点的Style
-       // myLocationStyle.showMyLocation(false);
-//aMap.getUiSettings().setMyLocationButtonEnabled(true);设置默认定位按钮是否显示，非必需设置。
-        mapviewMap.setMyLocationEnabled(true);// 设置为true表示启动显示定位蓝点，false表示隐藏定位蓝点并不进行定位，默认是false。
-
-
-
+        mapviewMap.setMyLocationStyle(myLocationStyle);
+        mapviewMap.setMyLocationEnabled(true);
         afterDetailsLogisticsAdapter = new AfterDetailsLogisticsAdapter();
         recyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerview.setAdapter(afterDetailsLogisticsAdapter);
@@ -129,6 +125,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         tv_rider = head_afterdetailslogistics.findViewById(R.id.tv_rider);
         tv_time = head_afterdetailslogistics.findViewById(R.id.tv_time);
         tv_contact= head_afterdetailslogistics.findViewById(R.id.tv_contact);
+        ctl_rider= head_afterdetailslogistics.findViewById(R.id.ctl_rider);
         getLogisticInfo();
         orderlogistics();
         initListener();
@@ -192,6 +189,9 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                                        if (logisticInfoBean.getCode().equals("0")) {
                                            tv_rider.setText("配送员 "+logisticInfoBean.getData().getCourierName());
                                            tv_time.setText(logisticInfoBean.getData().getLatestUpdateTime());
+                                           if(logisticInfoBean.getData().getCourierPhone()!=null){
+                                               ctl_rider.setVisibility(View.VISIBLE);
+                                           }
                                            Glide.with(requireActivity()).load(logisticInfoBean.getData().getDeliveryLogoUrl()).into(logistics_iv);
                                            LatLng latLng = new LatLng(logisticInfoBean.getData().getLatitude(),logisticInfoBean.getData().getLongitude());
                                            MarkerOptions markerOption = new MarkerOptions();

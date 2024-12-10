@@ -33,7 +33,8 @@
        android:layout_height="wrap_content"/>
 
    <androidx.constraintlayout.widget.ConstraintLayout
-
+       android:id="@+id/ctl_rider"
+       android:visibility="gone"
        app:layout_constraintTop_toBottomOf="@+id/logistics_iv"
        android:layout_width="match_parent"
        android:layout_height="wrap_content">
