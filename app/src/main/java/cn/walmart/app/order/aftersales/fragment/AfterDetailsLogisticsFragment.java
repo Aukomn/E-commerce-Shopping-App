@@ -67,14 +67,15 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
     public static final String EXTRA_ORDER_CODE = "orderCode";
     AfterDetailsLogisticsAdapter afterDetailsLogisticsAdapter;
     List<OrderlogisticsBean.DataDTO.DetailVOListDTO> detailVOListDTOList;
-     ImageView logistics_iv;
+    ImageView logistics_iv;
     TextView tv_name;
     TextView tv_id;
     @BindView(R.id.mapview)
     MapView mapview;
     AMap mapviewMap;
     LogisticInfoBean logisticInfoBean;
-    TextView tv_rider,tv_time,tv_contact;
+    TextView tv_rider, tv_time, tv_contact;
+
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
@@ -92,9 +93,11 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         fragment.setArguments(bundle);
         return fragment;
     }
+
     OrderlogisticsBean orderlogisticsBea;
     MyLocationStyle myLocationStyle;
     ConstraintLayout ctl_rider;
+
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_afterdetailslogistics;
@@ -102,7 +105,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
 
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         StatusTopBar(true);
-        detailVOListDTOList=new ArrayList<>();
+        detailVOListDTOList = new ArrayList<>();
         mapview.onCreate(savedInstanceState);
         mapviewMap = mapview.getMap();
         mapviewMap.setMapType(AMap.MAP_TYPE_NORMAL);
@@ -124,13 +127,14 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         tv_id = head_afterdetailslogistics.findViewById(R.id.tv_id);
         tv_rider = head_afterdetailslogistics.findViewById(R.id.tv_rider);
         tv_time = head_afterdetailslogistics.findViewById(R.id.tv_time);
-        tv_contact= head_afterdetailslogistics.findViewById(R.id.tv_contact);
-        ctl_rider= head_afterdetailslogistics.findViewById(R.id.ctl_rider);
+        tv_contact = head_afterdetailslogistics.findViewById(R.id.tv_contact);
+        ctl_rider = head_afterdetailslogistics.findViewById(R.id.ctl_rider);
         getLogisticInfo();
         orderlogistics();
         initListener();
     }
-    public void initListener(){
+
+    public void initListener() {
         tv_id.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -153,19 +157,36 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         mapviewMap.setInfoWindowAdapter(new AMap.InfoWindowAdapter() {
             @Override
             public View getInfoWindow(Marker marker) {
-                View map_layout_view=  LayoutInflater.from(requireActivity()).inflate(R.layout.map_layout_view,null);
-               TextView tv1=map_layout_view.findViewById(R.id.tv1);
-                tv1.setText("00米");
+                View map_layout_view = LayoutInflater.from(requireActivity()).inflate(R.layout.map_layout_view, null);
+                try {
+                    TextView tv1 = map_layout_view.findViewById(R.id.tv1);
+                     tv1.setText(logisticInfoBean.getData().getDistince()+"米");
+                     if(marker.isInfoWindowShown()){
+                         marker.hideInfoWindow();
+                     }
+                      marker.showInfoWindow();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
                 return map_layout_view;
             }
 
             @Override
             public View getInfoContents(Marker marker) {
-              View map_layout_view=  LayoutInflater.from(requireActivity()).inflate(R.layout.map_layout_view,null);
+                View map_layout_view = LayoutInflater.from(requireActivity()).inflate(R.layout.map_layout_view, null);
+                try {
+                    Log.v("--->getLogisticInfo3",  "getDistince="+ logisticInfoBean.getData().getDistince()+",marker="+marker.getId());
+                    TextView tv1 = map_layout_view.findViewById(R.id.tv1);
+                    tv1.setText(logisticInfoBean.getData().getDistince());
+                    marker.showInfoWindow();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
                 return map_layout_view;
             }
         });
     }
+
     //全城配查询物流轨迹
     public void getLogisticInfo() {
         HashMap<String, Object> map = new HashMap<>();
@@ -180,27 +201,30 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                                @Override
                                public void onSubscribe(Disposable d) {
                                }
+
                                @Override
                                public void onNext(ResponseBody responseBody) {
                                    try {
                                        String result = responseBody.string();
-                                       Log.v("--->getLogisticInfo1", result);
-                                         logisticInfoBean = new Gson().fromJson(result, LogisticInfoBean.class);
+
+                                       logisticInfoBean = new Gson().fromJson(result, LogisticInfoBean.class);
                                        if (logisticInfoBean.getCode().equals("0")) {
-                                           tv_rider.setText("配送员 "+logisticInfoBean.getData().getCourierName());
+
+                                           tv_rider.setText("配送员 " + logisticInfoBean.getData().getCourierName());
                                            tv_time.setText(logisticInfoBean.getData().getLatestUpdateTime());
-                                           if(logisticInfoBean.getData().getCourierPhone()!=null){
+                                           if (logisticInfoBean.getData().getCourierPhone() != null) {
                                                ctl_rider.setVisibility(View.VISIBLE);
                                            }
                                            Glide.with(requireActivity()).load(logisticInfoBean.getData().getDeliveryLogoUrl()).into(logistics_iv);
-                                           LatLng latLng = new LatLng(logisticInfoBean.getData().getLatitude(),logisticInfoBean.getData().getLongitude());
+                                           LatLng latLng = new LatLng(logisticInfoBean.getData().getLatitude(), logisticInfoBean.getData().getLongitude());
                                            MarkerOptions markerOption = new MarkerOptions();
-                                           markerOption.title("距离你"+logisticInfoBean.getData().getDistince()) ;
+                                           markerOption.title("深圳市").snippet("测试数据");
                                            markerOption.position(latLng);
-                                           markerOption.draggable(true);//设置Marker可拖动
-                                           markerOption.icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory.decodeResource(getResources(),R.drawable.icon_rider)));
-                                           // 将Marker设置为贴地显示，可以双指下拉地图查看效果
-                                           mapviewMap.addMarker(markerOption);
+                                           markerOption.draggable(true);
+                                           markerOption.icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory.decodeResource(getResources(), R.drawable.icon_rider)));
+                                           Marker marker = mapviewMap.addMarker(markerOption);
+                                           marker.showInfoWindow();
+                                           Log.v("--->getLogisticInfo1", "getDistince="+logisticInfoBean.getData().getDistince()+",marker="+marker.getId());
                                        }
                                    } catch (Exception e) {
                                        e.printStackTrace();
@@ -219,6 +243,10 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                            }
 
                 );
+    }
+
+    public void render(Marker marker, View view) {
+
     }
 
     //极速达、半日达物流轨迹详情
@@ -241,12 +269,12 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                                public void onNext(ResponseBody responseBody) {
                                    try {
                                        String result = responseBody.string();
-                                       Log.v("--->getLogisticInfo2", result);
-                                         orderlogisticsBea = new Gson().fromJson(result, OrderlogisticsBean.class);
+
+                                       orderlogisticsBea = new Gson().fromJson(result, OrderlogisticsBean.class);
                                        if (orderlogisticsBea.getCode().equals("0")) {
                                            afterDetailsLogisticsAdapter.setNewData(orderlogisticsBea.getData().getDetailVOList());
-                                           tv_name.setText("快递公司:"+orderlogisticsBea.getData().getDeliveryCompanyName());
-                                           tv_id.setText("快递单号:"+orderlogisticsBea.getData().getDeliveryCompanyId() + " " + orderlogisticsBea.getData().getDeliveryExpressNbr()+"   复制");
+                                           tv_name.setText("快递公司:" + orderlogisticsBea.getData().getDeliveryCompanyName());
+                                           tv_id.setText("快递单号:" + orderlogisticsBea.getData().getDeliveryCompanyId() + " " + orderlogisticsBea.getData().getDeliveryExpressNbr() + "   复制");
                                        }
                                        Log.v("--->orderlogistics", "result=" + result);
                                    } catch (Exception e) {
@@ -271,7 +299,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        if(mapview!=null){
+        if (mapview != null) {
             mapview.onDestroy();
         }
     }
@@ -280,7 +308,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
     public void onResume() {
         super.onResume();
         StatusTopBar(true);
-        if(mapview!=null){
+        if (mapview != null) {
             mapview.onResume();
         }
     }
@@ -295,6 +323,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
 
         }
     }
+
     private void doContractService(String tel) {
         if (TextUtils.isEmpty(tel)) {
             showToast("未发现商家联系方式");
