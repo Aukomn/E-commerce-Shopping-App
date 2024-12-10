@@ -487,7 +487,7 @@ public class CategoryFragment extends BaseFragment {
                 mViewModel.isNewProduct = 1;
                 // 和下拉刷新相反，加载下一分类
                 // 有三级分类的情况
-                if (!threeCategoryAdapter.getData().isEmpty()) {
+                if (threeCategoryAdapter.getData()!= null && threeCategoryAdapter.getData().size()>0) {
                     if (threeIndex < threeCategoryAdapter.getData().size() - 1) {
                         threeIndex += 1;
 
@@ -558,10 +558,12 @@ public class CategoryFragment extends BaseFragment {
                         binding.refreshLayout.finishLoadMore();
                         return;
                     }
+                }else {
+                    binding.lilaThree.setVisibility(View.GONE);
                 }
                 //没有三级分类 有二级分类
 //                threeIndex = -1;
-                if (!secondaryCategoryAdapter.getData().isEmpty()) {
+                if (secondaryCategoryAdapter.getData()!= null && secondaryCategoryAdapter.getData().size()>0) {
                     if (secondIndex < secondaryCategoryAdapter.getData().size() - 1) {
                         secondIndex += 1;
                         updateSecondData();
@@ -925,18 +927,14 @@ public class CategoryFragment extends BaseFragment {
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
             if (data == null || data.isEmpty()) {
-                if (productAdapter.getData().isEmpty()) {
-                    binding.llDefault.setVisibility(View.VISIBLE);
-                }
-                binding.llDefault.setVisibility(View.GONE);
                 productAdapter.getData().clear();
+                binding.llDefault.setVisibility(View.VISIBLE);
                 productAdapter.notifyDataSetChanged();
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();
             } else {
-//                lastPage = data.size() < params.getPageSize();
-                binding.llDefault.setVisibility(View.GONE);
                 productAdapter.setNewData(data);
+                binding.llDefault.setVisibility(View.GONE);
             }
         });
 
@@ -968,41 +966,25 @@ public class CategoryFragment extends BaseFragment {
     private void updateFirstData() {
         for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
             primaryCategoryAdapter.getData().get(i).setChecked(i == firstIndex);
-            primaryCategoryAdapter.notifyItemChanged(i);
-            rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), firstIndex);
-            /*binding.rvCategory.post(new Runnable() {
-                @Override
-                public void run() {
-                    binding.rvCategory.scrollToPosition(firstIndex);
-                }
-            });*/
         }
+        primaryCategoryAdapter.notifyDataSetChanged();
+        rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), firstIndex);
     }
 
     private void updateSecondData() {
         for (int i = 0; i < secondaryCategoryAdapter.getData().size(); i++) {
             secondaryCategoryAdapter.getData().get(i).setSelected(i == secondIndex);
-            secondaryCategoryAdapter.notifyItemChanged(i);
-            binding.rvSecondaryCategory.post(new Runnable() {
-                @Override
-                public void run() {
-                    binding.rvSecondaryCategory.scrollToPosition(secondIndex);
-                }
-            });
         }
+        secondaryCategoryAdapter.notifyDataSetChanged();
+        rvSecondLayoutManager.smoothScrollToPosition(binding.rvSecondaryCategory,new RecyclerView.State(),secondIndex);
     }
 
     private void updateThreeData() {
         for (int i = 0; i < threeCategoryAdapter.getData().size(); i++) {
             threeCategoryAdapter.getData().get(i).setSelected(i == threeIndex);
-            threeCategoryAdapter.notifyItemChanged(i);
-            binding.rvThreeCategory.post(new Runnable() {
-                @Override
-                public void run() {
-                    binding.rvThreeCategory.scrollToPosition(threeIndex);
-                }
-            });
         }
+        threeCategoryAdapter.notifyDataSetChanged();
+        rvThirdLayoutManager.smoothScrollToPosition(binding.rvThreeCategory,new RecyclerView.State(),threeIndex);
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)

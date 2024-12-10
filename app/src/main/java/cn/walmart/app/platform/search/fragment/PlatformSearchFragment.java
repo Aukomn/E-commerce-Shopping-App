@@ -801,8 +801,13 @@ public class PlatformSearchFragment extends BaseFragment {
         }
         List<SectionEntityImpl<String>> keywordList = new ArrayList<>();
         keywordList.add(new SectionEntityImpl<>(true, "最近搜索"));
+        int count = 0;
         for (String keyword : searchHistoryList) {
             keywordList.add(new SectionEntityImpl<>(keyword));
+            count++;
+            if (count >= 10) {// 只展示10个
+                break;
+            }
         }
         if (mKeywordItemAdapter != null) {
             if (foldSearchKeywordList) {
