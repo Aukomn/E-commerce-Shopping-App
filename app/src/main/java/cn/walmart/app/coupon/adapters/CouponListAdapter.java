@@ -66,7 +66,8 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
             helper.setText(R.id.tv_coupons_title, item.getTitle());
             helper.setText(R.id.tv_coupons_title2, item.getTitle());
         }
-
+        helper.addOnClickListener(R.id.viewclick12);
+        helper.addOnClickListener(R.id.viewclick22);
 
         helper.setText(R.id.tv_coupons_time2, DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd"));
         helper.setText(R.id.tv_coupons_face, item.getFaceValue() + "");
@@ -148,9 +149,29 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                 helper.setGone(R.id.lila2, true);
                 helper.setText(R.id.tv_tishi2, "未到生效日期");
                 helper.setText(R.id.tv_shiyong2, "未生效");
-                TextView tv_shiyong2 = helper.getView(R.id.tv_shiyong2);
-                tv_shiyong2.setOnClickListener(view -> {
-                    ToastUtils.show("未到生效日期");
+                helper.getView(R.id.viewclick13).setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+
+                    }
+                });
+                helper.getView(R.id.viewclick23).setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+
+                    }
+                });
+                helper.getView(R.id.viewclick1).setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+
+                    }
+                });
+                helper.getView(R.id.viewclick2).setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+
+                    }
                 });
                 helper.setTextColorRes(R.id.tv_shiyong2, R.color.color_c9cdcf);
                 helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_c9cdcf2_co_34);
@@ -170,22 +191,46 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                     helper.setText(R.id.tv_tishi2, unusableReasons);
                     helper.setTextColorRes(R.id.tv_shiyong, R.color.color_afb4b6);
                     helper.setTextColorRes(R.id.tv_shiyong2, R.color.color_afb4b6);
-                    TextView tv_shiyong = helper.getView(R.id.tv_shiyong);
-                    TextView tv_shiyong2 = helper.getView(R.id.tv_shiyong2);
-                    String finalUnusableReasons = unusableReasons;
-                    tv_shiyong.setOnClickListener(view -> {
-                        ToastUtils.show(finalUnusableReasons);
-                    });
-                    tv_shiyong2.setOnClickListener(view -> {
-                        ToastUtils.show(finalUnusableReasons);
-                    });
+                    helper.setBackgroundRes(R.id.tv_shiyong, R.drawable.shape_border_c9cdcf2_co_34);
                     helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_c9cdcf2_co_34);
+
+                    helper.getView(R.id.viewclick13).setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+
+                        }
+                    });
+                    helper.getView(R.id.viewclick23).setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+
+                        }
+                    });
+                    helper.getView(R.id.viewclick1).setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+
+                        }
+                    });
+                    helper.getView(R.id.viewclick2).setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+
+                        }
+                    });
+
                 } else {
                     helper.setGone(R.id.lila1, true);
                     helper.setGone(R.id.lila2, false);
-                    helper.addOnClickListener(R.id.tv_shiyong);
-                    helper.addOnClickListener(R.id.tv_shiyong2);
+
+                    helper.addOnClickListener(R.id.viewclick13);
+                    helper.addOnClickListener(R.id.viewclick23);
+                    helper.addOnClickListener(R.id.viewclick1);
+                    helper.addOnClickListener(R.id.viewclick2);
                     helper.setBackgroundRes(R.id.tv_shiyong, R.drawable.shape_border_red_co_34);
+                    helper.setTextColorRes(R.id.tv_shiyong, R.color.color_ed220b);
+                    helper.setTextColorRes(R.id.tv_shiyong2, R.color.color_ed220b);
+                    helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_red_co_34);
                 }
             }
 

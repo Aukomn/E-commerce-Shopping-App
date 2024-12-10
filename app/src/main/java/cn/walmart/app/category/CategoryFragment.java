@@ -426,9 +426,7 @@ public class CategoryFragment extends BaseFragment {
         productAdapter.bindToRecyclerView(binding.rvProduct);
 
         productAdapter.setOnAddShoppingListener((item, position)
-                -> {
-
-
+                -> AccountHelper.getInstance().doLoginIfNeed(CategoryFragment.this, currentFragment -> {
             ViewGroup rootView = (ViewGroup) getParentFragment().getView().getRootView();
             TabLayout tabLayout = rootView.findViewById(R.id.ly_main_tabs);
             View cartIcon = tabLayout.getIconView(3);
@@ -445,7 +443,7 @@ public class CategoryFragment extends BaseFragment {
                     },
                     AddToCartAnimator.TYPE_CATEGORY
             );
-        });
+        }));
 
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
             // 进入商品详情
@@ -938,7 +936,7 @@ public class CategoryFragment extends BaseFragment {
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
             if (data == null || data.isEmpty()) {
                 productAdapter.getData().clear();
-                binding.llDefault.setVisibility(View.VISIBLE);
+//                binding.llDefault.setVisibility(View.VISIBLE);
                 productAdapter.notifyDataSetChanged();
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();

@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:clipChildren="false"
+    app:cardBackgroundColor="@color/transparent"
+    android:clipChildren="true"
     app:cardCornerRadius="@dimen/dp_4">
 
     <LinearLayout
