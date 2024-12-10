@@ -336,6 +336,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                     .append(mContext.getString(R.string.price_unit))
                     .setFontSize(ConvertUtils.sp2px(12))
                     .setForegroundColor(Color.parseColor("#AFB4B6"))
+                    .setStrikethrough()
                     .append(String.valueOf(item.strikeThroughPrice))
                     .setFontSize(ConvertUtils.sp2px(12))
                     .setForegroundColor(Color.parseColor("#AFB4B6"))
