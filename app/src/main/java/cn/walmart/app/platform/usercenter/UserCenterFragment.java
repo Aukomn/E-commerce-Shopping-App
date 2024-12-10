@@ -82,8 +82,8 @@ import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
-import cn.walmart.app.detail.entity.CouponTag;
 import cn.walmart.app.dialog.CornerRound;
+import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.PictureEntityEvent;
 import cn.walmart.app.login.AccountHelper;
@@ -115,7 +115,6 @@ import cn.walmart.app.platform.usercenter.bean.UserCenterHomePageAdPager;
 import cn.walmart.app.platform.usercenter.fragment.CardRechargeFragment;
 import cn.walmart.app.platform.usercenter.fragment.CommentCenterFragment;
 import cn.walmart.app.platform.usercenter.fragment.MoneyCardFragment;
-import cn.walmart.app.platform.usercenter.model.ServiceNavItem;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
@@ -252,10 +251,11 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 startOrdersIfLogin(OrderFragment.TYPE_SHIPPING, false);
                 break;
             case R.id.ly_consumed_order:
+                startOrdersIfLogin(OrderFragment.TYPE_WAITE_COMMENT, false);
                 // 待评价
-                AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-                    ((SupportFragment) getParentFragment()).start(new CommentCenterFragment());
-                });
+//                AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+//                    ((SupportFragment) getParentFragment()).start(new CommentCenterFragment());
+//                });
                 break;
             case R.id.ly_refund_after_sales:
                 // 退款/售后
@@ -339,7 +339,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 mLoginWithRegisterTV.setClickable(false);
             } catch (NullPointerException e) {
                 e.printStackTrace();
-                mFragment.showToast(e.toString());
             }
             //未读消息
             getMsgCount();
@@ -690,7 +689,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     page++;
                     if(result == null || result.productList == null || result.productList.isEmpty()){
                         if(mGoodsAdapter != null){
-                            page--;
+                            /*page--;*/
                             mGoodsAdapter.notifyDataSetChanged();
                             checkFinishComplete();
                         }
@@ -1267,7 +1266,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         return listObj;
     }
 
-
     /**
      *
      * salePriceWithTax 零售价含税
@@ -1360,6 +1358,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         if (positioner == null){
             positioner = "";
         }
+        if (positioner.isEmpty()) return;
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getMoneySaveCardList(positioner,0)
@@ -1400,6 +1399,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             int isSave = cardBean.getIsSave();//是否省钱 1.已省  0：未省
             switch (cardStatus){
                 case 0:
+                case 4:
                     //已登录
                     mTvMoneyCard.setText("立即开通");
                     mTvMoneyCard.setTextColor(getResources().getColor(R.color.color_683300));
@@ -1424,7 +1424,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     break;
                 case 2:
                 case 3:
-                case 4:
                     mTvMoneyCard.setTextColor(getResources().getColor(R.color.color_683300));
                     mTvMoneyCard.setText("立即续费");
                     mTvMoneyCard.setBackground(getResources().getDrawable(R.mipmap.icon_goto_open_card));
@@ -1478,6 +1477,16 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         couponListAdapter.setNewData(data);
         couponListAdapter.notifyDataSetChanged();
 
+    }
+
+    /**
+     * 退出登录，再次定位后，刷新省钱卡数据
+     */
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onPositionerSuccess(AddressChangeSuccessEvent event) {
+        if (event.getType() == AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS){
+            getMoneySaveCardInfo();
+        }
     }
 
     @Override

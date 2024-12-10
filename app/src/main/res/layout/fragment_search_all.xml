@@ -41,6 +41,7 @@
                 android:src="@mipmap/ic_search" />
 
             <LinearLayout
+                android:id="@+id/ll_clear"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/shape_border_f3f5f6_co_90_2"
@@ -64,6 +65,7 @@
                 <ImageView
                     android:layout_width="12dp"
                     android:layout_height="12dp"
+                    android:layout_marginLeft="5dp"
                     android:layout_marginTop="0.5dp"
                     android:src="@drawable/icon_search_clear" />
 

@@ -3,6 +3,7 @@ package cn.walmart.app.platform.improveorder;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -21,6 +22,7 @@ import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -29,7 +31,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.FieldType;
-import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.dialog.BottomDialog;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
@@ -40,6 +41,7 @@ import cn.walmart.app.platform.search.fragment.SearchAdapter;
 import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.helper.IGoodsCallback;
 import cn.walmart.app.platform.search.widget.FilterView;
+import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.LogUtils;
 
 public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreListener, IGoodsCallback {
@@ -126,6 +128,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     CheckBox cb_sort_saleNum;
     @BindView(R.id.filterView)
     FilterView filterView;
+    @BindView(R.id.btn_cart)
+    ImageView btn_cart;
     @BindView(R.id.tv_cart_badge)
     TextView tv_cart_badge;
     @BindView(R.id.noDataLayout)
@@ -271,7 +275,17 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
             AddCartReq params = AddCartReq.getParams();
             params.detail = req;
-            detailsViewModel.addCart(ImproveOrderFragment.this, params);
+//            detailsViewModel.addCart(ImproveOrderFragment.this, params);
+
+            // 加购物车动画
+            ViewGroup rootView = (ViewGroup) getRootView();
+            AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, btn_cart);
+            addToCartAnimator.startAnimation(
+                    Objects.requireNonNull(mAdapter.getViewByPosition(recyclerView, position, R.id.btn_add)),
+                    R.mipmap.ic_add,
+                    () -> detailsViewModel.addCart(ImproveOrderFragment.this, params),
+                    AddToCartAnimator.TYPE_IMPROVE
+            );
         });
         resetAndGetImproveData();
         searchViewModel.getFilter(this);

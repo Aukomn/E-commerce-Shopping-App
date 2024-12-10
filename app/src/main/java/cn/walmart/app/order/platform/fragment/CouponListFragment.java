@@ -12,6 +12,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -35,6 +36,7 @@ import cn.walmart.app.bean.Result2;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
+import cn.walmart.app.coupon.fragment.MyCouponDetail2Fragment;
 import cn.walmart.app.event.OrderCouponSelectEvent;
 import cn.walmart.app.order.fragment.CheckoutBaseFragment;
 import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
@@ -70,6 +72,7 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
+import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 /**
@@ -112,6 +115,8 @@ public class CouponListFragment extends BaseFragment {
     List<String> bestCouponList = new ArrayList<>();
     //优惠金额
     private double discountAmount;
+
+    BaseFragment mFragment;
 
     public static CouponListFragment newInstance(int type) {
         final CouponListFragment fragment = new CouponListFragment();
@@ -250,6 +255,14 @@ public class CouponListFragment extends BaseFragment {
                     itemAdapter.notifyDataSetChanged();
                     checkIsBest();
                     break;
+                case R.id.lila_guize:
+                    final Fragment fragment = getParentFragment();
+                    if (fragment instanceof CouponListDialog) {
+                        ((CouponListDialog) fragment).setDismiss();
+                    }
+                    WalmartCheckoutBean.CouponList selectCouponBean = itemAdapter.getData().get(position);
+                    mFragment.start(MyCouponDetail2Fragment.getInstance(selectCouponBean.getHermesId() + "", selectCouponBean.getCouponId(), "0"));
+                    break;
             }
         });
     }
@@ -299,6 +312,13 @@ public class CouponListFragment extends BaseFragment {
      */
     public void setBestCouponList(List<String> bestCouponList) {
         this.bestCouponList = bestCouponList;
+    }
+
+    /**
+     * 最佳优惠
+     */
+    public void setBaseFragment(BaseFragment mFragment) {
+        this.mFragment = mFragment;
     }
 
     /**
@@ -397,6 +417,9 @@ public class CouponListFragment extends BaseFragment {
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.CouponList item) {
 
+            LinearLayout fl_root = helper.getView(R.id.fl_root);
+            fl_root.setAlpha(item.getIsAvailable() == 1 ? 1f : 0.3f);
+
             if (item.getInterestsCoupon() == 1) {
                 //创建SpannableString对象
                 SpannableString string = new SpannableString(item.getTitle());
@@ -475,6 +498,7 @@ public class CouponListFragment extends BaseFragment {
             }
 
             helper.addOnClickListener(R.id.cb_item_choice);
+            helper.addOnClickListener(R.id.lila_guize);
 
         }
 

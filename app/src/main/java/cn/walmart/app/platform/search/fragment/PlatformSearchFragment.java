@@ -85,6 +85,8 @@ public class PlatformSearchFragment extends BaseFragment {
     public static final String SEARCH_HINT = "searchHint";
     public static final String IS_NEW_UI = "isNewUi";
 
+    private static final int REQUEST_CODE = 1028;
+
     @BindView(R.id.et_keyword)
     EditText mKeywordET;
 
@@ -537,6 +539,7 @@ public class PlatformSearchFragment extends BaseFragment {
      *
      * @param keyword 搜索关键词
      */
+
     private void doSearch(String keyword) {
         if (TextUtils.isEmpty(keyword)) {
             return;
@@ -549,7 +552,7 @@ public class PlatformSearchFragment extends BaseFragment {
         appendSearchHistoryToLocal(keyword);
 
         ISupportFragment preFragment = getPreFragment();
-        start(SearchAllFragment.newInstance(keyword));
+        startForResult(SearchAllFragment.newInstance(keyword), REQUEST_CODE);
 //        start(GoodsDetailFragment.newInstance("2411130000008703"));
 
         // 跳转搜索结果页
@@ -771,6 +774,17 @@ public class PlatformSearchFragment extends BaseFragment {
                 });
     }
 
+    @Override
+    public void onFragmentResult(int requestCode, int resultCode, Bundle data) {
+        super.onFragmentResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_CODE && resultCode == RESULT_OK && data != null) {
+            boolean clearKeyword = data.getBoolean(SearchAllFragment.RESULT_CLEAR_KEYWORD);
+            if (clearKeyword) {
+                mKeywordET.setText("");
+            }
+        }
+    }
+
     /**
      * 节省网络请求，使用本地缓存的数据
      */
@@ -787,8 +801,13 @@ public class PlatformSearchFragment extends BaseFragment {
         }
         List<SectionEntityImpl<String>> keywordList = new ArrayList<>();
         keywordList.add(new SectionEntityImpl<>(true, "最近搜索"));
+        int count = 0;
         for (String keyword : searchHistoryList) {
             keywordList.add(new SectionEntityImpl<>(keyword));
+            count++;
+            if (count >= 10) {// 只展示10个
+                break;
+            }
         }
         if (mKeywordItemAdapter != null) {
             if (foldSearchKeywordList) {

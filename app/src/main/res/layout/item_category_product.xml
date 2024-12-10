@@ -10,7 +10,7 @@
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:paddingBottom="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_6"
         android:visibility="visible">
 
         <ImageView
@@ -129,12 +129,16 @@
                 android:visibility="gone"
                 tools:visibility="visible" />
 
-            <ImageView
+            <TextView
                 android:id="@+id/shortage_flag_iv"
                 android:layout_width="54dp"
                 android:layout_height="26dp"
                 android:layout_centerInParent="true"
-                android:src="@drawable/flag_shortage"
+                android:gravity="center"
+                android:text="@string/replenishing"
+                android:textColor="@color/white"
+                android:textSize="@dimen/sp_12"
+                android:background="@drawable/bg_60pblack_r13"
                 android:visibility="gone"
                 tools:visibility="visible" />
         </RelativeLayout>

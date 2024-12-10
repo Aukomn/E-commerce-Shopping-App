@@ -14,22 +14,28 @@
         android:minHeight="@dimen/dp_300"
         android:scaleType="fitXY"/>
 
-    <com.scwang.smartrefresh.layout.SmartRefreshLayout
-        android:id="@+id/ly_pull_refresh"
+    <cn.walmart.app.platform.home.view.AnimationNestedScrollView
+        android:id="@+id/search_sv_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/ly_search_bar_style_A"
-        app:srlReboundDuration="600">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_container"
+        android:layout_below="@id/ly_search_bar_style_A">
+        <com.scwang.smartrefresh.layout.SmartRefreshLayout
+            android:id="@+id/ly_pull_refresh"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:descendantFocusability="blocksDescendants"
-            android:overScrollMode="never"
-            android:scrollbars="none"
-            tools:listitem="@layout/fragment_platform_home_header" />
-    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+            app:srlReboundDuration="600">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_container"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:descendantFocusability="blocksDescendants"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                tools:listitem="@layout/fragment_platform_home_header" />
+        </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+
+    </cn.walmart.app.platform.home.view.AnimationNestedScrollView>
 
     <include
         android:id="@+id/positioning_failed"
@@ -162,17 +168,16 @@
         android:id="@+id/titleBar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_0"/>
-    <LinearLayout
+    <RelativeLayout
         android:id="@+id/ly_search_bar_style_A"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/dp_12"
-        android:layout_marginEnd="@dimen/dp_12"
         android:layout_below="@id/titleBar"
         android:gravity="center_vertical"
         android:orientation="vertical">
 
         <RelativeLayout
+            android:id="@+id/rl_addresstop"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_48"
             android:orientation="horizontal">
@@ -181,15 +186,27 @@
                 android:id="@+id/ly_location_style_A"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/dp_48"
+                android:paddingLeft="12dp"
                 android:gravity="center"
                 android:orientation="horizontal">
 
-                <ImageView
-                    android:id="@+id/iv_location_icon_style_A"
-                    android:layout_width="17dp"
-                    android:layout_height="17dp"
-                    android:gravity="center"
-                    android:src="@mipmap/ic_location_white" />
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center">
+                    <ImageView
+                        android:id="@+id/iv_location_icon_style_A"
+                        android:layout_width="@dimen/dp_20"
+                        android:layout_height="@dimen/dp_20"
+                        android:src="@mipmap/ic_location_white" />
+                    <ImageView
+                        android:id="@+id/ivSearchLocation"
+                        android:layout_width="@dimen/dp_20"
+                        android:layout_height="@dimen/dp_20"
+                        android:visibility="gone"
+                        android:src="@mipmap/gps_icon" />
+                </RelativeLayout>
+
 
                 <TextView
                     android:id="@+id/city_name_style_A"
@@ -279,10 +296,14 @@
 
         <LinearLayout
             android:id="@+id/ly_search_style_A"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/dp_36"
-            android:layout_marginBottom="@dimen/dp_8"
+            android:layout_width="399dp"
+            android:layout_height="39dp"
+            android:layout_marginRight="@dimen/dp_5"
+            android:layout_marginLeft="@dimen/dp_12"
+            android:layout_alignParentEnd="true"
             android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/dp_48"
+            android:layout_marginBottom="@dimen/dp_8"
             android:background="@drawable/bg_ffffff_r15"
             android:gravity="center_vertical"
             android:orientation="horizontal">
@@ -328,7 +349,7 @@
             android:textColor="@color/_xpopup_content_color"
             android:textSize="@dimen/sp_20"
             android:visibility="gone" />
-    </LinearLayout>
+    </RelativeLayout>
 
     <include
         android:id="@+id/ly_positioning_instructions"
