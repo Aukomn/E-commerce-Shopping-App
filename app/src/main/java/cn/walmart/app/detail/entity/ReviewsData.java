@@ -34,10 +34,20 @@ public class ReviewsData implements Parcelable {
 	private Long userId;
 	private Integer parentId;
 	private String createTime;
+	private String commentTimeStr;
 	private String mpCode;
 	private String countryName;
 	private String provinceName;
 	private String mpAttr;
+
+
+	public String getSnsMpCommentReplyList() {
+		return snsMpCommentReplyList;
+	}
+
+	public void setSnsMpCommentReplyList(String snsMpCommentReplyList) {
+		this.snsMpCommentReplyList = snsMpCommentReplyList;
+	}
 
 	public String getMpName() {
 		return mpName;
@@ -149,14 +159,6 @@ public class ReviewsData implements Parcelable {
 
 	public void setSnsMerchantProductCommentShine(CommentShine snsMerchantProductCommentShine) {
 		this.snsMerchantProductCommentShine = snsMerchantProductCommentShine;
-	}
-
-	public String getSnsMpCommentReplyList() {
-		return snsMpCommentReplyList;
-	}
-
-	public void setSnsMpCommentReplyList(String snsMpCommentReplyList) {
-		this.snsMpCommentReplyList = snsMpCommentReplyList;
 	}
 
 	public Long getId() {
@@ -271,6 +273,14 @@ public class ReviewsData implements Parcelable {
 		this.createTime = createTime;
 	}
 
+	public String getCommentTimeStr() {
+		return commentTimeStr;
+	}
+
+	public void setCommentTimeStr(String commentTimeStr) {
+		this.commentTimeStr = commentTimeStr;
+	}
+
 	public String getMpCode() {
 		return mpCode;
 	}
@@ -302,7 +312,6 @@ public class ReviewsData implements Parcelable {
 	public void setMpAttr(String mpAttr) {
 		this.mpAttr = mpAttr;
 	}
-
 
 	@Override
 	public int describeContents() {
@@ -340,46 +349,11 @@ public class ReviewsData implements Parcelable {
 		dest.writeValue(this.userId);
 		dest.writeValue(this.parentId);
 		dest.writeString(this.createTime);
+		dest.writeString(this.commentTimeStr);
 		dest.writeString(this.mpCode);
 		dest.writeString(this.countryName);
 		dest.writeString(this.provinceName);
 		dest.writeString(this.mpAttr);
-	}
-
-	public void readFromParcel(Parcel source) {
-		this.mpName = source.readString();
-		this.userImg = source.readString();
-		this.followUpCommentList = source.readString();
-		this.canEdit = (Integer) source.readValue(Integer.class.getClassLoader());
-		this.rateFlag = source.readString();
-		this.mainMpId = source.readString();
-		this.content = source.readString();
-		this.upNum = source.readString();
-		this.cityName = source.readString();
-		this.merchantId = source.readString();
-		this.rate = source.readString();
-		this.areaName = source.readString();
-		this.topflag = (Integer) source.readValue(Integer.class.getClassLoader());
-		this.snsMerchantProductCommentShine = source.readParcelable(CommentShine.class.getClassLoader());
-		this.snsMpCommentReplyList = source.readString();
-		this.id = (Long) source.readValue(Long.class.getClassLoader());
-		this.shopId = source.readString();
-		this.up = source.readString();
-		this.isHideUserName = (Integer) source.readValue(Integer.class.getClassLoader());
-		this.userUsername = source.readString();
-		this.orderCreateTime = source.readString();
-		this.mobile = source.readString();
-		this.userNickname = source.readString();
-		this.mainOrderCode = source.readString();
-		this.isAdd = (Integer) source.readValue(Integer.class.getClassLoader());
-		this.mpId = (Long) source.readValue(Long.class.getClassLoader());
-		this.userId = (Long) source.readValue(Long.class.getClassLoader());
-		this.parentId = (Integer) source.readValue(Integer.class.getClassLoader());
-		this.createTime = source.readString();
-		this.mpCode = source.readString();
-		this.countryName = source.readString();
-		this.provinceName = source.readString();
-		this.mpAttr = source.readString();
 	}
 
 	public ReviewsData() {
@@ -415,13 +389,14 @@ public class ReviewsData implements Parcelable {
 		this.userId = (Long) in.readValue(Long.class.getClassLoader());
 		this.parentId = (Integer) in.readValue(Integer.class.getClassLoader());
 		this.createTime = in.readString();
+		this.commentTimeStr = in.readString();
 		this.mpCode = in.readString();
 		this.countryName = in.readString();
 		this.provinceName = in.readString();
 		this.mpAttr = in.readString();
 	}
 
-	public static final Parcelable.Creator<ReviewsData> CREATOR = new Parcelable.Creator<ReviewsData>() {
+	public static final Creator<ReviewsData> CREATOR = new Creator<ReviewsData>() {
 		@Override
 		public ReviewsData createFromParcel(Parcel source) {
 			return new ReviewsData(source);

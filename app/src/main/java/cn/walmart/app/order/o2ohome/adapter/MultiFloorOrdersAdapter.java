@@ -131,6 +131,8 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                         helper.setText(R.id.tv_location_index, placeItem.getName());
                     }
                 }
+            } else {
+                helper.setText(R.id.tv_location_index, "请选择");
             }
         }
         SeaEditText etRemark = helper.getView(R.id.et_remark);

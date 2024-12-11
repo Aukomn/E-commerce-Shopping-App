@@ -16,7 +16,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.util.ArrayMap;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
@@ -25,7 +24,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -68,6 +66,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -77,7 +76,6 @@ import cn.walmart.app.R;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
@@ -85,7 +83,6 @@ import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
-import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.dialog.CornerRound;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
@@ -100,16 +97,13 @@ import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.platform.about.dialog.ServiceDialog;
 import cn.walmart.app.platform.about.fragment.AboutFragment;
 import cn.walmart.app.platform.about.fragment.PersonalInfoFragment;
-import cn.walmart.app.platform.cart.fragment.CartFragment;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
-import cn.walmart.app.platform.home.bean.Link;
 import cn.walmart.app.platform.home.bean.PictureListBean;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
-import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.platform.usercenter.adapters.RecommendationItemAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserCenterNoticeAdAdapter;
 import cn.walmart.app.platform.usercenter.adapters.UserMoneyCardListAdapter;
@@ -299,7 +293,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 break;
             case R.id.ly_receive_address:
                 if (AccountHelper.getInstance().isLogin()) {
-                    ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(true));
+                    ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(false));
                 } else {
                     AccountHelper.getInstance().doLoginIfNeed(this, null);
                 }
@@ -603,24 +597,45 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         });
     }
 
+    @SuppressLint("CheckResult")
     private void getMsgCount() {
-        Map<String, Object> options = new HashMap<>();
-        options.put("modeType", 1);
-        RetrofitClient.getInstance().getNewApiService()
-                .getMsgSummary(options)
-                .map(new ResultCodeTransformFunction<>())
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(MsgCountBean -> {
-                    hideLoading();
-                    iv_message.setImageResource(R.mipmap.iv_message_black);
-                    badgeView.setVisibility(MsgCountBean.getUnReadMsgCount() > 0 ? View.VISIBLE : View.GONE);
-//                    iv_message.setImageResource(MsgCountBean.getUnReadMsgCount() > 0 ? R.mipmap.unread_msg_icon : R.mipmap.iv_message_black);
-//                    iv_message_a.setImageResource(MsgCountBean.getUnReadMsgCount() > 0 ? R.mipmap.unread_msg_white_icon : R.mipmap.ic_message_white);
-                }, throwable -> {
-                    hideLoading();
+//        Map<String, Object> options = new HashMap<>();
+//        options.put("modeType", 1);
+//        RetrofitClient.getInstance().getNewApiService()
+//                .getMsgSummary(options)
+//                .map(new ResultCodeTransformFunction<>())
+//                .compose(HttpSchedulers.applySchedulers())
+//                .subscribe(MsgCountBean -> {
+//                    hideLoading();
+//                    iv_message.setImageResource(R.mipmap.iv_message_black);
+//                    badgeView.setVisibility(MsgCountBean.getUnReadMsgCount() > 0 ? View.VISIBLE : View.GONE);
+////                    iv_message.setImageResource(MsgCountBean.getUnReadMsgCount() > 0 ? R.mipmap.unread_msg_icon : R.mipmap.iv_message_black);
+////                    iv_message_a.setImageResource(MsgCountBean.getUnReadMsgCount() > 0 ? R.mipmap.unread_msg_white_icon : R.mipmap.ic_message_white);
+//                }, throwable -> {
+//                    hideLoading();
+//
+//                    DialogUtil.dismissYJGLoadingDialog();
+//                    Timber.e(throwable, throwable.getMessage());
+//                });
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getUnreadMsg()
+                .compose(bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .timeout(5, TimeUnit.SECONDS)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(unreadMsgBaseReq -> {
+                    if (unreadMsgBaseReq.isSuccess() && unreadMsgBaseReq.getData() != null) {
+                        if (unreadMsgBaseReq.getData().unReadMsgCount > 0) {
+                            badgeView.setVisibility(View.VISIBLE);
+                            iv_message.setImageResource(R.mipmap.iv_message_black);
+                            return;
+                        }
+                    }
 
-                    DialogUtil.dismissYJGLoadingDialog();
-                    Timber.e(throwable, throwable.getMessage());
+                    badgeView.setVisibility(View.GONE);
+
+                }, throwable -> {
                 });
     }
 

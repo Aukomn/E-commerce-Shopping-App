@@ -40,6 +40,8 @@ import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.CartEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.MainTabSelectEvent;
+import cn.walmart.app.event.PushOfflineEvent;
+import cn.walmart.app.event.PushOnlineEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.location.LocationAddressInfo;
@@ -53,6 +55,7 @@ import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.platform.usercenter.UserCenterFragment;
 import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.push.PushAction;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.ShakeHelper;
@@ -573,6 +576,19 @@ public class MainFragment extends BaseFragment {
                     mTabLayout.getTabView(event.getIndex()).performClick();
                 break;
         }
+    }
+
+    @Subscribe(sticky = true, threadMode = ThreadMode.MAIN)
+    public void onPushOfflineMsg(PushOfflineEvent event) {
+        final String payload = event.getPayload();
+        EventBus.getDefault().removeStickyEvent(event);
+        PushAction.onReceiveMsg(payload, this);
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onPushOnlineMsg(PushOnlineEvent event) {
+        final String payload = event.getPayload();
+        PushAction.onReceiveOnlineMsg(getContext(), payload);
     }
 
     @Override

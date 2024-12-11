@@ -684,7 +684,7 @@ public class AddressEditFragment extends BaseFragment {
             if (!TextUtils.isEmpty(mAddressInfo.detailAddress)) {
                 String[] split = mAddressInfo.detailAddress.split(" ");
                 if (split.length >= 3) {
-                    mAddressInfo.detailAddress = split[0] + split[1] + mAddressDetailET.getText().toString().replaceAll(" ", "");
+                    mAddressInfo.detailAddress = split[0] + " " + split[1] + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
                 }
             }
         }

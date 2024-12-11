@@ -1080,7 +1080,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
-                        totalPrice.setText(PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2((result.getCartSummary().getTotalOriginalAmount() - result.getCartSummary().getTotalDiscountAmount()) + "")));
+                        totalPrice.setText(PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2((result.getCartSummary().getTotalAmount() ) + "")));
                         discount_money.setText("已减¥" + MoneyTextUtils.toMoney2(result.getCartSummary().getTotalDiscountAmount()));
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");

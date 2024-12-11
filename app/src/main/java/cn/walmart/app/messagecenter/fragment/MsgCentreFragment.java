@@ -18,8 +18,8 @@ import java.util.Calendar;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentMsgCentreBinding;
-import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.messagecenter.adapter.MsgListAdapter;
+import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
 import cn.walmart.app.messagecenter.utils.NotificationPermissionHelper;
 import cn.walmart.app.messagecenter.viewmodel.MsgCentreViewModel;
@@ -80,6 +80,8 @@ public class MsgCentreFragment extends BaseFragment {
                 mViewBinding.hintOpenNotifyLayout.setVisibility(View.GONE);
             });
             mViewBinding.goOpenBtn.setOnClickListener(v -> permissionHelper.openNotificationSettings());
+        } else {
+            mViewBinding.hintOpenNotifyLayout.setVisibility(View.GONE);
         }
 
         mViewBinding.clearBtn.setOnClickListener(v -> mViewModel.clearUnread(MsgCentreFragment.this));

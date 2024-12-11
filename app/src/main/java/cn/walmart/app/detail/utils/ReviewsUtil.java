@@ -29,6 +29,12 @@ public class ReviewsUtil {
     public static void reviewMapping(LayoutReviewsItemBinding binding, ReviewsData data, boolean isDetail) {
         binding.viewReviewLine.setVisibility(View.VISIBLE);
         binding.tvReviewsBody.setText(data.getContent());
+        if (isDetail) {
+            binding.tvReviewsBody.setMaxLines(3);
+            binding.tvReviewsBody.setEllipsize(TextUtils.TruncateAt.END);
+        } else {
+            binding.tvReviewsBody.setMaxLines(Integer.MAX_VALUE);
+        }
         binding.tvReviewsUser.setText(data.getMobile());
 
         binding.tvReviewsGood.setVisibility(data.getUp() != null ? View.VISIBLE : View.GONE);
@@ -48,7 +54,7 @@ public class ReviewsUtil {
         }
         binding.clMiddleLayout.setVisibility(binding.tvReviewsBuy.getVisibility() == View.GONE && binding.tvReviewsGood.getVisibility() == View.GONE ? View.GONE : View.VISIBLE);
 
-        binding.tvReviewsDateLocation.setText(String.format(Locale.getDefault(), "%s 发布于 %s", data.getCreateTime(), TextUtils.isEmpty(data.getCityName()) ? "***" : data.getCityName()));
+        binding.tvReviewsDateLocation.setText(String.format(Locale.getDefault(), "%s 发布于 %s", data.getCommentTimeStr(), TextUtils.isEmpty(data.getCityName()) ? "***" : data.getCityName()));
 
         if (binding.recycler.getItemDecorationCount() == 0) {
             binding.recycler.addItemDecoration(new GridSpacingItemDecoration(4, binding.recycler.getContext().getResources().getDimensionPixelSize(R.dimen.dp_6), false));

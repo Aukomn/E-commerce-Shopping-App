@@ -28,6 +28,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.nostra13.universalimageloader.utils.L;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -272,15 +273,15 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
                     } else {
                         DialogUtil.dismissYJGLoadingDialog();
                         ToastUtil.alertDefault(context, finalResult.getMessage());
-                        tv_code_error.setVisibility(View.VISIBLE);
+//                        tv_code_error.setVisibility(View.VISIBLE);
                     }
 
                 }, throwable -> {
                     DialogUtil.dismissYJGLoadingDialog();
                     Timber.e(throwable, throwable.getMessage());
                     tv_code_error.setVisibility(View.GONE);
-                    ToastUtil.alertDefault(context, !TextUtils.isEmpty(throwable.getMessage()) ? throwable.getMessage() : "注销失败");
-
+//                    L.e("YAN",!TextUtils.isEmpty(throwable.getMessage()) ? throwable.getMessage() : "注销失败");
+                    ToastUtil.alertDefault(context,  "注销失败");
 //                    ToastUtil.alert(context, throwable.getMessage());
                 });
 
