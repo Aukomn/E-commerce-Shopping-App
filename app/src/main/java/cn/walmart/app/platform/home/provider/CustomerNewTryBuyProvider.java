@@ -4,30 +4,30 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.amap.api.maps2d.model.LatLng;
-import com.blankj.utilcode.util.CollectionUtils;
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.target.SimpleTarget;
-import com.bumptech.glide.request.transition.Transition;
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 import com.trello.rxlifecycle3.android.FragmentEvent;
@@ -47,7 +47,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.login.AccountHelper;
@@ -56,6 +55,8 @@ import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
+import cn.walmart.app.platform.home.bean.ReleasePageBean;
+import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
@@ -81,14 +82,10 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     //是否是最后一个挂件
     private boolean isLastWidgets;
     BaseViewHolderExt helper;
-    PlatformPageMultiItem item;
-    //模板id
-    long moduleId;
     //背景色
     String pageBgColor;
     private String TAG = "CustomerNewTryBuyProvider";
     private List<GoodModuleDataBean.ListObj>  mCatList = new ArrayList<>(); //  商品列表
-    private LinearLayout ll_shop_list_bg;
 
     public CustomerNewTryBuyProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
@@ -117,51 +114,112 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
         pageBgColor = item.getModuleListBean().getPageBgColor();
         isLastWidgets = item.getIsLastWidgets();
-        this.helper = helper;
-        mPageNum = 1;
-        this.item =item;
-        final RecyclerView recommendGoodsRV = helper.getView(R.id.rv_customer_new_try);
-        TextView tvCustomerNewTry = helper.getView(R.id.tv_customer_new_try);
-
-        ll_shop_list_bg = helper.getView(R.id.ll_shop_list_bg);
+        //获取样式
+        ReleasePageBean.ModuleListBean moduleListBean = item.getModuleListBean();
+        TemplateVariableBean templateVariableBean = moduleListBean.getTemplateVariable();
+        //设置标题
+        setProviderTitle(helper,templateVariableBean);
+        //设置商品列表
+        int rowNum = templateVariableBean.getRowNum();//行数
+        LinearLayoutManager lm;
+        if (rowNum > 1){
+            int rowDisplayNum = templateVariableBean.getRowDisplayNum();//一行几个
+            lm = new GridLayoutManager(mContext,rowDisplayNum);
+        }else {
+            lm = new LinearLayoutManager(mContext,RecyclerView.HORIZONTAL,false);
+        }
+        final RecyclerView recommendGoodsRV = helper.getView(R.id.rvList);
+        recommendGoodsRV.setLayoutManager(lm);
+        boolean textIsBold ;
+        if(templateVariableBean.getTextStyle() == 1){
+            textIsBold = false;
+        }else {
+            textIsBold = true;
+        }
         if(customerNewTryBuyViewAdapter == null) {
             customerNewTryBuyViewAdapter = new CustomerNewTryBuyProvider.CustomerNewTryBuyViewAdapter(null);
+            customerNewTryBuyViewAdapter.setItemStyle(templateVariableBean.getGoodsBorderRadius(),
+                    templateVariableBean.getImgBorderRadius(),templateVariableBean.getBuyButtonColor(),textIsBold,templateVariableBean.getTextSize()
+            );
             recommendGoodsRV.setLayoutManager(new LinearLayoutManager(mContext, LinearLayoutManager.HORIZONTAL, false));
             recommendGoodsRV.setAdapter(customerNewTryBuyViewAdapter);
         }
-        if(null != item.getModuleListBean()){
-            if(null != item.getModuleListBean().getPageBgColor() && !"".equals(item.getModuleListBean().getPageBgColor())){
-                ll_shop_list_bg.setBackgroundColor(Color.parseColor(item.getModuleListBean().getPageBgColor()));
-            }
-        }
-        if(null != item.getModuleListBean()){
-            if(null != item.getModuleListBean().getTemplateVariable()){
-                if(null != item.getModuleListBean().getTemplateVariable().getTitleText()){
-                    if(!"".equals(item.getModuleListBean().getTemplateVariable().getTitleText())){
-                        tvCustomerNewTry.setText(item.getModuleListBean().getTemplateVariable().getTitleText()+"");
-                    }
-                }
-            }
-        }
-        helper.getView(R.id.tvMore).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                LinkDataUtil.setLinkClick(mFragment,item.getModuleListBean().getTemplateVariable().getLink());
-            }
-        });
-        helper.getView(R.id.ivQuestion).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
 
-            }
-        });
-        getGoods(helper,item.getModuleListBean().getId());
+        mPageNum = 1;
+
+        getGoods(helper,moduleListBean.getId());
     }
+
+    /**
+     * 设置标题
+     */
+    private void setProviderTitle(BaseViewHolderExt helper,TemplateVariableBean templateVariableBean){
+        boolean isShowTitle = templateVariableBean.getShowTitle();//是否显示标题
+        ConstraintLayout clTitle = helper.getView(R.id.clTitle);
+        if (isShowTitle){
+            //标题
+            ImageView ivTitle = helper.getView(R.id.ivTitle);
+            TextView tvTitle = helper.getView(R.id.tvTitle);
+            int titleStyle = templateVariableBean.getTitleStyle();//标题样式
+            if (titleStyle == 2){
+                String titleImg = templateVariableBean.getTitleImg();//标题图片
+                Glide.with(mFragment).load(titleImg).into(ivTitle);
+                tvTitle.setVisibility(View.GONE);
+                ivTitle.setVisibility(View.VISIBLE);
+            }else {
+                String titleText = templateVariableBean.getTitleText();//标题
+                String titleColor = templateVariableBean.getTitleColor();//标题颜色
+                tvTitle.setTextColor(Color.parseColor(titleColor));
+                tvTitle.setText(titleText);
+                tvTitle.setVisibility(View.GONE);
+                ivTitle.setVisibility(View.VISIBLE);
+            }
+            helper.getView(R.id.ivQuestion).setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+
+                }
+            });
+            //跳转链接
+            boolean isShowLink = templateVariableBean.isShowLink();//是否显示标题
+            TextView tvMore = helper.getView(R.id.tvMore);
+            if (isShowLink){
+                LinkBean linkBean = templateVariableBean.getLink();//跳转链接
+                String linkColor = templateVariableBean.getLinkColor();//链接颜色
+                tvMore.setTextColor(Color.parseColor(linkColor));
+                tvMore.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        LinkDataUtil.setLinkClick(mFragment,linkBean);
+                    }
+                });
+                tvMore.setVisibility(View.VISIBLE);
+            }else {
+                tvMore.setVisibility(View.GONE);
+            }
+            clTitle.setVisibility(View.VISIBLE);
+        }else {
+            clTitle.setVisibility(View.GONE);
+        }
+    }
+
 
     public class CustomerNewTryBuyViewAdapter extends BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> {
 
+        private int itemRadius;
+        private int picRadius;
+        private String addButtonColor;
+        private boolean textIsBold;//文本样式 是否加粗
+        private int textSize;//文字大小
         public CustomerNewTryBuyViewAdapter(@Nullable List<GoodModuleDataBean.ListObj> data) {
             super(R.layout.home_new_customer_adapter_item, data);
+        }
+        private void setItemStyle(int itemRadius,int picRadius,String addButtonColor,boolean textIsBold,int textSize){
+            this.itemRadius = itemRadius;
+            this.picRadius = picRadius;
+            this.addButtonColor = addButtonColor;
+            this.textIsBold = textIsBold;
+            this.textSize = textSize;
         }
 
         @Override
@@ -172,28 +230,33 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
             ImageView imageView = holder.getView(R.id.iv_home_new_customer_shopping);
             if(null != item.getPicUrl() && !"null".equals(item.getPicUrl())){
-                Glide.with(mFragment).load(item.getPicUrl()).into(imageView);
+                if (picRadius > 0){
+                    RequestOptions options = new RequestOptions().transform(new RoundedCorners(picRadius));
+                    Glide.with(mFragment).applyDefaultRequestOptions(options).load(item.getPicUrl()).into(imageView);
+                }else {
+                    Glide.with(mFragment).load(item.getPicUrl()).into(imageView);
+                }
+            }
+            ImageView ivAddCart = holder.getView(R.id.ivAddBack);
+            if (addButtonColor!= null && !addButtonColor.isEmpty()){
+                ivAddCart.setColorFilter(Color.parseColor(addButtonColor), PorterDuff.Mode.SRC_IN);
             }
             TextView tv_goods_count = holder.getView(R.id.tv_goods_count);
-            tv_goods_count.setVisibility(View.GONE);
             if(item.getQuantityInCart() != 0){
-                     int count = item.getQuantityInCart();
-                    if(count > 99){
-                        tv_goods_count.setText("99+");
-                        tv_goods_count.setVisibility(View.VISIBLE);
-                    }else {
-                        tv_goods_count.setText(String.valueOf(count));
-                        tv_goods_count.setVisibility(View.VISIBLE);
-                    }
+                int count = item.getQuantityInCart();
+                if(count > 99){
+                    tv_goods_count.setText("99+");
+                }else {
+                    tv_goods_count.setText(String.valueOf(count));
+                }
+                tv_goods_count.setVisibility(View.VISIBLE);
             }else {
                 tv_goods_count.setVisibility(View.GONE);
             }
-            if(null != item.getPricedData()){
-                if(0 > item.getPricedData().getStockNum()){
-                    helper.getView(R.id.add).setEnabled(false);
-                    helper.getView(R.id.add).setAlpha(0.4f);
-                    helper.getView(R.id.tv_new_customer_failure_state).setVisibility(View.VISIBLE);
-                }
+            if(null != item.getPricedData() && 0 > item.getPricedData().getStockNum()){
+                holder.getView(R.id.rlAdd).setEnabled(false);
+                holder.getView(R.id.rlAdd).setAlpha(0.4f);
+                holder.getView(R.id.tv_new_customer_failure_state).setVisibility(View.VISIBLE);
             }
 
             TextView tv_send_type_new = holder.getView(R.id.tv_send_type_new);
@@ -233,12 +296,21 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 holder.setGone(R.id.iv_new_customer_notice_flag, false);
                 holder.setText(R.id.tv_home_new_customer_address, mpName);
             }
-            holder.setText(R.id.tv_new_customer_go_shopping_real_price, getPrice("" + PriceUtils.zHuan2(realPrice)));
+            TextView tvPrice = holder.getView(R.id.tv_new_customer_go_shopping_real_price);
+            if (textIsBold){
+                tvPrice.setTypeface(Typeface.defaultFromStyle(Typeface.BOLD));
+            }else {
+                tvPrice.setTypeface(Typeface.DEFAULT);
+            }
+            if (textSize>0){
+                tvPrice.setTextSize(ScreenUtil.px2dp(textSize));
+            }
+            tvPrice.setText(getPrice("" + PriceUtils.zHuan2(realPrice)));
 
             holder.setOnClickListener(R.id.ll_new_customer_item, v -> {
                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                 widgetsGoodsCommonsHelper.clickItem(categoryProductEntityToListObj(item));
-            }).setOnClickListener(R.id.iv_new_customer_add_shopping_to_cart, v -> {
+            }).setOnClickListener(R.id.rlAdd, v -> {
                 if (!AccountHelper.getInstance().isLogin()) {
                     // 登录/注册
                     AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
@@ -255,16 +327,6 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 tvPrice2.setVisibility(View.GONE);
             }
             tvPrice2.setPaintFlags(tvPrice2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-
-            /*if(null != item.getMarketPrice()){
-                if(!"".equals(item.getMarketPrice()) && !"0".equals(item.getMarketPrice())){
-                    double marketPrice = Double.parseDouble(item.getMarketPrice());
-                    holder.setTextFormatPriceStrickout2(R.id.tv_new_customer_go_shopping_target_price, PriceUtils.zHuan2(marketPrice)  +unit);
-                }
-            }else{
-                holder.getView(R.id.tv_new_customer_go_shopping_target_price).setVisibility(View.GONE);
-            }*/
-
         }
     }
     private SpannableString getPrice(String price) {
@@ -309,13 +371,11 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 .subscribe(result -> {
                     mFragment.hideLoading();
                     if(result == null || result.getListObj() == null){
-                        helper.getView(R.id.ly_shop_floor).setVisibility(View.GONE);
                         if(customerNewTryBuyViewAdapter != null){
                             customerNewTryBuyViewAdapter.setNewData(null);
                         }
                         return;
                     }
-                    helper.getView(R.id.ly_shop_floor).setVisibility(View.VISIBLE);
                     //更新数据到适配器上
                     Map<String, Integer> cartCountMap = new HashMap<>();
                     // 获取值的集合的迭代器

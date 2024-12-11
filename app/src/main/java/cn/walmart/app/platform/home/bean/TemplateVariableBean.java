@@ -16,6 +16,11 @@ public class TemplateVariableBean {
     private BtnShowBean btnShow;
     private String searchIcon;
     private String searchTxt;
+    private int textStyle;
+    private int goodsBorderRadius;
+    private int imgBorderRadius;
+    private int textSize;
+    private String buyButtonColor;
     private List<String> use;
     private List<PictureListBean> pictureList;
     private List<NavigationBean> navigation;
@@ -115,6 +120,8 @@ public class TemplateVariableBean {
     private List<LeftIcon> leftIcon;
     private String backgroundColor;
     private int row;
+    private int rowNum;
+    private int rowDisplayNum;
     private int column;
     private boolean showAtom;
     private boolean showPageHeader;
@@ -125,6 +132,63 @@ public class TemplateVariableBean {
     private int bgStyle;// 背景样式 1是背景色 2是背景图
 
     private int rowCouponNum;  // 每行券个数
+
+    public String getBuyButtonColor() {
+        return buyButtonColor;
+    }
+
+    public void setBuyButtonColor(String buyButtonColor) {
+        this.buyButtonColor = buyButtonColor;
+    }
+
+    public int getTextStyle() {
+        return textStyle;
+    }
+
+    public void setTextStyle(int textStyle) {
+        this.textStyle = textStyle;
+    }
+
+    public int getGoodsBorderRadius() {
+        return goodsBorderRadius;
+    }
+
+    public void setGoodsBorderRadius(int goodsBorderRadius) {
+        this.goodsBorderRadius = goodsBorderRadius;
+    }
+
+    public int getImgBorderRadius() {
+        return imgBorderRadius;
+    }
+
+    public void setImgBorderRadius(int imgBorderRadius) {
+        this.imgBorderRadius = imgBorderRadius;
+    }
+
+    public int getTextSize() {
+        return textSize;
+    }
+
+    public void setTextSize(int textSize) {
+        this.textSize = textSize;
+    }
+
+    public int getRowNum() {
+        return rowNum;
+    }
+
+    public void setRowNum(int rowNum) {
+        this.rowNum = rowNum;
+    }
+
+    public int getRowDisplayNum() {
+        return rowDisplayNum;
+    }
+
+    public void setRowDisplayNum(int rowDisplayNum) {
+        this.rowDisplayNum = rowDisplayNum;
+    }
+
     /**
      * 展示/隐藏商品角标;
      * (仅控制: 右上角、左上角
@@ -149,6 +213,24 @@ public class TemplateVariableBean {
      * 加商品的商品标签展示准确数值
      */
     private boolean showHermesLabel;
+    private boolean showLink;//是否显示跳转链接
+    private String linkColor;//链接颜色
+
+    public String getLinkColor() {
+        return linkColor;
+    }
+
+    public void setLinkColor(String linkColor) {
+        this.linkColor = linkColor;
+    }
+
+    public boolean isShowLink() {
+        return showLink;
+    }
+
+    public void setShowLink(boolean showLink) {
+        this.showLink = showLink;
+    }
 
     private List<MagicCubesBean> magicCubes;
 
@@ -161,6 +243,35 @@ public class TemplateVariableBean {
     }
 
     private String titleText;
+    private String titleColor;
+
+    public String getTitleColor() {
+        return titleColor;
+    }
+
+    public void setTitleColor(String titleColor) {
+        this.titleColor = titleColor;
+    }
+
+    private String titleImg;
+
+    public String getTitleImg() {
+        return titleImg;
+    }
+
+    public void setTitleImg(String titleImg) {
+        this.titleImg = titleImg;
+    }
+
+    private int titleStyle;
+
+    public int getTitleStyle() {
+        return titleStyle;
+    }
+
+    public void setTitleStyle(int titleStyle) {
+        this.titleStyle = titleStyle;
+    }
 
     public List<MagicCubesBean> getMagicCubes() {
         return magicCubes;
