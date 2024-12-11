@@ -119,6 +119,7 @@ import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
@@ -2146,7 +2147,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         options.put("orderAmount", orderAmount);
         options.put("userAgent", "APP");
         if(!StringUtil.isEmpty(wftGitfCardPwd)){
-            options.put("wftGitfCardPwd", wftGitfCardPwd);
+            options.put("wftGitfCardPwd", RSAEncryption.getRSAEncryption(version, publicKey, wftGitfCardPwd));
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -2200,6 +2201,27 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         intent.putExtra("mode", "00");
         // orderInfo 为 Json 字符串。
         startActivity(intent);
+    }
+
+    String version;
+    String publicKey;
+
+    private void getEncryption() {
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getEncryption()
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    if (result != null && result.getData() != null) {
+                        version = result.getData().getVersion();
+                        publicKey = result.getData().getPublicKey();
+                        submitorderPost();
+                    }
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                });
     }
 
     String orderCode = "";
@@ -2467,7 +2489,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     //6位输入完成回调
                     wftGitfCardPwd = password;
                     dialog.dismiss();
-                    submitorderPost();
+                    //submitorderPost();
+                    //加密
+                    getEncryption();
                 }
 
                 @Override
