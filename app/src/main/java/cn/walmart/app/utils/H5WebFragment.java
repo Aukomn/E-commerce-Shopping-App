@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.net.http.SslError;
 import android.net.wifi.WifiInfo;
@@ -13,7 +12,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.telephony.TelephonyManager;
-import android.util.Base64;
 import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.JavascriptInterface;
@@ -21,10 +19,8 @@ import android.webkit.SslErrorHandler;
 import android.webkit.WebBackForwardList;
 import android.webkit.WebChromeClient;
 import android.webkit.WebHistoryItem;
-import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -44,24 +40,19 @@ import org.greenrobot.eventbus.ThreadMode;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.File;
 import java.net.URISyntaxException;
 import java.text.DecimalFormat;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
 import androidx.fragment.app.Fragment;
-import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.JsRO;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryFragment;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.PayEvent;
@@ -69,12 +60,9 @@ import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
-import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
-import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
@@ -92,6 +80,7 @@ public class H5WebFragment extends BaseFragment {
     private String mPayCallback;
 
     private LocationManager.LocationHandler mLocationHandler;
+
 
     public static H5WebFragment getInstance(String url) {
         H5WebFragment h5MapFragment = new H5WebFragment();
@@ -117,6 +106,11 @@ public class H5WebFragment extends BaseFragment {
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.color_white)
                 .init();
+        this.url = getArguments().getString("url");
+        ly_title_bar = findViewById(R.id.ly_title_bar);
+        if (url.contains("/pages/activity/lucky-turntable")) {
+            ly_title_bar.setVisibility(View.GONE);
+        }
     }
 
     @SuppressLint("JavascriptInterface")
@@ -126,9 +120,8 @@ public class H5WebFragment extends BaseFragment {
         if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
         }
-        this.url = getArguments().getString("url");
+
         webView = findViewById(R.id.webview);
-        ly_title_bar = findViewById(R.id.ly_title_bar);
         webView.setWebViewClient(mWebViewClient);
         webView.getSettings().setJavaScriptEnabled(true);
         webView.getSettings().setLoadsImagesAutomatically(true);
@@ -180,11 +173,7 @@ public class H5WebFragment extends BaseFragment {
             macAddr = macAddr.replaceAll(":", "-");
         }
         LatLng latLng = ShareInfo.getInstance().getLatLng();
-        double latitude = 0.0;
-        double longitude = 0.0;
         if (latLng != null) {
-            latitude = latLng.latitude;
-            longitude = latLng.longitude;
             lbs = zHuan(latLng.latitude) + "/" + zHuan(latLng.longitude);
         }
     }
@@ -429,15 +418,12 @@ public class H5WebFragment extends BaseFragment {
         };
     }
 
-
     private void sharePic(String picData, String type) {
         if (!StringUtil.isEmpty(picData) && picData.startsWith("http")) {
             setSharedImageURL(picData, type);
             return;
         }
-        String s = picData.replace("data:image/png;base64,", "");
-        byte[] decodedString = Base64.decode(s, Base64.DEFAULT);
-        Bitmap decodedByte = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
+        Bitmap decodedByte = Base64ToImage.getBase64ToImage(picData);
         ShareWXHelper.getInstance().shareImage(getContext(), (StringUtil.isEmpty(type) || type.equals("0")) ? SendMessageToWX.Req.WXSceneSession : SendMessageToWX.Req.WXSceneTimeline, decodedByte);
     }
 
@@ -666,6 +652,5 @@ public class H5WebFragment extends BaseFragment {
             return super.onBackPressedSupport();
         }
     }
-
-
 }
+
