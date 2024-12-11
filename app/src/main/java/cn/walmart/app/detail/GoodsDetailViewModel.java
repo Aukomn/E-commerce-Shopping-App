@@ -54,7 +54,6 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public final MutableLiveData<List<RespCouponTag>> couponTag = new MutableLiveData<>();
     public final MutableLiveData<BaseReq<ArrayList<ReviewsData>>> reviewsList = new MutableLiveData<>();
     public final MutableLiveData<ArrayList<EvaluateTag>> evaluateList = new MutableLiveData<>();
-    public final MutableLiveData<ArrayList<MerchantProductBean.GoodsSerial>> goodsSerial = new MutableLiveData<>();
     public final MutableLiveData<List<String>> goodsFeature = new MutableLiveData<>();
     public final MutableLiveData<GoodsDelivery> goodsDelivery = new MutableLiveData<>();
 
@@ -143,7 +142,6 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             if (result.getEighth() != null) {
                                 standardUI.setValue(result.getEighth());
                                 standardTitle.setValue(result.getEighth().getStandardBuild());
-                                goodsSerial.setValue(result.getFirst().serialList);
                             }
                             bannerList.setValue(mappingBanner(result.getFirst()));
                             productInfoVO.setValue(result.getFirst().productInfoVO);

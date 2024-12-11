@@ -5,7 +5,6 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -29,9 +28,11 @@ import java.util.stream.Collectors;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.databinding.LayoutStandardImageItemBinding;
 import cn.walmart.app.databinding.ModuleProductBinding;
 import cn.walmart.app.detail.adapter.BannerMultipleTypesAdapter;
 import cn.walmart.app.detail.entity.RespCouponTag;
+import cn.walmart.app.detail.entity.Standard;
 import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.detail.widget.CouponBottomSheet;
 import cn.walmart.app.detail.widget.ImageNumIndicator;
@@ -60,6 +61,13 @@ public class ModuleProduct {
     private void initView() {
         Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
         banner.addBannerLifecycleObserver(fragment);
+        binding.recycler.setLayoutManager(new LinearLayoutManager(fragment.getContext(), LinearLayoutManager.HORIZONTAL, false));
+        binding.recycler.addItemDecoration(
+                new VerticalDividerItemDecoration.Builder(fragment.getContext())
+                        .color(Color.parseColor("#ffffffff"))
+                        .size(fragment.getResources().getDimensionPixelSize(R.dimen.dp_8))
+                        .build()
+        );
     }
 
     private void initListener() {
@@ -238,41 +246,32 @@ public class ModuleProduct {
             }
         });
 
-        viewModel.goodsSerial.observe(fragment, it -> {
-            if (it != null && !it.isEmpty()) {
-                for (MerchantProductBean.GoodsSerial goodsSerial : it) {
-                    if (goodsSerial.merchantProdMedia == null || TextUtils.isEmpty(goodsSerial.merchantProdMedia.pictureUrl)) {
-                        goodsSerial.merchantProdMedia = new MerchantProductBean.SerialMerchantProdMedia();
-                        goodsSerial.merchantProdMedia.pictureUrl = "";
+        viewModel.standardUI.observe(fragment, it -> {
+            if (it == null) return;
+            binding.groupStandard.setVisibility(View.VISIBLE);
+            binding.tvGoodsStandardSelect.setText(String.format(Locale.getDefault(), "%d款可选", it.main.getList().size()));
+            BaseQuickAdapter<Standard, BaseViewHolder> adapter = new BaseQuickAdapter<>(R.layout.layout_standard_image_item, it.main.getList()) {
+                @Override
+                protected void convert(@NonNull BaseViewHolder baseViewHolder, Standard item) {
+                    LayoutStandardImageItemBinding binding = LayoutStandardImageItemBinding.bind(baseViewHolder.itemView);
+                    if (item.isCheck()) {
+                        binding.getRoot().setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_0787f3_round_r4));
+                    } else {
+                        binding.getRoot().setBackground(null);
                     }
+                    Glide.with(binding.ivImage)
+                            .load(item.getImage())
+                            .placeholder(R.drawable.ic_goods_detail_default_svg)
+                            .error(R.drawable.ic_goods_detail_default_svg)
+                            .transform(new RoundedCorners((int) (4 * binding.ivImage.getResources().getDisplayMetrics().density)))
+                            .into(binding.ivImage);
                 }
-                binding.tvGoodsStandardSelect.setText(String.format(Locale.getDefault(), "%d款可选", it.size()));
-                binding.groupStandard.setVisibility(View.VISIBLE);
-                binding.recycler.setLayoutManager(new LinearLayoutManager(fragment.getContext(), LinearLayoutManager.HORIZONTAL, false));
-                binding.recycler.addItemDecoration(
-                        new VerticalDividerItemDecoration.Builder(fragment.getContext())
-                                .color(Color.parseColor("#ffffffff"))
-                                .size(fragment.getResources().getDimensionPixelSize(R.dimen.dp_8))
-                                .build()
-                );
-                BaseQuickAdapter<MerchantProductBean.GoodsSerial, BaseViewHolder> adapter = new BaseQuickAdapter<>(R.layout.layout_standard_image_item, it) {
-                    @Override
-                    protected void convert(@NonNull BaseViewHolder baseViewHolder, MerchantProductBean.GoodsSerial s) {
-                        ImageView view = baseViewHolder.getView(R.id.iv_image);
-                        Glide.with(view)
-                                .load(s.merchantProdMedia.pictureUrl)
-                                .placeholder(R.drawable.ic_goods_detail_default_svg)
-                                .error(R.drawable.ic_goods_detail_default_svg)
-                                .transform(new RoundedCorners((int) (4 * view.getResources().getDisplayMetrics().density)))
-                                .into(view);
-                    }
-                };
-                binding.recycler.setAdapter(adapter);
-                adapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
-                    StandardBottomSheet bottomSheet = new StandardBottomSheet(viewModel);
-                    bottomSheet.show(fragment.getChildFragmentManager(), "bottom_sheet");
-                });
-            }
+            };
+            binding.recycler.setAdapter(adapter);
+            adapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
+                StandardBottomSheet bottomSheet = new StandardBottomSheet(viewModel);
+                bottomSheet.show(fragment.getChildFragmentManager(), "bottom_sheet");
+            });
         });
 
         binding.tvGoodsAddress.setText(ShareInfo.getInstance().getAddress());
