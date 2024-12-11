@@ -205,6 +205,7 @@ public class GoodModuleDataBean {
         private boolean isLianSheng;//是联盛团商品
         public double captainCommission;//团长佣金
         public double minPrice;//起送价
+        private String strikeThroughPrice; // NEW:划线价（null则不展示）
 
         private boolean isOpen;//店铺营业状态
 
@@ -222,6 +223,14 @@ public class GoodModuleDataBean {
 
         private String index;//首页橱窗栏目
         private String hermesType;//促销类型
+
+        public String getStrikeThroughPrice() {
+            return strikeThroughPrice;
+        }
+
+        public void setStrikeThroughPrice(String strikeThroughPrice) {
+            this.strikeThroughPrice = strikeThroughPrice;
+        }
 
         public String getHermesType() {
             return hermesType;

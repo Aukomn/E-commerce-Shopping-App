@@ -144,7 +144,9 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         tv_contact.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                doContractService(logisticInfoBean.getData().getCourierPhone());
+                if(!TextUtils.isEmpty(logisticInfoBean.getData().getCourierPhone())){
+                    doContractService(logisticInfoBean.getData().getCourierPhone());
+                }
             }
         });
         iv_goback.setOnClickListener(new View.OnClickListener() {
@@ -269,7 +271,25 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
 
                                        orderlogisticsBea = new Gson().fromJson(result, OrderlogisticsBean.class);
                                        if (orderlogisticsBea.getCode().equals("0")) {
-                                           afterDetailsLogisticsAdapter.setNewData(orderlogisticsBea.getData().getDetailVOList());
+                                           if(orderlogisticsBea.getData().getDetailVOList().size()>0){
+                                               detailVOListDTOList.addAll(orderlogisticsBea.getData().getDetailVOList());
+                                           }
+                                           for(int index=0;index<detailVOListDTOList.size();index++){
+                                               detailVOListDTOList.get(index).setSelect("0");
+                                           }
+                                           int postion=0;
+                                           for(int index=0;index<detailVOListDTOList.size();index++){
+                                              if(detailVOListDTOList.get(index).getRemark().equals(orderlogisticsBea.getData().getDeliveryRemark())){
+                                                  postion=index;
+                                                  detailVOListDTOList.get(index).setSelect("1");
+                                              }
+                                           }
+                                           for(int index=0;index<detailVOListDTOList.size();index++){
+                                                if(index>postion){
+                                                    detailVOListDTOList.get(index).setSelect("1");
+                                                }
+                                           }
+                                           afterDetailsLogisticsAdapter.setNewData(detailVOListDTOList);
                                            tv_name.setText("快递公司:" + orderlogisticsBea.getData().getDeliveryCompanyName());
                                            tv_id.setText("快递单号:" + orderlogisticsBea.getData().getDeliveryCompanyId() + " " + orderlogisticsBea.getData().getDeliveryExpressNbr() + "   复制");
                                        }

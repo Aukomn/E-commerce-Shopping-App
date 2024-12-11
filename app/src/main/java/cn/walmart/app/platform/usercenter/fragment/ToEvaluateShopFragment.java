@@ -167,6 +167,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
     private int heightInPxLayout;
     @BindView(R.id.btn_yijianHP)
     StateButton btn_yijianHP;
+    @BindView(R.id.llAllLayoutView)
+    LinearLayout llAllLayoutView;
 
     private int imageSelPosinfather;
     private int imageSelPosinson;
@@ -371,16 +373,23 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
         };
         reccy_SJMYDView.setAdapter(baseRVAdapterSJ);
-        int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, ll_serviceView.getHeight(), getResources().getDisplayMetrics());
-        int heightInPx2 = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, ll_pjguize.getHeight(), getResources().getDisplayMetrics());
-
-        ll_serviceViewAll.getLayoutParams().height = heightInPx+heightInPx2;
-        ll_serviceViewAll.requestLayout();
+        setLayoutVieweHeight();
 
         getGoodList();
         getShopFWBiaoQian(1);
         getShopFWBiaoQian(2);
 
+
+    }
+    private void setLayoutVieweHeight(){
+        int heightInPxTop = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, ll_PJView.getHeight(), getResources().getDisplayMetrics());
+        int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, ll_serviceView.getHeight(), getResources().getDisplayMetrics());
+        int heightInPx2 = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, ll_pjguize.getHeight(), getResources().getDisplayMetrics());
+
+        ll_serviceViewAll.getLayoutParams().height = heightInPx+heightInPx2;
+        ll_serviceViewAll.requestLayout();
+        llAllLayoutView.getLayoutParams().height=heightInPxTop+heightInPx+heightInPx2;
+        llAllLayoutView.requestLayout();
 
     }
     private BaseRVAdapter  baseRVAdapterImage;
@@ -584,7 +593,6 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     public void onClick(View view) {
                         orderlist.get(position).setTypePJ("1");
                         et_pingjia.setText("");
-
 //                        et_pingjia.setHint("我哪里做的不好，你一定要告诉我！");
                         getShopBiaoQian(position,"1",recy_PJBQView);
                         notifyItemChanged(position);

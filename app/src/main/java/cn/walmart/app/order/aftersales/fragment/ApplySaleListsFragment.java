@@ -139,6 +139,11 @@ public class ApplySaleListsFragment extends BaseFragment {
                         }
                     }
                     go_pay.setText("确定(" +totalresult.toString() + ")");
+                    if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
+                        go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
+                    }else {
+                        go_pay.setBackgroundResource(R.drawable.shape_34dp_cfe9ff);
+                    }
                     if (itemsDTOList.size() == selectList.size()) {
                         cb_item_choice.setChecked(true);
                     } else {
@@ -157,8 +162,11 @@ public class ApplySaleListsFragment extends BaseFragment {
                         }
                     }
                     go_pay.setText("确定(" + totalresult + ")");
-
-
+                    if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
+                        go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
+                    }else {
+                        go_pay.setBackgroundResource(R.drawable.shape_34dp_cfe9ff);
+                    }
                 }
 
                 if (view.getId() == R.id.iv_add) {
@@ -173,6 +181,11 @@ public class ApplySaleListsFragment extends BaseFragment {
                         }
                     }
                     go_pay.setText("确定(" + totalresult + ")");
+                    if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
+                        go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
+                    }else {
+                        go_pay.setBackgroundResource(R.drawable.shape_34dp_cfe9ff);
+                    }
                 }
             }
         });
@@ -203,6 +216,11 @@ public class ApplySaleListsFragment extends BaseFragment {
                     }
                 }
                 go_pay.setText("确定(" + totalresult + ")");
+                if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
+                    go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
+                }else {
+                    go_pay.setBackgroundResource(R.drawable.shape_34dp_cfe9ff);
+                }
             }
         });
 
@@ -234,6 +252,11 @@ public class ApplySaleListsFragment extends BaseFragment {
                 }
 
                 go_pay.setText("确定(" + totalresult + ")");
+                if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
+                    go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
+                }else {
+                    go_pay.setBackgroundResource(R.drawable.shape_34dp_cfe9ff);
+                }
             }
         });
 

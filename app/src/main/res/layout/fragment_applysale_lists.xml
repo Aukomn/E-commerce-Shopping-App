@@ -76,7 +76,7 @@
                  android:layout_centerVertical="true"
                  android:layout_marginVertical="9dp"
                  android:layout_marginRight="@dimen/dp_12"
-                 android:background="@drawable/shape_34dp_delete"
+                 android:background="@drawable/shape_34dp_cfe9ff"
                  android:gravity="center"
                  android:text="确定(0)"
                  android:textColor="@color/white" />

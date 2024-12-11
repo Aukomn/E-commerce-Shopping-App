@@ -32,7 +32,7 @@ public class CancelOrderReasonDialog extends Dialog {
     private boolean isCheckAddcat=true;
 
 
-    public CancelOrderReasonDialog(@NonNull Context context, List<CancelOrderReason> list) {
+    public CancelOrderReasonDialog(@NonNull Context context, List<CancelOrderReason> list,int orderSource) {
         super(context, R.style.custom_dialog2);
         setContentView(binding.getRoot());
         setCancelable(false);
@@ -62,8 +62,16 @@ public class CancelOrderReasonDialog extends Dialog {
 //                }
 //            }
 //        });
-        isCheckAddcat=true;
-        binding.checkboxJC.setImageResource(R.drawable.ic_checked);
+
+        if(orderSource!=19){
+            isCheckAddcat=true;
+            binding.checkboxJC.setImageResource(R.drawable.ic_checked);
+            binding.llJiangbenbtn.setVisibility(View.VISIBLE);
+
+        }else {
+            binding.llJiangbenbtn.setVisibility(View.GONE);
+        }
+
         binding.llJiangbenbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -117,7 +125,7 @@ public class CancelOrderReasonDialog extends Dialog {
         return this;
     }
 
-    public static CancelOrderReasonDialog newInstance(Context context, List<CancelOrderReason> list) {
-        return new CancelOrderReasonDialog(context, list);
+    public static CancelOrderReasonDialog newInstance(Context context, List<CancelOrderReason> list,int orderSource) {
+        return new CancelOrderReasonDialog(context, list,orderSource);
     }
 }

@@ -32,6 +32,7 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chinapay.mobilepayment.activity.MainActivity;
 import com.chinapay.mobilepayment.utils.Utils;
+import com.google.gson.JsonObject;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
@@ -384,6 +385,14 @@ public class PaymentPopup extends BasePopupWindow {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     DialogUtil.dismissYJGLoadingDialog();
+                    JSONObject jsonObresult = JSONObject.parseObject(result);
+                    String code=jsonObresult.getString("code");
+                    if(!code.equals("0")){
+                        String message=jsonObresult.getString("message");
+                        if(mFragment!=null){
+                            mFragment.showToast(message);
+                        }
+                    }
                     Log.v("===dsaaaaa==",PaymentChannelVO.TYPE_ALI_PAY+"===daasaaa2=="+choiceOuterAppId);
                     if(PaymentChannelVO.TYPE_ALI_PAY.equals(choiceOuterAppId) ||PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterAppId)){
                         PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result,getContext(), false);

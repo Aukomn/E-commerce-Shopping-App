@@ -22,4 +22,25 @@ public class AmountUtil {
         textView.setText(spannableString);
     }
 
+    public static void formatCouponAmount(TextView textView, double amount) {
+        String formattedAmount = String.format(Locale.getDefault(), "%.2f", amount);
+        String integerPart = formattedAmount.split("\\.")[0];
+        String decimalPart = formattedAmount.split("\\.").length > 1 ? formattedAmount.split("\\.")[1] : "";
+        if (decimalPart.equals("00")) {
+            formattedAmount = integerPart;
+        } else if (decimalPart.endsWith("0")) {
+            formattedAmount = integerPart + "." + decimalPart.charAt(0);
+        } else {
+            formattedAmount = integerPart + "." + decimalPart;
+        }
+        SpannableString spannableString = new SpannableString(formattedAmount);
+        int integerLength = integerPart.length();
+        int decimalLength = formattedAmount.length() - integerLength - 1;
+        spannableString.setSpan(new AbsoluteSizeSpan(32, true), 0, integerLength, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        if (decimalLength > 0) {
+            spannableString.setSpan(new AbsoluteSizeSpan(24, true), integerLength + 1, formattedAmount.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        textView.setText(spannableString);
+    }
+
 }

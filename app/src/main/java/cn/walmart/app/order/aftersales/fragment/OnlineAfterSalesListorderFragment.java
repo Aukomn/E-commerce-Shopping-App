@@ -176,6 +176,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
     @SuppressLint("CheckResult")
     public void getmyorderdetailOrderCode(String orderdetailCode) {
         List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList=new ArrayList<>();
+        List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList=new ArrayList<>();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getmyorderdetailOrderCode(orderdetailCode, "fdpimcsro")
@@ -191,7 +192,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO>  ordersDTOItems = myorderdetailOrderBean.getData().getOrders().get(0).getItems();
                             for(int index=0;index<ordersDTOItems.size();index++){
                                 if(ordersDTOItems.get(index).getSupportedReturnTypes().isEmpty()){
-
+                                    salefinshList.add(ordersDTOItems.get(index));
                                 }else {
                                     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO> supportedReturnTypes = ordersDTOItems.get(index).getSupportedReturnTypes();
                                     for(int kkk=0;kkk<supportedReturnTypes.size();kkk++){
@@ -199,7 +200,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                                             itemsDTOList.add(ordersDTOItems.get(index));
                                             if(BigDecimalUtils.compareBig1(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum(),"0")){
                                                 ordersDTOItems.get(index).setApplynum(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum());
-
+                                                salefinshList.add(ordersDTOItems.get(index));
                                             }
                                         }
                                     }
@@ -214,7 +215,11 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             }
                             if(itemsDTOList.size()==1){
                                 if(BigDecimalUtils.compareBig2(itemsDTOList.get(0).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum(),"1")==0){
-                                    ((SupportFragment) getParentFragment()).start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList),storeId));
+                                    if(salefinshList.size()==0){
+                                        ((SupportFragment) getParentFragment()).start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList),storeId));
+                                    }else {
+                                        ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(orderdetailCode));
+                                    }
                                 }else {
                                     ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(orderdetailCode));
                                 }

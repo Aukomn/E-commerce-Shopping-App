@@ -297,10 +297,10 @@ public class OrderListFragment extends BaseFragment {
                     if(item.orderStatus==1010){
                         getGoodList(item.parentOrderCode,false);//合并取消
                     }else {
-                        getCancelReason(item.orderCode);
+                        getCancelReason(item.orderCode,item.orderSource);
                     }
                 }else {
-                    getCancelReason(item.orderCode);
+                    getCancelReason(item.orderCode,item.orderSource);
                 }
             }
 
@@ -462,7 +462,7 @@ public class OrderListFragment extends BaseFragment {
             }
         });
         for (int i=0;i<itemListDTOS.size();i++){
-            if(itemListDTOS.get(i).status==1){
+            if(itemListDTOS.get(i).status==1||itemListDTOS.get(i).status==3){
                 isxuanzheShop=isxuanzheShop+itemListDTOS.get(i).num;
             }
         }
@@ -903,28 +903,16 @@ public class OrderListFragment extends BaseFragment {
                     orderList1.clear();
                     orderList2.clear();
                     orderList3.clear();
-                    if(result.getExtField1()!=null){
-                        if(result.getExtField1().equals("1")){
-                            orderList1.addAll(result.getOrders());
+                    for (int i=0;i<result.getOrders().size();i++){
+                        OrderListBean.Orders orders=result.getOrders().get(i);
+                        if(orders.getExtField1().equals("1")){
+                            orderList1.add(orders);
                         }
-                        if(result.getExtField1().equals("2")){
-                            orderList2.addAll(result.getOrders());
+                        if(orders.getExtField1().equals("2")){
+                            orderList2.add(orders);
                         }
-                        if(result.getExtField1().equals("3")){
-                            orderList3.addAll(result.getOrders());
-                        }
-                    }else {
-                        for (int i=0;i<result.getOrders().size();i++){
-                            OrderListBean.Orders orders=result.getOrders().get(i);
-                                if(orders.getExtField1().equals("1")){
-                                    orderList1.add(orders);
-                                }
-                                if(orders.getExtField1().equals("2")){
-                                    orderList3.add(orders);
-                                }
-                                if(orders.getExtField1().equals("3")){
-                                    orderList3.add(orders);
-                                }
+                        if(orders.getExtField1().equals("3")){
+                            orderList3.add(orders);
                         }
                     }
 
@@ -1014,7 +1002,7 @@ public class OrderListFragment extends BaseFragment {
                 if(isPayOrcancle){
                     showPaymentPopup(orderCode2, result.getPaymentAmount(), true);
                 }else {
-                    getCancelReason(result.getOrderCode());
+                    getCancelReason(result.getOrderCode(),0);
                 }
 
             }
@@ -1247,7 +1235,7 @@ public class OrderListFragment extends BaseFragment {
                     .setRightText("确定")
                     .withRightClick(v -> {
                         DialogUtil.showYJGLoadingDialog(this.getContext());
-                        getCancelReason(orderNo);
+                        getCancelReason(orderNo,0);
 //                        Map<String, Object> options = new HashMap<>();
 //                        options.put("orderCanceOperateType", "0");
 //                        options.put("orderCancelReasonId", "4");
@@ -1309,7 +1297,7 @@ public class OrderListFragment extends BaseFragment {
 
     }
     @SuppressLint("CheckResult")
-    private void getCancelReason(String orderNo) {
+    private void getCancelReason(String orderNo,int orderSource) {
         List<String> list = new ArrayList<>();
         list.add("ORDER_CANCEL_REASON_NEW");
         Map<String, Object> params = new ArrayMap<>();
@@ -1324,7 +1312,7 @@ public class OrderListFragment extends BaseFragment {
                 .subscribe(result -> {
                     hideLoading();
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        showCancelDialog(orderNo, result.getData().getCancelReasonList());
+                        showCancelDialog(orderNo, result.getData().getCancelReasonList(),orderSource);
                     }
                 }, throwable -> {
                     hideLoading();
@@ -1377,15 +1365,17 @@ public class OrderListFragment extends BaseFragment {
 
     private boolean isCheckedAdd=true;
     @SuppressLint("CheckResult")
-    private void showCancelDialog(String orderNo, List<CancelOrderReason> list) {
+    private void showCancelDialog(String orderNo, List<CancelOrderReason> list,int orderSource) {
         orderCode=orderNo;
-        CancelOrderReasonDialog.newInstance(getContext(), list)
+        CancelOrderReasonDialog.newInstance(getContext(), list,orderSource)
                 .setOnCheckListener(new CancelOrderReasonDialog.OnCheckListener() {
                     @Override
                     public void onCheck(CancelOrderReason item) {
                         Log.d("===isCheckedAdd==","=="+isCheckedAdd);
-                        if(isCheckedAdd){
-                            getCartAgainPayNew();
+                        if(orderSource!=19){//省钱卡订单 不加购物车
+                            if(isCheckedAdd){
+                                getCartAgainPayNew();
+                            }
                         }
                         Map<String, Object> options = new HashMap<>();
                         options.put("orderCancelReasonId", item.code);
