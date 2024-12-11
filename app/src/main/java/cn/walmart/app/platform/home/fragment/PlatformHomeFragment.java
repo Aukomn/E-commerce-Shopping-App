@@ -1624,19 +1624,19 @@ public class PlatformHomeFragment extends BaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLoginSuccess(LoginSuccessEvent loginSuccessEvent) {
         //根据定位获取店铺，positioner
-        if (locationEnable() && isGpsOPen(getContext())) {
-            rl_new_location.setVisibility(View.GONE);
-            homePageLocation(true);
-        } else {
-            rl_new_location.setVisibility(View.VISIBLE);
-            //自动弹位置授权
-            boolean isFirstCome = PreferenceUtil.getBoolean(getContext(), "first_come", true);
-            if (isFirstCome) {
-                rl_new_location.findViewById(R.id.tv_location_open).performClick();
-                PreferenceUtil.putBoolean(getContext(), "first_come", false);
-            }
-            homePageLocation(true);
-        }
+//        if (locationEnable() && isGpsOPen(getContext())) {
+//            rl_new_location.setVisibility(View.GONE);
+//            homePageLocation(true);
+//        } else {
+//            rl_new_location.setVisibility(View.VISIBLE);
+//            //自动弹位置授权
+//            boolean isFirstCome = PreferenceUtil.getBoolean(getContext(), "first_come", true);
+//            if (isFirstCome) {
+//                rl_new_location.findViewById(R.id.tv_location_open).performClick();
+//                PreferenceUtil.putBoolean(getContext(), "first_come", false);
+//            }
+//            homePageLocation(true);
+//        }
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
