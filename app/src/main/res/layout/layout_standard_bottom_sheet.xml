@@ -118,7 +118,7 @@
             app:pressedBackgroundColor="#055598"
             app:pressedTextColor="@color/color_white"
             app:radius="@dimen/dp_28"
-            app:unableBackgroundColor="#B5DBFB"
+            app:unableBackgroundColor="#C9CDCF"
             app:unableTextColor="@color/color_white" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
