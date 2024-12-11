@@ -2,11 +2,8 @@ package cn.walmart.app.category;
 
 import android.graphics.Color;
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -15,11 +12,9 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.blankj.utilcode.util.CollectionUtils;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
-import com.scwang.smartrefresh.layout.constant.RefreshState;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 
 import org.greenrobot.eventbus.EventBus;
@@ -976,15 +971,8 @@ public class CategoryFragment extends BaseFragment {
         });
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
-            if (data == null) {
-                if (CollectionUtils.isEmpty(productAdapter.getData())) {
-                    binding.llDefault.setVisibility(View.VISIBLE);
-                }
-
-            } else if (data.isEmpty()) {
+            if (data == null || data.isEmpty()) {
                 productAdapter.getData().clear();
-//                binding.llDefault.setVisibility(View.VISIBLE);
-
                 productAdapter.notifyDataSetChanged();
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();
