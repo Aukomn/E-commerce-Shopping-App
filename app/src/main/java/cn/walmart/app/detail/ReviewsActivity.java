@@ -49,6 +49,8 @@ public class ReviewsActivity extends HyperBaseActivity {
         binding = ActivityReviewsBinding.inflate(LayoutInflater.from(this));
         setContentView(binding.getRoot());
         ImmersionBar.with(this).titleBar(binding.toolbar).statusBarDarkFont(true).init();
+        binding.appBar.setBackgroundColor(Color.TRANSPARENT);
+        binding.appBar.setOutlineProvider(null);
         initIntent();
         initViewModel();
         initView();

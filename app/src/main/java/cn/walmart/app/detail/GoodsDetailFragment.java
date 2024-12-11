@@ -111,6 +111,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         viewModel.init.observe(this, it -> {
             binding.nestedScrollView.setVisibility(it ? View.VISIBLE : View.INVISIBLE);
             binding.clBottomLayout.setVisibility(it ? View.VISIBLE : View.INVISIBLE);
+            binding.layoutNetworkError.getRoot().setVisibility(it ? View.GONE : View.VISIBLE);
         });
         viewModel.productVO.observe(this, it -> {
             if (binding == null) return;
@@ -170,6 +171,10 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
     private void initListener() {
         binding.ivBack.setOnClickListener(v -> pop());
+        binding.layoutNetworkError.btnErrorRetry.setOnClickListener(v -> {
+            binding.layoutNetworkError.getRoot().setVisibility(View.GONE);
+            viewModel.fetchProductInfo(getGoodsId());
+        });
         Objects.requireNonNull(binding.tabLayout.getTabAt(0))
                 .view.setOnClickListener(v -> {
                     if (binding == null) return;
@@ -228,6 +233,14 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                     StandardBottomSheet bottomSheet = new StandardBottomSheet(viewModel);
                     bottomSheet.show(getChildFragmentManager(), "bottom_sheet");
                 } else {
+                    if (viewModel.productVO.getValue() != null &&
+                            viewModel.productVO.getValue().hermesType != null &&
+                            viewModel.productVO.getValue().hermesType == 1400 &&
+                            viewModel.cartItemCount.getValue() != null &&
+                            viewModel.cartItemCount.getValue() > 0
+                    ) {
+                        showToast("新人价商品限购1件，超出将以原价加入购物车");
+                    }
                     viewModel.addCart(getGoodsId(), 1);
                 }
             } else {
@@ -324,17 +337,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         });
     }
 
-    @Override
-    public void onResume() {
-        super.onResume();
-        ImmersionBar.with(this)
-                .titleBar(binding.tabLayout)
-                .statusBarDarkFont(true)
-                .init();
-        if (player != null) {
-            player.onVideoResume();
-        }
-    }
 
     @Override
     public void onSupportVisible() {
@@ -346,19 +348,14 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         if (player != null) {
             player.onVideoResume();
         }
+        if (viewModel != null) {
+            viewModel.getScreenCartCount(getGoodsId());
+        }
     }
 
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
-        if (player != null) {
-            player.onVideoPause();
-        }
-    }
-
-    @Override
-    public void onPause() {
-        super.onPause();
         if (player != null) {
             player.onVideoPause();
         }
@@ -373,7 +370,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             moduleReviews.onDestroyView();
             moduleFeature.onDestroyView();
         }
-
         binding = null;
     }
 }

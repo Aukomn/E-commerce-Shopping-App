@@ -1,6 +1,6 @@
 package cn.walmart.app.detail.entity;
 
-public class Tuple7<A, B, C, D, E, F, G> {
+public class Tuple8<A, B, C, D, E, F, G, H> {
 
     private A first;
     private B second;
@@ -9,8 +9,9 @@ public class Tuple7<A, B, C, D, E, F, G> {
     private E fifth;
     private F sixth;
     private G seventh;
+    private H eighth;
 
-    public Tuple7(A first, B second, C third, D fourth, E fifth, F sixth, G seventh) {
+    public Tuple8(A first, B second, C third, D fourth, E fifth, F sixth, G seventh, H eighth) {
         this.first = first;
         this.second = second;
         this.third = third;
@@ -18,6 +19,7 @@ public class Tuple7<A, B, C, D, E, F, G> {
         this.fifth = fifth;
         this.sixth = sixth;
         this.seventh = seventh;
+        this.eighth = eighth;
     }
 
     public void setFirst(A first) {
@@ -48,6 +50,10 @@ public class Tuple7<A, B, C, D, E, F, G> {
         this.seventh = seventh;
     }
 
+    public void setEighth(H eighth) {
+        this.eighth = eighth;
+    }
+
     public A getFirst() {
         return first;
     }
@@ -74,5 +80,9 @@ public class Tuple7<A, B, C, D, E, F, G> {
 
     public G getSeventh() {
         return seventh;
+    }
+
+    public H getEighth() {
+        return eighth;
     }
 }

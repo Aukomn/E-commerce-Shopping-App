@@ -72,7 +72,7 @@
             android:textColor="@color/red"
             android:textSize="20sp"
             android:textStyle="bold"
-            tools:text="0" />
+            tools:text="0.00" />
 
         <TextView
             android:id="@+id/symbol"
@@ -90,7 +90,7 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_toLeftOf="@+id/symbol"
-            android:text="商品合计:"
+            android:text="订单合计:"
             android:textColor="@color/main_tv_color"
             android:textSize="12sp" />
 

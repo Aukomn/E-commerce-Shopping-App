@@ -1,7 +1,9 @@
 package cn.walmart.app.utils;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
@@ -29,10 +31,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.amap.api.maps2d.model.LatLng;
+import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.gyf.immersionbar.ImmersionBar;
+import com.karumi.dexter.Dexter;
+import com.karumi.dexter.MultiplePermissionsReport;
+import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 
 import org.greenrobot.eventbus.EventBus;
@@ -68,8 +74,11 @@ import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.popup.OpenVipPaymentPopup;
+import cn.walmart.app.popup.PermissionExplainPopup;
+import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.widget.MyWebView;
 import me.yokeyword.fragmentation.SupportFragment;
+import pub.devrel.easypermissions.EasyPermissions;
 import timber.log.Timber;
 
 /**
@@ -81,8 +90,9 @@ public class H5WebFragment extends BaseFragment {
     private String mPayCallback;
 
     private LocationManager.LocationHandler mLocationHandler;
+    private static final int REQUEST_CODE_OPEN_GPS = 2;
 
-
+    PermissionExplainPopup permissionExplainPopup;
     public static H5WebFragment getInstance(String url) {
         H5WebFragment h5MapFragment = new H5WebFragment();
         Bundle bundle = new Bundle();
@@ -300,7 +310,12 @@ public class H5WebFragment extends BaseFragment {
                         downloadImage(result.getData().getString("poster"));
                         break;
                     case JsRO.TYPE_GET_LOCATION://定位
-                        getLocation(result.getData().getString("callback"));
+
+                        if (locationEnable() && isGpsOPen(getContext())) {
+                            getLocation(result.getData().getString("callback"));
+                        } else {
+                            doApplyPermissions(result.getData().getString("callback"));
+                        }
                         break;
                     case JsRO.TYPE_GET_UT://获取ut
                         getUT(result.getData().getString("callback"));
@@ -674,6 +689,71 @@ public class H5WebFragment extends BaseFragment {
         } else {
             return super.onBackPressedSupport();
         }
+    }
+
+    /**
+     * 申请定位权限
+     */
+    private void doApplyPermissions(String result) {
+        Dexter.withActivity(getActivity())
+                .withPermissions(
+                        Manifest.permission.ACCESS_COARSE_LOCATION,
+                        Manifest.permission.ACCESS_FINE_LOCATION)
+                .withListener(new BaseMultiplePermissionsListener() {
+                    @Override
+                    public void onPermissionsChecked(MultiplePermissionsReport report) {
+                        super.onPermissionsChecked(report);
+                        if (permissionExplainPopup != null && permissionExplainPopup.isShowing()) {
+                            permissionExplainPopup.dismiss();
+                        }
+                        if (report.areAllPermissionsGranted()) {
+                            if (isGpsOPen(getContext())) {
+                                getLocation(result);
+                            } else {
+                                Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                                startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                            }
+                        } else {
+                            if (!isGpsOPen(getContext())) {
+                                Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                                startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                            } else {
+                                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                                intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+                                startActivity(intent);
+                            }
+                        }
+                    }
+                })
+                .check();
+    }
+
+    //判断是否可以定位
+    public boolean locationEnable() {
+        return EasyPermissions.hasPermissions(getContext(), necessaryPermissions());
+    }
+
+    /**
+     * 判断GPS是否开启，GPS或者AGPS开启一个就认为是开启的
+     *
+     * @param context
+     * @return true 表示开启
+     */
+    public boolean isGpsOPen(Context context) {
+        try {
+            android.location.LocationManager locationManager
+                    = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+            return locationManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER);
+        } catch (Exception e) {
+            LogUtil.e("isGpsOPen", e.toString());
+        }
+        return false;
+    }
+
+    //定位所需权限
+    public String[] necessaryPermissions() {
+        return new String[]{Manifest.permission.ACCESS_COARSE_LOCATION,
+                Manifest.permission.ACCESS_FINE_LOCATION};
     }
 }
 

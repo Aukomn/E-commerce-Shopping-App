@@ -442,7 +442,7 @@ public class CouponListFragment extends BaseFragment {
             checkBox.setChecked(item.getChecked() == 1);//1为选中
             //helper.setText(R.id.tv_coupons_title, item.getTitle());
             helper.setText(R.id.tv_coupons_time, formatData(item));
-            helper.setText(R.id.tv_coupons_face, item.getFaceValue() + "");
+            helper.setText(R.id.tv_coupons_face, PriceUtils.zHuan2(item.getFaceValue()));
             if (item.getUseLimit() != 0) {
                 helper.setText(R.id.tv_coupons_rule, String.format("满%s可用", item.getUseLimit()));
                 helper.setVisible(R.id.tv_coupons_rule, true);

@@ -11,7 +11,7 @@ import com.igexin.sdk.message.GTTransmitMessage;
 
 import org.greenrobot.eventbus.EventBus;
 
-import cn.walmart.app.event.PushEvent;
+import cn.walmart.app.event.PushOnlineEvent;
 
 /**
  * @author j0d0pdy
@@ -33,7 +33,7 @@ public class WalmartPushIntentService extends GTIntentService {
         //透传消息文本内容
         Log.d(TAG, "PUSH MSG ====> receiver payload = " + data);
 
-        EventBus.getDefault().post(new PushEvent(data));
+        EventBus.getDefault().post(new PushOnlineEvent(data));
 
         // 用于回执上报的必要参数。详情见下方文档“6.2 上报透传消息的展示和点击数据”
         String taskId = gtTransmitMessage.getTaskId();
