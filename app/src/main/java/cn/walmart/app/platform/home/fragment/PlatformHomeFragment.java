@@ -823,6 +823,9 @@ public class PlatformHomeFragment extends BaseFragment {
                         }
                         //result.getData().updateFlag = 1;//测试用，让它更新
                         if (result.getData().updateFlag != 0) {
+                            if(AppUtil.getAppVersionName(getContext()).equals(result.getData().versionCode)){
+                                return;
+                            }
                             //updateAPK(result.getData().obtainUrl, result.getData().describe, result.getData().updateType == 2, result.getData().versionCode);
                             getUpdateInfo(result.getData().obtainUrl, result.getData().describe, result.getData().updateType == 2, result.getData().versionCode);
                         }

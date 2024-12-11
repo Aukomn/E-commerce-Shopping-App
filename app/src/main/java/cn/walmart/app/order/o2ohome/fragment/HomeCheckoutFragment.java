@@ -529,15 +529,25 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 if(specifyLocation != null){
                     List<WalmartCheckoutBean.PlaceList> placeList = specifyLocation.getPlaceList();
                     List<WalmartCheckoutBean.ScopeList> scopeList = specifyLocation.getScopeList();
+                    boolean hasPlace = false;
                     for (WalmartCheckoutBean.PlaceList placeItem : placeList){
                         if(placeItem.getChecked() == 1){
                             checkPlaceItem = placeItem;
+                            hasPlace = true;
                         }
                     }
+                    if(!hasPlace){
+                        checkPlaceItem = null;
+                    }
+                    boolean hasScope = false;
                     for (WalmartCheckoutBean.ScopeList scopeItem : scopeList){
                         if(scopeItem.getChecked() == 1){
                             checkScopeItem = scopeItem;
+                            hasScope = true;
                         }
+                    }
+                    if(!hasScope){
+                        checkScopeItem = null;
                     }
                     specifyLocationUpdate();
                 }
