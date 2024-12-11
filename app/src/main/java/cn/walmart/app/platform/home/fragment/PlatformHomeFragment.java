@@ -2068,6 +2068,6 @@ public class PlatformHomeFragment extends BaseFragment {
                     }
 
                     badgeValueTextView.setVisibility(View.GONE);
-                });
+                }, throwable -> {});
     }
 }

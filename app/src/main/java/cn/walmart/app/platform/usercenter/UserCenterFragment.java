@@ -635,6 +635,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 
                     badgeView.setVisibility(View.GONE);
 
+                }, throwable -> {
                 });
     }
 
