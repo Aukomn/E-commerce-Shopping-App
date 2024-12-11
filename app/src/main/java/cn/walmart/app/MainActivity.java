@@ -97,6 +97,7 @@ public class MainActivity extends BaseActivity {
                         EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_CANCEL));
                     }
                 }
+
             } catch (Exception e) {
 
             }
@@ -131,6 +132,8 @@ public class MainActivity extends BaseActivity {
             jiGuangJumpHelper.linkJump(data);
         }
 
+        String payload = getIntent().getStringExtra("payload");
+        Log.d("DemoActivity", "payload = " + payload);
     }
 
     private List<String> mCurrentSelectedPath = new ArrayList<>();//图片集合

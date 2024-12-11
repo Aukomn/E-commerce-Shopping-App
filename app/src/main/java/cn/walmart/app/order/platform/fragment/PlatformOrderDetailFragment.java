@@ -971,7 +971,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }
         });
         for (int i=0;i<itemListDTOS.size();i++){
-            if(itemListDTOS.get(i).status==1){
+            if(itemListDTOS.get(i).status==1||itemListDTOS.get(i).status==3){
                 isxuanzheShop=isxuanzheShop+itemListDTOS.get(i).num;
             }
         }
@@ -1512,9 +1512,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     if (detailInfo!=null&&detailInfo.getOrderSource() == 6) {
                         return;
                     }
-                    long mpid = orderDetailItemAdapter2.getData().get(i).getSeriesParentId();
+                    if(!TextUtils.isEmpty(ShareInfo.getInstance().getPositioner())){
+                        long mpid = orderDetailItemAdapter2.getData().get(i).getSeriesParentId();
 //                    start(GoodsDetailFragment.newInstance(String.valueOf(mpid)));
-                    GoodsDetailFragment.startFragment(PlatformOrderDetailFragment.this,String.valueOf(mpid));
+                        GoodsDetailFragment.startFragment(PlatformOrderDetailFragment.this,String.valueOf(mpid));
+                    }
+
                 });
                 tv_goods_list_New.setAdapter(orderDetailItemAdapter2);
                 TextView tv_shop_New=holder.getTextView(R.id.tv_shop_New);
@@ -1563,6 +1566,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }
         };
         recy_StoreView.setAdapter(baseRVAdapter);
+        StatusTopBar(true);
         ns_info.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() {
             @Override
             public void onScrollChange(NestedScrollView v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
@@ -1827,28 +1831,16 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     orderList1.clear();
                     orderList2.clear();
                     orderList3.clear();
-                    if(result.getExtField1()!=null){
-                        if(result.getExtField1().equals("1")){
-                            orderList1.addAll(result.getOrders());
+                    for (int i=0;i<result.getOrders().size();i++){
+                        OrderListBean.Orders orders=result.getOrders().get(i);
+                        if(orders.getExtField1().equals("1")){
+                            orderList1.add(orders);
                         }
-                        if(result.getExtField1().equals("2")){
-                            orderList2.addAll(result.getOrders());
+                        if(orders.getExtField1().equals("2")){
+                            orderList2.add(orders);
                         }
-                        if(result.getExtField1().equals("3")){
-                            orderList3.addAll(result.getOrders());
-                        }
-                    }else {
-                        for (int i=0;i<result.getOrders().size();i++){
-                            OrderListBean.Orders orders=result.getOrders().get(i);
-                            if(orders.getExtField1().equals("1")){
-                                orderList1.add(orders);
-                            }
-                            if(orders.getExtField1().equals("2")){
-                                orderList3.add(orders);
-                            }
-                            if(orders.getExtField1().equals("3")){
-                                orderList3.add(orders);
-                            }
+                        if(orders.getExtField1().equals("3")){
+                            orderList3.add(orders);
                         }
                     }
                     orderListShow(result,isPayOrcancle);
@@ -2430,6 +2422,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     binding.viewDelivery.tvDeliveryTime.setText("商品已送达："+result.getOrderReceiveDateStr());
 
                     binding.viewDelivery.tvStateOrder.setText("已为您放在指定位置");
+
                 }else {
                     if(result.getOrderStatus()==1050){
                         binding.viewDelivery.tvStateOrder.setText("商品揽收中");
@@ -2437,10 +2430,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     }else if(result.getOrderStatus()==1060){
                         binding.viewDelivery.tvStateOrder.setText("商品配送中");
                     }
+                    if(extField1.equals("3")){
+                        binding.viewDelivery.tvStateOrder.setText("订单正在处理配送中，请耐心等待");
+                    }
 
                 }
                 if(extField1.equals("3")){//全城配
-                    binding.viewDelivery.tvStateOrder.setText("订单正在处理配送中，请耐心等待");
                     getNewDataList();
                 }else {
                     getetLogisticInfoType();
@@ -3024,68 +3019,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     @SuppressLint("CheckResult")
     private void cancelOrder(String orderNo, boolean isShowToast) {
         getCancelReason(orderNo);
-//        if (isShowToast) {
-//            new PromptNewPopup(getContext()).setImg()
-//                    .setContent("取消订单后，本单享有的优惠将一并取消，请确认是否继续？")
-//                    .setLeftText("取消")
-//                    .setRightText("确认")
-//                    .withRightClick(v -> {
-//                        showLoading();
-//
-//                        Map<String, Object> options = new HashMap<>();
-//                        options.put("orderCancelReasonId", "4");
-//                        options.put("orderCsCancelReason", "");
-//                        options.put("platformId", 3);
-//                        options.put("orderCode", orderNo);
-//
-//                        RetrofitClient.getInstance().getNewApiService()
-//                                .cancelOrder(options)
-//                                .compose(PlatformOrderDetailFragment.this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-//                                .subscribeOn(Schedulers.io())
-//                                .observeOn(AndroidSchedulers.mainThread())
-//                                .subscribe(result -> {
-//                                    hideLoading();
-//                                    if (isShowToast) {
-//                                        showToast("取消订单成功");
-//                                    }
-//                                    getGoodList();
-//                                }, throwable -> {
-//                                    hideLoading();
-//                                    Timber.e(throwable, throwable.getMessage());
-//                                });
-//                    })
-//                    .showPopupWindow();
-//        } else {
-//
-//            showLoading();
-//
-//            Map<String, Object> options = new HashMap<>();
-//            options.put("orderCancelReasonId", "4");
-//            options.put("orderCsCancelReason", "");
-//            options.put("platformId", 3);
-//            options.put("orderCode", orderNo);
-//
-//            RetrofitClient.getInstance().getNewApiService()
-//                    .cancelOrder(options)
-//                    //.map(new ResultCodeTransformFunction<>())
-//                    .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-//                    .subscribeOn(Schedulers.io())
-//                    .observeOn(AndroidSchedulers.mainThread())
-//                    .subscribe(result -> {
-//                        hideLoading();
-//                        if (isShowToast) {
-//                            showToast("取消订单成功");
-//                        }
-//                        getGoodList();
-//                    }, throwable -> {
-//                        hideLoading();
-//
-//                        Timber.e(throwable, throwable.getMessage());
-//                    });
-//
-//
-//        }
-
     }
 
     @SuppressLint("CheckResult")
@@ -3104,7 +3037,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .subscribe(result -> {
                     hideLoading();
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        showCancelDialog(orderNo, result.getData().getCancelReasonList());
+                        showCancelDialog(orderNo, result.getData().getCancelReasonList(),detailInfo.getOrderSource());
                     }else {
                         showToast(""+result.getMessage());
                     }
@@ -3156,14 +3089,16 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
     private boolean isCheckedAdd=true;
     @SuppressLint("CheckResult")
-    private void showCancelDialog(String orderNo, List<CancelOrderReason> list) {
+    private void showCancelDialog(String orderNo, List<CancelOrderReason> list,int getOrderSource) {
         orderCode=orderNo;
-        CancelOrderReasonDialog.newInstance(requireContext(), list)
+        CancelOrderReasonDialog.newInstance(requireContext(), list,getOrderSource)
                 .setOnCheckListener(new CancelOrderReasonDialog.OnCheckListener() {
                     @Override
                     public void onCheck(CancelOrderReason item) {
-                        if(isCheckedAdd){
-                            getCartAgainPayNew();
+                        if(getOrderSource!=19){//省钱卡订单 不加购物车
+                            if(isCheckedAdd){
+                                getCartAgainPayNew();
+                            }
                         }
                         Map<String, Object> options = new HashMap<>();
                         options.put("orderCancelReasonId", item.code);

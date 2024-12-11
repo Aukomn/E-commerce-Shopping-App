@@ -173,21 +173,21 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                 .view.setOnClickListener(v -> {
                     if (binding == null) return;
                     if (smoothScrollPosition == 0 || (scrollPosition == 2 && smoothScrollPosition == 1)) {
-                        binding.nestedScrollView.smoothScrollTo(0, productTop);
+                        binding.nestedScrollView.smoothScrollTo(0, productTop - appBarHeight);
                     }
                 });
         Objects.requireNonNull(binding.tabLayout.getTabAt(1))
                 .view.setOnClickListener(v -> {
                     if (binding == null) return;
                     if (smoothScrollPosition == 1) {
-                        binding.nestedScrollView.smoothScrollTo(0, reviewsTop);
+                        binding.nestedScrollView.smoothScrollTo(0, reviewsTop - appBarHeight);
                     }
                 });
         Objects.requireNonNull(binding.tabLayout.getTabAt(2))
                 .view.setOnClickListener(v -> {
                     if (binding == null) return;
                     if (smoothScrollPosition == 2 || (scrollPosition == 0 && smoothScrollPosition == 1)) {
-                        binding.nestedScrollView.smoothScrollTo(0, featureTop);
+                        binding.nestedScrollView.smoothScrollTo(0, featureTop - appBarHeight);
                     }
                 });
         binding.tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {

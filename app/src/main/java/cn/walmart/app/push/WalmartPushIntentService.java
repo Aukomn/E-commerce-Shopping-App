@@ -19,7 +19,7 @@ public class WalmartPushIntentService extends GTIntentService {
     }
 
     /**
-     * 此方法用于接收和处理透传消息。透传消息个推只传递数据，不做任何处理，客户端接收到透传消息后需要自己去做后续动作处理，如通知栏展示、弹框等。
+     * 此方法用于接收和处理透传消息。透传消息个推只传递数据，不做任何处理，客户端接收到透传消息后处理，如通知栏展示、弹框等。
      * 如果开发者在客户端将透传消息创建了通知栏展示，建议将展示和点击回执上报给个推。
      */
     @Override
@@ -55,12 +55,12 @@ public class WalmartPushIntentService extends GTIntentService {
     // 各种事件处理回执
     @Override
     public void onReceiveCommandResult(Context context, GTCmdMessage cmdMessage) {
-
+        Log.d(TAG, "PUSH MSG ====> onReceiveCommandResult -> " + "cmdMessage = " + cmdMessage.toString());
     }
 
     // 通知点击，只有个推通道下发的通知会回调此方法
     @Override
     public void onNotificationMessageClicked(Context context, GTNotificationMessage msg) {
-
+        Log.d(TAG, "PUSH MSG ====> onNotificationMessageClicked -> " + "msg = " + msg.getContent());
     }
 }
