@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 import com.amap.api.maps2d.model.LatLng;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
@@ -422,6 +423,11 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBar(R.id.ll_query)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_F3F5F6)
+                .init();
         if (mAdapter != null && viewModel != null && mAdapter.getData() != null && !mAdapter.getData().isEmpty()) {
             detailsViewModel.getCartCount(SearchAllFragment.this);
             viewModel.refreshCartItemsTagCount(this, mAdapter.getData());
