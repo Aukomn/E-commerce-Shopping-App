@@ -44,6 +44,11 @@ public class MerchantProductBean {
         public String getSecondaryAttrValueId() {
             return secondaryAttrValueId;
         }
+
+        public String getSecondaryAttrValueIdMark() {
+            return getMainAttrValueId() + "_" + getSecondaryAttrValueId();
+        }
+
     }
 
     public static class SerialMerchantProdMedia {

@@ -47,7 +47,7 @@ public class StandardUI {
         );
         secondary.setList(
                 this.database.stream()
-                        .filter(distinctByKey(MerchantProductBean.GoodsSerial::getSecondaryAttrValueId))
+                        .filter(distinctByKey(MerchantProductBean.GoodsSerial::getSecondaryAttrValueIdMark))
                         .map(it -> new Standard(it.mainAttrValueId, it.secondaryAttrValueId, it.secondaryAttrValueName, it.mpid))
                         .collect(Collectors.toList())
         );
