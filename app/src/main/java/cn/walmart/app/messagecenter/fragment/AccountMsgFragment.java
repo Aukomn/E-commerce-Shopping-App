@@ -3,6 +3,7 @@ package cn.walmart.app.messagecenter.fragment;
 import org.greenrobot.eventbus.EventBus;
 
 import cn.walmart.app.R;
+import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
@@ -53,6 +54,10 @@ public class AccountMsgFragment extends BaseMsgFragment {
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                         .setIndex(MainFragment.TAB_INDEX_MINE));
+                break;
+
+            case 20:
+                start(new MyCouponFragment());
                 break;
         }
     }
