@@ -3835,6 +3835,14 @@ public class WalmartCheckoutBean implements Parcelable {
 
         private boolean appCanUse;
         private boolean storeCanUse;
+        private String tips;
+
+        public void setTips(String tips) {
+            this.tips = tips;
+        }
+        public String getTips() {
+            return tips;
+        }
 
         public boolean getAppCanUse() {
             return getPlatformTypeNames().contains("App");
