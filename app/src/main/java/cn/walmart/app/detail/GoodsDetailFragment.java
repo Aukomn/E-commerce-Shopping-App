@@ -27,6 +27,7 @@ import java.util.Objects;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentGoodsDetailBinding;
 import cn.walmart.app.detail.adapter.BannerVideoHolder;
+import cn.walmart.app.detail.widget.StandardBottomSheet;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
@@ -223,7 +224,12 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         binding.fab.setOnClickListener(v -> binding.nestedScrollView.smoothScrollTo(0, productTop));
         binding.btnAddCart.setOnClickListener(v -> {
             if (AccountHelper.getInstance().isLogin()) {
-                viewModel.addCart(getGoodsId(), 1);
+                if (viewModel.standardUI.getValue() != null) {
+                    StandardBottomSheet bottomSheet = new StandardBottomSheet(viewModel);
+                    bottomSheet.show(getChildFragmentManager(), "bottom_sheet");
+                } else {
+                    viewModel.addCart(getGoodsId(), 1);
+                }
             } else {
                 startActivity(new Intent(getContext(), LoginActivity.class));
             }

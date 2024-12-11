@@ -29,6 +29,12 @@ public class ReviewsUtil {
     public static void reviewMapping(LayoutReviewsItemBinding binding, ReviewsData data, boolean isDetail) {
         binding.viewReviewLine.setVisibility(View.VISIBLE);
         binding.tvReviewsBody.setText(data.getContent());
+        if (isDetail) {
+            binding.tvReviewsBody.setMaxLines(3);
+            binding.tvReviewsBody.setEllipsize(TextUtils.TruncateAt.END);
+        } else {
+            binding.tvReviewsBody.setMaxLines(Integer.MAX_VALUE);
+        }
         binding.tvReviewsUser.setText(data.getMobile());
 
         binding.tvReviewsGood.setVisibility(data.getUp() != null ? View.VISIBLE : View.GONE);
