@@ -165,6 +165,13 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
 
 
                 annulAccount();
+//                new Handler().postDelayed(new Runnable() {
+//                    @Override
+//                    public void run() {
+//                        dismiss();
+//                        EventBus.getDefault().post(new GoHomeEvent());
+//                    }
+//                }, 500);
 
                 break;
         }
@@ -221,7 +228,8 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
                         tv_code_error.setVisibility(View.GONE);
                         return RetrofitClient.getInstance().getNewApiService().logOffAdd().subscribeOn(Schedulers.io()).timeout(5, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread());
                     } else {
-                        if ("010019".equals(registerResponse.getCode())) {
+                        if ("010019".equals(registerResponse.getCode())||"010018".equals(registerResponse.getCode())) {
+                            //010205注销账号时输入已过期的验证码
 //                        ed_annul.setError("验证码错误");
                             tv_code_error.setVisibility(View.VISIBLE);
                         } else {
@@ -258,8 +266,8 @@ public class AnnulAccountDialog extends Dialog implements View.OnClickListener {
                             }
                         }, 500);
 
-                        Intent intent = LoginBaseActivity.getIntentWithFragment(context, LoginFragment.class);
-                        context.startActivity(intent);
+//                        Intent intent = LoginBaseActivity.getIntentWithFragment(context, LoginFragment.class);
+//                        context.startActivity(intent);
 
                     } else {
                         DialogUtil.dismissYJGLoadingDialog();
