@@ -47,6 +47,7 @@ import cn.walmart.app.platform.search.helper.LabelHelper;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.TagTextView;
 import cn.walmart.app.widget.YJGEmptyView;
@@ -418,7 +419,7 @@ public class CouponListFragment extends BaseFragment {
         protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.CouponList item) {
 
             LinearLayout fl_root = helper.getView(R.id.fl_root);
-            fl_root.setAlpha(item.getIsAvailable() == 1 ? 1f : 0.3f);
+            fl_root.setAlpha(item.getIsAvailable() == 1 ? 1f : 0.5f);
 
             if (item.getInterestsCoupon() == 1) {
                 //创建SpannableString对象
@@ -431,6 +432,9 @@ public class CouponListFragment extends BaseFragment {
             } else {
                 helper.setText(R.id.tv_coupons_title, item.getTitle());
             }
+
+            helper.setGone(R.id.tv_tishi, !StringUtil.isEmpty(item.getTips()))
+                    .setText(R.id.tv_tishi, item.getTips());
 
             //是否选中
             helper.setVisible(R.id.cb_item_choice, item.getIsAvailable() == 1);
