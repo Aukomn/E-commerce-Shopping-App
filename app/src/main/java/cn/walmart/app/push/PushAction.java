@@ -1,13 +1,24 @@
 package cn.walmart.app.push;
 
 import android.annotation.SuppressLint;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
 import android.text.TextUtils;
 import android.util.Log;
+
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
 
 import com.google.gson.Gson;
 
 import org.greenrobot.eventbus.EventBus;
 
+import cn.walmart.app.MainActivity;
+import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.event.TabBarEvent;
@@ -22,75 +33,129 @@ import me.yokeyword.fragmentation.SupportFragment;
  */
 @SuppressLint("LogNotTimber")
 public final class PushAction {
+    public static final String PUSH_DATA_KEY = "payload";
+
     private static final Gson GSON = new Gson();
 
-    public static void onReceiveMsgOffline(String payload, SupportFragment fragment) {
+    private static final String CHANNEL_ID = "walmart_channel_id";
+    private static final String CHANNEL_NAME = "walmart notifications";
+    private static final int NOTIFICATION_ID = 888;
+
+    public static void onReceiveMsg(String payload, SupportFragment fragment) {
         Log.d("PUSH MSG", "payload = " + payload);
         if (TextUtils.isEmpty(payload)) {
             return;
         }
 
+        MsgItem msgItem;
         try {
-            MsgItem msgItem = GSON.fromJson(payload, MsgItem.class);
-            switch (msgItem.pageType) {
-                // 去个人中心
-                case 1:
-                case 2:
-                case 3:
-                case 4:
-                case 8:
-                    EventBus.getDefault().post(new TabBarEvent()
-                            .setPageType(TabBarEvent.PAGE_HOME)
-                            .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
-                            .setIndex(MainFragment.TAB_INDEX_MINE));
-                    break;
-
-                // 去订单详情
-                case 7:
-                case 9:
-                case 10:
-                case 11:
-                case 12:
-                case 13:
-                case 14:
-                    if (TextUtils.isEmpty(msgItem.appUrl)) {
-                        ToastUtil.alertCenter(App.getInstance(), "订单信息错误");
-                        return;
-                    }
-
-                    String[] orderData = msgItem.appUrl.split("=");
-                    if (orderData.length != 2) {
-                        ToastUtil.alertCenter(App.getInstance(), "订单信息错误");
-                        return;
-                    }
-
-                    String orderId = orderData[1];
-                    if (TextUtils.isEmpty(orderId)) {
-                        ToastUtil.alertCenter(App.getInstance(), "订单信息错误");
-                        return;
-                    }
-
-                    fragment.start(PlatformOrderDetailFragment.newInstance(orderId, false));
-                    break;
-
-                case 15:
-                case 16:
-                case 17:
-                    // 去首页
-                    EventBus.getDefault().post(new TabBarEvent()
-                            .setPageType(TabBarEvent.PAGE_HOME)
-                            .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
-                            .setIndex(MainFragment.TAB_INDEX_HOME));
-                    break;
-
-                case 20:
-                    fragment.start(new MyCouponFragment());
-                    break;
-            }
+            msgItem = GSON.fromJson(payload, MsgItem.class);
 
         } catch (Exception e) {
             Log.e("PUSH MSG", "parse payload exception:" + e.getMessage());
+            return;
         }
 
+        action(fragment, msgItem);
+    }
+
+    public static void onReceiveOnlineMsg(Context context, String payload) {
+        Log.d("PUSH MSG", "payload = " + payload);
+        if (TextUtils.isEmpty(payload)) {
+            return;
+        }
+
+        MsgItem msgItem;
+        try {
+            msgItem = GSON.fromJson(payload, MsgItem.class);
+
+        } catch (Exception e) {
+            Log.e("PUSH MSG", "parse payload exception:" + e.getMessage());
+            return;
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(CHANNEL_ID, CHANNEL_NAME,
+                    NotificationManager.IMPORTANCE_DEFAULT);
+            NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (notificationManager != null) {
+                notificationManager.createNotificationChannel(channel);
+            }
+        }
+
+        Intent intent = new Intent(context, MainActivity.class);
+        intent.putExtra(PUSH_DATA_KEY, payload);
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+
+        PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(App.getInstance(), CHANNEL_ID)
+                .setSmallIcon(R.drawable.push_small)
+                .setContentTitle(msgItem.msgTitle)
+                .setContentText(msgItem.msgContent)
+                .setContentIntent(pendingIntent)
+                .setAutoCancel(true);
+
+        NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(context);
+        notificationManagerCompat.notify(NOTIFICATION_ID, builder.build());
+    }
+
+    private static void action(SupportFragment fragment, MsgItem msgItem) {
+        switch (msgItem.pageType) {
+            // 去个人中心
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 8:
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                        .setIndex(MainFragment.TAB_INDEX_MINE));
+                break;
+
+            // 去订单详情
+            case 7:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+                if (TextUtils.isEmpty(msgItem.appUrl)) {
+                    ToastUtil.alertCenter(App.getInstance(), "订单信息错误");
+                    return;
+                }
+
+                String[] orderData = msgItem.appUrl.split("=");
+                if (orderData.length != 2) {
+                    ToastUtil.alertCenter(App.getInstance(), "订单信息错误");
+                    return;
+                }
+
+                String orderId = orderData[1];
+                if (TextUtils.isEmpty(orderId)) {
+                    ToastUtil.alertCenter(App.getInstance(), "订单信息错误");
+                    return;
+                }
+
+                fragment.start(PlatformOrderDetailFragment.newInstance(orderId, false));
+                break;
+
+            case 15:
+            case 16:
+            case 17:
+                // 去首页
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                        .setIndex(MainFragment.TAB_INDEX_HOME));
+                break;
+
+            case 20:
+                fragment.start(new MyCouponFragment());
+                break;
+        }
     }
 }

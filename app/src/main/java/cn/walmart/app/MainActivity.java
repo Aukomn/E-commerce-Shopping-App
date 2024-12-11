@@ -31,6 +31,7 @@ import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyEmptyFragment;
 import cn.walmart.app.order.myorder.bean.ImageLocalMedia;
 import cn.walmart.app.platform.usercenter.bean.LocalMedia;
+import cn.walmart.app.push.PushAction;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.StringUtil;
@@ -133,7 +134,10 @@ public class MainActivity extends BaseActivity {
             jiGuangJumpHelper.linkJump(data);
         }
 
-        EventBus.getDefault().postSticky(new PushOfflineEvent(getIntent().getStringExtra("payload")));
+        String payload = getIntent().getStringExtra(PushAction.PUSH_DATA_KEY);
+        if (!TextUtils.isEmpty(payload)) {
+            EventBus.getDefault().postSticky(new PushOfflineEvent(payload));
+        }
     }
 
     private List<String> mCurrentSelectedPath = new ArrayList<>();//图片集合

@@ -582,13 +582,13 @@ public class MainFragment extends BaseFragment {
     public void onPushOfflineMsg(PushOfflineEvent event) {
         final String payload = event.getPayload();
         EventBus.getDefault().removeStickyEvent(event);
-        PushAction.onReceiveMsgOffline(payload, this);
+        PushAction.onReceiveMsg(payload, this);
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPushOnlineMsg(PushOnlineEvent event) {
         final String payload = event.getPayload();
-
+        PushAction.onReceiveOnlineMsg(getContext(), payload);
     }
 
     @Override
