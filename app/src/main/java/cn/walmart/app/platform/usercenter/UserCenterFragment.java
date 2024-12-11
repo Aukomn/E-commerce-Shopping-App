@@ -1495,6 +1495,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 
     @Override
     public void onRefresh(@NonNull @NotNull RefreshLayout refreshLayout) {
+        //刷新后 先设置可以加载更多 后面根据响应过来的数据设置是否可以加载更多
+        refreshLayout.setEnableLoadMore(true);
         getGoodsShoppingAction(false, false);
     }
 
