@@ -39,7 +39,6 @@ import com.alibaba.fastjson.JSONArray;
 import com.amap.api.maps2d.model.LatLng;
 import com.azhon.appupdate.config.UpdateConfiguration;
 import com.azhon.appupdate.manager.DownloadManager;
-import com.azhon.appupdate.utils.ApkUtil;
 import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
@@ -253,6 +252,8 @@ public class PlatformHomeFragment extends BaseFragment {
     ImageView bgHomeTop;
     @BindView(R.id.ly_search_style_A)
     LinearLayout ly_search_style_A;
+    @BindView(R.id.llLocationAddress)
+    LinearLayout llLocationAddress;
 
     QuickPopup mFullScreenPlayerPopup;
 
@@ -578,9 +579,15 @@ public class PlatformHomeFragment extends BaseFragment {
 //       val LL_SEARCH_MIN_WIDTH = getScreenWidth(this) - dp2px(this, 82f);//布局关闭时的宽度  安 居客的效果的代码
         int LL_SEARCH_MIN_WIDTH = getScreenWidth(getActivity()) - dp2px(getActivity(), 50f);//布局关闭时的宽度  京东效果
         int TV_TITLE_MAX_TOP_MARGIN = dp2px(getActivity(), 11.5f);
+        final int screenHeight = ScreenUtil.getDisplayHeight();
         search_sv_view.setOnAnimationScrollListener(new AnimationNestedScrollView.OnAnimationScrollChangeListener() {
             @Override
             public void onScrollChanged(Float dy) {
+                Log.e("onScrollChanged","dy-----"+dy);
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
+                        .setHolderStatus(dy > screenHeight));
                 float searchLayoutNewTopMargin = LL_SEARCH_MAX_TOP_MARGIN - dy;
 //                var searchLayoutNewWidth: Float =
 //                    LL_SEARCH_MAX_WIDTH - dy * 0.5f //此处 * 1.3f 可以设置搜索框宽度缩放的速率  安 居客的效果的代码
@@ -608,6 +615,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 if (titleAlpha < 0) {
                     titleAlpha = 0f;
                 }
+                llLocationAddress.setAlpha(titleAlpha);
                 titleLayoutParams.topMargin = (int)titleNewTopMargin;
                 ly_search_style_A.setLayoutParams(titleLayoutParams);
                 searchLayoutParams.topMargin =(int) searchLayoutNewTopMargin;
@@ -735,6 +743,7 @@ public class PlatformHomeFragment extends BaseFragment {
         mCmsHomeAdapter.openLoadAnimation(BaseQuickAdapter.ALPHAIN);
         mCmsHomeAdapter.setEnableLoadMore(true);
         mCmsHomeAdapter.setHeaderFooterEmpty(false, false);
+        mCmsHomeAdapter.getItem(lastCmsTypeNum);
         mContainerRV.setAdapter(mCmsHomeAdapter);
         mRefreshLy.setEnableLoadMore(false);
         mRefreshLy.setOnMultiPurposeListener(new SimpleMultiPurposeListener() {
@@ -1310,9 +1319,12 @@ public class PlatformHomeFragment extends BaseFragment {
      * 返回顶部
      */
     public void rollBackTop() {
-        if (mContainerRV != null) {
+        /*if (mContainerRV != null) {
             //nested_scrollview.fullScroll(View.FOCUS_UP);
             mContainerRV.smoothScrollToPosition(0);
+        }*/
+        if (search_sv_view != null){
+            search_sv_view.smoothScrollTo(0,0);
         }
     }
 

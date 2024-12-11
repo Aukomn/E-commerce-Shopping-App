@@ -6,6 +6,7 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.view.View;
@@ -91,7 +92,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
 
     public CustomerNewTryBuyProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
-        EventBus.getDefault().register(this);
+        if (EventBus.getDefault().isRegistered(this)){
+            EventBus.getDefault().register(this);
+        }
     }
 
     public void load(){
@@ -146,6 +149,12 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 LinkDataUtil.setLinkClick(mFragment,item.getModuleListBean().getTemplateVariable().getLink());
             }
         });
+        helper.getView(R.id.ivQuestion).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+            }
+        });
         getGoods(helper,item.getModuleListBean().getId());
     }
 
@@ -163,23 +172,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
             ImageView imageView = holder.getView(R.id.iv_home_new_customer_shopping);
             if(null != item.getPicUrl() && !"null".equals(item.getPicUrl())){
-          /*      Glide.with(mFragment).asBitmap().load(item.picUrl).into(new SimpleTarget<Bitmap>() {
-                    @Override
-                    public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                        int width = resource.getWidth();
-                        int height = resource.getHeight();
-                        CardView cardView = holder.getView(R.id.cv_new_customer_card);
-                        if (cardView != null) {
-                            ViewGroup.LayoutParams params = cardView.getLayoutParams();
-                            params.width = cardView.getWidth();
-                            params.height = cardView.getHeight();
-                            cardView.setLayoutParams(params);
-                            resource = zoomImg(resource, params.width, params.height);
-                            imageView.setImageBitmap(resource);
-                        }
-                    }
-                })*/;
-                Glide.with(mFragment).asBitmap().load(item.getPicUrl()).into(imageView);
+                Glide.with(mFragment).load(item.getPicUrl()).into(imageView);
             }
             TextView tv_goods_count = holder.getView(R.id.tv_goods_count);
             tv_goods_count.setVisibility(View.GONE);
@@ -255,16 +248,23 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 }
             });
             TextView tvPrice2 = holder.getView(R.id.tv_new_customer_go_shopping_target_price);
-            tvPrice2.setVisibility(View.VISIBLE);
-            if(null != item.getMarketPrice()){
+            if (item.getStrikeThroughPrice() != null && !item.getStrikeThroughPrice().isEmpty()){
+                tvPrice2.setVisibility(View.VISIBLE);
+                tvPrice2.setText(item.getStrikeThroughPrice());
+            }else {
+                tvPrice2.setVisibility(View.GONE);
+            }
+            tvPrice2.setPaintFlags(tvPrice2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+
+            /*if(null != item.getMarketPrice()){
                 if(!"".equals(item.getMarketPrice()) && !"0".equals(item.getMarketPrice())){
                     double marketPrice = Double.parseDouble(item.getMarketPrice());
                     holder.setTextFormatPriceStrickout2(R.id.tv_new_customer_go_shopping_target_price, PriceUtils.zHuan2(marketPrice)  +unit);
                 }
             }else{
                 holder.getView(R.id.tv_new_customer_go_shopping_target_price).setVisibility(View.GONE);
-            }
-            tvPrice2.setPaintFlags(tvPrice2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+            }*/
+
         }
     }
     private SpannableString getPrice(String price) {
@@ -292,25 +292,13 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     }
     private void getGoods(BaseViewHolderExt helper,long moduleId) {
         //默认深圳北站
-        double longitude = 114.0295;
-        double latitude = 22.609875;
-        String areaCode = "440309";
+        String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
-        if (latLng != null) {
-            longitude = latLng.longitude;
-            latitude = latLng.latitude;
-        }
-        if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
-            areaCode = SysGlobal.getAreaCode();
-        }
+        String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
-        if (positioner == null || positioner.isEmpty()) {
-            positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
+        if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
+            return;
         }
-       /* longitude = 114.030865;
-        latitude = 22.610815;
-        areaCode = "440309";
-        positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";*/
 
         RetrofitClient.getInstance().getNewApiService()
                 .getProductNewCustomer(moduleId, positioner, mPageNum,100)

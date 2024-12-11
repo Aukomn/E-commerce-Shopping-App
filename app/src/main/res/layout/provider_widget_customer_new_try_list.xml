@@ -13,9 +13,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingTop="@dimen/dp_8"
+        android:layout_marginTop="@dimen/dp_20"
         android:paddingRight="@dimen/dp_12"
-        android:paddingBottom="@dimen/dp_8"
         android:layout_marginLeft="@dimen/dp_12"
         android:layout_marginRight="@dimen/dp_12"
         >
@@ -35,7 +34,7 @@
             android:textColor="@color/black"
             android:textStyle="bold"
             android:visibility="visible"
-            android:textSize="@dimen/sp_20"/>
+            android:textSize="@dimen/sp_18"/>
         <ImageView
             android:id="@+id/ivQuestion"
             android:layout_width="wrap_content"
@@ -65,5 +64,6 @@
         tools:itemCount="4"
         android:layout_marginLeft="@dimen/dp_12"
         android:layout_marginRight="@dimen/dp_12"
+        android:layout_marginTop="@dimen/dp_12"
         tools:listitem="@layout/home_new_customer_adapter_item" />
 </LinearLayout>
