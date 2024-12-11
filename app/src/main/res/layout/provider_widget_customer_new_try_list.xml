@@ -48,6 +48,7 @@
             android:layout_width="@dimen/dp_26"
             android:layout_height="@dimen/dp_26"
             android:padding="@dimen/dp_5"
+            android:visibility="gone"
             android:src="@mipmap/ic_customer_new_try_help"
             app:layout_constraintTop_toTopOf="@id/llTitleName"
             app:layout_constraintBottom_toBottomOf="@id/llTitleName"

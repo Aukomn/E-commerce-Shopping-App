@@ -200,7 +200,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             }
             helper.getView(R.id.ivQuestion).setOnClickListener(new View.OnClickListener() {
                 @Override
-                public void onClick(View v) {
+                public void onClick(View v) {//没有问号
 
                 }
             });
