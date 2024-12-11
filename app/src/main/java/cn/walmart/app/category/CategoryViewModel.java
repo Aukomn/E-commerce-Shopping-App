@@ -125,11 +125,7 @@ public class CategoryViewModel extends BaseViewModel {
                             String str = result.getData().get(body.getNavCategoryIds());
                             CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
 
-<<<<<<< Updated upstream
                             if (isNewProduct == 1) {
-=======
-                            if (isNewProduct == 1 && !resp.dataList.isEmpty()) {
->>>>>>> Stashed changes
                                 if (resp.dataList != null && resp.dataList.size() > 0) {
                                     getPriceAndCartQuantity(context, resp.dataList);
                                 } else {

@@ -983,11 +983,8 @@ public class CategoryFragment extends BaseFragment {
 
             } else if (data.isEmpty()) {
                 productAdapter.getData().clear();
-<<<<<<< Updated upstream
 //                binding.llDefault.setVisibility(View.VISIBLE);
-=======
-                binding.llDefault.setVisibility(View.GONE);
->>>>>>> Stashed changes
+
                 productAdapter.notifyDataSetChanged();
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();
