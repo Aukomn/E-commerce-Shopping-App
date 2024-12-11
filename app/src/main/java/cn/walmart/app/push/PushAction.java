@@ -15,7 +15,7 @@ import cn.walmart.app.messagecenter.model.entity.MsgItem;
 import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.utils.ToastUtil;
-import me.yokeyword.fragmentation.SupportActivity;
+import me.yokeyword.fragmentation.SupportFragment;
 
 /**
  * @author j0d0pdy
@@ -24,7 +24,7 @@ import me.yokeyword.fragmentation.SupportActivity;
 public final class PushAction {
     private static final Gson GSON = new Gson();
 
-    public static void onReceiveMsg(String payload, SupportActivity activity) {
+    public static void onReceiveMsgOffline(String payload, SupportFragment fragment) {
         Log.d("PUSH MSG", "payload = " + payload);
         if (TextUtils.isEmpty(payload)) {
             return;
@@ -39,7 +39,6 @@ public final class PushAction {
                 case 3:
                 case 4:
                 case 8:
-                    activity.popTo(MainFragment.class, false);
                     EventBus.getDefault().post(new TabBarEvent()
                             .setPageType(TabBarEvent.PAGE_HOME)
                             .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
@@ -71,14 +70,13 @@ public final class PushAction {
                         return;
                     }
 
-                    activity.start(PlatformOrderDetailFragment.newInstance(orderId, false));
+                    fragment.start(PlatformOrderDetailFragment.newInstance(orderId, false));
                     break;
 
                 case 15:
                 case 16:
                 case 17:
                     // 去首页
-                    activity.popTo(MainFragment.class, false);
                     EventBus.getDefault().post(new TabBarEvent()
                             .setPageType(TabBarEvent.PAGE_HOME)
                             .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
@@ -86,7 +84,7 @@ public final class PushAction {
                     break;
 
                 case 20:
-                    activity.start(new MyCouponFragment());
+                    fragment.start(new MyCouponFragment());
                     break;
             }
 

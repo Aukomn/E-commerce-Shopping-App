@@ -3,10 +3,10 @@ package cn.walmart.app.event;
 /**
  * @author j0d0pdy
  */
-public class PushEvent {
+public class PushOnlineEvent {
     private final String payload;
 
-    public PushEvent(String payload) {
+    public PushOnlineEvent(String payload) {
         this.payload = payload;
     }
 

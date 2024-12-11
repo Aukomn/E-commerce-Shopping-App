@@ -16,8 +16,6 @@ import com.tencent.bugly.crashreport.CrashReport;
 import com.zhihu.matisse.Matisse;
 
 import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,13 +25,12 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.event.PushEvent;
+import cn.walmart.app.event.PushOfflineEvent;
 import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyEmptyFragment;
 import cn.walmart.app.order.myorder.bean.ImageLocalMedia;
 import cn.walmart.app.platform.usercenter.bean.LocalMedia;
-import cn.walmart.app.push.PushAction;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.StringUtil;
@@ -72,11 +69,6 @@ public class MainActivity extends BaseActivity {
 //        JPushInterface.setBadgeNumber(this, 0);
         // 只有在测试环境才打开bugly
         CrashReport.initCrashReport(this, "2fcd91acd3", true);
-    }
-
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    public void onPushMsg(PushEvent event) {
-        PushAction.onReceiveMsg(event.getPayload(), this);
     }
 
     @Override
@@ -141,7 +133,7 @@ public class MainActivity extends BaseActivity {
             jiGuangJumpHelper.linkJump(data);
         }
 
-        PushAction.onReceiveMsg(getIntent().getStringExtra("payload"), this);
+        EventBus.getDefault().postSticky(new PushOfflineEvent(getIntent().getStringExtra("payload")));
     }
 
     private List<String> mCurrentSelectedPath = new ArrayList<>();//图片集合
