@@ -34,6 +34,7 @@ import cn.walmart.app.order.myorder.bean.ImageLocalMedia;
 import cn.walmart.app.platform.usercenter.bean.LocalMedia;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
+import cn.walmart.app.utils.StringUtil;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**
@@ -110,9 +111,7 @@ public class MainActivity extends BaseActivity {
         if (getIntent().getData() != null) {
             data = getIntent().getData().toString();
         }
-        if (getIntent().getData() != null && getIntent().getStringExtra("shareCode") != null) {
-            CacheUtil.savePrefs(App.getInstance(), "shareCode", getIntent().getStringExtra("shareCode"));
-        }
+
         //获取fcm/oppo/小米/vivo/魅族/荣耀 平台附带的jpush信息
         if (TextUtils.isEmpty(data) && getIntent().getExtras() != null) {
             data = getIntent().getExtras().getString("JMessageExtra");
@@ -120,6 +119,10 @@ public class MainActivity extends BaseActivity {
 
         if (!newIntent && !TextUtils.isEmpty(data) && data.contains("n_extras")) {
             CacheUtil.savePrefs(App.getInstance(), "com.yijiago.jiguang.data", data);
+        }
+
+        if (!StringUtil.isEmpty(data) && data.startsWith("lianshenghlb://cn.walmart.app")) {
+            CacheUtil.savePrefs(App.getInstance(), "shareCode", data.split("=")[1]);
         }
 
         Log.v("jiguangdata", "data==" + data);
@@ -142,14 +145,14 @@ public class MainActivity extends BaseActivity {
         if (data == null || data.getExtras() == null) {
             return;
         }
-        if(requestCode==Constant.CHOOSE_REQUEST){
-            ImageLocalMedia imageLocalMedia= new ImageLocalMedia(true);
-            List<LocalMedia> localList=new ArrayList<>();
+        if (requestCode == Constant.CHOOSE_REQUEST) {
+            ImageLocalMedia imageLocalMedia = new ImageLocalMedia(true);
+            List<LocalMedia> localList = new ArrayList<>();
             mCurrentSelectedPath = Matisse.obtainPathResult(data);
-            mCurrentSelecteduri=Matisse.obtainResult(data);
-            Log.d("====回掉==","=222="+mCurrentSelecteduri.size());
+            mCurrentSelecteduri = Matisse.obtainResult(data);
+            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
             for (Uri uripath : mCurrentSelecteduri) {
-                LocalMedia localMedia=new  LocalMedia();
+                LocalMedia localMedia = new LocalMedia();
                 localMedia.setUriPath(uripath);
                 localMedia.setPath(uripath.getPath());
                 localList.add(localMedia);
@@ -174,7 +177,7 @@ public class MainActivity extends BaseActivity {
         super.onResume();
         //云闪付结果
         ResultInfo resultInfo = Utils.getResultInfo();
-        if(resultInfo != null){
+        if (resultInfo != null) {
             String respCode = resultInfo.getRespCode();//0000成功，其他失败
             if ("0000".equals(respCode)) {
                 EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_SUCCESS));

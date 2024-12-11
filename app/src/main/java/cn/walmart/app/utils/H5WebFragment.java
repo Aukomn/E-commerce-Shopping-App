@@ -19,6 +19,7 @@ import android.webkit.SslErrorHandler;
 import android.webkit.WebBackForwardList;
 import android.webkit.WebChromeClient;
 import android.webkit.WebHistoryItem;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.RelativeLayout;
@@ -123,10 +124,18 @@ public class H5WebFragment extends BaseFragment {
 
         webView = findViewById(R.id.webview);
         webView.setWebViewClient(mWebViewClient);
-        webView.getSettings().setJavaScriptEnabled(true);
-        webView.getSettings().setLoadsImagesAutomatically(true);
+
 //        webView.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
 
+        WebSettings webSettings = webView.getSettings();
+        if (url.contains("/pages/activity/lucky-turntable")) {
+            webSettings.setBuiltInZoomControls(false);
+            webSettings.setSupportZoom(false);
+            webSettings.setDisplayZoomControls(false);
+        }
+
+        webSettings.setJavaScriptEnabled(true);
+        webSettings.setLoadsImagesAutomatically(true);
         webView.addJavascriptInterface(this, "android");
         findViewById(R.id.iv_goback).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -367,9 +376,20 @@ public class H5WebFragment extends BaseFragment {
 //050812 已达到活动最大打卡上限
 
     private void downloadImage(String sharePicUrl) {
-        Bitmap bitmap = Base64ToImage.getBase64ToImage(sharePicUrl);
-        GetBitmapUtil.saveImageToGallery(bitmap);
-        ToastUtils.show("保存到相册成功");
+        showLoading();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                Bitmap bitmap = Base64ToImage.getBase64ToImage(sharePicUrl);
+                GetBitmapUtil.saveImageToGallery(bitmap);
+                getActivity().runOnUiThread(() -> {
+                    ToastUtils.show("保存到相册成功");
+                    hideLoading();
+                });
+            }
+        }).start();
+
+
     }
 
     private void getLocation(String callback) {
@@ -618,6 +638,9 @@ public class H5WebFragment extends BaseFragment {
         super.onDestroy();
         if (EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().unregister(this);
+        }
+        if (url.contains("/pages/activity/lucky-turntable")) {
+            ly_title_bar.setVisibility(View.VISIBLE);
         }
     }
 
