@@ -217,7 +217,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     private String TAG = "UserCenterFragment";
     private BaseFragment mFragment;
     private List<CategoryProductEntity> mCatList = new ArrayList<>(); //  商品列表
-    private int page = 1;
+    private int mPageNum = 1;
     private HashMap<String, Boolean> flagCartFlagMap = new LinkedHashMap<>();
 
     @OnClick({R.id.iv_message,
@@ -669,14 +669,14 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
 */
         RetrofitClient.getInstance().getNewApiService()
-                .reviewSearch(page, 20, longitude, latitude, areaCode, 0, 1, 10, positioner)
+                .reviewSearch(mPageNum, 20, longitude, latitude, areaCode, 0, 1, 10, positioner)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     hideLoading();
-                    page++;
+                    mPageNum++;
                     if (result == null || result.productList == null || result.productList.isEmpty()) {
                         if (mGoodsAdapter != null) {
                             /*page--;*/
@@ -727,7 +727,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         String goodsId = String.join(",", goodsIdList);
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .pricestock(goodsId, SysGlobal.getAreaCode(), "2", "7", "3", "1")
+                .pricestock(goodsId, SysGlobal.getAreaCode(), "1", "7", "3", "1")
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -861,7 +861,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                         helper.setGone(R.id.ll_coupon_common, false);
                     }
                     double realPrice = item.salePriceWithTax == null ? 0 : item.salePriceWithTax;
-                    helper.setText(R.id.tv_recommend_goods_price, "¥" + PriceUtils.zHuan2(realPrice))
+                    helper.setText(R.id.tv_recommend_goods_price, PriceUtils.getPrice("¥" + PriceUtils.zHuan2(realPrice)))
                             .setGone(R.id.tv_goods_sub_title, !StringUtil.isEmpty(item.subtitle))
                             .setText(R.id.tv_goods_sub_title, item.subtitle)  //  卖点信息
                             .setGone(R.id.tv_goods_unit, !StringUtil.isEmpty(item.unit))
@@ -1527,7 +1527,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             refreshLayout.setEnableLoadMore(false);
             refreshLayout.finishLoadMore();
             refreshLayout.finishRefresh();
-            if (page == 1) {
+            if (mPageNum == 1) {
                 mGoodsAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_DEFAULT));
             }
         } else {
@@ -1539,7 +1539,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         if (itemList == null) {
             return;
         }
-        if (page == 1) {
+        if (mPageNum == 1) {
             mGoodsAdapter.setNewData(itemList);
         } else {
             mGoodsAdapter.addData(itemList);

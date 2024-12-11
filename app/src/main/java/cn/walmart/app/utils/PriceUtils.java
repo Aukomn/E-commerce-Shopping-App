@@ -1,5 +1,7 @@
 package cn.walmart.app.utils;
 
+import android.text.Spannable;
+import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
@@ -178,5 +180,21 @@ public class PriceUtils {
     public static String zHuan1(double f) {
         DecimalFormat df = new DecimalFormat("0.#");
         return df.format(f);
+    }
+
+    /**
+     * 商品列表 价格span展示方法
+     * @param price
+     * @return
+     */
+    public static SpannableString getPrice(String price) {
+        SpannableString spanStr = new SpannableString(price);
+        if(!StringUtil.isEmpty(price) && price.contains("¥")){
+            spanStr.setSpan(new RelativeSizeSpan(0.67f), price.indexOf("¥") ,price.indexOf("¥")+1 , Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        if(!StringUtil.isEmpty(price) && price.contains(".")){
+            spanStr.setSpan(new RelativeSizeSpan(0.67f), price.indexOf(".") , price.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return spanStr;
     }
 }
