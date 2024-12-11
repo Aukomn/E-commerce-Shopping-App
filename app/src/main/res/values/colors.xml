@@ -265,4 +265,5 @@
     <!-- 点击加号后 面板 按钮字体颜色 -->
     <color name="sobot_color_bottom_btn_wz_color">@color/sobot_common_gray1</color>
     <color name="color_c9cdcf">#C9CDCF</color>
+    <color name="color_cfe9ff">#CFE9FF</color>
 </resources>
