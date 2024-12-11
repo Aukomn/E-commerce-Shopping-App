@@ -813,11 +813,37 @@ public class PlatformHomeFragment extends BaseFragment {
                         }
                         //result.getData().updateFlag = 1;//测试用，让它更新
                         if (result.getData().updateFlag != 0) {
-                            updateAPK(result.getData().obtainUrl, result.getData().describe, result.getData().updateType == 2, result.getData().versionCode);
+                            //updateAPK(result.getData().obtainUrl, result.getData().describe, result.getData().updateType == 2, result.getData().versionCode);
+                            getUpdateInfo(result.getData().obtainUrl, result.getData().describe, result.getData().updateType == 2, result.getData().versionCode);
                         }
                     }
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
+    private void getUpdateInfo(String url, String describe, boolean forcedUpgrade, String versionCode) {
+        getAgreeInfo(url, describe, forcedUpgrade, versionCode);
+    }
+
+
+    /**
+     * 获取更新内容
+     */
+    @SuppressLint("CheckResult")
+    private void getAgreeInfo(String url, String describe, boolean forcedUpgrade, String versionCode) {
+        RetrofitClient.getInstance().getNewApiService()
+                .getEntryTermNew("1013")
+                .map(new ResultCodeTransformFunction<>())
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(infoBean -> {
+                    /*if (infoBean != null) {
+                        tvAgreeInfo.setText(Html.fromHtml(infoBean.content));
+                    }*/
+                    updateAPK(url, infoBean.content, forcedUpgrade, versionCode);
+                }, throwable -> {
+                    updateAPK(url, "", forcedUpgrade, versionCode);
                 });
     }
 
