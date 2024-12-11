@@ -35,6 +35,7 @@ import cn.walmart.app.push.PushAction;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.ToastUtil;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**
@@ -135,6 +136,7 @@ public class MainActivity extends BaseActivity {
         }
 
         String payload = getIntent().getStringExtra(PushAction.PUSH_DATA_KEY);
+        Log.d("PUSH MSG", "PUSH MSG ====> main activity receive: " + payload);
         if (!TextUtils.isEmpty(payload)) {
             EventBus.getDefault().postSticky(new PushOfflineEvent(payload));
         }
