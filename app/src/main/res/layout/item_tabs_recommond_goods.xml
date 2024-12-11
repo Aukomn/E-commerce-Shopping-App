@@ -257,7 +257,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dp_4"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                tools:visibility="visible">
 
                 <ImageView
                     android:id="@+id/iv_send_type"
@@ -278,7 +279,8 @@
                     android:layout_height="wrap_content"
                     android:visibility="gone"
                     android:background="@drawable/bg_goods_discout_info"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    tools:visibility ="visible">
 
                     <TextView
                         android:id="@+id/tv_coupon_common_pre_tag"
@@ -289,7 +291,7 @@
                         android:text="券"
                         android:textColor="#ffffffff"
                         android:textSize="11sp"
-                        android:visibility="visible"/>
+                        />
 
                     <TextView
                         android:id="@+id/tv_coupon_common_discout_info"
@@ -300,8 +302,9 @@
                         android:paddingRight="@dimen/dp_4"
                         android:textColor="#ffed220b"
                         android:textSize="11sp"
-                        android:tooltipText="满29元减5元"
-                        android:visibility="visible" />
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        tools:text ="满29元减5元"/>
                 </LinearLayout>
 
                 <LinearLayout
@@ -310,26 +313,27 @@
                     android:layout_height="wrap_content"
                     android:visibility="gone"
                     android:background="@drawable/bg_goods_coupon_info"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    tools:visibility ="visible">
 
                     <ImageView
                         android:id="@+id/tv_coupon_save_pre_tag"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@mipmap/coupon_money_save_card"
-                        android:visibility="visible"/>
+                        android:src="@drawable/ic_saving_card"
+                        />
 
                     <TextView
                         android:id="@+id/tv_coupon_save_discout_info"
                         android:layout_width="wrap_content"
-                        android:layout_marginLeft="-2dp"
                         android:layout_height="@dimen/dp_16"
                         android:gravity="center"
                         android:paddingRight="@dimen/dp_3"
                         android:textColor="#ff0a3c66"
+                        android:ellipsize="end"
+                        android:maxLines="1"
                         android:textSize="11sp"
-                        android:tooltipText="满29元减5元"
-                        android:visibility="visible" />
+                        tools:text="满29元减5元"/>
                 </LinearLayout>
 
             </LinearLayout>
