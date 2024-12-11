@@ -8,6 +8,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import cn.walmart.app.detail.adapter.StandardAdapter;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 
 public class StandardUI {
@@ -26,8 +27,12 @@ public class StandardUI {
     public void init(List<MerchantProductBean.GoodsSerial> database) {
         this.database = database;
         MerchantProductBean.GoodsSerial goodsSerial = this.database.get(0);
+
         main.setTitle(goodsSerial.mainSaleAttrName);
+        main.setType(StandardAdapter.TYPE_STANDARD_LIST);
+
         secondary.setTitle(goodsSerial.secondarySaleAttrName);
+        secondary.setType(StandardAdapter.TYPE_STANDARD_LIST);
 
         price = goodsSerial.price;
         marketPrice = goodsSerial.marketPrice;
@@ -47,10 +52,14 @@ public class StandardUI {
         );
         secondary.setList(
                 this.database.stream()
+                        .filter(it -> !TextUtils.isEmpty(it.getSecondaryAttrValueId()))
                         .filter(distinctByKey(MerchantProductBean.GoodsSerial::getSecondaryAttrValueIdMark))
                         .map(it -> new Standard(it.mainAttrValueId, it.secondaryAttrValueId, it.secondaryAttrValueName, it.mpid))
                         .collect(Collectors.toList())
         );
+        if (secondary.getList().isEmpty()) {
+            secondary = null;
+        }
         firstInitView();
     }
 
@@ -68,6 +77,7 @@ public class StandardUI {
                 .findFirst()
                 .get()
                 .setCheck(true);
+        if (secondary == null) return;
         revertSecondaryData(getCheckItem4List(main));
         secondary.getList().stream()
                 .filter(it -> it.getMpId().equals(mpId))
@@ -77,6 +87,7 @@ public class StandardUI {
     }
 
     public void updateSecondaryView(Standard standard) {
+        if (secondary == null) return;
         revertSecondaryData(standard);
         secondary.getList().stream()
                 .filter(it -> !it.isStockZero())
@@ -139,16 +150,24 @@ public class StandardUI {
     }
 
     public void updateViewPrice() {
-        MerchantProductBean.GoodsSerial dataBaseCheckItem = getDataBaseCheckItem(
-                getCheckItem4List(main).getAttrValueId(),
-                getCheckItem4List(secondary).getAttrValueId()
-        );
+        MerchantProductBean.GoodsSerial dataBaseCheckItem = null;
+        if (secondary == null) {
+            dataBaseCheckItem = getDataBaseMainCheckItem(getCheckItem4List(main).getAttrValueId());
+        } else {
+            dataBaseCheckItem = getDataBaseCheckItem(
+                    getCheckItem4List(main).getAttrValueId(),
+                    getCheckItem4List(secondary).getAttrValueId()
+            );
+        }
         price = dataBaseCheckItem.price;
         marketPrice = dataBaseCheckItem.marketPrice;
         hermesPrice = dataBaseCheckItem.hermesPrice;
     }
 
     public String getBindingImage() {
+        if (secondary == null) {
+            return getCheckItem4List(main).getImage();
+        }
         return getBindingImage(
                 getCheckItem4List(main).getAttrValueId(),
                 getCheckItem4List(secondary).getAttrValueId()
@@ -160,26 +179,39 @@ public class StandardUI {
     }
 
     public String getCheckItemMpId() {
-        return getDataBaseCheckItem(getCheckItem4List(main).getAttrValueId(),
+        if (secondary == null) {
+            return getDataBaseMainCheckItem(getCheckItem4List(main).getAttrValueId()).mpid;
+        }
+        return getDataBaseCheckItem(
+                getCheckItem4List(main).getAttrValueId(),
                 getCheckItem4List(secondary).getAttrValueId()
         ).mpid;
     }
 
     public String getStandardBuild() {
+        if (secondary == null) {
+            return String.format(Locale.getDefault(), "%s", getCheckItem4List(main).getAttrValueName());
+        }
         return getCheckItem4List(main).getAttrValueName() + " / " + getCheckItem4List(secondary).getAttrValueName();
     }
 
     private Standard getCheckItem4List(StandardView view) {
         return view.getList().stream()
                 .filter(Standard::isCheck)
-                .collect(Collectors.toList())
-                .get(0);
+                .findFirst()
+                .get();
     }
 
     private MerchantProductBean.GoodsSerial getDataBaseCheckItem(String mainAttrValueId, String secondaryAttrValueId) {
         return database.stream()
                 .filter(it -> it.getMainAttrValueId().equals(mainAttrValueId))
                 .filter(it -> it.getSecondaryAttrValueId().equals(secondaryAttrValueId))
+                .findFirst().get();
+    }
+
+    private MerchantProductBean.GoodsSerial getDataBaseMainCheckItem(String mainAttrValueId) {
+        return database.stream()
+                .filter(it -> it.getMainAttrValueId().equals(mainAttrValueId))
                 .findFirst().get();
     }
 
