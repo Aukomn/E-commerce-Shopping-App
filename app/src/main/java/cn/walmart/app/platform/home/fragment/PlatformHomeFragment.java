@@ -2062,7 +2062,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         final int count = unreadMsgBaseReq.getData().unReadMsgCount;
                         if (count > 0) {
                             badgeValueTextView.setVisibility(View.VISIBLE);
-                            badgeValueTextView.setText(count, TextView.BufferType.NORMAL);
+                            badgeValueTextView.setText(String.valueOf(count), TextView.BufferType.NORMAL);
                             return;
                         }
                     }
