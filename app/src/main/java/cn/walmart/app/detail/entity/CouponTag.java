@@ -2,7 +2,7 @@ package cn.walmart.app.detail.entity;
 
 public class CouponTag {
 
-    private Integer discountAmount;
+    private Double discountAmount;
     private Integer subType;
     private Integer hasCoupon;
     private Integer couponStatus;
@@ -30,7 +30,7 @@ public class CouponTag {
         this.couponStatus = couponStatus;
     }
 
-    public void setDiscountAmount(Integer discountAmount) {
+    public void setDiscountAmount(Double discountAmount) {
         this.discountAmount = discountAmount;
     }
 
@@ -62,7 +62,7 @@ public class CouponTag {
         this.tagDesc = tagDesc;
     }
 
-    public Integer getDiscountAmount() {
+    public Double getDiscountAmount() {
         return discountAmount;
     }
 
