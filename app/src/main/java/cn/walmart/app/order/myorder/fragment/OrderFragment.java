@@ -21,7 +21,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 
 import butterknife.OnClick;
 import cn.walmart.app.R;
@@ -31,8 +30,6 @@ import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.databinding.FragmentOrderBinding;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
-import cn.walmart.app.flutter.FlutterEngineHandler;
-import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
@@ -41,8 +38,6 @@ import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
 import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
 import io.flutter.embedding.android.FlutterActivity;
-import io.flutter.embedding.engine.FlutterEngine;
-import io.flutter.embedding.engine.dart.DartExecutor;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**
@@ -153,7 +148,7 @@ public class OrderFragment extends BaseFragment {
         binding.radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == R.id.rbtn_store_order) {
                 if (AccountHelper.getInstance().isLogin()) {
-                    startToShopOrder(AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile(),
+                    startToShopOrder(
                             AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
                             AccountHelper.getInstance().getToken());
                 } else {
@@ -163,18 +158,16 @@ public class OrderFragment extends BaseFragment {
         });
     }
 
-    private void startToShopOrder(String mobile, String uid, String token) {
-        FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_ORDER);
+    private void startToShopOrder(String uid, String token) {
+        if (getContext() == null) return;
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng == null) {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
-        engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=" + uid + "&mobile=0" + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude);
-        engine.getDartExecutor()
-                .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("order"));
-        Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_ORDER)
-                .build(Objects.requireNonNull(getActivity()));
-        startActivity(intent);
+        startActivity(FlutterActivity.withNewEngine()
+                .initialRoute("/sgo/order?uid=" + uid + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude)
+                .dartEntrypointArgs(Collections.singletonList("order"))
+                .build(getContext()));
     }
 
     @Override
