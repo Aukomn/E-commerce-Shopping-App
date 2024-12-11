@@ -19,7 +19,6 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import java.util.Arrays;
-import java.util.Collections;
 
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutStandardBottomSheetBinding;
@@ -61,7 +60,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
         binding.btnAddCart.setOnClickListener(v -> {
             if (viewModel.standardUI.getValue() != null) {
                 dismiss();
-                viewModel.addCart(viewModel.standardUI.getValue().getCheckItemMpId(), 1);
+                viewModel.addCart(viewModel.standardUI.getValue().getCheckItemMpId(), viewModel.standardUI.getValue().step.getValue());
             }
         });
 
@@ -69,7 +68,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
         binding.recycler.addItemDecoration(
                 new HorizontalDividerItemDecoration.Builder(getActivity())
                         .color(Color.parseColor("#ffffffff"))
-                        .size(getResources().getDimensionPixelSize(R.dimen.dp_12))
+                        .size(getResources().getDimensionPixelSize(R.dimen.dp_24))
                         .build()
         );
 
@@ -102,10 +101,10 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
 
             AmountUtil.formatAmount(binding.tvPrice, it.hermesPrice != null && it.hermesPrice > 0 ? it.hermesPrice : it.price);
 
-            if(it.secondary==null){
-                adapter.setNewData(Collections.singletonList(it.main));
-            }else{
-                adapter.setNewData(Arrays.asList(it.main, it.secondary));
+            if (it.secondary == null) {
+                adapter.setNewData(Arrays.asList(it.main, it.step));
+            } else {
+                adapter.setNewData(Arrays.asList(it.main, it.secondary, it.step));
             }
 
         });

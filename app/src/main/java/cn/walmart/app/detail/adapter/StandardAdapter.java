@@ -11,6 +11,7 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+import com.chad.library.adapter.base.entity.MultiItemEntity;
 import com.google.android.flexbox.FlexDirection;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
@@ -21,31 +22,34 @@ import java.util.stream.Collectors;
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutStandardAttrItemBinding;
 import cn.walmart.app.databinding.LayoutStandardItemBinding;
+import cn.walmart.app.databinding.LayoutStandardStepItemBinding;
 import cn.walmart.app.detail.GoodsDetailViewModel;
 import cn.walmart.app.detail.entity.Standard;
+import cn.walmart.app.detail.entity.StandardStepView;
 import cn.walmart.app.detail.entity.StandardView;
 import cn.walmart.app.utils.ThreadUtil;
 import cn.walmart.app.utils.ToastUtil;
 
-public class StandardAdapter extends BaseMultiItemQuickAdapter<StandardView, BaseViewHolder> {
+public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, BaseViewHolder> {
 
     public static final int TYPE_STANDARD_LIST = 0xff1024;
     public static final int TYPE_STANDARD_STEPPING = 0xff2048;
 
     private final GoodsDetailViewModel viewModel;
 
-    public StandardAdapter(List<StandardView> data, GoodsDetailViewModel viewModel) {
+    public StandardAdapter(List<MultiItemEntity> data, GoodsDetailViewModel viewModel) {
         super(data);
         this.viewModel = viewModel;
         addItemType(TYPE_STANDARD_LIST, R.layout.layout_standard_item);
-        addItemType(TYPE_STANDARD_STEPPING, R.layout.layout_standard_item);
+        addItemType(TYPE_STANDARD_STEPPING, R.layout.layout_standard_step_item);
     }
 
     @SuppressLint("NotifyDataSetChanged")
     @Override
-    protected void convert(@NonNull BaseViewHolder baseViewHolder, StandardView view) {
-        switch (view.getItemType()) {
+    protected void convert(@NonNull BaseViewHolder baseViewHolder, MultiItemEntity entity) {
+        switch (entity.getItemType()) {
             case TYPE_STANDARD_LIST:
+                StandardView view = (StandardView) entity;
                 LayoutStandardItemBinding itemBinding = LayoutStandardItemBinding.bind(baseViewHolder.itemView);
                 itemBinding.tvStandardTitle.setText(view.getTitle());
                 itemBinding.recyclerStandard.setLayoutManager(new FlexboxLayoutManager(itemBinding.getRoot().getContext(), FlexDirection.ROW, FlexWrap.WRAP));
@@ -100,6 +104,7 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<StandardView, Bas
                     if (item.isStockZero()) return;
                     if (!item.isEnable()) return;
                     viewModel.standardUI.getValue().setCheck(item);
+
                     if (baseViewHolder.getBindingAdapter() != null) {
                         baseViewHolder.getBindingAdapter().notifyDataSetChanged();
                     }
@@ -110,7 +115,22 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<StandardView, Bas
                 });
                 break;
             case TYPE_STANDARD_STEPPING:
-
+                StandardStepView stepView = (StandardStepView) entity;
+                LayoutStandardStepItemBinding itemStepBinding = LayoutStandardStepItemBinding.bind(baseViewHolder.itemView);
+                itemStepBinding.tvStandardTitle.setText(stepView.getTitle());
+                itemStepBinding.tvStepValue.setText(String.valueOf(stepView.getValue()));
+                Glide.with(itemStepBinding.ivStepAdd).load(stepView.canAdd() ? R.drawable.ic_goods_detail_add_check : R.drawable.ic_goods_detail_add_normal)
+                        .into(itemStepBinding.ivStepAdd);
+                Glide.with(itemStepBinding.ivStepRemove).load(stepView.canRemove() ? R.drawable.ic_goods_detail_remove_check : R.drawable.ic_goods_detail_remove_normal)
+                        .into(itemStepBinding.ivStepRemove);
+                itemStepBinding.ivStepAdd.setOnClickListener(v -> {
+                    stepView.autoAdd();
+                    itemStepBinding.tvStepValue.setText(String.valueOf(stepView.getValue()));
+                });
+                itemStepBinding.ivStepRemove.setOnClickListener(v -> {
+                    stepView.autoRemove();
+                    itemStepBinding.tvStepValue.setText(String.valueOf(stepView.getValue()));
+                });
                 break;
         }
     }

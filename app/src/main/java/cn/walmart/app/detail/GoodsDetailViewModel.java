@@ -118,7 +118,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                             serial.price = priceEntity.salePriceWithTax;
                                             serial.marketPrice = priceEntity.marketPrice;
                                             serial.hermesPrice = priceEntity.hermesPrice;
-                                            serial.stockNum = priceEntity.stockNum;
+                                            serial.stockNum = priceEntity.stockNum.intValue();
                                         });
                                         try {
                                             StandardUI standardUI = new StandardUI();

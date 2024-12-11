@@ -23,6 +23,7 @@ public class StandardUI {
 
     public StandardView main = new StandardView();
     public StandardView secondary = new StandardView();
+    public StandardStepView step = new StandardStepView();
 
     public void init(List<MerchantProductBean.GoodsSerial> database) {
         this.database = database;
@@ -33,6 +34,9 @@ public class StandardUI {
 
         secondary.setTitle(goodsSerial.secondarySaleAttrName);
         secondary.setType(StandardAdapter.TYPE_STANDARD_LIST);
+
+        step.setTitle("数量");
+        step.setType(StandardAdapter.TYPE_STANDARD_STEPPING);
 
         price = goodsSerial.price;
         marketPrice = goodsSerial.marketPrice;
@@ -61,6 +65,7 @@ public class StandardUI {
             secondary = null;
         }
         firstInitView();
+        updateStock();
     }
 
     public void firstInitView() {
@@ -117,6 +122,10 @@ public class StandardUI {
                     if (collect.isEmpty()) it.setStockZero(true);
                     else it.setStockZero(collect.get(0).stockNum == 0);
                 });
+    }
+
+    public void updateStock(){
+        step.setStock(getCheckItemStock());
     }
 
     public void setCheck(Standard standard) {
@@ -186,6 +195,16 @@ public class StandardUI {
                 getCheckItem4List(main).getAttrValueId(),
                 getCheckItem4List(secondary).getAttrValueId()
         ).mpid;
+    }
+
+    public Integer getCheckItemStock() {
+        if (secondary == null) {
+            return getDataBaseMainCheckItem(getCheckItem4List(main).getAttrValueId()).stockNum;
+        }
+        return getDataBaseCheckItem(
+                getCheckItem4List(main).getAttrValueId(),
+                getCheckItem4List(secondary).getAttrValueId()
+        ).stockNum;
     }
 
     public String getStandardBuild() {
