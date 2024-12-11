@@ -255,7 +255,7 @@ public class ModuleProduct {
                                 .size(fragment.getResources().getDimensionPixelSize(R.dimen.dp_8))
                                 .build()
                 );
-                binding.recycler.setAdapter(new BaseQuickAdapter<>(R.layout.layout_standard_image_item, it) {
+                BaseQuickAdapter<MerchantProductBean.GoodsSerial, BaseViewHolder> adapter = new BaseQuickAdapter<>(R.layout.layout_standard_image_item, it) {
                     @Override
                     protected void convert(@NonNull BaseViewHolder baseViewHolder, MerchantProductBean.GoodsSerial s) {
                         ImageView view = baseViewHolder.getView(R.id.iv_image);
@@ -266,6 +266,11 @@ public class ModuleProduct {
                                 .transform(new RoundedCorners((int) (4 * view.getResources().getDisplayMetrics().density)))
                                 .into(view);
                     }
+                };
+                binding.recycler.setAdapter(adapter);
+                adapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
+                    StandardBottomSheet bottomSheet = new StandardBottomSheet(viewModel);
+                    bottomSheet.show(fragment.getChildFragmentManager(), "bottom_sheet");
                 });
             }
         });

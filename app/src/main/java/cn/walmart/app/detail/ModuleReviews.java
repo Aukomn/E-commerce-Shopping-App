@@ -36,6 +36,7 @@ public class ModuleReviews {
                 binding.flReviewsLayout.setVisibility(View.VISIBLE);
                 for (int i = 0; i < it.size(); i++) {
                     if (it.get(i).getKey() != null && it.get(i).getKey() == 4) {
+                        if (binding.flReviewsLayout.getChildCount() == 3) return;
                         FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                         params.setFlexShrink(0);
                         TextView tag = (TextView) fragment.getLayoutInflater().inflate(R.layout.layout_reviews_tag_item, binding.flReviewsLayout, false);
