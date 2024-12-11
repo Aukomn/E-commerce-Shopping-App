@@ -680,6 +680,13 @@ public class AddressEditFragment extends BaseFragment {
             mAddressInfo.provinceCode = mAutoAddressBean.getProvinceCode();
             mAddressInfo.cityCode = mAutoAddressBean.getCityCode();
             mAddressInfo.regionCode = mAutoAddressBean.getAdCode();
+        } else {
+            if (!TextUtils.isEmpty(mAddressInfo.detailAddress)) {
+                String[] split = mAddressInfo.detailAddress.split(" ");
+                if (split.length >= 3) {
+                    mAddressInfo.detailAddress = split[0] + split[1] + mAddressDetailET.getText().toString().replaceAll(" ", "");
+                }
+            }
         }
         mAddressInfo.addressLabel = StringUtil.isEmpty(labelLocation) ? "" : labelLocation;
         mAddressInfo.isDefault = cb_item_choice.isChecked() ? 1 : 0;

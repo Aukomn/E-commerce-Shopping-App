@@ -346,7 +346,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         switch (improveType) {
             case "11":
                 tagDialogTitle = "运费优惠说明";
-                tagDialogBold = "运费" + data.deliverAmount + "元，" + improve_desc.getText().toString();
+                tagDialogBold = null;
+//                tagDialogBold = "运费" + data.deliverAmount + "元，" + improve_desc.getText().toString();
                 tagDialogContent = "实际运费优惠，以订单结算页结果为准。";
                 break;
             case "8":

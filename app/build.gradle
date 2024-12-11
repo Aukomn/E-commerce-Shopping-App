@@ -21,18 +21,41 @@ android {
             abiFilters 'armeabi-v7a', 'arm64-v8a'//, "x86", "x86_64"
         }
 
+        manifestPlaceholders = [
+                // 华为 相关应用参数
+                HUAWEI_APP_ID  : "112002067",
+
+//                // 小米相关应用参数
+//                XIAOMI_APP_ID  : "",
+//                XIAOMI_APP_KEY : "",
+//
+//                // OPPO 相关应用参数
+//                OPPO_APP_KEY   : "",
+//                OPPO_APP_SECRET: "",
+//
+//                // VIVO 相关应用参数
+//                VIVO_APP_ID    : "",
+//                VIVO_APP_KEY   : "",
+//
+//                // 魅族相关应用参数
+//                MEIZU_APP_ID   : "",
+//                MEIZU_APP_KEY  : "",
+//
+//                // 荣耀相关应用参数
+//                HONOR_APP_ID   : "",
+        ]
+
         productFlavors {
             pro {
-                manifestPlaceholders.put("PUSH_APPID",'KPVMan6nBj6blcTmkEqwP9')
-                manifestPlaceholders.put("GETUI_APPID",'KPVMan6nBj6blcTmkEqwP9')
+                manifestPlaceholders.put("PUSH_APPID", 'KPVMan6nBj6blcTmkEqwP9')
+                manifestPlaceholders.put("GETUI_APPID", 'KPVMan6nBj6blcTmkEqwP9')
             }
 
             qa {
-                manifestPlaceholders.put("PUSH_APPID",'jnsDI0qJ8G7vBzDH3xMcn3')
-                manifestPlaceholders.put("GETUI_APPID",'jnsDI0qJ8G7vBzDH3xMcn3')
+                manifestPlaceholders.put("PUSH_APPID", 'jnsDI0qJ8G7vBzDH3xMcn3')
+                manifestPlaceholders.put("GETUI_APPID", 'jnsDI0qJ8G7vBzDH3xMcn3')
             }
         }
-
     }
 
     compileOptions {
@@ -86,6 +109,14 @@ android {
         }
     }
 
+}
+//修复 butterknife 与 jdk 17 版本冲突
+tasks.withType(JavaCompile).configureEach {
+    options.fork = true
+    options.forkOptions.jvmArgs += [
+            '--add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED',
+            '--add-exports=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED',
+            '--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED']
 }
 dependencies {
     implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
@@ -280,7 +311,14 @@ dependencies {
 
     implementation 'com.getui:gtsdk:3.3.8.0'
     implementation 'com.getui:gtc:3.2.17.0'
+    // 根据所需厂商选择集成
+    implementation 'com.getui.opt:hwp:3.1.2'   // 华为
+//    implementation 'com.getui.opt:xmp:3.3.1'   // 小米
+//    implementation 'com.assist-v3:oppo:3.4.0'  // oppo
+//    implementation 'com.assist-v3:vivo:3.1.2'  // vivo
+//    implementation 'com.getui.opt:mzp:3.2.3'   // 魅族
+//    implementation 'com.getui.opt:ups:3.0.3'   // ups，ups目前支持坚果，索尼，海信手机
+//    implementation 'com.getui.opt:honor:3.6.0' // 荣耀
 
     implementation 'com.zhihu.android:matisse:0.5.3-beta3'
-
 }

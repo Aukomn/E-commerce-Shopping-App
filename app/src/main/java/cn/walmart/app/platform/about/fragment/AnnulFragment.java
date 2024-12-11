@@ -39,6 +39,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.event.MainTabSelectEvent;
+import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.login.fragment.PrivacyAgreementText;
 import cn.walmart.app.platform.MainFragment;
@@ -125,7 +126,7 @@ public class AnnulFragment extends BaseFragment {
 //                            StringBuilder builder = new StringBuilder(head);
 //                            builder.append(entryTerms.get(0).getContent().replaceAll("<p>", "").replaceAll("</p>", ""));
 //                            builder.append("<br/>");
-                            webView.loadDataWithBaseURL(null,  getHtmlData(entryTerms.get(0).getContent()), "text/html", "UTF-8", null);
+                            webView.loadDataWithBaseURL(null, getHtmlData(entryTerms.get(0).getContent()), "text/html", "UTF-8", null);
 
 
 //                            termsLiveData.setValue(entryTerms);
@@ -144,22 +145,28 @@ public class AnnulFragment extends BaseFragment {
         super.onDestroy();
         if (dialog != null && dialog.isShowing()) {
             dialog.dismiss();
-        }EventBus.getDefault().unregister(this);
+        }
+        EventBus.getDefault().unregister(this);
     }
 
-@Subscribe
-    public void goHome(GoHomeEvent event){
-    // 切换至首页
-    EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_HOME));
-    final Fragment parentFragment = getParentFragment();
-    if (parentFragment != null && parentFragment instanceof CmsFormatFragment) {
-        ((CmsFormatFragment) parentFragment).popTo(MainFragment.class, false);
-    }
-    if (parentFragment != null && parentFragment instanceof GroupFragment) {
-        ((GroupFragment) parentFragment).popTo(MainFragment.class, false);
-    }
+    @Subscribe
+    public void goHome(GoHomeEvent event) {
+        EventBus.getDefault().post(new TabBarEvent()
+                .setPageType(TabBarEvent.PAGE_HOME)
+                .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                .setIndex(MainFragment.TAB_INDEX_HOME));
+        startWithPop(new MainFragment());
+        // 切换至首页
+//    EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_HOME));
+//    final Fragment parentFragment = getParentFragment();
+//    if (parentFragment != null && parentFragment instanceof CmsFormatFragment) {
+//        ((CmsFormatFragment) parentFragment).(MainFragment.class, false);
+//    }
+//    if (parentFragment != null && parentFragment instanceof GroupFragment) {
+//        ((GroupFragment) parentFragment).popTo(MainFragment.class, false);
+//    }
 
-}
+    }
 
     @Override
     public void onSupportVisible() {
@@ -168,6 +175,7 @@ public class AnnulFragment extends BaseFragment {
                 .titleBarMarginTop(R.id.ly_title_bar)
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.status_bar)
+
                 .hideBar(BarHide.FLAG_HIDE_STATUS_BAR)
                 .init();
     }

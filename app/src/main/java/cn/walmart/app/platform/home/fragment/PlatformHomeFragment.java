@@ -576,7 +576,7 @@ public class PlatformHomeFragment extends BaseFragment {
         int LL_SEARCH_MAX_TOP_MARGIN = dp2px(getActivity(), 49f);//布局默认展开时顶部距离
         int LL_SEARCH_MAX_WIDTH = getScreenWidth(getActivity()) - dp2px(getActivity(), 30f);//布局默认展开时的宽度
 //       val LL_SEARCH_MIN_WIDTH = getScreenWidth(this) - dp2px(this, 82f);//布局关闭时的宽度  安 居客的效果的代码
-        int LL_SEARCH_MIN_WIDTH = getScreenWidth(getActivity()) - dp2px(getActivity(), 40f);//布局关闭时的宽度  京东效果
+        int LL_SEARCH_MIN_WIDTH = getScreenWidth(getActivity()) - dp2px(getActivity(), 50f);//布局关闭时的宽度  京东效果
         int TV_TITLE_MAX_TOP_MARGIN = dp2px(getActivity(), 11.5f);
         search_sv_view.setOnAnimationScrollListener(new AnimationNestedScrollView.OnAnimationScrollChangeListener() {
             @Override
@@ -598,7 +598,6 @@ public class PlatformHomeFragment extends BaseFragment {
                     setTitlte(true);
                     mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_F3F5F6));
                 }else {
-//                    setTitlte(false);
                     setStatusBarColor();
                     iv_location_icon_style_A.setVisibility(View.VISIBLE);
                     ivSearchLocation.setVisibility(View.GONE);
@@ -614,6 +613,17 @@ public class PlatformHomeFragment extends BaseFragment {
                 searchLayoutParams.topMargin =(int) searchLayoutNewTopMargin;
                 searchLayoutParams.width = (int)searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
+                //判断页签组件导航是否滚动到顶部
+                final LinearLayoutManager linearLayoutManager = (LinearLayoutManager) mContainerRV.getLayoutManager();
+                final int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();
+                if (firstVisibleItemPosition == mContainerRV.getLayoutManager().getItemCount() - 1 && lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS) {
+                    if (layoutCategoryFilter != null) {
+                        showTab();
+                        layoutCategoryFilter.setVisibility(View.VISIBLE);
+                    }
+                } else {
+                    if (layoutCategoryFilter != null) layoutCategoryFilter.setVisibility(View.GONE);
+                }
 
             }
         });
@@ -717,7 +727,7 @@ public class PlatformHomeFragment extends BaseFragment {
     private void initRecyclerView() {
         linearLayoutManager = new LinearLayoutManager(getContext());
         mContainerRV.setLayoutManager(linearLayoutManager);
-        mContainerRV.addOnScrollListener(getOnScrollChangeListener());
+        //mContainerRV.addOnScrollListener(getOnScrollChangeListener());
         mContainerRV.setItemViewCacheSize(20);
         mContainerRV.setHasFixedSize(true);
         mContainerRV.setItemAnimator(null);
@@ -1087,8 +1097,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     //背景颜色
                     String bgImg = ReleasePageBeans.getBgImg();
                     if (bgImg == null || bgImg.isEmpty()){
-                        bgHomeTop.setBackgroundColor(Color.parseColor("#0787f3"));
+                        bgHomeTop.setImageResource(R.color.color_0787f3);
                     }else {
+                        mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
                         Glide.with(getContext()).load(bgImg).into(bgHomeTop);
                     }
                     /*String bgColor = ReleasePageBeans.getBgColor();
@@ -1398,17 +1409,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 }*/
 
 
-                //判断页签组件导航是否滚动到顶部
-                final LinearLayoutManager linearLayoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
-                final int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();
-                if (firstVisibleItemPosition == recyclerView.getLayoutManager().getItemCount() - 1 && lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS) {
-                    if (layoutCategoryFilter != null) {
-                        showTab();
-                        layoutCategoryFilter.setVisibility(View.VISIBLE);
-                    }
-                } else {
-                    if (layoutCategoryFilter != null) layoutCategoryFilter.setVisibility(View.GONE);
-                }
+
 
             }
         };

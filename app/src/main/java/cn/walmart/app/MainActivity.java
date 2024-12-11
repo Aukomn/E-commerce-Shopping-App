@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 
 import com.chinapay.mobilepayment.global.ResultInfo;
 import com.chinapay.mobilepayment.utils.Utils;
+import com.tencent.bugly.crashreport.BuglyLog;
 import com.tencent.bugly.crashreport.CrashReport;
 import com.zhihu.matisse.Matisse;
 
@@ -96,6 +97,7 @@ public class MainActivity extends BaseActivity {
                         EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_CANCEL));
                     }
                 }
+
             } catch (Exception e) {
 
             }
@@ -129,6 +131,9 @@ public class MainActivity extends BaseActivity {
             JiGuangJumpHelper jiGuangJumpHelper = new JiGuangJumpHelper(baseFragment);
             jiGuangJumpHelper.linkJump(data);
         }
+
+        String payload = getIntent().getStringExtra("payload");
+        Log.d("DemoActivity", "payload = " + payload);
     }
 
     private List<String> mCurrentSelectedPath = new ArrayList<>();//图片集合

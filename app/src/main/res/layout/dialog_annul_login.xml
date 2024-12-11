@@ -97,7 +97,7 @@
         android:layout_below="@id/ll"
         android:layout_marginLeft="50dp"
         android:layout_marginTop="4dp"
-        android:text="验证码有误"
+        android:text="验证码错误，请重新输入"
         android:textColor="#ED220B"
         android:textSize="12sp"
         android:visibility="invisible"

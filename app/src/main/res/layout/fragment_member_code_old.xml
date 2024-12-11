@@ -78,12 +78,10 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@id/mobile"
                     android:layout_alignLeft="@id/mobile"
-                    android:drawableLeft="@mipmap/me_vip"
                     android:paddingLeft="3dp"
                     android:paddingTop="1dp"
                     android:paddingRight="3dp"
                     android:paddingBottom="1dp"
-                    android:src="@mipmap/icon_vip1"
                     android:text="贵宾会员"
                     android:textColor="@color/white"
                     android:textSize="9sp" />

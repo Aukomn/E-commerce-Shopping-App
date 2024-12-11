@@ -151,22 +151,22 @@ public class GroupSearchAdapter extends BaseQuickAdapter<GroupSearchListBean, Ba
         ImageView iv_tuan_type = holder.getView(R.id.iv_tuan_type);
         //0：自提团  1：快递团 2：服务团
         if (item.getGroupType() == 0) {
-            iv_title_icon.setImageResource(R.mipmap.group_zi_ti_icon);
-            iv_tuan_type.setImageResource(R.mipmap.group_zi_ti_icon2);
+//            iv_title_icon.setImageResource(R.mipmap.group_zi_ti_icon);
+//            iv_tuan_type.setImageResource(R.mipmap.group_zi_ti_icon2);
             String time = String.format("提货时间：%s-%s", DateUtil.getTime(item.getStartDeliveryOrPickUpTimeLong(), 19),
                     DateUtil.getTime(item.getEndDeliveryOrPickUpTimeLong(), 19));
             holder.setText(R.id.tv_delivery_pick_time, time);
             holder.setVisible(R.id.tv_delivery_pick_time, true);
         } else if (item.getGroupType() == 1) {
-            iv_title_icon.setImageResource(R.mipmap.group_shang_icon);
-            iv_tuan_type.setImageResource(R.mipmap.group_kuai_di_icon);
+//            iv_title_icon.setImageResource(R.mipmap.group_shang_icon);
+//            iv_tuan_type.setImageResource(R.mipmap.group_kuai_di_icon);
             String time = String.format("发货时间：%s-%s", DateUtil.getTime(item.getStartDeliveryOrPickUpTimeLong(), 10),
                     DateUtil.getTime(item.getEndDeliveryOrPickUpTimeLong(), 10));
             holder.setText(R.id.tv_delivery_pick_time, time);
             holder.setVisible(R.id.tv_delivery_pick_time, true);
         } else {
-            iv_title_icon.setImageResource(R.mipmap.group_sheng_icon);
-            iv_tuan_type.setImageResource(R.mipmap.group_sheng_huo_icon);
+//            iv_title_icon.setImageResource(R.mipmap.group_shang_icon);
+//            iv_tuan_type.setImageResource(R.mipmap.group_sheng_huo_icon);
             holder.setGone(R.id.tv_delivery_pick_time, false);
         }
         holder.addOnClickListener(R.id.ll_share);

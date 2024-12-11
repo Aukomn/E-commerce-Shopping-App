@@ -268,15 +268,15 @@ public class NewWidgets {
             }
 
             public int getGoodsLabel() {
-                if (activityDetail != null) {
-                    return R.mipmap.ic_goods_label_snap_up;
-                }
-                if (preshellDetail != null) {
-                    return R.mipmap.ic_goods_label_pre_sales;
-                }
-                if (isHot) {
-                    return R.mipmap.goods_hot;
-                }
+//                if (activityDetail != null) {
+//                    return R.mipmap.ic_goods_label_snap_up;
+////                }
+////                if (preshellDetail != null) {
+//                    return R.mipmap.ic_goods_label_pre_sales;
+////                }
+////                if (isHot) {
+//                    return R.mipmap.goods_hot;
+//                }
                 return 0;
             }
 

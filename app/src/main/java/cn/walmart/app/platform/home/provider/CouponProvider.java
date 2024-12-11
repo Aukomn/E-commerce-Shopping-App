@@ -47,6 +47,7 @@ import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.StateButton;
+import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalSpaceItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -73,7 +74,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
     private String TAG = this.getClass().getSimpleName();
     private BaseViewHolderExt mHelper;
     private String mModuleId;
-    private int mStyle;
+    private int mBgStyle;
 
     public CouponProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
@@ -126,11 +127,16 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         }*/
 
 //        getCoupons(couponColor, immediatelyColor, templateVariableBean.getDisplayType(), module.getId(), helper);
+        if(module.getTemplateVariable() != null){
+            rowCouponNum = module.getTemplateVariable().getRowCouponNum();
+            // 1是颜色 2是图片
+            mBgStyle = module.getTemplateVariable().getBgStyle();
+        }
         //  设置控件背景颜色或图片
         try{
-            if(!StringUtil.isEmpty(templateVariableBean.getBgColor()) && templateVariableBean.getBgColor().startsWith("#")){
+            if(mBgStyle == 1 &&!StringUtil.isEmpty(templateVariableBean.getBgColor()) && templateVariableBean.getBgColor().startsWith("#")){
                 helper.getView(R.id.ly_item).setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
-            }else if(!TextUtils.isEmpty(templateVariableBean.getBgImg())){
+            }else if(mBgStyle == 2 &&!TextUtils.isEmpty(templateVariableBean.getBgImg())){
                 Glide.with(mContext)
                         .asBitmap()
                         .load(templateVariableBean.getBgImg())
@@ -158,12 +164,9 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 //                    WidgetsSkipHelper widgetsSkipHelper = new WidgetsSkipHelper(mFragment);
 //                    widgetsSkipHelper.skipFragment(templateVariableBean.getLink());
                 });
-        if(module.getTemplateVariable() != null){
-            rowCouponNum = module.getTemplateVariable().getRowCouponNum();
-            mStyle = module.getTemplateVariable().getStyle();
-        }
+//        rowCouponNum = 1;
         List<CouponInfo.CouponItem> listObj = new ArrayList<>();
-        for (int i = 0; i < 1; i++) {
+        for (int i = 0; i < 4; i++) {
             CouponInfo.CouponItem couponItem = new CouponInfo.CouponItem();
             couponItem.setTitle("法拉利500优惠券");
             couponItem.setId(24112500);
@@ -290,11 +293,11 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             recyclerView.setAdapter(oneAdapter);
         } else {
             recyclerView.setLayoutManager(new GridLayoutManager(mContext, 2));
-            recyclerView.addItemDecoration(new HorizontalSpaceItemDecoration(DisplayUtil.dip2px(mContext,7f)));
-//            recyclerView.addItemDecoration(new HorizontalDividerItemDecoration.Builder(mContext)
-//                    .size(50)
-//                    .colorResId(R.color.color_transparent)
-//                    .build());
+//            recyclerView.addItemDecoration(new HorizontalSpaceItemDecoration(DisplayUtil.dip2px(mContext,7f)));
+            recyclerView.addItemDecoration(new GridItemDecoration.Builder(mContext)
+                    .size(DisplayUtil.dip2px(mContext,7f))
+                    .color(R.color.color_transparent)
+                    .build());
             recyclerView.setAdapter(twoAdapter);
         }
     }

@@ -231,24 +231,24 @@ public class DepositCardListFragment extends BaseFragment {
 
             int drawable = R.mipmap.my_entity_cards_default;
             String titleName = "通用储值卡";
-            switch (item.getCardType()) {
-                case DepositCardItemBean.TykList.CARD_TYPE_SAVINGS:
-                    drawable = R.mipmap.my_entity_cards_0406;
-                    titleName = "通用储值卡";
-                    break;
-                case DepositCardItemBean.TykList.CARD_TYPE_COUPON:
-                    drawable = R.mipmap.my_entity_cards_0407;
-                    titleName = "通用提货券";
-                    break;
-                case DepositCardItemBean.TykList.CARD_TYPE_DISCOUNT:
-                    drawable = R.mipmap.my_entity_cards_0408;
-                    titleName = "会员节9折卡";
-                    break;
-                case DepositCardItemBean.TykList.CARD_TYPE_GREEN_SAVINGS:
-                    drawable = R.mipmap.my_entity_cards_0620;
-                    titleName = "通用兑换卡";
-                    break;
-            }
+//            switch (item.getCardType()) {
+//                case DepositCardItemBean.TykList.CARD_TYPE_SAVINGS:
+//                    drawable = R.mipmap.my_entity_cards_0406;
+//                    titleName = "通用储值卡";
+//                    break;
+//                case DepositCardItemBean.TykList.CARD_TYPE_COUPON:
+//                    drawable = R.mipmap.my_entity_cards_0407;
+//                    titleName = "通用提货券";
+//                    break;
+//                case DepositCardItemBean.TykList.CARD_TYPE_DISCOUNT:
+//                    drawable = R.mipmap.my_entity_cards_0408;
+//                    titleName = "会员节9折卡";
+//                    break;
+//                case DepositCardItemBean.TykList.CARD_TYPE_GREEN_SAVINGS:
+//                    drawable = R.mipmap.my_entity_cards_0620;
+//                    titleName = "通用兑换卡";
+//                    break;
+//            }
             cardBackView.setBackground(mContext.getResources().getDrawable(drawable));
             TextView cardTitle = helper.getView(R.id.card_title);
             cardTitle.setText(titleName);

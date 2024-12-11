@@ -208,23 +208,23 @@ public class VipInterestsFragment extends BaseFragment {
      * @param type
      */
     private void setVipState(int type) {
-        switch (type) {
-            case 11:
-                mVip.setImageResource(R.mipmap.icon_vip1);
-                break;
-            case 12:
-                mVip.setImageResource(R.mipmap.icon_vip2);
-                break;
-            case 13:
-                mVip.setImageResource(R.mipmap.icon_vip3);
-                break;
-            case 14:
-                mVip.setImageResource(R.mipmap.icon_vip4);
-                break;
-            case 15:
-                mVip.setImageResource(R.mipmap.icon_vip5);
-                break;
-        }
+//        switch (type) {
+//            case 11:
+//                mVip.setImageResource(R.mipmap.icon_vip1);
+//                break;
+//            case 12:
+//                mVip.setImageResource(R.mipmap.icon_vip2);
+//                break;
+//            case 13:
+//                mVip.setImageResource(R.mipmap.icon_vip3);
+//                break;
+//            case 14:
+//                mVip.setImageResource(R.mipmap.icon_vip4);
+//                break;
+//            case 15:
+//                mVip.setImageResource(R.mipmap.icon_vip5);
+//                break;
+//        }
     }
 
     @Override

@@ -17,7 +17,7 @@
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="100dp"
-        android:src="@mipmap/entity_cards_0406"
+
         android:layout_toRightOf="@id/card_select_image"
         android:scaleType="fitXY"
         android:layout_marginLeft="10dp"

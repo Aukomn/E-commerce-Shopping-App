@@ -9,7 +9,7 @@
     android:gravity="center_vertical"
     android:layout_marginStart="@dimen/dp_10"
     android:layout_marginEnd="@dimen/dp_10"
-    android:orientation="horizontal">
+    android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/lila1"
@@ -204,5 +204,17 @@
 
 
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_tishi"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/dp_17"
+        android:layout_marginStart="@dimen/dp_5"
+        android:layout_marginBottom="@dimen/dp_5"
+        android:textColor="@color/color_ed220b"
+        android:visibility="gone"
+        android:textSize="@dimen/sp_12"
+        tools:text="当前地区不可用"
+        tools:visibility="visible"/>
 
 </LinearLayout>

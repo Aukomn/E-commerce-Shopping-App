@@ -261,6 +261,7 @@ public class PaymentMethodPopup extends BasePopupWindow {
 
     public class RechargeChannelItemAdapter extends BaseQuickAdapter<PaymentChannelVO, BaseViewHolderExt> {
         private PaymentChannelVO choiceOuterChannel;
+        public int possion=0;
 
         public RechargeChannelItemAdapter(@Nullable List<PaymentChannelVO> data) {
             super(R.layout.popup_recharge_channel_item, data);
@@ -292,27 +293,52 @@ public class PaymentMethodPopup extends BasePopupWindow {
                 cb_item_choice.setClickable(true);
             }
             cb_item_choice.setChecked(item.isChoice());
+            if(possion==helper.getLayoutPosition()){
+                choiceOuterChannel = item;
+                cb_item_choice.setChecked(true);
+                item.setChoice(true);
+            }else {
+                cb_item_choice.setChecked(false);
+                item.setChoice(false);
+            }
+            helper.getView(R.id.cb_item_choice).setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    possion=helper.getLayoutPosition();
+
+                    List<PaymentChannelVO> data = getData();
+                    for (PaymentChannelVO channelItem : data) {
+                        if(possion==helper.getLayoutPosition()){
+
+                            channelItem.setChoice(true);
+                        }else {
+                            channelItem.setChoice(false);
+                        }
+                    }
+                    notifyDataSetChanged();
+                }
+            });
             helper.loadImage(R.id.iv_logo, getContext(), item.getImg())
                     .setText(R.id.tv_promotion_msg, item.getApp_des())
                     .setGone(R.id.tv_promotion_msg, !TextUtils.isEmpty(item.getApp_des()))
                     .setGone(R.id.tv_gift_card_tips, PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id()))
-                    .setText(R.id.tv_channel_name, item.getApp_display_name())
-                    .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
-                        if (isChecked) {
-                            final List<PaymentChannelVO> data = getData();
-                            for (PaymentChannelVO channelItem : data) {
-                                channelItem.setChoice(false);
-                            }
-                            item.setChoice(true);
-                            choiceOuterChannel = item;
-                            notifyDataSetChanged();
-                        } else {
-                            // 如果是当前选中的CheckBox，则不允许取消选中
-                            if (item.equals(choiceOuterChannel)) {
-                                cb_item_choice.setChecked(true); // 重新设置为选中状态
-                            }
-                        }
-                    });
+                    .setText(R.id.tv_channel_name, item.getApp_display_name());
+//                    .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
+//                        if (isChecked) {
+//                            final List<PaymentChannelVO> data = getData();
+//                            for (PaymentChannelVO channelItem : data) {
+//                                channelItem.setChoice(false);
+//                            }
+//                            item.setChoice(true);
+//                            choiceOuterChannel = item;
+//                            notifyDataSetChanged();
+//                        } else {
+//                            // 如果是当前选中的CheckBox，则不允许取消选中
+//                            if (item.equals(choiceOuterChannel)) {
+//                                cb_item_choice.setChecked(true); // 重新设置为选中状态
+//                            }
+//                        }
+//                    });
         }
 
         public PaymentChannelVO getChoiceOuterChannel() {
