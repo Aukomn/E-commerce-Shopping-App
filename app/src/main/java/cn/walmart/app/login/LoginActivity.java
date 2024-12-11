@@ -141,7 +141,7 @@ public class LoginActivity extends HyperBaseActivity {
         initSDKText();
 
         shareCode = CacheUtil.loadPrefsString(App.getInstance(), "shareCode", "");
-        binding.editPhoneInviteCode.setText(StringUtil.isEmpty(shareCode) ? "" : shareCode);
+//        binding.editPhoneInviteCode.setText(StringUtil.isEmpty(shareCode) ? "" : shareCode);
     }
 
     private Observable<List<EntryTerm>> fetchProtocol(int protocolId) {
@@ -375,7 +375,8 @@ public class LoginActivity extends HyperBaseActivity {
                     options.put("mobile", mobile);
                     options.put("shareCode", shareCode);
                     options.put("captchas", phoneCode);
-                    options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
+//                    options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
+                    options.put("bpId", "");
                     options.put("deviceInfo", getDeviceInfo());
                     return RetrofitClient.getInstance()
                             .getNewApiService()
