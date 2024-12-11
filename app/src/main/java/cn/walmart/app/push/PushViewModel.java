@@ -56,13 +56,14 @@ public class PushViewModel extends BaseViewModel {
             return;
         }
 
-        final String bindSpKey = "push_bind_" + userId;
 
         final String cid = PushManager.getInstance().getClientid(App.getInstance());
         if (cid == null) {
             Log.d("PushViewModel", "PUSH MSG ====>cid is null, exit bind");
             return;
         }
+
+        final String bindSpKey = "push_bind_" + userId + "_" + cid;
 
         boolean hasBind = CacheUtil
                 .loadPrefsBoolean(context.requireContext(), bindSpKey, false);
