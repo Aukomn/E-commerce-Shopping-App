@@ -3807,7 +3807,7 @@ public class WalmartCheckoutBean implements Parcelable {
         private String startTime;
         private String endTime;
         private String bindUserId;
-        private int faceValue;
+        private double faceValue;
         private int couponType;
         private int scope;
         private String couponTypeStr;
@@ -3922,10 +3922,10 @@ public class WalmartCheckoutBean implements Parcelable {
             return bindUserId;
         }
 
-        public void setFaceValue(int faceValue) {
+        public void setFaceValue(double faceValue) {
             this.faceValue = faceValue;
         }
-        public int getFaceValue() {
+        public double getFaceValue() {
             return faceValue;
         }
 
