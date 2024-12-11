@@ -241,8 +241,8 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data
-                    android:host="main"
-                    android:path="/push"
+                    android:host="com.hyper.push"
+                    android:path="/detail"
                     android:scheme="walmart" />
             </intent-filter>
         </activity>
