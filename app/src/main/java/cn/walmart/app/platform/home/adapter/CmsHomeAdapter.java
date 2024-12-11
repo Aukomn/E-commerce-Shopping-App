@@ -370,6 +370,19 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         }
     }
 
+//    @Override
+//    public void onBindViewHolder(BaseViewHolderExt holder, int position) {
+//        super.onBindViewHolder(holder, position);
+//        onLisionRecyBing.onRecyViewHolser(holder,position);
+//    }
+//    public OnLisionRecyBing onLisionRecyBing;
+//    public void setOnLisonViewHolder(OnLisionRecyBing onLisionRecy){
+//        onLisionRecyBing=onLisionRecy;
+//    }
+
+    public interface OnLisionRecyBing{
+        void onRecyViewHolser(BaseViewHolderExt holder,int position);
+    }
     public void setSortTypeDesc(String sortTypeDesc){
         if(cmsHomePageFragment != null){
             cmsHomePageFragment.setSortTypeDesc(sortTypeDesc);

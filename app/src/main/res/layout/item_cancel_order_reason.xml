@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="46dp"
     android:id="@+id/ll_itemOnclick"
+    android:paddingRight="@dimen/dp_8"
     android:gravity="center"
     android:orientation="horizontal">
 

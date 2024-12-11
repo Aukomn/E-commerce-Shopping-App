@@ -3,6 +3,7 @@ package cn.walmart.app.order.platform.dialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -41,6 +42,7 @@ public class CancelOrderReasonDialog extends Dialog {
         if (window != null) {
             int height = (int) (ScreenUtils.getScreenHeight() * 0.7);
             window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+
             window.setGravity(Gravity.BOTTOM);
         }
         binding.btnClose.setOnClickListener(view -> dismiss());
