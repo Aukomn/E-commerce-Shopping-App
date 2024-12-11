@@ -33,7 +33,6 @@ public class OrderMsgFragment extends BaseMsgFragment {
         switch (item.t.pageType) {
             // 去订单详情
             case 7:
-            case 8:
             case 9:
             case 10:
             case 11:

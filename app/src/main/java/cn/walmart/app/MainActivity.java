@@ -12,13 +12,11 @@ import androidx.annotation.Nullable;
 
 import com.chinapay.mobilepayment.global.ResultInfo;
 import com.chinapay.mobilepayment.utils.Utils;
-import com.tencent.bugly.crashreport.BuglyLog;
 import com.tencent.bugly.crashreport.CrashReport;
 import com.zhihu.matisse.Matisse;
 
 import org.greenrobot.eventbus.EventBus;
 
-//import cn.jpush.android.api.JPushInterface;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,6 +25,7 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.event.PushOfflineEvent;
 import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyEmptyFragment;
@@ -71,7 +70,6 @@ public class MainActivity extends BaseActivity {
         // 只有在测试环境才打开bugly
         CrashReport.initCrashReport(this, "2fcd91acd3", true);
     }
-
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
@@ -135,8 +133,7 @@ public class MainActivity extends BaseActivity {
             jiGuangJumpHelper.linkJump(data);
         }
 
-        String payload = getIntent().getStringExtra("payload");
-        Log.d("DemoActivity", "payload = " + payload);
+        EventBus.getDefault().postSticky(new PushOfflineEvent(getIntent().getStringExtra("payload")));
     }
 
     private List<String> mCurrentSelectedPath = new ArrayList<>();//图片集合
