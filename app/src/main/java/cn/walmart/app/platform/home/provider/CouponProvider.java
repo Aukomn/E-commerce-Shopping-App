@@ -70,7 +70,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
     CouponColorBean couponColor;
     //立即领取颜色,背景
     ImmediatelyColorBean immediatelyColor;
-    private int rowCouponNum; //  每行优惠券个数
+//    private int rowCouponNum; //  每行优惠券个数
     private String TAG = this.getClass().getSimpleName();
     private BaseViewHolderExt mHelper;
     private String mModuleId;
@@ -127,6 +127,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         }*/
 
 //        getCoupons(couponColor, immediatelyColor, templateVariableBean.getDisplayType(), module.getId(), helper);
+        int rowCouponNum = 1;  //  默认显示一列
         if(module.getTemplateVariable() != null){
             rowCouponNum = module.getTemplateVariable().getRowCouponNum();
             // 1是颜色 2是图片
@@ -181,11 +182,11 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             listObj.add(couponItem);
         }
 //        setCouponAdapter(listObj,helper);
-        getCouponInfoById(String.valueOf(module.getId()),helper);
+        getCouponInfoById(String.valueOf(module.getId()),helper,rowCouponNum);
     }
 
     @SuppressLint("CheckResult")
-    public void getCouponInfoById(String moduleId,BaseViewHolderExt helper) {
+    public void getCouponInfoById(String moduleId,BaseViewHolderExt helper,int rowCouponNum) {
         LogUtils.d(TAG,"CouponInfo getCouponInfoById start");
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -198,7 +199,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                         if(result.getData() != null){
                             List<CouponInfo.CouponItem> listObj = result.getData().getListObj();
                             if(listObj != null && !listObj.isEmpty()){
-                                setCouponAdapter(listObj,helper);
+                                setCouponAdapter(listObj,helper,rowCouponNum);
                             }else {
                                 LogUtils.d(TAG,"CouponInfo listObj is null");
                                 helper.setGone(R.id.ly_item,false);
@@ -219,7 +220,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                 });
     }
 
-    private void setCouponAdapter(List<CouponInfo.CouponItem> listObj,BaseViewHolderExt helper){
+    private void setCouponAdapter(List<CouponInfo.CouponItem> listObj,BaseViewHolderExt helper,int rowCouponNum){
         RecyclerView recyclerView = helper.getView(R.id.rv_recommendation_coupon);
         final BaseQuickAdapter<CouponInfo.CouponItem, BaseViewHolderExt> twoAdapter = new BaseQuickAdapter<>(
                 R.layout.fragment_new_user_more_coupon_item,listObj){
@@ -240,7 +241,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 //                        .setGone(R.id.tv_coupon_tag,!StringUtil.isEmpty(listObj.getCustomTitle()))
                         .setOnClickListener(R.id.tv_coupon_receive, v -> {
                             if(listObj.getCouponStatus() == 1){  //  去领取
-                                getCouponIfLogin1(String.valueOf(listObj.getId()));
+                                getCouponIfLogin1(String.valueOf(listObj.getId()),rowCouponNum);
                             }else if(listObj.getCouponStatus() == 2) {  //  去使用
                                 toCouponGoods(listObj.getId()+"",listObj.getType()+"",
                                         listObj.getTitle(),listObj.getDescZh());
@@ -271,7 +272,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                                 +"-"+DateUtil.timestampToDate(listObj.getEndTime()))
                         .setOnClickListener(R.id.tv_coupon_receive, v -> {
                             if(listObj.getCouponStatus() == 1){  //  去领取
-                                getCouponIfLogin1(String.valueOf(listObj.getId()));
+                                getCouponIfLogin1(String.valueOf(listObj.getId()),rowCouponNum);
                             }else if(listObj.getCouponStatus() == 2) {  //  去使用
                                 toCouponGoods(listObj.getId()+"",listObj.getType()+"",
                                         listObj.getTitle(),listObj.getDescZh());
@@ -313,12 +314,12 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         return spanStr;
     }
 
-    public void getCouponIfLogin1(String couponId){
+    public void getCouponIfLogin1(String couponId,int rowCouponNum){
         AccountHelper.getInstance().doLoginIfNeed(mFragment, new AccountHelper.OnLoginHandler() {
             @Override
             public void next(SupportFragment currentFragment) {
 //                CouponProvider.this.getCoupon(item);
-                CouponProvider.this.getCouponById(couponId);
+                CouponProvider.this.getCouponById(couponId,rowCouponNum);
             }
         });
     }
@@ -449,7 +450,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         });
     }
 
-    public void getCouponById(String couponId) {
+    public void getCouponById(String couponId,int rowCouponNum) {
         Map<String, Object> options = new HashMap<>();
         options.put("id", couponId);
         options.put("activityPlatform", 1);
@@ -462,7 +463,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                 .subscribe(result -> {
                     if (result.isSuccessful()) {
                         mFragment.showToast("领取成功");
-                        reFreshCouponList();
+                        reFreshCouponList(rowCouponNum);
                     } else {
                         mFragment.showToast(!StringUtil.isEmpty(result.getMsg())?result.getMsg():"领取失败");
                     }
@@ -471,8 +472,8 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
     }
 
     // 重新拉取优惠券
-    private void reFreshCouponList(){
-        getCouponInfoById(mModuleId,mHelper);
+    private void reFreshCouponList(int rowCouponNum){
+        getCouponInfoById(mModuleId,mHelper,rowCouponNum);
     }
 
     public void getCoupon(CmsCouponBean.ListObj item) {
