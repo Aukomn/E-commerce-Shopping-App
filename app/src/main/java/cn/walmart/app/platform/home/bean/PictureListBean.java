@@ -12,7 +12,7 @@ public class PictureListBean {
     private String src;
     private String imgSrc;
     private String endcolor;
-    private Link link;
+    private LinkBean link;
     private int colorStyle;
     private int height;
     public void setColor(String color) {
@@ -43,10 +43,10 @@ public class PictureListBean {
         return endcolor;
     }
 
-    public void setLink(Link link) {
+    public void setLink(LinkBean link) {
         this.link = link;
     }
-    public Link getLink() {
+    public LinkBean getLink() {
         return link;
     }
 

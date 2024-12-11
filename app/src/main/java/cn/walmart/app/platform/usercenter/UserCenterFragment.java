@@ -15,6 +15,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Log;
 import android.view.View;
@@ -71,6 +72,7 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.BuildConfig;
+import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.base.App;
@@ -236,6 +238,19 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 startMessageIfLogin();
                 break;
             case R.id.tv_login_or_register:
+            case R.id.iv_avatar:
+                /*recreateNum++;
+                if(recreateNum == 5){
+                    showToast("1s后重启App，切换环境");
+                    boolean online = CacheUtil.loadPrefsBoolean(getContext(), Constant.prefs.KEY_ENVIRONMENT_SWITCHING, false);
+                    CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_ENVIRONMENT_SWITCHING, !online);
+                    new Handler().postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            getActivity().recreate();
+                        }
+                    }, 1000);
+                }*/
                 if(AccountHelper.getInstance().isLogin()){
                     ((SupportFragment) getParentFragment()).start(new PersonalInfoFragment());
                 }else{
@@ -313,25 +328,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 ServiceDialog serviceDialog = new ServiceDialog(getActivity());
                 serviceDialog.setBackgroundColor(CornerRound.Top, 12, getResources().getColor(R.color.white));
                 serviceDialog.show();
-                break;
-            case R.id.iv_avatar:
-                /*recreateNum++;
-                if(recreateNum == 5){
-                    showToast("1s后重启App，切换环境");
-                    boolean online = CacheUtil.loadPrefsBoolean(getContext(), Constant.prefs.KEY_ENVIRONMENT_SWITCHING, false);
-                    CacheUtil.savePrefs(getContext(), Constant.prefs.KEY_ENVIRONMENT_SWITCHING, !online);
-                    new Handler().postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            getActivity().recreate();
-                        }
-                    }, 1000);
-                }*/
-                if (AccountHelper.getInstance().isLogin()) {
-                    ((SupportFragment) getParentFragment()).start(new PersonalInfoFragment());
-                } else {
-                    AccountHelper.getInstance().doLoginIfNeed(this, null);
-                }
                 break;
 
         }
@@ -411,10 +407,10 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             }
         });
 
-        //广告轮播图banner广告
-        getWidgetsInfo();
+
         getGoodsShoppingAction(true,false);
         initGoodsShoopingView(null);
+        //广告轮播图banner广告
         getUserCenterAdInfo();
     }
 
@@ -446,53 +442,24 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     hideLoading();
                 });
     }
-
-    /**
-     * 广告轮播图banner广告
-     */
-    @SuppressLint("CheckResult")
-    private void getWidgetsInfo() {
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .homeGetGroupBannerList("PERSIONAL_HOME_PAGE", "PERSIONAL_HOME_PAGE", "3")
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(widgetsList -> {
-                    bindWidgetsInfo(widgetsList);
-                }, throwable -> {
-                    Timber.e(throwable.getMessage());
-                });
-    }
     //个人中心广告轮播图
+    @SuppressLint("CheckResult")
     private void getUserCenterAdInfo() {
-        //默认深圳北站
-        double longitude = 114.030865;
-        double latitude = 22.610815;
-        String areaCode = "440309";
-        LatLng latLng = ShareInfo.getInstance().getLatLng();
-        if (latLng != null) {
-            longitude = latLng.longitude;
-            latitude = latLng.latitude;
-        }
-        if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
-            areaCode = SysGlobal.getAreaCode();
-        }
-        String positioner = ShareInfo.getInstance().getPositioner();
-        if (positioner == null || positioner.isEmpty()) {
-            positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
-        }
         String cityCode = ShareInfo.getInstance().getCityCode();
-
+        LatLng latLng = ShareInfo.getInstance().getLatLng();
+        String areaCode = ShareInfo.getInstance().getAreaCode();
+        String positioner = ShareInfo.getInstance().getPositioner();
+        if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
+            return;
+        }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPageUserCenterAd("zh_CN", "26", cityCode,areaCode,longitude,latitude,positioner)
+                .getPageUserCenterAd("zh_CN", "26", cityCode,areaCode,latLng.longitude,latLng.latitude,positioner)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe( result -> {
                     bindAdInfo(result.data);
-
                 }, throwable -> {
                     Timber.e(throwable.getMessage());
                 });
@@ -571,52 +538,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             public void onClick(View v) {
                 PictureListBean  pictureEntity  = (PictureListBean ) v.getTag();
                 if (pictureEntity != null) {
-                    if(null != pictureEntity.getLink()){
-                        Link link = pictureEntity.getLink();
-                        if(null != link){
-                            /**
-                             * 跳转类型type： 1.外链  2商品详情  3 关键字（key）搜索页   4 站内页（路由）目前根据名字 5： 分类 6 营销页 7 任务组 8 加车商品 9订单详情 10售后详情
-                             */
-                            if("1".equals(link.getType())){
-                                //跳连接
-                                WidgetJumpHelper widgetJumpHelper = new WidgetJumpHelper((BaseFragment) getParentFragment());
-                                widgetJumpHelper.linkJump(link.getData());
-                            }else if("4".equals(link.getType())){
-                                //跳购物车
-                                /*Toast.makeText(_mActivity,"配置是购物车",Toast.LENGTH_SHORT).show();*/
-                                if (!AccountHelper.getInstance().isLogin()) {
-                                    // 登录/注册
-                                    AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
-                                }else{
-                                    /*WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item));*/
-                                    ((SupportFragment) getParentFragment()).start(CartFragment.newInstance(true));
-
-                                }
-                            }else if("3".equals(link.getType())){
-                                /*Toast.makeText(_mActivity,"配置是图片",Toast.LENGTH_SHORT).show();*/
-                                ((SupportFragment) getParentFragment()).start(PlatformSearchFragment.newInstance(TAG));
-                            }else if("2".equals(link.getType())){
-                                //商品详情
-                                /*GoodsDetailFragment.startFragment(this, String.valueOf(pictureEntity));*/
-                            }else if("5".equals(link.getType())){
-                                //分类
-
-                            }else if("6".equals(link.getType())){
-                                //营销页
-
-                            }else if("7".equals(link.getType())){
-                                //任务组
-                            }else if("8".equals(link.getType())){
-                                //加车商品
-                            }else if("9".equals(link.getType())){
-                                //订单详情
-                            }else if("10".equals(link.getType())){
-                                //售后详情
-                            }
-                        }
-                    }
-
+                    LinkDataUtil.setLinkClick((BaseFragment) getParentFragment(),pictureEntity.getLink());
                 }
             }
         });
