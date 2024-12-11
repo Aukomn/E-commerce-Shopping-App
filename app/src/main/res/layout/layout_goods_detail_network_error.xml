@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#f3f5f6">
+
+    <ImageView
+        android:id="@+id/iv_error_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/ic_app_network_error"
+        app:layout_constraintBottom_toTopOf="@id/tv_error_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <TextView
+        android:id="@+id/tv_error_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="网络异常"
+        android:textColor="#111314"
+        app:layout_constraintBottom_toTopOf="@id/tv_error_tips"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/iv_error_icon" />
+
+    <TextView
+        android:id="@+id/tv_error_tips"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="别着急，试试刷新页面"
+        android:textColor="#888e91"
+        app:layout_constraintBottom_toTopOf="@id/btn_error_retry"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_error_title" />
+
+    <cn.walmart.app.widget.StateButton
+        android:id="@+id/btn_error_retry"
+        android:layout_width="268dp"
+        android:layout_height="44dp"
+        android:layout_marginTop="38dp"
+        android:stateListAnimator="@null"
+        android:text="点我刷新"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_error_tips"
+        app:normalBackgroundColor="@color/white"
+        app:normalStrokeColor="#0787F3"
+        app:normalStrokeWidth="1dp"
+        app:normalTextColor="#0787F3"
+        app:pressedBackgroundColor="#cccccc"
+        app:pressedStrokeColor="#0787F3"
+        app:pressedStrokeWidth="1dp"
+        app:pressedTextColor="#0787F3"
+        app:radius="@dimen/dp_36" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

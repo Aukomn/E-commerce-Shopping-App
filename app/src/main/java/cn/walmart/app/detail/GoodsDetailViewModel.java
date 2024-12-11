@@ -72,7 +72,8 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                         getCartItem(productId),
                         (item1, item2, item3, item4, item5, item6)
                                 -> new Tuple8<MerchantProductBean, BaseReq<ArrayList<ReviewsData>>, ArrayList<EvaluateTag>, List<RespCouponTag>, Integer, Integer, GoodsDelivery, StandardUI>
-                                (item1.getData(), item2, item3.getData(), item4.getData(), item5, item6, null, null))
+                                (item1.getData(), item2, item3.getData(), item4.getData(), item5, item6, null, null)
+                )
                 .flatMap(it -> getProductsPrice(String.valueOf(it.getFirst().productVO.id))
                         .flatMap(priceItem -> {
                             if (priceItem.isSuccess() && !ObjectUtils.isEmpty(priceItem.getData())) {
@@ -236,12 +237,6 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .getProductTagList(params)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
-                .onErrorResumeNext(it -> {
-                    BaseReq<List<RespCouponTag>> req = new BaseReq<>();
-                    req.setCode("0");
-                    req.setData(new ArrayList<>());
-                    return Observable.just(req);
-                })
                 .flatMap(it -> {
                     if (it.isSuccess()) {
                         return Observable.just(it);
@@ -264,25 +259,24 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     }
 
     private Observable<Integer> getCartCount() {
-        if (AccountHelper.getInstance().isLogin()) {
-            Map<String, Object> params = new ArrayMap<>();
-            params.put("activityPlatform", 1);
-            params.put("businessType", 1);
-            params.put("positioner", ShareInfo.getInstance().getPositioner());
-            return RetrofitClient.getInstance()
-                    .getNewApiService()
-                    .getCartCount2(params)
-                    .subscribeOn(Schedulers.io())
-                    .observeOn(AndroidSchedulers.mainThread())
-                    .flatMap(it -> {
-                        if (it.isSuccess()) {
-                            return Observable.just(it.getData());
-                        }
-                        return Observable.error(new RuntimeException(it.getMessage()));
-                    });
-        } else {
+        if (!AccountHelper.getInstance().isLogin()) {
             return Observable.just(0);
         }
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("activityPlatform", 1);
+        params.put("businessType", 1);
+        params.put("positioner", ShareInfo.getInstance().getPositioner());
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getCartCount2(params)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .flatMap(it -> {
+                    if (it.isSuccess()) {
+                        return Observable.just(it.getData());
+                    }
+                    return Observable.error(new RuntimeException(it.getMessage()));
+                });
     }
 
     public Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(String goodsId, int page) {
@@ -314,12 +308,6 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .getStatistics(params)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .onErrorResumeNext(it -> {
-                    BaseReq<ArrayList<EvaluateTag>> req = new BaseReq<>();
-                    req.setCode("0");
-                    req.setData(new ArrayList<>());
-                    return Observable.just(req);
-                })
                 .flatMap(it -> {
                     if (it.isSuccess()) {
                         return Observable.just(it);
@@ -412,6 +400,9 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     }
 
     private Observable<Integer> getCartItem(String id) {
+        if (!AccountHelper.getInstance().isLogin()) {
+            return Observable.just(0);
+        }
         return RetrofitClient.getInstance()
                 .getNewApiService()
                 .getCartDetail(1, 1, ShareInfo.getInstance().getPositioner(), id)

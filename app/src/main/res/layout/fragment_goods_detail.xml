@@ -139,4 +139,11 @@
         android:src="@drawable/ic_goods_detail_arrow_upward_24"
         android:visibility="gone" />
 
+    <include
+        android:id="@+id/layout_network_error"
+        layout="@layout/layout_goods_detail_network_error"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

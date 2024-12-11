@@ -111,6 +111,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         viewModel.init.observe(this, it -> {
             binding.nestedScrollView.setVisibility(it ? View.VISIBLE : View.INVISIBLE);
             binding.clBottomLayout.setVisibility(it ? View.VISIBLE : View.INVISIBLE);
+            binding.layoutNetworkError.getRoot().setVisibility(it ? View.GONE : View.VISIBLE);
         });
         viewModel.productVO.observe(this, it -> {
             if (binding == null) return;
@@ -170,6 +171,10 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
     private void initListener() {
         binding.ivBack.setOnClickListener(v -> pop());
+        binding.layoutNetworkError.btnErrorRetry.setOnClickListener(v -> {
+            binding.layoutNetworkError.getRoot().setVisibility(View.GONE);
+            viewModel.fetchProductInfo(getGoodsId());
+        });
         Objects.requireNonNull(binding.tabLayout.getTabAt(0))
                 .view.setOnClickListener(v -> {
                     if (binding == null) return;
