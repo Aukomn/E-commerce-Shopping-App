@@ -24,7 +24,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.Observable;
@@ -39,10 +38,11 @@ public class CategoryViewModel extends BaseViewModel {
     public final MutableLiveData<List<CategoryProductEntity>> categoryProduct = new MutableLiveData<>(new ArrayList<>());
     public final MutableLiveData<Boolean> refreshOrLoadMore = new MutableLiveData<>();
 
-    public int isHaveNext = 0;// //#0无数据  1有数据，可翻页
-    public int isNewProduct = 0;// //#0当前列表   1新的标签
+    // #0无数据  1有数据，可翻页
+    public int isHaveNext = 0;
+    // #0当前列表   1新的标签
+    public int isNewProduct = 0;
     public String sequenceId = "";
-//    public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
 
     public void getCateList(BaseFragment context) { //获取分类列表
         showLoading(context.requireContext());
@@ -125,7 +125,11 @@ public class CategoryViewModel extends BaseViewModel {
                             String str = result.getData().get(body.getNavCategoryIds());
                             CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
 
+<<<<<<< Updated upstream
                             if (isNewProduct == 1) {
+=======
+                            if (isNewProduct == 1 && !resp.dataList.isEmpty()) {
+>>>>>>> Stashed changes
                                 if (resp.dataList != null && resp.dataList.size() > 0) {
                                     getPriceAndCartQuantity(context, resp.dataList);
                                 } else {

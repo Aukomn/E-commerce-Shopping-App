@@ -2,8 +2,11 @@ package cn.walmart.app.category;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -12,9 +15,11 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.blankj.utilcode.util.CollectionUtils;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
+import com.scwang.smartrefresh.layout.constant.RefreshState;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 
 import org.greenrobot.eventbus.EventBus;
@@ -454,9 +459,25 @@ public class CategoryFragment extends BaseFragment {
             ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
         });
 
+//        View customLoadMore = LayoutInflater.from(getContext())
+//                .inflate(R.layout.item_category_load_more, binding.rvProduct, false);
+//        TextView loadMoreTv = customLoadMore.findViewById(R.id.load_more_tv);
+//        ImageView loadMoreIv = customLoadMore.findViewById(R.id.load_more_iv);
+//        binding.refreshLayout.setRefreshFooter(
+//                new RefreshFooterWrapper(customLoadMore),
+//                ViewGroup.LayoutParams.MATCH_PARENT, ConvertUtils.dp2px(74)
+//        );
+
         binding.refreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
+//                if (refreshLayout.getState().isDragging || refreshLayout.getState() == RefreshState.None) {
+//                    loadMoreTv.setText(R.string.pull_up_to_next_category);
+//                    loadMoreIv.setImageResource(R.drawable.icon_pull_up_load_more);
+//                } else if (refreshLayout.getState().isReleaseToOpening) {
+//                    loadMoreTv.setText(R.string.release_to_next_category);
+//                    loadMoreIv.setImageResource(R.drawable.icon_release_load_more);
+//                }
 
                 if (mViewModel.isHaveNext == 1) {
                     mViewModel.isNewProduct = 0;
@@ -955,9 +976,18 @@ public class CategoryFragment extends BaseFragment {
         });
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
-            if (data == null || data.isEmpty()) {
+            if (data == null) {
+                if (CollectionUtils.isEmpty(productAdapter.getData())) {
+                    binding.llDefault.setVisibility(View.VISIBLE);
+                }
+
+            } else if (data.isEmpty()) {
                 productAdapter.getData().clear();
+<<<<<<< Updated upstream
 //                binding.llDefault.setVisibility(View.VISIBLE);
+=======
+                binding.llDefault.setVisibility(View.GONE);
+>>>>>>> Stashed changes
                 productAdapter.notifyDataSetChanged();
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();
