@@ -34,6 +34,7 @@ import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.FieldType;
 import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.dialog.BottomDialog;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
@@ -302,20 +303,23 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
             GoodsDetailFragment.startFragment(this, String.valueOf(entity.mpId));
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
-            AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
-            AddCartReq params = AddCartReq.getParams();
-            params.detail = req;
+
+            AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+                AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
+                AddCartReq params = AddCartReq.getParams();
+                params.detail = req;
 //            detailsViewModel.addCart(ImproveOrderFragment.this, params);
 
-            // 加购物车动画
-            ViewGroup rootView = (ViewGroup) getRootView();
-            AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, btn_cart);
-            addToCartAnimator.startAnimation(
-                    Objects.requireNonNull(mAdapter.getViewByPosition(recyclerView, position, R.id.btn_add)),
-                    R.mipmap.ic_add,
-                    () -> detailsViewModel.addCart(ImproveOrderFragment.this, params),
-                    AddToCartAnimator.TYPE_IMPROVE
-            );
+                // 加购物车动画
+                ViewGroup rootView = (ViewGroup) getRootView();
+                AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, btn_cart);
+                addToCartAnimator.startAnimation(
+                        Objects.requireNonNull(mAdapter.getViewByPosition(recyclerView, position, R.id.btn_add)),
+                        R.mipmap.ic_add,
+                        () -> detailsViewModel.addCart(ImproveOrderFragment.this, params),
+                        AddToCartAnimator.TYPE_IMPROVE
+                );
+                    });
         });
         resetAndGetImproveData();
         searchViewModel.getFilter(this);
