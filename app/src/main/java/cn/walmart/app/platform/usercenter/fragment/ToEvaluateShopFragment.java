@@ -428,7 +428,10 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     et_pingjia.requestFocus();
                     imm.showSoftInput(et_pingjia,0);
                 }
+                if(!TextUtils.isEmpty(orderlist.get(position).getContentPJ())){
+                    et_pingjia.setText(orderlist.get(position).getContentPJ());
 
+                }
                 TextView tv_wordText=holder.getTextView(R.id.tv_wordText);
                 et_pingjia.addTextChangedListener(new TextWatcher() {
                     @Override
@@ -595,6 +598,9 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         orderlist.get(position).setTypePJ("1");
                         et_pingjia.setText("");
 //                        et_pingjia.setHint("我哪里做的不好，你一定要告诉我！");
+                        if(orderlist.get(position).getEvaluateTagNamesDTOList()!=null){
+                            orderlist.get(position).getEvaluateTagNamesDTOList().clear();
+                        }
                         getShopBiaoQian(position,"1",recy_PJBQView);
                         notifyItemChanged(position);
                     }
@@ -605,6 +611,9 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         orderlist.get(position).setTypePJ("0");
                         KeyboardUtils.showSoftInput(et_pingjia);
                         et_pingjia.setText("");
+                        if(orderlist.get(position).getEvaluateTagNamesDTOList()!=null){
+                            orderlist.get(position).getEvaluateTagNamesDTOList().clear();
+                        }
                         getShopBiaoQian(position ,"0",recy_PJBQView);
                         notifyItemChanged(position);
 
@@ -924,21 +933,34 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 evaluateTagNamesDTOS.add(evaluateTagNamesDTO);
                             }
                         }
-                        if(tagFlag.equals("0")){
-                            for(int i2=0;i2<evaluateTagNamesDTOS.size();i2++){
-                                if(i2<=2){
-                                    evaluateTagNamesDTOS.get(i2).setSelect(true);
+                        if(orderlist.get(position).getEvaluateTagNamesDTOList()==null||orderlist.get(position).getEvaluateTagNamesDTOList().size()==0){
+//                            List<ShopBiaoQianDataBean.evaluateTagNamesDTO> evaluateTagNamesDTOS1=orderlist.get(position).getEvaluateTagNamesDTOList();
+                            orderlist.get(position).setEvaluateTagNamesDTOList(evaluateTagNamesDTOS);
+                            if(tagFlag.equals("0")){
+                                for(int i2=0;i2<orderlist.get(position).getEvaluateTagNamesDTOList().size();i2++){
+                                    if(i2<=2){
+                                        orderlist.get(position).getEvaluateTagNamesDTOList().get(i2).setSelect(true);
+                                    }
+                                }
+                            }else if(tagFlag.equals("1")){
+                                for(int i2=0;i2<orderlist.get(position).getEvaluateTagNamesDTOList().size();i2++){
+                                    orderlist.get(position).getEvaluateTagNamesDTOList().get(i2).setSelect(false);
                                 }
                             }
                         }else {
-                            for(int i2=0;i2<evaluateTagNamesDTOS.size();i2++){
-                                evaluateTagNamesDTOS.get(i2).setSelect(false);
-
+                            if(tagFlag.equals("0")){
+                                for(int i2=0;i2<orderlist.get(position).getEvaluateTagNamesDTOList().size();i2++){
+                                    orderlist.get(position).getEvaluateTagNamesDTOList().get(i2).setSelect(orderlist.get(position).getEvaluateTagNamesDTOList().get(i2).isSelect());
+                                }
+                            }else if(tagFlag.equals("1")){
+                                for(int i2=0;i2<orderlist.get(position).getEvaluateTagNamesDTOList().size();i2++){
+                                    orderlist.get(position).getEvaluateTagNamesDTOList().get(i2).setSelect(false);
+                                }
                             }
                         }
-//                        orderlist.get(position).getEvaluateTagNamesDTOList().clear();
-                        orderlist.get(position).setEvaluateTagNamesDTOList(evaluateTagNamesDTOS);
-                        BaseRVAdapter BaseRVAdapterSP=new BaseRVAdapter(getActivity(),evaluateTagNamesDTOS) {
+
+
+                        BaseRVAdapter BaseRVAdapterSP=new BaseRVAdapter(getActivity(),orderlist.get(position).getEvaluateTagNamesDTOList()) {
                             @Override
                             public int getLayoutId(int viewType) {
                                 return R.layout.recy_shoppingjia_shop_item_layout;
@@ -947,9 +969,9 @@ public class ToEvaluateShopFragment extends BaseFragment {
                             @Override
                             public void onBind(BaseViewHolder holder2, int position2) {
                                 TextView tv_shuxing=holder2.getTextView(R.id.tv_shuxing);
-                                tv_shuxing.setText(evaluateTagNamesDTOS.get(position2).evaluateTagNames);
+                                tv_shuxing.setText(orderlist.get(position).getEvaluateTagNamesDTOList().get(position2).evaluateTagNames);
 
-                                if(evaluateTagNamesDTOS.get(position2).isSelect()){
+                                if(orderlist.get(position).getEvaluateTagNamesDTOList().get(position2).isSelect()){
                                     tv_shuxing.setBackground(getActivity().getDrawable(R.drawable.shop_xuanzhong_item_layout));
                                     tv_shuxing.setTextColor(Color.parseColor("#0787F3"));
                                 }else {
@@ -959,10 +981,10 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 tv_shuxing.setOnClickListener(new View.OnClickListener() {
                                     @Override
                                     public void onClick(View view) {
-                                        if(evaluateTagNamesDTOS.get(position2).isSelect()){
-                                            evaluateTagNamesDTOS.get(position2).setSelect(false);
+                                        if(orderlist.get(position).getEvaluateTagNamesDTOList().get(position2).isSelect()){
+                                            orderlist.get(position).getEvaluateTagNamesDTOList().get(position2).setSelect(false);
                                         }else {
-                                            evaluateTagNamesDTOS.get(position2).setSelect(true);
+                                            orderlist.get(position).getEvaluateTagNamesDTOList().get(position2).setSelect(true);
                                         }
                                         notifyDataSetChanged();
 

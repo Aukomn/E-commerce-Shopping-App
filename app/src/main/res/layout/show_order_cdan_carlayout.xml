@@ -41,36 +41,41 @@
         android:textColor="#888E91"
         android:textSize="13dp" />
 
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical">
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView_CDshop"
+        android:layout_weight="1">
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_12"
-            android:overScrollMode="never"
-            tools:itemCount="1"
-            tools:listitem="@layout/recy_order_cd_item_layout" />
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView_CDshop2"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_12"
-            android:overScrollMode="never"
-            tools:itemCount="1"
-            tools:listitem="@layout/recy_order_cd_item_layout" />
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView_CDshop3"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_12"
-            android:overScrollMode="never"
-            tools:itemCount="1"
-            tools:listitem="@layout/recy_order_cd_item_layout" />
-    </LinearLayout>
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView_CDshop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_12"
+                android:overScrollMode="never"
+                tools:itemCount="1"
+                tools:listitem="@layout/recy_order_cd_item_layout" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView_CDshop2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_12"
+                android:overScrollMode="never"
+                tools:itemCount="1"
+                tools:listitem="@layout/recy_order_cd_item_layout" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView_CDshop3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_12"
+                android:overScrollMode="never"
+                tools:itemCount="1"
+                tools:listitem="@layout/recy_order_cd_item_layout" />
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
 
     <LinearLayout
         android:layout_width="match_parent"
