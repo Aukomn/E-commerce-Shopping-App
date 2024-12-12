@@ -35,7 +35,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_36"
-                android:background="@drawable/shape_border_0787f3_co_24"
+                android:background="@drawable/shape_border_0787f3_co_24_2"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
