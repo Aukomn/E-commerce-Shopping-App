@@ -102,7 +102,7 @@ public class OrderdetailreturnBean {
 
         private String sysSource;
 
-        private Object freight;
+        private String freight;
 
         private Object auditReason;
 
@@ -139,7 +139,7 @@ public class OrderdetailreturnBean {
         private String returnStatusRemark;
         private Object isPickUp;
         private String arriveStoreStartTime;
-        private Object arriveStoreEndTime;
+        private String arriveStoreEndTime;
         private String returnReasonIdStr;
         private String goodsReturnTypeStr;
         private String typeStr;
@@ -149,6 +149,16 @@ public class OrderdetailreturnBean {
         private List<AllowModificationTypeListDTO> allowModificationTypeList;
 
         private String storeId;
+
+        private String actualReturnPackagingFee;
+
+        public String getActualReturnPackagingFee() {
+            return actualReturnPackagingFee;
+        }
+
+        public void setActualReturnPackagingFee(String actualReturnPackagingFee) {
+            this.actualReturnPackagingFee = actualReturnPackagingFee;
+        }
 
         public String getStoreId() {
             return storeId;
@@ -382,11 +392,11 @@ public class OrderdetailreturnBean {
             this.sysSource = sysSource;
         }
 
-        public Object getFreight() {
+        public String getFreight() {
             return freight;
         }
 
-        public void setFreight(Object freight) {
+        public void setFreight(String freight) {
             this.freight = freight;
         }
 
@@ -590,11 +600,11 @@ public class OrderdetailreturnBean {
             this.arriveStoreStartTime = arriveStoreStartTime;
         }
 
-        public Object getArriveStoreEndTime() {
+        public String getArriveStoreEndTime() {
             return arriveStoreEndTime;
         }
 
-        public void setArriveStoreEndTime(Object arriveStoreEndTime) {
+        public void setArriveStoreEndTime(String arriveStoreEndTime) {
             this.arriveStoreEndTime = arriveStoreEndTime;
         }
 

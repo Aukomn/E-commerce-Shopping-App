@@ -1648,6 +1648,16 @@ public class MyorderdetailOrderBean {
 
             private List<ItemsDTO> items;
 
+            private String returnFlag;
+
+            public String getReturnFlag() {
+                return returnFlag;
+            }
+
+            public void setReturnFlag(String returnFlag) {
+                this.returnFlag = returnFlag;
+            }
+
             public String getOrderCode() {
                 return orderCode;
             }
