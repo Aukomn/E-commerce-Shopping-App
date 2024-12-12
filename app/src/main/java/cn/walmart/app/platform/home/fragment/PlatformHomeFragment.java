@@ -1080,7 +1080,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     homeAdPopup.setBackgroundColor(Color.parseColor("#af000000"));
                     homeAdPopup.setImg(imageUrl, v -> {
                         if (v.getId() == R.id.iv_image) {
-                            LinkDataUtil.setLinkClick(PlatformHomeFragment.this, linkBean);
+                            LinkDataUtil.setLinkClick(((BaseFragment)getParentFragment()), linkBean);
                             if (homeAdPopup != null) {
                                 homeAdPopup.dismiss();
                             }
