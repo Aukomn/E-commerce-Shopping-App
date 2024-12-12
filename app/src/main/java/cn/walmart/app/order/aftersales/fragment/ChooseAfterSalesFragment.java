@@ -13,12 +13,15 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.util.ArrayMap;
 import android.util.Base64;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.CheckBox;
@@ -57,6 +60,7 @@ import com.luck.picture.lib.config.SelectMimeType;
 import com.luck.picture.lib.entity.LocalMedia;
 import com.shuyu.gsyvideoplayer.utils.NetworkUtils;
 import com.sobot.chat.api.apiUtils.GsonUtil;
+import com.sobot.chat.utils.ToastUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -111,6 +115,7 @@ import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
+import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.UrlUtils;
 import io.reactivex.Observable;
 import io.reactivex.Observer;
@@ -299,6 +304,50 @@ String returnFlag;
         cb_store = foot_chooseaftersales.findViewById(R.id.cb_store);
         cb_floor = foot_chooseaftersales.findViewById(R.id.cb_floor);
         et_reason = foot_chooseaftersales.findViewById(R.id.et_reason);
+        TextView tv_wordText=foot_chooseaftersales.findViewById(R.id.tv_wordText);
+        et_reason.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+            @Override
+            public void afterTextChanged(Editable s) {
+                String content=s.toString().trim();
+                if(content.length()>0){
+                    if(s.length()>200){
+                        String content2=et_reason.getText().toString();
+                        String sss=content2.substring(0,200);
+                        et_reason.setText(sss);
+                        tv_wordText.setText(""+sss.length()+"/200");
+                        ToastUtil.showToast(getActivity(),"评价字数超出范围");
+                        return;
+                    }else {
+                        tv_wordText.setText(""+content.length()+"/200");
+                    }
+
+                }
+            }
+        });
+        et_reason.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent motionEvent) {
+                v.getParent().requestDisallowInterceptTouchEvent(true);
+                switch (motionEvent.getAction() & MotionEvent.ACTION_MASK) {
+                    case MotionEvent.ACTION_MOVE:
+                        et_reason.setFocusable(false);
+                        break;
+                    case MotionEvent.ACTION_UP:
+                        et_reason.setFocusable(true);
+                        et_reason.setFocusableInTouchMode(true);
+                        v.getParent().requestDisallowInterceptTouchEvent(false);
+                        break;
+                }
+                return false;
+            }
+        });
+
         ctl_store_refund = foot_chooseaftersales.findViewById(R.id.ctl_store_refund);
         ctl_floor_return = foot_chooseaftersales.findViewById(R.id.ctl_floor_return);
         picry = foot_chooseaftersales.findViewById(R.id.picry);
@@ -545,15 +594,23 @@ String returnFlag;
                             tv_name_phone.setText(myorderdetailOrderBean.getData().getGoodReceiverName() + "  " + myorderdetailOrderBean.getData().getGoodReceiverMobile());
                             tv_address.setText(myorderdetailOrderBean.getData().getFullGoodReceiverAddress());
 
-
                             if(returnFlag.equals("1")){
-
                                 if (!TextUtils.isEmpty(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee())) {
                                     tv_return_fee.setVisibility(View.VISIBLE);
-                                    tv_return_fee.setText("(包装费" + myorderdetailOrderBean.getData().getOrderShareAmount().getAmountSharePackaging() + ",运费" +myorderdetailOrderBean.getData().getOrderShareAmount().getAmountSharePackaging() + ")");
+                                    tv_return_fee.setText("(包装费" + PriceUtils.formatPrice(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountSharePackaging()) + ",运费" +PriceUtils.formatPrice(Double.parseDouble(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee()))+ ")");
+                                   double peiceall=0;
+                                    for (int index = 0; index < selectresultlist.size(); index++) {
+                                        peiceall =peiceall+Double.parseDouble(selectresultlist.get(index).getTotalAmount());
+                                    }
+                                    double addresultprice=myorderdetailOrderBean.getData().getOrderShareAmount().getAmountSharePackaging()+Double.parseDouble(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee());
+                                    double priceAll=peiceall+addresultprice;
+                                    tvPrice.setText(PriceUtils.formatPrice(priceAll));
+
                                 } else {
                                     tv_return_fee.setVisibility(View.GONE);
                                 }
+                            }else {
+                                tv_return_fee.setVisibility(View.GONE);
                             }
                         }
                     } catch (Exception e) {

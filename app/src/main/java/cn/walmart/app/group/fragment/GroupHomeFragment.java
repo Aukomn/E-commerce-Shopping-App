@@ -1102,7 +1102,7 @@ public class GroupHomeFragment extends BaseFragment {
             options.put("groupListImageUrl", shareImageUrl);
         }
         options.put("scene", getShareCode());
-        options.put("ut", AccountHelper.getInstance().getToken());
+//        options.put("ut", AccountHelper.getInstance().getToken());
         RetrofitClient.getInstance().getNewApiService()
                 .getGroupListShareImg(options)
                 .subscribeOn(Schedulers.io())

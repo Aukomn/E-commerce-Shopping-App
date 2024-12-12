@@ -39,11 +39,12 @@
         android:layout_weight="1" />
       <TextView
           android:id="@+id/tv_return_fee"
-          android:layout_width="wrap_content"
-          android:layout_height="wrap_content"/>
+          android:layout_width="match_parent"
+          android:paddingLeft="@dimen/dp_12"
+          android:gravity="center_vertical"
+          android:layout_height="30dp"/>
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-
         android:layout_height="60dp"
         android:background="@color/white">
 

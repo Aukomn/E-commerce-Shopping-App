@@ -89,9 +89,6 @@ public class CouponListFragment extends BaseFragment {
     @BindView(R.id.rv_container)
     RecyclerView rvContainer;
 
-    @BindView(R.id.tv_confirm)
-    TextView mTvConfirm;
-
     @BindView(R.id.rl_user_coupon)
     RelativeLayout rl_user_coupon;
 
@@ -144,13 +141,13 @@ public class CouponListFragment extends BaseFragment {
         itemAdapter.setNewData(couponListVOS);
         if (mType == 0) {
             //0为可用券页面,只有可用券显示确认按钮
-            mTvConfirm.setVisibility(View.VISIBLE);
+            //mTvConfirm.setVisibility(View.VISIBLE);
             if(couponListVOS.size() > 0){
                 rl_user_coupon.setVisibility(View.VISIBLE);
             }
             checkIsBest();
         } else {
-            mTvConfirm.setVisibility(View.GONE);
+            //mTvConfirm.setVisibility(View.GONE);
             rl_user_coupon.setVisibility(View.GONE);
         }
 
@@ -178,26 +175,29 @@ public class CouponListFragment extends BaseFragment {
     /**
      * 确定按钮
      */
-    @OnClick(R.id.tv_confirm)
+    /*@OnClick(R.id.tv_confirm)
     public void onViewClicked() {
         List<WalmartCheckoutBean.CouponList> dataList = itemAdapter.getData();
-        StringBuilder builder = new StringBuilder();
         for (WalmartCheckoutBean.CouponList couponListBean : dataList) {
             if (couponListBean.getChecked() == 1) {
                 tempSelectCoupons.add(couponListBean);
                 couponId.add(couponListBean.getId());
-                builder.append(couponListBean.getCouponCode()).append(",");
             }
         }
-        String couponCodes = builder.toString();
-        if (!TextUtils.isEmpty(couponCodes) && couponCodes.length() > 0) {
-            couponCodes = couponCodes.substring(0, couponCodes.length() - 1);
-        }
-        //saveCoupon(couponCodes);
         final Fragment fragment = getParentFragment();
         if (fragment instanceof CouponListDialog) {
             ((CouponListDialog) fragment).updateCoupon(couponId);
         }
+    }*/
+
+    public List<String> getCheckedCoupon() {
+        List<WalmartCheckoutBean.CouponList> dataList = itemAdapter.getData();
+        for (WalmartCheckoutBean.CouponList couponListBean : dataList) {
+            if (couponListBean.getChecked() == 1) {
+                couponId.add(couponListBean.getId());
+            }
+        }
+        return couponId;
     }
 
     /**

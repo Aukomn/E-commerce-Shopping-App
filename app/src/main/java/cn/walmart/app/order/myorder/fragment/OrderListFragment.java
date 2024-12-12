@@ -311,7 +311,7 @@ public class OrderListFragment extends BaseFragment {
 
             }
             @Override
-            public void onSHOrder(OrderListEntity item, int position) {
+            public void onSHOrder(OrderListEntity item, int position) {//申请售后
                 getmyorderdetailOrderCode(item.orderCode);
 
             }

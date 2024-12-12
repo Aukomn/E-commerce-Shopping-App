@@ -124,6 +124,17 @@ public class CouponListDialog extends DialogFragment {
             }
         });
 
+        view.findViewById(R.id.tv_confirm).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(fragments != null && fragments.size() > 0){
+                    CouponListFragment fragment = (CouponListFragment) fragments.get(0);
+                    List<String> couponId = fragment.getCheckedCoupon();
+                    updateCoupon(couponId);
+                }
+            }
+        });
+
         handlerCouponsData();
         mTabLy.setTabData(getTabEntities());
         viewPager.setOffscreenPageLimit(2);
