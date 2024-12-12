@@ -62,6 +62,8 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.utils.SharedPreferencesUtils;
 import cn.walmart.app.utils.ToastUtil;
 
 import java.io.ByteArrayOutputStream;
@@ -116,9 +118,11 @@ public class PersonalInfoFragment extends BaseFragment {
 
     private void initInfo() {
         try {
-            final String headPicUrl = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.headPicUrl", "");
+            int type =  SharedPreferencesUtils.getInt(getContext(),"headImageType",0);
+            setHeadImage(type);
+//            final String headPicUrl = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.headPicUrl", "");
 //            Glide.with(_mActivity).load(headPicUrl).apply(GlideUtils.circleCrop(4)).into(avatar);//由于远端图片太丑了，暂时注释使用本地图片
-            Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).into(avatar);
+//            Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).into(avatar);
         } catch (NullPointerException e) {
             e.printStackTrace();
         }
@@ -156,6 +160,21 @@ public class PersonalInfoFragment extends BaseFragment {
 //                            Log.e("PERSON throwable", throwable.getMessage());
 //                        }
 //                );
+    }
+
+    private void setHeadImage(int type){
+        switch (type){
+            case 0:
+            case 2:
+                Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(avatar);
+                break;
+            case 3:
+                Glide.with(_mActivity).load(R.mipmap.boy_avatar).apply(GlideUtils.circleCrop(4)).into(avatar);
+                break;
+            case 4:
+                Glide.with(_mActivity).load(R.mipmap.girl_avatar).apply(GlideUtils.circleCrop(4)).into(avatar);
+                break;
+        }
     }
 
     @Override
@@ -440,6 +459,7 @@ public class PersonalInfoFragment extends BaseFragment {
 //
                         StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(convertUriToBase64(_mActivity, photoUri));
                         String str = stringBuilder.toString();
+                        LogUtils.d("doUploadPhoto","headImageBase64Str="+str);
 //                        Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
 
                         HashMap<String, Object> map = new HashMap<>();
@@ -456,7 +476,8 @@ public class PersonalInfoFragment extends BaseFragment {
                 .subscribe(uploadVO -> {
                     DialogUtil.dismissLoadingDialog();
                     Toast.makeText(_mActivity, "uploadVO" + uploadVO.getUrl(), Toast.LENGTH_SHORT).show();
-//                    final String uploadVOUrl = uploadVO.getUrl();
+                    LogUtils.d("doUploadPhoto","imager url="+uploadVO.getUrl());
+                    final String uploadVOUrl = uploadVO.getUrl();
 //
 //                    ImageUploadInfo imageUploadInfo = new ImageUploadInfo();
 //                    imageUploadInfo.setLocalUri(photoUri + "");
