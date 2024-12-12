@@ -436,7 +436,12 @@ public class CategoryFragment extends BaseFragment {
                     Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),
                     R.mipmap.ic_add,
                     () -> {
-                        AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
+                        AddCartReq.GoodsReq req = new AddCartReq.GoodsReq((item.hermesType != null && item.hermesType == 1400)
+                                ? 8
+                                : 0,
+                                1,
+                                item.mpId.toString()
+                        );
                         AddCartReq params = AddCartReq.getParams();
                         params.detail = req;
                         detailsViewModel.addCart(CategoryFragment.this, params);
