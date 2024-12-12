@@ -587,7 +587,6 @@ public class PlatformHomeFragment extends BaseFragment {
         search_sv_view.setOnAnimationScrollListener(new AnimationNestedScrollView.OnAnimationScrollChangeListener() {
             @Override
             public void onScrollChanged(Float dy) {
-                Log.e("onScrollChanged", "dy-----" + dy);
                 EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)

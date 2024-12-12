@@ -121,7 +121,7 @@ public class AfterOrderBean {
 
         private Object sendBackStatus;
 
-        private Object freight;
+        private String freight;
 
         private Object compensatoryAmount;
 
@@ -138,6 +138,25 @@ public class AfterOrderBean {
 
         private String arriveStoreEndTime;
         String address;
+        private String returnReason;
+
+        public String getReturnReason() {
+            return returnReason;
+        }
+
+        public void setReturnReason(String returnReason) {
+            this.returnReason = returnReason;
+        }
+
+        private String actualReturnPackagingFee;
+
+        public String getActualReturnPackagingFee() {
+            return actualReturnPackagingFee;
+        }
+
+        public void setActualReturnPackagingFee(String actualReturnPackagingFee) {
+            this.actualReturnPackagingFee = actualReturnPackagingFee;
+        }
 
         public String getAddress() {
             return address;
@@ -387,11 +406,11 @@ public class AfterOrderBean {
             this.sendBackStatus = sendBackStatus;
         }
 
-        public Object getFreight() {
+        public String getFreight() {
             return freight;
         }
 
-        public void setFreight(Object freight) {
+        public void setFreight(String freight) {
             this.freight = freight;
         }
 

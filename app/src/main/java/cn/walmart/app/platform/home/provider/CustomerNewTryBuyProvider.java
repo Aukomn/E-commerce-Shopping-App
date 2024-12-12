@@ -1,5 +1,6 @@
 package cn.walmart.app.platform.home.provider;
 
+import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Matrix;
@@ -13,6 +14,7 @@ import android.text.style.AbsoluteSizeSpan;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -20,7 +22,6 @@ import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
-import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
@@ -70,7 +71,6 @@ import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.CenteredImageSpan;
-import cn.walmart.app.widget.recyclerView.itemdecoration.GridItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -85,7 +85,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     boolean canLoadMore;
     //是否是最后一个挂件
     private boolean isLastWidgets;
-    BaseViewHolderExt helper;
+    //商品id
+    private long goodsId;
     //背景色
     String pageBgColor;
     private String TAG = "CustomerNewTryBuyProvider";
@@ -101,6 +102,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     public void load(){
         if(canLoadMore && isLastWidgets) {
             mPageNum++;
+            getGoods(null,null);
         }
     }
 
@@ -121,8 +123,6 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         //获取样式
         ReleasePageBean.ModuleListBean moduleListBean = item.getModuleListBean();
         TemplateVariableBean templateVariableBean = moduleListBean.getTemplateVariable();
-        //设置标题
-        setProviderTitle(helper,templateVariableBean);
         //设置商品列表
         int rowNum = templateVariableBean.getRowNum();//行数
         final RecyclerView recommendGoodsRV = helper.getView(R.id.rvList);
@@ -171,13 +171,15 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         recommendGoodsRV.setAdapter(customerNewTryBuyViewAdapter);
 
         mPageNum = 1;
-        getGoods(helper,moduleListBean.getId());
+        goodsId = moduleListBean.getId();
+        getGoods(helper,templateVariableBean);
     }
 
     /**
      * 设置标题
      */
     private void setProviderTitle(BaseViewHolderExt helper,TemplateVariableBean templateVariableBean){
+        if (helper == null || templateVariableBean == null) return;
         boolean isShowTitle = templateVariableBean.getShowTitle();//是否显示标题
         ConstraintLayout clTitle = helper.getView(R.id.clTitle);
         if (isShowTitle){
@@ -379,8 +381,12 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         Bitmap newbm = Bitmap.createBitmap(bm, 0, 0, width, height, matrix, true);
         return newbm;
     }
-    private void getGoods(BaseViewHolderExt helper,long moduleId) {
-        //默认深圳北站
+
+    /**
+     * 获取商品列表
+     */
+    @SuppressLint("CheckResult")
+    private void getGoods(BaseViewHolderExt helper,TemplateVariableBean templateVariableBean) {
         String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
@@ -388,30 +394,31 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
             return;
         }
-
         RetrofitClient.getInstance().getNewApiService()
-                .getProductNewCustomer(moduleId, positioner, mPageNum,100)
+                .getProductNewCustomer(goodsId, positioner, mPageNum,100)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     mFragment.hideLoading();
-                    if(result == null || result.getListObj() == null){
-                        if(customerNewTryBuyViewAdapter != null){
+                    if(result == null || result.getListObj() == null || result.getListObj().size() == 0){
+                        if(mPageNum == 1 && customerNewTryBuyViewAdapter != null){
                             customerNewTryBuyViewAdapter.setNewData(null);
+                            customerNewTryBuyViewAdapter.notifyDataSetChanged();
+                            if (helper != null){
+                                LinearLayout llProvider = helper.getView(R.id.ll_shop_list_bg);
+                                llProvider.setVisibility(View.GONE);
+                            }
                         }
-                        return;
+                    }else {
+                        if (mPageNum == 1){
+                            //设置标题
+                            setProviderTitle(helper,templateVariableBean);
+                        }
+                        //获取价格再一起显示
+                        getPriceStockList(result.getListObj());
                     }
-                    //更新数据到适配器上
-                    Map<String, Integer> cartCountMap = new HashMap<>();
-                    // 获取值的集合的迭代器
-                    for (Map.Entry<String, Integer> entry : cartCountMap.entrySet()) {
-                        LogUtils.d(TAG,"getGoodsCount "+entry.getKey()+":"+entry.getValue());
-                    }
-                    //获取价格再一起显示
-                    getPriceStockList(result.getListObj());
-                    customerNewTryBuyViewAdapter.notifyDataSetChanged();
                 }, throwable -> {
                     Log.v("daasssaa", "==" + throwable.getMessage());
                     DialogUtil.dismissYJGLoadingDialog();
@@ -419,7 +426,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 });
     }
 
-    private void getGoodsCount(List<GoodModuleDataBean.ListObj> listObj){
+    private void getGoodsCount(){
+        List<GoodModuleDataBean.ListObj> listObj = customerNewTryBuyViewAdapter.getData();
         StringBuilder ids = new StringBuilder();
         for (int i = 0, len = listObj.size(); i < len; i++) {
             GoodModuleDataBean.ListObj entity = listObj.get(i);
@@ -450,7 +458,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                                 }
                             }
                         }
-                        customerNewTryBuyViewAdapter.setNewData(mCatList);
+                        //customerNewTryBuyViewAdapter.setNewData(mCatList);
                         customerNewTryBuyViewAdapter.notifyDataSetChanged();
                     }
                 }, throwable -> {
@@ -458,7 +466,11 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 });
     }
 
-    //获取价格再一起显示
+    /**
+     * 获取对应商品的实时价格
+     * @param listObj
+     */
+    @SuppressLint("CheckResult")
     public void getPriceStockList(List<GoodModuleDataBean.ListObj> listObj) {
         List<GoodModuleDataBean.ListObj> targetList = new ArrayList<>();
         ArrayList<String> goodsIdList = new ArrayList<>();
@@ -480,9 +492,14 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                             i++;
                         }
                     }
-                    mCatList.clear();
+
+                    if (mPageNum == 1){
+                        mCatList.clear();
+                        customerNewTryBuyViewAdapter.setNewData(targetList);
+                    }else {
+                        customerNewTryBuyViewAdapter.addData(targetList);
+                    }
                     mCatList.addAll(targetList);
-                    customerNewTryBuyViewAdapter.setNewData(targetList);
                     customerNewTryBuyViewAdapter.notifyDataSetChanged();
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
@@ -727,8 +744,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onCartNumberEvent(CartNumberEvent event) {
         LogUtils.d(TAG,"首页商品列表: onCartNumberEvent2");
-        if(mCatList != null  && !mCatList.isEmpty()){
-            getGoodsCount(mCatList);
+        if(customerNewTryBuyViewAdapter!= null && customerNewTryBuyViewAdapter.getData()!= null && !customerNewTryBuyViewAdapter.getData().isEmpty()){
+            getGoodsCount();
         }
     }
     private void setDeliveryLabel(TextView textView, int deliveryTags) {

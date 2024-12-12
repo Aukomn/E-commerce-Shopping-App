@@ -58,6 +58,7 @@ public class ApplySaleListsFragment extends BaseFragment {
     RelativeLayout ctl_enter;
 
     String orderCode = "";
+    String returnFlag="0";
     ApplySaleListAdapter applySaleListAdapter;
     ApplySaleListFinshAdapter applySaleListFinshAdapter;
     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList;
@@ -65,7 +66,7 @@ public class ApplySaleListsFragment extends BaseFragment {
     RecyclerView salefinshrecyclerview;
     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList;
     String storeId = "";
-
+    String selecttotal="0";
     @Override
     protected int getLayoutId() {
         getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
@@ -138,6 +139,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                             selectList.add(itemsDTOList.get(index).getChecked());
                         }
                     }
+                    selecttotal=totalresult;
                     go_pay.setText("确定(" +totalresult.toString() + ")");
                     if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
                         go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
@@ -161,6 +163,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                             totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
                         }
                     }
+                    selecttotal=totalresult;
                     go_pay.setText("确定(" + totalresult + ")");
                     if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
                         go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
@@ -180,6 +183,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                             totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
                         }
                     }
+                    selecttotal=totalresult;
                     go_pay.setText("确定(" + totalresult + ")");
                     if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
                         go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
@@ -215,6 +219,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                         selectList.add(itemsDTOList.get(index).getChecked());
                     }
                 }
+                selecttotal=totalresult;
                 go_pay.setText("确定(" + totalresult + ")");
                 if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
                     go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
@@ -250,7 +255,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                         selectList.add(itemsDTOList.get(index).getChecked());
                     }
                 }
-
+                selecttotal=totalresult;
                 go_pay.setText("确定(" + totalresult + ")");
                 if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
                     go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
@@ -263,10 +268,13 @@ public class ApplySaleListsFragment extends BaseFragment {
         go_pay.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                String total="0";
+
                 List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> selectlist = new ArrayList<>();
                 for (int index = 0; index < itemsDTOList.size(); index++) {
-                    if (itemsDTOList.get(index).checked.equals("1")) {
 
+                    if (itemsDTOList.get(index).checked.equals("1")) {
+                        total=BigDecimalUtils.add1(total,itemsDTOList.get(index).getSupportedReturnTypes().get(0).getAvailableReturnProductAmount()).toString();
                         for (int kkk = 0; kkk < itemsDTOList.get(index).getSupportedReturnTypes().size(); kkk++) {
                             if (!itemsDTOList.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
                                 itemsDTOList.get(index).getSupportedReturnTypes().remove(kkk);
@@ -280,7 +288,15 @@ public class ApplySaleListsFragment extends BaseFragment {
                     return;
                 }
 
-                startWithPop(ChooseAfterSalesFragment.newInstance(orderCode, new Gson().toJson(selectlist), storeId));
+                Log.v("--->returnFlag","returnFlag="+returnFlag);
+                if(returnFlag.equals("1")){
+                    if(BigDecimalUtils.compareBig2(selecttotal,total)==0){
+
+                    }else {
+                        returnFlag="0";
+                    }
+                }
+                startWithPop(ChooseAfterSalesFragment.newInstance(orderCode, new Gson().toJson(selectlist), storeId,returnFlag));
 
             }
         });
@@ -303,7 +319,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                         MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
                         if (myorderdetailOrderBean.getCode().equals("0")) {
                             storeId = myorderdetailOrderBean.getData().getStoreId();
-
+                            returnFlag=myorderdetailOrderBean.getData().getOrders().get(0).getReturnFlag();
                             if (myorderdetailOrderBean.getData().getOperations().getCanAfterSale().isDisplay()) {
                                 ctl_enter.setVisibility(View.VISIBLE);
                             } else {
@@ -340,6 +356,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                             } else {
                                 foot_applysalelists.setVisibility(View.GONE);
                             }
+                            returnFlag=myorderdetailOrderBean.getData().getOrders().get(0).getReturnFlag();
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
