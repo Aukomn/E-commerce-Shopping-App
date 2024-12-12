@@ -18,6 +18,8 @@ import android.widget.OverScroller;
 
 import androidx.annotation.NonNull;
 
+import cn.walmart.app.detail.utils.Util;
+
 public class PhotoViewAttacher implements View.OnTouchListener,
         View.OnLayoutChangeListener {
 

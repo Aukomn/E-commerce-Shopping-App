@@ -8,6 +8,8 @@ import android.view.ViewConfiguration;
 
 import androidx.annotation.NonNull;
 
+import cn.walmart.app.detail.utils.Util;
+
 class CustomGestureDetector {
 
     private static final int INVALID_POINTER_ID = -1;

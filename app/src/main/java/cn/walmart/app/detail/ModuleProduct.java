@@ -41,6 +41,8 @@ import cn.walmart.app.detail.widget.VideoNumIndicator;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
 import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.utils.ThreadUtil;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
 public class ModuleProduct {
@@ -268,9 +270,21 @@ public class ModuleProduct {
                 }
             };
             binding.recycler.setAdapter(adapter);
-            adapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
-                StandardBottomSheet bottomSheet = new StandardBottomSheet(viewModel);
-                bottomSheet.show(fragment.getChildFragmentManager(), "bottom_sheet");
+            adapter.setOnItemClickListener((baseQuickAdapter, view, position) -> {
+                if (viewModel.standardUI.getValue() == null) return;
+                Standard item = ((Standard) baseQuickAdapter.getData().get(position));
+                String errorToast = viewModel.standardUI.getValue().showErrorToast(item);
+                if (errorToast != null) {
+                    ToastUtil.alertCenter(view.getContext(), errorToast);
+                }
+                if (item.isCheck()) return;
+                if (item.isStockZero()) return;
+                if (!item.isEnable()) return;
+                viewModel.standardUI.getValue().setCheck(item);
+                adapter.notifyDataSetChanged();
+                ThreadUtil.getMainHandler().post(() -> viewModel.refresh.setValue(viewModel.standardUI.getValue().getCheckItemMpId()));
+                viewModel.standardUI.setValue(viewModel.standardUI.getValue());
+                viewModel.standardTitle.setValue(viewModel.standardUI.getValue().getStandardBuild());
             });
         });
 
