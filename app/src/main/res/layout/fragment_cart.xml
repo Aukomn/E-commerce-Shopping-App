@@ -184,7 +184,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-android:layout_marginHorizontal="@dimen/dp_4"                        android:layout_toRightOf="@id/tv_cart_coupon_title"
+                        android:layout_marginHorizontal="@dimen/dp_4"
+                        android:layout_toRightOf="@id/tv_cart_coupon_title"
                         android:src="@mipmap/icon_cart_tip" />
 
                     <TextView
