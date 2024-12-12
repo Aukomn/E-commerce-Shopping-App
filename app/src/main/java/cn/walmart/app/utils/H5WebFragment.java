@@ -91,6 +91,7 @@ public class H5WebFragment extends BaseFragment {
 
     private LocationManager.LocationHandler mLocationHandler;
     private static final int REQUEST_CODE_OPEN_GPS = 2;
+    private int mLocationError;
 
     PermissionExplainPopup permissionExplainPopup;
     public static H5WebFragment getInstance(String url) {
@@ -427,7 +428,8 @@ public class H5WebFragment extends BaseFragment {
 
             @Override
             public void onLocationManagerStart() {
-                if (LocationManager.getInstance().shouldCallAddressChange()) {
+                if (!LocationManager.getInstance().shouldCallAddressChange()) {
+                    mLocationError = LocationManager.ERROR_NOT;
                 }
             }
 
@@ -435,16 +437,20 @@ public class H5WebFragment extends BaseFragment {
             public void onLocationManagerFinish() {
                 DialogUtil.dismissLoadingDialog();
                 if (LocationManager.getInstance().getError() == LocationManager.ERROR_NOT) {
-                    ShareInfo info = ShareInfo.getInstance();
 
-                    JSONObject result = new JSONObject();
-                    try {
-                        result.put("lat", info.getLatLng().latitude);
-                        result.put("lng", info.getLatLng().longitude);
-                    } catch (JSONException e) {
-                        throw new RuntimeException(e);
+                    LocationManager.getInstance().removeHandler(this);
+                    LocationManager manager = LocationManager.getInstance();
+                    mLocationError = manager.getError();
+                    if (mLocationError == LocationManager.ERROR_NOT) {
+                        JSONObject result = new JSONObject();
+                        try {
+                            result.put("lat", manager.getLatLng().latitude);
+                            result.put("lng", manager.getLatLng().longitude);
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+                        evaluateJavascript(callback + "(" + result + ")");
                     }
-                    evaluateJavascript(callback + "(" + result + ")");
 
                 } else {
                     showToast("定位失败");

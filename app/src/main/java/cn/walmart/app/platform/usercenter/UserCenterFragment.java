@@ -647,29 +647,16 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         if (isShowLoading) {
             showLoading();
         }
-        //默认深圳北站
-        double longitude = 114.0295;
-        double latitude = 22.609875;
-        String areaCode = "440309";
+        String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
-        if (latLng != null) {
-            longitude = latLng.longitude;
-            latitude = latLng.latitude;
-        }
-        if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
-            areaCode = SysGlobal.getAreaCode();
-        }
+        String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
-        if (positioner == null || positioner.isEmpty()) {
-            positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
+        if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
+
+            return;
         }
-     /*   longitude = 114.030865;
-        latitude = 22.610815;
-        areaCode = "440309";
-        positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
-*/
         RetrofitClient.getInstance().getNewApiService()
-                .reviewSearch(mPageNum, 20, longitude, latitude, areaCode, 0, 1, 10, positioner)
+                .reviewSearch(mPageNum, 20, latLng.longitude, latLng.latitude, areaCode, 0, 1, 10, positioner)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
