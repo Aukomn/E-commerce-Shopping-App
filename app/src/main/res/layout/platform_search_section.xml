@@ -3,7 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/dp_40"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="1dp"
+    android:layout_marginBottom="1dp"
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
@@ -19,9 +21,9 @@
 
     <ImageView
         android:id="@+id/tv_clear_search_record"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:padding="@dimen/dp_11"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:padding="6dp"
         android:src="@drawable/icon_search_keyword_delete"
         android:visibility="visible"
         tools:visibility="visible" />

@@ -1,6 +1,5 @@
 package cn.walmart.app.order.myorder.fragment;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
@@ -33,7 +32,6 @@ import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
@@ -148,13 +146,11 @@ public class OrderFragment extends BaseFragment {
 
         binding.radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == R.id.rbtn_store_order) {
-                if (AccountHelper.getInstance().isLogin()) {
+                AccountHelper.getInstance().doLoginIfNeed(OrderFragment.this, (currentFragment) -> {
                     startToShopOrder(
                             AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
                             AccountHelper.getInstance().getToken());
-                } else {
-                    startActivity(new Intent(getContext(), LoginActivity.class));
-                }
+                });
             }
         });
     }

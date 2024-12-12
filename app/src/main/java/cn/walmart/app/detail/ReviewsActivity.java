@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -117,6 +118,7 @@ public class ReviewsActivity extends HyperBaseActivity {
 
     private void setStyle(EvaluateTag tag) {
         for (int i = 0; i < binding.flex.getChildCount(); i++) {
+            if (binding.flex.getChildAt(i) instanceof ImageView) continue;
             TextView childAt = (TextView) binding.flex.getChildAt(i);
             if (i == tag.getPosition()) {
                 childAt.setTextColor(0xff0787F3);

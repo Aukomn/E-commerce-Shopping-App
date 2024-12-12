@@ -366,7 +366,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 }
                 // 编辑 - 底部删除
                 new PromptNewPopup(getContext())
-                        .setContent("确定删除该商品？")
+                        .setContent("删除已勾选的商品")
                         .setLeftText("取消")
                         .setRightText("删除")
                         .withRightClick(new View.OnClickListener() {

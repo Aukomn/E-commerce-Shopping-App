@@ -320,6 +320,10 @@ public class H5WebFragment extends BaseFragment {
                                         super.onPermissionsChecked(report);
                                         if (report.areAllPermissionsGranted()) {
                                             downloadImage(poster);
+                                        } else {
+                                            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                                            intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+                                            startActivity(intent);
                                         }
                                     }
                                 })

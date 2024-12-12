@@ -292,6 +292,12 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .getCommonList(params)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
+                .onErrorResumeNext(it -> {
+                    BaseReq<ArrayList<ReviewsData>> req = new BaseReq<>();
+                    req.setCode("0");
+                    req.setData(new ArrayList<>());
+                    return Observable.just(req);
+                })
                 .flatMap(it -> {
                     if (it.isSuccess()) {
                         return Observable.just(it);
@@ -308,6 +314,12 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .getStatistics(params)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
+                .onErrorResumeNext(it -> {
+                    BaseReq<ArrayList<EvaluateTag>> req = new BaseReq<>();
+                    req.setCode("0");
+                    req.setData(new ArrayList<>());
+                    return Observable.just(req);
+                })
                 .flatMap(it -> {
                     if (it.isSuccess()) {
                         return Observable.just(it);
@@ -358,7 +370,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public void addCart(String goodsId, int num) {
         showLoading();
         AddCartReq params = AddCartReq.getParams();
-        params.detail = new AddCartReq.GoodsReq(0, num, goodsId);
+        params.detail = new AddCartReq.GoodsReq((productVO.getValue() != null && productVO.getValue().hermesType != null) && productVO.getValue().hermesType == 1400 ? 8 : 0, num, goodsId);
         Disposable subscribe = RetrofitClient.getInstance()
                 .getNewApiService()
                 .addCart2(params)
