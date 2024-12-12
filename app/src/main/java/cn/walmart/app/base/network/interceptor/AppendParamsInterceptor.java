@@ -71,7 +71,8 @@ public class AppendParamsInterceptor implements Interceptor {
             }
         }
 
-        request = request.newBuilder().addHeader("CLIENTTYPE", "android").addHeader("longitude", String.valueOf(ShareInfo.getInstance().getLatLng().longitude)).addHeader("latitude", String.valueOf(ShareInfo.getInstance().getLatLng().latitude)).addHeader("device_id", CrashReport.getDeviceID(App.getInstance())).build();
+//        request = request.newBuilder().addHeader("CLIENTTYPE", "android").addHeader("longitude", String.valueOf(ShareInfo.getInstance().getLatLng().longitude)).addHeader("latitude", String.valueOf(ShareInfo.getInstance().getLatLng().latitude)).addHeader("device_id", CrashReport.getDeviceID(App.getInstance())).build();
+        request = request.newBuilder().addHeader("CLIENTTYPE", "android").build();
 
         return chain.proceed(request);
     }
