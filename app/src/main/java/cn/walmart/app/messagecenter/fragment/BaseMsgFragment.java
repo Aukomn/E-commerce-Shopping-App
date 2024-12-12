@@ -13,6 +13,8 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
 import com.gyf.immersionbar.ImmersionBar;
 
 import cn.walmart.app.R;
@@ -28,7 +30,7 @@ import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDe
  */
 public abstract class BaseMsgFragment extends BaseFragment {
     protected FragmentCommonMsgBinding mViewBinding;
-    protected CommonMsgAdapter mAdapter;
+    protected BaseQuickAdapter<OrderSectionEntity, BaseViewHolder> mAdapter;
     protected MsgCentreViewModel mViewModel;
 
     protected int mCurrentPageNo = 1;
@@ -68,6 +70,10 @@ public abstract class BaseMsgFragment extends BaseFragment {
                 .init();
     }
 
+    protected BaseQuickAdapter<OrderSectionEntity, BaseViewHolder> createAdapter() {
+        return new CommonMsgAdapter();
+    }
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -75,14 +81,13 @@ public abstract class BaseMsgFragment extends BaseFragment {
         mViewBinding.backIv.setOnClickListener(v -> pop());
         mViewBinding.titleTv.setText(getPageTitle());
 
-        mAdapter = new CommonMsgAdapter();
+        mAdapter = createAdapter();
         View emptyView = LayoutInflater.from(requireContext())
                 .inflate(R.layout.view_msg_list_empty, mViewBinding.getRoot(), false);
         TextView tipView = emptyView.findViewById(R.id.tip_tv);
         tipView.setText(getTip());
         mAdapter.setEmptyView(emptyView);
 
-//        mViewBinding.msgList.setAdapter(mAdapter);
         mAdapter.bindToRecyclerView(mViewBinding.msgList);
         LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
         mViewBinding.msgList.setLayoutManager(layoutManager);
