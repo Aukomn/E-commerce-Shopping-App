@@ -183,7 +183,7 @@
                 <ImageView
                     android:layout_width="222dp"
                     android:layout_height="128dp"
-                    android:src="@mipmap/icon_no_coupon" />
+                  />
 
                 <TextView
                     android:layout_width="wrap_content"

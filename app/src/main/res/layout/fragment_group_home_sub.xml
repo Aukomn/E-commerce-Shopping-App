@@ -40,7 +40,7 @@
             android:layout_height="wrap_content"
             android:paddingBottom="@dimen/dp_16"
             android:layout_gravity="center"
-            android:src="@mipmap/img_empty_not_found_group" />
+            android:src="@mipmap/img_empty_no_order_zw" />
 
         <TextView
             android:id="@+id/tv_empty_description"

@@ -705,7 +705,7 @@ public class MemberCodeFragment extends BaseFragment {
             mTvTitleName.setTextColor(getResources().getColor(R.color.white));
             mMobile.setTextColor(getResources().getColor(R.color.color_333333));
             mLlMemberInfoTopBg.setBackgroundResource(R.mipmap.new_partner_code_bg_down);
-            mLlMemberInfoBg.setBackgroundResource(R.mipmap.partner_code_card_bg);
+//            mLlMemberInfoBg.setBackgroundResource(R.mipmap.partner_code_card_bg);
             //有效期
             mValidTime.setTextColor(getResources().getColor(R.color.color_333333));
             //会员成长值
@@ -723,7 +723,7 @@ public class MemberCodeFragment extends BaseFragment {
             mTvTitleName.setTextColor(getResources().getColor(R.color.color_333333));
             mMobile.setTextColor(getResources().getColor(R.color.white));
             mLlMemberInfoTopBg.setBackgroundResource(R.mipmap.new_partner_code_bg2);
-            mLlMemberInfoBg.setBackgroundResource(R.mipmap.partner_code_card_black_bg);
+//            mLlMemberInfoBg.setBackgroundResource(R.mipmap.partner_code_card_black_bg);
             //有效期
             mValidTime.setTextColor(getResources().getColor(R.color.white));
             //会员成长值

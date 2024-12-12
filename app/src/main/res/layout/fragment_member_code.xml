@@ -32,7 +32,7 @@
             android:layout_marginLeft="15dp"
             android:layout_marginTop="17dp"
             android:layout_marginRight="15dp"
-            android:background="@mipmap/partner_code_card_bg"
+
             android:orientation="vertical">
 
             <RelativeLayout
@@ -91,7 +91,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="@dimen/dp_8"
                         android:visibility="gone"
-                        android:src="@mipmap/jiu_long_vip_icon" />
+                 />
 
                 </LinearLayout>
 

@@ -85,7 +85,7 @@ public class MyCollectionGoodsFragment extends BaseFragment {
         super.onLazyInitView(savedInstanceState);
 
         goodsItemAdapter = new GoodsItemAdapter(null);
-        goodsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_COLLECTION_GOOD));
+//        goodsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_COLLECTION_GOOD));
         goodsItemAdapter.setOnItemChildClickListener(getOnItemChildClickListener());
         goodsItemAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             //进入商品详情页

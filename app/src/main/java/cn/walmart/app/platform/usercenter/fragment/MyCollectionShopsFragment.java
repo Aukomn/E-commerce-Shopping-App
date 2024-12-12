@@ -77,7 +77,7 @@ public class MyCollectionShopsFragment extends BaseFragment {
         super.onLazyInitView(savedInstanceState);
 
         shopsItemAdapter = new ShopsItemAdapter(null);
-        shopsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_COLLECTION_SHOP));
+//        shopsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_COLLECTION_SHOP));
         shopsItemAdapter.setOnItemChildClickListener(getOnItemChildClickListener());
         shopsItemAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             CollectionShopBean.ListObj listObj = shopsItemAdapter.getItem(i);
