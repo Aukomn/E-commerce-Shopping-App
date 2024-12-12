@@ -42,6 +42,7 @@ import cn.walmart.app.platform.search.bean.SearchHistoryEntity;
 import cn.walmart.app.platform.search.bean.ValuWordSearchBean;
 import cn.walmart.app.platform.search.event.SaveSearchHistoryEvent;
 import cn.walmart.app.platform.search.widget.MaxLineFlexboxLayoutManager;
+import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;
@@ -249,13 +250,18 @@ public class PlatformSearchFragment extends BaseFragment {
         mKeywordItemAdapter.setOnItemChildClickListener((adapter, view, position) -> {
             switch (view.getId()) {
                 case R.id.tv_clear_search_record:
-                    PromptPopup promptPopup = new PromptPopup(getContext());
-                    promptPopup.setContent("是否清空历史记录？");
-                    promptPopup.withConfirmClick(v -> {
-                        clearSearchHistory();
-                        _getSearchHistoryListFromLocalAndRefreshUI();
-                    }, true);
-                    promptPopup.showPopupWindow();
+                    new PromptNewPopup(getContext()).setImg()
+                            .setContent("是否清空历史记录")
+                            .setLeftText("取消")
+                            .setRightText("清空")
+                            .withRightClick(new View.OnClickListener() {
+                                @Override
+                                public void onClick(View v) {
+                                    clearSearchHistory();
+                                    _getSearchHistoryListFromLocalAndRefreshUI();
+                                }
+                            })
+                            .showPopupWindow();
                     break;
                 case R.id.tv_keyword:
                     doSearch(mKeywordItemAdapter.getItem(position).t);

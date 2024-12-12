@@ -38,6 +38,7 @@ import cn.walmart.app.databinding.LayoutGoodsCouponItemBinding;
 import cn.walmart.app.detail.GoodsDetailViewModel;
 import cn.walmart.app.detail.entity.CouponTag;
 import cn.walmart.app.detail.entity.RespCouponTag;
+import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
@@ -141,7 +142,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                             itemBinding.tvCouponTagGoods.setVisibility(View.VISIBLE);
                             itemBinding.tvCouponTagAll.setVisibility(View.GONE);
                         }
-                        itemBinding.tvCouponPrice.setText(String.valueOf(couponTag.getDiscountAmount()));
+                        AmountUtil.formatCouponAmount(itemBinding.tvCouponPrice, couponTag.getDiscountAmount());
                         itemBinding.tvCouponDesc.setText(couponTag.getTagDesc());
                         itemBinding.tvCouponDate.setText(formatDate(couponTag));
                         itemBinding.tvCouponDate.setVisibility(couponTag.getStartTime() != null && couponTag.getEndTime() != null ? View.VISIBLE : View.GONE);
@@ -157,7 +158,7 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                                             int calculatedWidth = (int) (itemBinding.tvCouponTitle.getLineHeight() * aspectRatio);
                                             drawable.setBounds(0, 0, calculatedWidth, itemBinding.tvCouponTitle.getLineHeight());
                                             ImageSpan imageSpan = new ImageSpan(drawable, ImageSpan.ALIGN_BOTTOM);
-                                            spannableString.setSpan(imageSpan,0,1,Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                                            spannableString.setSpan(imageSpan, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                                             itemBinding.tvCouponTitle.setText(spannableString);
                                         }
 

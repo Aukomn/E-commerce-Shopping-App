@@ -17,7 +17,6 @@ import com.zhihu.matisse.Matisse;
 
 import org.greenrobot.eventbus.EventBus;
 
-//import cn.jpush.android.api.JPushInterface;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,13 +25,17 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.event.PushOfflineEvent;
 import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyEmptyFragment;
 import cn.walmart.app.order.myorder.bean.ImageLocalMedia;
 import cn.walmart.app.platform.usercenter.bean.LocalMedia;
+import cn.walmart.app.push.PushAction;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
+import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.ToastUtil;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**
@@ -70,7 +73,6 @@ public class MainActivity extends BaseActivity {
         CrashReport.initCrashReport(this, "2fcd91acd3", true);
     }
 
-
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
 //        super.onSaveInstanceState(outState);
@@ -96,6 +98,7 @@ public class MainActivity extends BaseActivity {
                         EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_CANCEL));
                     }
                 }
+
             } catch (Exception e) {
 
             }
@@ -109,9 +112,7 @@ public class MainActivity extends BaseActivity {
         if (getIntent().getData() != null) {
             data = getIntent().getData().toString();
         }
-        if (getIntent().getData() != null && getIntent().getStringExtra("shareCode") != null) {
-            CacheUtil.savePrefs(App.getInstance(), "shareCode", getIntent().getStringExtra("shareCode"));
-        }
+
         //获取fcm/oppo/小米/vivo/魅族/荣耀 平台附带的jpush信息
         if (TextUtils.isEmpty(data) && getIntent().getExtras() != null) {
             data = getIntent().getExtras().getString("JMessageExtra");
@@ -121,6 +122,10 @@ public class MainActivity extends BaseActivity {
             CacheUtil.savePrefs(App.getInstance(), "com.yijiago.jiguang.data", data);
         }
 
+        if (!StringUtil.isEmpty(data) && data.startsWith("lianshenghlb://cn.walmart.app")) {
+            CacheUtil.savePrefs(App.getInstance(), "shareCode", data.split("=")[1]);
+        }
+
         Log.v("jiguangdata", "data==" + data);
 
         if (!TextUtils.isEmpty(data) && newIntent && data.contains("n_extras")) {
@@ -128,6 +133,12 @@ public class MainActivity extends BaseActivity {
             BaseFragment baseFragment = (BaseFragment) topFragment;
             JiGuangJumpHelper jiGuangJumpHelper = new JiGuangJumpHelper(baseFragment);
             jiGuangJumpHelper.linkJump(data);
+        }
+
+        String payload = getIntent().getStringExtra(PushAction.PUSH_DATA_KEY);
+        Log.d("PUSH MSG", "PUSH MSG ====> main activity receive: " + payload);
+        if (!TextUtils.isEmpty(payload)) {
+            EventBus.getDefault().postSticky(new PushOfflineEvent(payload));
         }
     }
 
@@ -140,14 +151,14 @@ public class MainActivity extends BaseActivity {
         if (data == null || data.getExtras() == null) {
             return;
         }
-        if(requestCode==Constant.CHOOSE_REQUEST){
-            ImageLocalMedia imageLocalMedia= new ImageLocalMedia(true);
-            List<LocalMedia> localList=new ArrayList<>();
+        if (requestCode == Constant.CHOOSE_REQUEST) {
+            ImageLocalMedia imageLocalMedia = new ImageLocalMedia(true);
+            List<LocalMedia> localList = new ArrayList<>();
             mCurrentSelectedPath = Matisse.obtainPathResult(data);
-            mCurrentSelecteduri=Matisse.obtainResult(data);
-            Log.d("====回掉==","=222="+mCurrentSelecteduri.size());
+            mCurrentSelecteduri = Matisse.obtainResult(data);
+            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
             for (Uri uripath : mCurrentSelecteduri) {
-                LocalMedia localMedia=new  LocalMedia();
+                LocalMedia localMedia = new LocalMedia();
                 localMedia.setUriPath(uripath);
                 localMedia.setPath(uripath.getPath());
                 localList.add(localMedia);
@@ -172,7 +183,7 @@ public class MainActivity extends BaseActivity {
         super.onResume();
         //云闪付结果
         ResultInfo resultInfo = Utils.getResultInfo();
-        if(resultInfo != null){
+        if (resultInfo != null) {
             String respCode = resultInfo.getRespCode();//0000成功，其他失败
             if ("0000".equals(respCode)) {
                 EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_SUCCESS));

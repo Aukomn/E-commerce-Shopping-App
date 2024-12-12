@@ -25,11 +25,20 @@ public class RefBean {
     private long mmpId;
     private int stockNum;
     private String id;
+    private String shareTitle;
     private String storeName;
     private int volume4sale;
     private long categoryId;
     private String categoryCode;
     private String channelCode;
+
+    public String getShareTitle() {
+        return shareTitle;
+    }
+
+    public void setShareTitle(String shareTitle) {
+        this.shareTitle = shareTitle;
+    }
 
     public String getCategoryCode() {
         return categoryCode;

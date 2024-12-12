@@ -1,10 +1,11 @@
 package cn.walmart.app.utils;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.net.http.SslError;
 import android.net.wifi.WifiInfo;
@@ -13,7 +14,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.telephony.TelephonyManager;
-import android.util.Base64;
 import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.JavascriptInterface;
@@ -24,7 +24,6 @@ import android.webkit.WebHistoryItem;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -32,10 +31,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.amap.api.maps2d.model.LatLng;
+import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.gyf.immersionbar.ImmersionBar;
+import com.karumi.dexter.Dexter;
+import com.karumi.dexter.MultiplePermissionsReport;
+import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 
 import org.greenrobot.eventbus.EventBus;
@@ -44,24 +47,19 @@ import org.greenrobot.eventbus.ThreadMode;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.File;
 import java.net.URISyntaxException;
 import java.text.DecimalFormat;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
 import androidx.fragment.app.Fragment;
-import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.JsRO;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryFragment;
-import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.detail.GoodsDetailFragment;
 import cn.walmart.app.event.PayEvent;
@@ -69,18 +67,18 @@ import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
-import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.pay.PaymentHelper;
 import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
-import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.popup.OpenVipPaymentPopup;
+import cn.walmart.app.popup.PermissionExplainPopup;
+import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.widget.MyWebView;
 import me.yokeyword.fragmentation.SupportFragment;
+import pub.devrel.easypermissions.EasyPermissions;
 import timber.log.Timber;
 
 /**
@@ -92,7 +90,10 @@ public class H5WebFragment extends BaseFragment {
     private String mPayCallback;
 
     private LocationManager.LocationHandler mLocationHandler;
+    private static final int REQUEST_CODE_OPEN_GPS = 2;
+    private int mLocationError;
 
+    PermissionExplainPopup permissionExplainPopup;
     public static H5WebFragment getInstance(String url) {
         H5WebFragment h5MapFragment = new H5WebFragment();
         Bundle bundle = new Bundle();
@@ -117,6 +118,11 @@ public class H5WebFragment extends BaseFragment {
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.color_white)
                 .init();
+        this.url = getArguments().getString("url");
+        ly_title_bar = findViewById(R.id.ly_title_bar);
+        if (url.contains("/pages/activity/lucky-turntable")) {
+            ly_title_bar.setVisibility(View.GONE);
+        }
     }
 
     @SuppressLint("JavascriptInterface")
@@ -126,14 +132,21 @@ public class H5WebFragment extends BaseFragment {
         if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
         }
-        this.url = getArguments().getString("url");
+
         webView = findViewById(R.id.webview);
-        ly_title_bar = findViewById(R.id.ly_title_bar);
         webView.setWebViewClient(mWebViewClient);
-        webView.getSettings().setJavaScriptEnabled(true);
-        webView.getSettings().setLoadsImagesAutomatically(true);
+
 //        webView.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
 
+        WebSettings webSettings = webView.getSettings();
+        if (url.contains("/pages/activity/lucky-turntable")) {
+            webSettings.setBuiltInZoomControls(false);
+            webSettings.setSupportZoom(false);
+            webSettings.setDisplayZoomControls(false);
+        }
+
+        webSettings.setJavaScriptEnabled(true);
+        webSettings.setLoadsImagesAutomatically(true);
         webView.addJavascriptInterface(this, "android");
         findViewById(R.id.iv_goback).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -180,11 +193,7 @@ public class H5WebFragment extends BaseFragment {
             macAddr = macAddr.replaceAll(":", "-");
         }
         LatLng latLng = ShareInfo.getInstance().getLatLng();
-        double latitude = 0.0;
-        double longitude = 0.0;
         if (latLng != null) {
-            latitude = latLng.latitude;
-            longitude = latLng.longitude;
             lbs = zHuan(latLng.latitude) + "/" + zHuan(latLng.longitude);
         }
     }
@@ -302,7 +311,12 @@ public class H5WebFragment extends BaseFragment {
                         downloadImage(result.getData().getString("poster"));
                         break;
                     case JsRO.TYPE_GET_LOCATION://定位
-                        getLocation(result.getData().getString("callback"));
+
+                        if (locationEnable() && isGpsOPen(getContext())) {
+                            getLocation(result.getData().getString("callback"));
+                        } else {
+                            doApplyPermissions(result.getData().getString("callback"));
+                        }
                         break;
                     case JsRO.TYPE_GET_UT://获取ut
                         getUT(result.getData().getString("callback"));
@@ -378,9 +392,20 @@ public class H5WebFragment extends BaseFragment {
 //050812 已达到活动最大打卡上限
 
     private void downloadImage(String sharePicUrl) {
-        Bitmap bitmap = Base64ToImage.getBase64ToImage(sharePicUrl);
-        GetBitmapUtil.saveImageToGallery(bitmap);
-        ToastUtils.show("保存到相册成功");
+        showLoading();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                Bitmap bitmap = Base64ToImage.getBase64ToImage(sharePicUrl);
+                GetBitmapUtil.saveImageToGallery(bitmap);
+                getActivity().runOnUiThread(() -> {
+                    ToastUtils.show("保存到相册成功");
+                    hideLoading();
+                });
+            }
+        }).start();
+
+
     }
 
     private void getLocation(String callback) {
@@ -403,7 +428,8 @@ public class H5WebFragment extends BaseFragment {
 
             @Override
             public void onLocationManagerStart() {
-                if (LocationManager.getInstance().shouldCallAddressChange()) {
+                if (!LocationManager.getInstance().shouldCallAddressChange()) {
+                    mLocationError = LocationManager.ERROR_NOT;
                 }
             }
 
@@ -411,16 +437,20 @@ public class H5WebFragment extends BaseFragment {
             public void onLocationManagerFinish() {
                 DialogUtil.dismissLoadingDialog();
                 if (LocationManager.getInstance().getError() == LocationManager.ERROR_NOT) {
-                    ShareInfo info = ShareInfo.getInstance();
 
-                    JSONObject result = new JSONObject();
-                    try {
-                        result.put("lat", info.getLatLng().latitude);
-                        result.put("lng", info.getLatLng().longitude);
-                    } catch (JSONException e) {
-                        throw new RuntimeException(e);
+                    LocationManager.getInstance().removeHandler(this);
+                    LocationManager manager = LocationManager.getInstance();
+                    mLocationError = manager.getError();
+                    if (mLocationError == LocationManager.ERROR_NOT) {
+                        JSONObject result = new JSONObject();
+                        try {
+                            result.put("lat", manager.getLatLng().latitude);
+                            result.put("lng", manager.getLatLng().longitude);
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+                        evaluateJavascript(callback + "(" + result + ")");
                     }
-                    evaluateJavascript(callback + "(" + result + ")");
 
                 } else {
                     showToast("定位失败");
@@ -429,15 +459,12 @@ public class H5WebFragment extends BaseFragment {
         };
     }
 
-
     private void sharePic(String picData, String type) {
         if (!StringUtil.isEmpty(picData) && picData.startsWith("http")) {
             setSharedImageURL(picData, type);
             return;
         }
-        String s = picData.replace("data:image/png;base64,", "");
-        byte[] decodedString = Base64.decode(s, Base64.DEFAULT);
-        Bitmap decodedByte = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
+        Bitmap decodedByte = Base64ToImage.getBase64ToImage(picData);
         ShareWXHelper.getInstance().shareImage(getContext(), (StringUtil.isEmpty(type) || type.equals("0")) ? SendMessageToWX.Req.WXSceneSession : SendMessageToWX.Req.WXSceneTimeline, decodedByte);
     }
 
@@ -633,6 +660,9 @@ public class H5WebFragment extends BaseFragment {
         if (EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().unregister(this);
         }
+        if (url.contains("/pages/activity/lucky-turntable")) {
+            ly_title_bar.setVisibility(View.VISIBLE);
+        }
     }
 
     public static Map<String, Object> getMapForJson(String jsonStr) {
@@ -667,5 +697,69 @@ public class H5WebFragment extends BaseFragment {
         }
     }
 
+    /**
+     * 申请定位权限
+     */
+    private void doApplyPermissions(String result) {
+        Dexter.withActivity(getActivity())
+                .withPermissions(
+                        Manifest.permission.ACCESS_COARSE_LOCATION,
+                        Manifest.permission.ACCESS_FINE_LOCATION)
+                .withListener(new BaseMultiplePermissionsListener() {
+                    @Override
+                    public void onPermissionsChecked(MultiplePermissionsReport report) {
+                        super.onPermissionsChecked(report);
+                        if (permissionExplainPopup != null && permissionExplainPopup.isShowing()) {
+                            permissionExplainPopup.dismiss();
+                        }
+                        if (report.areAllPermissionsGranted()) {
+                            if (isGpsOPen(getContext())) {
+                                getLocation(result);
+                            } else {
+                                Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                                startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                            }
+                        } else {
+                            if (!isGpsOPen(getContext())) {
+                                Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                                startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                            } else {
+                                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                                intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+                                startActivity(intent);
+                            }
+                        }
+                    }
+                })
+                .check();
+    }
 
+    //判断是否可以定位
+    public boolean locationEnable() {
+        return EasyPermissions.hasPermissions(getContext(), necessaryPermissions());
+    }
+
+    /**
+     * 判断GPS是否开启，GPS或者AGPS开启一个就认为是开启的
+     *
+     * @param context
+     * @return true 表示开启
+     */
+    public boolean isGpsOPen(Context context) {
+        try {
+            android.location.LocationManager locationManager
+                    = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+            return locationManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER);
+        } catch (Exception e) {
+            LogUtil.e("isGpsOPen", e.toString());
+        }
+        return false;
+    }
+
+    //定位所需权限
+    public String[] necessaryPermissions() {
+        return new String[]{Manifest.permission.ACCESS_COARSE_LOCATION,
+                Manifest.permission.ACCESS_FINE_LOCATION};
+    }
 }
+

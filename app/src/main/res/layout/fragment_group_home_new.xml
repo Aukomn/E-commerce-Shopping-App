@@ -43,7 +43,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginRight="@dimen/dp_12"
                 android:gravity="center"
-                android:src="@mipmap/group_icon"
+
                 android:visibility="gone" />
 
 

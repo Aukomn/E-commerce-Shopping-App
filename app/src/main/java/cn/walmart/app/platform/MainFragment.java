@@ -27,7 +27,6 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
@@ -41,10 +40,10 @@ import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.CartEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.MainTabSelectEvent;
+import cn.walmart.app.event.PushOfflineEvent;
+import cn.walmart.app.event.PushOnlineEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.UserEvent;
-import cn.walmart.app.flutter.FlutterEngineHandler;
-import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
@@ -56,17 +55,17 @@ import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.platform.usercenter.UserCenterFragment;
 import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.push.PushAction;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.ShakeHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToMemberCodeUtil;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.TabLayout;
 import cn.walmart.app.widget.tabBar.TabWalmartBean;
 import io.flutter.embedding.android.FlutterActivity;
-import io.flutter.embedding.engine.FlutterEngine;
-import io.flutter.embedding.engine.dart.DartExecutor;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -269,7 +268,7 @@ public class MainFragment extends BaseFragment {
             public boolean onTabSelect(int position) {
                 if (position == TAB_INDEX_MEMBER_CODE) {
                     if (AccountHelper.getInstance().isLogin()) {
-                        startScanBuy(AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile(),
+                        startScanBuy(
                                 AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
                                 AccountHelper.getInstance().getToken());
                     } else {
@@ -304,17 +303,16 @@ public class MainFragment extends BaseFragment {
     /**
      * 开始扫码购
      */
-    private void startScanBuy(String mobile, String uid, String token) {
-        FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_SGO);
+    private void startScanBuy(String uid, String token) {
+        if (getContext() == null) return;
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng == null) {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
-        engine.getNavigationChannel().setInitialRoute("/sgo/main?uid=" + uid + "&mobile=0" + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude);
-        engine.getDartExecutor()
-                .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("main"));
-        Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_SGO).build(Objects.requireNonNull(getActivity()));
-        startActivity(intent);
+        startActivity(FlutterActivity.withNewEngine()
+                .initialRoute("/sgo/main?uid=" + uid + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude)
+                .dartEntrypointArgs(Collections.singletonList("main"))
+                .build(getContext()));
     }
 
     private void startPartnerCodePage(boolean isPlaySound) {
@@ -579,6 +577,19 @@ public class MainFragment extends BaseFragment {
                     mTabLayout.getTabView(event.getIndex()).performClick();
                 break;
         }
+    }
+
+    @Subscribe(sticky = true, threadMode = ThreadMode.MAIN)
+    public void onPushOfflineMsg(PushOfflineEvent event) {
+        final String payload = event.getPayload();
+        EventBus.getDefault().removeStickyEvent(event);
+        PushAction.onReceiveMsg(payload, this);
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onPushOnlineMsg(PushOnlineEvent event) {
+        final String payload = event.getPayload();
+        PushAction.onReceiveOnlineMsg(getContext(), payload);
     }
 
     @Override

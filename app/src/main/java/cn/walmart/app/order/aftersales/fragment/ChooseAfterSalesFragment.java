@@ -31,6 +31,7 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.FileProvider;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -80,6 +81,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AddressInfo;
 import cn.walmart.app.address.fragment.LocationFragment;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
+import cn.walmart.app.address.viewmodel.AddressViewModel;
+import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
@@ -87,8 +90,11 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
+import cn.walmart.app.location.CurrentAddressInfo;
+import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
 import cn.walmart.app.order.aftersales.dialog.ApplySaleOrderReasonDialog1;
+import cn.walmart.app.order.aftersales.dialog.StoreaAddressDialog;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.order.o2ohome.adapter.ChooseAfterSalesAdapter;
@@ -156,16 +162,19 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     ArrayList<String> returnPicList;
     ConstraintLayout ctl_store_address;
     ConstraintLayout ctl_update_address;
-
+    StoreaAddressDialog storeaAddressDialog;
     TextView tv_store_address;
     TextView tv_phone;
     String contactMobileNo = "";
     TextView tv_name_phone;
     TextView tv_address;
-
+    MyorderdetailOrderBean myorderdetailOrderBean;
+    @BindView(R.id.tv_return_fee)
+    TextView tv_return_fee;
     private static final int REQUEST_CODE_TAKE_PHOTO = 1;
     private static final int REQUEST_CODE_CHOICE_PHOTO = 2;
-
+    private AddressViewModel mAddressViewModel;
+String returnFlag;
     Uri photoUri;
 
     @Override
@@ -188,12 +197,14 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     public static final String ITEMLIST = "itemList";
     public static final String STOREID = "storeId";
     public static final String ADDRESSINFO = "addressInfo";
+    public static final String RETURNFLAG = "returnFlag";
 
-    public static ChooseAfterSalesFragment newInstance(String orderCode, String selectresult, String storeId) {
+    public static ChooseAfterSalesFragment newInstance(String orderCode, String selectresult, String storeId, String returnFlag ) {
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_ORDER_CODE, orderCode);
         bundle.putString(ITEMLIST, selectresult);
         bundle.putString(STOREID, storeId);
+        bundle.putString(RETURNFLAG, returnFlag);
         ChooseAfterSalesFragment fragment = new ChooseAfterSalesFragment();
         fragment.setArguments(bundle);
         return fragment;
@@ -201,7 +212,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
     @SuppressLint({"CheckResult", "MissingInflatedId"})
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
-
+        storeaAddressDialog = new StoreaAddressDialog(requireContext());
         iv_goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -214,6 +225,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         chooseAfterSalesAdapter = new ChooseAfterSalesAdapter();
         //添加默认的分割线
         try {
+            returnFlag= getArguments().getString(RETURNFLAG);
             selectresultlist = JSON.parseArray(getArguments().getString(ITEMLIST, ""), MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.class);
             Log.v("--->selectresultlist", new Gson().toJson(selectresultlist));
             for (int index = 0; index < selectresultlist.size(); index++) {
@@ -222,7 +234,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 for (int kkk = 0; kkk < supportedReturnTypes.size(); kkk++) {
                     if (supportedReturnTypes.get(kkk).getType().equals("2")) {
                         Map map = JSONObject.parseObject(supportedReturnTypes.get(kkk).getProportionMap(), Map.class);
-                        if (map.size()> 0) {
+                        if (map.size() > 0) {
                             String[] splits = supportedReturnTypes.get(kkk).getProportionMap().split(",");
                             for (int iii = 0; iii < splits.length; iii++) {
                                 MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean proportionDTO3 = new MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean();
@@ -243,7 +255,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 selectresultlist.get(index).setProportionlist(proportionBeanList);
 
                 for (int kkk = 0; kkk < selectresultlist.get(index).getSupportedReturnTypes().size(); kkk++) {
-                    Log.v("--->selectresultlist", "getSupportedReturnTypes="+selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType());
+                    Log.v("--->selectresultlist", "getSupportedReturnTypes=" + selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType());
                     if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
                         selectresultlist.get(index).setTotalAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice(), selectresultlist.get(index).getApplynum()).toString());
                     }
@@ -309,7 +321,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         selectPicAdapter.setOnItem(new SelectPicAdapter.OnItemClick() {
             @Override
             public void Click(int position) {
-                if(!NetworkUtils.isConnected(requireContext())){
+                if (!NetworkUtils.isConnected(requireContext())) {
                     ToastUtils.show(R.string.network_errormsg);
                     return;
                 }
@@ -354,6 +366,12 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
             }
         });
+        ctl_store_address.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                storeaAddressDialog.show();
+            }
+        });
         ly_bottom.setVisibility(View.GONE);
         ctl_refund.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -374,11 +392,16 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 cb_refund_return.setChecked(true);
             }
         });
-
+//        ctl_update_address.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                startForResult(ShopAddressSelectFragment.newInstance("1"),1000);
+//            }
+//        });
         tv_apply.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(!NetworkUtils.isConnected(requireContext())){
+                if (!NetworkUtils.isConnected(requireContext())) {
                     ToastUtils.show(R.string.network_errormsg);
                     return;
                 }
@@ -466,29 +489,22 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                         });
             }
         });
-        tv_phone.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if(!NetworkUtils.isConnected(requireContext())){
-                    ToastUtils.show(R.string.network_errormsg);
-                    return;
-                }
-               doContractService(contactMobileNo);
-            }
-        });
+
         tv_select_reason.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(!NetworkUtils.isConnected(requireContext())){
+                if (!NetworkUtils.isConnected(requireContext())) {
                     ToastUtils.show(R.string.network_errormsg);
                     return;
                 }
                 getCancelReason(getArguments().getString(EXTRA_ORDER_CODE));
             }
         });
+        mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
         storeInfo();
         getmyorderdetailOrderCode();
     }
+
     @SuppressLint("CheckResult")
     public void storeInfo() {
         showLoading();
@@ -502,8 +518,9 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     Log.d("=====STOREID==", "==" + new Gson().toJson(result.data));
                     hideLoading();
                     if (result != null && result.code.equals("0")) {
-                        tv_store_address.setText("门店地址:" + result.data.provinceName+result.data.cityName+result.data.regionName+ result.data.detailAddress+ result.data.storeName);
+                        tv_store_address.setText("门店地址:" + result.data.provinceName + result.data.cityName + result.data.regionName + result.data.detailAddress + result.data.storeName);
                         contactMobileNo = result.data.contactMobileNo;
+                        storeaAddressDialog.setdata(result.data);
                     }
                 }, throwable -> {
                     hideLoading();
@@ -511,6 +528,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
+
     @SuppressLint("CheckResult")
     public void getmyorderdetailOrderCode() {
         RetrofitClient.getInstance()
@@ -522,20 +540,32 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 .subscribe(result -> {
                     try {
                         String results = result.string();
-                        MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
+                          myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
                         if (myorderdetailOrderBean.getCode().equals("0")) {
-                            tv_name_phone.setText(myorderdetailOrderBean.getData().getGoodReceiverName()+"  "+myorderdetailOrderBean.getData().getGoodReceiverMobile());
+                            tv_name_phone.setText(myorderdetailOrderBean.getData().getGoodReceiverName() + "  " + myorderdetailOrderBean.getData().getGoodReceiverMobile());
                             tv_address.setText(myorderdetailOrderBean.getData().getFullGoodReceiverAddress());
+
+
+                            if(returnFlag.equals("1")){
+
+                                if (!TextUtils.isEmpty(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee())) {
+                                    tv_return_fee.setVisibility(View.VISIBLE);
+                                    tv_return_fee.setText("(包装费" + myorderdetailOrderBean.getData().getOrderShareAmount().getAmountSharePackaging() + ",运费" +myorderdetailOrderBean.getData().getOrderShareAmount().getAmountSharePackaging() + ")");
+                                } else {
+                                    tv_return_fee.setVisibility(View.GONE);
+                                }
+                            }
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
-                        Log.v("--->Exception","getMessage="+e.getMessage());
+                        Log.v("--->Exception", "getMessage=" + e.getMessage());
                     }
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
 
                 });
     }
+
     private void getCancelReason(String orderNo) {
         List<String> list = new ArrayList<>();
         list.add("RETURN_REASON_NEW");
@@ -572,38 +602,41 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     public void onSubscribe(Disposable d) {
 
                     }
+
                     @Override
                     public void onNext(ResponseBody responseBody) {
-                           try {
-                               String result = responseBody.string();
+                        try {
+                            String result = responseBody.string();
 
-                               org.json.JSONObject jsonObject=new org.json.JSONObject(result);
-                               List<CancelOrderReason> cancelOrderReasonList=new ArrayList<>();
-                               ConcurrentHashMap<String, String> proportionMap  =JSONObject.parseObject(jsonObject.getJSONObject("data").getJSONObject("RETURN_REASON_NEW").toString(), ConcurrentHashMap.class);
-                               for (ConcurrentHashMap.Entry<String, String> entry : proportionMap.entrySet()) {
-                                   cancelOrderReasonList.add(new CancelOrderReason(entry.getKey().toString(), entry.getValue().toString()));
-                               }
-                               cancelOrderReasonList.add(cancelOrderReasonList.get(0));
-                               cancelOrderReasonList.remove(0);
-                               showCancelDialog(cancelOrderReasonList);
-                           }catch (Exception e){
-                               e.printStackTrace();
-                           }
+                            org.json.JSONObject jsonObject = new org.json.JSONObject(result);
+                            List<CancelOrderReason> cancelOrderReasonList = new ArrayList<>();
+                            ConcurrentHashMap<String, String> proportionMap = JSONObject.parseObject(jsonObject.getJSONObject("data").getJSONObject("RETURN_REASON_NEW").toString(), ConcurrentHashMap.class);
+                            for (ConcurrentHashMap.Entry<String, String> entry : proportionMap.entrySet()) {
+                                cancelOrderReasonList.add(new CancelOrderReason(entry.getKey().toString(), entry.getValue().toString()));
+                            }
+                            cancelOrderReasonList.add(cancelOrderReasonList.get(0));
+                            cancelOrderReasonList.remove(0);
+                            showCancelDialog(cancelOrderReasonList);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
                     }
+
                     @Override
                     public void onError(Throwable e) {
 
                     }
+
                     @Override
                     public void onComplete() {
-                    hideLoading();
+                        hideLoading();
                     }
                 });
     }
 
-    private void showCancelDialog(  List<CancelOrderReason> list) {
-        Log.v("--->CancelOrderReason","CancelOrderReason="+new Gson().toJson(list));
-        ApplySaleOrderReasonDialog1.newInstance(getContext(), list,returnReason)
+    private void showCancelDialog(List<CancelOrderReason> list) {
+        Log.v("--->CancelOrderReason", "CancelOrderReason=" + new Gson().toJson(list));
+        ApplySaleOrderReasonDialog1.newInstance(getContext(), list, returnReason)
                 .setOnCheckListener(item -> {
                     tv_select_reason.setText(item.value);
                     cancelOrderReason = item;
@@ -612,10 +645,28 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 }).show();
     }
 
+    CurrentAddressInfo currentAddressInfo;
+
+//    @Override
+//    public void onFragmentResult(int requestCode, int resultCode, Bundle data) {
+//        super.onFragmentResult(requestCode, resultCode, data);
+//        try {
+//            if(requestCode==1000){
+//                if(!TextUtils.isEmpty(data.getString(Constant.CURRENTADDRESSINFO))){
+//                    currentAddressInfo=     new Gson().fromJson(data.getString(Constant.CURRENTADDRESSINFO),CurrentAddressInfo.class);
+//                    tv_name_phone.setText(currentAddressInfo.deliveryAddressInfo.userName+"  "+currentAddressInfo.deliveryAddressInfo.mobile);
+//                    tv_address.setText(currentAddressInfo.deliveryAddressInfo.detailAddress);
+//                }
+//            }
+//        }catch (Exception e){
+//        }
+//    }
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+
+
         if (resultCode == Activity.RESULT_OK) {
             switch (requestCode) {
                 case REQUEST_CODE_TAKE_PHOTO:
@@ -700,6 +751,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 .show();
     }
 
+
     private void doTakePhotoWithVerifyPermissions() {
         Dexter.withActivity(getActivity())
                 .withPermissions(
@@ -774,36 +826,10 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 })
                 .check();
     }
+
     private void doChoicePhoto() {
         final Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         startActivityForResult(intent, REQUEST_CODE_CHOICE_PHOTO);
     }
-    private void doContractService(String tel) {
-        if (TextUtils.isEmpty(tel)) {
-            showToast("未发现商家联系方式");
-            return;
-        }
-        final PromptPopup promptPopup = new PromptPopup(getContext());
-        promptPopup.setContent("是否拨打 " + tel);
-        promptPopup.setConfirmText("拨打");
-        promptPopup.withConfirmClick(v -> {
-            final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
-                    .with(getView(), "权限被拒绝，请授权后使用")
-                    .withOpenSettingsButton(R.string.str_opening)
-                    .build();
 
-            Dexter.withActivity(getActivity())
-                    .withPermission(Manifest.permission.CALL_PHONE)
-                    .withListener(new CompositePermissionListener(new BasePermissionListener() {
-                        @Override
-                        public void onPermissionGranted(PermissionGrantedResponse response) {
-                            super.onPermissionGranted(response);
-
-                            AppUtil.makeSafePhoneCall(getContext(), tel);
-                        }
-                    }, snackbarOnDeniedPermissionListener))
-                    .check();
-        }, true);
-        promptPopup.showPopupWindow();
-    }
 }

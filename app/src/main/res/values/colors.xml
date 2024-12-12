@@ -4,6 +4,42 @@
     <color name="colorPrimaryDark">#303F9F</color>
     <color name="colorAccent">#FF4081</color>
 
+
+
+    <!-- 主色 -->
+    <!-- 品牌主色蓝 -->
+    <color name="color_0787f3">#0787F3</color>
+    <!-- 品牌蓝色衍生色(按压) -->
+    <color name="color_0068d0">#0068D0</color>
+    <!-- 品牌蓝色衍生色(不可用、次级按钮、提示背景) -->
+    <color name="color_cfe9ff">#CFE9FF</color>
+
+    <!-- 辅助色 -->
+    <!-- 促销信息，如价格、促销标签 -->
+    <color name="color_ed220b">#ED220B</color>
+    <!-- 次要促销信息，提示等 -->
+    <color name="color_ffb025">#FFB025</color>
+    <!-- 次要促销信息，提示等 -->
+    <color name="color_f16e0d">#F16E0D</color>
+
+    <!-- 业务色 -->
+    <!-- 次日达、沃尔玛云选业态标识性色彩 -->
+    <color name="color_54b92a">#54B92A</color>
+    <!-- 全球购业态标识性色彩 -->
+    <color name="color_6a00b4">#6A00B4</color>
+
+    <!-- 中性色 -->
+    <color name="color_ffffff">#FFFFFF</color><!-- 白色 -->
+    <color name="color_f3f5f6">#F3F5F6</color><!-- 背景色 -->
+    <color name="color_e3e5e6">#E3E5E6</color><!-- 分割线、卡片等 -->
+    <color name="color_c9cdcf">#C9CDCF</color><!-- 次要文字颜色，划线价 -->
+    <color name="color_afb4b6">#AFB4B6</color><!-- 次要文字颜色 -->
+    <color name="color_888e91">#888E91</color><!-- 次要文字颜色 -->
+    <color name="color_5c6163">#5C6163</color><!-- 次要文字颜色 -->
+    <color name="color_323638">#323638</color><!-- 二级标题、文字颜色 -->
+    <color name="color_111314">#111314</color><!-- 主标题，导航标题、商品标题（如同黑色） -->
+
+
     <!--售罄透明背景-->
     <color name="sold_out_background_color">#99ffffff</color>
     <color name="main_tv_color">#111314</color>
@@ -194,25 +230,19 @@
     <color name="color_ff2942">#FF2942</color>
     <color name="color_4589f5">#4589F5</color>
     <color name="color_cf9477">#CF9477</color>
-    <color name="color_0787f3">#0787F3</color>
 
     <color name="color_888E91">#888E91</color>
-    <color name="color_111314">#111314</color>
-    <color name="color_323638">#323638</color>
+
     <color name="color_F3F5F6">#F3F5F6</color>
-    <color name="color_888e91">#888E91</color>
-    <color name="color_ed220b">#ED220B</color>
-    <color name="color_afb4b6">#AFB4B6</color>
-    <color name="color_e3e5e6">#E3E5E6</color>
-    <color name="color_5c6163">#5C6163</color>
+
+
     <color name="color_7f0071dc">#7F0071DC</color>
-    <color name="color_54b92a">#54B92A</color>
     <color name="color_7f54b92a">#7F54B92A</color>
     <color name="color_8e360d">#8E360D</color>
     <color name="color_7f8e360d">#7F8E360D</color>
-    <color name="color_f16e0d">#F16E0D</color>
+
     <color name="color_7ff16e0d">#7FF16E0D</color>
-    <color name="color_6a00b4">#6A00B4</color>
+
     <color name="color_7f6a00b4">#7F6A00B4</color>
     <color name="color_15191d">#15191D</color>
     <color name="color_e6f3fe">#e6f3fe</color>
@@ -264,5 +294,6 @@
     <color name="sobot_color_bottom_msg_input_color">@color/sobot_common_gray1</color>
     <!-- 点击加号后 面板 按钮字体颜色 -->
     <color name="sobot_color_bottom_btn_wz_color">@color/sobot_common_gray1</color>
-    <color name="color_c9cdcf">#C9CDCF</color>
+
+
 </resources>

@@ -8,6 +8,7 @@ import android.text.InputFilter;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.util.ArrayMap;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.CheckBox;
@@ -680,6 +681,13 @@ public class AddressEditFragment extends BaseFragment {
             mAddressInfo.provinceCode = mAutoAddressBean.getProvinceCode();
             mAddressInfo.cityCode = mAutoAddressBean.getCityCode();
             mAddressInfo.regionCode = mAutoAddressBean.getAdCode();
+        } else {
+            if (!TextUtils.isEmpty(mAddressInfo.detailAddress)) {
+                String[] split = mAddressInfo.detailAddress.split(" ");
+                if (split.length >= 3) {
+                    mAddressInfo.detailAddress = split[0] + " " + split[1] + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
+                }
+            }
         }
         mAddressInfo.addressLabel = StringUtil.isEmpty(labelLocation) ? "" : labelLocation;
         mAddressInfo.isDefault = cb_item_choice.isChecked() ? 1 : 0;
@@ -721,6 +729,7 @@ public class AddressEditFragment extends BaseFragment {
         if (receiverId != 0) {
             options.put("id", info.receiverId);
         }
+        Log.d("===publicKey==","=="+RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
         options.put("userName", info.userName);
         options.put("mobile", RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
         options.put("sex", sexInt);

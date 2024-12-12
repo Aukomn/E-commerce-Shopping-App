@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 import com.amap.api.maps2d.model.LatLng;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
@@ -422,6 +423,11 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBar(R.id.ll_query)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_F3F5F6)
+                .init();
         if (mAdapter != null && viewModel != null && mAdapter.getData() != null && !mAdapter.getData().isEmpty()) {
             detailsViewModel.getCartCount(SearchAllFragment.this);
             viewModel.refreshCartItemsTagCount(this, mAdapter.getData());
@@ -453,8 +459,6 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         }
     }
 
-    private Long addItemId;
-
     @Override
     public void onLazyInitViewExt(@Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
         super.onLazyInitViewExt(savedInstanceState);
@@ -473,7 +477,6 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             GoodsDetailFragment.startFragment(this, String.valueOf(entity.mpId));
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
-            addItemId = item.mpId;
             AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
             AddCartReq params = AddCartReq.getParams();
             params.detail = req;
@@ -598,8 +601,11 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             }
         });
 
-        detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
-            if (success) {
+        detailsViewModel.addCartGoods.observe(getViewLifecycleOwner(), result -> {
+            if (result.first) {
+                if (result.second == null) {
+                    return;
+                }
                 showToast("已加入购物车");
                 List<CategoryProductEntity> itemList = mAdapter.getData();
                 for (int i = 0, len = itemList.size(); i < len; i++) {
@@ -607,30 +613,53 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     if (entity.mpId == null) {
                         continue;
                     }
-                    if (addItemId.compareTo(entity.mpId) == 0) {
+                    if (entity.mpId == Long.parseLong(result.second.storeMpId)) {
                         if (entity.quantityInCart == null) {
-                            entity.quantityInCart = 1;
+                            entity.quantityInCart = result.second.num;
                         } else {
-                            entity.quantityInCart++;
+                            entity.quantityInCart += result.second.num;
                         }
                         mAdapter.notifyItemChanged(i);
                         break;
                     }
                 }
-//                List<CategoryProductEntity> itemList2 = viewModel.recommendedData.getValue();
-//                for (int i = 0, len = itemList2.size(); i < len; i++) {
-//                    CategoryProductEntity entity = itemList2.get(i);
-//                    if (entity.mpId.compareTo(addItemId) == 0) {
-//                        entity.quantityInCart++;
-//                        mAdapter.notifyItemChanged(itemList.size() +  i);
+            } else {
+                showToast("添加商品失败！");
+            }
+        });
+//        detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
+//            if (success) {
+//                showToast("已加入购物车");
+//                List<CategoryProductEntity> itemList = mAdapter.getData();
+//                for (int i = 0, len = itemList.size(); i < len; i++) {
+//                    CategoryProductEntity entity = itemList.get(i);
+//                    if (entity.mpId == null) {
+//                        continue;
+//                    }
+//                    if (addItemId.compareTo(entity.mpId) == 0) {
+//                        if (entity.quantityInCart == null) {
+//                            entity.quantityInCart = 1;
+//                        } else {
+//                            entity.quantityInCart++;
+//                        }
+//                        mAdapter.notifyItemChanged(i);
 //                        break;
 //                    }
 //                }
-                detailsViewModel.getCartCount(SearchAllFragment.this);
-            } else {
-                showToast("操作失败，请再次尝试");
-            }
-        });
+////                List<CategoryProductEntity> itemList2 = viewModel.recommendedData.getValue();
+////                for (int i = 0, len = itemList2.size(); i < len; i++) {
+////                    CategoryProductEntity entity = itemList2.get(i);
+////                    if (entity.mpId.compareTo(addItemId) == 0) {
+////                        entity.quantityInCart++;
+////                        mAdapter.notifyItemChanged(itemList.size() +  i);
+////                        break;
+////                    }
+////                }
+//                detailsViewModel.getCartCount(SearchAllFragment.this);
+//            } else {
+//                showToast("操作失败，请再次尝试");
+//            }
+//        });
         detailsViewModel.cartCount.observe(getViewLifecycleOwner(), count -> {
             if (count > 0) {
                 tv_cart_badge.setVisibility(View.VISIBLE);

@@ -3807,7 +3807,7 @@ public class WalmartCheckoutBean implements Parcelable {
         private String startTime;
         private String endTime;
         private String bindUserId;
-        private int faceValue;
+        private double faceValue;
         private int couponType;
         private int scope;
         private String couponTypeStr;
@@ -3835,6 +3835,14 @@ public class WalmartCheckoutBean implements Parcelable {
 
         private boolean appCanUse;
         private boolean storeCanUse;
+        private String tips;
+
+        public void setTips(String tips) {
+            this.tips = tips;
+        }
+        public String getTips() {
+            return tips;
+        }
 
         public boolean getAppCanUse() {
             return getPlatformTypeNames().contains("App");
@@ -3914,10 +3922,10 @@ public class WalmartCheckoutBean implements Parcelable {
             return bindUserId;
         }
 
-        public void setFaceValue(int faceValue) {
+        public void setFaceValue(double faceValue) {
             this.faceValue = faceValue;
         }
-        public int getFaceValue() {
+        public double getFaceValue() {
             return faceValue;
         }
 

@@ -10,18 +10,15 @@
     <LinearLayout
         android:id="@+id/ll_query"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/dp_12"
-        android:layout_marginTop="@dimen/dp_48"
-        android:layout_marginBottom="@dimen/dp_8"
+        android:layout_height="44dp"
         android:gravity="center"
         android:orientation="horizontal">
 
         <ImageView
             android:id="@+id/btn_back"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginRight="@dimen/dp_6"
+            android:layout_width="44dp"
+            android:layout_height="match_parent"
+            android:padding="10dp"
             android:src="@mipmap/ic_back_blank" />
 
         <LinearLayout
@@ -31,26 +28,24 @@
             android:layout_weight="1"
             android:background="@drawable/shape_border_0787f3_co_24"
             android:gravity="center"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingLeft="12dp">
 
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="6dp"
-                android:padding="@dimen/dp_8"
                 android:src="@mipmap/ic_search" />
 
             <LinearLayout
                 android:id="@+id/ll_clear"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="24dp"
+                android:layout_marginLeft="8dp"
                 android:background="@drawable/shape_border_f3f5f6_co_90_2"
                 android:gravity="center"
                 android:orientation="horizontal"
-                android:paddingLeft="10dp"
-                android:paddingTop="2dp"
-                android:paddingRight="8dp"
-                android:paddingBottom="2dp">
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp">
 
                 <TextView
                     android:id="@+id/et_key"
@@ -59,13 +54,13 @@
                     android:gravity="center"
                     android:text=""
                     android:textColor="#FF000000"
-                    android:textSize="13sp"
+                    android:textSize="14sp"
                     tools:text="螃蟹" />
 
                 <ImageView
-                    android:layout_width="12dp"
-                    android:layout_height="12dp"
-                    android:layout_marginLeft="5dp"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginLeft="2dp"
                     android:layout_marginTop="0.5dp"
                     android:src="@drawable/icon_search_clear" />
 
@@ -79,25 +74,23 @@
 
         <RelativeLayout
             android:id="@+id/goto_cart_layout"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/dp_4"
-            android:paddingLeft="@dimen/dp_12"
-            android:paddingTop="@dimen/dp_6"
-            android:paddingRight="@dimen/dp_12"
-            android:paddingBottom="@dimen/dp_6">
+            android:layout_width="56dp"
+            android:layout_height="44dp">
 
             <ImageView
                 android:id="@+id/btn_cart"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_centerInParent="true"
                 android:src="@mipmap/ic_cart_blank" />
 
             <cn.walmart.app.widget.BadgeValueTextView
                 android:id="@+id/tv_cart_badge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="@dimen/dp_18"
+                android:layout_alignParentRight="true"
+                android:layout_marginTop="10dp"
+                android:layout_marginRight="11dp"
                 android:textColor="@color/color_white"
                 android:textSize="10sp"
                 android:visibility="gone"

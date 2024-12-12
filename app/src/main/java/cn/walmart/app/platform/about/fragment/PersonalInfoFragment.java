@@ -40,6 +40,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import cn.walmart.app.R;
+import cn.walmart.app.address.fragment.AddressEditFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver;
@@ -55,6 +56,8 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.order.comment.model.ImageUploadInfo;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.platform.usercenter.personinfo.PersonInfoBean;
+import cn.walmart.app.popup.CommonPopup;
+import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
@@ -191,12 +194,40 @@ public class PersonalInfoFragment extends BaseFragment {
                 start(new AnnulFragment());
                 break;
             case R.id.logout:
-                AccountHelper.getInstance().emptyLoginData();
-                EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGOUT));
-                Toast.makeText(_mActivity, "已退出登录", Toast.LENGTH_SHORT).show();
-                pop();
+                showLogoutDialog();
                 break;
         }
+    }
+    private PromptNewPopup logoutDialog;
+    /**
+     * 退出登录弹窗
+     */
+    protected void showLogoutDialog() {
+        logoutDialog = new PromptNewPopup(getContext())
+                .setTitle("确定要退出吗？")
+                .setLeftText("取消")
+                .setRightText("确定")
+                .withRightClick(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        AccountHelper.getInstance().doLoginIfNeed(PersonalInfoFragment.this, (currentFragment) -> {
+                            AccountHelper.getInstance().emptyLoginData();
+                            EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGOUT));
+                            Toast.makeText(_mActivity, "已退出登录", Toast.LENGTH_SHORT).show();
+                            logoutDialog.dismiss();
+                            pop();
+                        });
+                    }
+                }).withLeftClick(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        if (logoutDialog != null) {
+                            logoutDialog.dismiss();
+                        }
+                    }
+                })
+                .setNewDismiss(false);
+        logoutDialog.showPopupWindow();
     }
 
     private void updateAvatar() {

@@ -24,7 +24,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.Observable;
@@ -38,13 +37,12 @@ public class CategoryViewModel extends BaseViewModel {
     public final MutableLiveData<SecondaryCategoryEntity> secondaryCategory = new MutableLiveData<>();
     public final MutableLiveData<List<CategoryProductEntity>> categoryProduct = new MutableLiveData<>(new ArrayList<>());
     public final MutableLiveData<Boolean> refreshOrLoadMore = new MutableLiveData<>();
-    public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
 
-    public final MutableLiveData<Boolean> addCartSuccess = new MutableLiveData<>();
-    public int isHaveNext = 0;// //#0无数据  1有数据，可翻页
-    public int isNewProduct = 0;// //#0当前列表   1新的标签
+    // #0无数据  1有数据，可翻页
+    public int isHaveNext = 0;
+    // #0当前列表   1新的标签
+    public int isNewProduct = 0;
     public String sequenceId = "";
-//    public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
 
     public void getCateList(BaseFragment context) { //获取分类列表
         showLoading(context.requireContext());
@@ -85,11 +83,11 @@ public class CategoryViewModel extends BaseViewModel {
 
                         String str = result.getData().get(String.valueOf(cateId));
                         SecondaryCategoryEntity entity = GsonUtils.fromJson(str, SecondaryCategoryEntity.class);
-                        if (entity!= null && entity.getChildren() != null) {
+                        if (entity != null && entity.getChildren() != null) {
                             for (SecondaryCategoryEntity child : entity.getChildren()) {
                                 child.setSelected(false);
                             }
-                        }else {
+                        } else {
                             entity = new SecondaryCategoryEntity();
                             List<SecondaryCategoryEntity> child = new ArrayList();
                             entity.setChildren(child);
@@ -127,33 +125,36 @@ public class CategoryViewModel extends BaseViewModel {
                             String str = result.getData().get(body.getNavCategoryIds());
                             CategoryProductResp resp = GsonUtils.fromJson(str, CategoryProductResp.class);
 
-                            if (isNewProduct == 1 && !resp.dataList.isEmpty()) {
-                                if (resp.dataList != null && resp.dataList.size()>0){
+                            if (isNewProduct == 1) {
+                                if (resp.dataList != null && resp.dataList.size() > 0) {
                                     getPriceAndCartQuantity(context, resp.dataList);
-                                }else {
+                                } else {
                                     categoryProduct.postValue(null);
+                                    refreshOrLoadMore.setValue(true);
                                 }
                             } else {
-                                if (!resp.dataList.isEmpty()) {
+                                if (resp.dataList != null && resp.dataList.size() > 0) {
                                     List<CategoryProductEntity> list = categoryProduct.getValue();
                                     list.addAll(resp.dataList);
                                     getPriceAndCartQuantity(context, list);
                                 } else {
                                     refreshOrLoadMore.setValue(true);
-                                    isHaveNext = 0;
-                                    sequenceId = "";
-                                    categoryProduct.postValue(null);
                                 }
                             }
                             isHaveNext = resp.isHaveNext;
                             sequenceId = StringUtil.isEmpty(resp.sequenceId) ? "" : resp.sequenceId;
+
                         } else {
-                            categoryProduct.postValue(Collections.emptyList());
-                            isHaveNext = 0;
-                            sequenceId = "";
+                            if (isNewProduct == 1) {
+                                categoryProduct.postValue(null);
+                            }
+                            refreshOrLoadMore.setValue(true);
                         }
                     } else {
-                        categoryProduct.postValue(null);
+                        if (isNewProduct == 1) {
+                            categoryProduct.postValue(null);
+                        }
+                        refreshOrLoadMore.setValue(true);
                     }
 
                 }, throwable -> {
@@ -328,18 +329,18 @@ public class CategoryViewModel extends BaseViewModel {
         return builder.toString();
     }
 
-    public void addCart(BaseFragment context, String goodsId, int num) {
-        AddCartReq params = AddCartReq.getParams();
-        params.detail = new AddCartReq.GoodsReq(0, num, goodsId);
-        Disposable subscribe = RetrofitClient.getInstance()
-                .getNewApiService()
-                .addCart2(params)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    addCartSuccess.setValue(result.isSuccess());
-                }, throwable -> {
-                    addCartSuccess.setValue(false);
-                });
-    }
+//    public void addCart(BaseFragment context, String goodsId, int num) {
+//        AddCartReq params = AddCartReq.getParams();
+//        params.detail = new AddCartReq.GoodsReq(0, num, goodsId);
+//        Disposable subscribe = RetrofitClient.getInstance()
+//                .getNewApiService()
+//                .addCart2(params)
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(result -> {
+//                    addCartSuccess.setValue(result.isSuccess());
+//                }, throwable -> {
+//                    addCartSuccess.setValue(false);
+//                });
+//    }
 }

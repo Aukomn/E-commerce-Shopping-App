@@ -6,7 +6,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="8dp"
-
     android:background="#ffffff"
 
     android:orientation="vertical"
@@ -30,16 +29,16 @@
                 android:layout_height="wrap_content"
 
                 android:layout_marginTop="@dimen/dp_6"
-                android:visibility="visible">
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/tv_manjian"
                     android:layout_width="wrap_content"
-                    android:layout_marginRight="4dp"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="8dp"
-                    android:layout_centerVertical="true"
-
+                    android:layout_marginRight="4dp"
+                    android:layout_marginTop="@dimen/dp_2"
+                    android:layout_alignTop="@id/go_coudan"
                     android:background="@drawable/shape_3dp_manjian"
                     android:gravity="bottom"
                     android:paddingHorizontal="@dimen/dp_4"
@@ -51,12 +50,12 @@
                     android:id="@+id/tips"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_alignTop="@id/go_coudan"
                     android:layout_centerVertical="true"
-                    android:layout_toRightOf="@id/tv_manjian"
-                    android:layout_alignTop="@id/tv_manjian"
-                    android:gravity="center|left"
                     android:layout_marginRight="@dimen/dp_4"
                     android:layout_toLeftOf="@id/go_coudan"
+                    android:layout_toRightOf="@id/tv_manjian"
+                    android:gravity="center|left"
                     android:text=""
                     android:textColor="@color/main_tv_color"
                     android:textSize="13sp" />
@@ -65,8 +64,9 @@
                     android:id="@+id/go_coudan"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+
                     android:layout_alignParentRight="true"
-                    android:layout_centerVertical="true"
                     android:layout_marginRight="@dimen/dp_8"
                     android:drawableRight="@mipmap/person_info_arrow"
                     android:text="去凑单" />
@@ -94,13 +94,13 @@
                     android:id="@+id/cuxiao_line_down"
                     android:layout_width="1dp"
                     android:layout_height="wrap_content"
-                    android:layout_alignBottom="@id/pri_lin"
-                    android:minHeight="@dimen/dp_50"
                     android:layout_alignLeft="@id/cb_item_choice"
                     android:layout_alignTop="@id/cb_item_choice"
+                    android:layout_alignBottom="@id/pri_lin"
                     android:layout_marginLeft="10dp"
                     android:layout_marginTop="@dimen/dp_17"
                     android:background="@color/color_eeeeee"
+                    android:minHeight="@dimen/dp_50"
                     android:visibility="gone" />
 
                 <CheckBox
@@ -190,12 +190,12 @@
                         android:layout_toRightOf="@+id/goods_img"
                         android:background="@drawable/shape_new_people_price"
                         android:gravity="bottom"
-                        android:visibility="gone"
-android:paddingLeft="@dimen/dp_1"
+                        android:paddingLeft="@dimen/dp_1"
                         android:paddingRight="@dimen/dp_1"
                         android:text=""
                         android:textColor="@color/white"
-                        android:textSize="12sp" />
+                        android:textSize="12sp"
+                        android:visibility="gone" />
 
                     <TextView
                         android:layout_width="wrap_content"

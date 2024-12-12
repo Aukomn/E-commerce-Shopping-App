@@ -36,7 +36,7 @@ public class ReviewsActivity extends HyperBaseActivity {
     private ActivityReviewsBinding binding;
     private ReviewsViewModel viewModel;
     private BaseQuickAdapter<ReviewsData, BaseViewHolder> adapter;
-    private final int limit = 10;
+    private final int limit = 20;
     private int sortBy = 0;
     private int key = 0;
     private int page = 1;
@@ -49,6 +49,8 @@ public class ReviewsActivity extends HyperBaseActivity {
         binding = ActivityReviewsBinding.inflate(LayoutInflater.from(this));
         setContentView(binding.getRoot());
         ImmersionBar.with(this).titleBar(binding.toolbar).statusBarDarkFont(true).init();
+        binding.appBar.setBackgroundColor(Color.TRANSPARENT);
+        binding.appBar.setOutlineProvider(null);
         initIntent();
         initViewModel();
         initView();
@@ -79,8 +81,9 @@ public class ReviewsActivity extends HyperBaseActivity {
             if (it.size() != limit) {
                 binding.srlRefresh.setEnableLoadMore(false);
             }
-            binding.recycler.setVisibility(it.isEmpty() ? View.GONE : View.VISIBLE);
             binding.srlRefresh.finishLoadMore();
+            if (page != 1 && it.isEmpty()) return;
+            binding.recycler.setVisibility(it.isEmpty() ? View.GONE : View.VISIBLE);
             int position = adapter.getData().size();
             adapter.addData(it);
             adapter.notifyItemRangeChanged(position, it.size());
@@ -165,6 +168,7 @@ public class ReviewsActivity extends HyperBaseActivity {
         binding.srlRefresh.setOnLoadMoreListener(refreshLayout -> viewModel.fetchCommonList(getGoodsId(), key, limit, page, tagId, tagName, sortBy));
         binding.tvSortDefault.setOnClickListener(v -> {
             if (sortBy == 0) return;
+            binding.srlRefresh.setEnableLoadMore(true);
             binding.tvSortDefault.setTextColor(0xff111314);
             binding.tvSortTime.setTextColor(0xff888e91);
             sortBy = 0;
@@ -172,6 +176,7 @@ public class ReviewsActivity extends HyperBaseActivity {
         });
         binding.tvSortTime.setOnClickListener(v -> {
             if (sortBy == 1) return;
+            binding.srlRefresh.setEnableLoadMore(true);
             binding.tvSortDefault.setTextColor(0xff888e91);
             binding.tvSortTime.setTextColor(0xff111314);
             sortBy = 1;

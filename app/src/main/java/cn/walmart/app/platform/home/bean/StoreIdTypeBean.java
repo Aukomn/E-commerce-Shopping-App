@@ -7,6 +7,15 @@ public class StoreIdTypeBean {
     private long storeId;
     /** 距离 */
     private double storeDistance;
+    private long storeCoverageId;
+
+    public long getStoreCoverageId() {
+        return storeCoverageId;
+    }
+
+    public void setStoreCoverageId(long storeCoverageId) {
+        this.storeCoverageId = storeCoverageId;
+    }
 
     public void setStoreDistance(double storeDistance) {
         this.storeDistance = storeDistance;

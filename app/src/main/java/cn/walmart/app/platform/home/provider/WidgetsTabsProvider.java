@@ -615,32 +615,37 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         if(mPageNum > 1){
             params.put("sequenceId", 0);
         }
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getProductHome(params)
-                .map(new ResultCodeTransformFunction<>())
-                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    mFragment.hideLoading();
-                    if(result == null || result.getListObj() == null || result.getListObj().isEmpty()){
-                        canLoadMore = false;
+        try {
+            RetrofitClient.getInstance()
+                    .getNewApiService()
+                    .getProductHome(params)
+                    .map(new ResultCodeTransformFunction<>())
+                    .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                    .subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(result -> {
+                        mFragment.hideLoading();
+                        if(result == null || result.getListObj() == null || result.getListObj().isEmpty()){
+                            canLoadMore = false;
 //                        helper.setGone(R.id.load_tips, false);
-                        if(mPageNum == 1 && mGoodsAdapter != null){
-                            mGoodsAdapter.setNewData(null);
+                            if(mPageNum == 1 && mGoodsAdapter != null){
+                                mGoodsAdapter.setNewData(null);
+                            }
+                            return;
                         }
-                        return;
-                    }
-                    canLoadMore = result.isHasMore();
-                    //分类
+                        canLoadMore = result.isHasMore();
+                        //分类
 //                    if(refreshCate) setCategory(helper, result.getNavCategoryList());
-                    //获取价格再一起显示
-                    getPriceStockList(helper, result.getListObj());
-                }, throwable -> {
-                    mFragment.hideLoading();
-                    Timber.e(throwable, throwable.getMessage());
-                });
+                        //获取价格再一起显示
+                        getPriceStockList(helper, result.getListObj());
+                    }, throwable -> {
+                        mFragment.hideLoading();
+                        Timber.e(throwable, throwable.getMessage());
+                    });
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
     //获取价格
@@ -652,31 +657,38 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             goodsIdList.add(obj.getMpId());
         }
         String goodsId = String.join(",", goodsIdList);
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .pricestockNew(goodsId, SysGlobal.getAreaCode(), "1", "7",
-                        "3", "1","1",ShareInfo.getInstance().getPositioner())
-                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    if(result != null && result.getData() != null){
-                        for (GoodModuleDataBean.ListObj obj : listObj) {
-                            for (PriceNewBean.Data plist : result.getData()) {
-                                if (obj.getMpId().equals(plist.getMpId() + "")) {
-                                    obj.setPricedData(plist);
+        try {
+            RetrofitClient.getInstance()
+                    .getNewApiService()
+                    .pricestockNew(goodsId, SysGlobal.getAreaCode(), "1", "7",
+                            "3", "1","1",ShareInfo.getInstance().getPositioner())
+                    .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                    .subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(result -> {
+                        if(result != null && result.getData() != null){
+                            for (GoodModuleDataBean.ListObj obj : listObj) {
+                                for (PriceNewBean.Data plist : result.getData()) {
+                                    if (obj.getMpId().equals(plist.getMpId() + "")) {
+                                        obj.setPricedData(plist);
+                                    }
                                 }
                             }
+                        }else {
+                            LogUtils.d(TAG,"getPriceStockList error or null");
                         }
-                    }
-                    setMultiItem(helper, listObj);
-                    getGoodsCount(listObj);
+                        setMultiItem(helper, listObj);
+                        getGoodsCount(listObj);
 
-                }, throwable -> {
-                    setMultiItem(helper, listObj);
-                    //getListMpPurchaseByMpIds(goodsIdList, helper, listObj, total);
-                    Timber.e(throwable, throwable.getMessage());
-                });
+                    }, throwable -> {
+                        setMultiItem(helper, listObj);
+                        //getListMpPurchaseByMpIds(goodsIdList, helper, listObj, total);
+                        Timber.e(throwable, throwable.getMessage());
+                    });
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
     @SuppressLint("CheckResult")
@@ -690,38 +702,43 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
             ids.append(entity.getMpId());
         }
         String storePositions = ShareInfo.getInstance().getPositioner();
-        RetrofitClient.getInstance()
-                .getNewApiService()
-                .getCartDetail(1, 1, storePositions, ids.toString())
-                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribe(result -> {
-                    if(result == null || result.getData() == null){
-                        LogUtils.d(TAG,"getGoodsCount empty");
-                        return;
-                    }
-                    Map<String, Integer> cartCountMap = result.getData();
-                    // 获取值的集合的迭代器
-                    for (Map.Entry<String, Integer> entry : cartCountMap.entrySet()) {
-                        LogUtils.d(TAG,"getGoodsCount "+entry.getKey()+":"+entry.getValue());
-                    }
+        try {
+            RetrofitClient.getInstance()
+                    .getNewApiService()
+                    .getCartDetail(1, 1, storePositions, ids.toString())
+                    .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(result -> {
+                        if(result == null || result.getData() == null){
+                            LogUtils.d(TAG,"getGoodsCount empty");
+                            return;
+                        }
+                        Map<String, Integer> cartCountMap = result.getData();
+                        // 获取值的集合的迭代器
+                        for (Map.Entry<String, Integer> entry : cartCountMap.entrySet()) {
+                            LogUtils.d(TAG,"getGoodsCount "+entry.getKey()+":"+entry.getValue());
+                        }
 
-                    if (result.isSuccess() && !cartCountMap.isEmpty()) {
-                        for (int i = 0; i < mCatList.size(); i++) {
-                            GoodModuleDataBean.ListObj entity =  mCatList.get(i);
-                            String key = entity.getMpId();
-                            if (cartCountMap.containsKey(key)) {
-                                if(cartCountMap.get(key) != null){
-                                    entity.setQuantityInCart(cartCountMap.get(key).intValue());
-                                    mGoodsAdapter.notifyItemChanged(i);
+                        if (result.isSuccess() && !cartCountMap.isEmpty()) {
+                            for (int i = 0; i < mCatList.size(); i++) {
+                                GoodModuleDataBean.ListObj entity =  mCatList.get(i);
+                                String key = entity.getMpId();
+                                if (cartCountMap.containsKey(key)) {
+                                    if(cartCountMap.get(key) != null){
+                                        entity.setQuantityInCart(cartCountMap.get(key).intValue());
+                                        mGoodsAdapter.notifyItemChanged(i);
+                                    }
                                 }
                             }
                         }
-                    }
-                }, throwable -> {
-                    ToastUtil.alertCenter(mFragment.requireContext(), throwable.getMessage());
-                });
+                    }, throwable -> {
+                        ToastUtil.alertCenter(mFragment.requireContext(), throwable.getMessage());
+                    });
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+
     }
 
     public void setMultiItem(BaseViewHolderExt helper, List<GoodModuleDataBean.ListObj> listObj) {
@@ -733,7 +750,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
         if(mGoodsAdapter == null){
             mGoodsAdapter = new BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt>(
-                    R.layout.fragment_new_home_goods_two_columns_item3, listObj) {
+                    R.layout.item_tabs_recommond_goods, listObj) {
                 @SuppressLint("UseCompatLoadingForDrawables")
                 @Override
                 protected void convert(@NonNull BaseViewHolderExt helper, GoodModuleDataBean.ListObj item) {
@@ -745,7 +762,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext,24)) / 2 ;
                     try {
                         ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
-                        Glide.with(mFragment).asBitmap().load(item.getPicUrl()).into(new SimpleTarget<Bitmap>() {
+                        Glide.with(mFragment).asBitmap().load(item.getPicUrl())
+                                .placeholder(R.drawable.image_product_placeholder).into(new SimpleTarget<Bitmap>() {
                             @Override
                             public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                                 int width = resource.getWidth();
@@ -858,8 +876,8 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             TextView tv_recommend_goods_description = helper.getView(R.id.tv_recommend_goods_description);
                             tv_recommend_goods_description.setText(item.getMpName());
                         }
-                        helper.setGone(R.id.icon, false);
-                        helper.setGone(R.id.ping_fen,false);
+//                        helper.setGone(R.id.icon, false);
+//                        helper.setGone(R.id.ping_fen,false);
                         ImageView ivAdd = helper.getView(R.id.add);
                         if (item.getPricedData().getStockNum() > 0) {
                             helper.setGone(R.id.tv_failure_state, false);

@@ -31,4 +31,85 @@
        android:id="@+id/tv_id"
        android:layout_width="wrap_content"
        android:layout_height="wrap_content"/>
+
+   <androidx.constraintlayout.widget.ConstraintLayout
+       android:id="@+id/ctl_rider"
+       android:visibility="gone"
+       app:layout_constraintTop_toBottomOf="@+id/logistics_iv"
+       android:layout_width="match_parent"
+       android:layout_height="wrap_content">
+
+      <ImageView
+          android:id="@+id/view1"
+          android:layout_width="1dp"
+          android:layout_height="6dp"
+          android:visibility="invisible"
+          android:background="@color/color_c9cdcf"
+          app:layout_constraintLeft_toLeftOf="@id/iv"
+          app:layout_constraintRight_toRightOf="@id/iv"
+          app:layout_constraintTop_toTopOf="parent" />
+
+      <ImageView
+          android:id="@+id/iv"
+          android:layout_width="8dp"
+          android:layout_height="8dp"
+          android:layout_marginLeft="16dp"
+          android:background="@drawable/shape_c9cdcf_16"
+          app:layout_constraintLeft_toLeftOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/view1" />
+
+      <ImageView
+          android:id="@+id/view2"
+          android:layout_width="1dp"
+          android:layout_height="80dp"
+          android:background="@color/color_c9cdcf"
+          app:layout_constraintLeft_toLeftOf="@id/iv"
+          app:layout_constraintRight_toRightOf="@id/iv"
+          app:layout_constraintTop_toBottomOf="@+id/iv" />
+
+      <TextView
+          android:id="@+id/tv_remark"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginLeft="8dp"
+          android:textSize="14sp"
+          android:text="商品配送中"
+       android:textColor="@color/color_111314"
+          app:layout_constraintLeft_toRightOf="@+id/iv"
+          app:layout_constraintTop_toTopOf="parent" />
+
+      <TextView
+          android:id="@+id/tv_rider"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:textSize="14sp"
+          android:text="配送员 "
+          android:textColor="@color/color_111314"
+          app:layout_constraintLeft_toLeftOf="@+id/tv_remark"
+          app:layout_constraintTop_toBottomOf="@+id/tv_remark" />
+
+      <TextView
+          android:id="@+id/tv_contact"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:textSize="14sp"
+          android:layout_marginLeft="30dp"
+          android:textColor="@color/color_0787f3"
+          android:text="联系骑手"
+          app:layout_constraintLeft_toRightOf="@+id/tv_rider"
+          app:layout_constraintTop_toBottomOf="@+id/tv_remark" />
+
+      <TextView
+          android:id="@+id/tv_time"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="4dp"
+          android:textSize="14sp"
+          android:text="时间 "
+          app:layout_constraintLeft_toLeftOf="@+id/tv_remark"
+          app:layout_constraintTop_toBottomOf="@+id/tv_rider" />
+   </androidx.constraintlayout.widget.ConstraintLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

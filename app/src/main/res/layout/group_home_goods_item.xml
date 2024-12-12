@@ -34,7 +34,7 @@
                     android:layout_height="25dp"
                     android:layout_marginLeft="@dimen/dp_12"
                     android:layout_marginRight="@dimen/dp_8"
-                    android:src="@mipmap/group_kuai_di_icon"/>
+               />
 
             <cn.walmart.app.widget.TagTextView
                 android:id="@+id/title"

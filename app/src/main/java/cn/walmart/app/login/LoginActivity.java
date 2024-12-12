@@ -43,6 +43,7 @@ import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -82,6 +83,7 @@ public class LoginActivity extends HyperBaseActivity {
 
     private boolean authing;
     private String unionLoginId;
+    private String shareCode;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -137,6 +139,9 @@ public class LoginActivity extends HyperBaseActivity {
     private void initView() {
         initPrivacyText();
         initSDKText();
+
+        shareCode = CacheUtil.loadPrefsString(App.getInstance(), "shareCode", "");
+//        binding.editPhoneInviteCode.setText(StringUtil.isEmpty(shareCode) ? "" : shareCode);
     }
 
     private Observable<List<EntryTerm>> fetchProtocol(int protocolId) {
@@ -180,6 +185,7 @@ public class LoginActivity extends HyperBaseActivity {
         Disposable subscribe = (binding.groupRegister.getVisibility() == View.VISIBLE ? bindPhone() : gotoLogin())
                 .flatMap(it -> {
                     final String json = CacheUtil.loadPrefsString(getApplicationContext(), "entry_protocol", null);
+                    CacheUtil.removePrefs(App.getInstance(), "shareCode");
                     final List<SignEntry> entries = new Gson().fromJson(json, new TypeToken<List<SignEntry>>() {
                     }.getType());
                     if (entries != null && it != null && it.getSuccess()) {
@@ -367,8 +373,10 @@ public class LoginActivity extends HyperBaseActivity {
                     }
                     options.put("positioner", positioner);
                     options.put("mobile", mobile);
+                    options.put("shareCode", shareCode);
                     options.put("captchas", phoneCode);
-                    options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
+//                    options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
+                    options.put("bpId", "");
                     options.put("deviceInfo", getDeviceInfo());
                     return RetrofitClient.getInstance()
                             .getNewApiService()
@@ -456,6 +464,7 @@ public class LoginActivity extends HyperBaseActivity {
                         positioner = "";
                     }
                     options.put("positioner", positioner);
+                    options.put("shareCode", shareCode);
                     options.put("captchas", Objects.requireNonNull(binding.editPhoneSmsCode.getText()).toString());
                     options.put("mobile", RSAEncryption.getRSAEncryption(
                             it.getData().getVersion(),

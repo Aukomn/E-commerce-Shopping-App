@@ -227,7 +227,7 @@ public class MoneyCardFragment extends BaseFragment {
         }*/
         lm = new GridLayoutManager(this.requireContext(), 4);
         rvList.setLayoutManager(lm);
-        if (status == 0) {
+        if (status == 0 || status == 3 || status == 4) {
             mAdapter = new CouponListAdapter(R.layout.item_money_card_list_no);
         } else {
             mAdapter = new CouponListAdapter(R.layout.item_money_card_list);
@@ -538,18 +538,23 @@ public class MoneyCardFragment extends BaseFragment {
             tvBuy.setText("立即开通");
             tvBuyAgain.setText("立即开通");
             tvMoneyCardSlogan.setText("超值券包 多用多省");
-        } else {
+        } else {//status 1，2，3
             ivBg.setImageResource(R.mipmap.bg_money_card_top);
             ivNoBg.setVisibility(View.GONE);
             groupCardHave.setVisibility(View.VISIBLE);
             tvMoneyCardSlogan.setText("本月还有 " + cardBean.getCanUsedCouponNum() + " 张券可用");
             //顶部优惠券总信息
-            if (cardBean.getIsSave() == 1) {
-                tvHave1.setText("本月累计已省");
-                tvHaveValue.setText(floatToString(cardBean.getOrderMoney()));
-            } else {
+            if (status == 3){
                 tvHave1.setText("本月最高可省");
                 tvHaveValue.setText(floatToString(cardBean.getTotalMoney()));
+            }else {
+                if (cardBean.getOrderMoney() >0){
+                    tvHave1.setText("本月累计已省");
+                    tvHaveValue.setText(floatToString(cardBean.getOrderMoney()));
+                }else {
+                    tvHave1.setText("本月最高可省");
+                    tvHaveValue.setText(floatToString(cardBean.getTotalMoney()));
+                }
             }
             if (cardBean.getCurrentDetail() != null) {
                 if (status == 1 || status == 2) {//未过期
@@ -602,11 +607,16 @@ public class MoneyCardFragment extends BaseFragment {
             cardNo = applyInfo.getNo();
             moneyCardRuleStr = applyInfo.getInformation();
             tvCardPriceRealBottom.setText(floatToString(applyInfo.getReceiveValue()));
-            tvCardPriceBottom.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
             tvCardPriceReal.setText(floatToString(applyInfo.getReceiveValue()));
-            tvCardPrice.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
+            if (applyInfo.getCrossedPrice()>0f){
+                tvCardPriceBottom.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
+                tvCardPrice.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
+            }else {
+                tvCardPriceBottom.setText("");
+                tvCardPrice.setText("");
+            }
         }
-        if (currentInfo != null) {
+        if (status != 3 && currentInfo != null) {//已过期状态，不取currentDetail
             if (currentInfo.getBackgroundUrl()!= null && !currentInfo.getBackgroundUrl().isEmpty()){
                 backgroundUrl = currentInfo.getBackgroundUrl();
             }
@@ -664,7 +674,7 @@ public class MoneyCardFragment extends BaseFragment {
             }
             TextView tvItemStatus = helper.getView(R.id.tvItemStatus);
             ConstraintLayout clItem = helper.getView(R.id.clItem);
-            if (status == 0) {//未开卡
+            if (status == 0 || status == 3 || status == 4) {//未开卡
                 tvItemStatus.setTextColor(Color.parseColor("#014680"));
                 tvItemStatus.setText(cardType);
                 clItem.setBackgroundResource(R.mipmap.bg_money_card_item_no);

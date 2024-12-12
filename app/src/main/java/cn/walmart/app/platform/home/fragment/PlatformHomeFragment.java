@@ -39,7 +39,6 @@ import com.alibaba.fastjson.JSONArray;
 import com.amap.api.maps2d.model.LatLng;
 import com.azhon.appupdate.config.UpdateConfiguration;
 import com.azhon.appupdate.manager.DownloadManager;
-import com.azhon.appupdate.utils.ApkUtil;
 import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
@@ -65,6 +64,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -253,6 +253,11 @@ public class PlatformHomeFragment extends BaseFragment {
     ImageView bgHomeTop;
     @BindView(R.id.ly_search_style_A)
     LinearLayout ly_search_style_A;
+    @BindView(R.id.llLocationAddress)
+    LinearLayout llLocationAddress;
+
+    @BindView(R.id.tv_message_badge_style_A)
+    BadgeValueTextView badgeValueTextView;
 
     QuickPopup mFullScreenPlayerPopup;
 
@@ -576,11 +581,16 @@ public class PlatformHomeFragment extends BaseFragment {
         int LL_SEARCH_MAX_TOP_MARGIN = dp2px(getActivity(), 49f);//布局默认展开时顶部距离
         int LL_SEARCH_MAX_WIDTH = getScreenWidth(getActivity()) - dp2px(getActivity(), 30f);//布局默认展开时的宽度
 //       val LL_SEARCH_MIN_WIDTH = getScreenWidth(this) - dp2px(this, 82f);//布局关闭时的宽度  安 居客的效果的代码
-        int LL_SEARCH_MIN_WIDTH = getScreenWidth(getActivity()) - dp2px(getActivity(), 40f);//布局关闭时的宽度  京东效果
+        int LL_SEARCH_MIN_WIDTH = getScreenWidth(getActivity()) - dp2px(getActivity(), 50f);//布局关闭时的宽度  京东效果
         int TV_TITLE_MAX_TOP_MARGIN = dp2px(getActivity(), 11.5f);
+        final int screenHeight = ScreenUtil.getDisplayHeight();
         search_sv_view.setOnAnimationScrollListener(new AnimationNestedScrollView.OnAnimationScrollChangeListener() {
             @Override
             public void onScrollChanged(Float dy) {
+                EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
+                        .setHolderStatus(dy > screenHeight));
                 float searchLayoutNewTopMargin = LL_SEARCH_MAX_TOP_MARGIN - dy;
 //                var searchLayoutNewWidth: Float =
 //                    LL_SEARCH_MAX_WIDTH - dy * 0.5f //此处 * 1.3f 可以设置搜索框宽度缩放的速率  安 居客的效果的代码
@@ -598,7 +608,6 @@ public class PlatformHomeFragment extends BaseFragment {
                     setTitlte(true);
                     mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_F3F5F6));
                 }else {
-//                    setTitlte(false);
                     setStatusBarColor();
                     iv_location_icon_style_A.setVisibility(View.VISIBLE);
                     ivSearchLocation.setVisibility(View.GONE);
@@ -609,11 +618,23 @@ public class PlatformHomeFragment extends BaseFragment {
                 if (titleAlpha < 0) {
                     titleAlpha = 0f;
                 }
+                llLocationAddress.setAlpha(titleAlpha);
                 titleLayoutParams.topMargin = (int)titleNewTopMargin;
                 ly_search_style_A.setLayoutParams(titleLayoutParams);
                 searchLayoutParams.topMargin =(int) searchLayoutNewTopMargin;
                 searchLayoutParams.width = (int)searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
+                //判断页签组件导航是否滚动到顶部
+                final LinearLayoutManager linearLayoutManager = (LinearLayoutManager) mContainerRV.getLayoutManager();
+                final int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();
+                if (firstVisibleItemPosition == mContainerRV.getLayoutManager().getItemCount() - 1 && lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS) {
+                    if (layoutCategoryFilter != null) {
+                        showTab();
+                        layoutCategoryFilter.setVisibility(View.VISIBLE);
+                    }
+                } else {
+                    if (layoutCategoryFilter != null) layoutCategoryFilter.setVisibility(View.GONE);
+                }
 
             }
         });
@@ -717,7 +738,7 @@ public class PlatformHomeFragment extends BaseFragment {
     private void initRecyclerView() {
         linearLayoutManager = new LinearLayoutManager(getContext());
         mContainerRV.setLayoutManager(linearLayoutManager);
-        mContainerRV.addOnScrollListener(getOnScrollChangeListener());
+        //mContainerRV.addOnScrollListener(getOnScrollChangeListener());
         mContainerRV.setItemViewCacheSize(20);
         mContainerRV.setHasFixedSize(true);
         mContainerRV.setItemAnimator(null);
@@ -725,6 +746,7 @@ public class PlatformHomeFragment extends BaseFragment {
         mCmsHomeAdapter.openLoadAnimation(BaseQuickAdapter.ALPHAIN);
         mCmsHomeAdapter.setEnableLoadMore(true);
         mCmsHomeAdapter.setHeaderFooterEmpty(false, false);
+        mCmsHomeAdapter.getItem(lastCmsTypeNum);
         mContainerRV.setAdapter(mCmsHomeAdapter);
         mRefreshLy.setEnableLoadMore(false);
         mRefreshLy.setOnMultiPurposeListener(new SimpleMultiPurposeListener() {
@@ -783,46 +805,58 @@ public class PlatformHomeFragment extends BaseFragment {
     private void updataAPKData() {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getUpgrade2(0, "com.walmart.o2o")
+                .getUpgrade2(0, "cn.walmart.o2o")
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     if (result.isSuccessful()) {
-                        String name = "v" + AppUtil.getAppVersionName(getContext());
-                        if (!StringUtil.isEmpty(result.getData().forcedUpdateVersionCode)) {
-                            final int netForcedUpdateVersionCode = StringUtil.parseInt(result.getData().forcedUpdateVersionCode.replace(".", ""));
-                            if (netForcedUpdateVersionCode > ApkUtil.getVersionCode(getContext())) {
-                                result.getData().updateFlag = 1;
-                            }
+                        //更新标志位(0:不更新,1:更新)
+                        if(AppUtil.getAppVersionName(getContext()).equals(result.getData().versionCode)){
+                            return;
                         }
+                        //result.getData().updateFlag = 1;//测试用，让它更新
                         if (result.getData().updateFlag != 0) {
-                            if (name.equals(result.getData().versionCode.concat("v"))) {
-                                if (!name.equals(result.getData().versionCode)) {
-                                    updateAPK(result.getData().obtainUrl, result.getData().describe, result.getData().updateType == 2, result.getData().versionCode, result.getData().forcedUpdateVersionCode);
-                                }
-                            } else {
-                                if (!AppUtil.getAppVersionName(getContext()).equals(result.getData().versionCode)) {
-                                    updateAPK(result.getData().obtainUrl, result.getData().describe, result.getData().updateType == 2, result.getData().versionCode, result.getData().forcedUpdateVersionCode);
-
-                                }
+                            if(AppUtil.getAppVersionName(getContext()).equals(result.getData().versionCode)){
+                                return;
                             }
+                            //updateAPK(result.getData().obtainUrl, result.getData().describe, result.getData().updateType == 2, result.getData().versionCode);
+                            getUpdateInfo(result.getData().obtainUrl, result.getData().describe, result.getData().updateType == 2, result.getData().versionCode);
                         }
-
                     }
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
 
+    private void getUpdateInfo(String url, String describe, boolean forcedUpgrade, String versionCode) {
+        getAgreeInfo(url, describe, forcedUpgrade, versionCode);
+    }
 
-    private void updateAPK(String url, String describe, boolean forcedUpgrade, String versionCode, String forcedUpdateVersionCode) {
+
+    /**
+     * 获取更新内容
+     */
+    @SuppressLint("CheckResult")
+    private void getAgreeInfo(String url, String describe, boolean forcedUpgrade, String versionCode) {
+        RetrofitClient.getInstance().getNewApiService()
+                .getEntryTermNew("1013")
+                .map(new ResultCodeTransformFunction<>())
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(infoBean -> {
+                    /*if (infoBean != null) {
+                        tvAgreeInfo.setText(Html.fromHtml(infoBean.content));
+                    }*/
+                    updateAPK(url, infoBean.content, forcedUpgrade, versionCode);
+                }, throwable -> {
+                    updateAPK(url, "", forcedUpgrade, versionCode);
+                });
+    }
+
+
+    private void updateAPK(String url, String describe, boolean forcedUpgrade, String versionCode) {
+        //forcedUpgrade = true;//测试用，让它强制更新
         final int netVersion = StringUtil.parseInt(versionCode.replace(".", ""));
-        if (!StringUtil.isEmpty(forcedUpdateVersionCode)) {
-            final int netForcedUpdateVersionCode = StringUtil.parseInt(forcedUpdateVersionCode.replace(".", ""));
-            if (netForcedUpdateVersionCode > ApkUtil.getVersionCode(getContext())) {
-                forcedUpgrade = true;
-            }
-        }
         UpdateConfiguration configuration = new UpdateConfiguration()
                 //输出错误日志
                 .setEnableLog(true)
@@ -1046,7 +1080,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     homeAdPopup.setBackgroundColor(Color.parseColor("#af000000"));
                     homeAdPopup.setImg(imageUrl, v -> {
                         if (v.getId() == R.id.iv_image) {
-                            LinkDataUtil.setLinkClick(PlatformHomeFragment.this, linkBean);
+                            LinkDataUtil.setLinkClick(((BaseFragment)getParentFragment()), linkBean);
                             if (homeAdPopup != null) {
                                 homeAdPopup.dismiss();
                             }
@@ -1104,8 +1138,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     //背景颜色
                     String bgImg = ReleasePageBeans.getBgImg();
                     if (bgImg == null || bgImg.isEmpty()){
-                        bgHomeTop.setBackgroundColor(Color.parseColor("#0787f3"));
+                        bgHomeTop.setImageResource(R.color.color_0787f3);
                     }else {
+                        mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
                         Glide.with(getContext()).load(bgImg).into(bgHomeTop);
                     }
                     /*String bgColor = ReleasePageBeans.getBgColor();
@@ -1172,7 +1207,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     multiItems.add(platformPageMultiItem);
                     tabTVB = module.getTemplateVariable();
                 } else if ("goods".equals(widgets_type)) {//商品模块组件 一行两列商品
-                    PlatformPageMultiItem platformPageMultiItem = null;
+                    /*PlatformPageMultiItem platformPageMultiItem = null;
                     if (module.getTemplateVariable() != null) {
                         if (null != module.getTemplateVariable().getTitleText() && "新人尝鲜价".equals(module.getTemplateVariable().getTitleText())) {
                             platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
@@ -1186,19 +1221,19 @@ public class PlatformHomeFragment extends BaseFragment {
                             platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2_FIX_NUM, module);
                             platformPageMultiItem.setIsLastWidgets(false);
                         }
-                    }
-                    if (platformPageMultiItem != null) {
-                        multiItems.add(platformPageMultiItem);
-                    }
+                    }*/
+
+                    PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
+                    multiItems.add(platformPageMultiItem);
                 } else if ("img-map".equals(widgets_type)) {//热区图组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
                 } else if ("showcase".equals(widgets_type)) {//橱窗组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
                 } else if ("goods-recommend".equals(widgets_type)) {//商品推荐组件
-                    PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2, module);
+                    PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
                     if (id == module.getId()) {
                         platformPageMultiItem.setIsLastWidgets(true);
-                        lastCmsTypeNum = CmsHomeAdapter.ITEM_GOODS_R1C2;
+                        lastCmsTypeNum = CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY;
                     }
                     multiItems.add(platformPageMultiItem);
                 } else if ("coupon".equals(widgets_type)) {//优惠券组件
@@ -1316,9 +1351,12 @@ public class PlatformHomeFragment extends BaseFragment {
      * 返回顶部
      */
     public void rollBackTop() {
-        if (mContainerRV != null) {
+        /*if (mContainerRV != null) {
             //nested_scrollview.fullScroll(View.FOCUS_UP);
             mContainerRV.smoothScrollToPosition(0);
+        }*/
+        if (search_sv_view != null){
+            search_sv_view.smoothScrollTo(0,0);
         }
     }
 
@@ -1415,17 +1453,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 }*/
 
 
-                //判断页签组件导航是否滚动到顶部
-                final LinearLayoutManager linearLayoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
-                final int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();
-                if (firstVisibleItemPosition == recyclerView.getLayoutManager().getItemCount() - 1 && lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS) {
-                    if (layoutCategoryFilter != null) {
-                        showTab();
-                        layoutCategoryFilter.setVisibility(View.VISIBLE);
-                    }
-                } else {
-                    if (layoutCategoryFilter != null) layoutCategoryFilter.setVisibility(View.GONE);
-                }
+
 
             }
         };
@@ -1560,7 +1588,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 final ThreeColumnsTitle cateInfo = mAllCateS.get(i);
                 String title = cateInfo.getTitle();
                 cateInfo.setCheck(cate.getTitle().equals(title));
-                if(cate.getTitle().equals(title)){
+                if (cate.getTitle().equals(title)) {
                     smoothScrollToPos(i);
                 }
             }
@@ -1568,8 +1596,8 @@ public class PlatformHomeFragment extends BaseFragment {
         }
     }
 
-    private void smoothScrollToPos(int pos){
-        if (pos!= RecyclerView.NO_POSITION) {
+    private void smoothScrollToPos(int pos) {
+        if (pos != RecyclerView.NO_POSITION) {
             CenterSmoothScroller scroller = new CenterSmoothScroller(rv_category_filter.getContext());
             scroller.setTargetPosition(pos);
             RecyclerView.LayoutManager layoutManager = rv_category_filter.getLayoutManager();
@@ -1602,19 +1630,19 @@ public class PlatformHomeFragment extends BaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLoginSuccess(LoginSuccessEvent loginSuccessEvent) {
         //根据定位获取店铺，positioner
-        if (locationEnable() && isGpsOPen(getContext())) {
-            rl_new_location.setVisibility(View.GONE);
-            homePageLocation(true);
-        } else {
-            rl_new_location.setVisibility(View.VISIBLE);
-            //自动弹位置授权
-            boolean isFirstCome = PreferenceUtil.getBoolean(getContext(), "first_come", true);
-            if (isFirstCome) {
-                rl_new_location.findViewById(R.id.tv_location_open).performClick();
-                PreferenceUtil.putBoolean(getContext(), "first_come", false);
-            }
-            homePageLocation(true);
-        }
+//        if (locationEnable() && isGpsOPen(getContext())) {
+//            rl_new_location.setVisibility(View.GONE);
+//            homePageLocation(true);
+//        } else {
+//            rl_new_location.setVisibility(View.VISIBLE);
+//            //自动弹位置授权
+//            boolean isFirstCome = PreferenceUtil.getBoolean(getContext(), "first_come", true);
+//            if (isFirstCome) {
+//                rl_new_location.findViewById(R.id.tv_location_open).performClick();
+//                PreferenceUtil.putBoolean(getContext(), "first_come", false);
+//            }
+//            homePageLocation(true);
+//        }
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -2015,4 +2043,26 @@ public class PlatformHomeFragment extends BaseFragment {
                 });
     }
 
+    @SuppressLint("CheckResult")
+    private void getUnreadMsg() {
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getUnreadMsg()
+                .compose(bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .timeout(5, TimeUnit.SECONDS)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(unreadMsgBaseReq -> {
+                    if (unreadMsgBaseReq.isSuccess() && unreadMsgBaseReq.getData() != null) {
+                        final int count = unreadMsgBaseReq.getData().unReadMsgCount;
+                        if (count > 0) {
+                            badgeValueTextView.setVisibility(View.VISIBLE);
+                            badgeValueTextView.setText(String.valueOf(count), TextView.BufferType.NORMAL);
+                            return;
+                        }
+                    }
+
+                    badgeValueTextView.setVisibility(View.GONE);
+                }, throwable -> {});
+    }
 }

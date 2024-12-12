@@ -19,6 +19,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.databinding.DialogCancelOrderReason1Binding;
 import cn.walmart.app.databinding.DialogCancelOrderReasonBinding;
 import cn.walmart.app.order.platform.adapter.CancelOrderReasonAdapter;
+import cn.walmart.app.order.platform.adapter.CancelOrderReasonAdapter1;
 import cn.walmart.app.order.platform.bean.CancelOrderReason;
 
 public class ApplySaleOrderReasonDialog1 extends Dialog {
@@ -39,7 +40,7 @@ public class ApplySaleOrderReasonDialog1 extends Dialog {
         binding.tvSubtitle.setVisibility(View.GONE);
         binding.btnSubmit.setText("确定");
         binding.btnClose.setOnClickListener(view -> dismiss());
-        CancelOrderReasonAdapter mAdapter = new CancelOrderReasonAdapter();
+        CancelOrderReasonAdapter1 mAdapter = new CancelOrderReasonAdapter1();
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
         for(int indx=0;indx<list.size();indx++){
             if(list.get(indx).code.equals(returnReason)){

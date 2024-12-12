@@ -71,15 +71,15 @@ public class ShopCartVO {
 
     @DrawableRes
     public int getShopLabelImageRes() {
-        if (ShopType.TYPE_MARKET.equals(getShop_type())) {
-            return R.mipmap.ic_label_markets;
-        } else if (ShopType.TYPE_OVERSEAS.equals(getShop_type()) && getNational_ornot() == 1) {
-            return R.mipmap.ic_label_overseas;
-        } else if (ShopType.TYPE_SELF.equals(getShop_type()) && getNational_ornot() != 1) {
-            return R.mipmap.ic_label_self_run;
-        } else {
+//        if (ShopType.TYPE_MARKET.equals(getShop_type())) {
+//            return R.mipmap.ic_label_markets;
+//        } else if (ShopType.TYPE_OVERSEAS.equals(getShop_type()) && getNational_ornot() == 1) {
+//            return R.mipmap.ic_label_overseas;
+//        } else if (ShopType.TYPE_SELF.equals(getShop_type()) && getNational_ornot() != 1) {
+//            return R.mipmap.ic_label_self_run;
+//        } else {
             return 0;
-        }
+//        }
     }
 
     private String shop_id;

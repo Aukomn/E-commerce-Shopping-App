@@ -63,12 +63,13 @@
             android:layout_marginLeft="@dimen/dp_2"
             android:ellipsize="end"
             android:maxLines="2"/>
+
         <ImageView
             android:id="@+id/iv_new_customer_notice_flag"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@mipmap/icon_home_new_customer_notice"
-            android:layout_marginTop="@dimen/dp_2" />
+            android:layout_marginTop="@dimen/dp_2"
+            android:src="@mipmap/icon_home_new_customer_notice" />
     </RelativeLayout>
     <LinearLayout
         android:layout_width="wrap_content"
@@ -96,7 +97,7 @@
     </LinearLayout>
 
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -105,9 +106,12 @@
 
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/dp_0"
             android:orientation="vertical"
-            android:layout_weight="1">
+            android:gravity="center_vertical"
+            app:layout_constraintTop_toTopOf="@id/rlAdd"
+            app:layout_constraintBottom_toBottomOf="@id/rlAdd"
+            app:layout_constraintStart_toStartOf="parent">
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -117,7 +121,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="¥"
-                    android:textSize="@dimen/sp_14"
+                    android:textSize="@dimen/sp_12"
                     android:textColor="#ED220B"
                     android:textStyle="bold"/>
                 <TextView
@@ -125,7 +129,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="36.9"
-                    android:textSize="@dimen/sp_12"
+                    android:textSize="@dimen/sp_18"
                     android:textColor="#ED220B"
                     android:textStyle="bold" />
 
@@ -135,23 +139,33 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="¥62.9"
-                android:textSize="@dimen/sp_12"
+                android:textSize="@dimen/sp_11"
                 android:textColor="#AFB4B6"
                 android:paddingBottom="@dimen/dp_8"/>
 
         </LinearLayout>
 
         <RelativeLayout
+            android:id="@+id/rlAdd"
             android:layout_width="34dp"
             android:layout_height="34dp"
-            android:layout_marginTop="@dimen/dp_5">
+            android:layout_marginTop="@dimen/dp_5"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
 
             <ImageView
-                android:id="@+id/iv_new_customer_add_shopping_to_cart"
-                android:layout_centerInParent="true"
+                android:id="@+id/ivAddBack"
                 android:layout_width="22dp"
                 android:layout_height="22dp"
-                android:src="@mipmap/add_cart_new" />
+                android:layout_centerInParent="true"
+                android:src="@drawable/bg_text_good_count" />
+
+            <ImageView
+                android:id="@+id/ivAddCart"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_centerInParent="true"
+                android:src="@mipmap/icon_add_white" />
 
             <TextView
                 android:id="@+id/tv_goods_count"
@@ -169,6 +183,6 @@
 
 
         </RelativeLayout>
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </LinearLayout>

@@ -887,21 +887,21 @@ public class OldUserCenterFragment extends BaseFragment {
         setVipUIState(type);
         vipType = type;
         switch (type) {
-            case 11:
-                mIvVip.setImageResource(R.mipmap.icon_vip1);
-                break;
-            case 12:
-                mIvVip.setImageResource(R.mipmap.icon_vip2);
-                break;
-            case 13:
-                mIvVip.setImageResource(R.mipmap.icon_vip3);
-                break;
-            case 14:
-                mIvVip.setImageResource(R.mipmap.icon_vip4);
-                break;
-            case 15:
-                mIvVip.setImageResource(R.mipmap.icon_vip5);
-                break;
+//            case 11:
+//                mIvVip.setImageResource(R.mipmap.icon_vip1);
+//                break;
+//            case 12:
+//                mIvVip.setImageResource(R.mipmap.icon_vip2);
+//                break;
+//            case 13:
+//                mIvVip.setImageResource(R.mipmap.icon_vip3);
+//                break;
+//            case 14:
+//                mIvVip.setImageResource(R.mipmap.icon_vip4);
+//                break;
+//            case 15:
+//                mIvVip.setImageResource(R.mipmap.icon_vip5);
+//                break;
         }
     }
 

@@ -24,6 +24,7 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -34,6 +35,7 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.FileWriteUtils;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentOnlineAftersaleslistorderBinding;
 import cn.walmart.app.databinding.FragmentStoreAftersaleslistorderBinding;
 import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
@@ -72,6 +74,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
         binding.recyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
         afterSalesListorderAdapter=new OnLineAfterSalesListorderAdapter();
         dataDTOList=new ArrayList<>();
+
         binding.recyclerview.setAdapter(afterSalesListorderAdapter);
         binding.tvNodata.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -81,6 +84,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                 myreverseordercenterquerylist();
             }
         });
+
         binding.smartrefreshlayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
@@ -172,10 +176,11 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
     protected int getLayoutId() {
         return R.layout.fragment_online_aftersaleslistorder;
     }
-    String storeId;
+    String storeId,returnFlag;
     @SuppressLint("CheckResult")
     public void getmyorderdetailOrderCode(String orderdetailCode) {
         List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList=new ArrayList<>();
+        List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList=new ArrayList<>();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getmyorderdetailOrderCode(orderdetailCode, "fdpimcsro")
@@ -188,10 +193,11 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                         MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
                         if (myorderdetailOrderBean.getCode().equals("0")) {
                             storeId=myorderdetailOrderBean.getData().getStoreId();
+                            returnFlag=myorderdetailOrderBean.getData().getOrders().get(0).getReturnFlag();
                             List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO>  ordersDTOItems = myorderdetailOrderBean.getData().getOrders().get(0).getItems();
                             for(int index=0;index<ordersDTOItems.size();index++){
                                 if(ordersDTOItems.get(index).getSupportedReturnTypes().isEmpty()){
-
+                                    salefinshList.add(ordersDTOItems.get(index));
                                 }else {
                                     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO> supportedReturnTypes = ordersDTOItems.get(index).getSupportedReturnTypes();
                                     for(int kkk=0;kkk<supportedReturnTypes.size();kkk++){
@@ -199,7 +205,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                                             itemsDTOList.add(ordersDTOItems.get(index));
                                             if(BigDecimalUtils.compareBig1(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum(),"0")){
                                                 ordersDTOItems.get(index).setApplynum(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum());
-
+                                                salefinshList.add(ordersDTOItems.get(index));
                                             }
                                         }
                                     }
@@ -214,7 +220,11 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             }
                             if(itemsDTOList.size()==1){
                                 if(BigDecimalUtils.compareBig2(itemsDTOList.get(0).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum(),"1")==0){
-                                    ((SupportFragment) getParentFragment()).start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList),storeId));
+                                    if(salefinshList.size()==0){
+                                        ((SupportFragment) getParentFragment()).start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList),storeId,"1"));
+                                    }else {
+                                        ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(orderdetailCode));
+                                    }
                                 }else {
                                     ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(orderdetailCode));
                                 }
@@ -272,13 +282,16 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
 
                         } catch (Exception e) {
                             e.printStackTrace();
+                            Log.v("--->myreverseorde",e.getMessage());
                         }
                     }
 
                     @Override
                     public void onError(Throwable e) {
+                        Log.v("--->myreverseorde",e.getMessage());
                         binding.smartrefreshlayout.setVisibility(View.GONE);
                         binding.tvNodata.setVisibility(View.VISIBLE);
+                        hideLoading();
                     }
 
                     @Override

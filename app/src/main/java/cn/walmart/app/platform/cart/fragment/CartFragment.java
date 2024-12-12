@@ -8,6 +8,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
@@ -247,6 +248,15 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         EventBus.getDefault().register(this);
         mRefreshLy.setOnRefreshListener(refreshLayout -> {
             getShopcarInfo();
+        });mRefreshLy.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+             if (event.getAction()==MotionEvent.ACTION_DOWN){
+                 hideSoftInput();
+
+             }
+                return false;
+            }
         });
         mGobackLy.setVisibility(showBack ? View.VISIBLE : View.GONE);
 //        firstItemAdapter = new FirstItemAdapter(mList);
@@ -529,16 +539,25 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     case "130190":
                         notLocationDialog();
                         break;
-                    case "130213":
-                        //您购买的商品价格发生了变化，请重新确认
+                    case "130193":
                         showAutoDismissDialog();
-
-//                        confirmCancelCatDialog(message);
+//                        confirmCancelCatDialog("您购买的商品在当前区域库存不足");
+                        break;
+                    case "130213":
+                        showAutoDismissDialog();
+//                        confirmCancelCatDialog("您购买的商品在当前区域库存不足");
                         break;
                     case "130309":
-                        //商品信息有变化,即将刷新
                         showAutoDismissDialog();
+//                        confirmCancelCatDialog("您购买的商品在当前区域库存不足");
                         break;
+                    case "130211":
+                        // 130193、 130309 、 130213、 130211
+                        //您购买的商品价格发生了变化，请重新确认
+                        showAutoDismissDialog();
+//                        confirmCancelCatDialog(message);
+                        break;
+
                     case "130308":
                         List<CartErrorBean> bean = JSONArray.parseArray(data, CartErrorBean.class);
                         if (bean != null && bean.size() > 0) {
@@ -1071,7 +1090,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
-                        totalPrice.setText(PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2((result.getCartSummary().getTotalOriginalAmount() - result.getCartSummary().getTotalDiscountAmount()) + "")));
+                        totalPrice.setText(PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2((result.getCartSummary().getTotalAmount()) + "")));
                         discount_money.setText("已减¥" + MoneyTextUtils.toMoney2(result.getCartSummary().getTotalDiscountAmount()));
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
@@ -1589,6 +1608,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             baseViewHolder.getView(R.id.goods_img).setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
+                    L.e("YAN", "setFocus");
+
                     //查看商品详情
 //                    start(GoodsDetailFragment.newInstance("" + itemListBean.getStoreMpId()));
                     ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(itemListBean.getStoreMpId())));

@@ -8,55 +8,68 @@
     android:orientation="vertical"
     android:visibility="visible">
 
-    <LinearLayout
-        android:id="@+id/ly_shop_floor"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingTop="@dimen/dp_8"
+        android:layout_marginTop="@dimen/dp_20"
         android:paddingRight="@dimen/dp_12"
-        android:paddingBottom="@dimen/dp_8"
         android:layout_marginLeft="@dimen/dp_12"
-        android:layout_marginRight="@dimen/dp_12"
-        >
+        android:layout_marginRight="@dimen/dp_12">
+        <LinearLayout
+            android:id="@+id/llTitleName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+            <ImageView
+                android:id="@+id/ivTitle"
+                android:layout_width="@dimen/dp_100"
+                android:layout_height="@dimen/dp_22"
+                android:scaleType="fitXY"
+                android:src="@mipmap/icon_customer_new_try_title"
+                android:visibility="gone"
+                />
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="新人尝鲜价"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:visibility="visible"
+                android:textSize="@dimen/sp_18"
+                android:singleLine="true"/>
+        </LinearLayout>
 
         <ImageView
-            android:id="@+id/iv_shop_logo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingVertical="@dimen/dp_4"
-            android:src="@mipmap/icon_customer_new_try_title"
-            android:visibility="gone"/>
-        <TextView
-            android:id="@+id/tv_customer_new_try"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="新人尝鲜价"
-            android:textColor="@color/black"
-            android:textStyle="bold"
-            android:visibility="visible"
-            android:textSize="@dimen/sp_20"/>
-        <ImageView
             android:id="@+id/ivQuestion"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/dp_7"
-            android:src="@mipmap/ic_customer_new_try_help"/>
+            android:layout_width="@dimen/dp_26"
+            android:layout_height="@dimen/dp_26"
+            android:padding="@dimen/dp_5"
+            android:visibility="gone"
+            android:src="@mipmap/ic_customer_new_try_help"
+            app:layout_constraintTop_toTopOf="@id/llTitleName"
+            app:layout_constraintBottom_toBottomOf="@id/llTitleName"
+            app:layout_constraintStart_toEndOf="@id/llTitleName"/>
 
         <TextView
             android:id="@+id/tvMore"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="更多 >"
             android:textColor="#FFFFFF"
-            android:gravity="right"
             android:layout_gravity="center"
-            android:textSize="@dimen/sp_15"/>
+            android:textSize="@dimen/sp_13"
+            app:layout_constraintTop_toTopOf="@id/llTitleName"
+            app:layout_constraintBottom_toBottomOf="@id/llTitleName"
+            app:layout_constraintEnd_toEndOf="parent"/>
 
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_customer_new_try"
+        android:id="@+id/rvList"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -65,5 +78,6 @@
         tools:itemCount="4"
         android:layout_marginLeft="@dimen/dp_12"
         android:layout_marginRight="@dimen/dp_12"
+        android:layout_marginTop="@dimen/dp_12"
         tools:listitem="@layout/home_new_customer_adapter_item" />
 </LinearLayout>

@@ -32,6 +32,7 @@ import com.bumptech.glide.Glide;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chinapay.mobilepayment.activity.MainActivity;
 import com.chinapay.mobilepayment.utils.Utils;
+import com.google.gson.JsonObject;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
@@ -270,14 +271,14 @@ public class PaymentPopup extends BasePopupWindow {
 
     public class RechargeChannelItemAdapter extends BaseQuickAdapter<PaymentChannelVO, BaseViewHolderExt> {
         private PaymentChannelVO choiceOuterChannel;
-
+        public int possion=0;
         public RechargeChannelItemAdapter(@Nullable List<PaymentChannelVO> data) {
             super(R.layout.popup_recharge_channel_item, data);
         }
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, PaymentChannelVO item) {
-            Log.v("=====daasaaa","2=="+item.getApp_display_name());
+            Log.v("=====daasaaa","=="+item.getApp_display_name());
             CheckBox cb_item_choice = helper.getView(R.id.cb_item_choice);
             if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getPayChannel())){
                 if(item.getWftGiftCardStatus() == 0){
@@ -297,35 +298,58 @@ public class PaymentPopup extends BasePopupWindow {
                     helper.setText(R.id.tv_gift_card_tips, Html.fromHtml(ye));
                 }
             } else {
+
                 cb_item_choice.setEnabled(true);
                 cb_item_choice.setClickable(true);
             }
-            if(helper.getLayoutPosition()==0){
-                choiceOuterChannel = item;
-                item.setChoice(true);
-            }
             cb_item_choice.setChecked(item.isChoice());
+            if(possion==helper.getLayoutPosition()){
+                choiceOuterChannel = item;
+                cb_item_choice.setChecked(true);
+                item.setChoice(true);
+            }else {
+                cb_item_choice.setChecked(false);
+                item.setChoice(false);
+            }
+            helper.getView(R.id.cb_item_choice).setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    possion=helper.getLayoutPosition();
+
+                    List<PaymentChannelVO> data = getData();
+                    for (PaymentChannelVO channelItem : data) {
+                        if(possion==helper.getLayoutPosition()){
+
+                            channelItem.setChoice(true);
+                        }else {
+                            channelItem.setChoice(false);
+                        }
+                    }
+                    notifyDataSetChanged();
+                }
+            });
             helper.loadImage(R.id.iv_logo, getContext(), item.getImg())
                     .setText(R.id.tv_promotion_msg, item.getMsg())
                     .setGone(R.id.tv_promotion_msg, !TextUtils.isEmpty(item.getMsg()))
                     .setGone(R.id.tv_gift_card_tips, PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getPayChannel()))
-                    .setText(R.id.tv_channel_name, item.getApp_display_name())
-                    .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
-                        if (isChecked) {
-                            final List<PaymentChannelVO> data = getData();
-                            for (PaymentChannelVO channelItem : data) {
-                                channelItem.setChoice(false);
-                            }
-                            item.setChoice(true);
-                            choiceOuterChannel = item;
-                            notifyDataSetChanged();
-                        } else {
-                            // 如果是当前选中的CheckBox，则不允许取消选中
-                            if (item.equals(choiceOuterChannel)) {
-                                cb_item_choice.setChecked(true); // 重新设置为选中状态
-                            }
-                        }
-                    });
+                    .setText(R.id.tv_channel_name, item.getApp_display_name());
+//                    .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
+//                        Log.d("====dianji==","=="+helper.getLayoutPosition()+"=="+isChecked);
+//                        if (isChecked) {
+//                            final List<PaymentChannelVO> data = getData();
+//                            for (PaymentChannelVO channelItem : data) {
+//                                channelItem.setChoice(false);
+//                            }
+//                            item.setChoice(true);
+//                            choiceOuterChannel = item;
+//                            notifyDataSetChanged();
+//                        } else {
+//                            // 如果是当前选中的CheckBox，则不允许取消选中
+//                            if (item.equals(choiceOuterChannel)) {
+//                                cb_item_choice.setChecked(true); // 重新设置为选中状态
+//                            }
+//                        }
+//                    });
         }
 
         public PaymentChannelVO getChoiceOuterChannel() {
@@ -361,6 +385,14 @@ public class PaymentPopup extends BasePopupWindow {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     DialogUtil.dismissYJGLoadingDialog();
+                    JSONObject jsonObresult = JSONObject.parseObject(result);
+                    String code=jsonObresult.getString("code");
+                    if(!code.equals("0")){
+                        String message=jsonObresult.getString("message");
+                        if(mFragment!=null){
+                            mFragment.showToast(message);
+                        }
+                    }
                     Log.v("===dsaaaaa==",PaymentChannelVO.TYPE_ALI_PAY+"===daasaaa2=="+choiceOuterAppId);
                     if(PaymentChannelVO.TYPE_ALI_PAY.equals(choiceOuterAppId) ||PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterAppId)){
                         PaymentHelper.getInstance().paymentByChannel(choiceOuterAppId, result,getContext(), false);

@@ -119,6 +119,24 @@ public class OrderlogisticsBean {
         public static class DetailVOListDTO {
             private String remark;
             private String logisticsTime;
+               private String select;
+            private String name;
+
+            public String getName() {
+                return name;
+            }
+
+            public String getSelect() {
+                return select;
+            }
+
+            public void setSelect(String select) {
+                this.select = select;
+            }
+
+            public void setName(String name) {
+                this.name = name;
+            }
 
             public String getRemark() {
                 return remark;
