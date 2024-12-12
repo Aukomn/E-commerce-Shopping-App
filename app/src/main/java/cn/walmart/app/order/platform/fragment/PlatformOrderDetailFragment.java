@@ -1921,6 +1921,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     showPaymentPopup(detailInfo.getParentOrderCode(), result.getPaymentAmount(), true);
                 }else {
                     getCancelReason(detailInfo.getOrderCode());
+
                 }
 
             }
