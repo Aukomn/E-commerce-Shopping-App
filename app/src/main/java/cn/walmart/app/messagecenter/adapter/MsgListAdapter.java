@@ -1,5 +1,6 @@
 package cn.walmart.app.messagecenter.adapter;
 
+import android.text.TextUtils;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -45,7 +46,11 @@ public class MsgListAdapter extends BaseQuickAdapter<UnreadMsg, BaseViewHolder> 
         }
 
         baseViewHolder.setText(R.id.content_tv, unreadMsg.msgContent);
-
+        if (TextUtils.isEmpty(unreadMsg.msgContent)){
+            baseViewHolder.setGone(R.id.content_iv,false);
+        }else {
+            baseViewHolder.setGone(R.id.content_iv,true);
+        }
         if (unreadMsg.unReadMsgCount > 0) {
             baseViewHolder.setVisible(R.id.unread_count_tv, true);
             baseViewHolder.setText(R.id.unread_count_tv,
