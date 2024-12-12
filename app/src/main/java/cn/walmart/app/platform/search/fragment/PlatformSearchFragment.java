@@ -303,7 +303,7 @@ public class PlatformSearchFragment extends BaseFragment {
                     // 处理每行的数量
                     Log.d("Alex", "Line item count: " + itemCount);
                 }
-                showItemCount -= 1;// 第一行不知道为啥会有一个item
+                showItemCount -= 1;
                 Log.d("Alex", "2 line item count = " + showItemCount);
 
                 int finalShowItemCount = showItemCount;
