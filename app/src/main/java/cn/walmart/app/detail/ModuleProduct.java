@@ -308,7 +308,7 @@ public class ModuleProduct {
 
     private void startToImageActivity(ArrayList<GoodsBannerBean> list) {
         Intent intent = new Intent(fragment.getContext(), GoodsImageActivity.class);
-        intent.putExtra("images", list);
+        intent.putExtra("images", new ArrayList<>(list.stream().map(it -> it.pictureUrl).collect(Collectors.toList())));
         fragment.startActivity(intent);
     }
 

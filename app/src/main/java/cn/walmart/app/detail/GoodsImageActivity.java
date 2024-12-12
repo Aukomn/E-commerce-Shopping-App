@@ -4,18 +4,16 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 
 import androidx.annotation.Nullable;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.gyf.immersionbar.ImmersionBar;
-import com.youth.banner.Banner;
-import com.youth.banner.listener.OnPageChangeListener;
 
 import java.util.ArrayList;
 import java.util.Locale;
 
 import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.databinding.ActivityGoodsImageBinding;
-import cn.walmart.app.detail.adapter.BannerMultipleTypesAdapter;
-import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
+import cn.walmart.app.detail.adapter.ImageAdapter;
 
 public class GoodsImageActivity extends HyperBaseActivity {
 
@@ -42,36 +40,24 @@ public class GoodsImageActivity extends HyperBaseActivity {
         }
     }
 
-    private ArrayList<GoodsBannerBean> getIntentData() {
-        ArrayList<GoodsBannerBean> images = getIntent().getParcelableArrayListExtra("images");
+    private ArrayList<String> getIntentData() {
+        ArrayList<String> images = getIntent().getStringArrayListExtra("images");
         return (images != null && !images.isEmpty()) ? images : new ArrayList<>();
     }
 
     private void initView() {
-        binding.tvToolbarTitle.setText(String.format(Locale.getDefault(), "1 / %d", getIntentData().size()));
-        Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
-        banner.addBannerLifecycleObserver(this);
-        banner.setAdapter(new BannerMultipleTypesAdapter(this, getIntentData()));
+        binding.viewPager.setAdapter(new ImageAdapter(getIntentData()));
+        binding.viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+                super.onPageScrolled(position, positionOffset, positionOffsetPixels);
+                binding.tvToolbarTitle.setText(String.format(Locale.getDefault(), "%d / %d", position + 1, getIntentData().size()));
+            }
+        });
     }
 
     private void initListener() {
         binding.toolbar.setNavigationOnClickListener(v -> finish());
-        binding.banner.addOnPageChangeListener(new OnPageChangeListener() {
-            @Override
-            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-
-            }
-
-            @Override
-            public void onPageSelected(int position) {
-                binding.tvToolbarTitle.setText(String.format(Locale.getDefault(), "%d / %d", (position + 1), getIntentData().size()));
-            }
-
-            @Override
-            public void onPageScrollStateChanged(int state) {
-
-            }
-        });
     }
 
 }

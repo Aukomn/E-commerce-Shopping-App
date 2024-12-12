@@ -119,19 +119,26 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                 LayoutStandardStepItemBinding itemStepBinding = LayoutStandardStepItemBinding.bind(baseViewHolder.itemView);
                 itemStepBinding.tvStandardTitle.setText(stepView.getTitle());
                 itemStepBinding.tvStepValue.setText(String.valueOf(stepView.getValue()));
-                Glide.with(itemStepBinding.ivStepAdd).load(stepView.canAdd() ? R.drawable.ic_goods_detail_add_check : R.drawable.ic_goods_detail_add_normal)
-                        .into(itemStepBinding.ivStepAdd);
-                Glide.with(itemStepBinding.ivStepRemove).load(stepView.canRemove() ? R.drawable.ic_goods_detail_remove_check : R.drawable.ic_goods_detail_remove_normal)
-                        .into(itemStepBinding.ivStepRemove);
+                updateImageIcon(itemStepBinding, stepView);
                 itemStepBinding.ivStepAdd.setOnClickListener(v -> {
                     stepView.autoAdd();
                     itemStepBinding.tvStepValue.setText(String.valueOf(stepView.getValue()));
+                    updateImageIcon(itemStepBinding, stepView);
                 });
                 itemStepBinding.ivStepRemove.setOnClickListener(v -> {
                     stepView.autoRemove();
                     itemStepBinding.tvStepValue.setText(String.valueOf(stepView.getValue()));
+                    updateImageIcon(itemStepBinding, stepView);
                 });
                 break;
         }
     }
+
+    private void updateImageIcon(LayoutStandardStepItemBinding itemStepBinding, StandardStepView stepView) {
+        Glide.with(itemStepBinding.ivStepAdd).load(stepView.canAdd() ? R.drawable.ic_goods_detail_add_check : R.drawable.ic_goods_detail_add_normal)
+                .into(itemStepBinding.ivStepAdd);
+        Glide.with(itemStepBinding.ivStepRemove).load(stepView.canRemove() ? R.drawable.ic_goods_detail_remove_check : R.drawable.ic_goods_detail_remove_normal)
+                .into(itemStepBinding.ivStepRemove);
+    }
+
 }
