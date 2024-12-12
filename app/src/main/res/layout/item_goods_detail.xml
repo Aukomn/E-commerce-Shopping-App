@@ -29,7 +29,7 @@
                 android:layout_height="wrap_content"
 
                 android:layout_marginTop="@dimen/dp_6"
-                android:visibility="visible">
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/tv_manjian"
@@ -56,7 +56,7 @@
                     android:layout_toLeftOf="@id/go_coudan"
                     android:layout_toRightOf="@id/tv_manjian"
                     android:gravity="center|left"
-                    android:text="发到付顺丰客服的反馈疗法克利夫兰快递费对方开发开朗大方看"
+                    android:text=""
                     android:textColor="@color/main_tv_color"
                     android:textSize="13sp" />
 

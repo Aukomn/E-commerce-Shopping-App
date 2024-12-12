@@ -32,8 +32,7 @@
                 android:layout_height="match_parent"
                 android:descendantFocusability="blocksDescendants"
                 android:overScrollMode="never"
-                android:scrollbars="none"
-                tools:listitem="@layout/fragment_platform_home_header" />
+                android:scrollbars="none" />
         </com.scwang.smartrefresh.layout.SmartRefreshLayout>
 
     </cn.walmart.app.platform.home.view.AnimationNestedScrollView>
@@ -369,8 +368,7 @@
         android:layout_marginTop="72dp"
         android:visibility="gone" />
 
-    <RelativeLayout
-        android:id="@+id/layout_category_filter"
+    <RelativeLayout        android:id="@+id/layout_category_filter"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/ly_search_bar_style_A"

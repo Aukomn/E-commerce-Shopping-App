@@ -293,7 +293,7 @@
                 android:id="@+id/store_name"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:text="联盛超市快乐城店"
+                android:text="快乐城店"
                 android:textColor="#333333"
                 android:singleLine="true"
                 android:ellipsize="end"

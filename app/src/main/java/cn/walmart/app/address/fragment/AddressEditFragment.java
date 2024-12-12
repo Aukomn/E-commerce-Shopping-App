@@ -8,6 +8,7 @@ import android.text.InputFilter;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.util.ArrayMap;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.CheckBox;
@@ -728,6 +729,7 @@ public class AddressEditFragment extends BaseFragment {
         if (receiverId != 0) {
             options.put("id", info.receiverId);
         }
+        Log.d("===publicKey==","=="+RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
         options.put("userName", info.userName);
         options.put("mobile", RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
         options.put("sex", sexInt);

@@ -35,7 +35,7 @@ public class MerchantProductBean {
         public Double price;
         public Double marketPrice;
         public Double hermesPrice;
-        public Double stockNum;
+        public Integer stockNum;
 
         public String getMainAttrValueId() {
             return mainAttrValueId;
@@ -44,6 +44,11 @@ public class MerchantProductBean {
         public String getSecondaryAttrValueId() {
             return secondaryAttrValueId;
         }
+
+        public String getSecondaryAttrValueIdMark() {
+            return getMainAttrValueId() + "_" + getSecondaryAttrValueId();
+        }
+
     }
 
     public static class SerialMerchantProdMedia {

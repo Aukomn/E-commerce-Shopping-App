@@ -267,6 +267,7 @@ public class OrderListFragment extends BaseFragment {
                         showPaymentPopup(item.orderCode, item.paymentAmount, true);
                     }
                 } else {
+
                     showPaymentPopup(item.orderCode, item.paymentAmount, true);
                 }
             }
@@ -1002,7 +1003,7 @@ public class OrderListFragment extends BaseFragment {
                 if(isPayOrcancle){
                     showPaymentPopup(orderCode2, result.getPaymentAmount(), true);
                 }else {
-                    getCancelReason(result.getOrderCode(),0);
+                     getCancelReason(result.getOrderCode(),result.getOrderSource());
                 }
 
             }
@@ -1884,6 +1885,7 @@ public class OrderListFragment extends BaseFragment {
     public void getmyorderdetailOrderCode(String orderdetailCode) {
         List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList=new ArrayList<>();
         List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList=new ArrayList<>();
+
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getmyorderdetailOrderCode(orderdetailCode, "fdpimcsro")
@@ -1896,6 +1898,7 @@ public class OrderListFragment extends BaseFragment {
                         MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
                         if (myorderdetailOrderBean.getCode().equals("0")) {
                             storeId=myorderdetailOrderBean.getData().getStoreId();
+                            returnFlag=myorderdetailOrderBean.getData().getOrders().get(0).getReturnFlag();
                             List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO>  ordersDTOItems = myorderdetailOrderBean.getData().getOrders().get(0).getItems();
                             for(int index=0;index<ordersDTOItems.size();index++){
                                 if(ordersDTOItems.get(index).getSupportedReturnTypes().isEmpty()){
@@ -1923,7 +1926,7 @@ public class OrderListFragment extends BaseFragment {
                             if(itemsDTOList.size()==1){
                                 if(BigDecimalUtils.compareBig2(itemsDTOList.get(0).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum(),"1")==0){
                                     if(salefinshList.size()==0){
-                                        ((SupportFragment) getParentFragment()).start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList),storeId));
+                                        ((SupportFragment) getParentFragment()).start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList),storeId,"1"));
                                     }else {
                                         ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(orderdetailCode));
                                     }
@@ -1944,6 +1947,6 @@ public class OrderListFragment extends BaseFragment {
 
                 });
     }
-
+    String returnFlag;
 
 }

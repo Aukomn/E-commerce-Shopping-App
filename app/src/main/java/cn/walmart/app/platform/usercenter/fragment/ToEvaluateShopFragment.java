@@ -185,6 +185,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
+
         ImmersionBar.with(this)
                 .titleBarMarginTop(R.id.ly_title_bar)
                 .autoDarkModeEnable(true)

@@ -60,6 +60,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="52dp"
+        android:id="@+id/ctl_apply"
         android:layout_marginRight="16dp"
         android:background="@color/white">
 
@@ -68,7 +69,6 @@
             android:layout_width="112dp"
             android:layout_height="40dp"
             android:background="@drawable/shape_ffffff_34"
-
             android:gravity="center"
             android:textColor="@color/color_0787f3"
             android:textSize="16sp"

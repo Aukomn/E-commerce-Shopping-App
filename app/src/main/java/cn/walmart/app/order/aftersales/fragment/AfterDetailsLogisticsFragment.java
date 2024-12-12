@@ -45,6 +45,7 @@ import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.order.aftersales.bean.LogisticInfoBean;
 import cn.walmart.app.order.aftersales.bean.OrderlogisticsBean;
 import cn.walmart.app.order.o2ohome.adapter.AfterDetailsLogisticsAdapter;
@@ -115,6 +116,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         mapviewMap.getUiSettings().setZoomControlsEnabled(false);
         BitmapDescriptor bitmapDescriptor1 = BitmapDescriptorFactory.fromBitmap(BitmapFactory.decodeResource(getResources(), R.drawable.mylocation_icon));
         myLocationStyle.myLocationIcon(bitmapDescriptor1);
+        myLocationStyle.anchor(Float.parseFloat(ShareInfo.getInstance().getLatLng().latitude+""),Float.parseFloat(ShareInfo.getInstance().getLatLng().longitude+""));
         mapviewMap.setMyLocationStyle(myLocationStyle);
         mapviewMap.setMyLocationEnabled(true);
         afterDetailsLogisticsAdapter = new AfterDetailsLogisticsAdapter();
@@ -162,7 +164,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                 View map_layout_view = LayoutInflater.from(requireActivity()).inflate(R.layout.map_layout_view, null);
                 try {
                     TextView tv1 = map_layout_view.findViewById(R.id.tv1);
-                    tv1.setText(logisticInfoBean.getData().getDistince()+"米");
+              //      tv1.setText(logisticInfoBean.getData().getDistince()+"米");
                     marker.showInfoWindow();
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -173,14 +175,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
             @Override
             public View getInfoContents(Marker marker) {
                 View map_layout_view = LayoutInflater.from(requireActivity()).inflate(R.layout.map_layout_view, null);
-                try {
-                    Log.v("--->getLogisticInfo3",  "getDistince="+ logisticInfoBean.getData().getDistince()+",marker="+marker.getId());
-                    TextView tv1 = map_layout_view.findViewById(R.id.tv1);
-                    tv1.setText(logisticInfoBean.getData().getDistince());
-                    marker.showInfoWindow();
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
+
                 return map_layout_view;
             }
         });
@@ -205,17 +200,24 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                                public void onNext(ResponseBody responseBody) {
                                    try {
                                        String result = responseBody.string();
-
+                                   Log.v("--->getLogisticInfo",result);
                                        logisticInfoBean = new Gson().fromJson(result, LogisticInfoBean.class);
                                        if (logisticInfoBean.getCode().equals("0")) {
 
                                            tv_rider.setText("配送员 " + logisticInfoBean.getData().getCourierName());
-                                           tv_time.setText(logisticInfoBean.getData().getLatestUpdateTime());
+                                         //  tv_time.setText(logisticInfoBean.getData().getLatestUpdateTime());
                                            if (logisticInfoBean.getData().getCourierPhone() != null) {
                                                ctl_rider.setVisibility(View.VISIBLE);
                                            }
-                                           Glide.with(requireActivity()).load(logisticInfoBean.getData().getDeliveryLogoUrl()).into(logistics_iv);
-                                           LatLng latLng = new LatLng(logisticInfoBean.getData().getLatitude(), logisticInfoBean.getData().getLongitude());
+
+                                           if(!TextUtils.isEmpty(logisticInfoBean.getData().getDeliveryCompanyName())){
+                                               tv_name.setText("快递公司:" +orderlogisticsBea.getData().getDeliveryCompanyName() );
+                                           }
+                                           if(!TextUtils.isEmpty(logisticInfoBean.getData().getDeliveryBusinessId())){
+                                               tv_id.setText("快递单号:" + orderlogisticsBea.getData().getDeliveryCompanyId() + " " + orderlogisticsBea.getData().getDeliveryExpressNbr() + "   复制");
+                                           }
+                                           Glide.with(requireActivity()).load(logisticInfoBean.getData().getDeliveryLogoUrl()).apply(GlideUtils.circleCrop(8)).into(logistics_iv);
+                                           LatLng latLng = new LatLng(Double.parseDouble(logisticInfoBean.getData().getLatitude()),Double.parseDouble( logisticInfoBean.getData().getLongitude()));
                                            MarkerOptions markerOption = new MarkerOptions();
                                            markerOption.title("深圳市").snippet("测试数据");
                                            markerOption.position(latLng);
@@ -223,7 +225,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                                            markerOption.icon(BitmapDescriptorFactory.fromBitmap(BitmapFactory.decodeResource(getResources(), R.drawable.icon_rider)));
                                            Marker marker = mapviewMap.addMarker(markerOption);
                                            marker.showInfoWindow();
-                                           Log.v("--->getLogisticInfo1", "getDistince="+logisticInfoBean.getData().getDistince()+",marker="+marker.getId());
+
                                        }
                                    } catch (Exception e) {
                                        e.printStackTrace();
@@ -268,32 +270,32 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                                public void onNext(ResponseBody responseBody) {
                                    try {
                                        String result = responseBody.string();
-
+                                       Log.v("--->orderlogistics", "result=" + result);
                                        orderlogisticsBea = new Gson().fromJson(result, OrderlogisticsBean.class);
                                        if (orderlogisticsBea.getCode().equals("0")) {
-                                           if(orderlogisticsBea.getData().getDetailVOList().size()>0){
+                                           if(!orderlogisticsBea.getData().getDetailVOList().isEmpty()&&orderlogisticsBea.getData().getDetailVOList().size()>0){
                                                detailVOListDTOList.addAll(orderlogisticsBea.getData().getDetailVOList());
+                                               for(int index=0;index<detailVOListDTOList.size();index++){
+                                                   detailVOListDTOList.get(index).setSelect("0");
+                                               }
+                                               int postion=0;
+                                               for(int index=0;index<detailVOListDTOList.size();index++){
+                                                   if(detailVOListDTOList.get(index).getRemark().equals(orderlogisticsBea.getData().getDeliveryRemark())){
+                                                       postion=index;
+                                                       detailVOListDTOList.get(index).setSelect("1");
+                                                   }
+                                               }
+                                               for(int index=0;index<detailVOListDTOList.size();index++){
+                                                   if(index>postion){
+                                                       detailVOListDTOList.get(index).setSelect("1");
+                                                   }
+                                               }
+                                               afterDetailsLogisticsAdapter.setNewData(detailVOListDTOList);
                                            }
-                                           for(int index=0;index<detailVOListDTOList.size();index++){
-                                               detailVOListDTOList.get(index).setSelect("0");
-                                           }
-                                           int postion=0;
-                                           for(int index=0;index<detailVOListDTOList.size();index++){
-                                              if(detailVOListDTOList.get(index).getRemark().equals(orderlogisticsBea.getData().getDeliveryRemark())){
-                                                  postion=index;
-                                                  detailVOListDTOList.get(index).setSelect("1");
-                                              }
-                                           }
-                                           for(int index=0;index<detailVOListDTOList.size();index++){
-                                                if(index>postion){
-                                                    detailVOListDTOList.get(index).setSelect("1");
-                                                }
-                                           }
-                                           afterDetailsLogisticsAdapter.setNewData(detailVOListDTOList);
-                                           tv_name.setText("快递公司:" + orderlogisticsBea.getData().getDeliveryCompanyName());
-                                           tv_id.setText("快递单号:" + orderlogisticsBea.getData().getDeliveryCompanyId() + " " + orderlogisticsBea.getData().getDeliveryExpressNbr() + "   复制");
+
+
                                        }
-                                       Log.v("--->orderlogistics", "result=" + result);
+
                                    } catch (Exception e) {
                                        e.printStackTrace();
                                    }

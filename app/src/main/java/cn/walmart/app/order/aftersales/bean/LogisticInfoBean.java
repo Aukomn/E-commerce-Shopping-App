@@ -3,13 +3,12 @@ package cn.walmart.app.order.aftersales.bean;
 
 public class LogisticInfoBean {
 
-
     private String code;
 
     private String message;
-
+ 
     private DataDTO data;
-
+ 
     private Boolean success;
 
     public String getCode() {
@@ -43,47 +42,36 @@ public class LogisticInfoBean {
     public void setSuccess(Boolean success) {
         this.success = success;
     }
-
+ 
     public static class DataDTO {
-
+ 
         private String deliveryBusinessId;
-
-        private Double latitude;
-
-        private String latestUpdateTime;
-
-        private String remark;
-
-        private Object url;
-
-
+    
+        private String latitude;
+ 
+        private String url;
+      
         private String courierName;
-
+ 
         private String deliveryId;
-
-        private Object arrivalTimeStr;
-
-        private Object arrivalTime;
-
-        private Integer distince;
-
-        private String courierPhone;
-
-        private String logisticsStatus;
-
-        private Object riderDistanceStr;
-
-        private Double longitude;
-
+ 
+        private String arrivalTimeStr;
+ 
+        private String deliveryCompanyName;
+   
+        private String deliveryCompanyPhone;
+ 
+        private String arrivalTime;
+ 
         private String deliveryLogoUrl;
-
-        public String getDeliveryLogoUrl() {
-            return deliveryLogoUrl;
-        }
-
-        public void setDeliveryLogoUrl(String deliveryLogoUrl) {
-            this.deliveryLogoUrl = deliveryLogoUrl;
-        }
+ 
+        private String courierPhone;
+ 
+        private String logisticsStatus;
+ 
+        private String riderDistanceStr;
+ 
+        private String longitude;
 
         public String getDeliveryBusinessId() {
             return deliveryBusinessId;
@@ -93,35 +81,19 @@ public class LogisticInfoBean {
             this.deliveryBusinessId = deliveryBusinessId;
         }
 
-        public Double getLatitude() {
+        public String getLatitude() {
             return latitude;
         }
 
-        public void setLatitude(Double latitude) {
+        public void setLatitude(String latitude) {
             this.latitude = latitude;
         }
 
-        public String getLatestUpdateTime() {
-            return latestUpdateTime;
-        }
-
-        public void setLatestUpdateTime(String latestUpdateTime) {
-            this.latestUpdateTime = latestUpdateTime;
-        }
-
-        public String getRemark() {
-            return remark;
-        }
-
-        public void setRemark(String remark) {
-            this.remark = remark;
-        }
-
-        public Object getUrl() {
+        public String getUrl() {
             return url;
         }
 
-        public void setUrl(Object url) {
+        public void setUrl(String url) {
             this.url = url;
         }
 
@@ -141,28 +113,44 @@ public class LogisticInfoBean {
             this.deliveryId = deliveryId;
         }
 
-        public Object getArrivalTimeStr() {
+        public String getArrivalTimeStr() {
             return arrivalTimeStr;
         }
 
-        public void setArrivalTimeStr(Object arrivalTimeStr) {
+        public void setArrivalTimeStr(String arrivalTimeStr) {
             this.arrivalTimeStr = arrivalTimeStr;
         }
 
-        public Object getArrivalTime() {
+        public String getDeliveryCompanyName() {
+            return deliveryCompanyName;
+        }
+
+        public void setDeliveryCompanyName(String deliveryCompanyName) {
+            this.deliveryCompanyName = deliveryCompanyName;
+        }
+
+        public String getDeliveryCompanyPhone() {
+            return deliveryCompanyPhone;
+        }
+
+        public void setDeliveryCompanyPhone(String deliveryCompanyPhone) {
+            this.deliveryCompanyPhone = deliveryCompanyPhone;
+        }
+
+        public String getArrivalTime() {
             return arrivalTime;
         }
 
-        public void setArrivalTime(Object arrivalTime) {
+        public void setArrivalTime(String arrivalTime) {
             this.arrivalTime = arrivalTime;
         }
 
-        public Integer getDistince() {
-            return distince;
+        public String getDeliveryLogoUrl() {
+            return deliveryLogoUrl;
         }
 
-        public void setDistince(Integer distince) {
-            this.distince = distince;
+        public void setDeliveryLogoUrl(String deliveryLogoUrl) {
+            this.deliveryLogoUrl = deliveryLogoUrl;
         }
 
         public String getCourierPhone() {
@@ -181,19 +169,19 @@ public class LogisticInfoBean {
             this.logisticsStatus = logisticsStatus;
         }
 
-        public Object getRiderDistanceStr() {
+        public String getRiderDistanceStr() {
             return riderDistanceStr;
         }
 
-        public void setRiderDistanceStr(Object riderDistanceStr) {
+        public void setRiderDistanceStr(String riderDistanceStr) {
             this.riderDistanceStr = riderDistanceStr;
         }
 
-        public Double getLongitude() {
+        public String getLongitude() {
             return longitude;
         }
 
-        public void setLongitude(Double longitude) {
+        public void setLongitude(String longitude) {
             this.longitude = longitude;
         }
     }

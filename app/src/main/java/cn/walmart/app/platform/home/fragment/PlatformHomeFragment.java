@@ -509,17 +509,16 @@ public class PlatformHomeFragment extends BaseFragment {
         }
 
         if (ShareInfo.getInstance().isPositionerInited()) {
-            if (mCmsHomeAdapter == null || mCmsHomeAdapter.getData().isEmpty()) {
+            if (mCmsHomeAdapter==null || mCmsHomeAdapter.getData().isEmpty()) {
                 requestHomeData();
             }
         }
 
     }
-
-    private void setStatusBarColor() {
+    private void setStatusBarColor(){
         if (!StringUtil.isEmpty(statusBarColor)) {
             ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor(statusBarColor).init();
-        } else {
+        }else {
             ImmersionBar.with(this).titleBar(R.id.titleBar).statusBarColor("#0787F3").init();
         }
     }
@@ -567,18 +566,16 @@ public class PlatformHomeFragment extends BaseFragment {
                 break;
         }
     }
-
     @BindView(R.id.search_sv_view)
-    AnimationNestedScrollView search_sv_view;
+    AnimationNestedScrollView  search_sv_view;
     @BindView(R.id.ivSearchLocation)
-    ImageView ivSearchLocation;
+    ImageView  ivSearchLocation;
     @BindView(R.id.rl_addresstop)
-    RelativeLayout rl_addresstop;
-
+    RelativeLayout  rl_addresstop;
     //搜索框平滑动效
-    private void adimationShow() {
-        ViewGroup.MarginLayoutParams searchLayoutParams = (ViewGroup.MarginLayoutParams) ly_search_style_A.getLayoutParams();
-        ViewGroup.MarginLayoutParams titleLayoutParams = (ViewGroup.MarginLayoutParams) ly_search_style_A.getLayoutParams();
+    private void adimationShow(){
+        ViewGroup.MarginLayoutParams searchLayoutParams = (ViewGroup.MarginLayoutParams)ly_search_style_A.getLayoutParams();
+        ViewGroup.MarginLayoutParams titleLayoutParams = (ViewGroup.MarginLayoutParams)ly_search_style_A.getLayoutParams();
 
         int LL_SEARCH_MIN_TOP_MARGIN = dp2px(getActivity(), 4.5f);//布局关闭时顶部距离
         int LL_SEARCH_MAX_TOP_MARGIN = dp2px(getActivity(), 49f);//布局默认展开时顶部距离
@@ -590,7 +587,6 @@ public class PlatformHomeFragment extends BaseFragment {
         search_sv_view.setOnAnimationScrollListener(new AnimationNestedScrollView.OnAnimationScrollChangeListener() {
             @Override
             public void onScrollChanged(Float dy) {
-                Log.e("onScrollChanged", "dy-----" + dy);
                 EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
@@ -611,7 +607,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     iv_location_icon_style_A.setVisibility(View.GONE);
                     setTitlte(true);
                     mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_F3F5F6));
-                } else {
+                }else {
                     setStatusBarColor();
                     iv_location_icon_style_A.setVisibility(View.VISIBLE);
                     ivSearchLocation.setVisibility(View.GONE);
@@ -623,10 +619,10 @@ public class PlatformHomeFragment extends BaseFragment {
                     titleAlpha = 0f;
                 }
                 llLocationAddress.setAlpha(titleAlpha);
-                titleLayoutParams.topMargin = (int) titleNewTopMargin;
+                titleLayoutParams.topMargin = (int)titleNewTopMargin;
                 ly_search_style_A.setLayoutParams(titleLayoutParams);
-                searchLayoutParams.topMargin = (int) searchLayoutNewTopMargin;
-                searchLayoutParams.width = (int) searchLayoutNewWidth;
+                searchLayoutParams.topMargin =(int) searchLayoutNewTopMargin;
+                searchLayoutParams.width = (int)searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
                 //判断页签组件导航是否滚动到顶部
                 final LinearLayoutManager linearLayoutManager = (LinearLayoutManager) mContainerRV.getLayoutManager();
@@ -644,22 +640,20 @@ public class PlatformHomeFragment extends BaseFragment {
         });
 
     }
-
-    private int dp2px(Context context, Float dpValue) {
-        if (context == null) {
+    private int  dp2px(Context context,Float dpValue ) {
+        if(context==null){
             return 0;
-        } else {
+        }else {
             Float scale = context.getResources().getDisplayMetrics().density;
-            float scale2 = dpValue * scale + 0.5f;
+            float scale2= dpValue * scale + 0.5f;
             return (int) scale2;
         }
 
     }
-
-    private int getScreenWidth(Context context) {
-        if (context == null) {
+    private  int getScreenWidth(Context context) {
+        if(context==null){
             return 0;
-        } else {
+        }else {
             return context.getResources().getDisplayMetrics().widthPixels;
         }
     }
@@ -719,7 +713,6 @@ public class PlatformHomeFragment extends BaseFragment {
             if (AccountHelper.getInstance().isLogin()) {
                 //hoverWindow();
                 mPushViewModel.bindUser(this);
-                getUnreadMsg();
             }
             adimationShow();
         } else {
@@ -818,7 +811,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 .subscribe(result -> {
                     if (result.isSuccessful()) {
                         //更新标志位(0:不更新,1:更新)
-                        if (AppUtil.getAppVersionName(getContext()).equals(result.getData().versionCode)) {
+                        if(AppUtil.getAppVersionName(getContext()).equals(result.getData().versionCode)){
                             return;
                         }
                         //result.getData().updateFlag = 1;//测试用，让它更新
@@ -1144,9 +1137,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     }
                     //背景颜色
                     String bgImg = ReleasePageBeans.getBgImg();
-                    if (bgImg == null || bgImg.isEmpty()) {
+                    if (bgImg == null || bgImg.isEmpty()){
                         bgHomeTop.setImageResource(R.color.color_0787f3);
-                    } else {
+                    }else {
                         mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
                         Glide.with(getContext()).load(bgImg).into(bgHomeTop);
                     }
@@ -1214,9 +1207,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     multiItems.add(platformPageMultiItem);
                     tabTVB = module.getTemplateVariable();
                 } else if ("goods".equals(widgets_type)) {//商品模块组件 一行两列商品
-                    PlatformPageMultiItem platformPageMultiItem = null;
+                    /*PlatformPageMultiItem platformPageMultiItem = null;
                     if (module.getTemplateVariable() != null) {
-                        if (module.getTemplateVariable().getRowNum() == 1){
+                        if (null != module.getTemplateVariable().getTitleText() && "新人尝鲜价".equals(module.getTemplateVariable().getTitleText())) {
                             platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
                         }
                     } else {
@@ -1228,19 +1221,19 @@ public class PlatformHomeFragment extends BaseFragment {
                             platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2_FIX_NUM, module);
                             platformPageMultiItem.setIsLastWidgets(false);
                         }
-                    }
-                    if (platformPageMultiItem != null) {
-                        multiItems.add(platformPageMultiItem);
-                    }
+                    }*/
+
+                    PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
+                    multiItems.add(platformPageMultiItem);
                 } else if ("img-map".equals(widgets_type)) {//热区图组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
                 } else if ("showcase".equals(widgets_type)) {//橱窗组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
                 } else if ("goods-recommend".equals(widgets_type)) {//商品推荐组件
-                    PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2, module);
+                    PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
                     if (id == module.getId()) {
                         platformPageMultiItem.setIsLastWidgets(true);
-                        lastCmsTypeNum = CmsHomeAdapter.ITEM_GOODS_R1C2;
+                        lastCmsTypeNum = CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY;
                     }
                     multiItems.add(platformPageMultiItem);
                 } else if ("coupon".equals(widgets_type)) {//优惠券组件
@@ -1362,8 +1355,8 @@ public class PlatformHomeFragment extends BaseFragment {
             //nested_scrollview.fullScroll(View.FOCUS_UP);
             mContainerRV.smoothScrollToPosition(0);
         }*/
-        if (search_sv_view != null) {
-            search_sv_view.smoothScrollTo(0, 0);
+        if (search_sv_view != null){
+            search_sv_view.smoothScrollTo(0,0);
         }
     }
 
@@ -1458,6 +1451,8 @@ public class PlatformHomeFragment extends BaseFragment {
                     layoutParams.width = searchWidth;
                     ly_search_style_A.setLayoutParams(layoutParams);
                 }*/
+
+
 
 
             }
@@ -1681,7 +1676,7 @@ public class PlatformHomeFragment extends BaseFragment {
         if (event.getType() == TabSelectEvent.EVENT_SHOW_TAB_WINDOW) {
             showAllKindTabsWindow(event.getAllCates());
         } else if (event.getType() == TabSelectEvent.EVENT_TYPE_CHANGED) {
-            if (mAllCateS != null && !mAllCateS.isEmpty()) {
+            if(mAllCateS != null && !mAllCateS.isEmpty()){
                 refreshThreeColumns(mAllCateS.get(event.getPos()));
             }
         }
@@ -1757,7 +1752,7 @@ public class PlatformHomeFragment extends BaseFragment {
     private YJGEmptyView getEmptyView() {
         layoutCategoryFilter.setVisibility(View.GONE);
         if (emptyView == null) {
-            emptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_HOME_NO_STORE);
+            emptyView = new YJGEmptyView(getContext(),YJGEmptyView.TYPE_HOME_NO_STORE);
             emptyView.setEmptyActionListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
