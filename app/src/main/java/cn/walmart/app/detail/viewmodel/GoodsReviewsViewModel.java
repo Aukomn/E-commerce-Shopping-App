@@ -1,4 +1,4 @@
-package cn.walmart.app.detail;
+package cn.walmart.app.detail.viewmodel;
 
 import android.util.ArrayMap;
 
@@ -17,7 +17,7 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
 
-public class ReviewsViewModel extends HyperBaseViewModel {
+public class GoodsReviewsViewModel extends HyperBaseViewModel {
 
     public final MutableLiveData<ArrayList<ReviewsData>> reviewsList = new MutableLiveData<>();
 

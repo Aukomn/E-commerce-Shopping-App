@@ -61,7 +61,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.globalshop.adapter.GlobalCouponsItemAdapter;
 import cn.walmart.app.group.fragment.GroupHomeFragment;
 import cn.walmart.app.login.AccountHelper;

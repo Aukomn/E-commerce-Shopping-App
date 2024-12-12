@@ -1,4 +1,4 @@
-package cn.walmart.app.detail;
+package cn.walmart.app.detail.viewmodel;
 
 import android.text.TextUtils;
 import android.util.ArrayMap;

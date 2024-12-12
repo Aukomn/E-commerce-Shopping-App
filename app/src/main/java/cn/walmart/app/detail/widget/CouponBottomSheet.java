@@ -35,7 +35,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.coupon.fragment.MyCouponDetail2Fragment;
 import cn.walmart.app.databinding.LayoutCouponBottomSheetBinding;
 import cn.walmart.app.databinding.LayoutGoodsCouponItemBinding;
-import cn.walmart.app.detail.GoodsDetailViewModel;
+import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.detail.entity.CouponTag;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.utils.AmountUtil;

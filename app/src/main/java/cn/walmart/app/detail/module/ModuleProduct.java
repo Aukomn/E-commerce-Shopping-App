@@ -1,6 +1,5 @@
-package cn.walmart.app.detail;
+package cn.walmart.app.detail.module;
 
-import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.text.TextUtils;
@@ -30,6 +29,8 @@ import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.LayoutStandardImageItemBinding;
 import cn.walmart.app.databinding.ModuleProductBinding;
+import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
+import cn.walmart.app.detail.fragment.GoodsImageFragment;
 import cn.walmart.app.detail.adapter.BannerMultipleTypesAdapter;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.entity.Standard;
@@ -322,9 +323,7 @@ public class ModuleProduct {
     }
 
     private void startToImageActivity(ArrayList<GoodsBannerBean> list) {
-        Intent intent = new Intent(fragment.getContext(), GoodsImageActivity.class);
-        intent.putExtra("images", new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(8).collect(Collectors.toList())));
-        fragment.startActivity(intent);
+        fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(8).collect(Collectors.toList()))));
     }
 
     public void onDestroyView() {

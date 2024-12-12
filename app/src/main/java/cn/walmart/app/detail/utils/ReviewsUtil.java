@@ -1,6 +1,5 @@
 package cn.walmart.app.detail.utils;
 
-import android.content.Intent;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
@@ -23,12 +22,13 @@ import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutReviewsItemBinding;
-import cn.walmart.app.detail.GoodsImageActivity;
+import cn.walmart.app.detail.fragment.GoodsImageFragment;
 import cn.walmart.app.detail.entity.ReviewsData;
+import me.yokeyword.fragmentation.SupportFragment;
 
 public class ReviewsUtil {
 
-    public static void reviewMapping(LayoutReviewsItemBinding binding, ReviewsData data, boolean isDetail) {
+    public static void reviewMapping(SupportFragment fragment, LayoutReviewsItemBinding binding, ReviewsData data, boolean isDetail) {
         binding.viewReviewLine.setVisibility(View.VISIBLE);
         binding.tvReviewsBody.setText(data.getContent());
         if (isDetail) {
@@ -81,15 +81,13 @@ public class ReviewsUtil {
         };
         binding.recycler.setAdapter(adapter);
         adapter.setOnItemClickListener((baseQuickAdapter, view, position) -> {
-            Intent intent = new Intent(binding.recycler.getContext(), GoodsImageActivity.class);
-            intent.putExtra("images", isDetail ? new ArrayList<>(getUrlList(data)) : new ArrayList<>(adapter.getData()));
-            binding.recycler.getContext().startActivity(intent);
+            fragment.start(GoodsImageFragment.newInstance(isDetail ? new ArrayList<>(getUrlList(data)) : new ArrayList<>(adapter.getData())));
         });
     }
 
 
-    public static void reviewMapping(LayoutReviewsItemBinding binding, ReviewsData data) {
-        reviewMapping(binding, data, false);
+    public static void reviewMapping(SupportFragment fragment, LayoutReviewsItemBinding binding, ReviewsData data) {
+        reviewMapping(fragment, binding, data, false);
     }
 
     private static @NonNull List<String> getUrlList(ReviewsData data) {

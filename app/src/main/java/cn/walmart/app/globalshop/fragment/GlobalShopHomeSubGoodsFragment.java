@@ -56,7 +56,7 @@ import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.RefreshCollectionGoodsInfo;
 import cn.walmart.app.event.RefreshCollectionInfo;
 import cn.walmart.app.globalshop.dialog.NewGlobalShopDetailDialog;
