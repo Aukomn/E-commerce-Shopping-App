@@ -32,11 +32,8 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
 
     @Override
     public RecyclerView.ViewHolder onCreateHolder(ViewGroup parent, int viewType) {
-        switch (viewType) {
-            case 1:
-                return new BannerImageHolder(BannerUtils.getView(parent, R.layout.banner_image));
-            case 7:
-                return new BannerVideoHolder(BannerUtils.getView(parent, R.layout.banner_video));
+        if (viewType == 7) {
+            return new BannerVideoHolder(BannerUtils.getView(parent, R.layout.banner_video));
         }
         return new BannerImageHolder(BannerUtils.getView(parent, R.layout.banner_image));
     }
@@ -48,27 +45,23 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
 
     @Override
     public void onBindView(RecyclerView.ViewHolder holder, GoodsBannerBean data, int position, int size) {
-        int viewType = holder.getItemViewType();
-        switch (viewType) {
-            case 1:
-                BannerImageHolder imageHolder = (BannerImageHolder) holder;
-                vHMap.append(position, imageHolder);
-                Glide.with(imageHolder.imageView)
-                        .load(data.pictureUrl)
-                        .placeholder(R.drawable.ic_goods_detail_default_svg)
-                        .error(R.drawable.ic_goods_detail_default_svg)
-                        .centerCrop()
-                        .into(imageHolder.imageView);
-                break;
-            case 7:
-                BannerVideoHolder videoHolder = (BannerVideoHolder) holder;
-                vHMap.append(position, videoHolder);
-                videoHolder.player.setUp(data.pictureUrl, true, null);
-                videoHolder.player.getBackButton().setVisibility(View.GONE);
-                ImageView imageView = new ImageView(context);
-                Glide.with(imageView).load(data.pictureUrl).centerCrop().into(imageView);
-                videoHolder.player.setThumbImageView(imageView);
-                break;
+        if (holder.getItemViewType() == 7) {
+            BannerVideoHolder videoHolder = (BannerVideoHolder) holder;
+            vHMap.append(position, videoHolder);
+            videoHolder.player.setUp(data.pictureUrl, true, null);
+            videoHolder.player.getBackButton().setVisibility(View.GONE);
+            ImageView imageView = new ImageView(context);
+            Glide.with(imageView).load(data.pictureUrl).centerCrop().into(imageView);
+            videoHolder.player.setThumbImageView(imageView);
+        } else {
+            BannerImageHolder imageHolder = (BannerImageHolder) holder;
+            vHMap.append(position, imageHolder);
+            Glide.with(imageHolder.imageView)
+                    .load(data.pictureUrl)
+                    .placeholder(R.drawable.ic_goods_detail_default_svg)
+                    .error(R.drawable.ic_goods_detail_default_svg)
+                    .centerCrop()
+                    .into(imageHolder.imageView);
         }
     }
 
