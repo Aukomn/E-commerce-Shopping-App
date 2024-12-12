@@ -62,6 +62,7 @@
                     android:id="@+id/tv_coupons_face_pre"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:textStyle="bold"
                     android:text="￥"
                     android:textSize="@dimen/sp_18" />
 
@@ -69,6 +70,7 @@
                     android:id="@+id/tv_coupons_face"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:textStyle="bold"
                     android:textSize="@dimen/sp_32"
                     tools:text="3" />
 
