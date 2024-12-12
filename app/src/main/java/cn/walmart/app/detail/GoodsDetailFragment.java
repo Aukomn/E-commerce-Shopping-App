@@ -22,15 +22,18 @@ import com.shuyu.gsyvideoplayer.listener.GSYSampleCallBack;
 import com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer;
 import com.youth.banner.listener.OnPageChangeListener;
 
+import org.greenrobot.eventbus.EventBus;
+
 import java.util.Objects;
 
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentGoodsDetailBinding;
 import cn.walmart.app.detail.adapter.BannerVideoHolder;
 import cn.walmart.app.detail.widget.StandardBottomSheet;
+import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
-import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
+import cn.walmart.app.platform.MainFragment;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsDetailFragment extends HyperBaseFragment {
@@ -268,7 +271,11 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
         });
         binding.viewCartIcon.setOnClickListener(v -> {
-            start(CartContainerFragment.newInstance());
+            popTo(MainFragment.class, false);
+            EventBus.getDefault().post(new TabBarEvent()
+                    .setPageType(TabBarEvent.PAGE_HOME)
+                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                    .setIndex(MainFragment.TAB_INDEX_CART));
         });
     }
 

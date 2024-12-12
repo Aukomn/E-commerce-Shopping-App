@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -110,13 +111,15 @@ public class ReviewsActivity extends HyperBaseActivity {
             it.stream().filter(obj -> obj.getKey() == 2).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "图片")));
             it.stream().filter(obj -> obj.getKey() == 3).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "好评")));
             it.stream().filter(obj -> obj.getKey() == 4).collect(Collectors.toList()).forEach(obj -> binding.flex.addView(createTag(obj, obj.getEvaluateTagName())));
-            setStyle(it.get(0));
+            binding.flex.notifyLayoutChanged();
+//            setStyle(it.get(0));
         }
     }
 
 
     private void setStyle(EvaluateTag tag) {
         for (int i = 0; i < binding.flex.getChildCount(); i++) {
+            if (binding.flex.getChildAt(i) instanceof ImageView) continue;
             TextView childAt = (TextView) binding.flex.getChildAt(i);
             if (i == tag.getPosition()) {
                 childAt.setTextColor(0xff0787F3);
