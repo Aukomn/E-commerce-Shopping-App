@@ -1266,7 +1266,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     checkoutBeanList.add(walmartCheckoutBean);
                 }
             }
-            if(isSplitOrder || checkoutBeanList.size() > 1){
+            if(isSplitOrder/* || checkoutBeanList.size() > 1*/){
                 iv_split_order_tips.setVisibility(View.VISIBLE);
             }
             if(checkoutBeanList.size() == 1){
