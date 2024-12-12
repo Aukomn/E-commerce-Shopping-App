@@ -434,8 +434,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 cb_price.setChecked(false);
                 String text = sort_saleNum_name.getText().toString();
                 filterView.showImproveSortView(false, text, (closeClick, name, fieldType, sortType) -> {
+                    cb_sort_saleNum.setChecked(false);
                     if (closeClick) {
-                        cb_sort_saleNum.setChecked(false);
                         return;
                     }
                     sort_saleNum_name.setText(name);
@@ -455,8 +455,8 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 cb_sort_saleNum.setChecked(false);
                 cb_price.setChecked(true);
                 filterView.showImprovePriceView(params.getPriceRange(), (closeClick, name, priceRange) -> {
+                    cb_price.setChecked(false);
                     if (closeClick) {
-                        cb_price.setChecked(false);
                         return;
                     }
                     params.setPriceRange(priceRange);
