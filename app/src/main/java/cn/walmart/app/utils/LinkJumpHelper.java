@@ -95,7 +95,7 @@ public class LinkJumpHelper {
                         break;
                     case ActivityLinkBean.PAGE_TYPE_CATEGORY:
                         //分类
-                        mFragment.start(CategoryFragment.newInstance(true));
+                        mFragment.start(CategoryFragment.newInstance(true,""));
                         break;
                     case ActivityLinkBean.PAGE_TYPE_NOTIFY:
                         //消息
@@ -115,7 +115,7 @@ public class LinkJumpHelper {
                 }
             } else if (ActivityLinkBean.LINK_TYPE_CATEGORY.equals(linkParam.getType())) {
                 //跳转分类页面
-                mFragment.start(CategoryFragment.newInstance(true));
+                mFragment.start(CategoryFragment.newInstance(true,""));
             } else if (ActivityLinkBean.LINK_TYPE_CMSPAGE.equals(linkParam.getType())) {
                 JSONArray refJarry = linkJsonObj.getJSONArray("ref");
                 if (refJarry != null && refJarry.length() > 0) {

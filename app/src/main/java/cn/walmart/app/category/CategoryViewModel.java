@@ -2,6 +2,7 @@ package cn.walmart.app.category;
 
 import android.annotation.SuppressLint;
 import android.util.ArrayMap;
+import android.util.Log;
 import android.util.Pair;
 
 import androidx.lifecycle.MutableLiveData;
@@ -37,6 +38,7 @@ public class CategoryViewModel extends BaseViewModel {
     public final MutableLiveData<SecondaryCategoryEntity> secondaryCategory = new MutableLiveData<>();
     public final MutableLiveData<List<CategoryProductEntity>> categoryProduct = new MutableLiveData<>(new ArrayList<>());
     public final MutableLiveData<Boolean> refreshOrLoadMore = new MutableLiveData<>();
+    public final MutableLiveData<String> cartCount = new MutableLiveData<String>();
 
     // #0无数据  1有数据，可翻页
     public int isHaveNext = 0;
@@ -343,4 +345,37 @@ public class CategoryViewModel extends BaseViewModel {
 //                    addCartSuccess.setValue(false);
 //                });
 //    }
+
+    /**
+     * 更新底部导航栏购物车数量角标
+     */
+    public void updateCartCount() {
+
+            Log.v("dsaaaaa", "updateCartCount==");
+            Map<String, Object> params = new ArrayMap<>();
+            params.put("activityPlatform", 1);
+            params.put("businessType", 1);
+            String positioner = ShareInfo.getInstance().getPositioner();
+            if (positioner == null || positioner.isEmpty()) {
+                positioner = "";
+            }
+            params.put("positioner", positioner);
+            RetrofitClient.getInstance()
+                    .getNewApiService()
+                    .getCartCount2(params)
+                    .subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(result -> {
+                        Log.v("dsaaaaa", "updateCartCount11==");
+                        if (result.isSuccess()) {
+                            int count = result.getData();
+                            cartCount.setValue(String.valueOf(count));
+                            AccountHelper.getInstance().getShopcart().setCount(count);
+                        }
+                    }, throwable -> {
+                        Log.v("dsaaaaa", "updateCartCount222==");
+                        Log.e("goods", "getCartCount--" + throwable.getMessage());
+                    });
+
+    }
 }
