@@ -47,7 +47,7 @@
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="238dp"
-                android:background="@mipmap/authentication_top_bg" />
+             />
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"

@@ -30,6 +30,7 @@
                 android:id="@+id/rv_container"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:nestedScrollingEnabled="false"
                 android:descendantFocusability="blocksDescendants"
                 android:overScrollMode="never"
                 android:scrollbars="none" />
@@ -368,11 +369,13 @@
         android:layout_marginTop="72dp"
         android:visibility="gone" />
 
-    <RelativeLayout        android:id="@+id/layout_category_filter"
+    <RelativeLayout
+        android:id="@+id/layout_category_filter"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/ly_search_bar_style_A"
         android:orientation="horizontal"
+        android:tag="sticky"
         android:visibility="gone">
 
         <androidx.recyclerview.widget.RecyclerView

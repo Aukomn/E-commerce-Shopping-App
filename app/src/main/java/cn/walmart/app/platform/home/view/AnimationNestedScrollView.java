@@ -6,10 +6,10 @@ import android.util.AttributeSet;
 import androidx.core.widget.NestedScrollView;
 
 public class AnimationNestedScrollView extends NestedScrollView {
-    private OnAnimationScrollChangeListener onAnimationScrollChangeListener;
     public AnimationNestedScrollView(Context context) {
         super(context);
     }
+    private OnAnimationScrollChangeListener onAnimationScrollChangeListener;
 
     public AnimationNestedScrollView(Context context, AttributeSet attrs) {
         super(context, attrs);

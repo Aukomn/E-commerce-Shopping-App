@@ -83,6 +83,20 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
+            <TextView
+                android:id="@+id/tv_reviews_img_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|bottom"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/shape_000000_50_lt_rb_r"
+                android:paddingStart="4dp"
+                android:paddingTop="1dp"
+                android:paddingEnd="4dp"
+                android:paddingBottom="1dp"
+                android:textColor="@color/white"
+                android:textSize="11sp" />
+
         </FrameLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

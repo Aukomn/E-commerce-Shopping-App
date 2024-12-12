@@ -37,7 +37,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="8dp"
                     android:layout_marginRight="4dp"
-                    android:layout_marginTop="@dimen/dp_4"
+                    android:layout_marginTop="@dimen/dp_2"
                     android:layout_alignTop="@id/go_coudan"
                     android:background="@drawable/shape_3dp_manjian"
                     android:gravity="bottom"

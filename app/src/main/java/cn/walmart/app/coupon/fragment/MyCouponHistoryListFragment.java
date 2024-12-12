@@ -144,12 +144,12 @@ public class MyCouponHistoryListFragment extends BaseFragment {
                 case "2"://已使用
                     couponsItemAdapter = new MyCouponAdapter(couponStatus, myCouponType, couponList);
                     checkNoMoreData(couponList);
-                    couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_USED_COUPONS));
+//                    couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_USED_COUPONS));
                     break;
                 case "3"://已过期
                     couponsItemAdapter = new MyCouponAdapter(couponStatus, myCouponType, couponList);
                     checkNoMoreData(couponList);
-                    couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_EXPARI_COUPONS));
+//                    couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_EXPARI_COUPONS));
                     break;
             }
             couponsItemAdapter.setLoadMoreView(new YJGLoadMoreView());

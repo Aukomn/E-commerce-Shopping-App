@@ -4,6 +4,8 @@ package cn.walmart.app.base.network.interceptor;
 import android.net.Uri;
 import android.util.Log;
 
+import com.tencent.bugly.crashreport.CrashReport;
+
 import cn.walmart.app.base.App;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.login.AccountHelper;
@@ -33,10 +35,10 @@ public class AppendParamsInterceptor implements Interceptor {
                 .addQueryParameter("companyId", "3000")
                 .addQueryParameter("sids", ShareInfo.getInstance().getSids());
         if (AccountHelper.getInstance().isLogin()) {
-            final String token = AccountHelper.getInstance().getToken();
+//            final String token = AccountHelper.getInstance().getToken();
 //            builder.addQueryParameter("ut", "11ae1b5c7c7354878a4f788e2e3d5401e");
-            builder.addQueryParameter("ut", token);
-            Log.v("--->token","token="+token);
+//            builder.addQueryParameter("ut", token);
+//            Log.v("--->token","token="+token);
         } else {
             final String sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
             builder.addQueryParameter("sessionId", sessionId);
@@ -53,7 +55,6 @@ public class AppendParamsInterceptor implements Interceptor {
 
             if (AccountHelper.getInstance().isLogin()) {
 
-                final String token = AccountHelper.getInstance().getToken();
 
                 final FormBody.Builder formBodyBuilder = new FormBody.Builder();
 
@@ -70,6 +71,7 @@ public class AppendParamsInterceptor implements Interceptor {
             }
         }
 
+//        request = request.newBuilder().addHeader("CLIENTTYPE", "android").addHeader("longitude", String.valueOf(ShareInfo.getInstance().getLatLng().longitude)).addHeader("latitude", String.valueOf(ShareInfo.getInstance().getLatLng().latitude)).addHeader("device_id", CrashReport.getDeviceID(App.getInstance())).build();
         request = request.newBuilder().addHeader("CLIENTTYPE", "android").build();
 
         return chain.proceed(request);

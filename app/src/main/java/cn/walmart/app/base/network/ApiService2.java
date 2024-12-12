@@ -2328,7 +2328,7 @@ public interface ApiService2 {
 
     //查询账号是否冻结
     @GET("/ouser-web/user/queryOnlineState")
-    Observable<Result2> queryOnlineState(@Query("ut") String ut);
+    Observable<Result2> queryOnlineState();
 
 
     //支付成功弹框

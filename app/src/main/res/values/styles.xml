@@ -53,6 +53,11 @@
         <item name="windowActionBar">true</item>
         <item name="windowNoTitle">true</item>
     </style>
+    <declare-styleable name="StickyScrollView">
+        <attr name="stuckShadowHeight" format="dimension" />
+        <attr name="stuckShadowDrawable" format="reference" />
+    </declare-styleable>
+    ————————————————
 
     <!--&lt;!&ndash;长按钮样式&ndash;&gt;
     <style name="long_btn" parent="@style/Widget.AppCompat.Button.Borderless">

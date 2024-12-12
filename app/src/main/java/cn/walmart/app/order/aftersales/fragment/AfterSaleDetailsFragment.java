@@ -63,6 +63,7 @@ import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.BigDecimalUtils;
+import cn.walmart.app.utils.PriceUtils;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -206,6 +207,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         deliveryTimeListDialog.setUpdateTimeCallBack(new DeliveryTimeListDialog.UpdateTimeCallBack() {
             @Override
             public void onCallBack(WalmartCheckoutBean.EstimateTimeList data) {
+
                 Log.v("--->sb_sure", "checkTimeItem1" + new Gson().toJson(data));
             }
         });
@@ -420,17 +422,29 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 for (int index = 0; index < orderdetailreturnBean.getData().getReturnProduct().size(); index++) {
                                     result_total_money =BigDecimalUtils.multiply(returnProductList.get(index).getNum()+"",returnProductList.get(index).getProductPriceSale()+"").toString();
                                 }
-                                tv_total_money.setText("¥" + result_total_money);
+                                tv_total_money.setText(PriceUtils.formatPrice(result_total_money));
 
                                 if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getActualReturnPackagingFee())&&!TextUtils.isEmpty(orderdetailreturnBean.getData().getFreight())) {
                                     tv_freight.setVisibility(View.VISIBLE);
-                                    tv_freight.setText("(包装费" + orderdetailreturnBean.getData().getActualReturnPackagingFee() + ",运费" + orderdetailreturnBean.getData().getFreight() + ")");
+                                    tv_freight.setText("(包装费" + PriceUtils.formatPrice(orderdetailreturnBean.getData().getActualReturnPackagingFee() )+ ",运费" + PriceUtils.formatPrice(orderdetailreturnBean.getData().getFreight()) + ")");
+                                    double price=Double.parseDouble(orderdetailreturnBean.getData().getActualReturnPackagingFee())+Double.parseDouble(orderdetailreturnBean.getData().getFreight());
+                                    double pricess=Double.parseDouble(result_total_money)+price;
+                                    tv_total_money.setText(PriceUtils.formatPrice(pricess));
+
                                 }else if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getActualReturnPackagingFee())){
                                     tv_freight.setVisibility(View.VISIBLE);
-                                    tv_freight.setText("(包装费" + orderdetailreturnBean.getData().getActualReturnPackagingFee());
+                                    tv_freight.setText("(包装费" +PriceUtils.formatPrice(orderdetailreturnBean.getData().getActualReturnPackagingFee()) );
+                                    double price=Double.parseDouble(orderdetailreturnBean.getData().getActualReturnPackagingFee());
+                                    double pricess=Double.parseDouble(result_total_money)+price;
+                                    tv_total_money.setText(PriceUtils.formatPrice(pricess));
+
                                 }else  if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getFreight())){
                                     tv_freight.setVisibility(View.VISIBLE);
                                     tv_freight.setText("运费" + orderdetailreturnBean.getData().getFreight() + ")");
+                                    double price=Double.parseDouble(orderdetailreturnBean.getData().getFreight());
+                                    double pricess=Double.parseDouble(result_total_money)+price;
+                                    tv_total_money.setText( PriceUtils.formatPrice(pricess));
+
                                 }else {
                                     tv_freight.setVisibility(View.GONE);
                                 }
@@ -482,12 +496,14 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 if (orderdetailreturnBean.getData().getType() == 3) {
 
                                     if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
-                                        if (TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
+                                        if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
                                             tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
                                             tv_arrivestorestarttime.setText("查看物流");
-                                        } else {
 
-                                            tv_arrivestorestarttime.setText(orderdetailreturnBean.getData().getArriveStoreStartTime() + "-" + orderdetailreturnBean.getData().getArriveStoreEndTime().split(" ")[1] + "查看物流");
+                                        } else {
+                                            tv_arrivestorestarttime.setText("请选择取货时间");
+//                                            tv_arrivestorestarttime.setText(orderdetailreturnBean.getData().getArriveStoreStartTime() + "-" + orderdetailreturnBean.getData().getArriveStoreEndTime().split(" ")[1]);
+
                                         }
                                     }
                                     if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {

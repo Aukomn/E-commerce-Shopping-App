@@ -4,15 +4,21 @@ import android.content.Intent;
 import android.view.View;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+
 import com.google.android.flexbox.FlexboxLayout;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.ModuleReviewsBinding;
+import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.detail.utils.ReviewsUtil;
 
 public class ModuleReviews {
@@ -55,11 +61,21 @@ public class ModuleReviews {
         viewModel.reviewsList.observe(fragment, it -> {
             if (it.getData() != null && !it.getData().isEmpty()) {
                 binding.tvReviewsCount.setText(String.format(Locale.getDefault(), "(%d)", it.getTotal()));
+                binding.tvReviewsImgValue.setVisibility(getUrlList(it.getData().get(0)).size() > 4 ? View.VISIBLE : View.GONE);
+                binding.tvReviewsImgValue.setText(String.format(Locale.getDefault(), "共%d张", getUrlList(it.getData().get(0)).size()));
                 ReviewsUtil.reviewMapping(binding.layoutReviewsItem, it.getData().get(0), true);
             }
         });
     }
 
+    private static @NonNull List<String> getUrlList(ReviewsData data) {
+        List<String> urls = new ArrayList<>();
+        if (data.getSnsMerchantProductCommentShine() != null && data.getSnsMerchantProductCommentShine().getPic() != null) {
+            urls = new Gson().fromJson(data.getSnsMerchantProductCommentShine().getPic(), new TypeToken<List<String>>() {
+            }.getType());
+        }
+        return urls;
+    }
 
     private void initListener() {
         binding.tvReviewsAllTips.setOnClickListener(v -> {

@@ -12,7 +12,9 @@ import org.greenrobot.eventbus.EventBus;
 
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.PersistentCookieStore;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.walmartCookie;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.event.UserInfoSavedEvent;
 import cn.walmart.app.login.bean.MemberInfoBean;
@@ -218,7 +220,7 @@ public class AccountHelper {
     private void queryOnlineState(String ut, SupportFragment loginFragment) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .queryOnlineState(ut)
+                .queryOnlineState()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
@@ -253,6 +255,8 @@ public class AccountHelper {
          * OneLogin 初始化
          */
         OneLoginUtils.init(App.getInstance());
+        walmartCookie mWalmartCookie = new walmartCookie(App.getInstance());
+        mWalmartCookie.removeAll();
     }
 
     public void unbundleAlias() {

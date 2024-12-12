@@ -137,14 +137,15 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="12dp"
+            app:layout_goneMarginTop="48dp"
             android:layout_marginEnd="12dp"
             app:alignItems="stretch"
             app:flexWrap="nowrap"
             app:justifyContent="flex_start"
             app:layout_constraintEnd_toStartOf="@id/tv_goods_look"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tv_goods_price" />
+            app:layout_constraintTop_toTopOf="@id/view_goods_detail_new_price" />
         
         <TextView
             android:id="@+id/tv_goods_look"

@@ -3,6 +3,7 @@ package cn.walmart.app.order.platform.fragment;
 import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.Html;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.TextUtils;
@@ -88,9 +89,6 @@ public class CouponListFragment extends BaseFragment {
     @BindView(R.id.rv_container)
     RecyclerView rvContainer;
 
-    @BindView(R.id.tv_confirm)
-    TextView mTvConfirm;
-
     @BindView(R.id.rl_user_coupon)
     RelativeLayout rl_user_coupon;
 
@@ -143,13 +141,13 @@ public class CouponListFragment extends BaseFragment {
         itemAdapter.setNewData(couponListVOS);
         if (mType == 0) {
             //0为可用券页面,只有可用券显示确认按钮
-            mTvConfirm.setVisibility(View.VISIBLE);
+            //mTvConfirm.setVisibility(View.VISIBLE);
             if(couponListVOS.size() > 0){
                 rl_user_coupon.setVisibility(View.VISIBLE);
             }
             checkIsBest();
         } else {
-            mTvConfirm.setVisibility(View.GONE);
+            //mTvConfirm.setVisibility(View.GONE);
             rl_user_coupon.setVisibility(View.GONE);
         }
 
@@ -177,26 +175,29 @@ public class CouponListFragment extends BaseFragment {
     /**
      * 确定按钮
      */
-    @OnClick(R.id.tv_confirm)
+    /*@OnClick(R.id.tv_confirm)
     public void onViewClicked() {
         List<WalmartCheckoutBean.CouponList> dataList = itemAdapter.getData();
-        StringBuilder builder = new StringBuilder();
         for (WalmartCheckoutBean.CouponList couponListBean : dataList) {
             if (couponListBean.getChecked() == 1) {
                 tempSelectCoupons.add(couponListBean);
                 couponId.add(couponListBean.getId());
-                builder.append(couponListBean.getCouponCode()).append(",");
             }
         }
-        String couponCodes = builder.toString();
-        if (!TextUtils.isEmpty(couponCodes) && couponCodes.length() > 0) {
-            couponCodes = couponCodes.substring(0, couponCodes.length() - 1);
-        }
-        //saveCoupon(couponCodes);
         final Fragment fragment = getParentFragment();
         if (fragment instanceof CouponListDialog) {
             ((CouponListDialog) fragment).updateCoupon(couponId);
         }
+    }*/
+
+    public List<String> getCheckedCoupon() {
+        List<WalmartCheckoutBean.CouponList> dataList = itemAdapter.getData();
+        for (WalmartCheckoutBean.CouponList couponListBean : dataList) {
+            if (couponListBean.getChecked() == 1) {
+                couponId.add(couponListBean.getId());
+            }
+        }
+        return couponId;
     }
 
     /**
@@ -294,7 +295,8 @@ public class CouponListFragment extends BaseFragment {
             tv_use_best.setBackgroundResource(R.drawable.bg_ed220b_round);
         }
         if(currentCouponList.size() > 0){
-            tv_select_coupon.setText("已选" + bestCouponList.size() + "张券，共优惠" + currentDiscountAmount + "元");
+            String content = "已选"+"<b>" + bestCouponList.size() + "</b>" + "张券，共优惠" + "<b><font color=\"#FF2942\">" + PriceUtils.zHuan2(currentDiscountAmount) + "</font></b>"+"元";
+            tv_select_coupon.setText(Html.fromHtml(content));
         } else {
             tv_select_coupon.setText("请使用优惠券");
         }
@@ -444,7 +446,7 @@ public class CouponListFragment extends BaseFragment {
             helper.setText(R.id.tv_coupons_time, formatData(item));
             helper.setText(R.id.tv_coupons_face, PriceUtils.zHuan2(item.getFaceValue()));
             if (item.getUseLimit() != 0) {
-                helper.setText(R.id.tv_coupons_rule, String.format("满%s可用", item.getUseLimit()));
+                helper.setText(R.id.tv_coupons_rule, String.format("满%s元可用", item.getUseLimit()));
                 helper.setVisible(R.id.tv_coupons_rule, true);
             } else {
                 helper.setVisible(R.id.tv_coupons_rule, false);

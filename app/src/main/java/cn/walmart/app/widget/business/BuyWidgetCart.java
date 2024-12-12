@@ -104,20 +104,10 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
             icMinus = findViewById(R.id.ic_minus);
             etInput = findViewById(R.id.et_input);
             View bgView = findViewById(R.id.ly_navigator);
-//etInput.setOnFocusChangeListener(new OnFocusChangeListener() {
-//    @Override
-//    public void onFocusChange(View v, boolean hasFocus) {
-//        if (!hasFocus){
-//            etInput.clearFocus();
-//            etInput.setText(previousValue);
-//
-//        }
-//    }
-//});
+
             icPlus.setOnClickListener(this);
             icMinus.setOnClickListener(this);
             etInput.addTextChangedListener(this);
-
             setEditable(editable);
             etInput.setTextColor(contentTextColor);
             etInput.setOnEditorActionListener(new TextView.OnEditorActionListener() {
@@ -126,13 +116,16 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
                     if (actionId == EditorInfo.IME_ACTION_DONE) {
                         // 按下完成按钮，这里和上面imeOptions对应
                         try {
+
                             etInput.setText(etInput.getEditableText().toString());
-                        } catch (NullPointerException e) {
+                            etInput.clearFocus();
+                        etInput.setFocusableInTouchMode(false);} catch (NullPointerException e) {
                             e.printStackTrace();
                         }
+                        etInput.setSelected(false); // 将光标移动到文本末尾
                         onNumberInput();
                         return false;   //返回true，保留软键盘。false，隐藏软键盘
-                    }else {
+                    } else {
                         etInput.clearFocus(); // 清除焦点
                         try {
                             etInput.setText(etInput.getText().toString());
@@ -168,6 +161,9 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
 //            etInput.setOnClickListener(new OnClickListener() {
 //                @Override
 //                public void onClick(View v) {
+//                    showKeyboard();
+//                }
+//            });
 //                    showKeyboard();
 //                    if(isEdit){
 //                        CartEditPopup popup = new CartEditPopup(getContext(), mFragment, getNumber());
@@ -284,7 +280,7 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
                     inputValue += mStep;
                 }
                 //正常添加
-                //etInput.setText("" + inputValue);
+                etInput.setText("" + inputValue);
                 onNumberInput();
             } else if (inventory < mBuyMax) {
 //                icPlus.setColorFilter(Color.RED); // 将图片颜色设置为红色
@@ -316,7 +312,7 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
                 } else {
                     inputValue -= mStep;
                 }
-                //etInput.setText(inputValue + "");
+                etInput.setText(inputValue + "");
                 onNumberInput();
             } else {
                 // 低于最小购买数
@@ -429,6 +425,12 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
 
     public int getBuyMax() {
         return mBuyMax;
+    }
+
+    public void setFocus(boolean focus) {
+        etInput.clearFocus();
+//        etInput.setFocusable(focus);
+//        etInput.setFocusableInTouchMode(focus);
     }
 
     public BuyWidgetCart setBuyMax(int buyMax) {

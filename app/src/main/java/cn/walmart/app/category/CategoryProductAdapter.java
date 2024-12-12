@@ -347,13 +347,17 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     }
 
     private void setAddCart(BaseViewHolder holder, CategoryProductEntity item) {
-        holder.setGone(R.id.add_cart_layout, true);
-
         TextView quantityInCart = holder.getView(R.id.tv_count);
         if (item.quantityInCart != null && item.quantityInCart > 0) {
             quantityInCart.setText(String.valueOf(item.quantityInCart));
             quantityInCart.setVisibility(View.VISIBLE);
 
+        } else {
+            quantityInCart.setText("");
+            quantityInCart.setVisibility(View.GONE);
+        }
+
+        if (item.stockNum != null && item.stockNum > 0) {
             holder.setEnabled(R.id.btn_add, true);
             holder.setImageResource(R.id.btn_add, R.mipmap.ic_add);
             holder.getView(R.id.btn_add).setOnClickListener(view -> {
@@ -362,9 +366,6 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 }
             });
         } else {
-            quantityInCart.setText("");
-            quantityInCart.setVisibility(View.GONE);
-
             holder.setEnabled(R.id.btn_add, false);
             holder.setImageResource(R.id.btn_add, R.mipmap.ic_add);
         }

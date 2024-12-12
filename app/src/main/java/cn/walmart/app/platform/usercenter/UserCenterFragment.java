@@ -647,36 +647,23 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         if (isShowLoading) {
             showLoading();
         }
-        //默认深圳北站
-        double longitude = 114.0295;
-        double latitude = 22.609875;
-        String areaCode = "440309";
+        String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
-        if (latLng != null) {
-            longitude = latLng.longitude;
-            latitude = latLng.latitude;
-        }
-        if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
-            areaCode = SysGlobal.getAreaCode();
-        }
+        String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
-        if (positioner == null || positioner.isEmpty()) {
-            positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
+        if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
+
+            return;
         }
-     /*   longitude = 114.030865;
-        latitude = 22.610815;
-        areaCode = "440309";
-        positioner = "2410170000000004-1-0.174807,2410180000000029-2-0.174807,2410160000000308-3-7.603796";
-*/
         RetrofitClient.getInstance().getNewApiService()
-                .reviewSearch(mPageNum, 20, longitude, latitude, areaCode, 0, 1, 10, positioner)
+                .reviewSearch(mPageNum, 10, latLng.longitude, latLng.latitude, areaCode, 0, 1, 10, positioner)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     hideLoading();
-                    mPageNum++;
+//                    mPageNum++;
                     if (result == null || result.productList == null || result.productList.isEmpty()) {
                         if (mGoodsAdapter != null) {
                             /*page--;*/
@@ -692,7 +679,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                         LogUtils.d(TAG, "getGoodsCount " + entry.getKey() + ":" + entry.getValue());
                     }
                     //获取价格再一起显示
-                    getPriceStockList(result.productList);
+                    getPriceStockList(result.productList,result.isHasMore());
                   /*  if (result.productList != null && !cartCountMap.isEmpty()) {
                         for (CategoryProductEntity entity : mCatList) {
                             String key = entity.mpId+"";
@@ -704,8 +691,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                         }
                         mGoodsAdapter.notifyDataSetChanged();
                     }*/
-                    mGoodsAdapter.notifyDataSetChanged();
-                    bindData(result.productList);
+//                    mGoodsAdapter.notifyDataSetChanged();
+//                    bindData(result.productList,result.isHasMore());
                 }, throwable -> {
                     Log.v("daasssaa", "==" + throwable.getMessage());
                     DialogUtil.dismissYJGLoadingDialog();
@@ -718,7 +705,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 
     //获取价格
     @SuppressLint("CheckResult")
-    public void getPriceStockList(List<CategoryProductEntity> listObj) {
+    public void getPriceStockList(List<CategoryProductEntity> listObj,boolean hasMore) {
         List<CategoryProductEntity> targetList = new ArrayList<>();
         ArrayList<String> goodsIdList = new ArrayList<>();
         for (CategoryProductEntity obj : listObj) {
@@ -739,11 +726,12 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                             i++;
                         }
                     }
-                    mCatList.clear();
-                    mCatList.addAll(targetList);
-                    mGoodsAdapter.setNewData(targetList);
-                    mGoodsAdapter.notifyDataSetChanged();
+//                    mCatList.clear();
+//                    mCatList.addAll(targetList);
+                    bindData(targetList,hasMore);
+//                    mGoodsAdapter.notifyDataSetChanged();
                 }, throwable -> {
+                    bindData(targetList,hasMore);
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -832,7 +820,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                             }
                         }
                     }
-                    if (0 > item.stockNum) {
+                    if (0 >= item.stockNum) {
                         helper.getView(R.id.add).setEnabled(false);
                         helper.getView(R.id.add).setAlpha(0.4f);
                         helper.getView(R.id.tv_failure_state).setVisibility(View.VISIBLE);
@@ -1002,13 +990,13 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                         helper.setGone(R.id.icon, false);
                         helper.setGone(R.id.ping_fen, false);
 
-                        if (item.scripts.size() > 0) {
-                            helper.setGone(R.id.tv_failure_state, false);
-                            helper.setGone(R.id.tv_failure_state_bg, false);
-                        } else {
-                            helper.setGone(R.id.tv_failure_state, true);
-                            helper.setGone(R.id.tv_failure_state_bg, true);
-                        }
+//                        if (item.scripts != null && item.scripts.size() > 0) {
+//                            helper.setGone(R.id.tv_failure_state, false);
+//                            helper.setGone(R.id.tv_failure_state_bg, false);
+//                        } else {
+//                            helper.setGone(R.id.tv_failure_state, true);
+//                            helper.setGone(R.id.tv_failure_state_bg, true);
+//                        }
 
                     } catch (Exception e) {
                         e.printStackTrace();
@@ -1517,10 +1505,10 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 
     @Override
     public void onLoadMore(@NonNull @NotNull RefreshLayout refreshLayout) {
-        getGoodsShoppingAction(false, false);
+        getGoodsShoppingAction(false, true);
     }
 
-    private void bindData(List<CategoryProductEntity> itemList) {
+    private void bindData(List<CategoryProductEntity> itemList,boolean hasMore) {
         refreshLayout.finishRefresh();//完成刷新
         refreshLayout.finishLoadMore();
         if (itemList == null || itemList.isEmpty()) {
@@ -1531,18 +1519,32 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 mGoodsAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_DEFAULT));
             }
         } else {
-            if (itemList.size() % 20 == 0)
+            if(hasMore){
                 refreshLayout.setEnableLoadMore(true);
-            else
+            }else {
                 refreshLayout.setEnableLoadMore(false);
+            }
+
+//            if (itemList.size() % 20 == 0)
+//                refreshLayout.setEnableLoadMore(true);
+//            else
+//                refreshLayout.setEnableLoadMore(false);
         }
         if (itemList == null) {
             return;
         }
         if (mPageNum == 1) {
             mGoodsAdapter.setNewData(itemList);
+            mCatList.clear();
         } else {
+            int start = mGoodsAdapter.getData().size();
             mGoodsAdapter.addData(itemList);
+            mGoodsAdapter.notifyItemRangeInserted(start,itemList.size());
+//            mGoodsAdapter.addData(itemList);
+        }
+        mCatList.addAll(itemList);
+        if(hasMore){
+            mPageNum++;
         }
     }
 
