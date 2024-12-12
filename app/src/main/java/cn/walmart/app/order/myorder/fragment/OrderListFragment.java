@@ -267,6 +267,7 @@ public class OrderListFragment extends BaseFragment {
                         showPaymentPopup(item.orderCode, item.paymentAmount, true);
                     }
                 } else {
+
                     showPaymentPopup(item.orderCode, item.paymentAmount, true);
                 }
             }
