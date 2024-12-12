@@ -76,6 +76,11 @@
         android:name="android.permission.READ_LOGS"
         tools:ignore="ProtectedPermissions" />
 
+    <protected-broadcast android:name="android.intent.action.MEDIA_MOUNTED" />
+    <protected-broadcast android:name="android.intent.action.SERVICE_STATE" />
+    <protected-broadcast android:name="android.intent.action.RADIO_TECHNOLOGY" />
+    <uses-permission android:name="android.permission.BROADCAST_STICKY" />
+
     <application
         android:name=".base.App"
         android:allowBackup="false"
