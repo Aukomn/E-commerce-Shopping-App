@@ -65,8 +65,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             // 价格相关 View
             setPriceViews(holder, item);
 
-            // 加购物车或者去详情
-            setAction(holder, item);
+            // 加购物车
+            setAddCart(holder, item);
         } else if (type == 0) {
             holder.setText(R.id.tv_title, item.categoryName);
         }
@@ -346,19 +346,6 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         spanUtils.create();
     }
 
-    private void setAction(BaseViewHolder holder, CategoryProductEntity item) {
-        if (item.stockNum != null && item.stockNum > 0) {
-            // 添加购物车
-            setAddCart(holder, item);
-        } else {
-            setDetail(holder, item);
-        }
-    }
-
-    private void setDetail(BaseViewHolder holder, CategoryProductEntity item) {
-        holder.setGone(R.id.add_cart_layout, false);
-    }
-
     private void setAddCart(BaseViewHolder holder, CategoryProductEntity item) {
         holder.setGone(R.id.add_cart_layout, true);
 
@@ -366,16 +353,21 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         if (item.quantityInCart != null && item.quantityInCart > 0) {
             quantityInCart.setText(String.valueOf(item.quantityInCart));
             quantityInCart.setVisibility(View.VISIBLE);
+
+            holder.setEnabled(R.id.btn_add, true);
+            holder.setImageResource(R.id.btn_add, R.mipmap.ic_add);
+            holder.getView(R.id.btn_add).setOnClickListener(view -> {
+                if (shoppingListener != null) {
+                    shoppingListener.onClick(item, holder.getLayoutPosition());
+                }
+            });
         } else {
             quantityInCart.setText("");
             quantityInCart.setVisibility(View.GONE);
-        }
 
-        holder.getView(R.id.btn_add).setOnClickListener(view -> {
-            if (shoppingListener != null) {
-                shoppingListener.onClick(item, holder.getLayoutPosition());
-            }
-        });
+            holder.setEnabled(R.id.btn_add, false);
+            holder.setImageResource(R.id.btn_add, R.mipmap.ic_add);
+        }
     }
 
     private OnAddShoppingListener shoppingListener;
