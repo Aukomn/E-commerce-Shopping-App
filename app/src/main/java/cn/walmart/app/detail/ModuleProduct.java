@@ -186,6 +186,12 @@ public class ModuleProduct {
                 for (RespCouponTag respCouponTag : it) {
                     if (respCouponTag.getCouponTagList() != null && !respCouponTag.getCouponTagList().isEmpty()) {
                         for (int i = 0; i < respCouponTag.getCouponTagList().size(); i++) {
+                            if (binding.flCouponLayout.getChildCount() > 0) {
+                                if (respCouponTag.getOptionTagList() != null && !respCouponTag.getOptionTagList().isEmpty()) {
+                                    break;
+                                }
+                            }
+                            if (binding.flCouponLayout.getChildCount() > 1) break;
                             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                             params.setFlexShrink(0);
                             boolean isCard = respCouponTag.getCouponTagList().get(i).getIsInterestCard() != null && respCouponTag.getCouponTagList().get(i).getIsInterestCard() == 1;
@@ -201,6 +207,7 @@ public class ModuleProduct {
                     }
                     if (respCouponTag.getOptionTagList() != null && !respCouponTag.getOptionTagList().isEmpty()) {
                         for (int i = 0; i < respCouponTag.getOptionTagList().size(); i++) {
+                            if (binding.flCouponLayout.getChildCount() > 1) break;
                             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                             params.setFlexShrink(0);
                             View view = fragment.getLayoutInflater().inflate(R.layout.promotions_tag_view, binding.flCouponLayout, false);
@@ -210,13 +217,7 @@ public class ModuleProduct {
                                 params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
                             }
                             view.setLayoutParams(params);
-                            if (binding.flCouponLayout.getChildCount() > 1 && i == 0) {
-                                binding.flCouponLayout.addView(view, 1);
-                            } else if (binding.flCouponLayout.getChildCount() > 3 && i == 1) {
-                                binding.flCouponLayout.addView(view, 3);
-                            } else {
-                                binding.flCouponLayout.addView(view);
-                            }
+                            binding.flCouponLayout.addView(view);
                         }
                     }
                 }
