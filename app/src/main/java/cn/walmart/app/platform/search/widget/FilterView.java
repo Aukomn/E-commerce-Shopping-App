@@ -392,6 +392,7 @@ public class FilterView extends LinearLayout {
         });
 
         if (!isMatched) {
+            mPosition.set(-1);
             resumePriceRange(priceRange, etLow, etHigh);
             if (!etLow.getText().toString().isEmpty()) {
                 etLow.setTextColor(0xFF0787F3);
@@ -595,64 +596,47 @@ public class FilterView extends LinearLayout {
     }
 
     private String getPriceRange(EditText min, EditText max) {
-        float low = 0;
-        float high = 0;
         String lowStr = min.getText().toString().replace("￥", "").trim();
         String highStr = max.getText().toString().replace("￥", "").trim();
-        if (!TextUtils.isEmpty(lowStr)) {
-            low = Float.parseFloat(lowStr);
-        }
-        if (!TextUtils.isEmpty(highStr)) {
-            high = Float.parseFloat(highStr);
-        }
-        if (high == 0) {
-            return String.format("%f", low) + ",";
+        if (TextUtils.isEmpty(lowStr)) {
+            if (TextUtils.isEmpty(highStr)) {
+                return "0,";
+            } else {
+                return "0," + highStr;
+            }
         } else {
-            return String.format("%f", low) + "," + String.format("%f", high);
+            if (TextUtils.isEmpty(highStr)) {
+                return lowStr + ",";
+            } else {
+                return lowStr + "," + highStr;
+            }
         }
     }
 
     private void resumePriceRange(String priceRange, EditText min, EditText max) {
-        if (priceRange == null || !priceRange.contains(",") || priceRange.contains("E")) {
+        if (priceRange == null || !priceRange.contains(",")) {
             min.setText("");
             max.setText("");
         } else {
             String[] values = priceRange.split(",");
             if (priceRange.startsWith(",")) {
                 min.setText("");
-
-                float maxValue = Float.parseFloat(values[1]);
-                max.setText(maxValue == 0 ? "" : toString(maxValue));
+                max.setText(values[1]);
             } else if (priceRange.endsWith(",")) {
-                float minValue = Float.parseFloat(values[0]);
-                min.setText(minValue == 0 ? "" : toString(minValue));
-
+                if (values[0].equals("0")) {
+                    max.setText("");
+                } else {
+                    min.setText(values[0]);
+                }
                 max.setText("");
             } else {
-                float minValue = Float.parseFloat(values[0]);
-                min.setText(minValue == 0 ? "" : toString(minValue));
-
-                float maxValue = Float.parseFloat(values[1]);
-                max.setText(maxValue == 0 ? "" : toString(maxValue));
+                if (values[0].equals("0")) {
+                    max.setText("");
+                } else {
+                    min.setText(values[0]);
+                }
+                max.setText(values[1]);
             }
-        }
-    }
-
-    public static String toString(float f) {
-        String string = String.format("%f", f);
-        return cutFloatEnd(string);
-    }
-
-    public static String cutFloatEnd(String floatString) {
-        if (!floatString.contains(".")) {
-            return floatString;
-        }
-        if (floatString.endsWith("0")) {
-            return cutFloatEnd(floatString.substring(0, floatString.length() - 1));
-        } else if (floatString.endsWith(".")) {
-            return floatString.substring(0, floatString.length() - 1);
-        } else {
-            return floatString;
         }
     }
 
