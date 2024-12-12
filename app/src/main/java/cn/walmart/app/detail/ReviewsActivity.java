@@ -111,8 +111,7 @@ public class ReviewsActivity extends HyperBaseActivity {
             it.stream().filter(obj -> obj.getKey() == 2).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "图片")));
             it.stream().filter(obj -> obj.getKey() == 3).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "好评")));
             it.stream().filter(obj -> obj.getKey() == 4).collect(Collectors.toList()).forEach(obj -> binding.flex.addView(createTag(obj, obj.getEvaluateTagName())));
-            binding.flex.notifyLayoutChanged();
-//            setStyle(it.get(0));
+            setStyle(it.get(0));
         }
     }
 
