@@ -359,15 +359,16 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         if (item.stockNum != null && item.stockNum > 0) {
             holder.setEnabled(R.id.btn_add, true);
-            holder.setImageResource(R.id.btn_add, R.mipmap.ic_add);
-            holder.getView(R.id.btn_add).setOnClickListener(view -> {
+            holder.setImageResource(R.id.btn_add, R.drawable.icon_add_cart);
+
+            holder.getView(R.id.add_cart_layout).setOnClickListener(view -> {
                 if (shoppingListener != null) {
                     shoppingListener.onClick(item, holder.getLayoutPosition());
                 }
             });
         } else {
             holder.setEnabled(R.id.btn_add, false);
-            holder.setImageResource(R.id.btn_add, R.mipmap.ic_add);
+            holder.setImageResource(R.id.btn_add, R.drawable.icon_add_cart_disabled);
         }
     }
 
