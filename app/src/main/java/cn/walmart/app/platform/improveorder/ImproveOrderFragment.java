@@ -16,6 +16,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
@@ -176,6 +177,11 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
+        ImmersionBar.with(this)
+                .titleBar(R.id.ll_query)
+                .autoDarkModeEnable(true)
+                .statusBarColor(R.color.color_F3F5F6)
+                .init();
         if (mAdapter != null && detailsViewModel != null && searchViewModel != null && mAdapter.getData() != null && !mAdapter.getData().isEmpty()) {
             detailsViewModel.getCartCount(ImproveOrderFragment.this);
             searchViewModel.refreshCartItemsTagCount(this, mAdapter.getData());

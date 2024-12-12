@@ -357,12 +357,10 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
     private void setDetail(BaseViewHolder holder, CategoryProductEntity item) {
         holder.setGone(R.id.add_cart_layout, false);
-        holder.setGone(R.id.detail_layout, true);
     }
 
     private void setAddCart(BaseViewHolder holder, CategoryProductEntity item) {
         holder.setGone(R.id.add_cart_layout, true);
-        holder.setGone(R.id.detail_layout, false);
 
         TextView quantityInCart = holder.getView(R.id.tv_count);
         if (item.quantityInCart != null && item.quantityInCart > 0) {
@@ -373,7 +371,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             quantityInCart.setVisibility(View.GONE);
         }
 
-        holder.getView(R.id.add_cart_layout).setOnClickListener(view -> {
+        holder.getView(R.id.btn_add).setOnClickListener(view -> {
             if (shoppingListener != null) {
                 shoppingListener.onClick(item, holder.getLayoutPosition());
             }
