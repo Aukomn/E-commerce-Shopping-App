@@ -623,10 +623,11 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getUnreadMsg()
-                .compose(bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(unreadMsgBaseReq -> {
+                    hideLoading();
                     if (unreadMsgBaseReq.isSuccess() && unreadMsgBaseReq.getData() != null) {
                         if (unreadMsgBaseReq.getData().unReadMsgCount > 0) {
                             badgeView.setVisibility(View.VISIBLE);
@@ -638,6 +639,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     badgeView.setVisibility(View.GONE);
 
                 }, throwable -> {
+                    hideLoading();
                 });
     }
 
@@ -674,27 +676,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                         }
                         return;
                     }
-                    //更新数据到适配器上
-                    Map<String, Integer> cartCountMap = new HashMap<>();
-                    // 获取值的集合的迭代器
-                    for (Map.Entry<String, Integer> entry : cartCountMap.entrySet()) {
-                        LogUtils.d(TAG, "getGoodsCount " + entry.getKey() + ":" + entry.getValue());
-                    }
                     //获取价格再一起显示
                     getPriceStockList(result.productList,result.isHasMore());
-                  /*  if (result.productList != null && !cartCountMap.isEmpty()) {
-                        for (CategoryProductEntity entity : mCatList) {
-                            String key = entity.mpId+"";
-                            if (cartCountMap.containsKey(key)) {
-                                if(cartCountMap.get(key) != null){
-                                    entity.quantityInCart = (cartCountMap.get(key).intValue());
-                                }
-                            }
-                        }
-                        mGoodsAdapter.notifyDataSetChanged();
-                    }*/
-//                    mGoodsAdapter.notifyDataSetChanged();
-//                    bindData(result.productList,result.isHasMore());
                 }, throwable -> {
                     Log.v("daasssaa", "==" + throwable.getMessage());
                     DialogUtil.dismissYJGLoadingDialog();
