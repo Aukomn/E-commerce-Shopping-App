@@ -30,6 +30,7 @@ import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.databinding.FragmentOrderBinding;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
@@ -164,7 +165,7 @@ public class OrderFragment extends BaseFragment {
         if (latLng == null) {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
-        startActivity(FlutterActivity.withNewEngine()
+        startActivity(new FlutterActivity.NewEngineIntentBuilder(HyperFlutterActivity.class)
                 .initialRoute("/sgo/order?uid=" + uid + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude)
                 .dartEntrypointArgs(Collections.singletonList("order"))
                 .build(getContext()));

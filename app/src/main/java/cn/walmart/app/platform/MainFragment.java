@@ -44,6 +44,7 @@ import cn.walmart.app.event.PushOfflineEvent;
 import cn.walmart.app.event.PushOnlineEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.UserEvent;
+import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
@@ -309,7 +310,7 @@ public class MainFragment extends BaseFragment {
         if (latLng == null) {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
-        startActivity(FlutterActivity.withNewEngine()
+        startActivity(new FlutterActivity.NewEngineIntentBuilder(HyperFlutterActivity.class)
                 .initialRoute("/sgo/main?uid=" + uid + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude)
                 .dartEntrypointArgs(Collections.singletonList("main"))
                 .build(getContext()));
