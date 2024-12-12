@@ -303,7 +303,7 @@ public class MemberCodeFragment extends BaseFragment {
 
     public void toBankOpen(){
         AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-            String token = AccountHelper.getInstance().getToken();
+//            String token = AccountHelper.getInstance().getToken();
             /*start(H5WebFragment.getInstance(Constant.isOnline() ?
                     "https://www.yijiago.com/yjsk_wisdom/oneCodePayment/index.html?isNeedUT=1" + "&ut=" + token :
                     "http://mb2c.lsyj.branch.oudianyun.com/yjsk_wisdom/oneCodePayment/index.html?isNeedUT=1"

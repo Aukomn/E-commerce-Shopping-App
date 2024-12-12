@@ -92,7 +92,7 @@ public class GroupShareFragment extends BaseFragment {
         options.put("captainName", captainName);
         options.put("scene", "kk");
         options.put("page", "pages/index/index");
-        options.put("ut", token);
+//        options.put("ut", token);
 
         RetrofitClient.getInstance().getNewApiService()
                 .findChiefShareCode(options)

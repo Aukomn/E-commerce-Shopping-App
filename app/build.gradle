@@ -42,7 +42,7 @@ android {
 //                MEIZU_APP_KEY  : "",
 //
 //                // 荣耀相关应用参数
-                HONOR_APP_ID   : "",
+                HONOR_APP_ID   : "104462706",
         ]
 
         productFlavors {
