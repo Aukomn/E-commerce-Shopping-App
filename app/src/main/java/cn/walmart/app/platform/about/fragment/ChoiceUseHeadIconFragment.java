@@ -21,6 +21,7 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
+import com.bumptech.glide.Glide;
 import com.gyf.immersionbar.ImmersionBar;
 
 import org.greenrobot.eventbus.EventBus;
@@ -32,6 +33,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.event.PictureEntityEvent;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.utils.SharedPreferencesUtils;
 
 public class ChoiceUseHeadIconFragment extends BaseFragment {
     @BindView(R.id.default_avatar)
@@ -77,8 +80,19 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.status_bar)
                 .init();
-
-
+        int type =  SharedPreferencesUtils.getInt(getContext(),"headImageType",0);
+        switch (type){
+            case 0:
+            case 2:
+                ivDefaultChoiceHeadIcon.setVisibility(View.VISIBLE);
+                break;
+            case 3:
+                ivChoiceBoyHeadIcon.setVisibility(View.VISIBLE);
+                break;
+            case 4:
+                ivChoiceGirlHeadIcon.setVisibility(View.VISIBLE);
+                break;
+        }
     }
 
     @OnClick({R.id.iv_goback, R.id.default_avatar, R.id.boy_rl_ava, R.id.girl_rl_ava,R.id.tv_persion_picture_head_btn})
@@ -129,20 +143,25 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
                 break;
             case R.id.tv_persion_picture_head_btn:
                 int choiceNumFlag = R.mipmap.default_avatar_icon;
+                int type = 0;
                 if(isChoiceDefaultIcon){
                     choiceNumFlag = R.mipmap.default_avatar_icon;
                     EventBus.getDefault().post(new PictureEntityEvent(this,2,null));
+                    type = 2;
                 }
                 if(isChoiceBodyIcon){
                     choiceNumFlag = R.mipmap.boy_avatar;
                     EventBus.getDefault().post(new PictureEntityEvent(this,3,null));
+                    type = 3;
                 }
                 if(isChoiceGirlIcon){
                     choiceNumFlag = R.mipmap.girl_avatar;
                     EventBus.getDefault().post(new PictureEntityEvent(this,4,null));
+                    type = 4;
                 }
                 //todo: 保存用户修改的头像，应该调用接口保存，暂时使用本地头像
                 AccountHelper.getInstance().getUserInfo().getData().getUserInfo().setHeadPicUrl(""+choiceNumFlag);
+                SharedPreferencesUtils.saveInt(getContext(),"headImageType",type);
                 pop();
                 break;
         }

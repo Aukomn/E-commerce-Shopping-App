@@ -23,7 +23,6 @@
 
     </RelativeLayout>
     <RelativeLayout
-
         android:layout_gravity="center_horizontal"
         android:layout_width="@dimen/dp_80"
         android:layout_height="@dimen/dp_80">

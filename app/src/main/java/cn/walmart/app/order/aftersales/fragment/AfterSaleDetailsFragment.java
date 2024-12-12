@@ -207,6 +207,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         deliveryTimeListDialog.setUpdateTimeCallBack(new DeliveryTimeListDialog.UpdateTimeCallBack() {
             @Override
             public void onCallBack(WalmartCheckoutBean.EstimateTimeList data) {
+
                 Log.v("--->sb_sure", "checkTimeItem1" + new Gson().toJson(data));
             }
         });
@@ -495,12 +496,14 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 if (orderdetailreturnBean.getData().getType() == 3) {
 
                                     if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
-                                        if (TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
+                                        if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
                                             tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
                                             tv_arrivestorestarttime.setText("查看物流");
-                                        } else {
 
-                                            tv_arrivestorestarttime.setText(orderdetailreturnBean.getData().getArriveStoreStartTime() + "-" + orderdetailreturnBean.getData().getArriveStoreEndTime().split(" ")[1] + "查看物流");
+                                        } else {
+                                            tv_arrivestorestarttime.setText("请选择取货时间");
+//                                            tv_arrivestorestarttime.setText(orderdetailreturnBean.getData().getArriveStoreStartTime() + "-" + orderdetailreturnBean.getData().getArriveStoreEndTime().split(" ")[1]);
+
                                         }
                                     }
                                     if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {

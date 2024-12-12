@@ -210,12 +210,15 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                                                ctl_rider.setVisibility(View.VISIBLE);
                                            }
 
-                                           if(!TextUtils.isEmpty(logisticInfoBean.getData().getDeliveryCompanyName())){
-                                               tv_name.setText("快递公司:" +orderlogisticsBea.getData().getDeliveryCompanyName() );
+                                           if(logisticInfoBean.getData()!=null){
+                                               if(!TextUtils.isEmpty(logisticInfoBean.getData().getDeliveryCompanyName())){
+                                                   tv_name.setText("快递公司:" +orderlogisticsBea.getData().getDeliveryCompanyName() );
+                                               }
+                                               if(!TextUtils.isEmpty(logisticInfoBean.getData().getDeliveryBusinessId())){
+                                                   tv_id.setText("快递单号:" + orderlogisticsBea.getData().getDeliveryCompanyId() + " " + orderlogisticsBea.getData().getDeliveryExpressNbr() + "   复制");
+                                               }
                                            }
-                                           if(!TextUtils.isEmpty(logisticInfoBean.getData().getDeliveryBusinessId())){
-                                               tv_id.setText("快递单号:" + orderlogisticsBea.getData().getDeliveryCompanyId() + " " + orderlogisticsBea.getData().getDeliveryExpressNbr() + "   复制");
-                                           }
+
                                            Glide.with(requireActivity()).load(logisticInfoBean.getData().getDeliveryLogoUrl()).apply(GlideUtils.circleCrop(8)).into(logistics_iv);
                                            LatLng latLng = new LatLng(Double.parseDouble(logisticInfoBean.getData().getLatitude()),Double.parseDouble( logisticInfoBean.getData().getLongitude()));
                                            MarkerOptions markerOption = new MarkerOptions();
