@@ -31,7 +31,7 @@ public class AppCommonValueUtils {
     /**
      * 获取多业态标签
      */
-    private static int getResID(int type){
+    public static int getResID(int type){
         int resId = -1 ;
         if(type == 1){
             resId = R.mipmap.send_fast;
@@ -49,7 +49,7 @@ public class AppCommonValueUtils {
     /**
      * 获取多业态标签
      */
-    private void setDeliveryLabel(ImageView imageView, String type) {
+    public void setDeliveryLabel(ImageView imageView, String type) {
         imageView.setVisibility(View.VISIBLE);
         switch (type) {//1-极速达 2-准时达 3-全城配
             case "极速达":
@@ -70,7 +70,7 @@ public class AppCommonValueUtils {
     /**
      * 吊起拨打电话功能
      */
-    private void doCallService(Activity activity, String phone) {
+    public void doCallService(Activity activity, String phone) {
         final PromptPopup promptPopup = new PromptPopup(activity);
         promptPopup.setContent("是否拨打" + phone);
         promptPopup.setConfirmText("拨打");
@@ -94,5 +94,36 @@ public class AppCommonValueUtils {
             }
         }, true);
         promptPopup.showPopupWindow();
+    }
+    /**
+     *
+     * salePriceWithTax 零售价含税
+     * memberPrice 促销价
+     * hermesPrice 会员价
+     * 展示价格取值公式:min(salePriceWithTax,memberPrice,hermesPrice).
+     * @return 最终价格
+     */
+    public static double getRealPirce(double salePriceWithTax,String memberPrice,String hermesPrice){
+        LogUtils.d("计算价格","salePriceWithTax memberPrice hermesPrice:"+salePriceWithTax+","+memberPrice+","+hermesPrice);
+        double memberPriceValue = -1;
+        double hermesPriceValue = -1;
+        double realPrice;
+        if (!StringUtil.isEmpty(memberPrice)){
+            memberPriceValue = Double.parseDouble(memberPrice);
+        }
+        if (!StringUtil.isEmpty(hermesPrice)){
+            hermesPriceValue = Double.parseDouble(hermesPrice);
+        }
+        if(memberPriceValue == -1 && hermesPriceValue == -1){
+            realPrice = salePriceWithTax;
+        }else if(memberPriceValue == -1){
+            realPrice = Math.min(salePriceWithTax,hermesPriceValue);
+        }else if(hermesPriceValue == -1){
+            realPrice = Math.min(salePriceWithTax,memberPriceValue);
+        }else {
+            realPrice = Math.min(salePriceWithTax, Math.min(hermesPriceValue, memberPriceValue));
+        }
+        LogUtils.d("计算价格","realPrice=="+realPrice);
+        return realPrice;
     }
 }

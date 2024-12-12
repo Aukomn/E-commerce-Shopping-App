@@ -118,7 +118,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                             serial.price = priceEntity.salePriceWithTax;
                                             serial.marketPrice = priceEntity.marketPrice;
                                             serial.hermesPrice = priceEntity.hermesPrice;
-                                            serial.stockNum = priceEntity.stockNum;
+                                            serial.stockNum = priceEntity.stockNum.intValue();
                                         });
                                         try {
                                             StandardUI standardUI = new StandardUI();
@@ -127,6 +127,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                             it.setEighth(standardUI);
                                             return Observable.just(it);
                                         } catch (Exception e) {
+                                            e.printStackTrace();
                                             Timber.e(e);
                                             showToast("存在错误的无法格式化的规格数据");
                                             return Observable.just(it);
@@ -158,6 +159,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                             init.setValue(true);
                             dismissLoading();
                         }, throwable -> {
+                            throwable.printStackTrace();
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
                             init.setValue(false);

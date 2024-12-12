@@ -607,9 +607,14 @@ public class MoneyCardFragment extends BaseFragment {
             cardNo = applyInfo.getNo();
             moneyCardRuleStr = applyInfo.getInformation();
             tvCardPriceRealBottom.setText(floatToString(applyInfo.getReceiveValue()));
-            tvCardPriceBottom.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
             tvCardPriceReal.setText(floatToString(applyInfo.getReceiveValue()));
-            tvCardPrice.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
+            if (applyInfo.getCrossedPrice()>0f){
+                tvCardPriceBottom.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
+                tvCardPrice.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
+            }else {
+                tvCardPriceBottom.setText("");
+                tvCardPrice.setText("");
+            }
         }
         if (status != 3 && currentInfo != null) {//已过期状态，不取currentDetail
             if (currentInfo.getBackgroundUrl()!= null && !currentInfo.getBackgroundUrl().isEmpty()){

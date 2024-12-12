@@ -587,7 +587,7 @@ public class PlatformHomeFragment extends BaseFragment {
         search_sv_view.setOnAnimationScrollListener(new AnimationNestedScrollView.OnAnimationScrollChangeListener() {
             @Override
             public void onScrollChanged(Float dy) {
-                Log.e("onScrollChanged","dy-----"+dy);
+                Log.e("onScrollChanged", "dy-----" + dy);
                 EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
@@ -1208,7 +1208,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     multiItems.add(platformPageMultiItem);
                     tabTVB = module.getTemplateVariable();
                 } else if ("goods".equals(widgets_type)) {//商品模块组件 一行两列商品
-                    PlatformPageMultiItem platformPageMultiItem = null;
+                    /*PlatformPageMultiItem platformPageMultiItem = null;
                     if (module.getTemplateVariable() != null) {
                         if (null != module.getTemplateVariable().getTitleText() && "新人尝鲜价".equals(module.getTemplateVariable().getTitleText())) {
                             platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
@@ -1222,19 +1222,19 @@ public class PlatformHomeFragment extends BaseFragment {
                             platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2_FIX_NUM, module);
                             platformPageMultiItem.setIsLastWidgets(false);
                         }
-                    }
-                    if (platformPageMultiItem != null) {
-                        multiItems.add(platformPageMultiItem);
-                    }
+                    }*/
+
+                    PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
+                    multiItems.add(platformPageMultiItem);
                 } else if ("img-map".equals(widgets_type)) {//热区图组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.ITEM_HEAT_MAP, module));
                 } else if ("showcase".equals(widgets_type)) {//橱窗组件
                     multiItems.add(new PlatformPageMultiItem(CmsHomeAdapter.DISPLAY_WINDOW, module));
                 } else if ("goods-recommend".equals(widgets_type)) {//商品推荐组件
-                    PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2, module);
+                    PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
                     if (id == module.getId()) {
                         platformPageMultiItem.setIsLastWidgets(true);
-                        lastCmsTypeNum = CmsHomeAdapter.ITEM_GOODS_R1C2;
+                        lastCmsTypeNum = CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY;
                     }
                     multiItems.add(platformPageMultiItem);
                 } else if ("coupon".equals(widgets_type)) {//优惠券组件

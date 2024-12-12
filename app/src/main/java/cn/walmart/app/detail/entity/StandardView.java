@@ -1,11 +1,14 @@
 package cn.walmart.app.detail.entity;
 
+import com.chad.library.adapter.base.entity.MultiItemEntity;
+
 import java.util.List;
 
-public class StandardView {
+public class StandardView implements MultiItemEntity {
 
     private String title;
     private List<Standard> list;
+    private int type;
 
     public String getTitle() {
         return title;
@@ -22,4 +25,18 @@ public class StandardView {
     public void setList(List<Standard> list) {
         this.list = list;
     }
+
+    public int getType() {
+        return type;
+    }
+
+    public void setType(int type) {
+        this.type = type;
+    }
+
+    @Override
+    public int getItemType() {
+        return getType();
+    }
+
 }
