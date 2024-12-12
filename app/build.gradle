@@ -30,7 +30,7 @@ android {
 //                XIAOMI_APP_KEY : "",
 //
 //                // OPPO 相关应用参数
-                OPPO_APP_KEY   : "32527869",
+                OPPO_APP_KEY   : "de6b0cc9ba404153b8fd22288fefb543",
                 OPPO_APP_SECRET: "3a7c0f85de7b4e3a9dd7ee843aeb5199",
 //
 //                // VIVO 相关应用参数
