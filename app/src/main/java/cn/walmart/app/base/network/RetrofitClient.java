@@ -42,7 +42,7 @@ public class RetrofitClient {
                 .addInterceptor(appendParamsInterceptor)
                 .addInterceptor(retryDelayInterceptor)
                 .addInterceptor(loggingInterceptor)
-//                .cookieJar(new walmartCookie(App.getInstance()))
+                .cookieJar(new walmartCookie(App.getInstance()))
                 .retryOnConnectionFailure(true)
                 .build();
 
