@@ -272,8 +272,9 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 pop();
                 break;
             case R.id.goto_cart_layout:
-                start(CartContainerFragment.newInstance());
-//                start(ImproveOrderFragment.newInstance(null));
+                AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+                    start(CartContainerFragment.newInstance());
+                });
                 break;
             case R.id.filter_deliverType:
                 filterView.clear();

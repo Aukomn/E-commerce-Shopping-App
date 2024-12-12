@@ -319,7 +319,7 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                         () -> detailsViewModel.addCart(ImproveOrderFragment.this, params),
                         AddToCartAnimator.TYPE_IMPROVE
                 );
-                    });
+            });
         });
         resetAndGetImproveData();
         searchViewModel.getFilter(this);
@@ -411,7 +411,9 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 }
                 break;
             case R.id.goto_cart_layout:
-                start(CartContainerFragment.newInstance());
+                AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
+                    start(CartContainerFragment.newInstance());
+                });
                 break;
             case R.id.filter_deliverType:
                 filterView.clear();
