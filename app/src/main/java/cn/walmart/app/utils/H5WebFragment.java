@@ -94,6 +94,7 @@ public class H5WebFragment extends BaseFragment {
     private int mLocationError;
 
     PermissionExplainPopup permissionExplainPopup;
+
     public static H5WebFragment getInstance(String url) {
         H5WebFragment h5MapFragment = new H5WebFragment();
         Bundle bundle = new Bundle();
@@ -308,7 +309,22 @@ public class H5WebFragment extends BaseFragment {
 
                         break;
                     case JsRO.TYPE_GET_SAVEPOSTERIMAGE://下载
-                        downloadImage(result.getData().getString("poster"));
+                        String poster = result.getData().getString("poster");
+                        Dexter.withActivity(getActivity())
+                                .withPermissions(
+                                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                                        Manifest.permission.READ_EXTERNAL_STORAGE)
+                                .withListener(new BaseMultiplePermissionsListener() {
+                                    @Override
+                                    public void onPermissionsChecked(MultiplePermissionsReport report) {
+                                        super.onPermissionsChecked(report);
+                                        if (report.areAllPermissionsGranted()) {
+                                            downloadImage(poster);
+                                        }
+                                    }
+                                })
+                                .check();
+
                         break;
                     case JsRO.TYPE_GET_LOCATION://定位
 

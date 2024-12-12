@@ -122,6 +122,7 @@ import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.utils.SharedPreferencesUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.utils.WidgetJumpHelper;
@@ -339,9 +340,11 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         mFragment = this;
         if (AccountHelper.getInstance().isLogin()) {
             try {
-                final String headPicUrl = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.headPicUrl", "");
+//                final String headPicUrl = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.headPicUrl", "");
 //                Glide.with(_mActivity).load(headPicUrl).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);//暂时不用远端太丑的图片该功能暂时注释
-                Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);
+//                Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);
+                int type =  SharedPreferencesUtils.getInt(getContext(),"headImageType",0);
+                setHeadImage(type);
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }
@@ -1695,5 +1698,20 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             return true;
         }
         return false;
+    }
+
+    private void setHeadImage(int type){
+        switch (type){
+            case 0:
+            case 2:
+                Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
+                break;
+            case 3:
+                Glide.with(_mActivity).load(R.mipmap.boy_avatar).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
+                break;
+            case 4:
+                Glide.with(_mActivity).load(R.mipmap.girl_avatar).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
+                break;
+        }
     }
 }
