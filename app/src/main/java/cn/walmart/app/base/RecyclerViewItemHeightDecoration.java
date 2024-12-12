@@ -19,7 +19,7 @@ public class RecyclerViewItemHeightDecoration  extends RecyclerView.ItemDecorati
         super.getItemOffsets(outRect, view, parent, state);
         int position = parent.getChildAdapterPosition(view);
         if (listener != null) {
-            listener.onItemHeight(position, view.getHeight());
+            listener.onItemHeight(position, view.getMeasuredHeight());
         }
     }
 
