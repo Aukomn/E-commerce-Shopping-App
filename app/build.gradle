@@ -30,8 +30,8 @@ android {
 //                XIAOMI_APP_KEY : "",
 //
 //                // OPPO 相关应用参数
-//                OPPO_APP_KEY   : "",
-//                OPPO_APP_SECRET: "",
+                OPPO_APP_KEY   : "32527869",
+                OPPO_APP_SECRET: "3a7c0f85de7b4e3a9dd7ee843aeb5199",
 //
 //                // VIVO 相关应用参数
 //                VIVO_APP_ID    : "",
@@ -42,7 +42,7 @@ android {
 //                MEIZU_APP_KEY  : "",
 //
 //                // 荣耀相关应用参数
-//                HONOR_APP_ID   : "",
+                HONOR_APP_ID   : "",
         ]
 
         productFlavors {
@@ -314,13 +314,16 @@ dependencies {
     // 根据所需厂商选择集成
     implementation 'com.getui.opt:hwp:3.1.2'   // 华为
 //    implementation 'com.getui.opt:xmp:3.3.1'   // 小米
-//    implementation 'com.assist-v3:oppo:3.4.0'  // oppo
+    implementation 'com.assist-v3:oppo:3.4.0'  // oppo
 //    implementation 'com.assist-v3:vivo:3.1.2'  // vivo
 //    implementation 'com.getui.opt:mzp:3.2.3'   // 魅族
 //    implementation 'com.getui.opt:ups:3.0.3'   // ups，ups目前支持坚果，索尼，海信手机
-//    implementation 'com.getui.opt:honor:3.6.0' // 荣耀
+    implementation 'com.getui.opt:honor:3.6.0' // 荣耀
 
     implementation 'com.huawei.hms:push:6.12.0.300'
+    implementation 'com.hihonor.mcs:push:7.0.61.303'
+    implementation 'commons-codec:commons-codec:1.6'// oppo
+    implementation 'com.android.support:support-annotations:28.0.0'// oppo
 
     implementation 'com.zhihu.android:matisse:0.5.3-beta3'
 }
