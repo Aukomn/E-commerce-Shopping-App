@@ -403,12 +403,14 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 .subscribe(result -> {
                     mFragment.hideLoading();
                     if(result == null || result.getListObj() == null || result.getListObj().size() == 0){
-                        if(mPageNum == 1 && customerNewTryBuyViewAdapter != null){
-                            customerNewTryBuyViewAdapter.setNewData(null);
-                            customerNewTryBuyViewAdapter.notifyDataSetChanged();
+                        if(mPageNum == 1){
                             if (helper != null){
                                 LinearLayout llProvider = helper.getView(R.id.ll_shop_list_bg);
                                 llProvider.setVisibility(View.GONE);
+                            }
+                            if (customerNewTryBuyViewAdapter != null){
+                                customerNewTryBuyViewAdapter.setNewData(null);
+                                customerNewTryBuyViewAdapter.notifyDataSetChanged();
                             }
                         }
                     }else {
