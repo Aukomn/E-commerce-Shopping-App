@@ -624,7 +624,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 .getNewApiService()
                 .getUnreadMsg()
                 .compose(bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(unreadMsgBaseReq -> {

@@ -751,6 +751,7 @@ public class PlatformHomeFragment extends BaseFragment {
             if (AccountHelper.getInstance().isLogin()) {
                 //hoverWindow();
                 mPushViewModel.bindUser(this);
+                getUnreadMsg();
             }
             adimationShow();
         } else {
@@ -2095,7 +2096,6 @@ public class PlatformHomeFragment extends BaseFragment {
                 .getNewApiService()
                 .getUnreadMsg()
                 .compose(bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(unreadMsgBaseReq -> {
