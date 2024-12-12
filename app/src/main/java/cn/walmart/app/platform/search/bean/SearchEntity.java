@@ -26,7 +26,13 @@ public class SearchEntity implements Serializable {
     public boolean hasMore;
 
 
+    public boolean isHasMore() {
+        return hasMore;
+    }
 
+    public void setHasMore(boolean hasMore) {
+        this.hasMore = hasMore;
+    }
 
     public static class BrandResultDTO {
         public Long id;
