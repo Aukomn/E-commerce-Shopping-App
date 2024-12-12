@@ -587,7 +587,6 @@ public class PlatformHomeFragment extends BaseFragment {
         search_sv_view.setOnAnimationScrollListener(new AnimationNestedScrollView.OnAnimationScrollChangeListener() {
             @Override
             public void onScrollChanged(Float dy) {
-                Log.e("onScrollChanged", "dy-----" + dy);
                 EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
@@ -1081,7 +1080,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     homeAdPopup.setBackgroundColor(Color.parseColor("#af000000"));
                     homeAdPopup.setImg(imageUrl, v -> {
                         if (v.getId() == R.id.iv_image) {
-                            LinkDataUtil.setLinkClick(PlatformHomeFragment.this, linkBean);
+                            LinkDataUtil.setLinkClick(((BaseFragment)getParentFragment()), linkBean);
                             if (homeAdPopup != null) {
                                 homeAdPopup.dismiss();
                             }

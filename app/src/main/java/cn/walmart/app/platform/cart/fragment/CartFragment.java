@@ -1090,7 +1090,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                        bindEmptyView();
                     } else {
                         bottom_view.setVisibility(View.VISIBLE);
-                        totalPrice.setText(PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2((result.getCartSummary().getTotalAmount() ) + "")));
+                        totalPrice.setText(PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2((result.getCartSummary().getTotalAmount()) + "")));
                         discount_money.setText("已减¥" + MoneyTextUtils.toMoney2(result.getCartSummary().getTotalDiscountAmount()));
                         Log.e("购物车", "firstItemAdapter==" + mList.size());
                         goPay.setText("去结算(" + result.getCartSummary().getTotalNum() + ")");
@@ -1608,6 +1608,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             baseViewHolder.getView(R.id.goods_img).setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
+                    L.e("YAN", "setFocus");
+
                     //查看商品详情
 //                    start(GoodsDetailFragment.newInstance("" + itemListBean.getStoreMpId()));
                     ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(itemListBean.getStoreMpId())));

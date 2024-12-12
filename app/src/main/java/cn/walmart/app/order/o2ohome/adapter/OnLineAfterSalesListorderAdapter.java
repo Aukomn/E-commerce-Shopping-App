@@ -17,6 +17,7 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.gson.Gson;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.FindDateStatusUtil;
@@ -115,6 +116,15 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             Log.v("--->getReturnStatus", "getReturnStatus=" + dataDTO.getReturnStatus() + ",getReturnStatusStr=" + dataDTO.getReturnStatusStr());
             if (dataDTO.getReturnStatus() == 4000) {
                 tv_apply.setText("取消申请");
+                if (dataDTO.getType() != 1 || dataDTO.getReturnReason().equals("3009")) {
+                    tv_apply.setText("取消申请");
+                }
+                if (dataDTO.getReturnReason().equals("1009")) {
+                    tv_apply.setText("缺货");
+                }
+                if (dataDTO.getReturnReason().equals("3009")) {
+                    tv_apply.setText("拒收");
+                }
                 tv_apply.setVisibility(View.VISIBLE);
                 ctl_apply.setVisibility(View.VISIBLE);
             } else if (dataDTO.getReturnStatus() == 4010) {
@@ -126,15 +136,28 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 ctl_apply.setVisibility(View.VISIBLE);
                 tv_pick_time.setVisibility(View.GONE);
                 tv_hint.setVisibility(View.GONE);
+
             } else if (dataDTO.getReturnStatus() == 4030) {
                 tv_apply.setVisibility(View.GONE);
                 if (dataDTO.getType() == 3 && dataDTO.getGoodsReturnType().equals("1") && !TextUtils.isEmpty(dataDTO.getArriveStoreStartTime())) {
                     tv_hint.setVisibility(View.GONE);
                     tv_pick_time.setVisibility(View.VISIBLE);
-                    tv_pick_time.setText("请尽快前往门店退货");
+                   // tv_pick_time.setText("请尽快前往门店退货");
+
+                    LocalDate localDate=LocalDate.now();
+                    LocalDate  tomorrow=  localDate.plusDays(1);
+                    if(localDate.toString().equals(dataDTO.getArriveStoreStartTime().split(" ")[0])){
+                        tv_pick_time.setText("今天"+dataDTO.getArriveStoreStartTime().split(" ")[1]+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]+" 上门取件");
+                    }else if(tomorrow.equals(dataDTO.getArriveStoreStartTime().split(" ")[0])){
+                        tv_pick_time.setText("明天"+dataDTO.getArriveStoreStartTime().split(" ")[1]+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]+" 上门取件");
+                    }else {
+                        tv_pick_time.setText(dataDTO.getArriveStoreStartTime().split(" ")[0]+dataDTO.getArriveStoreStartTime().split(" ")[1]+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]+" 上门取件");
+                    }
+
                     ctl_address.setVisibility(View.VISIBLE);
+                    ctl_apply.setVisibility(View.GONE);
                     tv_store_address.setText(dataDTO.getAddress());
-                    tv_apply.setText("去订单");
+                    tv_apply.setText(R.string.immediate_order);
                     if (TextUtils.isEmpty(dataDTO.getAddress())) {
                         Intent intent = new Intent("storeaddress");
                         intent.putExtra("storeaddress", dataDTO.getStoreId() + "");

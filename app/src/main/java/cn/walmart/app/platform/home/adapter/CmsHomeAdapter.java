@@ -189,11 +189,11 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
                     shopListPagingProvider.load();
                 }
                 break;
-            /*case CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY:
+            case CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY:
                 if(customerNewTryBuyProvider != null){
                     customerNewTryBuyProvider.load();
-                }*/
-                /*break;*/
+                }
+                break;
             case CmsHomeAdapter.ITEM_GOODS_R1C2:
                 if(twoColumnsPagingProvider != null){
                     twoColumnsPagingProvider.load();
@@ -264,8 +264,9 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         mProviderDelegate.registerProvider(threeColumnsPagingProvider);
         //优惠劵
         mProviderDelegate.registerProvider(new CouponProvider(mFragment));
-        //新人尝鲜价
-        mProviderDelegate.registerProvider(new CustomerNewTryBuyProvider(mFragment));
+        //新人尝鲜价（商品组件）
+        customerNewTryBuyProvider = new CustomerNewTryBuyProvider(mFragment);
+        mProviderDelegate.registerProvider(customerNewTryBuyProvider);
         //辅助空白
         mProviderDelegate.registerProvider(new BlankSpaceProvider(mFragment));
 

@@ -2,7 +2,9 @@ package cn.walmart.app.platform.search.widget;
 
 import android.content.Context;
 import android.graphics.Typeface;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -265,17 +267,6 @@ public class FilterView extends LinearLayout {
 
         EditText etLow = findViewById(R.id.et_low);
         EditText etHigh = findViewById(R.id.et_high);
-        if (!isMatched) {
-            resumePriceRange(priceRange, etLow, etHigh);
-            if (!etLow.getText().toString().isEmpty()) {
-                etLow.setTextColor(0xFF0787F3);
-                etLow.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
-            }
-            if (!etHigh.getText().toString().isEmpty()) {
-                etHigh.setTextColor(0xFF0787F3);
-                etHigh.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
-            }
-        }
 
         AtomicInteger mPosition = new AtomicInteger();
         adapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
@@ -321,6 +312,35 @@ public class FilterView extends LinearLayout {
                 }
             }
         });
+        etLow.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                String text = s.toString();
+                if (text.startsWith("￥ ")) {
+                    if (text.length() == 2) {
+                        etLow.setText("");//清除，显示hint
+                    }
+                } else {
+                    if (text.isEmpty()) {
+                        //清除，显示hint
+                    } else {
+                        String newText = "￥ " + text;
+                        etLow.setText(newText);
+                        etLow.setSelection(newText.length());
+                    }
+                }
+            }
+        });
 
         etHigh.setOnFocusChangeListener(new OnFocusChangeListener() {
             @Override
@@ -341,6 +361,48 @@ public class FilterView extends LinearLayout {
                 }
             }
         });
+        etHigh.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                String text = s.toString();
+                if (text.startsWith("￥ ")) {
+                    if (text.length() == 2) {
+                        etHigh.setText("");//清除，显示hint
+                    }
+                } else {
+                    if (text.isEmpty()) {
+                        //清除，显示hint
+                    } else {
+                        String newText = "￥ " + text;
+                        etHigh.setText(newText);
+                        etHigh.setSelection(newText.length());
+                    }
+                }
+            }
+        });
+
+        if (!isMatched) {
+            mPosition.set(-1);
+            resumePriceRange(priceRange, etLow, etHigh);
+            if (!etLow.getText().toString().isEmpty()) {
+                etLow.setTextColor(0xFF0787F3);
+                etLow.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
+            }
+            if (!etHigh.getText().toString().isEmpty()) {
+                etHigh.setTextColor(0xFF0787F3);
+                etHigh.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
+            }
+        }
 
         TextView btnDone = findViewById(R.id.btn_done);
         btnDone.setOnClickListener(v -> {
@@ -534,20 +596,20 @@ public class FilterView extends LinearLayout {
     }
 
     private String getPriceRange(EditText min, EditText max) {
-        float low = 0;
-        float high = 0;
-        String lowStr = min.getText().toString().trim();
-        String highStr = max.getText().toString().trim();
-        if (!TextUtils.isEmpty(lowStr)) {
-            low = Float.parseFloat(lowStr);
-        }
-        if (!TextUtils.isEmpty(highStr)) {
-            high = Float.parseFloat(highStr);
-        }
-        if (high == 0) {
-            return low + ",";
+        String lowStr = min.getText().toString().replace("￥", "").trim();
+        String highStr = max.getText().toString().replace("￥", "").trim();
+        if (TextUtils.isEmpty(lowStr)) {
+            if (TextUtils.isEmpty(highStr)) {
+                return "0,";
+            } else {
+                return "0," + highStr;
+            }
         } else {
-            return low + "," + high;
+            if (TextUtils.isEmpty(highStr)) {
+                return lowStr + ",";
+            } else {
+                return lowStr + "," + highStr;
+            }
         }
     }
 
@@ -559,29 +621,21 @@ public class FilterView extends LinearLayout {
             String[] values = priceRange.split(",");
             if (priceRange.startsWith(",")) {
                 min.setText("");
-                String priceMaxString = values[1].replace(".0", "");
-                if (priceMaxString.equals("0")) {
-                    priceMaxString = "";
-                }
-                max.setText(priceMaxString);
+                max.setText(values[1]);
             } else if (priceRange.endsWith(",")) {
-                String priceMinString = values[0].replace(".0", "");
-                if (priceMinString.equals("0")) {
-                    priceMinString = "";
+                if (values[0].equals("0")) {
+                    max.setText("");
+                } else {
+                    min.setText(values[0]);
                 }
-                min.setText(priceMinString);
                 max.setText("");
             } else {
-                String priceMinString = values[0].replace(".0", "");
-                if (priceMinString.equals("0")) {
-                    priceMinString = "";
+                if (values[0].equals("0")) {
+                    max.setText("");
+                } else {
+                    min.setText(values[0]);
                 }
-                min.setText(priceMinString);
-                String priceMaxString = values[1].replace(".0", "");
-                if (priceMaxString.equals("0")) {
-                    priceMaxString = "";
-                }
-                max.setText(priceMaxString);
+                max.setText(values[1]);
             }
         }
     }

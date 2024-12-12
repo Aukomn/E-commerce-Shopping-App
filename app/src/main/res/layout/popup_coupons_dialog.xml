@@ -31,8 +31,9 @@
             android:paddingTop="@dimen/dp_12"
             android:paddingBottom="@dimen/dp_12"
             android:text="优惠券"
-            android:textColor="@color/color_333333"
-            android:textSize="@dimen/sp_18" />
+            android:textStyle="bold"
+            android:textColor="#111314"
+            android:textSize="16sp" />
 
         <ImageView
             android:id="@+id/iv_close"
@@ -52,13 +53,13 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_40"
         app:tl_indicator_bounce_enable="true"
-        app:tl_indicator_color="@color/color_ff101b"
+        app:tl_indicator_color="#0787F3"
         app:tl_indicator_corner_radius="@dimen/dp_2"
         app:tl_indicator_gravity="BOTTOM"
         app:tl_indicator_height="@dimen/dp_2"
-        app:tl_indicator_width="88dp"
+        app:tl_indicator_width="16dp"
         app:tl_indicator_width_equal_title="true"
-        app:tl_textSelectColor="@color/color_ff101b"
+        app:tl_textSelectColor="#0787F3"
         app:tl_textUnselectColor="@color/color_333333"
         app:tl_textsize="@dimen/sp_14" />
 

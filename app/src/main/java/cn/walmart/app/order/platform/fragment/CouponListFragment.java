@@ -3,6 +3,7 @@ package cn.walmart.app.order.platform.fragment;
 import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.Html;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.TextUtils;
@@ -294,7 +295,8 @@ public class CouponListFragment extends BaseFragment {
             tv_use_best.setBackgroundResource(R.drawable.bg_ed220b_round);
         }
         if(currentCouponList.size() > 0){
-            tv_select_coupon.setText("已选" + bestCouponList.size() + "张券，共优惠" + currentDiscountAmount + "元");
+            String content = "已选"+"<b>" + bestCouponList.size() + "</b>" + "张券，共优惠" + "<b><font color=\"#FF2942\">" + PriceUtils.zHuan2(currentDiscountAmount) + "</font></b>"+"元";
+            tv_select_coupon.setText(Html.fromHtml(content));
         } else {
             tv_select_coupon.setText("请使用优惠券");
         }
@@ -444,7 +446,7 @@ public class CouponListFragment extends BaseFragment {
             helper.setText(R.id.tv_coupons_time, formatData(item));
             helper.setText(R.id.tv_coupons_face, PriceUtils.zHuan2(item.getFaceValue()));
             if (item.getUseLimit() != 0) {
-                helper.setText(R.id.tv_coupons_rule, String.format("满%s可用", item.getUseLimit()));
+                helper.setText(R.id.tv_coupons_rule, String.format("满%s元可用", item.getUseLimit()));
                 helper.setVisible(R.id.tv_coupons_rule, true);
             } else {
                 helper.setVisible(R.id.tv_coupons_rule, false);
