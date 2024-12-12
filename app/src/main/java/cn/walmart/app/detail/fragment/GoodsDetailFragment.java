@@ -41,10 +41,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
     private FragmentGoodsDetailBinding binding;
     private GoodsDetailViewModel viewModel;
 
-    private ModuleProduct moduleProduct;
-    private ModuleReviews moduleReviews;
-    private ModuleFeature moduleFeature;
-
     private int productTop, reviewsTop, featureTop;
     private int appBarHeight, dividerHeight;
     private int scrollPosition = 0;
@@ -136,9 +132,9 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("评价"));
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("详情"));
 
-        moduleProduct = new ModuleProduct(this, viewModel, binding.moduleProduct);
-        moduleReviews = new ModuleReviews(this, viewModel, binding.moduleReviews);
-        moduleFeature = new ModuleFeature(this, viewModel, binding.moduleFeature);
+        new ModuleProduct(this, viewModel, binding.moduleProduct);
+        new ModuleReviews(this, viewModel, binding.moduleReviews);
+        new ModuleFeature(this, viewModel, binding.moduleFeature);
 
         LinearLayoutCompat linearLayoutCompat = (LinearLayoutCompat) binding.nestedScrollView.getChildAt(0);
         if (linearLayoutCompat != null) {
@@ -284,17 +280,19 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                 .titleBar(binding.tabLayout)
                 .statusBarDarkFont(true)
                 .init();
+        GSYVideoManager.onResume();
+    }
+
+    @Override
+    public void onSupportInvisible() {
+        super.onSupportInvisible();
+        GSYVideoManager.onPause();
     }
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
         GSYVideoManager.releaseAllVideos();
-        if (moduleProduct != null) {
-            moduleProduct.onDestroyView();
-            moduleReviews.onDestroyView();
-            moduleFeature.onDestroyView();
-        }
         binding = null;
     }
 }

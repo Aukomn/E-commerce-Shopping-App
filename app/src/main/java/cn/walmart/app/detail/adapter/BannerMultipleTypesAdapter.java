@@ -2,7 +2,6 @@ package cn.walmart.app.detail.adapter;
 
 import android.content.Context;
 import android.util.SparseArray;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 
@@ -47,22 +46,25 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
     public void onBindView(RecyclerView.ViewHolder holder, GoodsBannerBean data, int position, int size) {
         if (holder.getItemViewType() == 7) {
             BannerVideoHolder videoHolder = (BannerVideoHolder) holder;
-            vHMap.append(position, videoHolder);
             videoHolder.player.setUp(data.pictureUrl, true, null);
-            videoHolder.player.getBackButton().setVisibility(View.GONE);
             ImageView imageView = new ImageView(context);
             Glide.with(imageView).load(data.pictureUrl).centerCrop().into(imageView);
             videoHolder.player.setThumbImageView(imageView);
+            vHMap.append(position, videoHolder);
         } else {
             BannerImageHolder imageHolder = (BannerImageHolder) holder;
-            vHMap.append(position, imageHolder);
             Glide.with(imageHolder.imageView)
                     .load(data.pictureUrl)
                     .placeholder(R.drawable.ic_goods_detail_default_svg)
                     .error(R.drawable.ic_goods_detail_default_svg)
                     .centerCrop()
                     .into(imageHolder.imageView);
+            vHMap.append(position, imageHolder);
         }
+    }
+
+    public SparseArray<RecyclerView.ViewHolder> getVHMap() {
+        return vHMap;
     }
 
 }

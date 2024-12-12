@@ -5,12 +5,11 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer;
-
 import cn.walmart.app.R;
+import cn.walmart.app.detail.widget.GoodsControlVideo;
 
 public class BannerVideoHolder extends RecyclerView.ViewHolder {
-    public StandardGSYVideoPlayer player;
+    public GoodsControlVideo player;
 
     public BannerVideoHolder(@NonNull View view) {
         super(view);

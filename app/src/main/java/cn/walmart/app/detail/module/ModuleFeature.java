@@ -63,8 +63,4 @@ public class ModuleFeature {
         });
     }
 
-    public void onDestroyView() {
-        binding = null;
-    }
-
 }
