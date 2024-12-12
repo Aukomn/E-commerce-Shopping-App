@@ -197,8 +197,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 String titleColor = templateVariableBean.getTitleColor();//标题颜色
                 tvTitle.setTextColor(Color.parseColor(titleColor));
                 tvTitle.setText(titleText);
-                tvTitle.setVisibility(View.GONE);
-                ivTitle.setVisibility(View.VISIBLE);
+                tvTitle.setVisibility(View.VISIBLE);
+                ivTitle.setVisibility(View.GONE);
             }
             helper.getView(R.id.ivQuestion).setOnClickListener(new View.OnClickListener() {
                 @Override
