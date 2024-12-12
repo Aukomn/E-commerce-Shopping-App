@@ -13,7 +13,7 @@ public class OtfUtil {
      * @param
      * @return
      */
-    public static Typeface pxFormDip() {
+    public static Typeface getBogleBold() {
         return Typeface.createFromAsset(App.getInstance().getAssets(), "fonts/Bogle-Bold_576244641.otf");
     }
 
