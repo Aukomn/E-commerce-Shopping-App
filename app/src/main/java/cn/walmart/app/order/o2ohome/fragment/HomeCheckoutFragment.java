@@ -620,6 +620,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         });
     }
 
+    ///最后的点击时间
+    private long mLastTouchTime = 0;
+
     @OnClick({R.id.iv_goback, R.id.rl_go_home, R.id.rl_let_me, R.id.tv_add, R.id.rl_distribute_address_info,
             R.id.rl_ziti_address_info, R.id.iv_ziti_address_arrow, R.id.tv_contact_mobile, R.id.tv_ziti_reach_time, R.id.ll_prescription,
             R.id.ll_choice_coupons, R.id.tv_commit, R.id.iv_dismiss_bubble, R.id.ly_show_bubble, R.id.tv_show_bubble,
@@ -722,6 +725,12 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 break;
 
             case R.id.tv_commit:
+                //防止点快多次提交订单
+                long time = System.currentTimeMillis();
+                if(time - mLastTouchTime < 1000){
+                    return;
+                }
+                mLastTouchTime = time;
                 //提交订单
                 /*if (isVerifyCommit()) {
                     startPaymentPage();

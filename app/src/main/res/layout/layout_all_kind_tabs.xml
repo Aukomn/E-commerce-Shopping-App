@@ -17,22 +17,20 @@
 
     <ImageView
         android:id="@+id/iv_close"
-        android:layout_width="19dp"
-        android:layout_height="14dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_alignParentRight="true"
-        android:layout_marginTop="11dp"
+        android:layout_marginTop="15dp"
         android:layout_marginRight="16dp"
-        android:padding="4dp"
-        android:rotation="180"
-        android:src="@mipmap/arrow_up_dark" />
+        android:src="@mipmap/tab_all_kind_arrow" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_all_tabs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/iv_close"
-        android:layout_marginTop="18dp"
-        android:paddingBottom="@dimen/dp_16"
+        android:layout_marginTop="15dp"
+        android:paddingBottom="@dimen/dp_6"
         android:paddingLeft="@dimen/dp_12"
         android:paddingRight="@dimen/dp_12" />
 
