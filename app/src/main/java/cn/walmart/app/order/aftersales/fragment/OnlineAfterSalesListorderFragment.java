@@ -221,7 +221,9 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                             if(itemsDTOList.size()==1){
                                 if(BigDecimalUtils.compareBig2(itemsDTOList.get(0).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum(),"1")==0){
                                     if(salefinshList.size()==0){
-                                        ((SupportFragment) getParentFragment()).start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList),storeId,"1"));
+                                        Log.d("====申请售后===","===售后列表=="+myorderdetailOrderBean.getData().getOrders().get(0).getExtField1());
+
+                                        ((SupportFragment) getParentFragment()).start(ChooseAfterSalesFragment.newInstance(orderdetailCode, new Gson().toJson(itemsDTOList),storeId,"1",myorderdetailOrderBean.getData().getOrders().get(0).getExtField1()));
                                     }else {
                                         ((SupportFragment) getParentFragment()).start(ApplySaleListsFragment.newInstance(orderdetailCode));
                                     }

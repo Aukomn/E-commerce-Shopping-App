@@ -203,13 +203,18 @@ String returnFlag;
     public static final String STOREID = "storeId";
     public static final String ADDRESSINFO = "addressInfo";
     public static final String RETURNFLAG = "returnFlag";
+    public static final String extField1O = "extField1Order";
+    public   String extField1Order="" ;
 
-    public static ChooseAfterSalesFragment newInstance(String orderCode, String selectresult, String storeId, String returnFlag ) {
+
+    public static ChooseAfterSalesFragment newInstance(String orderCode, String selectresult, String storeId, String returnFlag ,String extField1) {
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_ORDER_CODE, orderCode);
         bundle.putString(ITEMLIST, selectresult);
         bundle.putString(STOREID, storeId);
         bundle.putString(RETURNFLAG, returnFlag);
+        bundle.putString(extField1O, extField1);
+
         ChooseAfterSalesFragment fragment = new ChooseAfterSalesFragment();
         fragment.setArguments(bundle);
         return fragment;
@@ -231,6 +236,7 @@ String returnFlag;
         //添加默认的分割线
         try {
             returnFlag= getArguments().getString(RETURNFLAG);
+            extField1Order=getArguments().getString(extField1O);
             selectresultlist = JSON.parseArray(getArguments().getString(ITEMLIST, ""), MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.class);
             Log.v("--->selectresultlist", new Gson().toJson(selectresultlist));
             for (int index = 0; index < selectresultlist.size(); index++) {
@@ -439,6 +445,15 @@ String returnFlag;
                 type = "3";
                 cb_refund.setChecked(false);
                 cb_refund_return.setChecked(true);
+                if(!TextUtils.isEmpty(extField1Order)&&extField1Order.equals("1")){//仅极速达订单可选前往门店
+                    ctl_store_refund.setVisibility(View.VISIBLE);
+                }else {
+                    ctl_store_refund.setVisibility(View.GONE);
+
+                }
+
+
+
             }
         });
 //        ctl_update_address.setOnClickListener(new View.OnClickListener() {
