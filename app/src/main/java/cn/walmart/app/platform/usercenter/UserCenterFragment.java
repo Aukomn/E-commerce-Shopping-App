@@ -725,7 +725,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     bindData(targetList,hasMore);
 //                    mGoodsAdapter.notifyDataSetChanged();
                 }, throwable -> {
-                    bindData(targetList,hasMore);
+                    bindData(listObj,hasMore);
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -876,7 +876,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                     }
 
                                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item));
+                                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item),null);
                                 }
 
                             });

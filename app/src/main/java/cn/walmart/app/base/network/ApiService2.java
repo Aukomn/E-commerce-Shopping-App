@@ -2673,7 +2673,7 @@ public interface ApiService2 {
     /**
      * 获取分类列表
      */
-    @GET("/back-product-web/frontapi/category/root/get")
+    @GET("/back-product-web2/frontapi/category/root/get")
     Observable<BaseReq<CategoryEntity>> getCategoryList(@QueryMap Map<String, Object> params);
 
     /**

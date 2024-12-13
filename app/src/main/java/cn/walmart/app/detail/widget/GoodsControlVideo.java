@@ -36,6 +36,11 @@ public class GoodsControlVideo extends StandardGSYVideoPlayer {
     }
 
     @Override
+    protected void setProgressAndTime(long progress, long secProgress, long currentTime, long totalTime, boolean forceChange) {
+        super.setProgressAndTime(progress, secProgress, currentTime, totalTime, forceChange);
+    }
+
+    @Override
     protected void touchDoubleUp(MotionEvent e) {
         super.touchDoubleUp(e);
     }

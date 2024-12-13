@@ -17,6 +17,7 @@ import androidx.core.widget.TextViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.blankj.utilcode.util.NetworkUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.target.CustomTarget;
@@ -123,9 +124,13 @@ public class ModuleProduct {
                         RecyclerView.ViewHolder viewHolder = adapter.getVHMap().get(position);
                         if (viewHolder instanceof BannerVideoHolder && viewHolder.itemView.getTag() == null) {
                             viewHolder.itemView.setTag(true);
+                            if (NetworkUtils.isWifiConnected()) {
+                                ((BannerVideoHolder) viewHolder).player.startPlayLogic();
+                            }
                             ((BannerVideoHolder) viewHolder).player.setVideoAllCallBack(new GSYSampleCallBack() {
                                 @Override
-                                public void onClickStartIcon(String url, Object... objects) {
+                                public void onPrepared(String url, Object... objects) {
+                                    super.onPrepared(url, objects);
                                     GSYVideoManager.instance().setNeedMute(true);
                                     banner.stop();
                                     banner.isAutoLoop(false);

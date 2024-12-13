@@ -15,16 +15,20 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
+import com.sobot.chat.camera.util.DeviceUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.bean.DeviceInfo;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
@@ -78,6 +82,7 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
     TextView tv_invitation_error;
 
     private WXLoginItem WXItem;
+    private String shareCode;
 
     @Override
     public void onSupportVisible() {
@@ -142,8 +147,8 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
                 bt_login.setEnabled(s.length() == 6 && phone_number.getText().length() >= 11);
             }
         });
-        String shareCode = CacheUtil.getObject(App.getInstance(), "shareCode");
-        invitation_code.setText(shareCode);
+        shareCode = CacheUtil.getObject(App.getInstance(), "shareCode");
+//        invitation_code.setText(shareCode);
         EventBus.getDefault().register(this);
         getEncryption();
     }
@@ -306,12 +311,11 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
         //String mobile = phone_number.getText().toString();
         String mobile = RSAEncryption.getRSAEncryption(version, publicKey, phone_number.getText().toString());
         String phoneCode = phone_code.getText().toString();
-        String shareCode = invitation_code.getText().toString();
         Map<String, Object> options = new HashMap<>();
         options.put("mobile", mobile);
         options.put("captchas", phoneCode);
-        options.put("shareCode", shareCode);
-        options.put("deviceInfo", "{\"brand\":\"MOBILE\",\"loginAddress\":\"上海\"}");
+        options.put("shareCode", StringUtil.isEmpty(shareCode) ? "" : shareCode);
+        options.put("deviceInfo", getDeviceInfo());
         RetrofitClient.getInstance()
                 .getNewApiService()
                 //.codeLogin(mobile, phoneCode, 3)
@@ -344,6 +348,20 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
                     showToast(throwable.getMessage());
                 });
 
+    }
+
+    private String getDeviceInfo() {
+        return new Gson().toJson(
+                new DeviceInfo(
+                        DeviceUtil.getAndroidOsVersion(),
+                        DeviceUtil.getBrand(),
+                        DeviceUtil.getModel(),
+                        ShareInfo.getInstance().getProvinceName() +
+                                ShareInfo.getInstance().getCityName() +
+                                ShareInfo.getInstance().getAreaName() +
+                                ShareInfo.getInstance().getAddress()
+                )
+        );
     }
 
 }
