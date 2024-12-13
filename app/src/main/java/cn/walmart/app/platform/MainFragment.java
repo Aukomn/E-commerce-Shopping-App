@@ -39,7 +39,7 @@ import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.CartEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.MainTabSelectEvent;
-import cn.walmart.app.event.PushOfflineEvent;
+import cn.walmart.app.event.PushEvent;
 import cn.walmart.app.event.PushOnlineEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.UserEvent;
@@ -55,6 +55,7 @@ import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.platform.usercenter.UserCenterFragment;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.push.PushAction;
+import cn.walmart.app.push.PushReport;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.ShakeHelper;
@@ -576,16 +577,24 @@ public class MainFragment extends BaseFragment {
     }
 
     @Subscribe(sticky = true, threadMode = ThreadMode.MAIN)
-    public void onPushOfflineMsg(PushOfflineEvent event) {
+    public void onPushMsg(PushEvent event) {
         final String payload = event.getPayload();
+        final String taskId = event.getTaskId();
+        final String messageId = event.getMessageId();
+
         EventBus.getDefault().removeStickyEvent(event);
+
         PushAction.onReceiveMsg(payload, this);
+
+        if (taskId != null && messageId != null) {
+            PushReport.pushGtClick(getContext(), taskId, messageId);
+        }
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPushOnlineMsg(PushOnlineEvent event) {
         final String payload = event.getPayload();
-        PushAction.onReceiveOnlineMsg(getContext(), payload);
+        PushAction.onReceiveOnlineMsg(getContext(), payload, event.getTaskId(), event.getMessageId());
     }
 
     @Override
@@ -595,5 +604,4 @@ public class MainFragment extends BaseFragment {
             EventBus.getDefault().unregister(this);
         }
     }
-
 }
