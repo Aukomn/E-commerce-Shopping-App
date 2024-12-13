@@ -1,5 +1,6 @@
 package cn.walmart.app.detail.widget;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
@@ -35,10 +36,12 @@ import cn.walmart.app.R;
 import cn.walmart.app.coupon.fragment.MyCouponDetail2Fragment;
 import cn.walmart.app.databinding.LayoutCouponBottomSheetBinding;
 import cn.walmart.app.databinding.LayoutGoodsCouponItemBinding;
-import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.detail.entity.CouponTag;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.utils.AmountUtil;
+import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
+import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
@@ -99,8 +102,8 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
             ) {
                 binding.groupPromotionsTag1.setVisibility(View.VISIBLE);
                 CouponTag couponTag = respCouponTag.getSingleTagList().get(0);
-                String bodyDesc = couponTag.getTagDesc();
-                binding.tvGoodsCouponPromotionsBody1.setText(bodyDesc);
+                String title = couponTag.getTitle();
+                binding.tvGoodsCouponPromotionsBody1.setText(title);
             } else {
                 binding.groupPromotionsTag1.setVisibility(View.GONE);
             }
@@ -225,6 +228,10 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                         }
                     }
                     if (v.getId() == R.id.tv_coupon_button) {
+                        if (!AccountHelper.getInstance().isLogin()) {
+                            startActivity(new Intent(getActivity(), LoginActivity.class));
+                            return;
+                        }
                         CouponTag couponTag = respCouponTag.getCouponTagList().get(i);
                         if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 1) {
                             viewModel.getCouponById(String.valueOf(couponTag.getId()), i);
