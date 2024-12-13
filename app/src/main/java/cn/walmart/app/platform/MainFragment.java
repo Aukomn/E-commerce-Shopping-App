@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Map;
 
 import butterknife.BindView;
+import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -276,12 +277,13 @@ public class MainFragment extends BaseFragment {
                     showHideFragment(mFragments.get(position));
                     updateTabViewHolder(position);
                 } else if (position == TAB_INDEX_CART) {
-                    // 已经登录不拦截 tab 切换
-                    AccountHelper.getInstance().doLoginIfNeed(MainFragment.this, (currentFragment) -> {
+                    if (AccountHelper.getInstance().isLogin()){
                         mTabLayout.setCurrentTab(TAB_INDEX_CART);
                         showHideFragment(mFragments.get(position));
                         updateTabViewHolder(position);
-                    });
+                    }else {
+                        LinkDataUtil.goToLogin();
+                    }
                     return true;
                 }else {
                     showHideFragment(mFragments.get(position));
@@ -394,16 +396,16 @@ public class MainFragment extends BaseFragment {
                     Glide.with(getContext()).load(bigHomeIcon).into(iv_holder);
                 }
             }
-            iv_holder.setVisibility(View.VISIBLE);
             llTap.setVisibility(View.INVISIBLE);
+            iv_holder.setVisibility(View.VISIBLE);
             homeTabLy.findViewById(R.id.iv_holder).setOnClickListener(v -> {
                 if (mHomeFragment != null && isShowScrollTop) {
                     mHomeFragment.rollBackTop();
                 }
             });
         } else {
-            llTap.setVisibility(View.VISIBLE);
             iv_holder.setVisibility(View.GONE);
+            llTap.setVisibility(View.VISIBLE);
         }
 
         final View curTabLy = mTabLayout.getTabView(TAB_INDEX_MEMBER_CODE);

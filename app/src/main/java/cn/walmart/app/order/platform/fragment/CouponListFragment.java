@@ -61,8 +61,10 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -117,6 +119,9 @@ public class CouponListFragment extends BaseFragment {
 
     BaseFragment mFragment;
 
+    private List<Long> conflictedCouponAllIds = new ArrayList<>();//选中的优惠券，所有的conflictedCouponIds
+    private List<Long> checkedCouponAllHermesId = new ArrayList<>();//选中的优惠券，所有的hermesId
+
     public static CouponListFragment newInstance(int type) {
         final CouponListFragment fragment = new CouponListFragment();
         Bundle bundle = new Bundle();
@@ -145,6 +150,7 @@ public class CouponListFragment extends BaseFragment {
             if(couponListVOS.size() > 0){
                 rl_user_coupon.setVisibility(View.VISIBLE);
             }
+            checkStackable();
             checkIsBest();
         } else {
             //mTvConfirm.setVisibility(View.GONE);
@@ -163,6 +169,7 @@ public class CouponListFragment extends BaseFragment {
                             couponListBean.setChecked(1);
                         }
                     }
+                    checkStackable();
                     itemAdapter.notifyDataSetChanged();
                     checkIsBest();
                 }
@@ -227,33 +234,20 @@ public class CouponListFragment extends BaseFragment {
                         selectCouponListBean.setChecked(0);
                     } else {
                         //选中处理互斥
-                        for (WalmartCheckoutBean.CouponList couponListBean : itemAdapter.getData()) {
-                            couponListBean.setChecked(0);
-                            /*if ("1".equals(selectCouponListBean.getNative_coupon_status())) {
-                                //先处理运费券 遍历是否有已选择的同类券
-                                if ("1".equals(couponListBean.getNative_coupon_status()) && couponListBean.getSelected() == 1) {
-                                    //运费券只能用一张
-                                    couponListBean.setSelected(0);
-                                }
-                            } else if (selectCouponListBean.getThemeType() == 0) {
-                                //平台券  遍历是否有已选择的同类券
-                                if (couponListBean.getThemeType() == 0 && couponListBean.getSelected() == 1) {
-                                    //平台券只能用一张
-                                    couponListBean.setSelected(0);
-                                }
-                            } else if (selectCouponListBean.getThemeType() == 11) {
-                                //店铺券  遍历是否有已选择的同类券
-                                if (couponListBean.getThemeType() == 11 && couponListBean.getSelected() == 1 && couponListBean.getMerchantId() == selectCouponListBean.getMerchantId()) {
-                                    //店铺券同一个店铺只能用一张
-                                    couponListBean.setSelected(0);
-                                }
-                            }*/
+                        if(selectCouponListBean.getIsStackable()){
+                            //可叠加，不用处理其他券
+                        } else {
+                            //不可叠加，取消其他所有券
+                            for (WalmartCheckoutBean.CouponList couponListBean : itemAdapter.getData()) {
+                                couponListBean.setChecked(0);
+                            }
                         }
                         //选中当前券
                         selectCouponListBean.setChecked(1);
                         //添加选中的该类型的优惠券
                         add(couponTypeList, selectCouponListBean.getType());
                     }
+                    checkStackable();
                     itemAdapter.notifyDataSetChanged();
                     checkIsBest();
                     break;
@@ -295,11 +289,29 @@ public class CouponListFragment extends BaseFragment {
             tv_use_best.setBackgroundResource(R.drawable.bg_ed220b_round);
         }
         if(currentCouponList.size() > 0){
-            String content = "已选"+"<b>" + bestCouponList.size() + "</b>" + "张券，共优惠" + "<b><font color=\"#FF2942\">" + PriceUtils.zHuan2(currentDiscountAmount) + "</font></b>"+"元";
+            String content = "已选"+"<b>" + currentCouponList.size() + "</b>" + "张券，共优惠" + "<b><font color=\"#FF2942\">" + PriceUtils.zHuan2(currentDiscountAmount) + "</font></b>"+"元";
             tv_select_coupon.setText(Html.fromHtml(content));
         } else {
             tv_select_coupon.setText("请使用优惠券");
         }
+    }
+
+    //记录选中的券信息
+    private void checkStackable() {
+        checkedCouponAllHermesId.clear();
+        conflictedCouponAllIds.clear();
+        //使用 HashSet 自动去重
+        Set<Long> couponIdsSet = new HashSet<>();
+        //当前选择的优惠组合
+        for (WalmartCheckoutBean.CouponList couponListBean : itemAdapter.getData()) {
+            if(couponListBean.getChecked() == 1){
+                List<Long> conflictedCouponIds = couponListBean.getConflictedCouponIds();
+                couponIdsSet.addAll(conflictedCouponIds);
+                checkedCouponAllHermesId.add(couponListBean.getHermesId());
+            }
+        }
+        // 将结果转换回 List
+        conflictedCouponAllIds.addAll(couponIdsSet);
     }
 
     /**
@@ -423,6 +435,17 @@ public class CouponListFragment extends BaseFragment {
             LinearLayout fl_root = helper.getView(R.id.fl_root);
             fl_root.setAlpha(item.getIsAvailable() == 1 ? 1f : 0.5f);
 
+            if(checkedCouponAllHermesId.size() == 0){
+                item.setIsStackable(false);
+            } else {
+                if(item.getChecked() != 1 && !conflictedCouponAllIds.contains(item.getHermesId()) && hasAnyDuplicates(item.getConflictedCouponIds(), checkedCouponAllHermesId)){
+                    item.setIsStackable(true);
+                } else {
+                    item.setIsStackable(false);
+                }
+            }
+            helper.setGone(R.id.iv_stackable_coupons, item.getIsStackable());
+
             if (item.getInterestsCoupon() == 1) {
                 //创建SpannableString对象
                 SpannableString string = new SpannableString(item.getTitle());
@@ -545,5 +568,19 @@ public class CouponListFragment extends BaseFragment {
             }
         }
 
+        public boolean hasAnyDuplicates(List<Long> list1, List<Long> list2) {
+            // 使用 HashSet 来存储 list1 中的元素，以便快速查找
+            Set<Long> set = new HashSet<>(list1);
+
+            // 遍历 list2，检查每个元素是否在 set 中
+            for (Long id : list2) {
+                if (set.contains(id)) {
+                    // 如果找到了重复元素，返回 false
+                    return false;
+                }
+            }
+            // 如果没有找到重复元素，返回 true
+            return true;
+        }
     }
 }

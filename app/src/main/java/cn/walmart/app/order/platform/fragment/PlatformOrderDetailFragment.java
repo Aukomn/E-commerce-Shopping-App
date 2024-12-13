@@ -1438,9 +1438,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             if (detailInfo.getOrderSource() == 6) {
                 return;
             }
-            long mpid = orderDetailItemAdapter.getData().get(i).getSeriesParentId();
+
+            if(!TextUtils.isEmpty(ShareInfo.getInstance().getPositioner())){
+                long mpid = orderDetailItemAdapter.getData().get(i).getSeriesParentId();
 //            start(GoodsDetailFragment.newInstance(String.valueOf(mpid)));
-            GoodsDetailFragment.startFragment(this,String.valueOf(mpid));
+                GoodsDetailFragment.startFragment(this,String.valueOf(mpid));
+            }
+
         });
 
         mLogisticsStateAdapter = new LogisticsStateAdapter(null);
@@ -2167,7 +2171,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 //        }
 
         if(result.operations.canShowInvoice.display) {//查看发票
-            tv_invoice.setText("已开票");
+            tv_invoice.setText("已开发票");
             ly_invoice.setVisibility(View.VISIBLE);
 
         }else {
@@ -3388,7 +3392,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }
                     }
                     Log.d("==merchantCode==",item.getReturnIds().size()+"==="+detailInfo.getOrderCode()+"==="+merchantCode);
-                    if(item.getReturnOrderNum()>1){
+                    if(item.getReturnOrderNum()>1){//售后详情
 //                        start(ApplySaleListsFragment.newInstance(detailInfo.getOrderCode()));
                         start(NewAfterSalesFragment.newInstance(merchantCode));
                     }else {

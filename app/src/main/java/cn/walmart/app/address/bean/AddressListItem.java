@@ -461,9 +461,13 @@ public class AddressListItem implements Parcelable, PopTextBean {
     @Override
     public String getText() {
         if (TextUtils.isEmpty(userName) || TextUtils.isEmpty(mobile)) return "";
-        if (userName.length() > 3) {
-            return userName.substring(0, 3) + "... " + mobile;
+        String displayMobile = mobile;
+        if (mobile.length() > 9) {
+            displayMobile = new StringBuilder(mobile).insert(3, " ").insert(8, " ").toString();
         }
-        return userName + " " + mobile;
+        if (userName.length() > 3) {
+            return userName.substring(0, 3) + "... " + displayMobile;
+        }
+        return userName + " " + displayMobile;
     }
 }

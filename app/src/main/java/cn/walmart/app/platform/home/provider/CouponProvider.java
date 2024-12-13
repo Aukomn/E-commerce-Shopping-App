@@ -14,6 +14,7 @@ import android.text.TextUtils;
 import android.text.style.RelativeSizeSpan;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -44,6 +45,7 @@ import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.StateButton;
@@ -240,6 +242,8 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                 } else if (listObj.getCouponStatus() == 2) {
                     baseViewHolderExt.setText(R.id.tv_coupon_receive, "去使用");
                 }
+                TextView tvFaceValue = baseViewHolderExt.getView(R.id.tv_coupons_amount);
+                tvFaceValue.setTypeface(OtfUtil.getBogleBold());
 
                 baseViewHolderExt.setText(R.id.tv_coupons_amount,getPrice("¥" + PriceUtils.zHuan2String(listObj.getFaceValue())))
                         .setText(R.id.tv_coupon_limit, String.format(mContext.getString(R.string.coupon_title),listObj.getUseLimit()))
@@ -269,6 +273,8 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                 } else if (listObj.getCouponStatus() == 2) {
                     baseViewHolderExt.setText(R.id.tv_coupon_receive, "去使用");
                 }
+                TextView tvFaceValue = baseViewHolderExt.getView(R.id.tv_coupons_amount);
+                tvFaceValue.setTypeface(OtfUtil.getBogleBold());
                 baseViewHolderExt.setText(R.id.tv_coupons_amount, getPrice("¥" + PriceUtils.zHuan2String(listObj.getFaceValue())))
                         //.setText(R.id.tv_coupon_limit, String.format(mContext.getString(R.string.coupon_title),listObj.getUseLimit()))
                         .setText(R.id.tv_coupon_limit, String.format(mContext.getString(R.string.coupon_title),listObj.getUseLimit()))

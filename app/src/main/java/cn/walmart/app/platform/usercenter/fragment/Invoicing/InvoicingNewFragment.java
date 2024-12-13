@@ -126,9 +126,12 @@ public class InvoicingNewFragment extends BaseFragment {
                 super.onTextChanged(s, start, before, count);
                 if (TextUtils.isEmpty(et_SPRenName.getText().toString()) || TextUtils.isEmpty(et_SPRenphone.getText().toString()) || TextUtils.isEmpty(et_SPREmail.getText().toString())) {
                     commit_btn.setEnabled(false);
+                    commit_btn.setAlpha(0.4f);
                     return;
                 }
                 commit_btn.setEnabled(true);
+                commit_btn.setAlpha(1);
+
 
             }
         };
@@ -142,9 +145,12 @@ public class InvoicingNewFragment extends BaseFragment {
                 super.onTextChanged(s, start, before, count);
                 if (TextUtils.isEmpty(et_QYName.getText().toString())||TextUtils.isEmpty(et_SPRenphoneQY.getText().toString()) || TextUtils.isEmpty(et_NSRSbiehao.getText().toString()) || TextUtils.isEmpty(SPREmail2.getText().toString())) {
                     commit_btn.setEnabled(false);
+                    commit_btn.setAlpha(0.4f);
                     return;
                 }
                 commit_btn.setEnabled(true);
+                commit_btn.setAlpha(1);
+
 
             }
         };
@@ -164,6 +170,7 @@ public class InvoicingNewFragment extends BaseFragment {
                 tv_personal.setSelected(true);
                 tv_enterprise_unit.setSelected(false);
                 commit_btn.setEnabled(false);
+                commit_btn.setAlpha(0.4f);
 
                 ll_personalView.setVisibility(View.VISIBLE);
                 ll_enterpriseView.setVisibility(View.GONE);
@@ -173,6 +180,7 @@ public class InvoicingNewFragment extends BaseFragment {
                 tv_personal.setSelected(false);
                 tv_enterprise_unit.setSelected(true);
                 commit_btn.setEnabled(false);
+                commit_btn.setAlpha(0.4f);
                 ll_personalView.setVisibility(View.GONE);
                 ll_enterpriseView.setVisibility(View.VISIBLE);
                 break;

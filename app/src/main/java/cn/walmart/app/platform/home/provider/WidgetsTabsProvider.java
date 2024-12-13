@@ -879,14 +879,17 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 //                        helper.setGone(R.id.icon, false);
 //                        helper.setGone(R.id.ping_fen,false);
                         ImageView ivAdd = helper.getView(R.id.add);
+//                        item.getPricedData().setStockNum(0);
                         if (item.getPricedData().getStockNum() > 0) {
                             helper.setGone(R.id.tv_failure_state, false);
-                            helper.setGone(R.id.tv_failure_state_bg, false);
+                            helper.setGone(R.id.view_bg_sold_out, false);
+//                            helper.setGone(R.id.tv_failure_state_bg, false);
                             helper.getView(R.id.add).setEnabled(true);
                             Glide.with(mContext).load(R.mipmap.add_cart).into(ivAdd);
                         } else {
                             helper.setGone(R.id.tv_failure_state, true);
-                            helper.setGone(R.id.tv_failure_state_bg, true);
+                            helper.setGone(R.id.view_bg_sold_out, true);
+//                            helper.setGone(R.id.tv_failure_state_bg, true);
                             helper.getView(R.id.add).setEnabled(false);
                             Glide.with(mContext).load(R.mipmap.add_cart_gray).into(ivAdd);
                         }

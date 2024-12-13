@@ -31,23 +31,22 @@
             android:layout_centerVertical="true"
             android:text="发票信息"
             android:textColor="#222222"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textSize="18dp"
+            />
 
     </RelativeLayout>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@id/ly_commit"
         android:layout_below="@id/ly_title_bar"
         android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginLeft="@dimen/dp_12"
-            android:layout_marginRight="@dimen/dp_12"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
             android:orientation="vertical">
 
             <LinearLayout
@@ -75,7 +74,6 @@
                         android:layout_marginRight="18dp"
                         android:gravity="center"
                         android:text="电子普通发票"
-                        android:textStyle="bold"
                         android:textColor="#222222"
                         android:textSize="14dp" />
                 </LinearLayout>
@@ -104,7 +102,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:drawableLeft="@drawable/tick_selector"
-                        android:drawablePadding="3dp"
+                        android:drawablePadding="8dp"
                         android:gravity="center"
                         android:paddingRight="18dp"
                         android:paddingLeft="18dp"
@@ -118,7 +116,7 @@
                         android:paddingRight="18dp"
                         android:paddingLeft="18dp"
                         android:drawableLeft="@drawable/tick_selector"
-                        android:drawablePadding="3dp"
+                        android:drawablePadding="8dp"
                         android:gravity="center"
                         android:text="单位"
                         android:textColor="#222222"
@@ -172,6 +170,7 @@
                         android:layout_marginLeft="40dp"
                         android:paddingRight="18dp"
                         android:background="@null"
+                        app:cursorColor="@color/color_0787f3"
                         android:ellipsize="end"
                         android:gravity="right|center_vertical"
                         android:hint="请填写收票人姓名"
@@ -179,7 +178,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -225,7 +224,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -271,7 +270,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
 
             </LinearLayout>
@@ -322,7 +321,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -368,7 +367,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
 
                 </LinearLayout>
                 <View
@@ -415,7 +414,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -462,7 +461,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -509,7 +508,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -557,7 +556,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -604,7 +603,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -651,26 +650,24 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
 
             </LinearLayout>
-
-            <cn.walmart.app.widget.StateButton
+            <Button
                 android:id="@+id/commit_btn"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
+                android:layout_marginBottom="@dimen/dp_12"
+                android:alpha="0.4"
+                android:background="@drawable/shape_bg_0787f3_co_90"
                 android:enabled="false"
                 android:text="确定"
+                android:textColor="@color/white"
                 android:textSize="18dp"
-                app:normalBackgroundColor="@color/color_0787f3"
-                app:normalTextColor="@color/color_white"
-                app:pressedBackgroundColor="@color/color_b1b1b1"
-                app:pressedTextColor="@color/color_white"
-                app:radius="@dimen/dp_25"
-                app:unableBackgroundColor="@color/color_999999"
-                app:unableTextColor="@color/color_white" />
+                app:layout_constraintBottom_toBottomOf="parent" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -678,7 +675,7 @@
                 android:layout_marginTop="@dimen/dp_16"
                 android:text="使用礼品卡购物，将不会开具发票"
                 android:textColor="#5C6163"
-                android:textSize="14dp" />
+                android:textSize="13dp" />
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>

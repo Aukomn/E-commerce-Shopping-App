@@ -9,10 +9,12 @@ import android.os.Bundle;
 import android.text.Html;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageView;
+import android.widget.PopupWindow;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -25,6 +27,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.alibaba.fastjson.JSON;
 import com.blankj.utilcode.util.GsonUtils;
 import com.blankj.utilcode.util.ToastUtils;
+import com.bumptech.glide.Glide;
+import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
@@ -34,6 +38,7 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.sobot.chat.utils.HtmlTools;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+import com.wanglu.photoviewerlibrary.PhotoViewer;
 
 import org.json.JSONObject;
 
@@ -174,6 +179,29 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         pic_ry.setLayoutManager(new GridLayoutManager(requireActivity(), 4));
         afterSaleDetailsPicAdapter = new AfterSaleDetailsPicAdapter();
         pic_ry.setAdapter(afterSaleDetailsPicAdapter);
+        afterSaleDetailsPicAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
+            @Override
+            public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int posion) {
+                PhotoViewer.INSTANCE
+                        //设置图片数据
+                        .setData((ArrayList<String>)  afterSaleDetailsPicAdapter.getData())
+                        //设置当前位置
+                        .setCurrentPage(posion)
+                        .setIndicatorType("INDICATOR_TYPE_TEXT")
+                        //设置图片控件容器
+                        //他需要容器的目的是
+                        //显示缩放动画
+                        .setImgContainer(pic_ry)
+                        //设置图片加载回调
+                        .setShowImageViewInterface((imageView, url) -> {
+                            Glide.with(getActivity())
+                                    .load(url)
+                                    .into(imageView);
+                        })
+                        //启动界面
+                        .start(AfterSaleDetailsFragment.this);
+            }
+        });
         afterSaleDetailsAdapter.addFooterView(foot_aftersaledetails);
         afterSaleDetailsAdapter.addHeaderView(head_aftersaledetails);
         foot_down = LayoutInflater.from(requireContext()).inflate(R.layout.foot_down, null);
@@ -218,7 +246,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 if (tv_arrivestorestarttime.getText().toString().equals("请选择取货时间")) {
                     selectTimeDialog.show();
                 } else if (tv_arrivestorestarttime.getText().toString().equals("联系门店")) {
-                    doContractService(contactMobileNo);
+                    ShowCallDialog(contactMobileNo);
                 } else {
                     if (!TextUtils.isEmpty(returnStatus)) {
                         if (returnStatus.equals("4000")) {
@@ -228,7 +256,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                             start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode()));
                         }
                         if (returnStatus.equals("4020")) {
-                            doContractService(contactMobileNo);
+                            ShowCallDialog(contactMobileNo);
                         }
                         if (returnStatus.equals("4030")) {
                             start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode()));
@@ -493,6 +521,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     storeInfo(orderdetailreturnBean.getData().getStoreId());
                                 }
                                 afterSaleDetailsPicAdapter.setNewData(orderdetailreturnBean.getData().getPicUrlList());
+
                                 if (orderdetailreturnBean.getData().getType() == 3) {
 
                                     if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
@@ -721,7 +750,64 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                     }
                 });
     }
+    private PopupWindow popupWindowCall;
+    private void ShowCallDialog(String phone){
+        if(popupWindowCall!=null){
+            if(popupWindowCall.isShowing()){
+                return;
+            }
+        }
+        View inflateCard = View.inflate(getActivity(), R.layout.show_bottom_calllayout, null);
+        popupWindowCall = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        popupWindowCall.setFocusable(true);
+        popupWindowCall.setOutsideTouchable(true);
+        popupWindowCall.setAnimationStyle(R.style.anim_menu_bottombar);
+        WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+        lp.alpha = 0.8f;
+        getActivity().getWindow().setAttributes(lp);
+        TextView tv_callPhone=inflateCard.findViewById(R.id.tv_callPhone);
+        TextView tv_lianxititle=inflateCard.findViewById(R.id.tv_lianxititle);
+        tv_lianxititle.setText("联系门店");
 
+        tv_callPhone.setText("呼叫 "+phone);
+        popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
+            @Override
+            public void onDismiss() {
+                WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+                lp.alpha = 1f;
+                getActivity().getWindow().setAttributes(lp);
+            }
+        });
+        inflateCard.findViewById(R.id.tv_callPhone).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
+                        .with(getView(), "权限被拒绝，请授权后使用")
+                        .withOpenSettingsButton(R.string.str_opening)
+                        .build();
+
+                Dexter.withActivity(getActivity())
+                        .withPermission(Manifest.permission.CALL_PHONE)
+                        .withListener(new CompositePermissionListener(new BasePermissionListener() {
+                            @Override
+                            public void onPermissionGranted(PermissionGrantedResponse response) {
+                                super.onPermissionGranted(response);
+
+                                AppUtil.makeSafePhoneCall(getContext(), phone);
+                            }
+                        }, snackbarOnDeniedPermissionListener))
+                        .check();
+            }
+        });
+        inflateCard.findViewById(R.id.tv_cancleBtn).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                popupWindowCall.dismiss();
+            }
+        });
+        popupWindowCall.showAtLocation(getActivity().findViewById(R.id.all_linyout),
+                Gravity.BOTTOM, 0, 0);
+    }
     private void doContractService(String tel) {
         if (TextUtils.isEmpty(tel)) {
             showToast("未发现商家联系方式");

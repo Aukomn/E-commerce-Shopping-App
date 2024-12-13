@@ -86,7 +86,8 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                         if (item.isCheck()) {
                             attrItemBinding.tvStandard.setTextColor(0xff0787f3);
                             attrItemBinding.clMainLayout.setBackground(ContextCompat.getDrawable(attrItemBinding.getRoot().getContext(), R.drawable.shape_goods_detail_check_select));
-                        } else {
+                        }
+                        if (!item.isCheck() && !item.isStockZero() && item.isEnable()) {
                             attrItemBinding.tvStandard.setTextColor(0xff111314);
                             attrItemBinding.clMainLayout.setBackground(ContextCompat.getDrawable(attrItemBinding.getRoot().getContext(), R.drawable.shape_goods_detail_gray_99dp));
                         }

@@ -69,7 +69,7 @@
                 android:lines="1"
                 android:paddingTop="@dimen/dp_8"
                 android:paddingBottom="@dimen/dp_8"
-                android:text="@string/str_pre_payment"
+                android:text="@string/str_ready_pay"
                 android:textColor="#FF323638"
                 android:textSize="@dimen/sp_12" />
 
@@ -114,7 +114,7 @@
                 android:lines="1"
                 android:paddingTop="@dimen/dp_8"
                 android:paddingBottom="@dimen/dp_8"
-                android:text="待配送"
+                android:text="@string/str_ready_send"
                 android:textColor="#FF323638"
                 android:textSize="@dimen/sp_12" />
 

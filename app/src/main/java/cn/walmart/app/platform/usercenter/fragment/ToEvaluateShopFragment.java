@@ -460,6 +460,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         }
                     }
                 });
+                //拦截事件滑动，输入框内容可上下滑动
                 et_pingjia.setOnTouchListener(new View.OnTouchListener() {
                     @Override
                     public boolean onTouch(View v, MotionEvent motionEvent) {

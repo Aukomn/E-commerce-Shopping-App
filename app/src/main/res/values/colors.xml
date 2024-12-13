@@ -113,10 +113,9 @@
     <color name="color_f2f2f2">#f2f2f2</color>
     <color name="color_b3b3b3">#b3b3b3</color>
     <color name="color_99f2f2f2">#99f2f2f2</color>
-    <color name="color_00ad82">#00ad82</color>
-    <color name="color_22b38c">#22b38c</color>
-    <color name="color_03c4cb">#03c4cb</color>
-    <color name="color_7242fd">#7242fd</color>
+    <color name="color_00ad82">#0787F3</color>
+    <color name="color_22b38c">#0787F3</color>
+    <color name="color_7242fd">#0787F3</color>
     <color name="color_ff7d1c">#FF7D1C</color>
     <color name="color_ff9ea6">#FF9EA6</color>
     <color name="color_2190ff">#2190FF</color>
