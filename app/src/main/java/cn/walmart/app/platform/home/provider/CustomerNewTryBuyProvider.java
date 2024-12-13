@@ -90,13 +90,14 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     //背景色
     String pageBgColor;
     private String TAG = "CustomerNewTryBuyProvider";
+    private CmsHomeAdapter mCmsHomeAdapter;
     private List<GoodModuleDataBean.ListObj>  mCatList = new ArrayList<>(); //  商品列表
-
     public CustomerNewTryBuyProvider(BaseFragment mFragment) {
         this.mFragment = mFragment;
-        if (EventBus.getDefault().isRegistered(this)){
-            EventBus.getDefault().register(this);
-        }
+    }
+    public CustomerNewTryBuyProvider(BaseFragment mFragment,CmsHomeAdapter mCmsHomeAdapter) {
+        this.mFragment = mFragment;
+        this.mCmsHomeAdapter = mCmsHomeAdapter;
     }
 
     public void load(){
@@ -118,6 +119,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
 
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
+        if (EventBus.getDefault().isRegistered(this)){
+            EventBus.getDefault().register(this);
+        }
         pageBgColor = item.getModuleListBean().getPageBgColor();
         isLastWidgets = item.getIsLastWidgets();
         //获取样式
@@ -172,7 +176,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
 
         mPageNum = 1;
         goodsId = moduleListBean.getId();
-        getGoods(helper,templateVariableBean);
+        getGoods(helper,item);
     }
 
     /**
@@ -386,7 +390,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
      * 获取商品列表
      */
     @SuppressLint("CheckResult")
-    private void getGoods(BaseViewHolderExt helper,TemplateVariableBean templateVariableBean) {
+    private void getGoods(BaseViewHolderExt helper,PlatformPageMultiItem multiItem) {
         String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
@@ -404,24 +408,30 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     mFragment.hideLoading();
                     if(result == null || result.getListObj() == null || result.getListObj().size() == 0){
                         if(mPageNum == 1){
-                            if (helper != null){
-                                LinearLayout llProvider = helper.getView(R.id.ll_shop_list_bg);
-                                llProvider.setVisibility(View.GONE);
-                            }
                             if (customerNewTryBuyViewAdapter != null){
                                 customerNewTryBuyViewAdapter.setNewData(null);
-                                customerNewTryBuyViewAdapter.notifyDataSetChanged();
+                            }
+                            if (mCmsHomeAdapter != null){
+                                mCmsHomeAdapter.removeItem(multiItem);
                             }
                         }
                     }else {
                         if (mPageNum == 1){
                             //设置标题
-                            setProviderTitle(helper,templateVariableBean);
+                            setProviderTitle(helper,multiItem.getModuleListBean().getTemplateVariable());
                         }
                         //获取价格再一起显示
                         getPriceStockList(result.getListObj());
                     }
                 }, throwable -> {
+                    if(mPageNum == 1){
+                        if (customerNewTryBuyViewAdapter != null){
+                            customerNewTryBuyViewAdapter.setNewData(null);
+                        }
+                        if (mCmsHomeAdapter != null){
+                            mCmsHomeAdapter.removeItem(multiItem);
+                        }
+                    }
                     Log.v("daasssaa", "==" + throwable.getMessage());
                     DialogUtil.dismissYJGLoadingDialog();
                     Timber.e(throwable, throwable.getMessage());

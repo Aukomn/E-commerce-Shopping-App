@@ -578,6 +578,7 @@ public class PlatformHomeFragment extends BaseFragment {
     //页签吸顶定义的相关参数
     private int tabsIndex = -1;//页签（需要吸顶的item，position）
     private int tabsTopHeight=0;//页签顶部item总高度
+    List<Integer> positionList = new ArrayList<>();//已计算过的item，position集合
     private RecyclerViewItemHeightDecoration decorationRecy = null;
 
     //搜索框平滑动效
@@ -592,21 +593,30 @@ public class PlatformHomeFragment extends BaseFragment {
         int LL_SEARCH_MIN_WIDTH = getScreenWidth(getActivity()) - dp2px(getActivity(), 50f);//布局关闭时的宽度  京东效果
         int TV_TITLE_MAX_TOP_MARGIN = dp2px(getActivity(), 11.5f);
         final int screenHeight = ScreenUtil.getDisplayHeight();
-        List<Integer> positionList = new ArrayList<>();//已计算过的item，position集合
         int searchHeight = mSearchBarLy_style_A.getHeight();
+        int categoryHeight = dp2px(getActivity(),46f);
         search_sv_view.setOnAnimationScrollListener(new AnimationNestedScrollView.OnAnimationScrollChangeListener() {
             @Override
             public void onScrollChanged(Float dy) {
                 if (decorationRecy == null && mCmsHomeAdapter != null){
+                    if (mCmsHomeAdapter!= null && mCmsHomeAdapter.getData() !=null && mCmsHomeAdapter.getData().size()>0){
+                        List<PlatformPageMultiItem> multiItems = mCmsHomeAdapter.getData();
+                        for (int i =0; i < mCmsHomeAdapter.getData().size();i++){
+                            Log.e("plaframHome","position--"+i+"--type"+multiItems.get(i).getItemType());
+                            if (multiItems.get(i).getItemType() == CmsHomeAdapter.ITEM_TABS){
+                                tabsIndex = i;
+                            }
+                        }
+                    }
                     decorationRecy = new RecyclerViewItemHeightDecoration(new RecyclerViewItemHeightDecoration.OnItemHeightListener() {
                         @Override
                         public void onItemHeight(int position, int height) {
                             // 使用position和height变量
-                            Log.d("====position==",position+"=="+height);
+                            Log.d("====position--",position+"=="+height);
                             if (tabsIndex != -1 && tabsIndex > position  && !positionList.contains(position)){
                                 positionList.add(position);
                                 tabsTopHeight += height;
-                                Log.d("====position==","ffff=="+tabsTopHeight);
+                                Log.d("====position--","ffff=="+tabsTopHeight);
                             }
                         }
                     });
@@ -650,9 +660,8 @@ public class PlatformHomeFragment extends BaseFragment {
                 searchLayoutParams.width = (int) searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
                 //判断页签组件导航是否滚动到顶部
-
-                if (!positionList.isEmpty() && tabsTopHeight > 0 && dy+searchHeight> tabsTopHeight){
-                    Log.e("==position=",dy+"-----"+tabsIndex+"----height---------"+tabsTopHeight);
+                if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy + searchHeight + categoryHeight + dp2px(getActivity(),20f)) > (tabsTopHeight - categoryHeight)){
+                    Log.e("==position--",dy+"-----"+tabsIndex+"----height---------"+tabsTopHeight+"----"+categoryHeight);
                     if (layoutCategoryFilter != null) {
                         showTab();
                         layoutCategoryFilter.setVisibility(View.VISIBLE);
@@ -660,17 +669,6 @@ public class PlatformHomeFragment extends BaseFragment {
                 }else {
                     if (layoutCategoryFilter != null) layoutCategoryFilter.setVisibility(View.GONE);
                 }
-                /*final LinearLayoutManager linearLayoutManager = (LinearLayoutManager) mContainerRV.getLayoutManager();
-                final int firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition();
-                if (firstVisibleItemPosition == mContainerRV.getLayoutManager().getItemCount() - 1 && lastCmsTypeNum == CmsHomeAdapter.ITEM_TABS) {
-                    if (layoutCategoryFilter != null) {
-                        showTab();
-                        layoutCategoryFilter.setVisibility(View.VISIBLE);
-                    }
-                } else {
-                    if (layoutCategoryFilter != null) layoutCategoryFilter.setVisibility(View.GONE);
-                }*/
-
             }
         });
     }
@@ -785,7 +783,6 @@ public class PlatformHomeFragment extends BaseFragment {
         mCmsHomeAdapter.openLoadAnimation(BaseQuickAdapter.ALPHAIN);
         mCmsHomeAdapter.setEnableLoadMore(true);
         mCmsHomeAdapter.setHeaderFooterEmpty(false, false);
-        mCmsHomeAdapter.getItem(lastCmsTypeNum);
         mContainerRV.setAdapter(mCmsHomeAdapter);
         mRefreshLy.setEnableLoadMore(false);
         mRefreshLy.setOnMultiPurposeListener(new SimpleMultiPurposeListener() {
@@ -1195,6 +1192,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     if (decorationRecy != null){
                         mContainerRV.removeItemDecoration(decorationRecy);
                         decorationRecy = null;
+                        positionList.clear();
                     }
                     //分析CMS组件数据
                     final List<PlatformPageMultiItem> multiItems = transformDataForProvider(ReleasePageBeans);
@@ -1202,11 +1200,6 @@ public class PlatformHomeFragment extends BaseFragment {
                         mCmsHomeAdapter.setEmptyView(getEmptyView());
                         mCmsHomeAdapter.setNewData(null);
                     } else {
-                        for (int i =0; i < multiItems.size();i++){
-                            if (multiItems.get(i).getItemType() == CmsHomeAdapter.ITEM_TABS){
-                                tabsIndex = i;
-                            }
-                        }
                         mCmsHomeAdapter.setNewData(multiItems);
                     }
                     mCmsHomeAdapter.loadMoreEnd();
@@ -1524,10 +1517,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     .build());
         }
         String tabBackColor = tabTVB.getBackgroundColor();
-        if (StringUtil.isEmpty(tabBackColor)) {
-            tabBackColor = "#ffffffff";
+        if (!StringUtil.isEmpty(tabBackColor)) {
+            layoutCategoryFilter.setBackgroundColor(Color.parseColor(tabBackColor));
         }
-        rv_category_filter.setBackgroundColor(Color.parseColor(tabBackColor));
         rv_category_filter.setAdapter(mTabAdapter);
     }
 

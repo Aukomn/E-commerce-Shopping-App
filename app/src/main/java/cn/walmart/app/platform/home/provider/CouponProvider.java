@@ -75,9 +75,14 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
     private BaseViewHolderExt mHelper;
     private String mModuleId;
     private int mBgStyle;
+    private CmsHomeAdapter mCmsHomeAdapter;
 
-    public CouponProvider(BaseFragment mFragment) {
+    public CouponProvider(BaseFragment mFragment ) {
         this.mFragment = mFragment;
+    }
+    public CouponProvider(BaseFragment mFragment,CmsHomeAdapter mCmsHomeAdapter) {
+        this.mFragment = mFragment;
+        this.mCmsHomeAdapter = mCmsHomeAdapter;
     }
 
     @Override
@@ -182,11 +187,11 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             listObj.add(couponItem);
         }
 //        setCouponAdapter(listObj,helper);
-        getCouponInfoById(String.valueOf(module.getId()),helper,rowCouponNum);
+        getCouponInfoById(String.valueOf(module.getId()),helper,rowCouponNum,item);
     }
 
     @SuppressLint("CheckResult")
-    public void getCouponInfoById(String moduleId,BaseViewHolderExt helper,int rowCouponNum) {
+    public void getCouponInfoById(String moduleId,BaseViewHolderExt helper,int rowCouponNum,PlatformPageMultiItem multiItem) {
         LogUtils.d(TAG,"CouponInfo getCouponInfoById start");
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -196,27 +201,30 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                 .subscribe(result -> {
                     LogUtils.d(TAG,"CouponInfo getCouponInfoById success");
                     if (result.isSuccessful()) {
-                        if(result.getData() != null){
-                            List<CouponInfo.CouponItem> listObj = result.getData().getListObj();
-                            if(listObj != null && !listObj.isEmpty()){
-                                setCouponAdapter(listObj,helper,rowCouponNum);
-                            }else {
-                                LogUtils.d(TAG,"CouponInfo listObj is null");
-                                helper.setGone(R.id.ly_item,false);
-                            }
+                        if (result.getData() != null && result.getData().getListObj() != null && result.getData().getListObj().size() > 0){
+                            setCouponAdapter(result.getData().getListObj(),helper,rowCouponNum);
                         }else {
-                            LogUtils.d(TAG,"CouponInfo is null");
+                            LogUtils.d(TAG,"CouponInfo listObj is null");
                             helper.setGone(R.id.ly_item,false);
+                            if (mCmsHomeAdapter != null){
+                                mCmsHomeAdapter.removeItem(multiItem);
+                            }
                         }
                     } else {
                         LogUtils.d(TAG,"getCouponInfoById fail "+result.getMsg());
                         helper.setGone(R.id.ly_item,false);
+                        if (mCmsHomeAdapter != null){
+                            mCmsHomeAdapter.removeItem(multiItem);
+                        }
                     }
                 }, throwable -> {
                     LogUtils.d(TAG,"CouponInfo getCouponInfoById failed");
                     Timber.e(throwable, throwable.getMessage());
                     LogUtils.d(TAG,"CouponInfo "+throwable.getMessage());
                     helper.setGone(R.id.ly_item,false);
+                    if (mCmsHomeAdapter != null){
+                        mCmsHomeAdapter.removeItem(multiItem);
+                    }
                 });
     }
 
@@ -473,7 +481,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 
     // 重新拉取优惠券
     private void reFreshCouponList(int rowCouponNum){
-        getCouponInfoById(mModuleId,mHelper,rowCouponNum);
+        getCouponInfoById(mModuleId,mHelper,rowCouponNum,null);
     }
 
     public void getCoupon(CmsCouponBean.ListObj item) {
