@@ -365,22 +365,6 @@ public class PlatformHomeFragment extends BaseFragment {
                 break;
             case R.id.ly_message:
             case R.id.ly_message_style_A:
-                //startMessageIfLogin();
-                ArrayList<MpListBean> mpListBeans = new ArrayList<>();
-                /*MpListBean mpListBean = new MpListBean();
-                mpListBean.setStoreMpId("2411130000009062");
-                mpListBean.setNum(1);
-                mpListBeans.add(mpListBean);
-                MpListBean mpListBean2 = new MpListBean();
-                mpListBean2.setStoreMpId("2411130000008963");
-                mpListBean2.setNum(1);
-                mpListBeans.add(mpListBean2);*/
-//                MpListBean mpListBean3 = new MpListBean();
-//                mpListBean3.setStoreMpId("2411130000008590");
-//                mpListBean3.setNum(1);
-//                mpListBeans.add(mpListBean3);
-//                String userAddressId = "2411130000024320";
-//                ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(mpListBeans, userAddressId));
                 //跳转到消息中心
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
                     ((SupportFragment) getParentFragment()).start(new MsgCentreFragment());
