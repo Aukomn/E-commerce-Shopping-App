@@ -3837,6 +3837,24 @@ public class WalmartCheckoutBean implements Parcelable {
         private boolean storeCanUse;
         private String tips;
 
+        private List<Long> conflictedCouponIds;
+
+        private boolean isStackable;//是否可叠加
+
+        public void setIsStackable(boolean isStackable) {
+            this.isStackable = isStackable;
+        }
+        public boolean getIsStackable() {
+            return isStackable;
+        }
+
+        public void setConflictedCouponIds(List<Long> conflictedCouponIds) {
+            this.conflictedCouponIds = conflictedCouponIds;
+        }
+        public List<Long> getConflictedCouponIds() {
+            return conflictedCouponIds;
+        }
+
         public void setTips(String tips) {
             this.tips = tips;
         }
