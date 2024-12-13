@@ -1,6 +1,7 @@
 package cn.walmart.app.widget.addcart;
 
 import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
@@ -9,6 +10,7 @@ import android.graphics.Path;
 import android.graphics.PathMeasure;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.LinearInterpolator;
 import android.widget.ImageView;
@@ -26,15 +28,15 @@ public class AddCartAnimation {
     public static float[] mCurrentPosition = new float[2];
 
 
-
-
     public static void addCart(Context context, int[] startIvLocation, View endIv, ViewGroup parent, cartAnimationListener listener) {
 //   一、创造出执行动画的主题---imageview
         //代码new一个imageview，图片资源是上面的imageview的图片
         // (这个图片就是执行动画的图片，从开始位置出发，经过一个抛物线（贝塞尔曲线），移动到购物车里)
         final ImageView goods = new ImageView(context);
         goods.setImageDrawable(context.getDrawable(R.drawable.bg_0787f3));
-        RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(30, 30);
+
+        RelativeLayout.LayoutParams params = new RelativeLayout.
+                LayoutParams(50, 50);
         parent.addView(goods, params);
 
 //    二、计算动画开始/结束点的坐标的准备工作
@@ -66,33 +68,16 @@ public class AddCartAnimation {
         Path path = new Path();
         //移动到起始点（贝塞尔曲线的起点）
         path.moveTo(startX, startY);
-        if (endPosition[1] / 2 > startIvLocation[1]) {
-            //上边
-            if (endPosition[0] > startIvLocation[0]) {
-          //左边
-                path.quadTo(startX + (startX) / 5, startY - startY / 5, (startX + toX) / 2, startY);
-            } else {
-                path.quadTo(startX - (startX) / 5, startY - startY / 5, (startX + toX) / 2, startY);
-            }
 
-        } else {
-            if (endPosition[0] > startIvLocation[0]) {
-                path.quadTo(startX + (startX) / 6, startY - startY / 5, (startX + toX) / 2, startY);
-            } else {
-                path.quadTo(startX - (startX) / 6, startY - startY / 5, (startX + toX) / 2, startY);
-
-            }
-
-        }
         //使用二次萨贝尔曲线：注意第一个起始坐标越大，贝塞尔曲线的横向距离就会越大，一般按照下面的式子取即可
 //        path.quadTo(startX + (startX) / 6, startY - startY / 5, (startX + toX) / 2, startY);
-        path.quadTo((startX + toX) / 2, startY, toX, toY);
+        path.quadTo((startX + endPosition[0]) / 2f, Math.min(startY, endPosition[1]) - 300f, toX, toY);
         //mPathMeasure用来计算贝塞尔曲线的曲线长度和贝塞尔曲线中间插值的坐标，
         // 如果是true，path会形成一个闭环
         mPathMeasure = new PathMeasure(path, false);
 
         //★★★属性动画实现（从0到贝塞尔曲线的长度之间进行插值计算，获取中间过程的距离值）
-        ValueAnimator valueAnimator = ValueAnimator.ofFloat(0, mPathMeasure.getLength());
+        ValueAnimator valueAnimator = ValueAnimator.ofFloat(0f, mPathMeasure.getLength());
         valueAnimator.setDuration(480);
         // 匀速线性插值器
         valueAnimator.setInterpolator(new LinearInterpolator());
@@ -102,6 +87,8 @@ public class AddCartAnimation {
                 // 当插值计算进行时，获取中间的每个值，
                 // 这里这个值是中间过程中的曲线长度（下面根据这个值来得出中间点的坐标值）
                 float value = (Float) animation.getAnimatedValue();
+                float fraction = animation.getAnimatedFraction();
+
                 // ★★★★★获取当前点坐标封装到mCurrentPosition
                 // boolean getPosTan(float distance, float[] pos, float[] tan) ：
                 // 传入一个距离distance(0<=distance<=getLength())，然后会计算当前距
@@ -110,12 +97,15 @@ public class AddCartAnimation {
                 // 移动的商品图片（动画图片）的坐标设置为该中间点的坐标
                 goods.setTranslationX(mCurrentPosition[0]);
                 goods.setTranslationY(mCurrentPosition[1]);
+                float scale = 1f - (fraction * 0.5f);
+                goods.setScaleX(scale);
+                goods.setScaleY(scale);
             }
         });
-//   五、 开始执行动画
+
         valueAnimator.start();
 
-//   六、动画结束后的处理
+
         valueAnimator.addListener(new Animator.AnimatorListener() {
             @Override
             public void onAnimationStart(Animator animation) {
@@ -133,6 +123,8 @@ public class AddCartAnimation {
                     listener.success();
                 }
                 parent.removeView(goods);
+                animateCartBounce(endIv);
+
             }
 
             @Override
@@ -149,5 +141,27 @@ public class AddCartAnimation {
         });
     }
 
+    private static void animateCartBounce(View view) {
+        ValueAnimator bounceAnimator = ValueAnimator.ofFloat(0f, 1f);
+        bounceAnimator.setDuration(300);
+        bounceAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
 
+        bounceAnimator.addUpdateListener(animation -> {
+            float fraction = animation.getAnimatedFraction();
+            float scale = 1f + (float) Math.sin(fraction * Math.PI) * 0.2f;
+
+            view.setScaleX(scale);
+            view.setScaleY(scale);
+        });
+
+        bounceAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                view.setScaleX(1f);
+                view.setScaleY(1f);
+            }
+        });
+
+        bounceAnimator.start();
+    }
 }
