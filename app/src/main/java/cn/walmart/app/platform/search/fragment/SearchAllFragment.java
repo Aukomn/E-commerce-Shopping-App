@@ -78,6 +78,7 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.BadgeValueTextView;
+import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -482,6 +483,14 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         detailsViewModel = new ViewModelProvider(this).get(GoodsDetailsViewModel.class);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+        recyclerView.addItemDecoration(
+                new HorizontalDividerItemDecoration.Builder(getContext())
+                        .colorResId(R.color.color_e3e5e6)
+                        .sizeResId(R.dimen.dp_1_half)
+//                        .showLastDivider()
+//                        .marginResId(R.dimen.dp_100, R.dimen.dp_0)
+                        .build()
+        );
         recyclerView.setAdapter(mAdapter);
 
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {

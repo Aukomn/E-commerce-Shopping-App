@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Map;
 
 import butterknife.BindView;
+import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -276,12 +277,13 @@ public class MainFragment extends BaseFragment {
                     showHideFragment(mFragments.get(position));
                     updateTabViewHolder(position);
                 } else if (position == TAB_INDEX_CART) {
-                    // 已经登录不拦截 tab 切换
-                    AccountHelper.getInstance().doLoginIfNeed(MainFragment.this, (currentFragment) -> {
-                        /*mTabLayout.setCurrentTab(TAB_INDEX_CART);
+                    if (AccountHelper.getInstance().isLogin()){
+                        mTabLayout.setCurrentTab(TAB_INDEX_CART);
                         showHideFragment(mFragments.get(position));
-                        updateTabViewHolder(position);*/
-                    });
+                        updateTabViewHolder(position);
+                    }else {
+                        LinkDataUtil.goToLogin();
+                    }
                     return true;
                 }else {
                     showHideFragment(mFragments.get(position));
