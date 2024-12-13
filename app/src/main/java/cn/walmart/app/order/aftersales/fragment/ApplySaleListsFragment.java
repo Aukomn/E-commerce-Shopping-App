@@ -296,13 +296,15 @@ public class ApplySaleListsFragment extends BaseFragment {
                         returnFlag="0";
                     }
                 }
-                startWithPop(ChooseAfterSalesFragment.newInstance(orderCode, new Gson().toJson(selectlist), storeId,returnFlag));
+                Log.d("====申请售后===","===选择退货商品=="+extField1Order);
+
+                startWithPop(ChooseAfterSalesFragment.newInstance(orderCode, new Gson().toJson(selectlist), storeId,returnFlag,extField1Order));
 
             }
         });
 
     }
-
+    public String extField1Order;//极速达准时达 全程配
     @SuppressLint("CheckResult")
     public void getmyorderdetailOrderCode() {
         RetrofitClient.getInstance()
@@ -320,6 +322,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                         if (myorderdetailOrderBean.getCode().equals("0")) {
                             storeId = myorderdetailOrderBean.getData().getStoreId();
                             returnFlag=myorderdetailOrderBean.getData().getOrders().get(0).getReturnFlag();
+                            extField1Order=myorderdetailOrderBean.getData().getOrders().get(0).getExtField1();
                             if (myorderdetailOrderBean.getData().getOperations().getCanAfterSale().isDisplay()) {
                                 ctl_enter.setVisibility(View.VISIBLE);
                             } else {

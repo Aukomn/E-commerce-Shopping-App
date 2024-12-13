@@ -37,7 +37,6 @@ public class NewAfterSalesFragment  extends BaseFragment {
         super.onViewCreated(view, savedInstanceState);
         binding = FragmentNewaftersalesBinding.bind(view);
         orderCodeids = getArguments().getString(EXTRA_ORDER_CODE);
-        Log.d("====orderCodeids=111","=="+orderCodeids);
 
         ArrayList<Fragment> mlistfragment=new ArrayList<Fragment>();
         mlistfragment.add(OnlineAfterSalesListorderFragment.newInstance(orderCodeids));

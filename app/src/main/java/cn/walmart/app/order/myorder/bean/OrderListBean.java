@@ -1781,7 +1781,7 @@ public class OrderListBean {
         private String orderCode;
         private double amount;
         private double amountSharePromotion;
-        private int amountShareCoupon;
+        private double amountShareCoupon;
         private int orderReferralAmount;
         private int pmUsedPoints;
         private int pmUsedMoney;
@@ -1838,11 +1838,11 @@ public class OrderListBean {
             this.amountSharePromotion = amountSharePromotion;
         }
 
-        public int getAmountShareCoupon() {
+        public double getAmountShareCoupon() {
             return amountShareCoupon;
         }
 
-        public void setAmountShareCoupon(int amountShareCoupon) {
+        public void setAmountShareCoupon(double amountShareCoupon) {
             this.amountShareCoupon = amountShareCoupon;
         }
 

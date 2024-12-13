@@ -21,7 +21,7 @@
             android:layout_alignParentLeft="true"
             android:scaleType="centerInside"
             android:src="@mipmap/back_icon"
-            app:tint="@color/color_333333" />
+            app:tint="#111314" />
 
         <TextView
             android:id="@+id/title"
@@ -30,8 +30,8 @@
             android:layout_centerHorizontal="true"
             android:layout_centerVertical="true"
             android:text="发票详情"
-            android:textColor="#222222"
-            android:textSize="18sp"
+            android:textColor="#111314"
+            android:textSize="18dp"
             android:textStyle="bold" />
 
     </RelativeLayout>
@@ -39,7 +39,6 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@id/ly_commit"
         android:layout_below="@id/ly_title_bar"
         android:scrollbars="none">
 
@@ -76,13 +75,12 @@
                         android:layout_marginRight="18dp"
                         android:gravity="center"
                         android:text=""
-                        android:textStyle="bold"
-                        android:textColor="#222222"
+                        android:textColor="#111314"
                         android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="1dp"
+                    android:layout_height="0.5dp"
                     android:layout_marginLeft="12dp"
                     android:layout_marginRight="@dimen/dp_12"
                     android:background="#F3F5F6"/>
@@ -107,16 +105,10 @@
                         android:layout_marginRight="18dp"
                         android:gravity="center"
                         android:text=""
-                        android:textStyle="bold"
-                        android:textColor="#222222"
+                        android:textColor="#111314"
                         android:textSize="14dp" />
                 </LinearLayout>
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="12dp"
-                    android:layout_marginRight="@dimen/dp_12"
-                    android:background="#F3F5F6"/>
+
             </LinearLayout>
             <LinearLayout
                 android:layout_width="match_parent"
@@ -145,13 +137,12 @@
                         android:layout_marginRight="18dp"
                         android:gravity="center"
                         android:text=""
-                        android:textStyle="bold"
-                        android:textColor="#222222"
+                        android:textColor="#111314"
                         android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="1dp"
+                    android:layout_height="0.5dp"
                     android:layout_marginLeft="12dp"
                     android:layout_marginRight="@dimen/dp_12"
                     android:background="#F3F5F6"/>                <View
@@ -181,13 +172,12 @@
                         android:layout_marginRight="18dp"
                         android:gravity="center"
                         android:text=""
-                        android:textStyle="bold"
-                        android:textColor="#222222"
+                        android:textColor="#111314"
                         android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="1dp"
+                    android:layout_height="0.5dp"
                     android:layout_marginLeft="12dp"
                     android:layout_marginRight="@dimen/dp_12"
                     android:background="#F3F5F6"/>
@@ -212,13 +202,12 @@
                         android:layout_marginRight="18dp"
                         android:gravity="center"
                         android:text=""
-                        android:textStyle="bold"
-                        android:textColor="#222222"
+                        android:textColor="#111314"
                         android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="1dp"
+                    android:layout_height="0.5dp"
                     android:layout_marginLeft="12dp"
                     android:layout_marginRight="@dimen/dp_12"
                     android:background="#F3F5F6"/>
@@ -243,13 +232,12 @@
                         android:layout_marginRight="18dp"
                         android:gravity="center"
                         android:text=""
-                        android:textStyle="bold"
-                        android:textColor="#222222"
+                        android:textColor="#111314"
                         android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="1dp"
+                    android:layout_height="0.5dp"
                     android:layout_marginLeft="12dp"
                     android:layout_marginRight="@dimen/dp_12"
                     android:background="#F3F5F6"/>
@@ -274,13 +262,12 @@
                         android:layout_marginRight="18dp"
                         android:gravity="center"
                         android:text=""
-                        android:textStyle="bold"
-                        android:textColor="#222222"
+                        android:textColor="#111314"
                         android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="1dp"
+                    android:layout_height="0.5dp"
                     android:layout_marginLeft="12dp"
                     android:layout_marginRight="@dimen/dp_12"
                     android:background="#F3F5F6"/>
@@ -305,16 +292,10 @@
                         android:layout_marginRight="18dp"
                         android:gravity="center"
                         android:text=""
-                        android:textStyle="bold"
-                        android:textColor="#222222"
+                        android:textColor="#111314"
                         android:textSize="14dp" />
                 </LinearLayout>
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="12dp"
-                    android:layout_marginRight="@dimen/dp_12"
-                    android:background="#F3F5F6"/>
+
             </LinearLayout>
 
             <cn.walmart.app.widget.StateButton
