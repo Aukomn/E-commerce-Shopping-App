@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -559,8 +560,6 @@ public class PlatformHomeFragment extends BaseFragment {
 
     @BindView(R.id.search_sv_view)
     AnimationNestedScrollView search_sv_view;
-    @BindView(R.id.ivSearchLocation)
-    ImageView ivSearchLocation;
     @BindView(R.id.rl_addresstop)
     RelativeLayout rl_addresstop;
     //页签吸顶定义的相关参数
@@ -624,24 +623,28 @@ public class PlatformHomeFragment extends BaseFragment {
                 }
                 if (searchLayoutNewTopMargin < LL_SEARCH_MIN_TOP_MARGIN) {//到顶部,滑动停止
                     searchLayoutNewTopMargin = LL_SEARCH_MIN_TOP_MARGIN;
-                    iv_location_icon_style_A.setVisibility(View.GONE);
                     clPlatformHomeTop.setVisibility(View.VISIBLE);
                     ly_search_style_A.setVisibility(View.GONE);
-                    setTitlte(true);
-                    mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.white));
                 } else {
-                    setStatusBarColor();
-                    iv_location_icon_style_A.setVisibility(View.VISIBLE);
                     clPlatformHomeTop.setVisibility(View.GONE);
                     ly_search_style_A.setVisibility(View.VISIBLE);
-                    mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
+                    if (dy == 0){
+                        setStatusBarColor();
+                        mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
+                        iv_location_icon_style_A.setColorFilter(Color.parseColor("#ffffff"), PorterDuff.Mode.SRC_IN);
+                    }else {
+                        setTittle(true);
+                        mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.white));
+                        iv_location_icon_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
+                    }
                 }
 
                 Float titleAlpha = titleNewTopMargin / TV_TITLE_MAX_TOP_MARGIN;
                 if (titleAlpha < 0) {
                     titleAlpha = 0f;
                 }
-                rl_addresstop.setAlpha(titleAlpha);
+                Log.e("====position--",""+titleAlpha);
+                llLocationAddress.setAlpha(titleAlpha);
                 searchLayoutParams.topMargin = (int) searchLayoutNewTopMargin;
                 searchLayoutParams.width = (int) searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
@@ -1165,6 +1168,7 @@ public class PlatformHomeFragment extends BaseFragment {
                         mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
                         Glide.with(getContext()).load(bgImg).into(bgHomeTop);
                     }
+                    setTopViewStyle(false);
                     /*String bgColor = ReleasePageBeans.getBgColor();
                     if (!StringUtil.isEmpty(bgColor)) {
                         rl_home_bg.setBackgroundColor(Color.parseColor(bgColor));
@@ -1765,10 +1769,33 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     /**
+     * 是否是空数据的顶部样式
+     * @param isEmpty
+     */
+    private void setTopViewStyle(boolean isEmpty){
+        if (isEmpty){
+            ly_search_style_A.setVisibility(View.GONE);
+            clPlatformHomeTop.setVisibility(View.GONE);
+            mSearchBarLy_style_A.setBackgroundColor(Color.parseColor("#ffffff"));
+            city_name_style_A.setTextColor(Color.parseColor("#000000"));
+            iv_location_icon_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
+            iv_message_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
+            setTittle(true);
+        }else {
+            setStatusBarColor();
+            ly_search_style_A.setVisibility(View.VISIBLE);
+            mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.transparent));
+            city_name_style_A.setTextColor(Color.parseColor("#ffffff"));
+            iv_location_icon_style_A.setColorFilter(Color.parseColor("#ffffff"), PorterDuff.Mode.SRC_IN);
+            iv_message_style_A.setColorFilter(Color.parseColor("#ffffff"), PorterDuff.Mode.SRC_IN);
+        }
+    }
+    /**
      * 兜底图
      */
     private YJGEmptyView getEmptyView() {
         layoutCategoryFilter.setVisibility(View.GONE);
+        setTopViewStyle(true);
         if (emptyView == null) {
             emptyView = new YJGEmptyView(getContext(), YJGEmptyView.TYPE_HOME_NO_STORE);
             emptyView.setEmptyActionListener(new View.OnClickListener() {
