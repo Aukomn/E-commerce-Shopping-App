@@ -12,9 +12,9 @@
         android:clickable="true"
         android:orientation="vertical"
         android:paddingLeft="@dimen/dp_16"
-        android:paddingTop="@dimen/dp_6"
+        android:paddingTop="@dimen/dp_4"
         android:paddingRight="@dimen/dp_16"
-        android:paddingBottom="@dimen/dp_16">
+        android:paddingBottom="@dimen/dp_8">
 
         <RadioGroup
             android:id="@+id/radioGroup"
@@ -29,8 +29,8 @@
                 android:button="@null"
                 android:checked="true"
                 android:drawableEnd="@drawable/select_price_item_check"
-                android:paddingTop="@dimen/dp_10"
-                android:paddingBottom="@dimen/dp_10"
+                android:paddingTop="@dimen/dp_12"
+                android:paddingBottom="@dimen/dp_12"
                 android:text="@string/sort_default"
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_13" />
@@ -43,8 +43,8 @@
                 android:button="@null"
                 android:checked="true"
                 android:drawableEnd="@drawable/select_price_item_check"
-                android:paddingTop="@dimen/dp_10"
-                android:paddingBottom="@dimen/dp_10"
+                android:paddingTop="@dimen/dp_12"
+                android:paddingBottom="@dimen/dp_12"
                 android:text="@string/sale_num_from_high_to_low"
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_13" />
@@ -56,8 +56,8 @@
                 android:background="@color/transparent"
                 android:button="@null"
                 android:drawableEnd="@drawable/select_price_item_check"
-                android:paddingTop="@dimen/dp_10"
-                android:paddingBottom="@dimen/dp_10"
+                android:paddingTop="@dimen/dp_12"
+                android:paddingBottom="@dimen/dp_12"
                 android:text="@string/price_from_low_to_high"
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_13" />
@@ -69,8 +69,8 @@
                 android:background="@color/transparent"
                 android:button="@null"
                 android:drawableEnd="@drawable/select_price_item_check"
-                android:paddingTop="@dimen/dp_10"
-                android:paddingBottom="@dimen/dp_10"
+                android:paddingTop="@dimen/dp_12"
+                android:paddingBottom="@dimen/dp_12"
                 android:text="@string/price_from_high_to_low"
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_13" />

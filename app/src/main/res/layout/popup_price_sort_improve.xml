@@ -79,7 +79,7 @@
                 android:id="@+id/btn_reset"
                 android:layout_width="102dp"
                 android:layout_height="42dp"
-                android:background="@drawable/shape_bg_f3f5f6_co_90"
+                android:background="@drawable/shape_border_f3f5f6_co_90"
                 android:gravity="center"
                 android:text="重置"
                 android:textColor="@color/color_111314"
