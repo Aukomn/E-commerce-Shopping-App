@@ -1666,6 +1666,8 @@ public class PlatformHomeFragment extends BaseFragment {
 //            }
 //            homePageLocation(true);
 //        }
+        //登录成功，不刷新地址，但是要刷新CMS组件
+        getWidgetsInfo(true, type, id);
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
