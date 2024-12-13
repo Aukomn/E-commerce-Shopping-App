@@ -160,7 +160,9 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
                     type = 4;
                 }
                 //todo: 保存用户修改的头像，应该调用接口保存，暂时使用本地头像
-                AccountHelper.getInstance().getUserInfo().getData().getUserInfo().setHeadPicUrl(""+choiceNumFlag);
+                if(AccountHelper.getInstance().getUserInfo() != null){
+                    AccountHelper.getInstance().getUserInfo().getData().getUserInfo().setHeadPicUrl(""+choiceNumFlag);
+                }
                 SharedPreferencesUtils.saveInt(getContext(),"headImageType",type);
                 pop();
                 break;

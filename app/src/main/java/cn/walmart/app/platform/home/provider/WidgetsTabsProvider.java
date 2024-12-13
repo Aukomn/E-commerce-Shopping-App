@@ -16,6 +16,7 @@ import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.TextPaint;
+import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.text.style.RelativeSizeSpan;
 import android.util.ArrayMap;
@@ -91,6 +92,8 @@ import cn.walmart.app.widget.CenteredImageSpan;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.functions.Consumer;
+import io.reactivex.plugins.RxJavaPlugins;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
 
@@ -148,6 +151,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         this.mFragment = mFragment;
         this.cmsHomeAdapter = cmsHomeAdapter;
         EventBus.getDefault().register(this);
+        RxJavaPlugins.setErrorHandler(new Consumer<Throwable>() {
+            @Override
+            public void accept(Throwable throwable) throws Exception {
+                throwable.printStackTrace();//这里处理所有的Rxjava异常
+            }
+        });
     }
 
     //用来加载更多
@@ -665,25 +674,33 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                     .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
-                    .subscribe(result -> {
-                        if(result != null && result.getData() != null){
-                            for (GoodModuleDataBean.ListObj obj : listObj) {
-                                for (PriceNewBean.Data plist : result.getData()) {
-                                    if (obj.getMpId().equals(plist.getMpId() + "")) {
-                                        obj.setPricedData(plist);
+                    .subscribe(new Consumer<PriceNewBean>() {
+                        @Override
+                        public void accept(PriceNewBean result) throws Exception {
+                            if (result != null && result.getData() != null) {
+                                for (GoodModuleDataBean.ListObj obj : listObj) {
+                                    for (PriceNewBean.Data plist : result.getData()) {
+                                        if (obj.getMpId().equals(plist.getMpId() + "")) {
+                                            obj.setPricedData(plist);
+                                        }
                                     }
                                 }
+                            } else {
+                                LogUtils.d(TAG, "getPriceStockList error or null");
                             }
-                        }else {
-                            LogUtils.d(TAG,"getPriceStockList error or null");
-                        }
-                        setMultiItem(helper, listObj);
-                        getGoodsCount(listObj);
+                            WidgetsTabsProvider.this.setMultiItem(helper, listObj);
+                            WidgetsTabsProvider.this.getGoodsCount(listObj);
 
-                    }, throwable -> {
-                        setMultiItem(helper, listObj);
-                        //getListMpPurchaseByMpIds(goodsIdList, helper, listObj, total);
-                        Timber.e(throwable, throwable.getMessage());
+                        }
+
+                    }, new Consumer<Throwable>() {
+                        @Override
+                        public void accept(Throwable throwable) throws Exception {
+                            WidgetsTabsProvider.this.setMultiItem(helper, listObj);
+                            LogUtils.d(TAG, !StringUtil.isEmpty(throwable.getMessage())?throwable.getMessage():"get getPriceStockList fail");
+                            //getListMpPurchaseByMpIds(goodsIdList, helper, listObj, total);
+//                            Timber.e(throwable, throwable.getMessage());
+                        }
                     });
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -935,7 +952,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                 }).setOnClickListener(R.id.add, v -> {
                                     if(AccountHelper.getInstance().isLogin()){
                                         WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                        widgetsGoodsCommonsHelper.addCartInHomeTabs(item);
+                                        int[]rlAddLocation=new int[2];
+                                        helper.getView(R.id.add).getLocationOnScreen(rlAddLocation);
+                                        widgetsGoodsCommonsHelper.addCartInHomeTabs(item, rlAddLocation);
                                     }else {
                                         // 暂时使用 Activity 跳转（Fragment）
                                         final Activity activity = App.getInstance().getTopActivity();

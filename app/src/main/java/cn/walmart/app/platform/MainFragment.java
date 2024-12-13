@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.util.ArrayMap;
 import android.util.Log;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
@@ -62,6 +63,8 @@ import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.ShakeHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToMemberCodeUtil;
+import cn.walmart.app.widget.addcart.AddCartAnimation;
+import cn.walmart.app.widget.addcart.cartAnimationListener;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.TabLayout;
 import cn.walmart.app.widget.tabBar.TabWalmartBean;
@@ -87,6 +90,8 @@ public class MainFragment extends BaseFragment {
 
     @BindView(R.id.ly_main_tabs)
     TabLayout mTabLayout;
+    @BindView(R.id.ly_container)
+    FrameLayout mRoot;
 
     @BindView(R.id.iv_tab_bg)
     ImageView mTabBgIV;
@@ -214,7 +219,7 @@ public class MainFragment extends BaseFragment {
         }
         // 更新购物车数量
         if (ShareInfo.getInstance().isPositionerInited()) {
-            updateCartCount();
+            updateCartCount(null);
         }
     }
 
@@ -277,15 +282,15 @@ public class MainFragment extends BaseFragment {
                     showHideFragment(mFragments.get(position));
                     updateTabViewHolder(position);
                 } else if (position == TAB_INDEX_CART) {
-                    if (AccountHelper.getInstance().isLogin()){
+                    if (AccountHelper.getInstance().isLogin()) {
                         mTabLayout.setCurrentTab(TAB_INDEX_CART);
                         showHideFragment(mFragments.get(position));
                         updateTabViewHolder(position);
-                    }else {
+                    } else {
                         LinkDataUtil.goToLogin();
                     }
                     return true;
-                }else {
+                } else {
                     showHideFragment(mFragments.get(position));
                     updateTabViewHolder(position);
                 }
@@ -432,12 +437,31 @@ public class MainFragment extends BaseFragment {
      *
      * @param count 数量
      */
-    private void updateTabViewBadge(int count) {
+    private void updateTabViewBadge(int count, int[] fromLocation) {
         Log.v("dsaaaaa", "updateTabViewBadge==" + count);
         // 未登录首次加载判断控件是否为空
         if (mTabLayout != null) {
             if (count > 0) {
-                mTabLayout.showMsg(TAB_INDEX_CART, count);
+                if (fromLocation != null) {
+                    int[] cartLocation = new int[2];
+                    mTabLayout.getTabView(TAB_INDEX_CART).getLocationInWindow(cartLocation);
+                    Log.i("YAN", "AddCartAnimation start");
+
+                    AddCartAnimation.addCart(getContext(), fromLocation, mTabLayout.getTabView(TAB_INDEX_CART), mRoot, new cartAnimationListener() {
+                        @Override
+                        public void success() {
+                            Log.i("YAN", "AddCartAnimation success");
+                            mTabLayout.showMsg(TAB_INDEX_CART, count);
+                        }
+
+                        @Override
+                        public void fail() {
+                            Log.i("YAN", "AddCartAnimation fail");
+                        }
+                    });
+                } else {
+                    mTabLayout.showMsg(TAB_INDEX_CART, count);
+                }
             } else {
                 mTabLayout.hideMsg(TAB_INDEX_CART);
             }
@@ -491,7 +515,7 @@ public class MainFragment extends BaseFragment {
     /**
      * 更新底部导航栏购物车数量角标
      */
-    public void updateCartCount() {
+    public void updateCartCount(int[] fromLocation) {
         if (AccountHelper.getInstance().isLogin()) {
             Log.v("dsaaaaa", "updateCartCount==");
             Map<String, Object> params = new ArrayMap<>();
@@ -513,28 +537,34 @@ public class MainFragment extends BaseFragment {
                         if (result.isSuccess()) {
                             int count = result.getData();
                             AccountHelper.getInstance().getShopcart().setCount(count);
-                            updateTabViewBadge(count);
+                            updateTabViewBadge(count, fromLocation);
                         }
                     }, throwable -> {
                         Log.v("dsaaaaa", "updateCartCount222==");
                         Log.e("goods", "getCartCount--" + throwable.getMessage());
                     });
         } else {
-            updateTabViewBadge(0);
+            updateTabViewBadge(0,null);
         }
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void updateTabBar(CartNumberEvent event) {
         // 更新购物车数量
-        updateCartCount();
+
+        if (event.getStartLocation() != null) {
+            //添加加车动效
+            updateCartCount(event.getStartLocation());
+        } else {
+        }
+        updateCartCount(null);
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLogoutSuccess(UserEvent userEvent) {
         //if (userEvent.getType() == UserEvent.TYPE_LOGOUT ) {
         // 更新购物车数量
-        updateCartCount();
+        updateCartCount(null);
         //}
     }
 
@@ -569,7 +599,7 @@ public class MainFragment extends BaseFragment {
                 }
                 break;
             case TabBarEvent.EVENT_TYPE_BADGE:
-                updateTabViewBadge(event.getBadgeNumber());
+                updateTabViewBadge(event.getBadgeNumber(),null);
                 break;
             case TabBarEvent.EVENT_TYPE_CHANGED:
                 if (TabBarEvent.PAGE_HOME == event.getPageType())
