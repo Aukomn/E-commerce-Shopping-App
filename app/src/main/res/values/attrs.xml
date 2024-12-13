@@ -7,9 +7,6 @@
         <attr name="textSize_wrap" format="dimension|reference" />
         <attr name="textColor_wrap" format="color|reference" />
     </declare-styleable>
-    <declare-styleable name="CustomEditText">
-        <attr name="cursorColor" format="color" />
-    </declare-styleable>
     <declare-styleable name="StateButton">
         <!--text color-->
         <attr name="normalTextColor" format="color|reference" />

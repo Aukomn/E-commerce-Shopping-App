@@ -336,7 +336,7 @@
             android:layout_marginLeft="10dp"
             android:background="@drawable/shape_border_c9cdcf_co_34"
             android:gravity="center"
-            android:text="申请开票"
+            android:text="去开票"
             android:textColor="@color/color_111314"
             android:textSize="@dimen/sp_14"
             android:visibility="gone"

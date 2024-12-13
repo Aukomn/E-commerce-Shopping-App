@@ -21,7 +21,7 @@
             android:layout_alignParentLeft="true"
             android:scaleType="centerInside"
             android:src="@mipmap/back_icon"
-            app:tint="@color/color_333333" />
+            app:tint="#111314" />
 
         <TextView
             android:id="@+id/title"
@@ -39,6 +39,7 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/dp_8"
         android:layout_below="@id/ly_title_bar"
         android:scrollbars="none">
 
@@ -104,6 +105,8 @@
                         android:drawableLeft="@drawable/tick_selector"
                         android:drawablePadding="8dp"
                         android:gravity="center"
+                        android:paddingTop="@dimen/dp_5"
+                        android:paddingBottom="@dimen/dp_5"
                         android:paddingRight="18dp"
                         android:paddingLeft="18dp"
                         android:text="个人"
@@ -123,12 +126,7 @@
                         android:textSize="14dp" />
 
                 </LinearLayout>
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="12dp"
-                    android:layout_marginRight="@dimen/dp_12"
-                    android:background="#F3F5F6"/>
+
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/ll_personalView"
@@ -170,7 +168,7 @@
                         android:layout_marginLeft="40dp"
                         android:paddingRight="18dp"
                         android:background="@null"
-                        app:cursorColor="@color/color_0787f3"
+                        android:textCursorDrawable="@drawable/cursor_color_ine"
                         android:ellipsize="end"
                         android:gravity="right|center_vertical"
                         android:hint="请填写收票人姓名"
@@ -215,6 +213,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_marginLeft="40dp"
+                        android:textCursorDrawable="@drawable/cursor_color_ine"
                         android:paddingRight="18dp"
                         android:background="@null"
                         android:ellipsize="end"
@@ -263,6 +262,7 @@
                         android:layout_marginLeft="40dp"
                         android:paddingRight="18dp"
                         android:background="@null"
+                        android:textCursorDrawable="@drawable/cursor_color_ine"
                         android:ellipsize="end"
                         android:gravity="right|center_vertical"
                         android:hint="请填写收票人邮箱"
@@ -314,6 +314,7 @@
                         android:layout_marginLeft="40dp"
                         android:paddingRight="18dp"
                         android:background="@null"
+                        android:textCursorDrawable="@drawable/cursor_color_ine"
                         android:ellipsize="end"
                         android:gravity="right|center_vertical"
                         android:hint="请填写您的单位名称"
@@ -361,6 +362,7 @@
                         android:paddingRight="18dp"
                         android:background="@null"
                         android:ellipsize="end"
+                        android:textCursorDrawable="@drawable/cursor_color_ine"
                         android:gravity="right|center_vertical"
                         android:hint="请填写纳税人识别号"
                         android:maxLength="50"
@@ -408,6 +410,7 @@
                         android:paddingRight="18dp"
                         android:background="@null"
                         android:ellipsize="end"
+                        android:textCursorDrawable="@drawable/cursor_color_ine"
                         android:gravity="right|center_vertical"
                         android:hint="请填写收票人邮箱"
                         android:maxLength="50"
@@ -455,6 +458,7 @@
                         android:paddingRight="18dp"
                         android:background="@null"
                         android:ellipsize="end"
+                        android:textCursorDrawable="@drawable/cursor_color_ine"
                         android:gravity="right|center_vertical"
                         android:hint="请填写收票人手机"
                         android:maxLength="50"
@@ -504,6 +508,7 @@
                         android:ellipsize="end"
                         android:gravity="right|center_vertical"
                         android:hint="请填写单位地址"
+                        android:textCursorDrawable="@drawable/cursor_color_ine"
                         android:maxLength="50"
                         android:maxLines="3"
                         android:textColor="#222222"
@@ -552,6 +557,7 @@
                         android:ellipsize="end"
                         android:gravity="right|center_vertical"
                         android:hint="请填写单位电话"
+                        android:textCursorDrawable="@drawable/cursor_color_ine"
                         android:maxLength="50"
                         android:maxLines="3"
                         android:textColor="#222222"
@@ -600,6 +606,7 @@
                         android:gravity="right|center_vertical"
                         android:hint="请填写银行名称"
                         android:maxLength="50"
+                        android:textCursorDrawable="@drawable/cursor_color_ine"
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
@@ -648,19 +655,23 @@
                         android:hint="请填写银行账号"
                         android:maxLength="50"
                         android:maxLines="3"
+                        android:textCursorDrawable="@drawable/cursor_color_ine"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
                         android:textSize="14dp" />
                 </LinearLayout>
 
             </LinearLayout>
-            <Button
+            <TextView
                 android:id="@+id/commit_btn"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="@dimen/dp_12"
                 android:alpha="0.4"
+                android:gravity="center"
+                android:layout_marginLeft="@dimen/dp_8"
+                android:layout_marginRight="@dimen/dp_8"
                 android:background="@drawable/shape_bg_0787f3_co_90"
                 android:enabled="false"
                 android:text="确定"

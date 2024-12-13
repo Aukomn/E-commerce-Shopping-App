@@ -331,6 +331,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                             OrderdetailreturnBean orderdetailreturnBean = new Gson().fromJson(results, OrderdetailreturnBean.class);
                             //type 1未发货取消 2仅退款已发货 3退款退货4 换货 5按重量退差
                             //goodsReturnType 寄回方式 0 前往门店退货 ,1 上门取货
+                            //returnStatus  退货状态 4000 待审核；4010 审核通过；4020 审核不通过；4030 待验货；4040 验货通过；4041 验货不通过；4099 已完成；9000 已关闭
                             if (orderdetailreturnBean.getCode().equals("0")) {
 
                                 Log.v("--->Myorderdetail", "getReturnStatus=" + orderdetailreturnBean.getData().getReturnStatus() + ",getType=" + orderdetailreturnBean.getData().getType() + "," + ",getGoodsReturnType=" + orderdetailreturnBean.getData().getGoodsReturnType());
@@ -422,7 +423,14 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 if (orderdetailreturnBean.getData().getType() == 2) {
                                     ctl_pick_time.setVisibility(View.GONE);
                                 }
-                                tv_returnstatusstr.setText(orderdetailreturnBean.getData().getReturnStatusNote());
+                                if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getReturnStatusNote())){
+                                    tv_returnstatusstr.setText(orderdetailreturnBean.getData().getReturnStatusNote());
+                                }else {
+                                    if(orderdetailreturnBean.getData().getReturnStatus().equals("4020")){
+                                        tv_returnstatusstr.setText("与顾客协商一致，取消售后单");
+
+                                    }
+                                }
                                 tv_returnstatusnote.setText(orderdetailreturnBean.getData().getReturnStatusStr());
                                 if (!orderdetailreturnBean.getData().getReturnProduct().isEmpty() && orderdetailreturnBean.getData().getReturnProduct().size() > 0) {
                                     returnProductList.addAll(orderdetailreturnBean.getData().getReturnProduct());

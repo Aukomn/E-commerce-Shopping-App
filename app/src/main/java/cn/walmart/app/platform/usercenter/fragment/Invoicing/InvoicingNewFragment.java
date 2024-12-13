@@ -69,7 +69,7 @@ public class InvoicingNewFragment extends BaseFragment {
     @BindView(R.id.SPREmail2)
     EditText SPREmail2;
     @BindView(R.id.commit_btn)
-    Button commit_btn;
+    TextView commit_btn;
     @BindView(R.id.et_SPRenphone)
     EditText et_SPRenphone;
     @BindView(R.id.et_SPRenphoneQY)
