@@ -2265,13 +2265,8 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                         orderAmount = result.getData().getOrderAmount();
                         getItemCateData();
                     } else {
-                        if("130401".equals(result.getCode())){
-                            confirmCancelCatDialog(code, result.getMessage());
-                            hideLoading();
-                        } else {
-                            showToast(result.getMessage());
-                            hideLoading();
-                        }
+                        confirmCancelCatDialog(code, result.getMessage());
+                        hideLoading();
                     }
 
                 }, throwable -> {
