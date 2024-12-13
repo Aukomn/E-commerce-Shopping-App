@@ -104,6 +104,10 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
     RecyclerView recyclerView;
     @BindView(R.id.noDataLayout)
     RelativeLayout noDataLayout;
+    @BindView(R.id.networkErrorLayout)
+    RelativeLayout networkErrorLayout;
+    @BindView(R.id.retry)
+    TextView retry;
 
     @BindView(R.id.ly_pull_refresh)
     SmartRefreshLayout refreshLayout;
@@ -258,7 +262,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
 
     public static final String RESULT_CLEAR_KEYWORD = "RESULT_CLEAR_KEYWORD";
 
-    @OnClick({R.id.btn_back, R.id.ll_key, R.id.ll_clear, R.id.goto_cart_layout, R.id.et_key, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})
+    @OnClick({R.id.btn_back, R.id.retry, R.id.ll_key, R.id.ll_clear, R.id.goto_cart_layout, R.id.et_key, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.ll_clear:
@@ -271,6 +275,11 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             case R.id.ll_key:
             case R.id.et_key:
                 pop();
+                break;
+            case R.id.retry:
+                resetDataAndMode();
+                params.firstPage();
+                search(true);
                 break;
             case R.id.goto_cart_layout:
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
@@ -566,6 +575,13 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     // 开始推荐
                     getRecommendedData();
                 }
+            }
+        });
+        viewModel.firstPageSuccess.observe(getViewLifecycleOwner(), success -> {
+            if (success) {
+                networkErrorLayout.setVisibility(View.GONE);
+            } else {
+                networkErrorLayout.setVisibility(View.VISIBLE);
             }
         });
         viewModel.recommendDataHasMore.observe(getViewLifecycleOwner(), hasMore -> {

@@ -34,6 +34,8 @@ import me.yokeyword.fragmentation.SupportFragment;
 @SuppressLint("LogNotTimber")
 public final class PushAction {
     public static final String PUSH_DATA_KEY = "payload";
+    public static final String PUSH_ONLINE_TASK_ID_KEY = "walmart_taskId";
+    public static final String PUSH_ONLINE_MSG_ID_KEY = "walmart_messageId";
 
     private static final Gson GSON = new Gson();
 
@@ -59,7 +61,7 @@ public final class PushAction {
         action(fragment, msgItem);
     }
 
-    public static void onReceiveOnlineMsg(Context context, String payload) {
+    public static void onReceiveOnlineMsg(Context context, String payload, String taskId, String messageId) {
         Log.d("PUSH MSG", "payload = " + payload);
         if (TextUtils.isEmpty(payload)) {
             return;
@@ -85,6 +87,8 @@ public final class PushAction {
 
         Intent intent = new Intent(context, MainActivity.class);
         intent.putExtra(PUSH_DATA_KEY, payload);
+        intent.putExtra(PUSH_ONLINE_TASK_ID_KEY, taskId);
+        intent.putExtra(PUSH_ONLINE_MSG_ID_KEY, messageId);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
 
         PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent,
@@ -99,6 +103,8 @@ public final class PushAction {
 
         NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(context);
         notificationManagerCompat.notify(NOTIFICATION_ID, builder.build());
+
+        PushReport.pushGtShow(context, taskId, messageId);
     }
 
     private static void action(SupportFragment fragment, MsgItem msgItem) {
@@ -109,6 +115,7 @@ public final class PushAction {
             case 3:
             case 4:
             case 8:
+                fragment.popTo(MainFragment.class, false);
                 EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
@@ -147,6 +154,7 @@ public final class PushAction {
             case 16:
             case 17:
                 // 去首页
+                fragment.popTo(MainFragment.class, false);
                 EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)

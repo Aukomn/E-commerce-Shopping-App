@@ -144,7 +144,7 @@
             <LinearLayout
                 android:id="@+id/delivery_sales_layout"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/dp_16"
                 android:layout_marginTop="@dimen/dp_8"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
@@ -152,12 +152,10 @@
                 <TextView
                     android:id="@+id/iv_label_delivery"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/dp_16"
                     android:gravity="center"
                     android:paddingStart="@dimen/dp_4"
-                    android:paddingTop="@dimen/dp_1"
                     android:paddingEnd="@dimen/dp_4"
-                    android:paddingBottom="@dimen/dp_1"
                     android:visibility="gone"
                     tools:background="@drawable/bg_line_7f0071dc_r3"
                     tools:text="@string/fast_delivery"
@@ -167,7 +165,7 @@
                 <LinearLayout
                     android:id="@+id/saving_card_layout"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/dp_16"
                     android:layout_gravity="center_vertical"
                     android:layout_marginStart="@dimen/dp_4"
                     android:background="@drawable/bg_ffdcc5_r3"
@@ -176,17 +174,15 @@
                     <ImageView
                         android:id="@+id/saving_card_iv"
                         android:layout_width="wrap_content"
-                        android:layout_height="18dp"
+                        android:layout_height="@dimen/dp_16"
                         android:layout_gravity="center_vertical"
                         android:src="@drawable/ic_saving_card" />
 
                     <TextView
                         android:id="@+id/saving_card_tv"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:paddingTop="@dimen/dp_1"
+                        android:layout_height="@dimen/dp_16"
                         android:paddingEnd="@dimen/dp_3"
-                        android:paddingBottom="@dimen/dp_1"
                         android:textColor="@color/color_0A3C66"
                         android:textSize="@dimen/sp_11"
                         tools:text="满69元减5元" />
@@ -195,7 +191,7 @@
                 <LinearLayout
                     android:id="@+id/coupon_layout"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/dp_16"
                     android:layout_marginStart="@dimen/dp_4"
                     android:orientation="horizontal"
                     android:visibility="gone"
@@ -203,13 +199,11 @@
 
                     <TextView
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="@dimen/dp_16"
                         android:background="@drawable/shape_bg_red_left_co_3"
                         android:gravity="center"
                         android:paddingLeft="@dimen/dp_2"
-                        android:paddingTop="@dimen/dp_1"
                         android:paddingRight="@dimen/dp_2"
-                        android:paddingBottom="@dimen/dp_1"
                         android:text="@string/coupon"
                         android:textColor="@color/white"
                         android:textSize="@dimen/sp_11" />
@@ -217,15 +211,13 @@
                     <TextView
                         android:id="@+id/coupon_tv"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="@dimen/dp_16"
                         android:background="@drawable/shape_bg_ed220b_right_co_3_without_width"
                         android:ellipsize="end"
                         android:gravity="center"
                         android:maxLines="1"
                         android:paddingLeft="@dimen/dp_4"
-                        android:paddingTop="@dimen/dp_1"
                         android:paddingRight="@dimen/dp_4"
-                        android:paddingBottom="@dimen/dp_1"
                         android:textColor="@color/red"
                         android:textSize="@dimen/sp_11"
                         tools:text="满100元减5元" />
@@ -234,16 +226,14 @@
                 <TextView
                     android:id="@+id/spend_save_tv"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/dp_16"
                     android:layout_marginStart="@dimen/dp_4"
                     android:background="@drawable/shape_bg_ed220b_co_3"
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
                     android:paddingLeft="@dimen/dp_4"
-                    android:paddingTop="@dimen/dp_1"
                     android:paddingRight="@dimen/dp_4"
-                    android:paddingBottom="@dimen/dp_1"
                     android:textColor="@color/red"
                     android:textSize="@dimen/sp_11"
                     android:visibility="gone"

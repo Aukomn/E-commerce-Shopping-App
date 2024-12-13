@@ -578,7 +578,7 @@ public class PlatformHomeFragment extends BaseFragment {
         int TV_TITLE_MAX_TOP_MARGIN = dp2px(getActivity(), 11.5f);
         final int screenHeight = ScreenUtil.getDisplayHeight();
         int searchHeight = mSearchBarLy_style_A.getHeight();
-        int categoryHeight = dp2px(getActivity(),46f);
+        int categoryHeight = dp2px(getActivity(),40f);
         search_sv_view.setOnAnimationScrollListener(new AnimationNestedScrollView.OnAnimationScrollChangeListener() {
             @Override
             public void onScrollChanged(Float dy) {
@@ -644,7 +644,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 searchLayoutParams.width = (int) searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
                 //判断页签组件导航是否滚动到顶部
-                if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy + searchHeight + categoryHeight + dp2px(getActivity(),20f)) > (tabsTopHeight - categoryHeight)){
+                if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy / 0.65f - categoryHeight) > tabsTopHeight){
                     Log.e("==position--",dy+"-----"+tabsIndex+"----height---------"+tabsTopHeight+"----"+categoryHeight);
                     if (layoutCategoryFilter != null) {
                         showTab();
@@ -1666,6 +1666,8 @@ public class PlatformHomeFragment extends BaseFragment {
 //            }
 //            homePageLocation(true);
 //        }
+        //登录成功，不刷新地址，但是要刷新CMS组件
+        getWidgetsInfo(true, type, id);
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)

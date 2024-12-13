@@ -1,5 +1,6 @@
 package cn.walmart.app;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -25,7 +26,7 @@ import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.event.PayEvent;
-import cn.walmart.app.event.PushOfflineEvent;
+import cn.walmart.app.event.PushEvent;
 import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyEmptyFragment;
@@ -35,7 +36,6 @@ import cn.walmart.app.push.PushAction;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.StringUtil;
-import cn.walmart.app.utils.ToastUtil;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**
@@ -135,10 +135,19 @@ public class MainActivity extends BaseActivity {
             jiGuangJumpHelper.linkJump(data);
         }
 
+        handlePush();
+    }
+
+    @SuppressLint("LogNotTimber")
+    private void handlePush() {
         String payload = getIntent().getStringExtra(PushAction.PUSH_DATA_KEY);
-        Log.d("PUSH MSG", "PUSH MSG ====> main activity receive: " + payload);
         if (!TextUtils.isEmpty(payload)) {
-            EventBus.getDefault().postSticky(new PushOfflineEvent(payload));
+            Log.d("MainActivity", "PUSH MSG ====> main activity receive: " + payload);
+
+            final String taskId = getIntent().getStringExtra(PushAction.PUSH_ONLINE_TASK_ID_KEY);
+            final String messageId = getIntent().getStringExtra(PushAction.PUSH_ONLINE_MSG_ID_KEY);
+
+            EventBus.getDefault().postSticky(new PushEvent(payload, taskId, messageId));
         }
     }
 

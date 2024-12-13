@@ -136,6 +136,10 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     TextView tv_cart_badge;
     @BindView(R.id.noDataLayout)
     RelativeLayout noDataLayout;
+    @BindView(R.id.networkErrorLayout)
+    RelativeLayout networkErrorLayout;
+    @BindView(R.id.retry)
+    TextView retry;
     @BindView(R.id.improve_type)
     TextView improve_type;
     @BindView(R.id.improve_desc)
@@ -218,6 +222,13 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                     mAdapter.addData(entity);
                 }
                 refreshLayout.setEnableLoadMore(false);
+            }
+        });
+        improveViewModel.firstPageSuccess.observe(getViewLifecycleOwner(), success -> {
+            if (success) {
+                networkErrorLayout.setVisibility(View.GONE);
+            } else {
+                networkErrorLayout.setVisibility(View.VISIBLE);
             }
         });
 
@@ -375,11 +386,15 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
         }
     }
 
-    @OnClick({R.id.btn_back, R.id.improve_detail_icon, R.id.goto_cart_layout, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})
+    @OnClick({R.id.btn_back, R.id.retry, R.id.improve_detail_icon, R.id.goto_cart_layout, R.id.filter_deliverType, R.id.sort_saleNum, R.id.filter_price})
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.btn_back:
                 pop();
+                break;
+            case R.id.retry:
+                params.firstPage();
+                resetAndGetImproveData();
                 break;
             case R.id.improve_detail_icon:
                 BottomDialog bottomDialog = new BottomDialog(getActivity()) {

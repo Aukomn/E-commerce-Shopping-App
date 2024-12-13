@@ -163,24 +163,37 @@
                 </LinearLayout>
 
 
-                <TextView
-                    android:id="@+id/tv_failure_state"
+                <View
+                    android:id="@+id/view_bg_sold_out"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="#99000000"
+                    android:visibility="gone"
+                    android:background="@color/sold_out_background_color"/>
+
+                <TextView
+                    android:id="@+id/tv_failure_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_text_sold_out"
                     android:gravity="center"
-                    android:text="已售完"
+                    android:layout_gravity="center"
+                    android:paddingTop="@dimen/dp_11"
+                    android:paddingBottom="@dimen/dp_9"
+                    android:paddingLeft="@dimen/dp_20"
+                    android:paddingRight="@dimen/dp_20"
+                    android:text="补货中"
                     android:textColor="@color/color_white"
-                    android:textSize="15sp"
+                    android:textSize="@dimen/sp_18"
                     android:visibility="gone"
                     tools:visibility="visible" />
+
 
                 <cn.walmart.app.widget.CircularCoverView
                     android:id="@+id/tv_failure_state_bg"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:visibility="gone"
-                    app:cover_color="@color/color_white"
+                    app:cover_color="@color/coupon_red"
                     app:left_bottom_radius="@dimen/dp_5"
                     app:left_top_radius="@dimen/dp_5"
                     app:right_bottom_radius="@dimen/dp_5"
