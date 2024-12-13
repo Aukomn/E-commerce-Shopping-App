@@ -81,6 +81,7 @@ import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
@@ -384,7 +385,7 @@ public class PaymentMethodPopup extends BasePopupWindow {
         options.put("orderAmount", orderAmount);
         options.put("userAgent", "APP");
         if(!StringUtil.isEmpty(wftGitfCardPwd)){
-            options.put("wftGitfCardPwd", wftGitfCardPwd);
+            options.put("wftGitfCardPwd", RSAEncryption.getRSAEncryption(version, publicKey, wftGitfCardPwd));
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -463,7 +464,9 @@ public class PaymentMethodPopup extends BasePopupWindow {
                     //6位输入完成回调
                     wftGitfCardPwd = password;
                     dialog.dismiss();
-                    getItemCateData();
+                    //getItemCateData();
+                    //加密
+                    getEncryption();
                 }
 
                 @Override
@@ -478,6 +481,27 @@ public class PaymentMethodPopup extends BasePopupWindow {
                 }
             });
         }
+    }
+
+    String version;
+    String publicKey;
+
+    private void getEncryption() {
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getEncryption()
+                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    if (result != null && result.getData() != null) {
+                        version = result.getData().getVersion();
+                        publicKey = result.getData().getPublicKey();
+                        getItemCateData();
+                    }
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                });
     }
 
 }
