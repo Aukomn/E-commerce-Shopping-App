@@ -13,6 +13,7 @@ import android.text.SpannableStringBuilder;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -79,6 +80,7 @@ public class GoodsListTwoAdapter extends BaseQuickAdapter<GoodModuleDataBean.Lis
         int screenWidth = ScreenUtils.getScreenWidthNew();
         int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext, 24)) / 2;
         ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
+        RelativeLayout rlAdd =   helper.getView(R.id.rlAdd);
         try {
             Glide.with(mContext).asBitmap().load(item.getPicUrl())
                     .placeholder(R.drawable.image_product_placeholder).into(new SimpleTarget<Bitmap>() {
@@ -277,7 +279,9 @@ public class GoodsListTwoAdapter extends BaseQuickAdapter<GoodModuleDataBean.Lis
                     }).setOnClickListener(R.id.rlAdd, v -> {
                         if (AccountHelper.getInstance().isLogin()) {
                             WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                            widgetsGoodsCommonsHelper.addCartInHomeTabs(item);
+                            int[] rlAddLocation=new int[2];
+                            rlAdd.getLocationOnScreen(rlAddLocation);
+                            widgetsGoodsCommonsHelper.addCartInHomeTabs(item,rlAddLocation);
                         } else {
                             // 暂时使用 Activity 跳转（Fragment）
                             final Activity activity = App.getInstance().getTopActivity();

@@ -8,6 +8,7 @@ package cn.walmart.app.event;
  */
 public class CartNumberEvent extends BaseEvent {
     private int num;
+    private int[] startLocation;
 
     public int getNum() {
         return num;
@@ -15,5 +16,13 @@ public class CartNumberEvent extends BaseEvent {
 
     public void setNum(int num) {
         this.num = num;
+    }
+
+    public int[] getStartLocation() {
+        return startLocation;
+    }
+
+    public void setStartLocation(int[] startLocation) {
+        this.startLocation = startLocation;
     }
 }

@@ -952,7 +952,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                 }).setOnClickListener(R.id.add, v -> {
                                     if(AccountHelper.getInstance().isLogin()){
                                         WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                        widgetsGoodsCommonsHelper.addCartInHomeTabs(item);
+                                        int[]rlAddLocation=new int[2];
+                                        helper.getView(R.id.add).getLocationOnScreen(rlAddLocation);
+                                        widgetsGoodsCommonsHelper.addCartInHomeTabs(item, rlAddLocation);
                                     }else {
                                         // 暂时使用 Activity 跳转（Fragment）
                                         final Activity activity = App.getInstance().getTopActivity();

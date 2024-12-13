@@ -103,7 +103,7 @@ public class LinkDataUtil {
                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                     GoodModuleDataBean.ListObj item = new GoodModuleDataBean.ListObj();
                     item.setMpId(String.valueOf(mpId1));
-                    widgetsGoodsCommonsHelper.addCartNew(item);
+                    widgetsGoodsCommonsHelper.addCartNew(item,null);
                 }
                 break;
             default:

@@ -876,7 +876,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                     }
 
                                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item));
+                                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item),null);
                                 }
 
                             });

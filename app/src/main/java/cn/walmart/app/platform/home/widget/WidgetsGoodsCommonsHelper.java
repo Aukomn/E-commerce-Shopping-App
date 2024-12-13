@@ -77,10 +77,10 @@ public class WidgetsGoodsCommonsHelper {
 
         if (item.getPlist().getTypeOfOperation().getOperateType() == 1 || item.getPlist().getTypeOfOperation().getOperateType() == 2) {
             if (item.getTypeOfProduct() == 0 && !"30".equals(item.getExtField5())) {
-                if(item.getAddCartFlag() == 0){//不可加购
+                if (item.getAddCartFlag() == 0) {//不可加购
                     // 进入商品详情页
 //                    mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
-                   ((SupportFragment)mFragment.getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+                    ((SupportFragment) mFragment.getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
 //                    GoodsDetailFragment.startFragment(mFragment, String.valueOf(item.getMpId()));
                 } else {
                     // 单规格商品直接加入购物车
@@ -95,7 +95,7 @@ public class WidgetsGoodsCommonsHelper {
             //跳转到服务类订单确认页
             ArrayList<String> itemIds = new ArrayList<>();
             int num = 1;
-            if(minPurchaseQtyBean != null && minPurchaseQtyBean.getMinPurchaseQty() > 1 && minPurchaseQtyBean.getMinPurchaserTurn() == 1){
+            if (minPurchaseQtyBean != null && minPurchaseQtyBean.getMinPurchaseQty() > 1 && minPurchaseQtyBean.getMinPurchaserTurn() == 1) {
                 num = minPurchaseQtyBean.getMinPurchaseQty();
             }
             String s = "[{\"mpId\":" + item.getMpId() + ",\"num\":" + num + ",\"isMain\":0}]";
@@ -200,7 +200,7 @@ public class WidgetsGoodsCommonsHelper {
         }
         if (item.getProductOperateType().getOperateType() == 1 || item.getProductOperateType().getOperateType() == 2) {
             if (item.getTypeOfProduct() == 0 && !"30".equals(item.getExtField5())) {
-                if(item.getAddCartFlag() == 0){//不可加购
+                if (item.getAddCartFlag() == 0) {//不可加购
                     // 进入商品详情页
 //                    mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
                     GoodsDetailFragment.startFragment(mFragment, String.valueOf(item.getMpId()));
@@ -217,7 +217,7 @@ public class WidgetsGoodsCommonsHelper {
             //跳转到服务类订单确认页
             ArrayList<String> itemIds = new ArrayList<>();
             int num = 1;
-            if(minPurchaseQtyBean != null && minPurchaseQtyBean.getMinPurchaseQty() > 1 && minPurchaseQtyBean.getMinPurchaserTurn() == 1){
+            if (minPurchaseQtyBean != null && minPurchaseQtyBean.getMinPurchaseQty() > 1 && minPurchaseQtyBean.getMinPurchaserTurn() == 1) {
                 num = minPurchaseQtyBean.getMinPurchaseQty();
             }
             String s = "[{\"mpId\":" + item.getMpId() + ",\"num\":" + num + ",\"isMain\":0}]";
@@ -314,7 +314,7 @@ public class WidgetsGoodsCommonsHelper {
     public void addCart(String mpId, MinPurchaseQtyBean minPurchaseQtyBean) {
         mFragment.showLoading();
         int num = 1;
-        if(minPurchaseQtyBean != null && minPurchaseQtyBean.getMinPurchaseQty() > 1 && minPurchaseQtyBean.getMinPurchaserTurn() == 1){
+        if (minPurchaseQtyBean != null && minPurchaseQtyBean.getMinPurchaseQty() > 1 && minPurchaseQtyBean.getMinPurchaserTurn() == 1) {
             getShopcarInfo(mpId, minPurchaseQtyBean);
             num = minPurchaseQtyBean.getMinPurchaseQty();
             return;
@@ -383,19 +383,19 @@ public class WidgetsGoodsCommonsHelper {
     public void addCart2(String mpId, MinPurchaseQtyBean minPurchaseQtyBean, int cartNum) {
         mFragment.showLoading();
         int num = 1;
-        if(minPurchaseQtyBean != null && minPurchaseQtyBean.getMinPurchaseQty() > 1 && minPurchaseQtyBean.getMinPurchaserTurn() == 1){
-            if(cartNum < minPurchaseQtyBean.getMinPurchaseQty()){
+        if (minPurchaseQtyBean != null && minPurchaseQtyBean.getMinPurchaseQty() > 1 && minPurchaseQtyBean.getMinPurchaserTurn() == 1) {
+            if (cartNum < minPurchaseQtyBean.getMinPurchaseQty()) {
                 //num = minPurchaseQtyBean.getMinPurchaseQty();
                 //补全
                 num = minPurchaseQtyBean.getMinPurchaseQty() - cartNum;
-            }else {
-                if(minPurchaseQtyBean.getMultiple() == 1){
-                    if(cartNum % minPurchaseQtyBean.getMinPurchaseQty() != 0){
+            } else {
+                if (minPurchaseQtyBean.getMultiple() == 1) {
+                    if (cartNum % minPurchaseQtyBean.getMinPurchaseQty() != 0) {
                         num = minPurchaseQtyBean.getMinPurchaseQty() - cartNum % minPurchaseQtyBean.getMinPurchaseQty();
-                    }else {
+                    } else {
                         num = minPurchaseQtyBean.getMinPurchaseQty();
                     }
-                }else {
+                } else {
                     num = 1;
                 }
             }
@@ -461,6 +461,7 @@ public class WidgetsGoodsCommonsHelper {
     }
 
     private List<CartListBean.ProductList> cartList = new ArrayList<>();
+
     protected void getShopcarInfo(String mpId, MinPurchaseQtyBean minPurchaseQtyBean) {
         Map<String, Object> options = new HashMap<>();
         options.put("areaCode", "130302");
@@ -510,11 +511,17 @@ public class WidgetsGoodsCommonsHelper {
         // 类型 0到家商家 1实物类商家 2跨境购商家 3服务类商家
         mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
     }
+
     public void clickItemAction(GoodModuleDataBean.ListObj item) {
         // 类型 0到家商家 1实物类商家 2跨境购商家 3服务类商家
-        ((SupportFragment)mFragment.getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+        ((SupportFragment) mFragment.getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
     }
-    public void addCartNew(GoodModuleDataBean.ListObj item) {
+    /**
+     * 有加车动效的方法
+     * @param item
+     * @param rlAddLocation 传入加车控件的位置 如没有可传null
+     */
+    public void addCartNew(GoodModuleDataBean.ListObj item,int[] rlAddLocation) {
         AddCartReq params = AddCartReq.getParams();
         AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(
                 0, 1, item.getMpId()
@@ -530,9 +537,11 @@ public class WidgetsGoodsCommonsHelper {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     mFragment.hideLoading();
-                    if(result.isSuccess()){
+                    if (result.isSuccess()) {
                         mFragment.showToast("加入购物车成功");
-                        EventBus.getDefault().post(new CartNumberEvent());
+                        CartNumberEvent event = new CartNumberEvent();
+                        event.setStartLocation(rlAddLocation);
+                        EventBus.getDefault().post(event);
                     } else {
                         mFragment.showToast(result.getMessage());
                     }
@@ -544,14 +553,16 @@ public class WidgetsGoodsCommonsHelper {
 
     /**
      * 首页商品分栏加车
+     *
      * @param item
+     * @param rlAddLocation
      */
-    public void addCartInHomeTabs(GoodModuleDataBean.ListObj item) {
+    public void addCartInHomeTabs(GoodModuleDataBean.ListObj item, int[] rlAddLocation) {
         AddCartReq params = AddCartReq.getParams();
         int itemType = 0;
         //  hermesType=1400,加车时itemType=8
-        if(item != null && item.getPricedData() != null && !StringUtil.isEmpty(item.getPricedData().getHermesType())
-        && TextUtils.equals(item.getPricedData().getHermesType(),"1400")){
+        if (item != null && item.getPricedData() != null && !StringUtil.isEmpty(item.getPricedData().getHermesType())
+                && TextUtils.equals(item.getPricedData().getHermesType(), "1400")) {
             itemType = 8;
         }
         AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(itemType, 1, item.getMpId());
@@ -566,9 +577,11 @@ public class WidgetsGoodsCommonsHelper {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
                     mFragment.hideLoading();
-                    if(result.isSuccess()){
+                    if (result.isSuccess()) {
                         mFragment.showToast("加入购物车成功");
-                        EventBus.getDefault().post(new CartNumberEvent());
+                        CartNumberEvent event = new CartNumberEvent();
+                        event.setStartLocation(rlAddLocation);
+                        EventBus.getDefault().post(event);
                     } else {
                         mFragment.showToast(result.getMessage());
                     }

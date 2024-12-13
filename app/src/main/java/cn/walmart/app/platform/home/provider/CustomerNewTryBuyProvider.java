@@ -357,7 +357,10 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
                 }else{
                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item));
+                    int[] location = new int[2];
+                    holder.getView(R.id.rlAdd).getLocationOnScreen(location);
+                    //增加加购动效需点击位置
+                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item), location);
                 }
             });
             TextView tvPrice2 = holder.getView(R.id.tv_new_customer_go_shopping_target_price);
