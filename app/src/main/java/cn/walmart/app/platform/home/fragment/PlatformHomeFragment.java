@@ -854,7 +854,7 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     private void getUpdateInfo(String url, String describe, boolean forcedUpgrade, String versionCode) {
-        getAgreeInfo(url, describe, forcedUpgrade, versionCode);
+//        getAgreeInfo(url, describe, forcedUpgrade, versionCode);
     }
 
 

@@ -468,7 +468,7 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
                                 widgetsGoodsCommonsHelper.clickItem(item);
                             }).setOnClickListener(R.id.add, v -> {
                                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                widgetsGoodsCommonsHelper.addCartNew(item);
+                                widgetsGoodsCommonsHelper.addCartNew(item,null);
                             });
                 } catch (Exception e) {
                     e.printStackTrace();

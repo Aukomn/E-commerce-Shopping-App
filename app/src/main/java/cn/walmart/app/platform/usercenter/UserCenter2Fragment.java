@@ -875,7 +875,7 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
                                     AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
                                 } else {
                                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item));
+                                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item),null);
                                 }
 
                             });

@@ -49,7 +49,33 @@ public class AppCommonValueUtils {
     /**
      * 获取多业态标签
      */
-    public void setDeliveryLabel(ImageView imageView, String type) {
+    public static void setDeliveryLabel(ImageView imageView, int type) {
+        imageView.setVisibility(View.VISIBLE);
+        switch (type) {//1-极速达 2-准时达 3-全城配
+            case 1:
+                imageView.setImageResource(R.mipmap.send_fast);
+                break;
+            case 2:
+                imageView.setImageResource(R.mipmap.mine_half_day_delivery);
+                break;
+            case 3:
+                imageView.setImageResource(R.mipmap.send_whole_city);
+                break;
+            case 4:
+                imageView.setImageResource(R.mipmap.send_gloabl);
+                break;
+            case 5:
+                imageView.setImageResource(R.mipmap.send_wo);
+                break;
+            default:
+                imageView.setImageResource(R.mipmap.send_fast);
+                break;
+        }
+    }
+    /**
+     * 获取多业态标签
+     */
+    public static void setDeliveryLabel(ImageView imageView, String type) {
         imageView.setVisibility(View.VISIBLE);
         switch (type) {//1-极速达 2-准时达 3-全城配
             case "极速达":

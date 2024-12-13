@@ -81,6 +81,7 @@ import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
@@ -118,6 +119,9 @@ public class PaymentMethodPopup extends BasePopupWindow {
     private long mLastTouchTime = 0;
 
     String orderAmount;
+
+    String paymentChecked;
+    String failMessage;
 
     View.OnClickListener onClickListener = v -> {
         switch (v.getId()) {
@@ -167,11 +171,13 @@ public class PaymentMethodPopup extends BasePopupWindow {
         }
     }
 
-    public PaymentMethodPopup(Context context, WalmartCheckoutBean walmartCheckoutBean, BaseFragment fragment, String orderCode, String orderAmount) {
+    public PaymentMethodPopup(Context context, WalmartCheckoutBean walmartCheckoutBean, BaseFragment fragment, String orderCode, String orderAmount, String paymentChecked, String failMessage) {
         super(context);
         mFragment = fragment;
         this.orderCode = orderCode;
         this.orderAmount = orderAmount;
+        this.failMessage = failMessage;
+        this.paymentChecked = paymentChecked;
         setOutSideDismiss(true);
         setPopupGravity(Gravity.BOTTOM);
 
@@ -250,10 +256,19 @@ public class PaymentMethodPopup extends BasePopupWindow {
                 });
     }
 
+    int checkedPossion = 0;
     public void setPaymentChannelVOList(List<PaymentChannelVO> paymentChannelVOList) {
         if (paymentChannelVOList == null) {
             return;
         }
+        for (int i = 0; i < paymentChannelVOList.size(); i++) {
+            if(paymentChecked != null){
+                if(paymentChecked.equals(paymentChannelVOList.get(i).getApp_id())){
+                    checkedPossion = i;
+                }
+            }
+        }
+        mRechargeChannelItemAdapter.setPossion(checkedPossion);
         mRechargeChannelItemAdapter.setNewData(paymentChannelVOList);
     }
 
@@ -262,6 +277,10 @@ public class PaymentMethodPopup extends BasePopupWindow {
     public class RechargeChannelItemAdapter extends BaseQuickAdapter<PaymentChannelVO, BaseViewHolderExt> {
         private PaymentChannelVO choiceOuterChannel;
         public int possion=0;
+
+        public void setPossion(int checkedPossion){
+            possion = checkedPossion;
+        }
 
         public RechargeChannelItemAdapter(@Nullable List<PaymentChannelVO> data) {
             super(R.layout.popup_recharge_channel_item, data);
@@ -366,7 +385,7 @@ public class PaymentMethodPopup extends BasePopupWindow {
         options.put("orderAmount", orderAmount);
         options.put("userAgent", "APP");
         if(!StringUtil.isEmpty(wftGitfCardPwd)){
-            options.put("wftGitfCardPwd", wftGitfCardPwd);
+            options.put("wftGitfCardPwd", RSAEncryption.getRSAEncryption(version, publicKey, wftGitfCardPwd));
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -396,16 +415,21 @@ public class PaymentMethodPopup extends BasePopupWindow {
                     } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
                         JSONObject jsonObject = JSONObject.parseObject(result);
                         JSONObject dataJSON = jsonObject.getJSONObject("data");
-                        JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
-                        String payStatus = paymentMessageJSON.getString("payStatus");
-                        String payResult = paymentMessageJSON.getString("payResult");
+                        String payStatus = "";
+                        String payResult = "";
+                        if(dataJSON != null){
+                            JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
+                            payStatus = paymentMessageJSON.getString("payStatus");
+                            payResult = paymentMessageJSON.getString("payResult");
+                        }
+                        String message = jsonObject.getString("message");
                         if("PAY_SUCCESS".equals(payStatus)){
                             dismiss();
                             if (onPaymentListener != null) {
                                 onPaymentListener.onPaymentSuccess();
                             }
                         } else {
-                            mFragment.showToast(payResult);
+                            mFragment.showToast(message);
                         }
                     }
                 }, throwable -> {
@@ -440,7 +464,9 @@ public class PaymentMethodPopup extends BasePopupWindow {
                     //6位输入完成回调
                     wftGitfCardPwd = password;
                     dialog.dismiss();
-                    getItemCateData();
+                    //getItemCateData();
+                    //加密
+                    getEncryption();
                 }
 
                 @Override
@@ -455,6 +481,27 @@ public class PaymentMethodPopup extends BasePopupWindow {
                 }
             });
         }
+    }
+
+    String version;
+    String publicKey;
+
+    private void getEncryption() {
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getEncryption()
+                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    if (result != null && result.getData() != null) {
+                        version = result.getData().getVersion();
+                        publicKey = result.getData().getPublicKey();
+                        getItemCateData();
+                    }
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+                });
     }
 
 }
