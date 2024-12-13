@@ -119,6 +119,9 @@ public class PaymentMethodPopup extends BasePopupWindow {
 
     String orderAmount;
 
+    String paymentChecked;
+    String failMessage;
+
     View.OnClickListener onClickListener = v -> {
         switch (v.getId()) {
             case R.id.iv_close:
@@ -167,11 +170,13 @@ public class PaymentMethodPopup extends BasePopupWindow {
         }
     }
 
-    public PaymentMethodPopup(Context context, WalmartCheckoutBean walmartCheckoutBean, BaseFragment fragment, String orderCode, String orderAmount) {
+    public PaymentMethodPopup(Context context, WalmartCheckoutBean walmartCheckoutBean, BaseFragment fragment, String orderCode, String orderAmount, String paymentChecked, String failMessage) {
         super(context);
         mFragment = fragment;
         this.orderCode = orderCode;
         this.orderAmount = orderAmount;
+        this.failMessage = failMessage;
+        this.paymentChecked = paymentChecked;
         setOutSideDismiss(true);
         setPopupGravity(Gravity.BOTTOM);
 
@@ -250,10 +255,19 @@ public class PaymentMethodPopup extends BasePopupWindow {
                 });
     }
 
+    int checkedPossion = 0;
     public void setPaymentChannelVOList(List<PaymentChannelVO> paymentChannelVOList) {
         if (paymentChannelVOList == null) {
             return;
         }
+        for (int i = 0; i < paymentChannelVOList.size(); i++) {
+            if(paymentChecked != null){
+                if(paymentChecked.equals(paymentChannelVOList.get(i).getApp_id())){
+                    checkedPossion = i;
+                }
+            }
+        }
+        mRechargeChannelItemAdapter.setPossion(checkedPossion);
         mRechargeChannelItemAdapter.setNewData(paymentChannelVOList);
     }
 
@@ -262,6 +276,10 @@ public class PaymentMethodPopup extends BasePopupWindow {
     public class RechargeChannelItemAdapter extends BaseQuickAdapter<PaymentChannelVO, BaseViewHolderExt> {
         private PaymentChannelVO choiceOuterChannel;
         public int possion=0;
+
+        public void setPossion(int checkedPossion){
+            possion = checkedPossion;
+        }
 
         public RechargeChannelItemAdapter(@Nullable List<PaymentChannelVO> data) {
             super(R.layout.popup_recharge_channel_item, data);
@@ -396,16 +414,21 @@ public class PaymentMethodPopup extends BasePopupWindow {
                     } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
                         JSONObject jsonObject = JSONObject.parseObject(result);
                         JSONObject dataJSON = jsonObject.getJSONObject("data");
-                        JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
-                        String payStatus = paymentMessageJSON.getString("payStatus");
-                        String payResult = paymentMessageJSON.getString("payResult");
+                        String payStatus = "";
+                        String payResult = "";
+                        if(dataJSON != null){
+                            JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
+                            payStatus = paymentMessageJSON.getString("payStatus");
+                            payResult = paymentMessageJSON.getString("payResult");
+                        }
+                        String message = jsonObject.getString("message");
                         if("PAY_SUCCESS".equals(payStatus)){
                             dismiss();
                             if (onPaymentListener != null) {
                                 onPaymentListener.onPaymentSuccess();
                             }
                         } else {
-                            mFragment.showToast(payResult);
+                            mFragment.showToast(message);
                         }
                     }
                 }, throwable -> {

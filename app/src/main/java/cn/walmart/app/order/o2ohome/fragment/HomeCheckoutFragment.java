@@ -2190,7 +2190,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                             checkoutYSFOrderPay(respReserved);
                         } else {
                             showToast("未安装云闪付APP");
-                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean));
+                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, ""));
                         }
                     } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
                         JSONObject jsonObject = JSONObject.parseObject(result);
@@ -2208,7 +2208,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                             startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true, deliveryDesc));
                         } else {
                             showToast(message);
-                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean));
+                            startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, message));
                         }
                     }
                 }, throwable -> {
@@ -2300,7 +2300,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 case PayEvent.TYPE_PAY_CANCEL:
                     //cancelOrder();
                     showToast("支付失败");
-                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean));
+                    startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean, choiceOuterAppId, ""));
                     break;
                 /*case PayEvent.TYPE_PAY_CANCEL:
                     EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_MINE));

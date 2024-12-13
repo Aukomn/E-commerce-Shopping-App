@@ -50,6 +50,7 @@ import cn.walmart.app.order.platform.fragment.PlatformOrderDetailFragment;
 import cn.walmart.app.order.service.fragment.ServiceOrderDetailFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.goods.bean.ShareData;
+import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
 import cn.walmart.app.popup.PaymentPopup;
 import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.popup.ShareNavPopup;
@@ -89,6 +90,8 @@ public class PaymentResultFragment extends BaseFragment {
     public static final String EXTRA_PAY_SUCCESS = "paySuccess";
     public static final String EXTRA_DELIVERY_DESC = "deliveryDesc";
     public static final String EXTRA_CHECKOUT_BEAN = "checkout_bean";
+    public static final String EXTRA_PAYMENT_CHECKED = "paymentChecked";
+    public static final String EXTRA_FAIL_MESSAGE = "failMessage";
     String orderCode;
     String orderAmount;
     //单店铺的店铺信息，支付成功页面用
@@ -99,6 +102,9 @@ public class PaymentResultFragment extends BaseFragment {
     boolean paySuccess;
 
     String deliveryDesc;
+
+    String paymentChecked;
+    String failMessage;
 
     public static PaymentResultFragment newInstance(String orderCode) {
         final PaymentResultFragment fragment = new PaymentResultFragment();
@@ -146,6 +152,23 @@ public class PaymentResultFragment extends BaseFragment {
         bundle.putBoolean(EXTRA_PAY_SUCCESS, success);
         bundle.putString(EXTRA_DELIVERY_DESC, deliveryDesc);
         bundle.putParcelable(EXTRA_CHECKOUT_BEAN, checkoutBean);
+        fragment.setArguments(bundle);
+
+        return fragment;
+    }
+
+    public static PaymentResultFragment newInstance(String orderCode, CheckoutBean.MerchantList merchantList, String orderAmount, boolean success, String deliveryDesc, WalmartCheckoutBean checkoutBean, String paymentChecked, String failMessage) {
+        final PaymentResultFragment fragment = new PaymentResultFragment();
+
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_ORDER_CODE, orderCode);
+        bundle.putParcelable(EXTRA_ORDER_MERCHANTLIST_INFO, merchantList);
+        bundle.putString(EXTRA_ORDER_ORDERAMOUNT_INFO, orderAmount);
+        bundle.putBoolean(EXTRA_PAY_SUCCESS, success);
+        bundle.putString(EXTRA_DELIVERY_DESC, deliveryDesc);
+        bundle.putParcelable(EXTRA_CHECKOUT_BEAN, checkoutBean);
+        bundle.putString(EXTRA_PAYMENT_CHECKED, paymentChecked);
+        bundle.putString(EXTRA_FAIL_MESSAGE, failMessage);
         fragment.setArguments(bundle);
 
         return fragment;
@@ -239,7 +262,7 @@ public class PaymentResultFragment extends BaseFragment {
     PaymentMethodPopup mPaymentPopup;
     private void showPaymentPopup() {
         if(mPaymentPopup == null){
-            mPaymentPopup = new PaymentMethodPopup(getContext(), checkoutInfo, this, orderCode, orderAmount);
+            mPaymentPopup = new PaymentMethodPopup(getContext(), checkoutInfo, this, orderCode, orderAmount, paymentChecked, failMessage);
             mPaymentPopup.setOnPaymentListener(() -> {
                 startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true, deliveryDesc));
             });
@@ -292,6 +315,13 @@ public class PaymentResultFragment extends BaseFragment {
             mPayAmountMoneyTV.setVisibility(View.VISIBLE);
             deliveryDesc = getArguments().getString(EXTRA_DELIVERY_DESC);
             checkoutInfo = getArguments().getParcelable(EXTRA_CHECKOUT_BEAN);
+            paymentChecked = getArguments().getString(EXTRA_PAYMENT_CHECKED);
+            failMessage = getArguments().getString(EXTRA_FAIL_MESSAGE);
+        }
+        if(PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(paymentChecked)){
+            if(!StringUtil.isEmpty(failMessage) && failMessage.contains("密码错误")){
+                tv_pay_fail.setText("礼品卡密码错误，请重试或选择其它支付方式");
+            }
         }
         if (!paySuccess) {
             ll_pay_success.setVisibility(View.GONE);
