@@ -140,7 +140,13 @@ public class GoodsListTwoAdapter extends BaseQuickAdapter<GoodModuleDataBean.Lis
             if (null != item.getPricedData() && 0 > item.getPricedData().getStockNum()) {
                 helper.getView(R.id.rlAdd).setEnabled(false);
                 helper.getView(R.id.rlAdd).setAlpha(0.4f);
+                imageView.setAlpha(0.6f);
                 helper.getView(R.id.tv_failure_state).setVisibility(View.VISIBLE);
+            }else {
+                helper.getView(R.id.rlAdd).setEnabled(true);
+                helper.getView(R.id.rlAdd).setAlpha(1f);
+                imageView.setAlpha(1f);
+                helper.getView(R.id.tv_failure_state).setVisibility(View.GONE);
             }
             ImageView ivAddCart = helper.getView(R.id.ivAddBack);
             if (addButtonColor!= null && !addButtonColor.isEmpty()){

@@ -64,6 +64,7 @@ import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
+import cn.walmart.app.utils.AppCommonValueUtils;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
@@ -138,7 +139,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         }
         if (rowNum > 1){
             int rowDisplayNum = templateVariableBean.getRowDisplayNum();//一行几个
-            StaggeredGridLayoutManager staggeredGridLayoutManager = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
+            StaggeredGridLayoutManager staggeredGridLayoutManager = new StaggeredGridLayoutManager(rowDisplayNum, StaggeredGridLayoutManager.VERTICAL);
             recommendGoodsRV.setLayoutManager(staggeredGridLayoutManager);
             if (recommendGoodsRV.getItemDecorationCount() == 0) {
                 recommendGoodsRV.addItemDecoration(
@@ -289,13 +290,20 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             if(null != item.getPricedData() && 0 > item.getPricedData().getStockNum()){
                 holder.getView(R.id.rlAdd).setEnabled(false);
                 holder.getView(R.id.rlAdd).setAlpha(0.4f);
+                holder.getView(R.id.iv_home_new_customer_shopping).setAlpha(0.6f);
                 holder.getView(R.id.tv_new_customer_failure_state).setVisibility(View.VISIBLE);
+            }else {
+                holder.getView(R.id.rlAdd).setEnabled(true);
+                holder.getView(R.id.rlAdd).setAlpha(1f);
+                holder.getView(R.id.iv_home_new_customer_shopping).setAlpha(1f);
+                holder.getView(R.id.tv_new_customer_failure_state).setVisibility(View.GONE);
             }
 
-            TextView tv_send_type_new = holder.getView(R.id.tv_send_type_new);
+            ImageView tv_send_type_new = holder.getView(R.id.tv_send_type_new);
             if(0 != item.getDeliveryType()){
                     /*setDeliveryLabel(ivSendType,item.deliveryTags.get(0));*/
-                    setDeliveryLabel(tv_send_type_new,item.getDeliveryType());
+                    /*setDeliveryLabel(tv_send_type_new,item.getDeliveryType());*/
+                AppCommonValueUtils.setDeliveryLabel(tv_send_type_new,item.getDeliveryType());
             }
             double realPrice = 0;
             if(null != item.getPrice()){
