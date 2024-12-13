@@ -34,6 +34,7 @@ import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.CouponUseRecordBean;
 import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
@@ -181,7 +182,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMyCouponDetail(hermesId, couponId)
+                .getMyCouponDetail(hermesId, couponId, ShareInfo.getInstance().getPositioner())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
@@ -265,8 +266,8 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
 //        tv_coupons_face.setText(item.getFaceValue() + "");
 //        tv_coupons_face2.setText(item.getFaceValue() + "");
 
-        AmountUtil.formatCouponAmount(tv_coupons_face,Double.valueOf(item.getFaceValue()));
-        AmountUtil.formatCouponAmount(tv_coupons_face2,Double.valueOf(item.getFaceValue()));
+        AmountUtil.formatCouponAmount(tv_coupons_face, Double.valueOf(item.getFaceValue()));
+        AmountUtil.formatCouponAmount(tv_coupons_face2, Double.valueOf(item.getFaceValue()));
         if (item.getUseLimit() != 0) {
             tv_coupons_rule.setText(String.format("满%s可用", item.getUseLimit()));
             tv_coupons_rule2.setText(String.format("满%s可用", item.getUseLimit()));
@@ -308,6 +309,8 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
             iv_coupons_over.setImageResource(R.mipmap.bg_coupon_guoqi);
             tv_coupons_type.setBackgroundResource(R.drawable.bg_coupon_type_three);
             tv_coupons_type.setTextColor(getResources().getColor(R.color.color_afb4b6));
+            tv_coupons_type2.setBackgroundResource(R.drawable.bg_coupon_type_three);
+            tv_coupons_type2.setTextColor(getResources().getColor(R.color.color_afb4b6));
             tv_coupons_face_pre.setTextColor(getResources().getColor(R.color.color_afb4b6));
             tv_coupons_face.setTextColor(getResources().getColor(R.color.color_afb4b6));
             tv_coupons_rule.setTextColor(getResources().getColor(R.color.color_afb4b6));
@@ -332,6 +335,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
             tv_coupons_time.setTextColor(getResources().getColor(R.color.color_888E91));
             tv_coupons_use.setTextColor(getResources().getColor(R.color.color_5c6163));
             tv_coupons_type.setTextColor(getResources().getColor(R.color.color_111314));
+            tv_coupons_type2.setTextColor(getResources().getColor(R.color.color_111314));
             iv_coupons_over.setImageResource(R.mipmap.bg_coupon_def);
 
 

@@ -3049,10 +3049,10 @@ public interface ApiService2 {
     Observable<HttpResponse<WalmartCheckoutBean>> leakGoodUpdate(@Body Map<String, Object> options);
 
     @GET("hermes-web/frontapi/mycoupon/list")
-    Observable<MyCouponItemBean> getMycouponList(@Query("page") int page, @Query("limit") int limit, @Query("couponScope") String couponScope);
+    Observable<MyCouponItemBean> getMycouponList(@Query("page") int page, @Query("limit") int limit, @Query("couponScope") String couponScope, @Query("positioner") String positioner);
 
     @GET("hermes-web/frontapi/mycoupon/get")
-    Observable<MyCouponDetail2Bean> getMyCouponDetail(@Query("hermesId") String hermesId, @Query("couponId") String couponId);
+    Observable<MyCouponDetail2Bean> getMyCouponDetail(@Query("hermesId") String hermesId, @Query("couponId") String couponId, @Query("positioner") String positioner);
 
     /**
      * 获取消息未读接口

@@ -125,7 +125,7 @@
 
             <TextView
                 android:id="@+id/tv_coupons_use"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="@dimen/dp_16"
                 android:layout_marginRight="12dp"
                 android:layout_weight="1"
@@ -359,7 +359,7 @@
 
             <TextView
                 android:id="@+id/tv_coupons_use2"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="@dimen/dp_16"
                 android:layout_marginRight="12dp"
                 android:layout_weight="1"

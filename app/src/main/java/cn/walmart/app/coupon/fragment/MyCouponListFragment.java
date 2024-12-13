@@ -22,6 +22,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.coupon.adapters.CouponListAdapter;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
@@ -147,7 +148,7 @@ public class MyCouponListFragment extends BaseFragment {
 
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMycouponList(mCurPageNum, mPageSize, couponType)
+                .getMycouponList(mCurPageNum, mPageSize, couponType, ShareInfo.getInstance().getPositioner())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
