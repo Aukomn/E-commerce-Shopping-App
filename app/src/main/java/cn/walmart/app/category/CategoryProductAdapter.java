@@ -315,6 +315,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             spanUtils.append(".")
                     .setFontSize(ConvertUtils.sp2px(12))
                     .setForegroundColor(Color.parseColor("#ED220B"))
+                    .setBold()
                     .append(prices[1])
                     .setFontSize(ConvertUtils.sp2px(12))
                     .setForegroundColor(Color.parseColor("#ED220B"))
