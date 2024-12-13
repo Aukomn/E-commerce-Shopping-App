@@ -255,7 +255,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:text="确认收货时间"
+                android:text="收货时间"
                 android:textColor="@color/color_5c6163"
                 android:textSize="@dimen/sp_14"  />
 

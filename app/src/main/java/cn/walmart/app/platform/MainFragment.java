@@ -394,16 +394,16 @@ public class MainFragment extends BaseFragment {
                     Glide.with(getContext()).load(bigHomeIcon).into(iv_holder);
                 }
             }
-            iv_holder.setVisibility(View.VISIBLE);
             llTap.setVisibility(View.INVISIBLE);
+            iv_holder.setVisibility(View.VISIBLE);
             homeTabLy.findViewById(R.id.iv_holder).setOnClickListener(v -> {
                 if (mHomeFragment != null && isShowScrollTop) {
                     mHomeFragment.rollBackTop();
                 }
             });
         } else {
-            llTap.setVisibility(View.VISIBLE);
             iv_holder.setVisibility(View.GONE);
+            llTap.setVisibility(View.VISIBLE);
         }
 
         final View curTabLy = mTabLayout.getTabView(TAB_INDEX_MEMBER_CODE);

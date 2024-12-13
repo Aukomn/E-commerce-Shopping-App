@@ -31,8 +31,8 @@
             android:layout_centerVertical="true"
             android:text="发票信息"
             android:textColor="#222222"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textSize="18dp"
+            />
 
     </RelativeLayout>
 
@@ -75,7 +75,6 @@
                         android:layout_marginRight="18dp"
                         android:gravity="center"
                         android:text="电子普通发票"
-                        android:textStyle="bold"
                         android:textColor="#222222"
                         android:textSize="14dp" />
                 </LinearLayout>
@@ -655,22 +654,20 @@
                 </LinearLayout>
 
             </LinearLayout>
-
-            <cn.walmart.app.widget.StateButton
+            <Button
                 android:id="@+id/commit_btn"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
+                android:layout_marginBottom="@dimen/dp_12"
+                android:alpha="0.4"
+                android:background="@drawable/shape_bg_0787f3_co_90"
                 android:enabled="false"
                 android:text="确定"
+                android:textColor="@color/white"
                 android:textSize="18dp"
-                app:normalBackgroundColor="@color/color_0787f3"
-                app:normalTextColor="@color/color_white"
-                app:pressedBackgroundColor="@color/color_b1b1b1"
-                app:pressedTextColor="@color/color_white"
-                app:radius="@dimen/dp_25"
-                app:unableBackgroundColor="@color/color_999999"
-                app:unableTextColor="@color/color_white" />
+                app:layout_constraintBottom_toBottomOf="parent" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

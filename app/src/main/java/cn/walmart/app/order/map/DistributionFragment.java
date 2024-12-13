@@ -13,10 +13,13 @@ import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -154,10 +157,10 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
     void onClick(View view) {
         switch (view.getId()) {
             case R.id.ll_call_qs:
-                doContractService(qsPhone);
+                ShowCallDialog(qsPhone);
                 break;
             case R.id.ll_call_sj:
-                doContractService(sjPhone);
+                ShowCallDialog(sjPhone);
                 break;
             case R.id.iv_goback:
                 pop();
@@ -267,7 +270,7 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                         @Override
                         public void onClick(View view) {
                             if(!TextUtils.isEmpty(logisticsStatusLogsDTOS.get(position).courierTel)){
-                                doContractService(logisticsStatusLogsDTOS.get(position).courierTel);
+                                ShowCallDialog(logisticsStatusLogsDTOS.get(position).courierTel);
                             }
                         }
                     });
@@ -445,6 +448,65 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                 });
     }
 
+    private PopupWindow popupWindowCall;
+    private void ShowCallDialog(String phone){
+        if(popupWindowCall!=null){
+            if(popupWindowCall.isShowing()){
+                return;
+            }
+        }
+        View inflateCard = View.inflate(getActivity(), R.layout.show_bottom_calllayout, null);
+        popupWindowCall = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        popupWindowCall.setFocusable(true);
+        popupWindowCall.setOutsideTouchable(true);
+        popupWindowCall.setAnimationStyle(R.style.anim_menu_bottombar);
+        WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+        lp.alpha = 0.8f;
+        getActivity().getWindow().setAttributes(lp);
+        TextView tv_callPhone=inflateCard.findViewById(R.id.tv_callPhone);
+        TextView tv_lianxititle=inflateCard.findViewById(R.id.tv_lianxititle);
+
+        tv_lianxititle.setText("联系骑手");
+
+        tv_callPhone.setText("呼叫 "+phone);
+        popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
+            @Override
+            public void onDismiss() {
+                WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
+                lp.alpha = 1f;
+                getActivity().getWindow().setAttributes(lp);
+            }
+        });
+        inflateCard.findViewById(R.id.tv_callPhone).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
+                        .with(getView(), "权限被拒绝，请授权后使用")
+                        .withOpenSettingsButton(R.string.str_opening)
+                        .build();
+
+                Dexter.withActivity(getActivity())
+                        .withPermission(Manifest.permission.CALL_PHONE)
+                        .withListener(new CompositePermissionListener(new BasePermissionListener() {
+                            @Override
+                            public void onPermissionGranted(PermissionGrantedResponse response) {
+                                super.onPermissionGranted(response);
+
+                                AppUtil.makeSafePhoneCall(getContext(), phone);
+                            }
+                        }, snackbarOnDeniedPermissionListener))
+                        .check();
+            }
+        });
+        inflateCard.findViewById(R.id.tv_cancleBtn).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                popupWindowCall.dismiss();
+            }
+        });
+        popupWindowCall.showAtLocation(getActivity().findViewById(R.id.all_linyout),
+                Gravity.BOTTOM, 0, 0);
+    }
     private void getTransportType() {
         HashMap<String, Object> map = new HashMap<>();
         map.put("orderId", orderId);
