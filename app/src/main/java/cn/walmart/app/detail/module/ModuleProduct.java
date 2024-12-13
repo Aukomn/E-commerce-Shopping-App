@@ -2,11 +2,16 @@ package cn.walmart.app.detail.module;
 
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.Spannable;
+import android.text.SpannableString;
 import android.text.TextUtils;
+import android.text.style.ImageSpan;
 import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -14,6 +19,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
+import com.bumptech.glide.request.target.CustomTarget;
+import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.flexbox.FlexboxLayout;
@@ -155,6 +162,40 @@ public class ModuleProduct {
             }
         });
 
+        viewModel.superscriptVO.observe(fragment, it -> {
+            if (it != null && !it.isEmpty()) {
+                for (MerchantProductBean.SuperscriptVO superscriptVO : it) {
+                    if ("4".equals(superscriptVO.displayType)) {
+                        binding.ivGoodsGoodFlag.setVisibility(View.VISIBLE);
+                        Glide.with(binding.ivGoodsGoodFlag).load(superscriptVO.iconUrl).into(binding.ivGoodsGoodFlag);
+                    }
+                    if ("3".equals(superscriptVO.displayType)) {
+                        if (viewModel.productInfoVO.getValue() == null) break;
+                        Glide.with(fragment)
+                                .load(superscriptVO.iconUrl)
+                                .into(new CustomTarget<Drawable>() {
+                                    @Override
+                                    public void onResourceReady(@NonNull Drawable drawable, @Nullable Transition<? super Drawable> transition) {
+                                        int flagWidth = binding.tvGoodsName.getResources().getDimensionPixelSize(R.dimen.dp_28);
+                                        int flagHeight = binding.tvGoodsName.getResources().getDimensionPixelSize(R.dimen.dp_16);
+                                        drawable.setBounds(0, 0, flagWidth, flagHeight);
+                                        SpannableString spannableString = new SpannableString("  " + viewModel.productInfoVO.getValue().chineseName);
+                                        ImageSpan imageSpan = new ImageSpan(drawable, ImageSpan.ALIGN_BASELINE);
+                                        spannableString.setSpan(imageSpan, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                                        binding.tvGoodsName.setText(spannableString);
+                                    }
+
+                                    @Override
+                                    public void onLoadCleared(@Nullable Drawable placeholder) {
+                                    }
+                                });
+                    }
+                }
+            } else {
+                binding.ivGoodsGoodFlag.setVisibility(View.GONE);
+            }
+        });
+
         viewModel.productVO.observe(fragment, it -> {
 
             AmountUtil.formatAmount(binding.tvGoodsPrice, it.hermesPrice != null && it.hermesPrice > 0 ? it.hermesPrice : it.price);
@@ -248,23 +289,6 @@ public class ModuleProduct {
                 }
             } else {
                 binding.groupGoodsCoupon.setVisibility(View.GONE);
-            }
-        });
-        viewModel.superscriptVO.observe(fragment, it -> {
-            if (it != null && !it.isEmpty()) {
-                for (MerchantProductBean.SuperscriptVO superscriptVO : it) {
-                    if ("4".equals(superscriptVO.displayType)) {
-                        binding.ivGoodsGoodFlag.setVisibility(View.VISIBLE);
-                        Glide.with(binding.ivGoodsGoodFlag).load(superscriptVO.iconUrl).into(binding.ivGoodsGoodFlag);
-                    }
-                    if ("3".equals(superscriptVO.displayType)) {
-                        binding.tvGoodsNameFlag.setVisibility(View.VISIBLE);
-                        Glide.with(binding.tvGoodsNameFlag).load(superscriptVO.iconUrl).into(binding.tvGoodsNameFlag);
-                    }
-                }
-            } else {
-                binding.ivGoodsGoodFlag.setVisibility(View.GONE);
-                binding.tvGoodsNameFlag.setVisibility(View.GONE);
             }
         });
 
