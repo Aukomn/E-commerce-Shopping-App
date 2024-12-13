@@ -458,26 +458,9 @@ public class CategoryFragment extends BaseFragment {
             ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
         });
 
-//        View customLoadMore = LayoutInflater.from(getContext())
-//                .inflate(R.layout.item_category_load_more, binding.rvProduct, false);
-//        TextView loadMoreTv = customLoadMore.findViewById(R.id.load_more_tv);
-//        ImageView loadMoreIv = customLoadMore.findViewById(R.id.load_more_iv);
-//        binding.refreshLayout.setRefreshFooter(
-//                new RefreshFooterWrapper(customLoadMore),
-//                ViewGroup.LayoutParams.MATCH_PARENT, ConvertUtils.dp2px(74)
-//        );
-
         binding.refreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
-//                if (refreshLayout.getState().isDragging || refreshLayout.getState() == RefreshState.None) {
-//                    loadMoreTv.setText(R.string.pull_up_to_next_category);
-//                    loadMoreIv.setImageResource(R.drawable.icon_pull_up_load_more);
-//                } else if (refreshLayout.getState().isReleaseToOpening) {
-//                    loadMoreTv.setText(R.string.release_to_next_category);
-//                    loadMoreIv.setImageResource(R.drawable.icon_release_load_more);
-//                }
-
                 if (mViewModel.isHaveNext == 1) {
                     mViewModel.isNewProduct = 0;
 

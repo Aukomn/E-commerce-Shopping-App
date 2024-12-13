@@ -62,7 +62,8 @@
     <string name="str_myself_order">我的订单</string>
     <string name="str_all_orders">查看全部订单</string>
     <string name="str_pre_payment">待付款</string>
-    <string name="str_pre_distribution">待配送</string>
+    <string name="str_ready_pay">待支付</string>
+    <string name="str_ready_send">待发货</string>
 
     <string name="str_distribution">配送中</string>
     <string name="str_custom_order">消费订单</string>

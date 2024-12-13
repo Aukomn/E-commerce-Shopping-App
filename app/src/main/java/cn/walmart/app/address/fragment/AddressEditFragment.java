@@ -272,10 +272,10 @@ public class AddressEditFragment extends BaseFragment {
                 });
     }
 
-    @OnTextChanged({R.id.consignee, R.id.mobile, R.id.number})
-    void onNameTextChanged(CharSequence s, int start, int before, int count) {
-        verifyInput();
-    }
+//    @OnTextChanged({R.id.consignee, R.id.mobile, R.id.number})
+//    void onNameTextChanged(CharSequence s, int start, int before, int count) {
+//        verifyInput();
+//    }
 
 
     @Override
@@ -398,7 +398,7 @@ public class AddressEditFragment extends BaseFragment {
             }
             cb_item_choice.setChecked(mAddressInfo.getIsChecked());
             labelLocation = mAddressInfo.addressLabel;
-            verifyInput();
+//            verifyInput();
         } else {
             //搜索附近点作为定位
             if (LocationManager.getInstance().getError() == LocationManager.ERROR_NOT) {
@@ -595,7 +595,7 @@ public class AddressEditFragment extends BaseFragment {
                         et_address_title.setText(poiInfo.poiItem.getTitle());
                     }
                 }
-                verifyInput();
+//                verifyInput();
                 LatLonPoint latLonPoint = poiInfo.getLatLonPoint();
                 if (latLonPoint == null || TextUtils.isEmpty(poiInfo.getAdCode())) return;
                 mAutoAddressBean = buildAutoAddressBeanByPoiItem(poiInfo.poiItem);
@@ -638,16 +638,32 @@ public class AddressEditFragment extends BaseFragment {
 
     //检测地址信息
     private void checkAddress() {
+        final String nickname = mNicknameET.getText().toString().trim();
         final String phone = mMobileET.getPhoneText();
-        if (TextUtils.isEmpty(phone) || !StringUtil.isMoile(phone)) {
-            showToast("请确认手机号是否输入正确");
-            return;
-        }
+        final String addressDetail = mAddressDetailET.getText().toString().trim();
+
         final String location = et_address_title.getText().toString().trim();
         if (TextUtils.isEmpty(location)) {
             showToast("请选择收货地址");
             return;
         }
+        if (TextUtils.isEmpty(addressDetail)) {
+            showToast("请输入门牌号");
+            return;
+        }
+        if (TextUtils.isEmpty(nickname)) {
+            showToast("请输入收货人");
+            return;
+        }
+        if (TextUtils.isEmpty(phone)) {
+            showToast("请输入手机号");
+            return;
+        }
+        if (!StringUtil.isMoile(phone)) {
+            showToast("请输入正确的手机号");
+            return;
+        }
+
 
 //        final AddressInfo info = new AddressInfo();
 //        if (mAutoAddressBean != null) {
@@ -729,7 +745,7 @@ public class AddressEditFragment extends BaseFragment {
         if (receiverId != 0) {
             options.put("id", info.receiverId);
         }
-        Log.d("===publicKey==","=="+RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
+        Log.d("===publicKey==", "==" + RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
         options.put("userName", info.userName);
         options.put("mobile", RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
         options.put("sex", sexInt);

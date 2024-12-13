@@ -31,7 +31,7 @@
         android:layout_below="@+id/iv_close"
         android:layout_marginTop="15dp"
         android:paddingBottom="@dimen/dp_6"
-        android:paddingLeft="@dimen/dp_12"
-        android:paddingRight="@dimen/dp_12" />
+        android:paddingLeft="@dimen/dp_6"
+        android:paddingRight="@dimen/dp_6" />
 
 </RelativeLayout>
