@@ -277,16 +277,16 @@ public class MainFragment extends BaseFragment {
                     updateTabViewHolder(position);
                 } else if (position == TAB_INDEX_CART) {
                     // 已经登录不拦截 tab 切换
-                    //final boolean isLogin = AccountHelper.getInstance().doLoginIfNeed(MainFragment.this, (currentFragment) -> {
-                    mTabLayout.setCurrentTab(TAB_INDEX_CART);
+                    AccountHelper.getInstance().doLoginIfNeed(MainFragment.this, (currentFragment) -> {
+                        mTabLayout.setCurrentTab(TAB_INDEX_CART);
+                        showHideFragment(mFragments.get(position));
+                        updateTabViewHolder(position);
+                    });
+                    return true;
+                }else {
                     showHideFragment(mFragments.get(position));
                     updateTabViewHolder(position);
-                    //});
-                    return false;
                 }
-
-                showHideFragment(mFragments.get(position));
-                updateTabViewHolder(position);
                 return super.onTabSelect(position);
             }
 

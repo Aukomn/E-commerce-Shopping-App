@@ -27,25 +27,12 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <ImageView
-                    android:id="@+id/iv_type"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginLeft="16dp"
-                    android:layout_marginTop="@dimen/dp_16"
-                    android:layout_marginRight="16dp"
-                    android:scaleType="centerCrop"
-                    android:visibility="gone"
-                    tools:src="@mipmap/ic_del_shopping_cart_goods"
-                    tools:visibility="visible" />
-
                 <TextView
                     android:id="@+id/tv_content"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/dp_16"
-                    android:layout_marginTop="@dimen/dp_12"
+                    android:layout_marginTop="@dimen/dp_18"
                     android:divider="@drawable/shape_separator_horizontal"
                     android:gravity="center"
                     android:textColor="@color/color_111314"
@@ -53,6 +40,18 @@
                     android:textStyle="normal"
                     android:visibility="gone"
                     tools:text="这里是正文文案，这里是正文文案，文案建议尽可能保持在三行以内"
+                    tools:visibility="visible" />
+
+                <ImageView
+                    android:id="@+id/iv_type"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginLeft="16dp"
+                    android:layout_marginRight="16dp"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone"
+                    tools:src="@mipmap/ic_del_shopping_cart_goods"
                     tools:visibility="visible" />
 
             </LinearLayout>
@@ -64,7 +63,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginHorizontal="@dimen/dp_16"
-            android:layout_marginTop="@dimen/dp_30"
+            android:layout_marginTop="@dimen/dp_24"
             android:layout_marginBottom="@dimen/dp_24"
             android:orientation="horizontal">
 
