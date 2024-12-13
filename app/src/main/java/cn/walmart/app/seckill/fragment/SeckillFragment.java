@@ -49,7 +49,7 @@ import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;

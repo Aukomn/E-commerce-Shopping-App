@@ -28,7 +28,7 @@ import java.util.Objects;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.CategoryEvent;
 import cn.walmart.app.login.AccountHelper;

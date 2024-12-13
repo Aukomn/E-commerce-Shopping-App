@@ -1,4 +1,4 @@
-package cn.walmart.app.detail;
+package cn.walmart.app.detail.fragment;
 
 import android.content.Intent;
 import android.graphics.Color;
@@ -13,14 +13,10 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.tabs.TabLayout;
 import com.gyf.immersionbar.ImmersionBar;
 import com.shuyu.gsyvideoplayer.GSYVideoManager;
-import com.shuyu.gsyvideoplayer.listener.GSYSampleCallBack;
-import com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer;
-import com.youth.banner.listener.OnPageChangeListener;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -28,7 +24,11 @@ import java.util.Objects;
 
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentGoodsDetailBinding;
-import cn.walmart.app.detail.adapter.BannerVideoHolder;
+import cn.walmart.app.detail.module.ModuleFeature;
+import cn.walmart.app.detail.module.ModuleProduct;
+import cn.walmart.app.detail.module.ModuleReviews;
+import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
+import cn.walmart.app.detail.widget.OnSimpleTabSelectedListener;
 import cn.walmart.app.detail.widget.StandardBottomSheet;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
@@ -40,12 +40,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
     private FragmentGoodsDetailBinding binding;
     private GoodsDetailViewModel viewModel;
-
-    private StandardGSYVideoPlayer player;
-
-    private ModuleProduct moduleProduct;
-    private ModuleReviews moduleReviews;
-    private ModuleFeature moduleFeature;
 
     private int productTop, reviewsTop, featureTop;
     private int appBarHeight, dividerHeight;
@@ -138,9 +132,9 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("评价"));
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("详情"));
 
-        moduleProduct = new ModuleProduct(this, viewModel, binding.moduleProduct);
-        moduleReviews = new ModuleReviews(this, viewModel, binding.moduleReviews);
-        moduleFeature = new ModuleFeature(this, viewModel, binding.moduleFeature);
+        new ModuleProduct(this, viewModel, binding.moduleProduct);
+        new ModuleReviews(this, viewModel, binding.moduleReviews);
+        new ModuleFeature(this, viewModel, binding.moduleFeature);
 
         LinearLayoutCompat linearLayoutCompat = (LinearLayoutCompat) binding.nestedScrollView.getChildAt(0);
         if (linearLayoutCompat != null) {
@@ -199,9 +193,10 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                         binding.nestedScrollView.smoothScrollTo(0, featureTop - appBarHeight);
                     }
                 });
-        binding.tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+        binding.tabLayout.addOnTabSelectedListener(new OnSimpleTabSelectedListener() {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
+                super.onTabSelected(tab);
                 if (binding == null) return;
                 if (smoothScrollPosition == tab.getPosition()) return;
                 int scrollToY = productTop;
@@ -219,14 +214,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                 if (scrollPosition == -1) scrollPosition = 0;
                 binding.nestedScrollView.smoothScrollTo(0, scrollToY);
                 smoothScrollPosition = -1;
-            }
-
-            @Override
-            public void onTabUnselected(TabLayout.Tab tab) {
-            }
-
-            @Override
-            public void onTabReselected(TabLayout.Tab tab) {
             }
         });
         binding.fab.setOnClickListener(v -> binding.nestedScrollView.smoothScrollTo(0, productTop));
@@ -249,26 +236,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
             } else {
                 startActivity(new Intent(getContext(), LoginActivity.class));
             }
-        });
-        binding.moduleProduct.banner.addOnPageChangeListener(new OnPageChangeListener() {
-            @Override
-            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                stopVideo(position);
-            }
-
-            @Override
-            public void onPageSelected(int position) {
-                if (binding == null) return;
-                stopVideo(position);
-                binding.moduleProduct.banner.isAutoLoop(true);
-                binding.moduleProduct.banner.start();
-            }
-
-            @Override
-            public void onPageScrollStateChanged(int state) {
-
-            }
-
         });
         binding.viewCartIcon.setOnClickListener(v -> {
             popTo(MainFragment.class, false);
@@ -306,45 +273,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         }
     }
 
-    private void stopVideo(int position) {
-        if (binding == null) return;
-        if (player == null) {
-            RecyclerView.ViewHolder viewHolder = binding.moduleProduct.banner.getAdapter().getViewHolder();
-            if (viewHolder instanceof BannerVideoHolder) {
-                BannerVideoHolder holder = (BannerVideoHolder) viewHolder;
-                player = holder.player;
-                if (position != 0) {
-                    player.onVideoPause();
-                }
-                initPlayListener();
-            }
-        } else {
-            if (position != 0) {
-                player.onVideoPause();
-            }
-        }
-    }
-
-    private void initPlayListener() {
-        player.setVideoAllCallBack(new GSYSampleCallBack() {
-            @Override
-            public void onClickStartIcon(String url, Object... objects) {
-                super.onClickStartIcon(url, objects);
-                if (binding == null) return;
-                binding.moduleProduct.banner.isAutoLoop(false);
-                binding.moduleProduct.banner.stop();
-            }
-        });
-        player.getFullscreenButton().setOnClickListener(v -> {
-            if (viewModel.bannerList.getValue() != null && !viewModel.bannerList.getValue().isEmpty()) {
-                Intent intent = new Intent(getContext(), GoodsVideoActivity.class);
-                intent.putExtra("videoUrl", viewModel.bannerList.getValue().get(0).pictureUrl);
-                startActivity(intent);
-            }
-        });
-    }
-
-
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
@@ -352,31 +280,19 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                 .titleBar(binding.tabLayout)
                 .statusBarDarkFont(true)
                 .init();
-        if (player != null) {
-            player.onVideoResume();
-        }
-        if (viewModel != null) {
-            viewModel.getScreenCartCount(getGoodsId());
-        }
+        GSYVideoManager.onResume();
     }
 
     @Override
     public void onSupportInvisible() {
         super.onSupportInvisible();
-        if (player != null) {
-            player.onVideoPause();
-        }
+        GSYVideoManager.onPause();
     }
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
         GSYVideoManager.releaseAllVideos();
-        if (moduleProduct != null) {
-            moduleProduct.onDestroyView();
-            moduleReviews.onDestroyView();
-            moduleFeature.onDestroyView();
-        }
         binding = null;
     }
 }

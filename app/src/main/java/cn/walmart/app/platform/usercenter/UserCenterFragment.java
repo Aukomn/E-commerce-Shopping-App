@@ -367,6 +367,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         }
         //省钱卡信息
         getMoneySaveCardInfo();
+        getGoodsShoppingAction(false,false);
     }
 
     private String getMipmapToUri(int resId) {
@@ -381,6 +382,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
+        refreshLayout.setEnableRefresh(false);
         refreshLayout.setEnableLoadMore(false);
         refreshLayout.setOnLoadMoreListener(this);
         refreshLayout.setOnRefreshListener(this);
@@ -405,7 +407,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         });
 
 
-        getGoodsShoppingAction(true, false);
+//        getGoodsShoppingAction(false, false);
         initGoodsShoopingView(null);
         //广告轮播图banner广告
         getUserCenterAdInfo();
@@ -651,6 +653,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         if (isShowLoading) {
             showLoading();
         }
+        if(!isLoadMore){
+            mPageNum = 1;
+        }
         String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
@@ -671,8 +676,12 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     if (result == null || result.productList == null || result.productList.isEmpty()) {
                         if (mGoodsAdapter != null) {
                             /*page--;*/
-                            mGoodsAdapter.notifyDataSetChanged();
+                            if(mPageNum == 1){
+                                mGoodsAdapter.setNewData(null);
+//                                mGoodsAdapter.notifyDataSetChanged();
+                            }
                             checkFinishComplete();
+                            refreshLayout.setEnableLoadMore(false);
                         }
                         return;
                     }

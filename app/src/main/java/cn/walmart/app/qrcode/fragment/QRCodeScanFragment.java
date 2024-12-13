@@ -41,7 +41,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.fragment.ScanFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.group.bean.ZiTiScanResult;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.usercenter.fragment.ZiTiMoreOrderDetailFragment;

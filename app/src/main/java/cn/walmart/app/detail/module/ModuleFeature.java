@@ -1,4 +1,4 @@
-package cn.walmart.app.detail;
+package cn.walmart.app.detail.module;
 
 import android.text.TextUtils;
 import android.view.View;
@@ -9,6 +9,7 @@ import java.util.Locale;
 
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.ModuleFeatureBinding;
+import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 
 public class ModuleFeature {
 
@@ -60,10 +61,6 @@ public class ModuleFeature {
             binding.webFeatureLayout.addView(webView);
 
         });
-    }
-
-    public void onDestroyView() {
-        binding = null;
     }
 
 }

@@ -1,10 +1,11 @@
-package cn.walmart.app.detail;
+package cn.walmart.app.detail.fragment;
 
 import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -21,21 +22,33 @@ import com.gyf.immersionbar.ImmersionBar;
 
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
-import cn.walmart.app.base.activity.HyperBaseActivity;
-import cn.walmart.app.databinding.ActivityReviewsBinding;
+import cn.walmart.app.base.fragment.HyperBaseFragment;
+import cn.walmart.app.databinding.FragmentReviewsBinding;
 import cn.walmart.app.databinding.LayoutReviewsItemBinding;
 import cn.walmart.app.detail.entity.EvaluateTag;
 import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.detail.utils.ReviewsUtil;
+import cn.walmart.app.detail.viewmodel.GoodsReviewsViewModel;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
+import me.yokeyword.fragmentation.SupportFragment;
 
-public class ReviewsActivity extends HyperBaseActivity {
+public class GoodsReviewsFragment extends HyperBaseFragment {
 
-    private ActivityReviewsBinding binding;
-    private ReviewsViewModel viewModel;
+    public static SupportFragment newInstance(String goodsId, ArrayList<EvaluateTag> tags) {
+        GoodsReviewsFragment fragment = new GoodsReviewsFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString("goodsId", goodsId);
+        bundle.putParcelableArrayList("tags", tags);
+        fragment.setArguments(bundle);
+        return fragment;
+    }
+
+    private FragmentReviewsBinding binding;
+    private GoodsReviewsViewModel viewModel;
     private BaseQuickAdapter<ReviewsData, BaseViewHolder> adapter;
     private final int limit = 20;
     private int sortBy = 0;
@@ -44,15 +57,18 @@ public class ReviewsActivity extends HyperBaseActivity {
     private Long tagId;
     private String tagName;
 
+    @Nullable
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        binding = ActivityReviewsBinding.inflate(LayoutInflater.from(this));
-        setContentView(binding.getRoot());
-        ImmersionBar.with(this).titleBar(binding.toolbar).statusBarDarkFont(true).init();
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        binding = FragmentReviewsBinding.inflate(inflater, container, false);
         binding.appBar.setBackgroundColor(Color.TRANSPARENT);
         binding.appBar.setOutlineProvider(null);
-        initIntent();
+        return binding.getRoot();
+    }
+
+    @Override
+    protected void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+        initArguments();
         initViewModel();
         initView();
         initListener();
@@ -60,24 +76,29 @@ public class ReviewsActivity extends HyperBaseActivity {
     }
 
 
-    private void initIntent() {
+    private void initArguments() {
         if (getGoodsId() == null) {
             showToast("缺少 goodsId 参数");
-            finish();
+            pop();
+        }
+        if (getTagList() == null || getTagList().isEmpty()) {
+            showToast("缺少 tags 参数");
+            pop();
         }
     }
 
     private String getGoodsId() {
-        return getIntent().getStringExtra("goodsId");
+        if (getArguments() == null) return null;
+        return getArguments().getString("goodsId", null);
     }
 
-    private ArrayList<EvaluateTag> getIntentData2() {
-        ArrayList<EvaluateTag> tags = getIntent().getParcelableArrayListExtra("tags");
-        return (tags != null && !tags.isEmpty()) ? tags : new ArrayList<>();
+    private ArrayList<EvaluateTag> getTagList() {
+        if (getArguments() == null) return null;
+        return getArguments().getParcelableArrayList("tags");
     }
 
     private void initViewModel() {
-        viewModel = new ViewModelProvider(this).get(ReviewsViewModel.class);
+        viewModel = new ViewModelProvider(this).get(GoodsReviewsViewModel.class);
         viewModel.reviewsList.observe(this, it -> {
             if (it.size() != limit) {
                 binding.srlRefresh.setEnableLoadMore(false);
@@ -93,19 +114,20 @@ public class ReviewsActivity extends HyperBaseActivity {
     }
 
     private void initView() {
-        binding.recycler.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
-        binding.recycler.addItemDecoration(new HorizontalDividerItemDecoration.Builder(this).color(Color.parseColor("#ffffffff")).size(getResources().getDimensionPixelSize(R.dimen.dp_12)).build());
+        binding.recycler.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
+        binding.recycler.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext()).color(Color.parseColor("#ffffffff")).size(getResources().getDimensionPixelSize(R.dimen.dp_12)).build());
         adapter = new BaseQuickAdapter<>(R.layout.layout_reviews_item, null) {
             @Override
             protected void convert(@NonNull BaseViewHolder baseViewHolder, ReviewsData reviewsData) {
-                ReviewsUtil.reviewMapping(LayoutReviewsItemBinding.bind(baseViewHolder.itemView), reviewsData);
+                ReviewsUtil.reviewMapping(GoodsReviewsFragment.this, LayoutReviewsItemBinding.bind(baseViewHolder.itemView), reviewsData);
             }
         };
         binding.recycler.setAdapter(adapter);
     }
 
     private void initData() {
-        ArrayList<EvaluateTag> it = getIntentData2();
+        ArrayList<EvaluateTag> it = getTagList();
+        assert it != null;
         if (!it.isEmpty()) {
             it.stream().filter(obj -> obj.getKey() == 0).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "全部")));
             it.stream().filter(obj -> obj.getKey() == 2).findFirst().ifPresent(obj -> binding.flex.addView(createTag(obj, "图片")));
@@ -122,10 +144,10 @@ public class ReviewsActivity extends HyperBaseActivity {
             TextView childAt = (TextView) binding.flex.getChildAt(i);
             if (i == tag.getPosition()) {
                 childAt.setTextColor(0xff0787F3);
-                childAt.setBackground(ContextCompat.getDrawable(this, R.drawable.shape_reviews_tag_bg));
+                childAt.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.shape_reviews_tag_bg));
             } else {
                 childAt.setTextColor(0xff323638);
-                childAt.setBackground(ContextCompat.getDrawable(this, R.drawable.shape_reviews_tag_normal_bg));
+                childAt.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.shape_reviews_tag_normal_bg));
             }
         }
         tagId = null;
@@ -165,7 +187,7 @@ public class ReviewsActivity extends HyperBaseActivity {
     }
 
     private void initListener() {
-        binding.ivBack.setOnClickListener(v -> finish());
+        binding.ivBack.setOnClickListener(v -> pop());
         binding.srlRefresh.setEnableRefresh(false);
         binding.srlRefresh.setOnLoadMoreListener(refreshLayout -> viewModel.fetchCommonList(getGoodsId(), key, limit, page, tagId, tagName, sortBy));
         binding.tvSortDefault.setOnClickListener(v -> {
@@ -194,4 +216,15 @@ public class ReviewsActivity extends HyperBaseActivity {
         viewModel.fetchCommonList(getGoodsId(), key, limit, page, tagId, tagName, sortBy);
     }
 
+    @Override
+    public void onSupportVisible() {
+        super.onSupportVisible();
+        ImmersionBar.with(this).titleBar(binding.toolbar).statusBarDarkFont(true).init();
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
 }

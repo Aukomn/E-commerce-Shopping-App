@@ -1,6 +1,5 @@
-package cn.walmart.app.detail;
+package cn.walmart.app.detail.module;
 
-import android.content.Intent;
 import android.view.View;
 import android.widget.TextView;
 
@@ -18,6 +17,8 @@ import java.util.Objects;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.ModuleReviewsBinding;
+import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
+import cn.walmart.app.detail.fragment.GoodsReviewsFragment;
 import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.detail.utils.ReviewsUtil;
 
@@ -63,7 +64,7 @@ public class ModuleReviews {
                 binding.tvReviewsCount.setText(String.format(Locale.getDefault(), "(%d)", it.getTotal()));
                 binding.tvReviewsImgValue.setVisibility(getUrlList(it.getData().get(0)).size() > 4 ? View.VISIBLE : View.GONE);
                 binding.tvReviewsImgValue.setText(String.format(Locale.getDefault(), "共%d张", getUrlList(it.getData().get(0)).size()));
-                ReviewsUtil.reviewMapping(binding.layoutReviewsItem, it.getData().get(0), true);
+                ReviewsUtil.reviewMapping(fragment, binding.layoutReviewsItem, it.getData().get(0), true);
             }
         });
     }
@@ -83,16 +84,9 @@ public class ModuleReviews {
                 if (viewModel.evaluateList.getValue() == null || viewModel.evaluateList.getValue().isEmpty()) {
                     viewModel.evaluateList.setValue(new ArrayList<>());
                 }
-                Intent intent = new Intent(fragment.getContext(), ReviewsActivity.class);
-                intent.putExtra("goodsId", viewModel.productVO.getValue().id.toString());
-                intent.putExtra("tags", viewModel.evaluateList.getValue());
-                fragment.startActivity(intent);
+                fragment.start(GoodsReviewsFragment.newInstance(viewModel.productVO.getValue().id.toString(), viewModel.evaluateList.getValue()));
             }
         });
-    }
-
-    public void onDestroyView() {
-        binding = null;
     }
 
 }

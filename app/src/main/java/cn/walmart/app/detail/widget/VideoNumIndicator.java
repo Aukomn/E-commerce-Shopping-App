@@ -83,8 +83,8 @@ public class VideoNumIndicator extends BaseIndicator {
     }
 
     @Override
-    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
-        super.onSizeChanged(w, h, oldw, oldh);
+    protected void onSizeChanged(int w, int h, int o_ldw, int o_ldh) {
+        super.onSizeChanged(w, h, o_ldw, o_ldh);
         if (config == null || config.getIndicatorSize() <= 1) {
             return;
         }

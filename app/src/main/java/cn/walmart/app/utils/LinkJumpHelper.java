@@ -10,7 +10,7 @@ import org.json.JSONObject;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.category.CategoryFragment;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
