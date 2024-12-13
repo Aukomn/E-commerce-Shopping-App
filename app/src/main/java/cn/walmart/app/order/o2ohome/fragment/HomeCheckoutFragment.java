@@ -896,7 +896,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 super.onFailure(code, message);
                 DialogUtil.dismissYJGLoadingDialog();
                 Log.v("dsaassss","message=="+message);
-                llContainer.setVisibility(View.GONE);
+                //llContainer.setVisibility(View.GONE);
                 //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
                 //llContainer.setVisibility(View.VISIBLE);
@@ -2338,7 +2338,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 super.onFailure(code, message);
                 DialogUtil.dismissYJGLoadingDialog();
                 Log.v("dsaassss","message=="+message);
-                llContainer.setVisibility(View.GONE);
+                //llContainer.setVisibility(View.GONE);
                 //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
                 //llContainer.setVisibility(View.VISIBLE);
@@ -2387,7 +2387,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 super.onFailure(code, message);
                 DialogUtil.dismissYJGLoadingDialog();
                 Log.v("dsaassss","message=="+message);
-                llContainer.setVisibility(View.GONE);
+                //llContainer.setVisibility(View.GONE);
                 //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
                 //llContainer.setVisibility(View.VISIBLE);
@@ -2424,7 +2424,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 super.onFailure(code, message);
                 DialogUtil.dismissYJGLoadingDialog();
                 Log.v("dsaassss","message=="+message);
-                llContainer.setVisibility(View.GONE);
+                //llContainer.setVisibility(View.GONE);
                 //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
                 //llContainer.setVisibility(View.VISIBLE);
@@ -2577,7 +2577,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 super.onFailure(code, message);
                 DialogUtil.dismissYJGLoadingDialog();
                 Log.v("dsaassss","message=="+message);
-                llContainer.setVisibility(View.GONE);
+                //llContainer.setVisibility(View.GONE);
                 //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
                 //llContainer.setVisibility(View.VISIBLE);
@@ -2629,7 +2629,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 super.onFailure(code, message);
                 DialogUtil.dismissYJGLoadingDialog();
                 Log.v("dsaassss","message=="+message);
-                llContainer.setVisibility(View.GONE);
+                //llContainer.setVisibility(View.GONE);
                 //emptyView.setVisibility(View.VISIBLE);
                 confirmCancelCatDialog(code, message);
                 //llContainer.setVisibility(View.VISIBLE);
