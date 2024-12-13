@@ -38,6 +38,7 @@ public class SearchViewModel extends BaseViewModel {
     public final MutableLiveData<Boolean> needRefreshAllData = new MutableLiveData<>();
     public final MutableLiveData<Boolean> searchDataHasMore = new MutableLiveData<>();
     public final MutableLiveData<Boolean> recommendDataHasMore = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> firstPageSuccess = new MutableLiveData<>();
 
 
     public void fuzzySearch(BaseFragment context, String key) {
@@ -111,12 +112,18 @@ public class SearchViewModel extends BaseViewModel {
                         } else {
                             searchDataHasMore.setValue(hasMore);
                         }
+                    } else {
+                        if (!isRecommended && params.getPageNum() == 1) {
+                            firstPageSuccess.setValue(false);
+                        }
                     }
-
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
                     if (isLoading) {
                         hideLoading();
+                    }
+                    if (!isRecommended && params.getPageNum() == 1) {
+                        firstPageSuccess.setValue(false);
                     }
                     params.lastPage();
                 });
@@ -166,15 +173,24 @@ public class SearchViewModel extends BaseViewModel {
                         } else {
                             searchDataHasMore.setValue(hasMore);
                         }
+                        if (!isRecommended && params.getPageNum() == 1) {
+                            firstPageSuccess.setValue(true);
+                        }
                         refreshCartItemsTagCount(context, list);
                         return;
                     }
                     ToastUtil.alertCenter(context.requireContext(), "价格更新失败");
+                    if (!isRecommended && params.getPageNum() == 1) {
+                        firstPageSuccess.setValue(false);
+                    }
                     params.lastPage();
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     if (isLoading) {
                         hideLoading();
+                    }
+                    if (!isRecommended && params.getPageNum() == 1) {
+                        firstPageSuccess.setValue(false);
                     }
                     params.lastPage();
                 });
