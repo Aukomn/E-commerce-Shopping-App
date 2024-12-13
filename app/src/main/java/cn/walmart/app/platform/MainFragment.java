@@ -278,9 +278,9 @@ public class MainFragment extends BaseFragment {
                 } else if (position == TAB_INDEX_CART) {
                     // 已经登录不拦截 tab 切换
                     AccountHelper.getInstance().doLoginIfNeed(MainFragment.this, (currentFragment) -> {
-                        mTabLayout.setCurrentTab(TAB_INDEX_CART);
+                        /*mTabLayout.setCurrentTab(TAB_INDEX_CART);
                         showHideFragment(mFragments.get(position));
-                        updateTabViewHolder(position);
+                        updateTabViewHolder(position);*/
                     });
                     return true;
                 }else {
