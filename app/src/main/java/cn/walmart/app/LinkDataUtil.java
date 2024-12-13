@@ -180,7 +180,7 @@ public class LinkDataUtil {
     /**
      * 跳转登录页面
      */
-    private static void goToLogin() {
+    public static void goToLogin() {
         // 暂时使用 Activity 跳转（Fragment）
         final Activity activity = App.getInstance().getTopActivity();
         //防止连点两次登录

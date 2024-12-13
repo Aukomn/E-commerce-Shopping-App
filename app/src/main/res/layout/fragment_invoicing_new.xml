@@ -39,15 +39,14 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@id/ly_commit"
         android:layout_below="@id/ly_title_bar"
         android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginLeft="@dimen/dp_12"
-            android:layout_marginRight="@dimen/dp_12"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
             android:orientation="vertical">
 
             <LinearLayout
@@ -103,7 +102,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:drawableLeft="@drawable/tick_selector"
-                        android:drawablePadding="3dp"
+                        android:drawablePadding="8dp"
                         android:gravity="center"
                         android:paddingRight="18dp"
                         android:paddingLeft="18dp"
@@ -117,7 +116,7 @@
                         android:paddingRight="18dp"
                         android:paddingLeft="18dp"
                         android:drawableLeft="@drawable/tick_selector"
-                        android:drawablePadding="3dp"
+                        android:drawablePadding="8dp"
                         android:gravity="center"
                         android:text="单位"
                         android:textColor="#222222"
@@ -171,6 +170,7 @@
                         android:layout_marginLeft="40dp"
                         android:paddingRight="18dp"
                         android:background="@null"
+                        app:cursorColor="@color/color_0787f3"
                         android:ellipsize="end"
                         android:gravity="right|center_vertical"
                         android:hint="请填写收票人姓名"
@@ -178,7 +178,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -224,7 +224,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -270,7 +270,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
 
             </LinearLayout>
@@ -321,7 +321,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -367,7 +367,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
 
                 </LinearLayout>
                 <View
@@ -414,7 +414,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -461,7 +461,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -508,7 +508,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -556,7 +556,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -603,7 +603,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
                 <View
                     android:layout_width="match_parent"
@@ -650,7 +650,7 @@
                         android:maxLines="3"
                         android:textColor="#222222"
                         android:textColorHint="#4D222222"
-                        android:textSize="13sp" />
+                        android:textSize="14dp" />
                 </LinearLayout>
 
             </LinearLayout>
@@ -675,7 +675,7 @@
                 android:layout_marginTop="@dimen/dp_16"
                 android:text="使用礼品卡购物，将不会开具发票"
                 android:textColor="#5C6163"
-                android:textSize="14dp" />
+                android:textSize="13dp" />
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
