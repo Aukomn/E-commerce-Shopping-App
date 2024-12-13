@@ -23,8 +23,10 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
+import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
@@ -70,8 +72,10 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
         helper.addOnClickListener(R.id.viewclick22);
 
         helper.setText(R.id.tv_coupons_time2, DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd"));
-        helper.setText(R.id.tv_coupons_face, item.getFaceValue() + "");
-        helper.setText(R.id.tv_coupons_face2, item.getFaceValue() + "");
+//        helper.setText(R.id.tv_coupons_face, item.getFaceValue() + "");
+//        helper.setText(R.id.tv_coupons_face2, item.getFaceValue() + "");
+        AmountUtil.formatCouponAmount(helper.getView(R.id.tv_coupons_face),Double.valueOf(item.getFaceValue()));
+        AmountUtil.formatCouponAmount(helper.getView(R.id.tv_coupons_face2),Double.valueOf(item.getFaceValue()));
         if (item.getUseLimit() != 0) {
             helper.setText(R.id.tv_coupons_rule, String.format("满%s可用", item.getUseLimit()));
             helper.setText(R.id.tv_coupons_rule2, String.format("满%s可用", item.getUseLimit()));
@@ -303,6 +307,9 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
     private boolean isEffective(MyCouponItemBean.DataDTO item) {
         Calendar now = Calendar.getInstance();
         Calendar start = Calendar.getInstance();
+        if (StringUtil.isEmpty(item.getStartTime())) {
+            return false;
+        }
         start.setTime(DateUtil.parseTime(item.getStartTime(), "yyyy-MM-dd HH:mm:ss"));
         if (now.before(start)) {
             return true;

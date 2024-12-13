@@ -39,6 +39,7 @@ import cn.walmart.app.coupon.bean.CouponUseRecordBean;
 import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.coupon.bean.MyCouponDetailBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
+import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.search.fragment.classify.CouponGoodsFragment;
 import cn.walmart.app.utils.DateUtil;
@@ -181,15 +182,17 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getMyCouponDetail(hermesId, couponId)
-//                .getMyCouponDetail("903021241202004", "1863430829872635909")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.e("dddd", "dddd =  " + result.toString());
-                    item = result.getData();
-                    initData();
+                    if (result.getCode().equals("0")) {
+                        item = result.getData();
+                        initData();
+                    } else {
+                        ToastUtils.show(result.getMessage());
+                    }
                 }, throwable -> {
                     hideLoading();
                 });
@@ -259,9 +262,11 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         }
 
         tv_coupons_time2.setText(DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd"));
-        tv_coupons_face.setText(item.getFaceValue() + "");
-        tv_coupons_face2.setText(item.getFaceValue() + "");
+//        tv_coupons_face.setText(item.getFaceValue() + "");
+//        tv_coupons_face2.setText(item.getFaceValue() + "");
 
+        AmountUtil.formatCouponAmount(tv_coupons_face,Double.valueOf(item.getFaceValue()));
+        AmountUtil.formatCouponAmount(tv_coupons_face2,Double.valueOf(item.getFaceValue()));
         if (item.getUseLimit() != 0) {
             tv_coupons_rule.setText(String.format("满%s可用", item.getUseLimit()));
             tv_coupons_rule2.setText(String.format("满%s可用", item.getUseLimit()));
@@ -497,6 +502,9 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     private boolean isEffective(MyCouponDetail2Bean.DataDTO item) {
         Calendar now = Calendar.getInstance();
         Calendar start = Calendar.getInstance();
+        if (StringUtil.isEmpty(item.getStartTime())) {
+            return false;
+        }
         start.setTime(DateUtil.parseTime(item.getStartTime(), "yyyy-MM-dd HH:mm:ss"));
         if (now.before(start)) {
             return true;

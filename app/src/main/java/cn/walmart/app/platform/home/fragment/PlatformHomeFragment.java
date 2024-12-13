@@ -365,22 +365,6 @@ public class PlatformHomeFragment extends BaseFragment {
                 break;
             case R.id.ly_message:
             case R.id.ly_message_style_A:
-                //startMessageIfLogin();
-                ArrayList<MpListBean> mpListBeans = new ArrayList<>();
-                /*MpListBean mpListBean = new MpListBean();
-                mpListBean.setStoreMpId("2411130000009062");
-                mpListBean.setNum(1);
-                mpListBeans.add(mpListBean);
-                MpListBean mpListBean2 = new MpListBean();
-                mpListBean2.setStoreMpId("2411130000008963");
-                mpListBean2.setNum(1);
-                mpListBeans.add(mpListBean2);*/
-//                MpListBean mpListBean3 = new MpListBean();
-//                mpListBean3.setStoreMpId("2411130000008590");
-//                mpListBean3.setNum(1);
-//                mpListBeans.add(mpListBean3);
-//                String userAddressId = "2411130000024320";
-//                ((SupportFragment) getParentFragment()).start(HomeCheckoutFragment.newInstance(mpListBeans, userAddressId));
                 //跳转到消息中心
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
                     ((SupportFragment) getParentFragment()).start(new MsgCentreFragment());
@@ -594,7 +578,7 @@ public class PlatformHomeFragment extends BaseFragment {
         int TV_TITLE_MAX_TOP_MARGIN = dp2px(getActivity(), 11.5f);
         final int screenHeight = ScreenUtil.getDisplayHeight();
         int searchHeight = mSearchBarLy_style_A.getHeight();
-        int categoryHeight = dp2px(getActivity(),46f);
+        int categoryHeight = dp2px(getActivity(),40f);
         search_sv_view.setOnAnimationScrollListener(new AnimationNestedScrollView.OnAnimationScrollChangeListener() {
             @Override
             public void onScrollChanged(Float dy) {
@@ -660,7 +644,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 searchLayoutParams.width = (int) searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
                 //判断页签组件导航是否滚动到顶部
-                if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy + searchHeight + categoryHeight + dp2px(getActivity(),20f)) > (tabsTopHeight - categoryHeight)){
+                if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy / 0.65f - categoryHeight) > tabsTopHeight){
                     Log.e("==position--",dy+"-----"+tabsIndex+"----height---------"+tabsTopHeight+"----"+categoryHeight);
                     if (layoutCategoryFilter != null) {
                         showTab();

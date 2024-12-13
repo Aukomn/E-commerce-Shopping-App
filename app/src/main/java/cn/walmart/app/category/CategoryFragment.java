@@ -422,7 +422,6 @@ public class CategoryFragment extends BaseFragment {
         );
         binding.rvProduct.setItemAnimator(null);
         productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
-//        binding.rvProduct.setAdapter(productAdapter);
         productAdapter.bindToRecyclerView(binding.rvProduct);
 
         productAdapter.setOnAddShoppingListener((item, position)
@@ -434,7 +433,7 @@ public class CategoryFragment extends BaseFragment {
             AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, cartIcon);
             addToCartAnimator.startAnimation(
                     Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),
-                    R.mipmap.ic_add,
+                    R.drawable.icon_add_cart,
                     () -> {
                         AddCartReq.GoodsReq req = new AddCartReq.GoodsReq((item.hermesType != null && item.hermesType == 1400)
                                 ? 8
