@@ -32,7 +32,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.FieldType;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.dialog.BottomDialog;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;

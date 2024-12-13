@@ -35,7 +35,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_36"
-                android:background="@drawable/shape_border_0787f3_co_24"
+                android:background="@drawable/shape_border_0787f3_co_24_2"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -97,11 +97,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:overScrollMode="never"
-            android:paddingLeft="@dimen/dp_12"
-            android:paddingRight="@dimen/dp_12"
+            android:padding="@dimen/dp_6"
             android:scrollbars="none"
             android:visibility="gone"
-            app:layoutManager="com.google.android.flexbox.FlexboxLayoutManager" />
+            app:layoutManager="com.google.android.flexbox.FlexboxLayoutManager"
+            tools:itemCount="3"
+            tools:listitem="@layout/platform_search_item"
+            tools:visibility="visible" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_keyword_vague"
@@ -112,8 +114,7 @@
             android:visibility="gone"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:itemCount="5"
-            tools:listitem="@layout/item_keys_layout"
-            tools:visibility="visible" />
+            tools:listitem="@layout/item_keys_layout" />
 
     </FrameLayout>
 

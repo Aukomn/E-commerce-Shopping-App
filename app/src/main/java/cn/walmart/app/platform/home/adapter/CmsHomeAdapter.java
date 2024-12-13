@@ -263,9 +263,9 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         threeColumnsPagingProvider = new ThreeColumnsPagingProvider(mFragment);
         mProviderDelegate.registerProvider(threeColumnsPagingProvider);
         //优惠劵
-        mProviderDelegate.registerProvider(new CouponProvider(mFragment));
+        mProviderDelegate.registerProvider(new CouponProvider(mFragment,this));
         //新人尝鲜价（商品组件）
-        customerNewTryBuyProvider = new CustomerNewTryBuyProvider(mFragment);
+        customerNewTryBuyProvider = new CustomerNewTryBuyProvider(mFragment,this);
         mProviderDelegate.registerProvider(customerNewTryBuyProvider);
         //辅助空白
         mProviderDelegate.registerProvider(new BlankSpaceProvider(mFragment));
@@ -394,5 +394,9 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         if(cmsHomePageFragment != null){
             cmsHomePageFragment.setAdapterEmpty();
         }
+    }
+    public void removeItem(PlatformPageMultiItem item){
+        getData().remove(item);
+        notifyDataSetChanged();
     }
 }

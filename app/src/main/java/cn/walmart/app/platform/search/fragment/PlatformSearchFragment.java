@@ -303,7 +303,7 @@ public class PlatformSearchFragment extends BaseFragment {
                     // 处理每行的数量
                     Log.d("Alex", "Line item count: " + itemCount);
                 }
-                showItemCount -= 1;// 第一行不知道为啥会有一个item
+                showItemCount -= 1;
                 Log.d("Alex", "2 line item count = " + showItemCount);
 
                 int finalShowItemCount = showItemCount;
@@ -799,12 +799,15 @@ public class PlatformSearchFragment extends BaseFragment {
         final String history = CacheUtil.loadPrefsString(getContext()
                 , Constant.prefs.KEY_SEARCH_RECORD, "");
         if (TextUtils.isEmpty(history)) {
+            findViewById(R.id.fragment_container).setBackgroundColor(0xFFFFFFFF);
             return;
         }
         final String[] searchHistoryList = history.split("\\|");
         if (searchHistoryList.length == 0) {
+            findViewById(R.id.fragment_container).setBackgroundColor(0xFFFFFFFF);
             return;
         }
+        findViewById(R.id.fragment_container).setBackgroundResource(R.drawable.shape_bg_white_top_co_12);
         List<SectionEntityImpl<String>> keywordList = new ArrayList<>();
         keywordList.add(new SectionEntityImpl<>(true, "最近搜索"));
         int count = 0;

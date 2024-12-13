@@ -63,7 +63,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.MainTabSelectEvent;
@@ -366,7 +366,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 }
                 // 编辑 - 底部删除
                 new PromptNewPopup(getContext())
-                        .setContent("确定删除该商品？")
+                        .setContent("删除已勾选的商品")
                         .setLeftText("取消")
                         .setRightText("删除")
                         .withRightClick(new View.OnClickListener() {

@@ -40,7 +40,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.o2ohome.shopdetails.adapter.AllHotWorkRecommendAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.CategoryAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.HomeShopPosterAdapter;

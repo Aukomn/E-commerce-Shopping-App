@@ -22,7 +22,7 @@ import java.util.Arrays;
 
 import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutStandardBottomSheetBinding;
-import cn.walmart.app.detail.GoodsDetailViewModel;
+import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.detail.adapter.StandardAdapter;
 import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;

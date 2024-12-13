@@ -51,25 +51,26 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
 import cn.walmart.app.o2ohome.shopdetails.fragment.HomeShopDetailsFragment;
-import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
+import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cart.model.CartListBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.bean.ShareMoneyBean;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
-import cn.walmart.app.platform.search.widget.FilterView;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.platform.search.event.RefreshSearchResultEvent;
 import cn.walmart.app.platform.search.helper.IGoodsCallback;
 import cn.walmart.app.platform.search.widget.CustomDrawerPopupView;
+import cn.walmart.app.platform.search.widget.FilterView;
 import cn.walmart.app.platform.search.widget.SortPop;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
 import cn.walmart.app.utils.AddToCartAnimator;
@@ -273,7 +274,11 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 break;
             case R.id.goto_cart_layout:
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-                    start(CartContainerFragment.newInstance());
+                    popTo(MainFragment.class, false);
+                    EventBus.getDefault().post(new TabBarEvent()
+                            .setPageType(TabBarEvent.PAGE_HOME)
+                            .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                            .setIndex(MainFragment.TAB_INDEX_CART));
                 });
                 break;
             case R.id.filter_deliverType:

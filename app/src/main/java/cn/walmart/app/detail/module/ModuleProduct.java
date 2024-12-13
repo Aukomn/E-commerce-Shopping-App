@@ -1,6 +1,5 @@
-package cn.walmart.app.detail;
+package cn.walmart.app.detail.module;
 
-import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.text.TextUtils;
@@ -11,12 +10,15 @@ import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.flexbox.FlexboxLayout;
+import com.shuyu.gsyvideoplayer.GSYVideoManager;
+import com.shuyu.gsyvideoplayer.listener.GSYSampleCallBack;
 import com.youth.banner.Banner;
 
 import java.util.ArrayList;
@@ -31,9 +33,12 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.LayoutStandardImageItemBinding;
 import cn.walmart.app.databinding.ModuleProductBinding;
 import cn.walmart.app.detail.adapter.BannerMultipleTypesAdapter;
+import cn.walmart.app.detail.adapter.BannerVideoHolder;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.entity.Standard;
+import cn.walmart.app.detail.fragment.GoodsImageFragment;
 import cn.walmart.app.detail.utils.AmountUtil;
+import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.detail.widget.CouponBottomSheet;
 import cn.walmart.app.detail.widget.ImageNumIndicator;
 import cn.walmart.app.detail.widget.StandardBottomSheet;
@@ -43,6 +48,7 @@ import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.ThreadUtil;
 import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.listener.OnSimplePageChangeListener;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 
 public class ModuleProduct {
@@ -86,7 +92,8 @@ public class ModuleProduct {
     public void initViewModel() {
         viewModel.bannerList.observe(fragment, list -> {
             Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
-            banner.setAdapter(new BannerMultipleTypesAdapter(fragment.getContext(), list.stream().limit(8).collect(Collectors.toList())));
+            BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list.stream().limit(8).collect(Collectors.toList()));
+            banner.setAdapter(adapter);
             boolean hasVideo = false;
             for (int i = 0; i < list.stream().limit(8).collect(Collectors.toList()).size(); i++) {
                 if (list.get(i).type == 7) {
@@ -103,9 +110,27 @@ public class ModuleProduct {
                     ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
                     startToImageActivity(new ArrayList<>(newList.stream().filter(it -> it.type != 7).collect(Collectors.toList())));
                 });
+                banner.addOnPageChangeListener(new OnSimplePageChangeListener() {
+                    @Override
+                    public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+                        RecyclerView.ViewHolder viewHolder = adapter.getVHMap().get(position);
+                        if (viewHolder instanceof BannerVideoHolder && viewHolder.itemView.getTag() == null) {
+                            viewHolder.itemView.setTag(true);
+                            ((BannerVideoHolder) viewHolder).player.setVideoAllCallBack(new GSYSampleCallBack() {
+                                @Override
+                                public void onClickStartIcon(String url, Object... objects) {
+                                    GSYVideoManager.instance().setNeedMute(true);
+                                    banner.stop();
+                                    banner.isAutoLoop(false);
+                                }
+                            });
+                        }
+                    }
+                });
             } else {
                 banner.setIndicator(new ImageNumIndicator(fragment.getContext()));
                 banner.setOnBannerListener((data, position) -> {
+                    if (viewModel.bannerList.getValue() == null) return;
                     startToImageActivity(viewModel.bannerList.getValue());
                 });
             }
@@ -186,6 +211,12 @@ public class ModuleProduct {
                 for (RespCouponTag respCouponTag : it) {
                     if (respCouponTag.getCouponTagList() != null && !respCouponTag.getCouponTagList().isEmpty()) {
                         for (int i = 0; i < respCouponTag.getCouponTagList().size(); i++) {
+                            if (binding.flCouponLayout.getChildCount() > 0) {
+                                if (respCouponTag.getOptionTagList() != null && !respCouponTag.getOptionTagList().isEmpty()) {
+                                    break;
+                                }
+                            }
+                            if (binding.flCouponLayout.getChildCount() > 1) break;
                             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                             params.setFlexShrink(0);
                             boolean isCard = respCouponTag.getCouponTagList().get(i).getIsInterestCard() != null && respCouponTag.getCouponTagList().get(i).getIsInterestCard() == 1;
@@ -201,6 +232,7 @@ public class ModuleProduct {
                     }
                     if (respCouponTag.getOptionTagList() != null && !respCouponTag.getOptionTagList().isEmpty()) {
                         for (int i = 0; i < respCouponTag.getOptionTagList().size(); i++) {
+                            if (binding.flCouponLayout.getChildCount() > 1) break;
                             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(-2, -2);
                             params.setFlexShrink(0);
                             View view = fragment.getLayoutInflater().inflate(R.layout.promotions_tag_view, binding.flCouponLayout, false);
@@ -210,13 +242,7 @@ public class ModuleProduct {
                                 params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
                             }
                             view.setLayoutParams(params);
-                            if (binding.flCouponLayout.getChildCount() > 1 && i == 0) {
-                                binding.flCouponLayout.addView(view, 1);
-                            } else if (binding.flCouponLayout.getChildCount() > 3 && i == 1) {
-                                binding.flCouponLayout.addView(view, 3);
-                            } else {
-                                binding.flCouponLayout.addView(view);
-                            }
+                            binding.flCouponLayout.addView(view);
                         }
                     }
                 }
@@ -321,13 +347,7 @@ public class ModuleProduct {
     }
 
     private void startToImageActivity(ArrayList<GoodsBannerBean> list) {
-        Intent intent = new Intent(fragment.getContext(), GoodsImageActivity.class);
-        intent.putExtra("images", new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(8).collect(Collectors.toList())));
-        fragment.startActivity(intent);
-    }
-
-    public void onDestroyView() {
-        binding = null;
+        fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(8).collect(Collectors.toList()))));
     }
 
 }

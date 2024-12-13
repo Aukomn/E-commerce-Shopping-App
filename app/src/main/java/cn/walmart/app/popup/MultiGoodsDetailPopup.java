@@ -85,7 +85,7 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
         private final Context mContext;
 
         public MultiDetailAdapter(@Nullable List<WalmartCheckoutBean.MpList> data, Context context) {
-            super(R.layout.home_checkout_goods_list_item, data);
+            super(R.layout.home_checkout_goods_list_item_new, data);
             this.mContext = context;
         }
 

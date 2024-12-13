@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFFFF"
+    android:background="#FFF3F5F6"
     android:orientation="vertical">
 
     <LinearLayout
@@ -26,7 +26,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/shape_border_0787f3_co_24"
+            android:background="@drawable/shape_border_0787f3_co_24_2"
             android:gravity="center"
             android:orientation="horizontal"
             android:paddingLeft="12dp">
@@ -118,20 +118,19 @@
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="#FFFFFFFF">
 
         <com.scwang.smartrefresh.layout.SmartRefreshLayout
             android:id="@+id/ly_pull_refresh"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/color_f7f7f7"
             android:orientation="vertical"
             app:srlReboundDuration="600">
 
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/white"
                 android:orientation="vertical">
 
                 <include layout="@layout/include_list_no_data" />

@@ -1,7 +1,6 @@
 package cn.walmart.app.platform;
 
 import android.annotation.SuppressLint;
-import android.content.Intent;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.util.ArrayMap;
@@ -44,9 +43,9 @@ import cn.walmart.app.event.PushOfflineEvent;
 import cn.walmart.app.event.PushOnlineEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.UserEvent;
+import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.cart.fragment.CartFragment;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
@@ -61,7 +60,6 @@ import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.ShakeHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToMemberCodeUtil;
-import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.TabLayout;
 import cn.walmart.app.widget.tabBar.TabWalmartBean;
@@ -267,13 +265,11 @@ public class MainFragment extends BaseFragment {
             @Override
             public boolean onTabSelect(int position) {
                 if (position == TAB_INDEX_MEMBER_CODE) {
-                    if (AccountHelper.getInstance().isLogin()) {
+                    AccountHelper.getInstance().doLoginIfNeed(MainFragment.this, (currentFragment) -> {
                         startScanBuy(
                                 AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
                                 AccountHelper.getInstance().getToken());
-                    } else {
-                        startActivity(new Intent(getContext(), LoginActivity.class));
-                    }
+                    });
                     return true;
                 } else if (position == TAB_INDEX_DISCOVER) {
                     showHideFragment(mFragments.get(position));
@@ -309,7 +305,7 @@ public class MainFragment extends BaseFragment {
         if (latLng == null) {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
-        startActivity(FlutterActivity.withNewEngine()
+        startActivity(new FlutterActivity.NewEngineIntentBuilder(HyperFlutterActivity.class)
                 .initialRoute("/sgo/main?uid=" + uid + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude)
                 .dartEntrypointArgs(Collections.singletonList("main"))
                 .build(getContext()));

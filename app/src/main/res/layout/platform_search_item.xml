@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
-    android:layout_height="@dimen/dp_24"
+    android:layout_height="wrap_content"
     android:layout_margin="@dimen/dp_6"
     android:background="@drawable/shape_bg_f3f5f6_co_30_fix"
     android:divider="@drawable/shape_separator_horizontal"
@@ -23,7 +23,7 @@
         android:paddingRight="@dimen/dp_12"
         android:textColor="@color/color_5c6163"
         android:textSize="@dimen/sp_12"
-        tools:text="1" />
+        tools:text="0" />
 
     <ImageView
         android:id="@+id/iv_keyword_fold"
