@@ -63,8 +63,8 @@ public class DiyAddressTagDialog extends BaseDialog {
                             String tag = et_content.getText().toString();
                             if (!TextUtils.isEmpty(tag)) {
                                 onSuccessListener.onSuccess(tag);
-                                dismiss();
                             }
+                            dismiss();
                         }
                         break;
                 }
