@@ -9,7 +9,7 @@
     android:gravity="center_vertical"
     android:layout_marginStart="@dimen/dp_10"
     android:layout_marginEnd="@dimen/dp_10"
-    android:orientation="horizontal">
+    android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/lila1"
@@ -62,6 +62,7 @@
                     android:id="@+id/tv_coupons_face_pre"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:textStyle="bold"
                     android:text="￥"
                     android:textSize="@dimen/sp_18" />
 
@@ -69,6 +70,7 @@
                     android:id="@+id/tv_coupons_face"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:textStyle="bold"
                     android:textSize="@dimen/sp_32"
                     tools:text="3" />
 
@@ -93,7 +95,6 @@
             android:layout_height="match_parent"
             android:layout_weight="0.7"
             android:paddingStart="@dimen/dp_10"
-            android:paddingTop="@dimen/dp_10"
             android:paddingBottom="@dimen/dp_10">
 
 
@@ -103,6 +104,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginRight="@dimen/dp_12"
                 android:layout_marginBottom="@dimen/dp_1"
+                android:layout_marginTop="@dimen/dp_10"
                 android:ellipsize="end"
                 android:maxLines="2"
                 android:textColor="@color/color_111314"
@@ -195,14 +197,37 @@
                 android:layout_height="wrap_content"
                 android:button="@drawable/pay_tick_selector"
                 android:layout_marginRight="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_10"
                 android:gravity="center"
                 app:layout_constraintBottom_toTopOf="@id/lila_guize"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
+            <ImageView
+                android:id="@+id/iv_stackable_coupons"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@mipmap/stackable_coupons_icon"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:visibility="visible"/>
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_tishi"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/dp_17"
+        android:layout_marginStart="@dimen/dp_5"
+        android:layout_marginBottom="@dimen/dp_5"
+        android:textColor="@color/color_ed220b"
+        android:visibility="gone"
+        android:textSize="@dimen/sp_12"
+        tools:text="当前地区不可用"
+        tools:visibility="visible"/>
 
 </LinearLayout>

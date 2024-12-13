@@ -25,18 +25,47 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/tv_reviews_user" />
 
-    <TextView
-        android:id="@+id/tv_reviews_good"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_middle_layout"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:drawablePadding="4dp"
-        android:text="赞了该商品"
-        android:textColor="#FFB025"
-        android:textSize="12sp"
-        app:drawableStartCompat="@drawable/ic_goods_reviews_good"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_reviews_user" />
+        app:layout_constraintTop_toBottomOf="@id/tv_reviews_user">
+
+        <TextView
+            android:id="@+id/tv_reviews_good"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawablePadding="4dp"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/view_review_line"
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:background="#E3E5E6"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/tv_reviews_buy"
+            app:layout_constraintStart_toEndOf="@id/tv_reviews_good"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_reviews_buy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:textColor="#888E91"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tv_reviews_good"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_goneMarginStart="0dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <TextView
         android:id="@+id/tv_reviews_body"
@@ -46,7 +75,7 @@
         android:textColor="#323638"
         android:textSize="13sp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_reviews_good" />
+        app:layout_constraintTop_toBottomOf="@id/cl_middle_layout" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler"

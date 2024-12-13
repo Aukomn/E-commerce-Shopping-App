@@ -6,7 +6,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="8dp"
-    android:layout_marginTop="@dimen/dp_8"
     android:background="#ffffff"
 
     android:orientation="vertical"
@@ -30,16 +29,18 @@
                 android:layout_height="wrap_content"
 
                 android:layout_marginTop="@dimen/dp_6"
-                android:visibility="visible">
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/tv_manjian"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
                     android:layout_marginLeft="8dp"
+                    android:layout_marginRight="4dp"
+                    android:layout_marginTop="@dimen/dp_2"
+                    android:layout_alignTop="@id/go_coudan"
                     android:background="@drawable/shape_3dp_manjian"
-                    android:gravity="center"
+                    android:gravity="bottom"
                     android:paddingHorizontal="@dimen/dp_4"
                     android:text="满减"
                     android:textColor="#FFED220B"
@@ -49,11 +50,13 @@
                     android:id="@+id/tips"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_alignTop="@id/go_coudan"
                     android:layout_centerVertical="true"
-                    android:layout_marginLeft="6dp"
-                    android:layout_toRightOf="@+id/tv_manjian"
-                    android:gravity="center"
-                    android:text="每满2件减10元"
+                    android:layout_marginRight="@dimen/dp_4"
+                    android:layout_toLeftOf="@id/go_coudan"
+                    android:layout_toRightOf="@id/tv_manjian"
+                    android:gravity="center|left"
+                    android:text=""
                     android:textColor="@color/main_tv_color"
                     android:textSize="13sp" />
 
@@ -61,8 +64,9 @@
                     android:id="@+id/go_coudan"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+
                     android:layout_alignParentRight="true"
-                    android:layout_centerVertical="true"
                     android:layout_marginRight="@dimen/dp_8"
                     android:drawableRight="@mipmap/person_info_arrow"
                     android:text="去凑单" />
@@ -74,6 +78,30 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
+                <ImageView
+                    android:id="@+id/cuxiao_line_up"
+                    android:layout_width="1dp"
+                    android:layout_height="wrap_content"
+                    android:layout_alignLeft="@id/cb_item_choice"
+                    android:layout_alignBottom="@id/cb_item_choice"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginBottom="@dimen/dp_17"
+                    android:background="@color/color_eeeeee"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/cuxiao_line_down"
+                    android:layout_width="1dp"
+                    android:layout_height="wrap_content"
+                    android:layout_alignLeft="@id/cb_item_choice"
+                    android:layout_alignTop="@id/cb_item_choice"
+                    android:layout_alignBottom="@id/pri_lin"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="@dimen/dp_17"
+                    android:background="@color/color_eeeeee"
+                    android:minHeight="@dimen/dp_50"
+                    android:visibility="gone" />
 
                 <CheckBox
                     android:id="@+id/cb_item_choice"
@@ -83,7 +111,7 @@
                     android:layout_marginLeft="8dp"
                     android:layout_marginTop="@dimen/dp_36"
                     android:layout_marginRight="@dimen/dp_4"
-                    android:button="@drawable/tick_selector" />
+                    android:button="@drawable/tick_selector_cart" />
 
                 <com.makeramen.roundedimageview.RoundedImageView
                     android:id="@+id/goods_img"
@@ -122,7 +150,7 @@
                     android:drawableRight="@mipmap/down_arrow"
                     android:drawablePadding="3dp"
                     android:paddingHorizontal="@dimen/dp_4"
-                    android:text="换为半日达"
+                    android:text="换为准时达"
                     android:textColor="@color/main_tv_color"
                     android:textSize="10sp" />
 
@@ -132,12 +160,12 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/change_trans"
                     android:layout_marginLeft="@dimen/dp_8"
+                    android:layout_marginTop="@dimen/dp_7"
+                    android:layout_marginBottom="2dp"
                     android:layout_toRightOf="@+id/goods_img"
                     android:background="@drawable/bg_afb4b6_0_5"
                     android:lines="1"
-                    android:layout_marginTop="@dimen/dp_7"
                     android:paddingLeft="2dp"
-                    android:layout_marginBottom="2dp"
                     android:paddingRight="2dp"
                     android:textColor="#ff888e91"
                     android:textSize="11sp"
@@ -154,37 +182,67 @@
                     android:visibility="visible">
 
                     <TextView
+                        android:id="@+id/tv_one_price"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/max_price"
+                        android:layout_marginRight="4dp"
+                        android:layout_toRightOf="@+id/goods_img"
+                        android:background="@drawable/shape_new_people_price"
+                        android:gravity="bottom"
+                        android:paddingLeft="@dimen/dp_1"
+                        android:paddingRight="@dimen/dp_1"
+                        android:text=""
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="¥"
-                        android:textStyle="bold"  android:textColor="#000000"
-                        android:textSize="12sp" />
+                        android:textColor="#000000"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/price1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="@dimen/dp_3"
-android:textStyle="bold"
                         android:text="223"
                         android:textColor="#000000"
-                        android:textSize="18sp" />
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_price_reduction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/pri_lin1"
+                    android:layout_marginLeft="@dimen/dp_8"
+                    android:layout_toRightOf="@+id/goods_img"
+                    android:textColor="#ffed220b"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
 
                 <LinearLayout
                     android:id="@+id/pri_lin"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/pri_lin1"
-
+                    android:layout_below="@+id/tv_price_reduction"
                     android:layout_marginLeft="@dimen/dp_8"
-                    android:layout_toRightOf="@+id/goods_img">
+                    android:layout_toRightOf="@+id/goods_img"
+                    android:visibility="gone">
 
                     <TextView
                         android:id="@+id/price_tip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginLeft="4dp"
                         android:text="预估到手价¥"
+
                         android:textColor="#FFED220B"
                         android:textSize="12sp" />
 
@@ -195,6 +253,7 @@ android:textStyle="bold"
                         android:layout_height="wrap_content"
                         android:textColor="#FFED220B"
                         android:textSize="16sp" />
+
                 </LinearLayout>
 
                 <TextView
@@ -229,8 +288,8 @@ android:textStyle="bold"
                     app:contentTextSize="@dimen/sp_12"
                     app:contentWidth="@dimen/dp_36"
                     app:editable="false"
-                    app:leftResources="@mipmap/ic_cart_subtract_gray_cart"
-                    app:rightResources="@mipmap/ic_cart_add_red_cart" />
+                    app:leftResources="@mipmap/ic_cart_subtract_black"
+                    app:rightResources="@mipmap/ic_cart_add_black" />
             </RelativeLayout>
         </LinearLayout>
 

@@ -1,9 +1,14 @@
 package cn.walmart.app.messagecenter.fragment;
 
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
+
 import org.greenrobot.eventbus.EventBus;
 
 import cn.walmart.app.R;
+import cn.walmart.app.coupon.fragment.MyCouponFragment;
 import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.messagecenter.adapter.AccountMsgAdapter;
 import cn.walmart.app.messagecenter.adapter.PrivateMsgType;
 import cn.walmart.app.messagecenter.model.entity.OrderSectionEntity;
 import cn.walmart.app.platform.MainFragment;
@@ -26,6 +31,11 @@ public class AccountMsgFragment extends BaseMsgFragment {
     @Override
     protected String getTip() {
         return getString(R.string.no_discount);
+    }
+
+    @Override
+    protected BaseQuickAdapter<OrderSectionEntity, BaseViewHolder> createAdapter() {
+        return new AccountMsgAdapter();
     }
 
     @Override
@@ -53,6 +63,10 @@ public class AccountMsgFragment extends BaseMsgFragment {
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                         .setIndex(MainFragment.TAB_INDEX_MINE));
+                break;
+
+            case 20:
+                start(new MyCouponFragment());
                 break;
         }
     }

@@ -49,7 +49,7 @@ import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.o2ohome.shopdetails.bean.PromotionIcon;
@@ -309,12 +309,12 @@ public class SeckillFragment extends BaseFragment implements OnRefreshListener, 
 
     /**
      * 获取头部秒杀时间的时间列表
-     * nocache:"1624967002872", promotionId:"3", type:"2100001"
+     * nocache:"1624967002872", promotionId:"3", type:"3000"
      */
     private void getHeaderTimeList() {
         showLoading();
         RetrofitClient.getInstance().getNewApiService()
-                .getSecondKillTimeList(nocache, platformId, "2100001")
+                .getSecondKillTimeList(nocache, platformId, "3000")
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())

@@ -5,28 +5,24 @@
     android:background="@color/color_F3F5F6"
     android:gravity="center"
     android:orientation="horizontal"
-    android:paddingTop="10dp">
+    android:paddingTop="12dp">
 
     <ImageView
-        android:layout_width="16dp"
-        android:layout_height="16dp"
-        android:src="@drawable/ic_walmart_logo_small" />
+        android:layout_width="100dp"
+        android:layout_height="20dp"
+        android:src="@drawable/search_guess_like" />
 
     <TextView
         android:id="@+id/tv_title"
         android:layout_width="wrap_content"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:layout_marginLeft="8dp"
         android:layout_marginRight="8dp"
         android:gravity="center"
-        android:text="猜你喜欢"
+        android:text=""
         android:textColor="@color/color_111314"
         android:textSize="@dimen/sp_14"
-        android:visibility="visible" />
+        android:visibility="gone" />
 
-    <ImageView
-        android:layout_width="16dp"
-        android:layout_height="16dp"
-        android:src="@drawable/ic_walmart_logo_small" />
 
 </LinearLayout>

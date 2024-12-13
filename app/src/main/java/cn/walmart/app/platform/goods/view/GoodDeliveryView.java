@@ -62,7 +62,7 @@ public class GoodDeliveryView extends IGoodItemView {
     }
 
     private void setDeliveryLabel(String deliveryType) {
-        //1:极速达 2:半日达 3:次日达 4:全球购  (用英文逗号隔开)
+        //1:极速达 2:准时达 3:次日达 4:全球购  (用英文逗号隔开)
         if (TextUtils.isEmpty(deliveryType)) {
             binding.ivDeliveryLabel.setVisibility(View.GONE);
             return;

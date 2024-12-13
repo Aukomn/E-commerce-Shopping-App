@@ -67,7 +67,7 @@ public class MyorderdetailOrderBean {
 
         private String goodReceiverName;
 
-        private Object pickupAddressName;
+        private String pickupAddressName;
 
         private String goodReceiverMobile;
 
@@ -241,11 +241,11 @@ public class MyorderdetailOrderBean {
             this.goodReceiverName = goodReceiverName;
         }
 
-        public Object getPickupAddressName() {
+        public String getPickupAddressName() {
             return pickupAddressName;
         }
 
-        public void setPickupAddressName(Object pickupAddressName) {
+        public void setPickupAddressName(String pickupAddressName) {
             this.pickupAddressName = pickupAddressName;
         }
 
@@ -1648,6 +1648,16 @@ public class MyorderdetailOrderBean {
 
             private List<ItemsDTO> items;
 
+            private String returnFlag;
+
+            public String getReturnFlag() {
+                return returnFlag;
+            }
+
+            public void setReturnFlag(String returnFlag) {
+                this.returnFlag = returnFlag;
+            }
+
             public String getOrderCode() {
                 return orderCode;
             }
@@ -2190,13 +2200,23 @@ public class MyorderdetailOrderBean {
 
                     private String returnedGiftCard;
 
-                    private Double onePrice;
+                    private String onePrice;
 
                     private String orderCode;
 
                     private Object itemReason;
 
                     private String proportionMap;
+
+                    private  String returnSuccessItemNum;
+
+                    public String getReturnSuccessItemNum() {
+                        return returnSuccessItemNum;
+                    }
+
+                    public void setReturnSuccessItemNum(String returnSuccessItemNum) {
+                        this.returnSuccessItemNum = returnSuccessItemNum;
+                    }
 
                     public String getProportionMap() {
                         return proportionMap;
@@ -2366,11 +2386,11 @@ public class MyorderdetailOrderBean {
                         this.returnedGiftCard = returnedGiftCard;
                     }
 
-                    public Double getOnePrice() {
+                    public String getOnePrice() {
                         return onePrice;
                     }
 
-                    public void setOnePrice(Double onePrice) {
+                    public void setOnePrice(String onePrice) {
                         this.onePrice = onePrice;
                     }
 

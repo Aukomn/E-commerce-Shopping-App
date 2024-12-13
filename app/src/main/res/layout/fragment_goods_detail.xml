@@ -89,10 +89,12 @@
     </androidx.core.widget.NestedScrollView>
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_bottom_layout"
         android:layout_width="match_parent"
         android:layout_height="72dp"
         android:layout_gravity="bottom"
-        android:background="@color/white">
+        android:background="@color/white"
+        android:visibility="gone">
 
         <cn.walmart.app.detail.widget.CartIconView
             android:id="@+id/view_cart_icon"
@@ -120,7 +122,7 @@
             app:pressedBackgroundColor="#055598"
             app:pressedTextColor="@color/color_white"
             app:radius="@dimen/dp_28"
-            app:unableBackgroundColor="#B5DBFB"
+            app:unableBackgroundColor="#C9CDCF"
             app:unableTextColor="@color/color_white" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -135,6 +137,13 @@
         android:backgroundTint="@color/white"
         android:contentDescription="@string/app_name"
         android:src="@drawable/ic_goods_detail_arrow_upward_24"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/layout_network_error"
+        layout="@layout/layout_goods_detail_network_error"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:visibility="gone" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -4,63 +4,93 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_F3F5F6"
+    android:background="#FFF3F5F6"
     android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/ll_query"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/dp_12"
-        android:layout_marginTop="@dimen/dp_48"
-        android:layout_marginBottom="@dimen/dp_8"
+        android:layout_height="44dp"
         android:gravity="center"
         android:orientation="horizontal">
 
         <ImageView
             android:id="@+id/btn_back"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginRight="@dimen/dp_6"
+            android:layout_width="44dp"
+            android:layout_height="match_parent"
+            android:padding="10dp"
             android:src="@mipmap/ic_back_blank" />
 
-        <TextView
-            android:id="@+id/et_key"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:id="@+id/ll_key"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/shape_border_0787f3_co_24"
-            android:drawableLeft="@mipmap/ic_search"
-            android:drawablePadding="@dimen/dp_8"
-            android:gravity="center_vertical"
-            android:hint="@string/category_search_hint"
-            android:paddingStart="@dimen/dp_14"
-            android:paddingEnd="@dimen/dp_14"
-            android:textColor="@color/color_888E91"
-            android:textSize="13sp"
-            tools:text="" />
+            android:background="@drawable/shape_border_0787f3_co_24_2"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingLeft="12dp">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@mipmap/ic_search" />
+
+            <LinearLayout
+                android:id="@+id/ll_clear"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:layout_marginLeft="8dp"
+                android:background="@drawable/shape_bg_f3f5f6_c99"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp">
+
+                <TextView
+                    android:id="@+id/et_key"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text=""
+                    android:textColor="#FF000000"
+                    android:textSize="14sp"
+                    tools:text="螃蟹" />
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginTop="0.5dp"
+                    android:src="@drawable/icon_search_clear" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="wrap_content"
+                android:layout_height="10dp"
+                android:layout_weight="1" />
+        </LinearLayout>
 
         <RelativeLayout
             android:id="@+id/goto_cart_layout"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/dp_4"
-            android:paddingLeft="@dimen/dp_12"
-            android:paddingTop="@dimen/dp_6"
-            android:paddingRight="@dimen/dp_12"
-            android:paddingBottom="@dimen/dp_6">
+            android:layout_width="56dp"
+            android:layout_height="44dp">
 
             <ImageView
                 android:id="@+id/btn_cart"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_centerInParent="true"
                 android:src="@mipmap/ic_cart_blank" />
 
             <cn.walmart.app.widget.BadgeValueTextView
                 android:id="@+id/tv_cart_badge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="@dimen/dp_18"
+                android:layout_alignParentRight="true"
+                android:layout_marginTop="10dp"
+                android:layout_marginRight="11dp"
                 android:textColor="@color/color_white"
                 android:textSize="10sp"
                 android:visibility="gone"
@@ -73,42 +103,57 @@
     </LinearLayout>
 
     <include
-        android:id="@+id/overall_choice_screen"
-        layout="@layout/choice_screen" />
+        android:id="@+id/overall_choice_title_search"
+        layout="@layout/include_filter_layout" />
 
-    <com.scwang.smartrefresh.layout.SmartRefreshLayout
-        android:id="@+id/ly_pull_refresh"
+    <include
+        android:id="@+id/overall_choice_title_guess_like"
+        layout="@layout/search_item_guess_like"
+        android:visibility="gone" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.8dp"
+        android:background="@color/color_e3e5e6" />
+
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/color_f7f7f7"
-        android:orientation="vertical"
-        app:srlReboundDuration="600">
+        android:background="#FFFFFFFF">
 
-        <RelativeLayout
+        <com.scwang.smartrefresh.layout.SmartRefreshLayout
+            android:id="@+id/ly_pull_refresh"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/white"
-            android:orientation="vertical">
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            app:srlReboundDuration="600">
 
-            <include layout="@layout/include_list_no_data" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerView"
+            <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:overScrollMode="never"
-                android:scrollbars="none"
-                tools:itemCount="1"
-                tools:listitem="@layout/item_category_product" />
+                android:orientation="vertical">
 
+                <include layout="@layout/include_list_no_data" />
 
-            <cn.walmart.app.platform.search.widget.FilterView
-                android:id="@+id/filterView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                <include layout="@layout/include_list_network_error" />
 
-        </RelativeLayout>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:overScrollMode="never"
+                    android:scrollbars="none"
+                    tools:itemCount="1"
+                    tools:listitem="@layout/item_category_product" />
 
-    </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+            </RelativeLayout>
+
+        </com.scwang.smartrefresh.layout.SmartRefreshLayout>
+
+        <cn.walmart.app.platform.search.widget.FilterView
+            android:id="@+id/filterView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </FrameLayout>
 
 </LinearLayout>

@@ -16,6 +16,11 @@ public class TemplateVariableBean {
     private BtnShowBean btnShow;
     private String searchIcon;
     private String searchTxt;
+    private int textStyle;
+    private int goodsBorderRadius;
+    private int imgBorderRadius;
+    private int textSize;
+    private String buyButtonColor;
     private List<String> use;
     private List<PictureListBean> pictureList;
     private List<NavigationBean> navigation;
@@ -30,6 +35,8 @@ public class TemplateVariableBean {
     private GrouponSelfPickLabelBgColor grouponSelfPickLabelBgColor;
     private GrouponServiceLabelBgColor grouponServiceLabelBgColor;
     private int style;
+    private int radiusStyle;
+    private float radius;
     private String customName;
     private int manner;
     private String positionIcon;
@@ -62,7 +69,7 @@ public class TemplateVariableBean {
     //private CouponColorBean couponColor;
     private String couponColor;
     private String linkTitle;
-    private Link link;
+    private LinkBean link;
     private String icon;
     private int displayType;
     private String grouponFoolIconUrl;
@@ -113,6 +120,8 @@ public class TemplateVariableBean {
     private List<LeftIcon> leftIcon;
     private String backgroundColor;
     private int row;
+    private int rowNum;
+    private int rowDisplayNum;
     private int column;
     private boolean showAtom;
     private boolean showPageHeader;
@@ -121,6 +130,107 @@ public class TemplateVariableBean {
     private String marginBottom;
     private String marginTop;
     private int bgStyle;// 背景样式 1是背景色 2是背景图
+
+    private int rowCouponNum;  // 每行券个数
+
+    public String getBuyButtonColor() {
+        return buyButtonColor;
+    }
+
+    public void setBuyButtonColor(String buyButtonColor) {
+        this.buyButtonColor = buyButtonColor;
+    }
+
+    public int getTextStyle() {
+        return textStyle;
+    }
+
+    public void setTextStyle(int textStyle) {
+        this.textStyle = textStyle;
+    }
+
+    public int getGoodsBorderRadius() {
+        return goodsBorderRadius;
+    }
+
+    public void setGoodsBorderRadius(int goodsBorderRadius) {
+        this.goodsBorderRadius = goodsBorderRadius;
+    }
+
+    public int getImgBorderRadius() {
+        return imgBorderRadius;
+    }
+
+    public void setImgBorderRadius(int imgBorderRadius) {
+        this.imgBorderRadius = imgBorderRadius;
+    }
+
+    public int getTextSize() {
+        return textSize;
+    }
+
+    public void setTextSize(int textSize) {
+        this.textSize = textSize;
+    }
+
+    public int getRowNum() {
+        return rowNum;
+    }
+
+    public void setRowNum(int rowNum) {
+        this.rowNum = rowNum;
+    }
+
+    public int getRowDisplayNum() {
+        return rowDisplayNum;
+    }
+
+    public void setRowDisplayNum(int rowDisplayNum) {
+        this.rowDisplayNum = rowDisplayNum;
+    }
+
+    /**
+     * 展示/隐藏商品角标;
+     * (仅控制: 右上角、左上角
+     * 位置标签)
+     * 商品角标
+     * 否
+     * 开关
+     * #默认隐藏
+     * #后台演示页面显示固定参考效果，前台根据已添
+     * 加商品的商品角标展示准确数值
+     */
+    private boolean showCorner;
+    /**
+     * 展示/隐藏营销标签(控制:满促、优惠券标签)
+     * 新人价标签当用户是新人时默认展示，不通过本选
+     * 项控制;
+     * 营销标签
+     * 否
+     * 开关
+     * #默认隐藏
+     * #后台演示页面显示固定参考效果，前台根据已添
+     * 加商品的商品标签展示准确数值
+     */
+    private boolean showHermesLabel;
+    private boolean showLink;//是否显示跳转链接
+    private String linkColor;//链接颜色
+
+    public String getLinkColor() {
+        return linkColor;
+    }
+
+    public void setLinkColor(String linkColor) {
+        this.linkColor = linkColor;
+    }
+
+    public boolean isShowLink() {
+        return showLink;
+    }
+
+    public void setShowLink(boolean showLink) {
+        this.showLink = showLink;
+    }
 
     private List<MagicCubesBean> magicCubes;
 
@@ -133,6 +243,35 @@ public class TemplateVariableBean {
     }
 
     private String titleText;
+    private String titleColor;
+
+    public String getTitleColor() {
+        return titleColor;
+    }
+
+    public void setTitleColor(String titleColor) {
+        this.titleColor = titleColor;
+    }
+
+    private String titleImg;
+
+    public String getTitleImg() {
+        return titleImg;
+    }
+
+    public void setTitleImg(String titleImg) {
+        this.titleImg = titleImg;
+    }
+
+    private int titleStyle;
+
+    public int getTitleStyle() {
+        return titleStyle;
+    }
+
+    public void setTitleStyle(int titleStyle) {
+        this.titleStyle = titleStyle;
+    }
 
     public List<MagicCubesBean> getMagicCubes() {
         return magicCubes;
@@ -593,10 +732,10 @@ public class TemplateVariableBean {
         return linkTitle;
     }
 
-    public void setLink(Link link) {
+    public void setLink(LinkBean link) {
         this.link = link;
     }
-    public Link getLink() {
+    public LinkBean getLink() {
         return link;
     }
 
@@ -916,6 +1055,22 @@ public class TemplateVariableBean {
         return style;
     }
 
+    public int getRadiusStyle() {
+        return radiusStyle;
+    }
+
+    public void setRadiusStyle(int radiusStyle) {
+        this.radiusStyle = radiusStyle;
+    }
+
+    public float getRadius() {
+        return radius;
+    }
+
+    public void setRadius(float radius) {
+        this.radius = radius;
+    }
+
     public void setCustomName(String customName) {
         this.customName = customName;
     }
@@ -937,4 +1092,27 @@ public class TemplateVariableBean {
         return positionIcon;
     }
 
+    public int getRowCouponNum() {
+        return rowCouponNum;
+    }
+
+    public void setRowCouponNum(int rowCouponNum) {
+        this.rowCouponNum = rowCouponNum;
+    }
+
+    public boolean isShowCorner() {
+        return showCorner;
+    }
+
+    public void setShowCorner(boolean showCorner) {
+        this.showCorner = showCorner;
+    }
+
+    public boolean isShowHermesLabel() {
+        return showHermesLabel;
+    }
+
+    public void setShowHermesLabel(boolean showHermesLabel) {
+        this.showHermesLabel = showHermesLabel;
+    }
 }

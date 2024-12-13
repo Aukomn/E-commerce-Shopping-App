@@ -2,6 +2,7 @@ package cn.walmart.app.base;
 
 ///常量
 public interface Constant {
+    public final static int CHOOSE_REQUEST = 1888;//图片回调
 
     static String getHost2() {
         return environment.online.ODY;    // 正式环境地址
@@ -211,7 +212,11 @@ public interface Constant {
         String PAY_ORDER_TYPE = "4";
         String PLATFORM_ID = "0";
         String NEED_ORDER = "0";
-        String COMPANY_ID = "2100001";
+        String COMPANY_ID = "3000";
     }
+  String POSITION="POSITION";
+    int POSTDELAYED=1500;
+
+    String CURRENTADDRESSINFO="CurrentAddressInfo";
 
 }

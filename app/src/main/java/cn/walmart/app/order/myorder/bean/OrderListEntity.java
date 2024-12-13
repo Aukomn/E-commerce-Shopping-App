@@ -10,11 +10,14 @@ public class OrderListEntity implements Serializable {
     public Integer orderType;
     public String orderSourceCode;
     public String expectArrivalEndTime;
+    public String expectArrivalTimeStr;
 
     public Integer orderStatus;
     public String orderStatusStr;
     public String orderCreateTimeStr;
     public String extField1;
+    public String extField2;
+
     public Double itemsTotalCount;
     public List<OrdersDTO> orders;
     public String storeName;

@@ -74,10 +74,10 @@ public class MyCouponItemBean {
         private int useLimit;
         private int subType;
         private int type;
-        private int faceValue;
+        private String faceValue;
         private String startTime;
         private String endTime;
-        private String unusableReasons;
+        private List<String> unusableReasons;
         private String bindTime;
         private int couponUsageStatus;
         private List<Integer> batchReceiveMethodList;
@@ -177,11 +177,11 @@ public class MyCouponItemBean {
             this.type = type;
         }
 
-        public int getFaceValue() {
+        public String getFaceValue() {
             return faceValue;
         }
 
-        public void setFaceValue(int faceValue) {
+        public void setFaceValue(String faceValue) {
             this.faceValue = faceValue;
         }
 
@@ -201,11 +201,11 @@ public class MyCouponItemBean {
             this.endTime = endTime;
         }
 
-        public String getUnusableReasons() {
+        public List<String> getUnusableReasons() {
             return unusableReasons;
         }
 
-        public void setUnusableReasons(String unusableReasons) {
+        public void setUnusableReasons(List<String> unusableReasons) {
             this.unusableReasons = unusableReasons;
         }
 

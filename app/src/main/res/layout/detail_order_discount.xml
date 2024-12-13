@@ -42,7 +42,7 @@
                 android:gravity="right"
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_15"
-                tools:text="-￥20.50" />
+                tools:text="" />
 
         </LinearLayout>
 
@@ -71,7 +71,36 @@
                 android:gravity="right"
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_15"
-                tools:text="-￥20.50" />
+                tools:text="" />
+
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/ll_gouwukaView"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_36"
+            android:visibility="gone"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8.5dp"
+                android:gravity="center_vertical"
+                android:text="沃尔玛购物卡"
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_14" />
+
+            <TextView
+                android:id="@+id/tv_gouwuka"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="@dimen/dp_6"
+                android:layout_weight="1"
+                android:gravity="right"
+                android:textColor="@color/color_111314"
+                android:textSize="@dimen/sp_15"
+                tools:text="" />
 
         </LinearLayout>
 
@@ -100,7 +129,7 @@
                 android:gravity="right"
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_15"
-                tools:text="-￥20.50" />
+                tools:text="0.0" />
 
         </LinearLayout>
 
@@ -117,7 +146,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="8.5dp"
                 android:gravity="center_vertical"
-                android:text="优惠券"
+                android:text="优惠券优惠"
                 android:textColor="@color/color_5c6163"
                 android:textSize="@dimen/sp_14" />
 
@@ -130,7 +159,7 @@
                 android:gravity="right"
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_15"
-                tools:text="-￥20.00" />
+                tools:text="" />
 
         </LinearLayout>
 
@@ -159,7 +188,7 @@
                 android:gravity="right"
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_15"
-                tools:text="-￥20.50" />
+                tools:text="" />
 
 
         </LinearLayout>
@@ -218,7 +247,7 @@
                 android:gravity="right"
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_15"
-                tools:text="-￥22.50" />
+                tools:text="-" />
 
         </LinearLayout>
 
@@ -226,6 +255,7 @@
             android:id="@+id/ly_promotion1"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
+            android:visibility="gone"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -246,7 +276,7 @@
                 android:layout_marginRight="@dimen/dp_6"
                 android:layout_weight="1"
                 android:gravity="right"
-                android:text="-￥19.50"
+                android:text=""
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_15" />
 
@@ -307,7 +337,7 @@
                 android:textColor="@color/color_ed220b"
                 android:textSize="16dp"
                 android:textStyle="bold"
-                tools:text="￥48.80"
+                tools:text="￥0.0"
                 tools:visibility="visible" />
 
         </LinearLayout>

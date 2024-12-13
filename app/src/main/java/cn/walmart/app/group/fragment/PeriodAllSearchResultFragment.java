@@ -42,7 +42,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.group.adapter.GoodSearchNewAdapter;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceNewBean;
@@ -429,7 +429,7 @@ public class PeriodAllSearchResultFragment extends BaseFragment implements OnRef
         options.put("areaCode", "130302");
         options.put("v", "1.2");
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("receiverId", "");
         String sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
         if (!TextUtils.isEmpty(sessionId)) {
@@ -559,7 +559,7 @@ public class PeriodAllSearchResultFragment extends BaseFragment implements OnRef
     /**
      * 分享赚钱
      * <p>
-     * {"hermesId":"2106300000008821","codes":["2106170000029296","2106170000029271"],"companyId":2100001}
+     * {"hermesId":"2106300000008821","codes":["2106170000029296","2106170000029271"],"companyId":3000}
      */
     @SuppressLint("CheckResult")
     private void getShareMoney(List<GoodsSearchBean.ProductList> itemList) {
@@ -710,7 +710,7 @@ public class PeriodAllSearchResultFragment extends BaseFragment implements OnRef
         Map<String, Object> options = new HashMap<>();
         options.put("areaCode", ShareInfo.getInstance().getAreaCode());
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         String sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
         options.put("sessionId", sessionId);
         RetrofitClient.getInstance().getNewApiService()

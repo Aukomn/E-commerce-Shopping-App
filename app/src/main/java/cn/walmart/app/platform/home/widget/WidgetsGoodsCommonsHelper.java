@@ -19,7 +19,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.login.AccountHelper;
@@ -33,10 +33,12 @@ import cn.walmart.app.platform.goods.event.RefreshCartInfo;
 import cn.walmart.app.platform.home.bean.MinPurchaseQtyBean;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
 import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
+import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 //商品挂件公共方法
@@ -78,7 +80,8 @@ public class WidgetsGoodsCommonsHelper {
                 if(item.getAddCartFlag() == 0){//不可加购
                     // 进入商品详情页
 //                    mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
-                    GoodsDetailFragment.startFragment(mFragment, String.valueOf(item.getMpId()));
+                   ((SupportFragment)mFragment.getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+//                    GoodsDetailFragment.startFragment(mFragment, String.valueOf(item.getMpId()));
                 } else {
                     // 单规格商品直接加入购物车
                     addCart(String.valueOf(item.getMpId()), minPurchaseQtyBean);
@@ -463,7 +466,7 @@ public class WidgetsGoodsCommonsHelper {
         options.put("areaCode", "130302");
         options.put("v", "1.2");
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("receiverId", "");
         LatLng latLng = ShareInfo.getInstance().getLatLng();// 当前位置
         if (latLng != null) {
@@ -505,10 +508,12 @@ public class WidgetsGoodsCommonsHelper {
     //点击商品图片
     public void clickItem(GoodModuleDataBean.ListObj item) {
         // 类型 0到家商家 1实物类商家 2跨境购商家 3服务类商家
-//        mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
-        GoodsDetailFragment.startFragment(mFragment,String.valueOf(item.getMpId()));
+        mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
     }
-
+    public void clickItemAction(GoodModuleDataBean.ListObj item) {
+        // 类型 0到家商家 1实物类商家 2跨境购商家 3服务类商家
+        ((SupportFragment)mFragment.getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+    }
     public void addCartNew(GoodModuleDataBean.ListObj item) {
         AddCartReq params = AddCartReq.getParams();
         AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(
@@ -529,7 +534,43 @@ public class WidgetsGoodsCommonsHelper {
                         mFragment.showToast("加入购物车成功");
                         EventBus.getDefault().post(new CartNumberEvent());
                     } else {
-                        mFragment.showToast("加入购物车失败");
+                        mFragment.showToast(result.getMessage());
+                    }
+                }, throwable -> {
+                    mFragment.showToast("加入购物车失败");
+                    ToastUtil.alertCenter(mFragment.getContext(), throwable.getMessage());
+                });
+    }
+
+    /**
+     * 首页商品分栏加车
+     * @param item
+     */
+    public void addCartInHomeTabs(GoodModuleDataBean.ListObj item) {
+        AddCartReq params = AddCartReq.getParams();
+        int itemType = 0;
+        //  hermesType=1400,加车时itemType=8
+        if(item != null && item.getPricedData() != null && !StringUtil.isEmpty(item.getPricedData().getHermesType())
+        && TextUtils.equals(item.getPricedData().getHermesType(),"1400")){
+            itemType = 8;
+        }
+        AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(itemType, 1, item.getMpId());
+        params.detail = req;
+        params.positioner = ShareInfo.getInstance().getPositioner();
+        mFragment.showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .addCart2(params)
+                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    mFragment.hideLoading();
+                    if(result.isSuccess()){
+                        mFragment.showToast("加入购物车成功");
+                        EventBus.getDefault().post(new CartNumberEvent());
+                    } else {
+                        mFragment.showToast(result.getMessage());
                     }
                 }, throwable -> {
                     mFragment.showToast("加入购物车失败");

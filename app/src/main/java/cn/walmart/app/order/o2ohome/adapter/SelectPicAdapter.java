@@ -25,8 +25,8 @@ import cn.walmart.app.R;
 import cn.walmart.app.utils.GlideUtils;
 
 public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.SelectPicHolder> {
-    ArrayList<LocalMedia> localMedialist =new ArrayList<LocalMedia>();
-    public void setList(ArrayList<LocalMedia> localMedialist){
+    ArrayList<String> localMedialist =new ArrayList<String>();
+    public void setList(ArrayList<String> localMedialist){
         this.localMedialist=localMedialist;
         notifyDataSetChanged();
     }
@@ -42,15 +42,15 @@ public class SelectPicAdapter extends RecyclerView.Adapter<SelectPicAdapter.Sele
     @Override
     public void onBindViewHolder(@NonNull SelectPicHolder holder, @SuppressLint("RecyclerView") int position) {
           try {
-              LocalMedia localMedia = localMedialist.get(position);
+              String localMedia = localMedialist.get(position);
 
-              if(TextUtils.isEmpty(localMedia.getPath())){
+              if(TextUtils.isEmpty(localMedia)){
                  holder.ctl_iv.setVisibility(View.GONE);
                  holder.ly_def.setVisibility(View.VISIBLE);
               }else {
                   holder.ctl_iv.setVisibility(View.VISIBLE);
                   holder.ly_def.setVisibility(View.GONE);
-                  Glide.with(holder.itemView.getContext()).load(localMedia.getPath()).apply(GlideUtils.circleCrop(8)).into(holder.iv);
+                  Glide.with(holder.itemView.getContext()).load(localMedia).apply(GlideUtils.circleCrop(8)).into(holder.iv);
               }
 
               holder.itemView.setOnClickListener(new View.OnClickListener() {

@@ -1,24 +1,27 @@
 package cn.walmart.app.utils;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.net.Uri;
+import android.net.http.SslError;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.telephony.TelephonyManager;
-import android.util.Base64;
 import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.JavascriptInterface;
+import android.webkit.SslErrorHandler;
 import android.webkit.WebBackForwardList;
 import android.webkit.WebChromeClient;
 import android.webkit.WebHistoryItem;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.RelativeLayout;
@@ -28,10 +31,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.amap.api.maps2d.model.LatLng;
+import com.azhon.appupdate.utils.LogUtil;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.gyf.immersionbar.ImmersionBar;
+import com.karumi.dexter.Dexter;
+import com.karumi.dexter.MultiplePermissionsReport;
+import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 
 import org.greenrobot.eventbus.EventBus;
@@ -44,30 +51,48 @@ import java.net.URISyntaxException;
 import java.text.DecimalFormat;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
+import androidx.fragment.app.Fragment;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.JsRO;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.category.CategoryFragment;
 import cn.walmart.app.coupon.fragment.MyCouponFragment;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.o2ohome.fragment.UserAgreementInfoFragment;
 import cn.walmart.app.pay.PaymentHelper;
+import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
+import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.popup.OpenVipPaymentPopup;
+import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.widget.MyWebView;
 import me.yokeyword.fragmentation.SupportFragment;
+import pub.devrel.easypermissions.EasyPermissions;
 import timber.log.Timber;
 
 /**
  * 创建时间：2021/9/22
  * 作者：李超
  */
-public class H5WebFragment extends BaseFragment  {
+public class H5WebFragment extends BaseFragment {
     private String url;
     private String mPayCallback;
+
+    private LocationManager.LocationHandler mLocationHandler;
+    private static final int REQUEST_CODE_OPEN_GPS = 2;
+    private int mLocationError;
+
+    PermissionExplainPopup permissionExplainPopup;
 
     public static H5WebFragment getInstance(String url) {
         H5WebFragment h5MapFragment = new H5WebFragment();
@@ -93,6 +118,11 @@ public class H5WebFragment extends BaseFragment  {
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.color_white)
                 .init();
+        this.url = getArguments().getString("url");
+        ly_title_bar = findViewById(R.id.ly_title_bar);
+        if (url.contains("/pages/activity/lucky-turntable")) {
+            ly_title_bar.setVisibility(View.GONE);
+        }
     }
 
     @SuppressLint("JavascriptInterface")
@@ -102,15 +132,26 @@ public class H5WebFragment extends BaseFragment  {
         if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
         }
-        this.url = getArguments().getString("url");
+
         webView = findViewById(R.id.webview);
-        ly_title_bar = findViewById(R.id.ly_title_bar);
         webView.setWebViewClient(mWebViewClient);
+
+//        webView.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
+
+        WebSettings webSettings = webView.getSettings();
+        if (url.contains("/pages/activity/lucky-turntable")) {
+            webSettings.setBuiltInZoomControls(false);
+            webSettings.setSupportZoom(false);
+            webSettings.setDisplayZoomControls(false);
+        }
+
+        webSettings.setJavaScriptEnabled(true);
+        webSettings.setLoadsImagesAutomatically(true);
         webView.addJavascriptInterface(this, "android");
         findViewById(R.id.iv_goback).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(webView.canGoBack()){
+                if (webView.canGoBack()) {
                     webView.goBack();
                 } else {
                     pop();
@@ -136,26 +177,23 @@ public class H5WebFragment extends BaseFragment  {
     int simCardCount;
     String macAddr;
     String lbs;
+
     private void getPhoneInfo() {
         //android10.0 DeviceId获取不到,暂时用ANDROID_ID
         deviceId = Settings.Secure.getString(getContext().getApplicationContext().getContentResolver(), Settings.Secure.ANDROID_ID);
         deviceName = Build.MODEL;
-        TelephonyManager manager = (TelephonyManager)getContext().getSystemService(getContext().TELEPHONY_SERVICE);
+        TelephonyManager manager = (TelephonyManager) getContext().getSystemService(getContext().TELEPHONY_SERVICE);
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
             simCardCount = manager.getPhoneCount();
         }
-        WifiManager wifi = (WifiManager)getContext().getApplicationContext().getSystemService(getContext().WIFI_SERVICE);
+        WifiManager wifi = (WifiManager) getContext().getApplicationContext().getSystemService(getContext().WIFI_SERVICE);
         WifiInfo info = wifi.getConnectionInfo();
         macAddr = info.getMacAddress();
-        if(!StringUtil.isEmpty(macAddr)){
-            macAddr = macAddr.replaceAll(":","-");
+        if (!StringUtil.isEmpty(macAddr)) {
+            macAddr = macAddr.replaceAll(":", "-");
         }
         LatLng latLng = ShareInfo.getInstance().getLatLng();
-        double latitude = 0.0;
-        double longitude = 0.0;
         if (latLng != null) {
-            latitude = latLng.latitude;
-            longitude = latLng.longitude;
             lbs = zHuan(latLng.latitude) + "/" + zHuan(latLng.longitude);
         }
     }
@@ -179,15 +217,39 @@ public class H5WebFragment extends BaseFragment  {
         evaluateJavascript(callback + "(" + info + ")");
     }
 
+
     public String zHuan(double f) {
         DecimalFormat df = new DecimalFormat("0.00");
         return df.format(f);
     }
 
+
     @JavascriptInterface
     public void postMessage(final String msg) {
         getActivity().runOnUiThread(() -> {
+            if (StringUtil.isEmpty(msg)) {
+                showToast("请检查json数据:" + msg);
+                return;
+            }
             final JsRO result = JsonHelper.parseJson2Obj(msg, JsRO.class);
+
+//            android.postMessage(json)
+
+//            json对象：
+//            {"type":"pay","data":{"payData":"","payType":"","callback":""}}  //支付
+//            {"type":"browser","data":{"link":""}}  //打开浏览器
+//            {"type":"title","data":{"isShowTitle":boolean}}  //是否隐藏标题栏
+//            {"type":"goMyCoupon"}  //跳转到我的优惠券
+//            {"type":"cashCouponRecharge","data":{"payData":Object}}  //支付方式选择
+//            {"type":"goDetails","data":{"mpId":""}}  //跳转到商品详情页
+//            {"type":"phoneInfo","data":{"callback":""}}  //给H5页面提供设备信息   deviceId、deviceName、simCardCount、macAddr、lbs(经纬度)
+//            {"type":"entryTerms","data":{"entryType":""}}  //跳转到用户协议
+//            {"type":"goback"}  //原生的返回
+//            {"type":"memberCode"}  //跳转到会员码
+//            {"type":"shareFriend",data":{"picData":"","type":""}}  // 微信分享picData:图片地址， type: "0" 微信对话框；  “1”  微信朋友圈
+//            {"type":"GoCategoryFragment",data":{"picData":"","type":""}}  // 微信分享picData:图片地址， type: "0" 微信对话框；  “1”  微信朋友圈
+//            {"type":"getut",data":{"callback":"getut"}}
+//            {"type":"getlocation",data":{"callback":"getlocation"}}
 
             try {
                 switch (result.getType()) {
@@ -212,7 +274,6 @@ public class H5WebFragment extends BaseFragment  {
                         break;
                     case JsRO.TYPE_GO_DETAILS:
                         String mpId = result.getData().getString("mpId");
-//                        start(GoodsDetailFragment.newInstance(mpId));
                         GoodsDetailFragment.startFragment(this, String.valueOf(mpId));
                         break;
                     case JsRO.TYPE_PHONE_INFO:
@@ -222,7 +283,7 @@ public class H5WebFragment extends BaseFragment  {
                         start(UserAgreementInfoFragment.newInstance(result.getData().getString("entryType")));
                         break;
                     case JsRO.TYPE_BACK:
-                        if(webView.canGoBack()){
+                        if (webView.canGoBack()) {
                             webView.goBack();
                         } else {
                             pop();
@@ -232,8 +293,64 @@ public class H5WebFragment extends BaseFragment  {
                         startWithPop(new MemberCodeFragment());
                         break;
                     case JsRO.TYPE_SHARE_FRIEND:
-                        String picData = result.getData().getString("picData");
-                        sharePic(picData);
+                        String picData = result.getData().getString("poster");
+                        String type = result.getData().getString("type");
+                        sharePic(picData, type);
+                        break;
+                    case JsRO.TYPE_GO_CATEGORY://跳转到分类
+
+                        pop();
+                        EventBus.getDefault().post(new TabBarEvent()
+                                .setPageType(TabBarEvent.PAGE_HOME)
+                                .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                                .setIndex(MainFragment.TAB_INDEX_DISCOVER));
+                        popTo(CategoryFragment.class, false);
+
+                        break;
+                    case JsRO.TYPE_GET_SAVEPOSTERIMAGE://下载
+                        String poster = result.getData().getString("poster");
+                        Dexter.withActivity(getActivity())
+                                .withPermissions(
+                                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                                        Manifest.permission.READ_EXTERNAL_STORAGE)
+                                .withListener(new BaseMultiplePermissionsListener() {
+                                    @Override
+                                    public void onPermissionsChecked(MultiplePermissionsReport report) {
+                                        super.onPermissionsChecked(report);
+                                        if (report.areAllPermissionsGranted()) {
+                                            downloadImage(poster);
+                                        } else {
+                                            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                                            intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+                                            startActivity(intent);
+                                        }
+                                    }
+                                })
+                                .check();
+
+                        break;
+                    case JsRO.TYPE_GET_LOCATION://定位
+
+                        if (locationEnable() && isGpsOPen(getContext())) {
+                            getLocation(result.getData().getString("callback"));
+                        } else {
+                            doApplyPermissions(result.getData().getString("callback"));
+                        }
+                        break;
+                    case JsRO.TYPE_GET_UT://获取ut
+                        getUT(result.getData().getString("callback"));
+                        break;
+                    case JsRO.TYPE_GET_STOREIDSANDUT://获取storeIdsAndut
+                        getStoreIdsAndUT(result.getData().getString("callback"));
+                        break;
+                    case JsRO.TYPE_GET_ACTIONRESULT://获取storeIdsAndut
+                        getActionResult(result.getData().getString("actionResult"));
+                        break;
+                    case JsRO.TYPE_GO_PROMOTIONLIST://获取storeIdsAndut
+                        intentCoudan(result.getData().getString("promotionId"), result.getData().getString("promotionType"));
+                        break;
+                    case JsRO.TYPE_SHARE_LINK://其他连接
+
                         break;
                 }
             } catch (JSONException e) {
@@ -243,30 +360,147 @@ public class H5WebFragment extends BaseFragment  {
         });
     }
 
-    private void sharePic(String picData) {
-        if(!StringUtil.isEmpty(picData) && picData.startsWith("http")){
-            setSharedImageURL(picData);
-            return;
-        }
-        String s = picData.replace("data:image/png;base64,", "");
-        byte[] decodedString = Base64.decode(s, Base64.DEFAULT);
-        Bitmap decodedByte = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
-        ShareWXHelper.getInstance().shareImage(getContext(), SendMessageToWX.Req.WXSceneSession, decodedByte);
+    private void intentCoudan(String promotionId, String promotionType) {
+        start(ImproveOrderFragment.newInstancePromotion(promotionId, promotionType));
     }
 
-    public void setSharedImageURL(String sharedImageURL) {
+    private void getUT(String callback) {
+        JSONObject result = new JSONObject();
+        try {
+            result.put("ut", AccountHelper.getInstance().getToken());
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        evaluateJavascript(callback + "(" + result + ")");
+
+    }
+
+    private void getStoreIdsAndUT(String callback) {
+        JSONObject result = new JSONObject();
+        try {
+            result.put("storeIds", getRestordIds());
+            result.put("ut", AccountHelper.getInstance().getToken());
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        evaluateJavascript(callback + "(" + result + ")");
+
+    }
+
+    private void getActionResult(String action) {
+        if (action.equals("050483")) {
+            showToast("活动不存在");
+        } else if (action.equals("050808")) {
+            showToast("当前门店不适用此抽奖活动");
+        } else if (action.equals("050809")) {
+            showToast("您未在活动门店内，打卡失败");
+        } else if (action.equals("050810")) {
+            showToast("发放优惠券失败");
+        } else if (action.equals("050811")) {
+            showToast("已达到活动每日打卡上限");
+        } else if (action.equals("050812")) {
+            showToast("已达到活动最大打卡上限");
+        }
+    }
+
+//050483 活动不存在
+//050808 当前门店不适用此抽奖活动
+//050809 您未在活动门店内，打卡失败
+//050810 发放优惠券失败
+//050811 已达到活动每日打卡上限
+//050812 已达到活动最大打卡上限
+
+    private void downloadImage(String sharePicUrl) {
+        showLoading();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                Bitmap bitmap = Base64ToImage.getBase64ToImage(sharePicUrl);
+                GetBitmapUtil.saveImageToGallery(bitmap);
+                getActivity().runOnUiThread(() -> {
+                    ToastUtils.show("保存到相册成功");
+                    hideLoading();
+                });
+            }
+        }).start();
+
+
+    }
+
+    private void getLocation(String callback) {
+
+        LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener(callback));
+        LocationManager.getInstance().startLocation(false, new LocationManager.LocationPermissionHandler() {
+            @Override
+            public Fragment getFragment() {
+                return null;
+            }
+        });
+
+    }
+
+    private LocationManager.LocationHandler getLocationHandlerListener(final String callback) {
+        return new LocationManager.LocationHandler() {
+            @Override
+            public void onLocationManagerAddressChange() {
+            }
+
+            @Override
+            public void onLocationManagerStart() {
+                if (!LocationManager.getInstance().shouldCallAddressChange()) {
+                    mLocationError = LocationManager.ERROR_NOT;
+                }
+            }
+
+            @Override
+            public void onLocationManagerFinish() {
+                DialogUtil.dismissLoadingDialog();
+                if (LocationManager.getInstance().getError() == LocationManager.ERROR_NOT) {
+
+                    LocationManager.getInstance().removeHandler(this);
+                    LocationManager manager = LocationManager.getInstance();
+                    mLocationError = manager.getError();
+                    if (mLocationError == LocationManager.ERROR_NOT) {
+                        JSONObject result = new JSONObject();
+                        try {
+                            result.put("lat", manager.getLatLng().latitude);
+                            result.put("lng", manager.getLatLng().longitude);
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+                        evaluateJavascript(callback + "(" + result + ")");
+                    }
+
+                } else {
+                    showToast("定位失败");
+                }
+            }
+        };
+    }
+
+    private void sharePic(String picData, String type) {
+        if (!StringUtil.isEmpty(picData) && picData.startsWith("http")) {
+            setSharedImageURL(picData, type);
+            return;
+        }
+        Bitmap decodedByte = Base64ToImage.getBase64ToImage(picData);
+        ShareWXHelper.getInstance().shareImage(getContext(), (StringUtil.isEmpty(type) || type.equals("0")) ? SendMessageToWX.Req.WXSceneSession : SendMessageToWX.Req.WXSceneTimeline, decodedByte);
+    }
+
+    public void setSharedImageURL(String sharedImageURL, String type) {
         Glide.with(getContext()).asBitmap().load(sharedImageURL).into(new SimpleTarget<Bitmap>() {
             @Override
             public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                ShareWXHelper.getInstance().shareImage(getContext(), SendMessageToWX.Req.WXSceneSession, resource);
+                ShareWXHelper.getInstance().shareImage(getContext(), (StringUtil.isEmpty(type) || type.equals("0")) ? SendMessageToWX.Req.WXSceneSession : SendMessageToWX.Req.WXSceneTimeline, resource);
             }
         });
     }
 
     OpenVipPaymentPopup mPaymentPopup;
+
     private void toBuyCashCoupon(String payData) {
         Map<String, Object> map = getMapForJson(payData);
-        mPaymentPopup = new OpenVipPaymentPopup(getContext(),this,true);
+        mPaymentPopup = new OpenVipPaymentPopup(getContext(), this, true);
         mPaymentPopup.setOnPaymentListener(() -> {
             //付款成功，刷新界面
         });
@@ -331,7 +565,6 @@ public class H5WebFragment extends BaseFragment  {
         }
 
 
-
     }
 
 
@@ -350,7 +583,7 @@ public class H5WebFragment extends BaseFragment  {
         getWebTitle();
     }
 
-//    @Override
+    //    @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (webView.canGoBack()) {
             onWebViewGoBack();
@@ -361,6 +594,22 @@ public class H5WebFragment extends BaseFragment  {
         return true;
     }
 
+    public String getRestordIds() {
+        String storeIds = "";
+        if (ShareInfo.getInstance().existShopInfos()) {
+            List<StoreIdTypeBean> shopInfos = ShareInfo.getInstance().getStoreIdTypeList();
+            if (shopInfos != null && shopInfos.size() > 0) {
+                storeIds = shopInfos.get(0).getStoreId() + "";
+            }
+//            for (StoreIdTypeBean info : shopInfos) {
+//                storeIds += info.getStoreId() + ",";
+//            }
+        }
+//        if (!StringUtil.isEmpty(storeIds)) {
+//            storeIds = storeIds.substring(0, storeIds.length() - 1);
+//        }
+        return storeIds;
+    }
 
     protected WebViewClient mWebViewClient = new WebViewClient() {
         @Override
@@ -377,6 +626,7 @@ public class H5WebFragment extends BaseFragment  {
         @Override
         public void onPageStarted(WebView view, String url, Bitmap favicon) {
         }
+
 
         //当前url是否可以打开
         private boolean shouldOpenURL(WebView view, String url) {
@@ -415,6 +665,12 @@ public class H5WebFragment extends BaseFragment  {
             }
             return true;
         }
+
+        @Override
+        public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
+            super.onReceivedSslError(view, handler, error);
+            handler.proceed();//接受证书
+        }
     };
 
     @Override
@@ -423,16 +679,19 @@ public class H5WebFragment extends BaseFragment  {
         if (EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().unregister(this);
         }
+        if (url.contains("/pages/activity/lucky-turntable")) {
+            ly_title_bar.setVisibility(View.VISIBLE);
+        }
     }
 
-    public static Map<String, Object> getMapForJson(String jsonStr){
-        JSONObject jsonObject ;
+    public static Map<String, Object> getMapForJson(String jsonStr) {
+        JSONObject jsonObject;
         try {
             jsonObject = new JSONObject(jsonStr);
 
-            Iterator<String> keyIter= jsonObject.keys();
+            Iterator<String> keyIter = jsonObject.keys();
             String key;
-            Object value ;
+            Object value;
             Map<String, Object> valueMap = new HashMap<String, Object>();
             while (keyIter.hasNext()) {
                 key = keyIter.next();
@@ -449,11 +708,77 @@ public class H5WebFragment extends BaseFragment  {
 
     @Override
     public boolean onBackPressedSupport() {
-        if(webView.canGoBack()){
+        if (webView.canGoBack()) {
             webView.goBack();
             return true;
         } else {
             return super.onBackPressedSupport();
         }
     }
+
+    /**
+     * 申请定位权限
+     */
+    private void doApplyPermissions(String result) {
+        Dexter.withActivity(getActivity())
+                .withPermissions(
+                        Manifest.permission.ACCESS_COARSE_LOCATION,
+                        Manifest.permission.ACCESS_FINE_LOCATION)
+                .withListener(new BaseMultiplePermissionsListener() {
+                    @Override
+                    public void onPermissionsChecked(MultiplePermissionsReport report) {
+                        super.onPermissionsChecked(report);
+                        if (permissionExplainPopup != null && permissionExplainPopup.isShowing()) {
+                            permissionExplainPopup.dismiss();
+                        }
+                        if (report.areAllPermissionsGranted()) {
+                            if (isGpsOPen(getContext())) {
+                                getLocation(result);
+                            } else {
+                                Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                                startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                            }
+                        } else {
+                            if (!isGpsOPen(getContext())) {
+                                Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                                startActivityForResult(intent, REQUEST_CODE_OPEN_GPS);
+                            } else {
+                                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                                intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+                                startActivity(intent);
+                            }
+                        }
+                    }
+                })
+                .check();
+    }
+
+    //判断是否可以定位
+    public boolean locationEnable() {
+        return EasyPermissions.hasPermissions(getContext(), necessaryPermissions());
+    }
+
+    /**
+     * 判断GPS是否开启，GPS或者AGPS开启一个就认为是开启的
+     *
+     * @param context
+     * @return true 表示开启
+     */
+    public boolean isGpsOPen(Context context) {
+        try {
+            android.location.LocationManager locationManager
+                    = (android.location.LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+            return locationManager.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER);
+        } catch (Exception e) {
+            LogUtil.e("isGpsOPen", e.toString());
+        }
+        return false;
+    }
+
+    //定位所需权限
+    public String[] necessaryPermissions() {
+        return new String[]{Manifest.permission.ACCESS_COARSE_LOCATION,
+                Manifest.permission.ACCESS_FINE_LOCATION};
+    }
 }
+

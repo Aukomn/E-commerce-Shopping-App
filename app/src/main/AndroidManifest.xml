@@ -70,11 +70,16 @@
     <!-- 个推电子围栏功能所需权限 -->
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
 
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <uses-permission
         android:name="android.permission.READ_LOGS"
         tools:ignore="ProtectedPermissions" />
+
+    <protected-broadcast android:name="android.intent.action.MEDIA_MOUNTED" />
+    <protected-broadcast android:name="android.intent.action.SERVICE_STATE" />
+    <protected-broadcast android:name="android.intent.action.RADIO_TECHNOLOGY" />
+    <uses-permission android:name="android.permission.BROADCAST_STICKY" />
 
     <application
         android:name=".base.App"
@@ -233,6 +238,18 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="lianshengshenghuo" />
             </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="com.hyper.push"
+                    android:path="/detail"
+                    android:scheme="walmart" />
+            </intent-filter>
         </activity>
         <activity
             android:name=".platform.home.selectcity.activities.SelectCityActivity"
@@ -298,7 +315,8 @@
             android:name="androidx.core.content.FileProvider"
             android:authorities="cn.walmart.app.fileprovider"
             android:exported="false"
-            android:grantUriPermissions="true">
+            android:grantUriPermissions="true"
+            tools:node="replace">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
@@ -409,7 +427,7 @@
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustUnspecified|stateHidden" />
         <activity
-            android:name=".flutter.HyperFlutterActivity"
+            android:name="cn.walmart.app.flutter.HyperFlutterActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:exported="true"
             android:hardwareAccelerated="true"
@@ -439,24 +457,6 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
 
-        <activity
-            android:name=".detail.GoodsVideoActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
-
-        <activity
-            android:name=".detail.GoodsImageActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
-
-        <activity
-            android:name=".detail.ReviewsActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
-
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
@@ -475,14 +475,20 @@
             android:exported="false"
             android:label="PushService"
             android:process=":pushservice" />
-        <service
-            android:name=".push.WalmartPushIntentService" />
+        <service android:name=".push.WalmartPushIntentService" />
     </application>
 
     <!-- 适配android 11及以上，强烈建议加上 -->
     <queries>
         <intent>
             <action android:name="com.getui.sdk.action" />
+        </intent>
+    </queries>
+
+    <!--    适配安卓12&11获取当前已安装的所有应用列表-->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
         </intent>
     </queries>
 

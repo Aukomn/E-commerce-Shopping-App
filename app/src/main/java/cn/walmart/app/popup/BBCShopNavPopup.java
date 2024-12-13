@@ -141,7 +141,7 @@ public class BBCShopNavPopup extends BasePopupWindow {
         Map<String, Object> options = new HashMap<>();
         options.put("areaCode", ShareInfo.getInstance().getAreaCode());
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         String sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
         options.put("sessionId", sessionId);
         RetrofitClient.getInstance().getNewApiService()

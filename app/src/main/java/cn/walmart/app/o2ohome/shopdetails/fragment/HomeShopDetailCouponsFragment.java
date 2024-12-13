@@ -233,7 +233,7 @@ public class HomeShopDetailCouponsFragment extends HomeShopBaseFragment {
         mCurSortId = sortId;
         Map<String, Object> map = new HashMap<>();
         map.put("storeId", mShopId);
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("coverProvinceIds", "");
         map.put("filterType", "");
         map.put("priceRange", "");

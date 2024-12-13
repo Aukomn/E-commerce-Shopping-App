@@ -40,6 +40,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import cn.walmart.app.R;
+import cn.walmart.app.address.fragment.AddressEditFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver;
@@ -48,16 +49,21 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ResultCode;
 import cn.walmart.app.event.PictureEntityEvent;
+import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.group.bean.GroupBannerBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.order.comment.model.ImageUploadInfo;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.platform.usercenter.personinfo.PersonInfoBean;
+import cn.walmart.app.popup.CommonPopup;
+import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.utils.SharedPreferencesUtils;
 import cn.walmart.app.utils.ToastUtil;
 
 import java.io.ByteArrayOutputStream;
@@ -112,9 +118,11 @@ public class PersonalInfoFragment extends BaseFragment {
 
     private void initInfo() {
         try {
-            final String headPicUrl = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.headPicUrl", "");
+            int type =  SharedPreferencesUtils.getInt(getContext(),"headImageType",0);
+            setHeadImage(type);
+//            final String headPicUrl = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.headPicUrl", "");
 //            Glide.with(_mActivity).load(headPicUrl).apply(GlideUtils.circleCrop(4)).into(avatar);//由于远端图片太丑了，暂时注释使用本地图片
-            Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).into(avatar);
+//            Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).into(avatar);
         } catch (NullPointerException e) {
             e.printStackTrace();
         }
@@ -154,6 +162,21 @@ public class PersonalInfoFragment extends BaseFragment {
 //                );
     }
 
+    private void setHeadImage(int type){
+        switch (type){
+            case 0:
+            case 2:
+                Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(avatar);
+                break;
+            case 3:
+                Glide.with(_mActivity).load(R.mipmap.boy_avatar).apply(GlideUtils.circleCrop(4)).into(avatar);
+                break;
+            case 4:
+                Glide.with(_mActivity).load(R.mipmap.girl_avatar).apply(GlideUtils.circleCrop(4)).into(avatar);
+                break;
+        }
+    }
+
     @Override
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
@@ -190,16 +213,47 @@ public class PersonalInfoFragment extends BaseFragment {
                 start(new AnnulFragment());
                 break;
             case R.id.logout:
-                AccountHelper.getInstance().emptyLoginData();
-                Toast.makeText(_mActivity, "已退出登录", Toast.LENGTH_SHORT).show(); pop();break;
+                showLogoutDialog();
+                break;
         }
+    }
+    private PromptNewPopup logoutDialog;
+    /**
+     * 退出登录弹窗
+     */
+    protected void showLogoutDialog() {
+        logoutDialog = new PromptNewPopup(getContext())
+                .setTitle("确定要退出吗？")
+                .setLeftText("取消")
+                .setRightText("确定")
+                .withRightClick(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        AccountHelper.getInstance().doLoginIfNeed(PersonalInfoFragment.this, (currentFragment) -> {
+                            AccountHelper.getInstance().emptyLoginData();
+                            EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGOUT));
+                            Toast.makeText(_mActivity, "已退出登录", Toast.LENGTH_SHORT).show();
+                            logoutDialog.dismiss();
+                            pop();
+                        });
+                    }
+                }).withLeftClick(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        if (logoutDialog != null) {
+                            logoutDialog.dismiss();
+                        }
+                    }
+                })
+                .setNewDismiss(false);
+        logoutDialog.showPopupWindow();
     }
 
     private void updateAvatar() {
         showChoicePictureSourcePopup();
     }
 
-    private void choiceUseHeadIconAction(){
+    private void choiceUseHeadIconAction() {
         start(new ChoiceUseHeadIconFragment());
     }
 
@@ -374,7 +428,7 @@ public class PersonalInfoFragment extends BaseFragment {
                     }
                     doUploadPhoto(photoUri);
                     //获取本地图片更新到头像上
-                    EventBus.getDefault().post(new PictureEntityEvent(this,1,photoUri));
+                    EventBus.getDefault().post(new PictureEntityEvent(this, 1, photoUri));
                     break;
             }
         }
@@ -405,6 +459,7 @@ public class PersonalInfoFragment extends BaseFragment {
 //
                         StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(convertUriToBase64(_mActivity, photoUri));
                         String str = stringBuilder.toString();
+                        LogUtils.d("doUploadPhoto","headImageBase64Str="+str);
 //                        Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
 
                         HashMap<String, Object> map = new HashMap<>();
@@ -421,7 +476,8 @@ public class PersonalInfoFragment extends BaseFragment {
                 .subscribe(uploadVO -> {
                     DialogUtil.dismissLoadingDialog();
                     Toast.makeText(_mActivity, "uploadVO" + uploadVO.getUrl(), Toast.LENGTH_SHORT).show();
-//                    final String uploadVOUrl = uploadVO.getUrl();
+                    LogUtils.d("doUploadPhoto","imager url="+uploadVO.getUrl());
+                    final String uploadVOUrl = uploadVO.getUrl();
 //
 //                    ImageUploadInfo imageUploadInfo = new ImageUploadInfo();
 //                    imageUploadInfo.setLocalUri(photoUri + "");
@@ -529,9 +585,10 @@ public class PersonalInfoFragment extends BaseFragment {
         super.onDestroy();
         EventBus.getDefault().unregister(this);
     }
+
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onPayEvent(PictureEntityEvent event) throws FileNotFoundException {
-        switch (event.getType()){
+        switch (event.getType()) {
             case 1:
                 Glide.with(_mActivity).load(event.getPictureUrl()).apply(GlideUtils.circleCrop(4)).into(avatar);
                 avatar.setImageBitmap(BitmapFactory.decodeStream(this.getContext().getContentResolver().openInputStream(event.getPictureUrl())));

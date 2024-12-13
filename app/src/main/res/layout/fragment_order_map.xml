@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:orientation="vertical"
+    android:id="@+id/all_linyout"
     android:layout_height="match_parent">
 
     <View
@@ -55,13 +56,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:visibility="visible"
+        android:visibility="gone"
         android:paddingLeft="@dimen/dp_20">
         <ImageView
             android:id="@+id/iv_logoKDGS"
             android:layout_width="@dimen/dp_60"
-            android:layout_height="@dimen/dp_60"
-            android:src="@mipmap/shunfen_icons"/>
+            android:layout_height="@dimen/dp_60" />
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -72,7 +72,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:text="快递公司：顺丰速运"
+                android:text=""
                 android:textColor="#111314"
                 android:textSize="14dp" />
 
@@ -87,7 +87,7 @@
                     android:id="@+id/tv_order_code"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="201606CP08415210"
+                    android:text=""
                     android:textColor="@color/color_111314"
                     android:textSize="@dimen/sp_15" />
 
@@ -97,7 +97,7 @@
                     android:layout_height="wrap_content"
                     android:paddingLeft="8dp"
                     android:paddingRight="8dp"
-                    android:text="复制"
+                    android:text=""
                     android:textSize="@dimen/sp_14"
                     android:textColor="@color/color_111314"
                     android:visibility="visible"/>
@@ -173,57 +173,70 @@
             tools:text="18679125467" />
 
     </RelativeLayout>
-    <LinearLayout
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <LinearLayout
-            android:id="@+id/ll_call_sj"
-            android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <TextView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:text="暂无配送记录"
             android:visibility="gone"
-            android:layout_marginLeft="11.5dp"
-            android:layout_marginTop="15dp"
-            android:layout_marginBottom="15dp"
-            android:orientation="horizontal">
+            android:layout_marginTop="@dimen/dp_50"
+            android:textSize="@dimen/dp_25"
+            android:gravity="center_horizontal"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-            <ImageView
-                android:layout_width="14dp"
-                android:layout_height="14dp"
-                android:layout_gravity="center_vertical"
-                android:layout_marginLeft="12.5dp"
-                android:src="@mipmap/ic_phone_red" />
-
-            <TextView
+            <LinearLayout
+                android:id="@+id/ll_call_sj"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:paddingLeft="@dimen/dp_5"
-                android:text="联系商家"
-                android:textColor="#FF4050"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:visibility="gone"
+                android:layout_marginLeft="11.5dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="15dp"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginLeft="12.5dp"
+                    android:src="@mipmap/ic_phone_red" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="@dimen/dp_5"
+                    android:text="联系商家"
+                    android:textColor="#FF4050"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+            <View
+                android:id="@+id/view_baozhiqi"
+                android:background="@color/color_efefef"
+                android:layout_width="match_parent"
+                android:visibility="gone"
+                android:layout_height="0.5dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_logistics_track"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="@dimen/dp_20"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="5"
+                tools:listitem="@layout/home_logistics_track_list_item" />
 
         </LinearLayout>
-        <View
-            android:id="@+id/view_baozhiqi"
-            android:background="@color/color_efefef"
-            android:layout_width="match_parent"
-            android:visibility="gone"
-            android:layout_height="0.5dp"/>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_logistics_track"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingTop="@dimen/dp_20"
-            android:overScrollMode="never"
-            android:scrollbars="none"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:itemCount="5"
-            tools:listitem="@layout/home_logistics_track_list_item" />
-
-    </LinearLayout>
+    </RelativeLayout>
 
 
 </LinearLayout>

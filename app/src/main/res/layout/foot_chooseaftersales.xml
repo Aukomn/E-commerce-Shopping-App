@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical">
 
     <View
@@ -12,14 +12,14 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:background="@drawable/shape_ffffff_top_16">
 
         <TextView
             android:id="@+id/tv_reason"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="14sp"
+            android:layout_marginLeft="14dp"
             android:layout_marginTop="12dp"
             android:text="退款原因"
             android:textColor="@color/color_111314"
@@ -32,7 +32,7 @@
             android:layout_height="wrap_content"
             android:text="*"
             android:textColor="@color/color_ed220b"
-            android:textSize="14sp"
+            android:textSize="14dp"
             app:layout_constraintBottom_toBottomOf="@+id/tv_reason"
             app:layout_constraintLeft_toRightOf="@+id/tv_reason"
             app:layout_constraintTop_toTopOf="@+id/tv_reason" />
@@ -41,7 +41,7 @@
             android:id="@+id/tv_content"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="14sp"
+            android:layout_marginLeft="14dp"
             android:layout_marginTop="21dp"
             android:text="退款说明"
             android:textColor="@color/color_111314"
@@ -55,7 +55,7 @@
             android:layout_height="wrap_content"
             android:text="*"
             android:textColor="@color/color_ed220b"
-            android:textSize="14sp"
+            android:textSize="14dp"
             app:layout_constraintBottom_toBottomOf="@+id/tv_content"
             app:layout_constraintLeft_toRightOf="@+id/tv_content"
             app:layout_constraintTop_toTopOf="@+id/tv_content" />
@@ -64,7 +64,7 @@
             android:id="@+id/tv_select_reason"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="14sp"
+            android:layout_marginLeft="14dp"
             android:layout_marginRight="16dp"
             android:drawableRight="@drawable/iv_arrow"
             android:drawablePadding="4dp"
@@ -86,15 +86,33 @@
     app:layout_constraintTop_toBottomOf="@+id/tv_content"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
-    <EditText
-        android:id="@+id/et_reason"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="90dp"
-        android:gravity="start"
-        android:background="@null"
-        android:hint="「必填」填写更多退款说明～"
-        android:maxLength="200"
-        android:textSize="13sp"/>
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <EditText
+            android:id="@+id/et_reason"
+            android:layout_width="match_parent"
+            android:layout_height="90dp"
+            android:gravity="start"
+            android:background="@null"
+            android:hint="「必填」填写更多退款说明～"
+            android:maxLength="200"
+            android:textSize="13dp"/>
+        <TextView
+            android:id="@+id/tv_wordText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/dp_13"
+            android:layout_gravity="right"
+            android:layout_marginBottom="5dp"
+            android:layout_alignParentRight="true"
+            android:layout_marginRight="@dimen/dp_12"
+            android:layout_alignParentBottom="true"
+            android:textColor="#AFB4B6"
+            android:hint="0/200"/>
+    </LinearLayout>
+
  <androidx.recyclerview.widget.RecyclerView
      android:id="@+id/picry"
      android:layout_marginTop="6dp"
@@ -104,6 +122,8 @@
 
 
         <LinearLayout
+
+            android:id="@+id/ly_bottom"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -118,7 +138,7 @@
                     android:id="@+id/tv_refund"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="14sp"
+                    android:layout_marginLeft="14dp"
                     android:layout_marginTop="12dp"
                     android:text="前往门店退货"
                     android:textColor="@color/color_111314"
@@ -133,7 +153,7 @@
                     android:layout_marginTop="4dp"
                     android:text="自行前往沃尔玛香蜜湖店进行办理"
                     android:textColor="@color/color_111314"
-                    android:textSize="12sp"
+                    android:textSize="12dp"
                     app:layout_constraintLeft_toLeftOf="@+id/tv_refund"
                     app:layout_constraintTop_toBottomOf="@+id/tv_refund" />
 
@@ -142,7 +162,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginRight="16dp"
-                    android:button="@drawable/sel_default_address_choice"
+                    android:button="@drawable/sel_default_address_choice1"
                     android:checked="false"
                     android:clickable="false"
                     android:drawablePadding="@dimen/dp_3"
@@ -165,7 +185,7 @@
                     <TextView
                         app:layout_constraintTop_toTopOf="parent"
                         android:text="门店地址"
-                        android:textSize="14sp"
+                        android:textSize="14dp"
                         android:id="@+id/tv_store_address"
                         android:drawableLeft="@drawable/icon_address"
                         app:layout_constraintLeft_toLeftOf="parent"
@@ -176,7 +196,7 @@
                         android:text="联系方式"
                         android:id="@+id/tv_phone"
                         android:textColor="@color/color_0787f3"
-                         android:textSize="14sp"
+                         android:textSize="14dp"
                         app:layout_constraintLeft_toLeftOf="parent"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"/>
@@ -187,14 +207,16 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/ctl_floor_return"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/dp_12"
+                android:layout_marginTop="@dimen/dp_12">
 
                 <TextView
                     android:id="@+id/tv_refund_return"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="14sp"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="12dp"
                     android:text="上门取货"
                     android:textColor="@color/color_111314"
                     android:textStyle="bold"
@@ -206,8 +228,7 @@
                     android:layout_width="300dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-
-                    android:text="没收到或与门店协商同意不退货只退款"
+                    android:text="配送员上门取货，取货地址为订单收货地址"
                     android:textColor="@color/color_111314"
                     android:textSize="12sp"
                     app:layout_constraintLeft_toLeftOf="@+id/tv_refund_return"
@@ -218,7 +239,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginRight="16dp"
-                    android:button="@drawable/sel_default_address_choice"
+                    android:button="@drawable/sel_default_address_choice1"
                     android:checked="false"
                     android:clickable="false"
                     android:drawablePadding="@dimen/dp_3"
@@ -226,85 +247,50 @@
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/tv_refund_return" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ctl_update_address"
                 android:layout_width="match_parent"
-                android:layout_marginRight="16dp"
+                android:layout_height="wrap_content"
                 android:layout_marginLeft="16dp"
                 android:layout_marginTop="8dp"
-                android:id="@+id/ctl_update_address"
-                android:background="@drawable/shape_f3f5f6_8"
-                android:layout_height="wrap_content">
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/ctl_hint_address"
-                    android:layout_marginTop="12dp"
-                    app:layout_constraintTop_toTopOf="parent"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-                    <TextView
-                        android:id="@+id/tv_pick_address"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textSize="14sp"
-                        android:text="取货地址"
-                        android:textColor="@color/color_111314"
-                        android:textStyle="bold"
-                        app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                android:layout_marginBottom="@dimen/dp_8"
+                android:layout_marginRight="16dp"
+                android:background="@drawable/shape_f3f5f6_8">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="*"
-                        android:textColor="@color/color_ed220b"
-                        android:textSize="14sp"
-                        app:layout_constraintBottom_toBottomOf="@+id/tv_pick_address"
-                        app:layout_constraintLeft_toRightOf="@+id/tv_pick_address"
-                        app:layout_constraintTop_toTopOf="@+id/tv_pick_address" />
 
-                    <TextView
-                        android:id="@+id/tv_update_address"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textSize="13sp"
-                        android:layout_marginRight="8dp"
-                        android:text="更换地址"
-                        android:drawablePadding="4dp"
-                        android:drawableRight="@mipmap/ic_arrow_right_big"
-                        android:textColor="@color/color_888e91"
-                        android:textStyle="bold"
-                        app:layout_constraintRight_toRightOf="parent"
-                        app:layout_constraintTop_toTopOf="@+id/tv_pick_address" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <TextView
-                    app:layout_constraintLeft_toLeftOf="@+id/ctl_hint_address"
-                     android:layout_marginTop="8dp"
-                    android:text="姓名电话"
-                    android:textSize="14sp"
-                    android:textColor="@color/color_111314"
-                    android:textStyle="bold"
-                    app:layout_constraintTop_toBottomOf="@+id/ctl_hint_address"
                     android:id="@+id/tv_name_phone"
                     android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
                     android:layout_marginRight="8dp"
+                    android:text="姓名电话"
+                    android:textColor="@color/color_111314"
+                    android:textSize="14dp"
+                    android:textStyle="bold"
+                    app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    android:layout_height="wrap_content"/>
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    app:layout_constraintLeft_toLeftOf="parent"
-                    android:text="地址"
-                    android:textSize="14sp"
-                    android:textColor="@color/color_111314"
-                    android:textStyle="bold"
-                    app:layout_constraintTop_toBottomOf="@+id/tv_name_phone"
                     android:id="@+id/tv_address"
                     android:layout_width="0dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginRight="8dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
                     android:layout_marginBottom="8dp"
+                    android:text="地址"
+                    android:textColor="@color/color_111314"
+                    android:textSize="14dp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    android:layout_height="wrap_content"/>
+                    app:layout_constraintTop_toBottomOf="@+id/tv_name_phone" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
+
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </LinearLayout>

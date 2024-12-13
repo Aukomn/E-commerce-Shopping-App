@@ -26,18 +26,22 @@
 
             <ImageView
                 android:id="@+id/iv_tag_right"
-                android:layout_width="27dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
+                android:layout_marginTop="@dimen/dp_3"
+                android:layout_marginEnd="@dimen/dp_3"
                 android:src="@mipmap/ic_refrigerate"
                 android:visibility="gone"
                 tools:visibility="visible" />
 
             <ImageView
                 android:id="@+id/iv_tag_left"
-                android:layout_width="27dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentTop="true"
+                android:layout_marginStart="@dimen/dp_3"
+                android:layout_marginTop="@dimen/dp_3"
                 android:visibility="gone"
                 tools:visibility="visible" />
 
@@ -46,6 +50,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentBottom="true"
+                android:layout_marginStart="@dimen/dp_3"
+                android:layout_marginBottom="@dimen/dp_3"
                 android:src="@mipmap/ic_a_variety_of_options"
                 android:visibility="gone"
                 tools:visibility="visible" />
@@ -104,7 +110,7 @@
                         tools:visibility="visible" />
 
                     <LinearLayout
-                        android:id="@+id/max_out_layout"
+                        android:id="@+id/spend_save_layout"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/dp_4"
@@ -131,8 +137,8 @@
                             android:layout_height="wrap_content"
                             android:background="@drawable/shape_bg_ed220b_right_co_3_without_width"
                             android:gravity="center"
-                            android:paddingTop="@dimen/dp_1"
                             android:paddingLeft="@dimen/dp_4"
+                            android:paddingTop="@dimen/dp_1"
                             android:paddingRight="@dimen/dp_4"
                             android:paddingBottom="@dimen/dp_1"
                             android:textColor="@color/red"
@@ -154,7 +160,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="14dp"
                         android:layout_gravity="center_vertical"
-                        android:src="@mipmap/ic_instant_price"
+                        android:src="@drawable/ic_instant_price"
                         android:visibility="gone"
                         tools:visibility="visible" />
 

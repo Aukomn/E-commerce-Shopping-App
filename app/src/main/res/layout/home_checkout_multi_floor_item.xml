@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/shape_r5_white_fff_null"
+    android:background="@drawable/bg_ffffff_r12"
     android:orientation="vertical">
 
     <RelativeLayout
@@ -64,7 +64,6 @@
         android:layout_marginLeft="12dp"
         android:textColor="#fff16e0d"
         android:textSize="12sp"
-        android:layout_marginBottom="6dp"
         android:visibility="gone"
         tools:visibility="visible" />
 
@@ -72,7 +71,7 @@
         android:id="@+id/rv_order_goods_list"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/color_f7f7f7"
+        android:background="@color/white"
         android:overScrollMode="never"
         android:scrollbars="none"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
@@ -137,7 +136,7 @@
             android:layout_alignParentRight="true"
             android:drawableRight="@mipmap/arrow_dark_big"
             android:drawablePadding="4dp"
-            android:text="家门口"
+            android:text="请选择"
             android:textColor="#ff111314"
             android:textSize="14sp" />
 
@@ -204,7 +203,7 @@
             android:id="@+id/et_remark"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginLeft="80dp"
+            android:layout_marginLeft="50dp"
             android:background="@null"
             android:ellipsize="end"
             android:gravity="right|center_vertical"

@@ -26,8 +26,8 @@
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_margin="@dimen/dp_4"
-                android:scaleType="centerCrop"
                 android:background="@mipmap/bg_coupon_def"
+                android:scaleType="centerCrop"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -48,9 +48,9 @@
             <LinearLayout
                 android:id="@+id/con_coupons_face"
                 android:layout_width="0dp"
-                android:gravity="center_horizontal"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="5dp"
+                android:layout_marginBottom="10dp"
+                android:gravity="center_horizontal"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -125,7 +125,7 @@
 
             <TextView
                 android:id="@+id/tv_coupons_use"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="@dimen/dp_16"
                 android:layout_marginRight="12dp"
                 android:layout_weight="1"
@@ -187,6 +187,33 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
+            <View
+                android:id="@+id/viewclick1"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toTopOf="@id/viewclick12"
+                app:layout_constraintEnd_toStartOf="@id/tv_shiyong"
+                app:layout_constraintStart_toStartOf="@id/tv_coupons_title"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_weight="3" />
+
+            <View
+                android:id="@+id/viewclick12"
+                android:layout_width="0dp"
+                android:layout_height="22dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/tv_coupons_title"
+                app:layout_constraintVertical_weight="1" />
+
+            <View
+                android:id="@+id/viewclick13"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toTopOf="@id/viewclick12"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/viewclick1"
+                app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
@@ -215,8 +242,8 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_margin="@dimen/dp_4"
-                android:scaleType="centerCrop"
                 android:background="@mipmap/bg_coupon_def"
+                android:scaleType="centerCrop"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -225,9 +252,9 @@
             <LinearLayout
                 android:id="@+id/con_coupons_face2"
                 android:layout_width="0dp"
-                android:gravity="center_horizontal"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="15dp"
+                android:gravity="center_horizontal"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -238,8 +265,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="￥"
-                    android:textSize="@dimen/sp_18"
-                      />
+                    android:textSize="@dimen/sp_18" />
 
                 <TextView
                     android:id="@+id/tv_coupons_face2"
@@ -333,7 +359,7 @@
 
             <TextView
                 android:id="@+id/tv_coupons_use2"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="@dimen/dp_16"
                 android:layout_marginRight="12dp"
                 android:layout_weight="1"
@@ -395,6 +421,33 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
+            <View
+                android:id="@+id/viewclick2"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toTopOf="@id/viewclick22"
+                app:layout_constraintEnd_toStartOf="@id/tv_shiyong2"
+                app:layout_constraintStart_toStartOf="@id/tv_coupons_title2"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_weight="3" />
+
+            <View
+                android:id="@+id/viewclick22"
+                android:layout_width="0dp"
+                android:layout_height="22dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/tv_coupons_title2"
+                app:layout_constraintVertical_weight="1" />
+
+            <View
+                android:id="@+id/viewclick23"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toTopOf="@id/viewclick22"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/viewclick2"
+                app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 

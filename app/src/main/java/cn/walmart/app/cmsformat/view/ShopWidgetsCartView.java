@@ -246,7 +246,7 @@ public class ShopWidgetsCartView extends FrameLayout {
         options.put("areaCode", "130302");
         options.put("v", "1.2");
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("receiverId", "");
         options.put("storeId", mShopId);
         LatLng latLng = ShareInfo.getInstance().getLatLng();// 当前位置
@@ -335,7 +335,7 @@ public class ShopWidgetsCartView extends FrameLayout {
     public void queryStorePromotionTags() {
         Map<String, Object> options = new HashMap<>();
         options.put("storeId", mShopId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .queryStorePromotionTags(options)
@@ -604,7 +604,7 @@ public class ShopWidgetsCartView extends FrameLayout {
     protected void checkIsIntersection() {
         Map<String, Object> options = new HashMap<>();
         options.put("storeId", mShopId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("paltformId", "4");
         options.put("guid", "t1629096020473");
         LatLng latLng = ShareInfo.getInstance().getLatLng();// 当前位置
@@ -691,7 +691,7 @@ public class ShopWidgetsCartView extends FrameLayout {
         mpIdMap.clear();
         priceForMpId.clear();
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", 2100001);
+        options.put("companyId", 3000);
         options.put("storeId", mShopId);
         options.put("platformId", "1");
         options.put("mpId", productList.getMpId());
@@ -770,7 +770,7 @@ public class ShopWidgetsCartView extends FrameLayout {
         mpIdMap.clear();
         priceForMpId.clear();
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", 2100001);
+        options.put("companyId", 3000);
         options.put("storeId", mShopId);
         options.put("platformId", "1");
         options.put("mpId", productList.getMpId());
@@ -825,7 +825,7 @@ public class ShopWidgetsCartView extends FrameLayout {
         String itemIdsString = TextUtils.join(",", mpIdList);
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPriceStockList2(itemIdsString, "2100001", SysGlobal.getAreaCode())
+                .getPriceStockList2(itemIdsString, "3000", SysGlobal.getAreaCode())
                 .map(new ResultCodeTransformFunction<>())
                 .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())

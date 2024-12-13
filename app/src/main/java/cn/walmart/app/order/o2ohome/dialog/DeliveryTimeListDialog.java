@@ -73,10 +73,21 @@ public class DeliveryTimeListDialog extends BaseDialog {
 
     private BaseFragment fragment;
 
+    private View bg_view;
+    private Map<Long, WalmartCheckoutBean.EstimateTimeList> checkedMap = new HashMap<>();
+    long orderId;
+
     public DeliveryTimeListDialog(Context context, BaseFragment fragment) {
         super(context);
         this.fragment = fragment;
         catalogueList = new ArrayList<>();
+        hashMap = new HashMap<>();
+    }
+    public DeliveryTimeListDialog(Context context, BaseFragment fragment, Map<Long, WalmartCheckoutBean.EstimateTimeList> checkedMap) {
+        super(context);
+        this.fragment = fragment;
+        catalogueList = new ArrayList<>();
+        this.checkedMap = checkedMap;
         hashMap = new HashMap<>();
     }
 
@@ -89,7 +100,7 @@ public class DeliveryTimeListDialog extends BaseDialog {
         //设置为全屏dialog
         WindowManager.LayoutParams params = window.getAttributes();
         params.width = WindowManager.LayoutParams.MATCH_PARENT;
-        params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+        params.height = WindowManager.LayoutParams.MATCH_PARENT;
     }
 
     @NonNull
@@ -101,6 +112,12 @@ public class DeliveryTimeListDialog extends BaseDialog {
             @Override
             public void onClick(View view) {
                 DeliveryTimeListDialog.this.dismiss();
+            }
+        });
+        view.findViewById(R.id.bg_view).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dismiss();
             }
         });
 
@@ -160,7 +177,7 @@ public class DeliveryTimeListDialog extends BaseDialog {
             @Override
             public void onClick(View view) {
                 if(checkTimeItem == null){
-                    fragment.showToast("清选择时间");
+                    fragment.showToast("请选择时间");
                     return;
                 }
                 callBack.onCallBack(checkTimeItem);
@@ -176,11 +193,19 @@ public class DeliveryTimeListDialog extends BaseDialog {
         return false;
     }
 
+    public void setOrderId(long orderId){
+        this.orderId = orderId;
+    }
+
 
     /**
      * 设置数据
      */
     public void setTimeData(List<WalmartCheckoutBean.EstimateDateTimeList> estimateDateTimeList) {
+        WalmartCheckoutBean.EstimateTimeList checkedEstimateTime = null;
+        if(checkedMap.size() > 0 && orderId != 0){
+            checkedEstimateTime = checkedMap.get(orderId);
+        }
         if (estimateDateTimeList != null && estimateDateTimeList.size() > 0) {
             //merchantId = timeList.get(0).getId();
             for (int i = 0; i < estimateDateTimeList.size(); i++) {
@@ -190,13 +215,24 @@ public class DeliveryTimeListDialog extends BaseDialog {
                     hashMap.put(optionalBean.getEstimateDateStr(), optionalBean.getEstimateTimeList());
                     for (WalmartCheckoutBean.EstimateTimeList estimateTimeList : optionalBean.getEstimateTimeList()){
                         estimateTimeList.setEstimateDate(optionalBean.getEstimateDateStr());
+                        //比较一下，选中状态
+                        if(checkedEstimateTime != null){
+                            if (WalmartCheckoutBean.EstimateTimeList.areFieldsEqual(checkedEstimateTime, estimateTimeList)) {
+                                estimateTimeList.setSelected(true);
+                            }
+                        }
                     }
                 }
             }
         }
+        //找一下左边选中的位置
+        if(checkedEstimateTime != null){
+            String estimateDate = checkedEstimateTime.getEstimateDate();
+            selectTodayItem = catalogueList.indexOf(estimateDate);
+        }
         catalogueAdapter.setNewData(catalogueList);
-        if (catalogueList.size() > 0 && hashMap.containsKey(catalogueList.get(0))) {
-            catalogueContentAdapter.setNewData(hashMap.get(catalogueList.get(0)));
+        if (catalogueList.size() > 0 && hashMap.containsKey(catalogueList.get(selectTodayItem))) {
+            catalogueContentAdapter.setNewData(hashMap.get(catalogueList.get(selectTodayItem)));
         }
     }
 
@@ -230,16 +266,15 @@ public class DeliveryTimeListDialog extends BaseDialog {
 
             String timeStr = item.getBeginTime() + " - " + item.getEndTime();
             holder.setText(R.id.tv_time_one, timeStr);
-            if (item.getSelected()) {
-                holder.setTextColor(R.id.tv_time_one, getContext().getResources().getColor(R.color.color_0787f3));
-            } else {
-                holder.setTextColor(R.id.tv_time_one, getContext().getResources().getColor(R.color.color_111314));
-            }
             holder.setGone(R.id.tv_end_of_contract, item.getIsAlreadyFull() == 1);
             if (item.getIsAlreadyFull() == 1) {
                 holder.setTextColor(R.id.tv_time_one, getContext().getResources().getColor(R.color.color_888E91));
             } else {
-                holder.setTextColor(R.id.tv_time_one, getContext().getResources().getColor(R.color.color_111314));
+                if (item.getSelected()) {
+                    holder.setTextColor(R.id.tv_time_one, getContext().getResources().getColor(R.color.color_0787f3));
+                } else {
+                    holder.setTextColor(R.id.tv_time_one, getContext().getResources().getColor(R.color.color_111314));
+                }
             }
             holder.setGone(R.id.iv_checked, item.getSelected());
         }

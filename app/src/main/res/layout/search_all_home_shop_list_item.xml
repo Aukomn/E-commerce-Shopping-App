@@ -28,7 +28,7 @@
                 android:layout_width="80dp"
                 android:layout_height="80dp"
                 android:scaleType="center"
-                android:src="@mipmap/ic_avatar_action" />
+                android:src="@mipmap/app_icon" />
 
         </androidx.cardview.widget.CardView>
 

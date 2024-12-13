@@ -303,7 +303,7 @@ public class MemberCodeFragment extends BaseFragment {
 
     public void toBankOpen(){
         AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-            String token = AccountHelper.getInstance().getToken();
+//            String token = AccountHelper.getInstance().getToken();
             /*start(H5WebFragment.getInstance(Constant.isOnline() ?
                     "https://www.yijiago.com/yjsk_wisdom/oneCodePayment/index.html?isNeedUT=1" + "&ut=" + token :
                     "http://mb2c.lsyj.branch.oudianyun.com/yjsk_wisdom/oneCodePayment/index.html?isNeedUT=1"
@@ -545,7 +545,7 @@ public class MemberCodeFragment extends BaseFragment {
         Map<String, String> options = new HashMap<>();
         final String mobile = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
         options.put("idKeyWord", mobile);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("idType", "2");
         if (StringUtil.isEmpty(mobile)) {
             ToastUtil.alert(getContext(), "未获取到缓存手机号");
@@ -705,7 +705,7 @@ public class MemberCodeFragment extends BaseFragment {
             mTvTitleName.setTextColor(getResources().getColor(R.color.white));
             mMobile.setTextColor(getResources().getColor(R.color.color_333333));
             mLlMemberInfoTopBg.setBackgroundResource(R.mipmap.new_partner_code_bg_down);
-            mLlMemberInfoBg.setBackgroundResource(R.mipmap.partner_code_card_bg);
+//            mLlMemberInfoBg.setBackgroundResource(R.mipmap.partner_code_card_bg);
             //有效期
             mValidTime.setTextColor(getResources().getColor(R.color.color_333333));
             //会员成长值
@@ -723,7 +723,7 @@ public class MemberCodeFragment extends BaseFragment {
             mTvTitleName.setTextColor(getResources().getColor(R.color.color_333333));
             mMobile.setTextColor(getResources().getColor(R.color.white));
             mLlMemberInfoTopBg.setBackgroundResource(R.mipmap.new_partner_code_bg2);
-            mLlMemberInfoBg.setBackgroundResource(R.mipmap.partner_code_card_black_bg);
+//            mLlMemberInfoBg.setBackgroundResource(R.mipmap.partner_code_card_black_bg);
             //有效期
             mValidTime.setTextColor(getResources().getColor(R.color.white));
             //会员成长值
@@ -744,23 +744,23 @@ public class MemberCodeFragment extends BaseFragment {
      * @param type
      */
     private void setVipState(int type) {
-        switch (type) {
-            case 11:
-                mVip.setImageResource(R.mipmap.icon_vip1);
-                break;
-            case 12:
-                mVip.setImageResource(R.mipmap.icon_vip2);
-                break;
-            case 13:
-                mVip.setImageResource(R.mipmap.icon_vip3);
-                break;
-            case 14:
-                mVip.setImageResource(R.mipmap.icon_vip4);
-                break;
-            case 15:
-                mVip.setImageResource(R.mipmap.icon_vip5);
-                break;
-        }
+//        switch (type) {
+//            case 11:
+//                mVip.setImageResource(R.mipmap.icon_vip1);
+//                break;
+//            case 12:
+//                mVip.setImageResource(R.mipmap.icon_vip2);
+//                break;
+//            case 13:
+//                mVip.setImageResource(R.mipmap.icon_vip3);
+//                break;
+//            case 14:
+//                mVip.setImageResource(R.mipmap.icon_vip4);
+//                break;
+//            case 15:
+//                mVip.setImageResource(R.mipmap.icon_vip5);
+//                break;
+//        }
     }
 
     /**

@@ -17,12 +17,15 @@ import androidx.annotation.Nullable;
 
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.event.LoginSuccessEvent;
 import cn.walmart.app.event.UserEvent;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
@@ -55,6 +58,9 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
 
     @BindView(R.id.phone_code)
     EditText phone_code;
+
+    @BindView(R.id.invitation_code)
+    EditText invitation_code;
 
     @BindView(R.id.count_down_text)
     CountDownTimerButton countDownTimerButton;
@@ -136,7 +142,8 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
                 bt_login.setEnabled(s.length() == 6 && phone_number.getText().length() >= 11);
             }
         });
-
+        String shareCode = CacheUtil.getObject(App.getInstance(), "shareCode");
+        invitation_code.setText(shareCode);
         EventBus.getDefault().register(this);
         getEncryption();
     }
@@ -147,7 +154,7 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
         EventBus.getDefault().unregister(this);
     }
 
-    public boolean getCbChoice(){
+    public boolean getCbChoice() {
         return cb_item_choice.isChecked();
     }
 
@@ -155,7 +162,7 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.bt_login:
-                if(!cb_item_choice.isChecked()){
+                if (!cb_item_choice.isChecked()) {
                     showToast("请阅读并勾选用户协议");
                     return;
                 }
@@ -172,7 +179,7 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
                 } else {
                     tv_phone_error.setVisibility(View.INVISIBLE);
                 }
-                if(!cb_item_choice.isChecked()){
+                if (!cb_item_choice.isChecked()) {
                     privacyAgreementDialog();
                     return;
                 }
@@ -184,7 +191,7 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
 
     }
 
-    public void countDown(){
+    public void countDown() {
         countDownTimerButton.setStartTimerFlag(true);
         countDownTimerButton.setClickBeffor("获取验证码");
         countDownTimerButton.setClickAfter("s");
@@ -242,6 +249,7 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
 
     String version;
     String publicKey;
+
     private void getEncryption() {
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -251,7 +259,7 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
 
-                    if(result != null && result.getData() != null){
+                    if (result != null && result.getData() != null) {
                         version = result.getData().getVersion();
                         publicKey = result.getData().getPublicKey();
                     }
@@ -298,9 +306,11 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
         //String mobile = phone_number.getText().toString();
         String mobile = RSAEncryption.getRSAEncryption(version, publicKey, phone_number.getText().toString());
         String phoneCode = phone_code.getText().toString();
+        String shareCode = invitation_code.getText().toString();
         Map<String, Object> options = new HashMap<>();
         options.put("mobile", mobile);
         options.put("captchas", phoneCode);
+        options.put("shareCode", shareCode);
         options.put("deviceInfo", "{\"brand\":\"MOBILE\",\"loginAddress\":\"上海\"}");
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -312,12 +322,14 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
                 .subscribe(loginResult -> {
                     hideLoading();
                     if (loginResult != null && loginResult.getSuccess()) {//成功
+//                        CacheUtil.removePrefs(App.getInstance(), "shareCode");
                         //登陆成功 取得token
                         String token = loginResult.getData().getUt();
                         EventBus.getDefault().post(new LoginSuccessEvent(token, this));
 //                        showToast("登陆成功");
                     } else if (loginResult.getCode().equals("010019")) {
                         showToast("验证码输入错误，请重新输入");
+                        tv_code_error.setVisibility(View.VISIBLE);
                     } else {
                         showToast(loginResult.getMessage());
                     }

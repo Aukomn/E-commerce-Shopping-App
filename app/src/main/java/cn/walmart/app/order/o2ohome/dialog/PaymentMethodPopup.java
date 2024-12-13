@@ -7,6 +7,7 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
+import android.text.Html;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
@@ -222,10 +223,31 @@ public class PaymentMethodPopup extends BasePopupWindow {
 
         mImmediatelyPaymentBtn = findViewById(R.id.btn_immediately_payment);
         mImmediatelyPaymentBtn.setOnClickListener(onClickListener);
+        if(walmartCheckoutBean!=null){
+            List<PayGatewayListBean.PayGatewayList> payGatewayList = walmartCheckoutBean.getPayGatewayList();
+            setPaymentChannelVOList(PayGatewayInfo.getInstance().getPayGatewayListNew(payGatewayList, false, false));
+        }else {
+            getPayGatewayNew("0",orderCode,"1");
+        }
 
-        List<PayGatewayListBean.PayGatewayList> payGatewayList = walmartCheckoutBean.getPayGatewayList();
-        setPaymentChannelVOList(PayGatewayInfo.getInstance().getPayGatewayListNew(payGatewayList, false, false));
-
+    }
+    public void getPayGatewayNew(String isOverseas,String orderCode,String activityPlatform) {
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getPayGatewayWalmart("0", orderCode, "1")
+                .map(new ResultCodeTransformFunction<>())
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    Log.d("====getMessage==","=="+result.toString());
+                    mRechargeChannelItemAdapter.setNewData(PayGatewayInfo.getInstance().getPayGatewayList(result, false, true));
+                    if(!result.getCode().equals("0")){
+                        mFragment.showToast(""+result.getMessage());
+                    }
+                }, throwable -> {
+//                    mFragment.showToast(""+throwable.getMessage());
+                    Timber.e(throwable, throwable.getMessage());
+                });
     }
 
     public void setPaymentChannelVOList(List<PaymentChannelVO> paymentChannelVOList) {
@@ -239,6 +261,7 @@ public class PaymentMethodPopup extends BasePopupWindow {
 
     public class RechargeChannelItemAdapter extends BaseQuickAdapter<PaymentChannelVO, BaseViewHolderExt> {
         private PaymentChannelVO choiceOuterChannel;
+        public int possion=0;
 
         public RechargeChannelItemAdapter(@Nullable List<PaymentChannelVO> data) {
             super(R.layout.popup_recharge_channel_item, data);
@@ -262,34 +285,60 @@ public class PaymentMethodPopup extends BasePopupWindow {
                         cb_item_choice.setEnabled(false);
                         cb_item_choice.setClickable(false);
                     }
-                    helper.setText(R.id.tv_gift_card_tips, "当前可用余额（¥"+wftGiftCardBalanceTotal+"）");
+                    String ye = "当前可用余额（"+"<b><font color=\'#111314\'>" + "¥" + PriceUtils.zHuan22(wftGiftCardBalanceTotal)+ "</font></b>" +"）";
+                    helper.setText(R.id.tv_gift_card_tips, Html.fromHtml(ye));
                 }
             } else {
                 cb_item_choice.setEnabled(true);
                 cb_item_choice.setClickable(true);
             }
             cb_item_choice.setChecked(item.isChoice());
+            if(possion==helper.getLayoutPosition()){
+                choiceOuterChannel = item;
+                cb_item_choice.setChecked(true);
+                item.setChoice(true);
+            }else {
+                cb_item_choice.setChecked(false);
+                item.setChoice(false);
+            }
+            helper.getView(R.id.cb_item_choice).setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    possion=helper.getLayoutPosition();
+
+                    List<PaymentChannelVO> data = getData();
+                    for (PaymentChannelVO channelItem : data) {
+                        if(possion==helper.getLayoutPosition()){
+
+                            channelItem.setChoice(true);
+                        }else {
+                            channelItem.setChoice(false);
+                        }
+                    }
+                    notifyDataSetChanged();
+                }
+            });
             helper.loadImage(R.id.iv_logo, getContext(), item.getImg())
                     .setText(R.id.tv_promotion_msg, item.getApp_des())
                     .setGone(R.id.tv_promotion_msg, !TextUtils.isEmpty(item.getApp_des()))
                     .setGone(R.id.tv_gift_card_tips, PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id()))
-                    .setText(R.id.tv_channel_name, item.getApp_display_name())
-                    .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
-                        if (isChecked) {
-                            final List<PaymentChannelVO> data = getData();
-                            for (PaymentChannelVO channelItem : data) {
-                                channelItem.setChoice(false);
-                            }
-                            item.setChoice(true);
-                            choiceOuterChannel = item;
-                            notifyDataSetChanged();
-                        } else {
-                            // 如果是当前选中的CheckBox，则不允许取消选中
-                            if (item.equals(choiceOuterChannel)) {
-                                cb_item_choice.setChecked(true); // 重新设置为选中状态
-                            }
-                        }
-                    });
+                    .setText(R.id.tv_channel_name, item.getApp_display_name());
+//                    .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
+//                        if (isChecked) {
+//                            final List<PaymentChannelVO> data = getData();
+//                            for (PaymentChannelVO channelItem : data) {
+//                                channelItem.setChoice(false);
+//                            }
+//                            item.setChoice(true);
+//                            choiceOuterChannel = item;
+//                            notifyDataSetChanged();
+//                        } else {
+//                            // 如果是当前选中的CheckBox，则不允许取消选中
+//                            if (item.equals(choiceOuterChannel)) {
+//                                cb_item_choice.setChecked(true); // 重新设置为选中状态
+//                            }
+//                        }
+//                    });
         }
 
         public PaymentChannelVO getChoiceOuterChannel() {

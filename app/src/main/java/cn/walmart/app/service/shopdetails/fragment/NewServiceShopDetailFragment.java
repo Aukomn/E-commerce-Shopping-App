@@ -61,7 +61,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.globalshop.adapter.GlobalCouponsItemAdapter;
 import cn.walmart.app.group.fragment.GroupHomeFragment;
 import cn.walmart.app.login.AccountHelper;
@@ -401,7 +401,7 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
         map.put("areaCode", "310101");
         map.put("isAllChannel", 1);
         map.put("storeId", mStoreId);
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .searchList(map)
@@ -453,7 +453,7 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
         map.put("returnCustomFields", "operateType,merchantFlag,operateType,typeOfOperation,merchantRate");
         map.put("channelCode", -1);
         map.put("storeId", mStoreId);
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getSearchShopList(map)
@@ -489,7 +489,7 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
             e.printStackTrace();
         }
         RetrofitClient.getInstance().getNewApiService()
-                .queryShopFavorite(mStoreId, "3", "3", "2100001", userId)
+                .queryShopFavorite(mStoreId, "3", "3", "3000", userId)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -533,7 +533,7 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
         map.put("ignoreDelivery", 1);
         map.put("channelCode", -1);
         map.put("storeId", mStoreId);
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getSearchShopList(map)
@@ -688,7 +688,7 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
             e.printStackTrace();
         }
         RetrofitClient.getInstance().getNewApiService()
-                .getServiceShopComment("2100001", mCurNum + "", "3", "0", "0", userId, "3", "4", mStoreId)
+                .getServiceShopComment("3000", mCurNum + "", "3", "0", "0", userId, "3", "4", mStoreId)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -1277,7 +1277,7 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
     private void changeCollectionState() {
         if (mIsCollectShop == 0) {//未收藏
             RetrofitClient.getInstance().getNewApiService()
-                    .addShopFavorite(mStoreId, "3", "3", "2100001")
+                    .addShopFavorite(mStoreId, "3", "3", "3000")
                     .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
@@ -1288,7 +1288,7 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
                     });
         } else {
             RetrofitClient.getInstance().getNewApiService()
-                    .deleteShopFavorite(mStoreId, "3", "3", "2100001")
+                    .deleteShopFavorite(mStoreId, "3", "3", "3000")
                     .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
@@ -1304,7 +1304,7 @@ public class NewServiceShopDetailFragment extends BaseFragment implements View.O
     private void getCoupon() {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getStoreCouponThemeList(mStoreId, "2100001")
+                .getStoreCouponThemeList(mStoreId, "3000")
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())

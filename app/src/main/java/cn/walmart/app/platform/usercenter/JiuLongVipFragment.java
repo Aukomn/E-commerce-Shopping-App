@@ -118,7 +118,7 @@ public class JiuLongVipFragment extends BaseFragment {
             case R.id.online_recharge:
             case R.id.show_equity:
                 AccountHelper.getInstance().doLoginIfNeed(JiuLongVipFragment.this, (currentFragment) -> {
-                    String appData = Constant.getHost2()+"yjsk_wisdom/KowloonVIP/index.html?isNeedUT=1&t=123456";
+                    String appData = Constant.getHost2()+"yjsk_wisdom/KowloonVIP/lnvoiceindex.html?isNeedUT=1&t=123456";
                     String token = AccountHelper.getInstance().getToken();
                     String mobile = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
                     start(H5WebFragment.getInstance(appData + "&ut=" + token + "&mobile=" + mobile));
@@ -219,7 +219,7 @@ public class JiuLongVipFragment extends BaseFragment {
         Map<String, String> options = new HashMap<>();
         String mMobile = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
         options.put("idKeyWord", mMobile);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("idType", "2");
         RetrofitClient.getInstance()
                 .getNewApiService()

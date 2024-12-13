@@ -14,11 +14,12 @@ buildscript {
             allowInsecureProtocol = true
             url 'http://developer.huawei.com/repo/'
         }
+        maven { url 'https://developer.huawei.com/repo/' }
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:7.4.2'
-        classpath 'com.huawei.agconnect:agcp:1.4.2.300'
         classpath 'com.android.tools:r8:8.5.35'
+        classpath 'com.huawei.agconnect:agcp:1.6.0.300'
     }
 }
 
@@ -44,7 +45,11 @@ allprojects {
             allowInsecureProtocol = true
             url 'http://developer.huawei.com/repo/'
         }
-        maven { url "https://mvn.getui.com/nexus/content/repositories/releases/"}
+        maven { url "https://mvn.getui.com/nexus/content/repositories/releases/" }
+        maven { url 'https://developer.huawei.com/repo/' }
+        maven {
+            url 'https://developer.hihonor.com/repo/'
+        }
         maven {
             url "$storageUrl/download.flutter.io"
         }

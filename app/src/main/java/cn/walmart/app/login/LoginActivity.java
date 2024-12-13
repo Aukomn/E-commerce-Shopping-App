@@ -25,6 +25,7 @@ import androidx.annotation.Nullable;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.gyf.immersionbar.ImmersionBar;
+import com.sobot.chat.camera.util.DeviceUtil;
 import com.tencent.mm.opensdk.modelmsg.SendAuth;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
@@ -42,6 +43,7 @@ import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.activity.HyperBaseActivity;
 import cn.walmart.app.base.network.RetrofitClient;
@@ -57,13 +59,14 @@ import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
 import cn.walmart.app.launcher.bean.SignEntry;
 import cn.walmart.app.launcher.bean.SignEntryResponse;
+import cn.walmart.app.login.bean.DeviceInfo;
 import cn.walmart.app.login.bean.EncryptionBean;
 import cn.walmart.app.login.bean.LoginResult;
 import cn.walmart.app.login.bean.LoginUTBean;
+import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.bean.WXAccessTokenBean;
 import cn.walmart.app.login.bean.WXLoginResultBean;
 import cn.walmart.app.utils.CacheUtil;
-//import cn.walmart.app.utils.PushUtils;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
@@ -80,6 +83,7 @@ public class LoginActivity extends HyperBaseActivity {
 
     private boolean authing;
     private String unionLoginId;
+    private String shareCode;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -114,12 +118,20 @@ public class LoginActivity extends HyperBaseActivity {
             @Override
             public void afterTextChanged(Editable s) {
                 binding.btnLogin.setEnabled(s.length() == 11 && Objects.requireNonNull(binding.editPhoneSmsCode.getText()).length() == 6);
+                if (s.length() == 11) {
+                    binding.tvMobileError.setVisibility(StringUtil.isMoile(s.toString()) ? View.GONE : View.VISIBLE);
+                } else {
+                    binding.tvMobileError.setVisibility(View.GONE);
+                }
             }
         });
         binding.editPhoneSmsCode.addTextChangedListener(new OnSimpleTextWatcher() {
             @Override
             public void afterTextChanged(Editable s) {
                 binding.btnLogin.setEnabled(s.length() == 6 && Objects.requireNonNull(binding.editPhoneNumber.getText()).length() == 11);
+                if (binding.tvSmsCodeError.getVisibility() == View.VISIBLE) {
+                    binding.tvSmsCodeError.setVisibility(View.GONE);
+                }
             }
         });
     }
@@ -127,6 +139,9 @@ public class LoginActivity extends HyperBaseActivity {
     private void initView() {
         initPrivacyText();
         initSDKText();
+
+        shareCode = CacheUtil.loadPrefsString(App.getInstance(), "shareCode", "");
+//        binding.editPhoneInviteCode.setText(StringUtil.isEmpty(shareCode) ? "" : shareCode);
     }
 
     private Observable<List<EntryTerm>> fetchProtocol(int protocolId) {
@@ -161,7 +176,8 @@ public class LoginActivity extends HyperBaseActivity {
             showTipsDialog(0);
             return;
         }
-        if (!StringUtil.isMoile(Objects.requireNonNull(binding.editPhoneNumber.getText()).toString())) {
+        String phone = Objects.requireNonNull(binding.editPhoneNumber.getText()).toString();
+        if (!StringUtil.isMoile(phone)) {
             showToast("请输入正确手机号");
             return;
         }
@@ -169,12 +185,16 @@ public class LoginActivity extends HyperBaseActivity {
         Disposable subscribe = (binding.groupRegister.getVisibility() == View.VISIBLE ? bindPhone() : gotoLogin())
                 .flatMap(it -> {
                     final String json = CacheUtil.loadPrefsString(getApplicationContext(), "entry_protocol", null);
+                    CacheUtil.removePrefs(App.getInstance(), "shareCode");
                     final List<SignEntry> entries = new Gson().fromJson(json, new TypeToken<List<SignEntry>>() {
                     }.getType());
                     if (entries != null && it != null && it.getSuccess()) {
                         return signEntry(entries).flatMap(result -> Observable.just(it));
-                    } else {
+                    }
+                    if (it != null) {
                         return Observable.just(it);
+                    } else {
+                        return Observable.error(new RuntimeException("未知错误"));
                     }
                 })
                 .subscribe(result -> {
@@ -182,15 +202,16 @@ public class LoginActivity extends HyperBaseActivity {
                                 if (binding.groupRegister.getVisibility() == View.VISIBLE) {
                                     showToast("绑定成功");
                                 }
-                                if (result.getData().getIsNew()){
+                                if (result.getData().getIsNew()) {
                                     EventBus.getDefault().post(new MoneyCardEvent());
                                 }
-//                                PushUtils.setNoticeAndZD(this);
+                                UserInfoBean userInfoBean = getUserInfoBean(phone);
+                                AccountHelper.getInstance().setUserInfo(userInfoBean);
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
                             } else {
                                 assert result != null;
                                 if (result.getCode().equals("010019")) {
-                                    showToast("验证码输入错误，请重新输入");
+                                    binding.tvSmsCodeError.setVisibility(View.VISIBLE);
                                 } else {
                                     showToast(result.getMessage());
                                 }
@@ -202,6 +223,18 @@ public class LoginActivity extends HyperBaseActivity {
                             hideLoading();
                         }
                 );
+    }
+
+    @NonNull
+    private static UserInfoBean getUserInfoBean(String phone) {
+        UserInfoBean userInfoBean = new UserInfoBean();
+        UserInfoBean.UserInfo userInfo = new UserInfoBean.UserInfo();
+        String phoneNumber = phone.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
+        userInfo.setMobile(phoneNumber);
+        UserInfoBean.Data data = new UserInfoBean.Data();
+        data.setUserInfo(userInfo);
+        userInfoBean.setData(data);
+        return userInfoBean;
     }
 
     private void fetchSmsCode(View view) {
@@ -229,7 +262,7 @@ public class LoginActivity extends HyperBaseActivity {
                                         t -> {
                                         },
                                         () -> {
-                                            binding.tvLoginSmsCode.setText("获取验证码");
+                                            binding.tvLoginSmsCode.setText("重新获取");
                                             binding.tvLoginSmsCode.setTextColor(Color.parseColor("#0787F3"));
                                             binding.tvLoginSmsCode.setOnClickListener(this::fetchSmsCode);
                                         }
@@ -248,6 +281,7 @@ public class LoginActivity extends HyperBaseActivity {
     public void onLoginSuccess(LoginSuccessEvent event) {
         AccountHelper.getInstance().login(null, event.getToken());
         EventBus.getDefault().post(new UserEvent(this, UserEvent.TYPE_LOGIN));
+        showToast("登录成功");
         setResult(Activity.RESULT_OK);
         finish();
     }
@@ -294,7 +328,7 @@ public class LoginActivity extends HyperBaseActivity {
     private void initPrivacyText() {
         textSpannable(
                 binding.tvLoginPrivacy,
-                "我已认真阅读并同意沃尔玛到家《隐私政策》、《用户服务协议》并授权沃尔玛到家使用该账号信息",
+                "我已认真阅读并同意沃尔玛《隐私政策》和《用户服务协议》并授权沃尔玛使用该账号信息",
                 new String[]{"《隐私政策》", "《用户服务协议》"},
                 new View.OnClickListener[]{
                         view -> {
@@ -310,7 +344,7 @@ public class LoginActivity extends HyperBaseActivity {
     private void initSDKText() {
         textSpannable(
                 binding.tvLoginSdk,
-                "我已认真阅读并同意沃尔玛到家《SDK获取个人信息条款》和《与第三方共享信息条款》",
+                "我已认真阅读并同意沃尔玛《SDK获取个人信息条款》和《与第三方共享信息条款》",
                 new String[]{"《SDK获取个人信息条款》", "《与第三方共享信息条款》"},
                 new View.OnClickListener[]{
                         view -> {
@@ -334,14 +368,16 @@ public class LoginActivity extends HyperBaseActivity {
                     String phoneCode = Objects.requireNonNull(binding.editPhoneSmsCode.getText()).toString();
                     Map<String, Object> options = new HashMap<>();
                     String positioner = ShareInfo.getInstance().getPositioner();
-                    if (positioner == null){
-                        positioner= "";
+                    if (positioner == null) {
+                        positioner = "";
                     }
-                    options.put("positioner",positioner);
+                    options.put("positioner", positioner);
                     options.put("mobile", mobile);
+                    options.put("shareCode", shareCode);
                     options.put("captchas", phoneCode);
-                    options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
-                    options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
+//                    options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
+                    options.put("bpId", "");
+                    options.put("deviceInfo", getDeviceInfo());
                     return RetrofitClient.getInstance()
                             .getNewApiService()
                             .updateLogin(options)
@@ -409,7 +445,7 @@ public class LoginActivity extends HyperBaseActivity {
                     Map<String, Object> options = new HashMap<>();
                     options.put("openId", it.getOpenid());
                     options.put("token", it.getAccess_token());
-                    options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
+                    options.put("deviceInfo", getDeviceInfo());
                     return RetrofitClient.getInstance()
                             .getNewApiService()
                             .appLoginWXNew(options)
@@ -424,10 +460,11 @@ public class LoginActivity extends HyperBaseActivity {
                 .flatMap(it -> {
                     Map<String, Object> options = new HashMap<>();
                     String positioner = ShareInfo.getInstance().getPositioner();
-                    if (positioner == null){
-                        positioner= "";
+                    if (positioner == null) {
+                        positioner = "";
                     }
-                    options.put("positioner",positioner);
+                    options.put("positioner", positioner);
+                    options.put("shareCode", shareCode);
                     options.put("captchas", Objects.requireNonNull(binding.editPhoneSmsCode.getText()).toString());
                     options.put("mobile", RSAEncryption.getRSAEncryption(
                             it.getData().getVersion(),
@@ -436,7 +473,7 @@ public class LoginActivity extends HyperBaseActivity {
                     ));
                     options.put("unionLoginId", unionLoginId);
                     options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
-                    options.put("deviceInfo", "{\"OS\":\"Android 12\",\"brand\":\"huawei\",\"model\":\"FIN-AL60\",\"loginAddress\":\"辽宁省大连金州区\"}");
+                    options.put("deviceInfo", getDeviceInfo());
                     return RetrofitClient.getInstance()
                             .getNewApiService()
                             .bindUnionMobileNew(options)
@@ -444,6 +481,20 @@ public class LoginActivity extends HyperBaseActivity {
                             .subscribeOn(Schedulers.io())
                             .observeOn(AndroidSchedulers.mainThread());
                 });
+    }
+
+    private String getDeviceInfo() {
+        return new Gson().toJson(
+                new DeviceInfo(
+                        DeviceUtil.getAndroidOsVersion(),
+                        DeviceUtil.getBrand(),
+                        DeviceUtil.getModel(),
+                        ShareInfo.getInstance().getProvinceName() +
+                                ShareInfo.getInstance().getCityName() +
+                                ShareInfo.getInstance().getAreaName() +
+                                ShareInfo.getInstance().getAddress()
+                )
+        );
     }
 
     private void showTipsDialog(int source) {
@@ -458,7 +509,7 @@ public class LoginActivity extends HyperBaseActivity {
         TextView textView = dialog.findViewById(R.id.message);
         textSpannable(
                 textView,
-                "请阅读并同意沃尔玛到家《隐私政策》、《用户服务协议》、《SDK获取个人信息条款》、《与第三方共享信息条款》并授权沃尔玛到家使用该账号信息",
+                "请阅读并同意沃尔玛《隐私政策》、《用户服务协议》、《SDK获取个人信息条款》、《与第三方共享信息条款》并授权沃尔玛使用该账号信息",
                 new String[]{"《隐私政策》", "《用户服务协议》", "《SDK获取个人信息条款》", "《与第三方共享信息条款》"},
                 new View.OnClickListener[]{
                         view -> bumpProtocolPage(1001),

@@ -24,10 +24,30 @@ public class RefBean {
     private double price;
     private long mmpId;
     private int stockNum;
+    private String id;
+    private String shareTitle;
     private String storeName;
     private int volume4sale;
     private long categoryId;
+    private String categoryCode;
     private String channelCode;
+
+    public String getShareTitle() {
+        return shareTitle;
+    }
+
+    public void setShareTitle(String shareTitle) {
+        this.shareTitle = shareTitle;
+    }
+
+    public String getCategoryCode() {
+        return categoryCode;
+    }
+
+    public void setCategoryCode(String categoryCode) {
+        this.categoryCode = categoryCode;
+    }
+
     public void setMpName(String mpName) {
         this.mpName = mpName;
     }
@@ -47,6 +67,14 @@ public class RefBean {
     }
     public String getChannel() {
         return channel;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     public void setType(int type) {

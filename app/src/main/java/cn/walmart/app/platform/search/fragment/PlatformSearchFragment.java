@@ -20,9 +20,11 @@ import com.blankj.utilcode.util.ObjectUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseSectionQuickAdapter;
 import com.google.android.flexbox.FlexDirection;
+import com.google.android.flexbox.FlexLine;
 import com.google.android.flexbox.FlexWrap;
 import com.google.android.flexbox.FlexboxLayoutManager;
 import com.gyf.immersionbar.ImmersionBar;
+import com.sobot.chat.camera.util.DeviceUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import cn.walmart.app.R;
@@ -39,6 +41,8 @@ import cn.walmart.app.platform.search.bean.HotwordSearchBean;
 import cn.walmart.app.platform.search.bean.SearchHistoryEntity;
 import cn.walmart.app.platform.search.bean.ValuWordSearchBean;
 import cn.walmart.app.platform.search.event.SaveSearchHistoryEvent;
+import cn.walmart.app.platform.search.widget.MaxLineFlexboxLayoutManager;
+import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;
@@ -82,6 +86,8 @@ public class PlatformSearchFragment extends BaseFragment {
     public static final String SEARCH_HINT = "searchHint";
     public static final String IS_NEW_UI = "isNewUi";
 
+    private static final int REQUEST_CODE = 1028;
+
     @BindView(R.id.et_keyword)
     EditText mKeywordET;
 
@@ -111,6 +117,7 @@ public class PlatformSearchFragment extends BaseFragment {
     //cms业态带来的搜索提示文字
     private String searchHint;
     private boolean isNewUi;
+    private boolean foldSearchKeywordList = true;
 
     public static SupportFragment newInstance() {
         PlatformSearchFragment fragment = new PlatformSearchFragment();
@@ -205,6 +212,7 @@ public class PlatformSearchFragment extends BaseFragment {
                 .statusBarColor(R.color.color_F3F5F6)
                 .init();
         _getSearchHistoryListFromLocalAndRefreshUI();
+        showSoftInputFromWindow(_mActivity, mKeywordET);
     }
 
     @Override
@@ -242,22 +250,85 @@ public class PlatformSearchFragment extends BaseFragment {
         mKeywordItemAdapter.setOnItemChildClickListener((adapter, view, position) -> {
             switch (view.getId()) {
                 case R.id.tv_clear_search_record:
-                    PromptPopup promptPopup = new PromptPopup(getContext());
-                    promptPopup.setContent("是否清空历史记录？");
-                    promptPopup.withConfirmClick(v -> {
-                        clearSearchHistory();
-                        _getSearchHistoryListFromLocalAndRefreshUI();
-                    }, true);
-                    promptPopup.showPopupWindow();
+                    new PromptNewPopup(getContext()).setImg()
+                            .setContent("是否清空历史记录")
+                            .setLeftText("取消")
+                            .setRightText("清空")
+                            .withRightClick(new View.OnClickListener() {
+                                @Override
+                                public void onClick(View v) {
+                                    clearSearchHistory();
+                                    _getSearchHistoryListFromLocalAndRefreshUI();
+                                }
+                            })
+                            .showPopupWindow();
                     break;
                 case R.id.tv_keyword:
                     doSearch(mKeywordItemAdapter.getItem(position).t);
                     break;
+                case R.id.iv_keyword_fold:
+                    foldSearchKeywordList = false;
+                    _getSearchHistoryListFromLocalAndRefreshUI();
+                    break;
+            }
+        });
+        MaxLineFlexboxLayoutManager flexboxLayoutManager = new MaxLineFlexboxLayoutManager(getContext(), FlexDirection.ROW, FlexWrap.WRAP);
+        mKeywordRecordRV.setLayoutManager(flexboxLayoutManager);
+        flexboxLayoutManager.setOnLayoutCompletedListener(new MaxLineFlexboxLayoutManager.OnLayoutCompletedListener() {
+            @Override
+            public void onLayoutCompleted(RecyclerView.State state) {
+                Log.d("Alex", "onLayoutCompleted");
+                if (!foldSearchKeywordList) {
+                    if (mKeywordVagueRV.getVisibility() == View.INVISIBLE) {
+                        mKeywordRecordRV.setVisibility(View.VISIBLE);
+                    }
+                    return;
+                }
+                int showItemCount = 0;
+                int countLine = 3;
+                List<FlexLine> flexLines = flexboxLayoutManager.getFlexLines();
+                if (flexLines.size() <= 3) {//第一行item是header
+                    if (mKeywordVagueRV.getVisibility() == View.INVISIBLE) {
+                        mKeywordRecordRV.setVisibility(View.VISIBLE);
+                    }
+                    return;
+                }
+                for (FlexLine flexLine : flexLines) {
+                    int itemCount = flexLine.getItemCount();
+                    if (countLine <= 0) {
+                        break;
+                    }
+                    countLine--;
+                    showItemCount += itemCount;
+                    // 处理每行的数量
+                    Log.d("Alex", "Line item count: " + itemCount);
+                }
+                showItemCount -= 1;
+                Log.d("Alex", "2 line item count = " + showItemCount);
+
+                int finalShowItemCount = showItemCount;
+                post(new Runnable() {
+                    @Override
+                    public void run() {
+                        List<SectionEntityImpl<String>> keywordList = mKeywordItemAdapter.getData();
+                        List<SectionEntityImpl<String>> keywordListNew = new ArrayList<>();
+                        keywordListNew.addAll(keywordList.subList(0, finalShowItemCount));
+                        keywordListNew.add(new SectionEntityImpl<>("展开"));
+                        mKeywordItemAdapter.setNewData(keywordListNew);
+                        if (mKeywordVagueRV.getVisibility() == View.INVISIBLE) {
+                            mKeywordRecordRV.setVisibility(View.VISIBLE);
+                        }
+//                        keywordList.subList(finalShowItemCount, keywordList.size()).clear();
+//                        mKeywordItemAdapter.notifyDataSetChanged();
+                    }
+                });
             }
         });
 
-        mKeywordRecordRV.setLayoutManager(new FlexboxLayoutManager(getContext(), FlexDirection.ROW, FlexWrap.WRAP));
+//        FlexboxLayoutManager layoutManager=new FlexboxLayoutManager(getContext(), FlexDirection.ROW, FlexWrap.WRAP);
+//        mKeywordRecordRV.setLayoutManager(layoutManager);
         mKeywordRecordRV.setAdapter(mKeywordItemAdapter);
+
 
         mFragmentContainer = findViewById(R.id.fragment_container);
 
@@ -311,8 +382,13 @@ public class PlatformSearchFragment extends BaseFragment {
             @Override
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                 String key = fuzzySearchAdapter.getItem(i).keyword;
-                doSearch(key);
-                hideSoftInput();
+                if (key.equals("展开")) {
+                    foldSearchKeywordList = false;
+                    _getSearchHistoryListFromLocalAndRefreshUI();
+                } else {
+                    doSearch(key);
+                    hideSoftInput();
+                }
             }
         });
 
@@ -345,7 +421,6 @@ public class PlatformSearchFragment extends BaseFragment {
 //        });
 
         getSearchHistory();
-        showSoftInputFromWindow(_mActivity, mKeywordET);
     }
 
     @OnClick({R.id.iv_goback, R.id.tv_search})
@@ -402,7 +477,7 @@ public class PlatformSearchFragment extends BaseFragment {
 //        Log.i("Alex", "getHotSearchKeywords");
 //        RetrofitClient.getInstance()
 //                .getNewApiService()
-//                .getAdSource("3", ShareInfo.getInstance().getAreaCode(), "2100001", "searchword,hotword", "0", "A0000089C5A75B", "HOME")
+//                .getAdSource("3", ShareInfo.getInstance().getAreaCode(), "3000", "searchword,hotword", "0", "A0000089C5A75B", "HOME")
 //                .map(new ResultCodeTransformFunction<>())
 //                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
 //                .subscribeOn(Schedulers.io())
@@ -470,6 +545,7 @@ public class PlatformSearchFragment extends BaseFragment {
      *
      * @param keyword 搜索关键词
      */
+
     private void doSearch(String keyword) {
         if (TextUtils.isEmpty(keyword)) {
             return;
@@ -482,7 +558,7 @@ public class PlatformSearchFragment extends BaseFragment {
         appendSearchHistoryToLocal(keyword);
 
         ISupportFragment preFragment = getPreFragment();
-        start(SearchAllFragment.newInstance(keyword));
+        startForResult(SearchAllFragment.newInstance(keyword), REQUEST_CODE);
 //        start(GoodsDetailFragment.newInstance("2411130000008703"));
 
         // 跳转搜索结果页
@@ -583,8 +659,16 @@ public class PlatformSearchFragment extends BaseFragment {
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, SectionEntityImpl<String> item) {
-            helper.setText(R.id.tv_keyword, item.t)
-                    .addOnClickListener(R.id.tv_keyword);
+            if (item.t.equals("展开")) {
+                helper.getView(R.id.tv_keyword).setVisibility(View.GONE);
+                helper.getView(R.id.iv_keyword_fold).setVisibility(View.VISIBLE);
+                helper.addOnClickListener(R.id.iv_keyword_fold);
+            } else {
+                helper.getView(R.id.tv_keyword).setVisibility(View.VISIBLE);
+                helper.getView(R.id.iv_keyword_fold).setVisibility(View.GONE);
+                helper.setText(R.id.tv_keyword, item.t);
+                helper.addOnClickListener(R.id.tv_keyword);
+            }
         }
     }
 
@@ -594,7 +678,7 @@ public class PlatformSearchFragment extends BaseFragment {
         Log.i("Alex", "getSearchGoodsByKeyword");
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getSearchValuList("2100001", "3", keyword)
+                .getSearchValuList("3000", "3", keyword)
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -682,7 +766,7 @@ public class PlatformSearchFragment extends BaseFragment {
         Log.i("Alex", "getSearchHistoryListFromServer");
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getSearchHistoryList(50, 0, "38400000-8cf0-11bd-b23e-10b96e4ef00d")
+                .getSearchHistoryList(50, 0, DeviceUtil.getDeviceId(getContext()))
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -696,23 +780,48 @@ public class PlatformSearchFragment extends BaseFragment {
                 });
     }
 
+    @Override
+    public void onFragmentResult(int requestCode, int resultCode, Bundle data) {
+        super.onFragmentResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_CODE && resultCode == RESULT_OK && data != null) {
+            boolean clearKeyword = data.getBoolean(SearchAllFragment.RESULT_CLEAR_KEYWORD);
+            if (clearKeyword) {
+                mKeywordET.setText("");
+            }
+        }
+    }
+
+    /**
+     * 节省网络请求，使用本地缓存的数据
+     */
     private void _getSearchHistoryListFromLocalAndRefreshUI() {
         Log.i("Alex", "getHistoryKeywordListFromLocal");
         final String history = CacheUtil.loadPrefsString(getContext()
                 , Constant.prefs.KEY_SEARCH_RECORD, "");
         if (TextUtils.isEmpty(history)) {
+            findViewById(R.id.fragment_container).setBackgroundColor(0xFFFFFFFF);
             return;
         }
         final String[] searchHistoryList = history.split("\\|");
         if (searchHistoryList.length == 0) {
+            findViewById(R.id.fragment_container).setBackgroundColor(0xFFFFFFFF);
             return;
         }
+        findViewById(R.id.fragment_container).setBackgroundResource(R.drawable.shape_bg_white_top_co_12);
         List<SectionEntityImpl<String>> keywordList = new ArrayList<>();
-        keywordList.add(new SectionEntityImpl<>(true, "历史搜索"));
+        keywordList.add(new SectionEntityImpl<>(true, "最近搜索"));
+        int count = 0;
         for (String keyword : searchHistoryList) {
             keywordList.add(new SectionEntityImpl<>(keyword));
+            count++;
+            if (count >= 10) {// 只展示10个
+                break;
+            }
         }
         if (mKeywordItemAdapter != null) {
+            if (foldSearchKeywordList) {
+                mKeywordRecordRV.setVisibility(View.INVISIBLE);
+            }
             mKeywordItemAdapter.setNewData(keywordList);
         }
     }
@@ -722,7 +831,7 @@ public class PlatformSearchFragment extends BaseFragment {
         Log.i("Alex", "clearSearchHistoryListFromServer");
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .deleteSearchHistoryList(50, 0, "38400000-8cf0-11bd-b23e-10b96e4ef00d")
+                .deleteSearchHistoryList(10, 0, DeviceUtil.getDeviceId(getContext()))
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())

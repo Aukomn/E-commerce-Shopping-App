@@ -18,6 +18,7 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.platform.usercenter.bean.LookInvoiceData;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.StateButton;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -55,6 +56,8 @@ public class LookInvoiceFragment extends BaseFragment {
     TextView tv_PhoneNum;
     @BindView(R.id.tv_email)
     TextView tv_email;
+    @BindView(R.id.commit_btn)
+    StateButton commit_btn;
 
     public static LookInvoiceFragment newInstance(String param1, String param2) {
         LookInvoiceFragment fragment = new LookInvoiceFragment();
@@ -96,11 +99,14 @@ public class LookInvoiceFragment extends BaseFragment {
 
     private void initView() {
     }
-    @OnClick({R.id.iv_goback})
+    @OnClick({R.id.iv_goback,R.id.commit_btn})
     public void OnEvenView(View view) {
         switch (view.getId()) {
             case R.id.iv_goback:
                 pop();
+                break;
+            case R.id.commit_btn:
+                start(LookInvoicingFragment.newInstance(imageUrl+"", ""));
                 break;
         }
     }
@@ -114,7 +120,7 @@ public class LookInvoiceFragment extends BaseFragment {
                 .subscribe(result -> {
                     DialogUtil.dismissLoadingDialog();
                     if(result.success){
-                        Log.d("=====发票==","=="+result.data);
+                        Log.d("=====发票==","=="+result.data.pdfUrl);
                         bindDataView(result);
                     } else {
                         showToast(result.message);
@@ -128,14 +134,17 @@ public class LookInvoiceFragment extends BaseFragment {
                 });
 
     }
+    private String imageUrl;
     private void bindDataView(LookInvoiceData result){
         LookInvoiceData.DataDTO dataDTO=result.data;
+        imageUrl=dataDTO.pdfUrl;
         switch (dataDTO.invoiceStatus){//发票状态:0开票中,1成功,2有售后,3红冲,4失败, 5待开票,6红冲成功
             case 0:
                 tv_invoiceStuta.setText("开票中");
                 break;
             case 1:
                 tv_invoiceStuta.setText("已开票");
+                commit_btn.setVisibility(View.VISIBLE);
                 break;
             case 2:
                 tv_invoiceStuta.setText("有售后");

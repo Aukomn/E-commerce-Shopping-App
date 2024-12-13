@@ -63,7 +63,7 @@ import cn.walmart.app.base.network.HttpSchedulers;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.ShareInfoBean;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.bean.ShareRequestItem;
@@ -140,6 +140,7 @@ public class ServiceOrderDetailFragment extends BaseFragment {
     TextView tv_invoice;
     @BindView(R.id.tv_remarks)
     TextView tv_remarks;
+
     @BindView(R.id.tv_ali_pay_amount)
     TextView tv_ali_pay_amount;
     @BindView(R.id.tv_add_comment)
@@ -608,7 +609,9 @@ public class ServiceOrderDetailFragment extends BaseFragment {
      * @param needPaymentAmount 支付金额
      */
     private void showPaymentPopup(String orderCode, double needPaymentAmount, boolean isRecharge) {
-        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), isRecharge, this);
+//        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), isRecharge, this);
+        PaymentPopup mPaymentPopup = new PaymentPopup(getContext(), (BaseFragment) getParentFragment(),orderCode,needPaymentAmount+"");
+
         mPaymentPopup.setOnPaymentListener(() -> {
             //付款成功，刷新列表
             getDetailInfo();
@@ -1403,7 +1406,7 @@ public class ServiceOrderDetailFragment extends BaseFragment {
         Map<String, Object> options = new HashMap<>();
         options.put("type", "52");
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("guid", userId);
         options.put("bizValue", result.getOrders().get(0).getSoCommunityGroupon().getHermesId());
         if (!TextUtils.isEmpty(result.getOrders().get(0).getSoCommunityGroupon().getCaptainId())) {

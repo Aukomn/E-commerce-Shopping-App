@@ -292,7 +292,7 @@ public class GlobalShopHomeWidgetFragment extends HomeShopBaseFragment {
         hasPromotionTags = false;
         Map<String, Object> options = new HashMap<>();
         options.put("storeId", mShopId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .queryStorePromotionTags(options)
@@ -767,7 +767,7 @@ public class GlobalShopHomeWidgetFragment extends HomeShopBaseFragment {
         Map<String, Object> options = new HashMap<>();
         options.put("areaCode", ShareInfo.getInstance().getAreaCode());
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance().getNewApiService()
                 .getCartCount(options)
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
@@ -926,7 +926,7 @@ public class GlobalShopHomeWidgetFragment extends HomeShopBaseFragment {
         }
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .queryShopFavorite(mShopId, "3", "3", "2100001", "")
+                .queryShopFavorite(mShopId, "3", "3", "3000", "")
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -983,7 +983,7 @@ public class GlobalShopHomeWidgetFragment extends HomeShopBaseFragment {
             }
             RetrofitClient.getInstance()
                     .getNewApiService()
-                    .addShopFavorite(mShopId, "3", "3", "2100001")
+                    .addShopFavorite(mShopId, "3", "3", "3000")
                     .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
@@ -999,7 +999,7 @@ public class GlobalShopHomeWidgetFragment extends HomeShopBaseFragment {
             }
             RetrofitClient.getInstance()
                     .getNewApiService()
-                    .deleteShopFavorite(mShopId, "3", "3", "2100001")
+                    .deleteShopFavorite(mShopId, "3", "3", "3000")
                     .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
@@ -1016,7 +1016,7 @@ public class GlobalShopHomeWidgetFragment extends HomeShopBaseFragment {
     private void getCoupon() {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getStoreCouponThemeList(mShopId, "2100001")
+                .getStoreCouponThemeList(mShopId, "3000")
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())

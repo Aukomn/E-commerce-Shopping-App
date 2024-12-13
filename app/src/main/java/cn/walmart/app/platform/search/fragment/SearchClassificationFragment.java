@@ -45,7 +45,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.search.adapter.GridGoodsAdapter;
@@ -340,7 +340,7 @@ public class SearchClassificationFragment extends BaseFragment implements OnRefr
     @SuppressLint("CheckResult")
     private void getSearchList() {
         Map<String, Object> map = new HashMap<>();
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("areaCode", ShareInfo.getInstance().getAreaCode());
         map.put("pageSize", 20);
         map.put("platformId", 3);

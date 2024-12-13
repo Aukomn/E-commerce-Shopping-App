@@ -38,7 +38,7 @@ public class CategoryPopup {
         popupWindow.showAsDropDown(view);
         binding.btnPackUp.setOnClickListener(v -> popupWindow.dismiss());
         PrimaryCategoryAdapter adapter = new PrimaryCategoryAdapter();
-        binding.recyclerView.setLayoutManager(new GridLayoutManager(context, 5));
+        binding.recyclerView.setLayoutManager(new GridLayoutManager(context, 4));
         binding.recyclerView.setItemAnimator(null);
         binding.recyclerView.setAdapter(adapter);
         adapter.setNewData(data);
@@ -51,6 +51,8 @@ public class CategoryPopup {
             popupWindow.dismiss();
 
         });
+
+        binding.emptyArea.setOnClickListener(v -> popupWindow.dismiss());
     }
 
     public static void showAllThreeCategory(Context context, View view, List<SecondaryCategoryEntity> data, ThreeCategoryCallback callback) {
@@ -78,6 +80,7 @@ public class CategoryPopup {
             callback.callback(adapter.getItem(i), i);
             popupWindow.dismiss();
         });
+        binding.emptyArea.setOnClickListener(v -> popupWindow.dismiss());
     }
 
     public static void showPriceSort(Context context, View view, PriceSortCallback callback) {

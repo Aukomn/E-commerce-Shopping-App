@@ -108,7 +108,7 @@ public class MyCouponHistoryListFragment extends BaseFragment {
         options.put("platformId", 3);
         options.put("myCouponType", myCouponType);
         options.put("couponStatus", couponStatus);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .couponNew(options)
@@ -144,12 +144,12 @@ public class MyCouponHistoryListFragment extends BaseFragment {
                 case "2"://已使用
                     couponsItemAdapter = new MyCouponAdapter(couponStatus, myCouponType, couponList);
                     checkNoMoreData(couponList);
-                    couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_USED_COUPONS));
+//                    couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_USED_COUPONS));
                     break;
                 case "3"://已过期
                     couponsItemAdapter = new MyCouponAdapter(couponStatus, myCouponType, couponList);
                     checkNoMoreData(couponList);
-                    couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_EXPARI_COUPONS));
+//                    couponsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_EXPARI_COUPONS));
                     break;
             }
             couponsItemAdapter.setLoadMoreView(new YJGLoadMoreView());

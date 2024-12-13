@@ -21,7 +21,7 @@ import com.youth.banner.listener.OnBannerListener;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
 import cn.walmart.app.group.fragment.PeriodAllGoodsFragment;
 import cn.walmart.app.utils.ToastUtil;

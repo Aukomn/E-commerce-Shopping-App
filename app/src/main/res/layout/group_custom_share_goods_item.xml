@@ -46,7 +46,7 @@
             android:layout_alignTop="@+id/card"
             android:layout_marginTop="@dimen/dp_5"
             android:visibility="gone"
-            android:src="@mipmap/group_costom_share_zhutui" />
+/>
 
 
         <cn.walmart.app.widget.TagTextView

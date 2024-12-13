@@ -30,6 +30,7 @@ import cn.walmart.app.platform.goods.bean.GuiGeBean;
 import cn.walmart.app.platform.home.bean.ShopStateBean;
 import cn.walmart.app.platform.search.bean.BusinessTime;
 import cn.walmart.app.platform.search.bean.ShopBean;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.TimerHelper;
 import cn.walmart.app.widget.recyclerView.itementity.SectionEntityImpl;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -76,6 +77,11 @@ public class TemporaryStoragePopup extends BasePopupWindow {
                     dismiss();
                     break;
                 case R.id.tv_sure:
+                    Log.v("dsasssss","=="+selectLocation+"=="+selectAvailable);
+                    if(StringUtil.isEmpty(selectLocation) && !StringUtil.isEmpty(selectAvailable)){
+                        //这种情况，不做任何操作
+                        return;
+                    }
                     mCallBack.callBack();
                     dismiss();
                     break;
@@ -125,6 +131,9 @@ public class TemporaryStoragePopup extends BasePopupWindow {
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.PlaceList item) {
             helper.setText(R.id.tv_name, item.getName());
+            if(item.getChecked() == 1){
+                selectLocation = item.getName();
+            }
             helper.setBackgroundRes(R.id.tv_name, item.getChecked() == 1 ? R.drawable.bg_cfe9ff_r34 : R.drawable.bg_f3f5f6_r34);
             helper.setTextColor(R.id.tv_name, item.getChecked() == 1 ? Color.parseColor("#0787F3") : Color.parseColor("#111314"));
             helper.setOnClickListener(R.id.tv_name, new View.OnClickListener() {
@@ -142,11 +151,15 @@ public class TemporaryStoragePopup extends BasePopupWindow {
                 }
                 bean.setChecked(1);
                 selectLocation = bean.getName();
+            } else if (bean.getChecked() == 1){
+                bean.setChecked(0);
+                selectLocation = "";
             }
             notifyDataSetChanged();
         }
     }
 
+    String selectAvailable;
     class RangeItemAdapter extends BaseQuickAdapter<WalmartCheckoutBean.ScopeList, BaseViewHolderExt> {
         public RangeItemAdapter(@Nullable List<WalmartCheckoutBean.ScopeList> data) {
             super(R.layout.delivery_location_name, data);
@@ -155,6 +168,9 @@ public class TemporaryStoragePopup extends BasePopupWindow {
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.ScopeList item) {
             helper.setText(R.id.tv_name, item.getName());
+            if(item.getChecked() == 1){
+                selectAvailable = item.getName();
+            }
             helper.setBackgroundRes(R.id.tv_name, item.getChecked() == 1 ? R.drawable.bg_cfe9ff_r34 : R.drawable.bg_f3f5f6_r34);
             helper.setTextColor(R.id.tv_name, item.getChecked() == 1 ? Color.parseColor("#0787F3") : Color.parseColor("#111314"));
             helper.setOnClickListener(R.id.tv_name, new View.OnClickListener() {
@@ -171,6 +187,10 @@ public class TemporaryStoragePopup extends BasePopupWindow {
                     item.setChecked(0);
                 }
                 bean.setChecked(1);
+                selectAvailable = bean.getName();
+            } else if (bean.getChecked() == 1){
+                bean.setChecked(0);
+                selectAvailable = "";
             }
             notifyDataSetChanged();
         }

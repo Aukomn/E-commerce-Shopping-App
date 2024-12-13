@@ -280,7 +280,8 @@ public abstract class CheckoutBaseFragment extends BaseFragment {
      * 返回确认弹框
      */
     protected void confirmCancelSettlement() {
-        new PromptNewPopup(getContext()).setImg()
+        pop();
+        /*new PromptNewPopup(getContext()).setImg()
                 .setContent("介么多的折扣，您确定要错过吗？")
                 .setLeftText("忍痛拒绝")
                 .setRightText("我再瞅瞅")
@@ -291,7 +292,7 @@ public abstract class CheckoutBaseFragment extends BaseFragment {
                         pop();
                     }
                 })
-                .showPopupWindow();
+                .showPopupWindow();*/
     }
 
     private void activateWalletSavings(String activityCode) {
@@ -320,6 +321,12 @@ public abstract class CheckoutBaseFragment extends BaseFragment {
         }
         if("130029".equals(code)){
             message = "因收货地址变更，商品信息有变化，请返回购物车重新确认";
+        }
+        if("130401".equals(code)){
+            message = "商品信息有变化，请返回购物车重新确认";
+        }
+        if("280094".equals(code)){
+            message = "结算页停留时间过长，请返回购物车，重新提交";
         }
         new PromptNewPopup(getContext())
                 .setContent(message)

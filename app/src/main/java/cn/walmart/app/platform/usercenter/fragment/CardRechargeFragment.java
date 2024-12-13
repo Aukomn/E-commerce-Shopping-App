@@ -467,7 +467,7 @@ public class CardRechargeFragment extends BaseFragment implements View.OnClickLi
         if(/*PaymentChannelVO.TYPE_CZ_YL_WE_CHAT.equals(appId)*/platformId == 1 && !("702".equals(appId) || "703".equals(appId))){
             DialogUtil.dismissLoadingDialog();
             //银联微信支付
-            options.put("ut", AccountHelper.getInstance().getToken());
+//            options.put("ut", AccountHelper.getInstance().getToken());
             checkoutCmbWXPay(options);
         }else {
             RetrofitClient.getInstance()
@@ -832,7 +832,7 @@ public class CardRechargeFragment extends BaseFragment implements View.OnClickLi
 
         Map<String, String> options = new HashMap<>();
         options.put("idKeyWord", mobile);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("idType", "2");
 
         RetrofitClient.getInstance()

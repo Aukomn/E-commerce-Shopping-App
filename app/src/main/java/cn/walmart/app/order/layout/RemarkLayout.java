@@ -133,7 +133,7 @@ public class RemarkLayout extends LinearLayout {
      * "platformId": 3,
      * "id": 0,
      * "remark": "那你就买",
-     * "companyId": 2100001
+     * "companyId": 3000
      * }
      */
     @SuppressLint("CheckResult")

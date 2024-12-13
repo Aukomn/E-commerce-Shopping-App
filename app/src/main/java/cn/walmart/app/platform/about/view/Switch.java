@@ -15,8 +15,8 @@ public class Switch extends View implements View.OnClickListener {
 
     private Context mContext;
     private Paint mPaint;
-    private float width,height;
-    private boolean isOpen=true;
+    private float width, height;
+    private boolean isOpen = false;
     private RectF oval;
 
     public Switch(Context context) {
@@ -41,10 +41,10 @@ public class Switch extends View implements View.OnClickListener {
     }
 
     private void init(Context context) {
-        mContext=context;
+        mContext = context;
         //设置宽高
-        width= DensityUtils.dip2px(mContext, 45);
-        height=width/2;
+        width = DensityUtils.dip2px(mContext, 45);
+        height = width / 2;
         mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         setOnClickListener(this);
         oval = new RectF(0, 0, width, height);
@@ -55,23 +55,23 @@ public class Switch extends View implements View.OnClickListener {
         super.onDraw(canvas);
 
         //根据控件当前状态设置画笔颜色
-        if(isOpen){
+        if (isOpen) {
             mPaint.setColor(Color.parseColor("#FF0787F3"));
-        }else{
+        } else {
             mPaint.setColor(Color.GRAY);
         }
         mPaint.setStyle(Paint.Style.FILL);// 充满
 
         //画底层圆角矩形
-        canvas.drawRoundRect(oval,height/2 , width/4, mPaint);// 第二个参数是x半径，第三个参数是y半径
+        canvas.drawRoundRect(oval, height / 2, width / 4, mPaint);// 第二个参数是x半径，第三个参数是y半径
 
         //画开关圆圈 将画笔颜色设为白色
         mPaint.setColor(Color.WHITE);
         //根据控件当前状态判断将圆圈画在左边还是右边
-        if(isOpen){
-            canvas.drawCircle(width/4*3, height/2, height/2-DensityUtils.dip2px(mContext, 2), mPaint);
-        }else{
-            canvas.drawCircle(width/4, height/2, height/2-DensityUtils.dip2px(mContext, 2), mPaint);
+        if (isOpen) {
+            canvas.drawCircle(width / 4 * 3, height / 2, height / 2 - DensityUtils.dip2px(mContext, 2), mPaint);
+        } else {
+            canvas.drawCircle(width / 4, height / 2, height / 2 - DensityUtils.dip2px(mContext, 2), mPaint);
         }
     }
 
@@ -108,7 +108,7 @@ public class Switch extends View implements View.OnClickListener {
         if (specMode == MeasureSpec.EXACTLY) {
             result = specSize;
         } else {
-            result = (int) DensityUtils.dip2px(mContext, 45)/2 + getPaddingTop() + getPaddingBottom();
+            result = (int) DensityUtils.dip2px(mContext, 45) / 2 + getPaddingTop() + getPaddingBottom();
             if (specMode == MeasureSpec.AT_MOST) {
                 result = Math.min(result, specSize);
             }
@@ -121,16 +121,16 @@ public class Switch extends View implements View.OnClickListener {
      */
     @Override
     public void onClick(View view) {
-        isOpen=!isOpen;
+        isOpen = !isOpen;
         postInvalidate();
     }
 
     /**
      * 打开控件开关
      */
-    public void open(){
-        if(!isOpen){
-            isOpen=true;
+    public void open() {
+        if (!isOpen) {
+            isOpen = true;
             postInvalidate();
         }
     }
@@ -138,18 +138,19 @@ public class Switch extends View implements View.OnClickListener {
     /**
      * 关闭控件开关
      */
-    public void close(){
-        if(isOpen){
-            isOpen=false;
+    public void close() {
+        if (isOpen) {
+            isOpen = false;
             postInvalidate();
         }
     }
 
     /**
      * 获取控件状态
+     *
      * @return
      */
-    public boolean isOpen(){
+    public boolean isOpen() {
         return isOpen;
     }
 }

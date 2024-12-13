@@ -52,15 +52,17 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/tv_reviews_title" />
 
-        <LinearLayout
-            android:id="@+id/ll_reviews_layout"
+        <cn.walmart.app.detail.widget.LimitedFlexboxLayout
+            android:id="@+id/fl_reviews_layout"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="6dp"
             android:layout_marginEnd="12dp"
             android:layout_marginBottom="12dp"
-            android:orientation="horizontal"
+            app:alignItems="stretch"
+            app:flexWrap="nowrap"
+            app:justifyContent="flex_start"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_reviews_title" />
@@ -73,13 +75,27 @@
             android:paddingEnd="12dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/ll_reviews_layout">
+            app:layout_constraintTop_toBottomOf="@id/fl_reviews_layout">
 
             <include
                 android:id="@+id/layout_reviews_item"
                 layout="@layout/layout_reviews_item"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/tv_reviews_img_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|bottom"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/shape_000000_50_lt_rb_r"
+                android:paddingStart="4dp"
+                android:paddingTop="1dp"
+                android:paddingEnd="4dp"
+                android:paddingBottom="1dp"
+                android:textColor="@color/white"
+                android:textSize="11sp" />
 
         </FrameLayout>
 

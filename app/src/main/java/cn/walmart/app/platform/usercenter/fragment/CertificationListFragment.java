@@ -57,7 +57,7 @@ public class CertificationListFragment extends BaseFragment implements View.OnCl
         CertificationListAdapter certificationListAdapter = new CertificationListAdapter(null);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getRealNameAuthList(options)

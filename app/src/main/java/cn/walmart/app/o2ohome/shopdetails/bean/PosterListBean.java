@@ -12,7 +12,7 @@ public class PosterListBean {
 
     /**
      * code : 0
-     * data : {"total":1,"totalPages":1,"posters":[{"companyId":2100001,"createTime":1625550154000,"createUserid":21020516038410,"createUsername":"15161226122","endTime":1720195200000,"endTimeStr":"2024-07-06","id":162555015379818636,"isDeleted":0,"mpCount":2,"name":"测试","pageNum":null,"pageSize":null,"positiveFlag":null,"posterSkuList":null,"posterUrl":"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1625550142281_84.62263581943648_77a5a812-d84e-4770-909c-c985debfe0de.jpeg","startTime":1625500800000,"startTimeStr":"2021-07-06","storeId":2106150000008995,"timeSlot":null,"timeSlots":null,"timeType":1,"type":null,"updateTime":null,"updateUserid":null,"updateUsername":null,"weekDay":"[1, 2, 3, 4, 5, 6, 0]","weeks":null}]}
+     * data : {"total":1,"totalPages":1,"posters":[{"companyId":3000,"createTime":1625550154000,"createUserid":21020516038410,"createUsername":"15161226122","endTime":1720195200000,"endTimeStr":"2024-07-06","id":162555015379818636,"isDeleted":0,"mpCount":2,"name":"测试","pageNum":null,"pageSize":null,"positiveFlag":null,"posterSkuList":null,"posterUrl":"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1625550142281_84.62263581943648_77a5a812-d84e-4770-909c-c985debfe0de.jpeg","startTime":1625500800000,"startTimeStr":"2021-07-06","storeId":2106150000008995,"timeSlot":null,"timeSlots":null,"timeType":1,"type":null,"updateTime":null,"updateUserid":null,"updateUsername":null,"weekDay":"[1, 2, 3, 4, 5, 6, 0]","weeks":null}]}
      * fullStackTrace : null
      * message : null
      * new : null
@@ -56,7 +56,7 @@ public class PosterListBean {
         /**
          * total : 1
          * totalPages : 1
-         * posters : [{"companyId":2100001,"createTime":1625550154000,"createUserid":21020516038410,"createUsername":"15161226122","endTime":1720195200000,"endTimeStr":"2024-07-06","id":162555015379818636,"isDeleted":0,"mpCount":2,"name":"测试","pageNum":null,"pageSize":null,"positiveFlag":null,"posterSkuList":null,"posterUrl":"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1625550142281_84.62263581943648_77a5a812-d84e-4770-909c-c985debfe0de.jpeg","startTime":1625500800000,"startTimeStr":"2021-07-06","storeId":2106150000008995,"timeSlot":null,"timeSlots":null,"timeType":1,"type":null,"updateTime":null,"updateUserid":null,"updateUsername":null,"weekDay":"[1, 2, 3, 4, 5, 6, 0]","weeks":null}]
+         * posters : [{"companyId":3000,"createTime":1625550154000,"createUserid":21020516038410,"createUsername":"15161226122","endTime":1720195200000,"endTimeStr":"2024-07-06","id":162555015379818636,"isDeleted":0,"mpCount":2,"name":"测试","pageNum":null,"pageSize":null,"positiveFlag":null,"posterSkuList":null,"posterUrl":"https://public-2020.ks3-cn-shanghai.ksyun.com/stg/back-product/1625550142281_84.62263581943648_77a5a812-d84e-4770-909c-c985debfe0de.jpeg","startTime":1625500800000,"startTimeStr":"2021-07-06","storeId":2106150000008995,"timeSlot":null,"timeSlots":null,"timeType":1,"type":null,"updateTime":null,"updateUserid":null,"updateUsername":null,"weekDay":"[1, 2, 3, 4, 5, 6, 0]","weeks":null}]
          */
 
         private int total;
@@ -89,7 +89,7 @@ public class PosterListBean {
 
         public static class PostersBean {
             /**
-             * companyId : 2100001
+             * companyId : 3000
              * createTime : 1625550154000
              * createUserid : 21020516038410
              * createUsername : 15161226122

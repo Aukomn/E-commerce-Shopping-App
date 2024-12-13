@@ -2,23 +2,24 @@ package cn.walmart.app.category;
 
 import android.graphics.Color;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.ObjectUtils;
-import com.google.android.flexbox.AlignItems;
-import com.google.android.flexbox.FlexDirection;
-import com.google.android.flexbox.FlexWrap;
-import com.google.android.flexbox.FlexboxLayoutManager;
-import com.google.android.flexbox.JustifyContent;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
+
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,21 +28,33 @@ import java.util.Objects;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.event.CartNumberEvent;
+import cn.walmart.app.event.CategoryEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
+import cn.walmart.app.platform.goods.bean.AddCartReq;
+import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
-import cn.walmart.app.utils.JsonHelper;
-import cn.walmart.app.utils.LinkJumpHelper;
+import cn.walmart.app.platform.search.fragment.SearchViewModel;
+import cn.walmart.app.platform.search.widget.FilterView;
+import cn.walmart.app.utils.AddToCartAnimator;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.recyclerView.CenterLinearLayoutManager;
+import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.widget.tabBar.TabLayout;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class CategoryFragment extends BaseFragment {
     private FragmentCategoryBinding binding;
     private CategoryViewModel mViewModel;
+    private SearchViewModel searchViewModel;
+    private GoodsDetailsViewModel detailsViewModel;
 
+    private String categoryCode = "";
     private boolean showBack = false;
+    private boolean isFirst = true;
     private final CategoryProductReq params = new CategoryProductReq();
 
     private final PrimaryCategoryAdapter primaryCategoryAdapter = new PrimaryCategoryAdapter();
@@ -60,9 +73,10 @@ public class CategoryFragment extends BaseFragment {
     // 标记3级分类的当前选定的index  没有三级分类index为-1
     private int threeIndex = -1;
     // 最后一页
-    private boolean lastPage = false;
-
-    private List<FilterEntity.DeliveryDTO> filterList = new ArrayList<>();
+//    private boolean lastPage = false;
+    private CenterLinearLayoutManager rvFirstLayoutManager;
+    private CenterLinearLayoutManager rvSecondLayoutManager;
+    private CenterLinearLayoutManager rvThirdLayoutManager;
 
     public static CategoryFragment newInstance(boolean showBack) {
         CategoryFragment fragment = new CategoryFragment();
@@ -71,6 +85,7 @@ public class CategoryFragment extends BaseFragment {
         fragment.setArguments(bundle);
         return new CategoryFragment();
     }
+
 
     @Override
     protected int getLayoutId() {
@@ -85,11 +100,15 @@ public class CategoryFragment extends BaseFragment {
             return;
         }
         showBack = bundle.getBoolean("showBack");
+
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        if (!EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().register(this);
+        }
         binding = FragmentCategoryBinding.bind(view);
 
         binding.btnBack.setVisibility(showBack ? View.VISIBLE : View.GONE);
@@ -113,64 +132,98 @@ public class CategoryFragment extends BaseFragment {
         setProductList();
 
         // 急速達
-        binding.btnVeryFastAccess.setOnClickListener(v -> {
-
+        binding.filterDeliverType.setOnClickListener(v -> {
             binding.filterView.clear();
+            binding.sortSaleNumNameCheckBox.setChecked(false);
+            binding.filterPriceNameCheckBox.setChecked(false);
 
-            //极速达
-            if (params.getDeliveryCode() != 1) {
-                params.setDeliveryCode(1);
+            int defaultDeliverCode;
+            if (searchViewModel.defaultDelivery.getValue() == null) {
+                defaultDeliverCode = 1;
+            } else {
+                defaultDeliverCode = searchViewModel.defaultDelivery.getValue().deliveryCode;
+            }
+            if (params.getDeliveryCode() != defaultDeliverCode) {
+                params.setDeliveryCode(defaultDeliverCode);
+                refreshDeliverImageText(defaultDeliverCode, true);
             } else {
                 params.setDeliveryCode(0);
+                refreshDeliverImageText(defaultDeliverCode, false);
             }
             params.firstPage();
             getProducts();
-
         });
 
-        //銷量
-        binding.btnSalesVolume.setOnClickListener(v -> {
-
-            binding.filterView.clear();
-            //销量
-            if (params.getField() == null) {
-                params.setSortBy(SortType.ASC);
-                params.setField(FieldType.SALE_NUM);
-            } else if (params.getField().equals(FieldType.SALE_NUM)) {
-                params.setField(FieldType.PRICE);
-                params.setSortBy(SortType.DEFAULT);
-            } else {
-                params.setSortBy(SortType.ASC);
-                params.setField(FieldType.SALE_NUM);
+        // 排序
+        binding.sortSaleNum.setOnClickListener(v -> {
+            binding.sortSaleNumNameCheckBox.setChecked(true);
+            binding.filterPriceNameCheckBox.setChecked(false);
+            String text = binding.sortSaleNumName.getText().toString();
+            switch (text) {
+                case "综合":
+                    text = FilterView.SORT_DEFAULT;
+                    break;
+                case "销量":
+                    text = FilterView.SORT_SALE_NUM_FROM_HIGH_TO_LOW;
+                    break;
+                case "价格":
+                    switch (params.getSortBy()) {
+                        case 0:
+                            text = FilterView.SORT_PRICE_FROM_LOW_TO_HIGH;
+                            break;
+                        case 1:
+                            text = FilterView.SORT_PRICE_FROM_HIGH_TO_LOW;
+                            break;
+                    }
             }
-            params.firstPage();
-            getProducts();
+            binding.filterView.showImproveSortView(true, text, (closeClick, name, fieldType, sortType) -> {
+                binding.sortSaleNumNameCheckBox.setChecked(false);
+                if (closeClick) {
+                    return;
+                }
+                switch (name) {
+                    case FilterView.SORT_DEFAULT:
+                        binding.sortSaleNumName.setText("综合");
+                        break;
+                    case FilterView.SORT_SALE_NUM_FROM_HIGH_TO_LOW:
+                        binding.sortSaleNumName.setText("销量");
+                        break;
+                    case FilterView.SORT_PRICE_FROM_LOW_TO_HIGH:
+                    case FilterView.SORT_PRICE_FROM_HIGH_TO_LOW:
+                        binding.sortSaleNumName.setText("价格");
+                        break;
+                }
+                if (fieldType == null) {
+                    binding.sortSaleNumName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                } else {
+                    binding.sortSaleNumName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                }
 
-
-        });
-
-        binding.btnPrice.setOnClickListener(v -> {
-            binding.cbPrice.setChecked(true);
-            int sortBy = params.getSortBy() != null ? params.getSortBy() : SortType.DEFAULT;
-            if (params.getField() == null || params.getField().equals(FieldType.SALE_NUM)) {
-                sortBy = SortType.DEFAULT;
-            }
-            binding.filterView.showPriceView(sortBy, params.getPriceRange(), (fieldType, sortType, priceRange) -> {
-                params.firstPage();
-                params.setField(FieldType.PRICE);
+                params.setField(fieldType);
                 params.setSortBy(sortType);
-                params.setPriceRange(priceRange);
+                params.firstPage();
                 getProducts();
             });
         });
 
-        binding.btnFilter.setOnClickListener(v -> {
-            if (filterList.isEmpty()) {
-                return;
-            }
-            binding.filterView.showDeliverView(filterList, (name, deliverCode) -> {
+        // 价格区间
+        binding.filterPrice.setOnClickListener(v -> {
+            binding.sortSaleNumNameCheckBox.setChecked(false);
+            binding.filterPriceNameCheckBox.setChecked(true);
+            binding.filterView.showImprovePriceView(params.getPriceRange(), (closeClick, name, priceRange) -> {
+                binding.filterPriceNameCheckBox.setChecked(false);
+                if (closeClick) {
+                    return;
+                }
+                params.setPriceRange(priceRange);
+                if (name.equals("全部")) {
+                    binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_5c6163));
+                } else {
+                    binding.filterPriceName.setTextColor(ContextCompat.getColor(requireContext(), R.color.color_0787f3));
+                }
+
                 params.firstPage();
-                params.setDeliveryCode(deliverCode);
+                params.setPriceRange(priceRange);
                 getProducts();
             });
         });
@@ -183,21 +236,32 @@ public class CategoryFragment extends BaseFragment {
                 }));
 
         binding.btnReload.setOnClickListener(v -> refresh(binding.refreshLayout));
+
     }
 
-    private String getPositioner(String positioner, int type) {
-        String[] strings = positioner.split(",");
-
-        if (type == 1) {
-            for (String string : strings) {
-                if (string.contains("-1-")) {
-                    return string;
+    private void refreshDeliverImageText(int defaultDeliverCode, boolean selected) {
+        switch (defaultDeliverCode) {
+            case 1:
+                if (selected) {
+                    binding.filterDeliverTypeName.setImageResource(R.drawable.text_jisuda_selected);
+                } else {
+                    binding.filterDeliverTypeName.setImageResource(R.drawable.text_jisuda_unselected);
                 }
-            }
-            return null;
-
-        } else {
-            return positioner;
+                break;
+            case 2:
+                if (selected) {
+                    binding.filterDeliverTypeName.setImageResource(R.drawable.text_zhunshida_selected);
+                } else {
+                    binding.filterDeliverTypeName.setImageResource(R.drawable.text_zhunshida_unselected);
+                }
+                break;
+            case 3:
+                if (selected) {
+                    binding.filterDeliverTypeName.setImageResource(R.drawable.text_quanchengpei_selected);
+                } else {
+                    binding.filterDeliverTypeName.setImageResource(R.drawable.text_quanchengpei_unselected);
+                }
+                break;
         }
     }
 
@@ -206,21 +270,26 @@ public class CategoryFragment extends BaseFragment {
             // 显示全部一级分类
             List<CategoryEntity.CategoryList> data = primaryCategoryAdapter.getData();
             CategoryPopup.showAllPrimaryCategory(requireContext(), binding.llQuery, data, (item, position) -> {
-                firstIndex = position;
-                params.setNavCategoryIds(item.getId());
-                params.firstPage();
-                mViewModel.getNextLevelCateList(CategoryFragment.this, item.getId());
+                rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), position);
                 for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
                     primaryCategoryAdapter.getData().get(i).setChecked(i == position);
                     primaryCategoryAdapter.notifyItemChanged(i);
                 }
+
+                firstIndex = position;
+                params.setNavCategoryIds(item.getId());
+                params.firstPage();
+
+                binding.rvCategory.post(() -> mViewModel.getNextLevelCateList(CategoryFragment.this, item.getId()));
             });
         });
 
         LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
         layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
         binding.rvCategory.setItemAnimator(null);
-        binding.rvCategory.setLayoutManager(layoutManager);
+        //binding.rvCategory.setLayoutManager(layoutManager);
+        rvFirstLayoutManager = new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false);
+        binding.rvCategory.setLayoutManager(rvFirstLayoutManager);
         binding.rvCategory.addItemDecoration(
                 new VerticalDividerItemDecoration.Builder(getContext())
                         .color(Color.TRANSPARENT)
@@ -233,7 +302,9 @@ public class CategoryFragment extends BaseFragment {
         binding.rvCategory.setAdapter(primaryCategoryAdapter);
 
         primaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), position);
             //  刷新二级分类列表、三级分类列表 、 商品列表数据
+            mViewModel.isNewProduct = 1;
             for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
                 primaryCategoryAdapter.getData().get(i).setChecked(i == position);
                 primaryCategoryAdapter.notifyItemChanged(i);
@@ -248,15 +319,18 @@ public class CategoryFragment extends BaseFragment {
             secondaryCategoryAdapter.setNewData(null);
             threeCategoryAdapter.setNewData(null);
             mViewModel.getNextLevelCateList(CategoryFragment.this, id);
-
         });
     }
 
     private void setSecondary() {
-        binding.rvSecondaryCategory.setLayoutManager(new LinearLayoutManager(requireContext()));
+        //binding.rvSecondaryCategory.setLayoutManager(new LinearLayoutManager(requireContext()));
+        rvSecondLayoutManager = new CenterLinearLayoutManager(requireContext());
+        binding.rvSecondaryCategory.setLayoutManager(rvSecondLayoutManager);
         binding.rvSecondaryCategory.setItemAnimator(null);
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            rvSecondLayoutManager.smoothScrollToPosition(binding.rvSecondaryCategory, new RecyclerView.State(), position);
+            mViewModel.isNewProduct = 1;
             //   刷新三级分类列表、商品列表
             for (int i = 0; i < secondaryCategoryAdapter.getData().size(); i++) {
                 secondaryCategoryAdapter.getData().get(i).setSelected(i == position);
@@ -273,9 +347,33 @@ public class CategoryFragment extends BaseFragment {
                 binding.lilaThree.setVisibility(View.GONE);
                 threeCategoryAdapter.setNewData(null);
                 long id = secondaryCategoryAdapter.getItem(position).getId();
-                params.setNavCategoryIds(id);
                 params.firstPage();
                 params.setSecondFrontCateIds(String.valueOf(id));
+
+                if (id == 0) {
+                    params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
+                    params.setSearchRequestType(4);
+                    List<String> thirdFrontCateIdList = new ArrayList<>();
+                    if (secondaryCategoryAdapter.getData() != null && secondaryCategoryAdapter.getData().size() > 0) {
+                        for (SecondaryCategoryEntity item : secondaryCategoryAdapter.getData()) {
+                            if (item.getChildren() != null && item.getChildren().size() > 0) {
+                                for (SecondaryCategoryEntity item1 : item.getChildren()) {
+                                    thirdFrontCateIdList.add(item1.getId() + "");
+                                }
+                            } else {
+                                if (item.getId() != 0) {
+                                    thirdFrontCateIdList.add(item.getId() + "");
+                                }
+                            }
+                        }
+                    }
+                    params.setThirdFrontCateIdList(thirdFrontCateIdList);
+                } else {
+                    if (threeCategoryAdapter.getData() != null && threeCategoryAdapter.getData().size() > 0) {
+                        params.setNavCategoryIds(threeCategoryAdapter.getItem(0).getId());
+                        params.setSearchRequestType(5);
+                    }
+                }
                 getProducts();
                 return;
             }
@@ -291,9 +389,13 @@ public class CategoryFragment extends BaseFragment {
 //        flexboxLayoutManager.setAlignItems(AlignItems.STRETCH);
 //        flexboxLayoutManager.setJustifyContent(JustifyContent.FLEX_START);
 //        binding.rvThreeCategory.setLayoutManager(new LinearLayoutManager(requireContext()));
+        rvThirdLayoutManager = new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false);
+        binding.rvThreeCategory.setLayoutManager(rvThirdLayoutManager);
         binding.rvThreeCategory.setItemAnimator(null);
         binding.rvThreeCategory.setAdapter(threeCategoryAdapter);
         threeCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            rvThirdLayoutManager.smoothScrollToPosition(binding.rvThreeCategory, new RecyclerView.State(), position);
+            mViewModel.isNewProduct = 1;
             //  刷新商品数据
             for (int i = 0; i < threeCategoryAdapter.getData().size(); i++) {
                 threeCategoryAdapter.getData().get(i).setSelected(i == position);
@@ -302,6 +404,7 @@ public class CategoryFragment extends BaseFragment {
             long id = threeCategoryAdapter.getItem(position).getId();
             params.setNavCategoryIds(id);
             params.firstPage();
+            params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
             params.setThirdFrontCateIds(String.valueOf(id));
             threeIndex = position;
             getProducts();
@@ -310,29 +413,100 @@ public class CategoryFragment extends BaseFragment {
 
     private void setProductList() {
         binding.rvProduct.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.rvProduct.addItemDecoration(
+                new HorizontalDividerItemDecoration.Builder(getContext())
+                        .colorResId(R.color.color_e3e5e6)
+                        .sizeResId(R.dimen.dp_1_half)
+                        .showLastDivider()
+                        .build()
+        );
+        binding.rvProduct.setItemAnimator(null);
         productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
-        binding.rvProduct.setAdapter(productAdapter);
+        productAdapter.bindToRecyclerView(binding.rvProduct);
 
         productAdapter.setOnAddShoppingListener((item, position)
-                -> mViewModel.addCart(CategoryFragment.this, String.valueOf(item.mpId), 1));
+                -> AccountHelper.getInstance().doLoginIfNeed(CategoryFragment.this, currentFragment -> {
+            ViewGroup rootView = (ViewGroup) getParentFragment().getView().getRootView();
+            TabLayout tabLayout = rootView.findViewById(R.id.ly_main_tabs);
+            View cartIcon = tabLayout.getIconView(3);
+
+            AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, cartIcon);
+            addToCartAnimator.startAnimation(
+                    Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),
+                    R.drawable.icon_add_cart,
+                    () -> {
+                        AddCartReq.GoodsReq req = new AddCartReq.GoodsReq((item.hermesType != null && item.hermesType == 1400)
+                                ? 8
+                                : 0,
+                                1,
+                                item.mpId.toString()
+                        );
+                        AddCartReq params = AddCartReq.getParams();
+                        params.detail = req;
+                        detailsViewModel.addCart(CategoryFragment.this, params);
+                    },
+                    AddToCartAnimator.TYPE_CATEGORY
+            );
+        }));
 
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
             // 进入商品详情
             long mpId = Objects.requireNonNull(productAdapter.getItem(i)).mpId;
 //            start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
-            GoodsDetailFragment.startFragment(this, String.valueOf(mpId));
+//            GoodsDetailFragment.startFragment(this, String.valueOf(mpId));
+
+            ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(mpId)));
         });
 
         binding.refreshLayout.setOnRefreshLoadMoreListener(new OnRefreshLoadMoreListener() {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
+                if (mViewModel.isHaveNext == 1) {
+                    mViewModel.isNewProduct = 0;
+
+                    params.nextPage();
+
+                    if (secondIndex == 0) {
+                        long id = primaryCategoryAdapter.getItem(firstIndex).getId();
+                        params.setNavCategoryIds(id);
+                        params.setSearchRequestType(4);
+                        params.setFirstFrontCateIds(String.valueOf(id));
+//                        params.setSecondFrontCateIds("0");
+//                        params.setThirdFrontCateIds("0");
+                        params.setSequenceId(mViewModel.sequenceId);
+                    } else {
+                        if (threeCategoryAdapter.getData() != null && threeCategoryAdapter.getData().size() > 0) {
+                            long id = threeCategoryAdapter.getItem(threeIndex).getId();
+                            params.setNavCategoryIds(id);
+                            params.setSearchRequestType(5);
+                            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                            params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+                            params.setThirdFrontCateIds(String.valueOf(id));
+                            params.setSequenceId(mViewModel.sequenceId);
+                        }
+                    }
+                    getProducts();
+//                    loadMoreData(productAdapter.getData().get(productAdapter.getItemCount() - 1).categoryId, 0);
+                    return;
+                }
+                params.setSequenceId("");
+                params.firstPage();
+                mViewModel.isNewProduct = 1;
                 // 和下拉刷新相反，加载下一分类
                 // 有三级分类的情况
-                if (!threeCategoryAdapter.getData().isEmpty()) {
+                if (threeCategoryAdapter.getData() != null && threeCategoryAdapter.getData().size() > 0) {
                     if (threeIndex < threeCategoryAdapter.getData().size() - 1) {
                         threeIndex += 1;
+
                         updateThreeData();
-                        loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+                        long id = threeCategoryAdapter.getItem(threeIndex).getId();
+                        params.setNavCategoryIds(id);
+                        params.setSearchRequestType(5);
+                        params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                        params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+                        params.setThirdFrontCateIds(String.valueOf(id));
+                        getProducts();
+//                        loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
                         return;
                     }
 
@@ -340,23 +514,54 @@ public class CategoryFragment extends BaseFragment {
                         secondIndex += 1;
                         updateSecondData();
                         threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
-                        if (!threeCategoryAdapter.getData().isEmpty()) {
+
+                        if (secondIndex == 0) {
+                            threeIndex = -1;
+                            long id = primaryCategoryAdapter.getItem(firstIndex).getId();
+                            List<String> thirdFrontCateIdList = new ArrayList<>();
+                            if (secondaryCategoryAdapter.getData() != null && secondaryCategoryAdapter.getData().size() > 0) {
+                                for (SecondaryCategoryEntity item : secondaryCategoryAdapter.getData()) {
+                                    if (item.getChildren() != null && item.getChildren().size() > 0) {
+                                        for (SecondaryCategoryEntity item1 : item.getChildren()) {
+                                            thirdFrontCateIdList.add(item1.getId() + "");
+                                        }
+                                    } else {
+                                        if (item.getId() != 0) {
+                                            thirdFrontCateIdList.add(item.getId() + "");
+                                        }
+                                    }
+                                }
+                            }
+                            params.setThirdFrontCateIdList(thirdFrontCateIdList);
+                            params.setNavCategoryIds(id);
+                            params.setSearchRequestType(4);
+                            params.setFirstFrontCateIds(String.valueOf(id));
+                            params.setSecondFrontCateIds("");
+                            binding.lilaThree.setVisibility(View.GONE);
+                        } else {
                             threeIndex = 0;
                             updateThreeData();
-                            binding.lilaThree.setVisibility(View.VISIBLE);
-                            loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
-                            return;
-                        } else {
-                            binding.lilaThree.setVisibility(View.GONE);
+                            if (threeCategoryAdapter.getData() != null && threeCategoryAdapter.getData().size() > 0) {
+                                binding.lilaThree.setVisibility(View.VISIBLE);
+                                long id = threeCategoryAdapter.getItem(threeIndex).getId();
+                                params.setNavCategoryIds(id);
+                                params.setSearchRequestType(5);
+                                params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                                params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+                                params.setThirdFrontCateIds(String.valueOf(id));
+                            } else {
+                                binding.lilaThree.setVisibility(View.GONE);
+                                params.setNavCategoryIds(0);
+                                params.setSearchRequestType(5);
+                                params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                                params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+                                params.setThirdFrontCateIds(String.valueOf("0"));
+                            }
                         }
-                        threeIndex = -1;
-                        loadMoreData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
+                        getProducts();
+//                        loadMoreData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
                         return;
                     }
-//                    threeIndex = -1;
-//                    secondIndex = -1;
-//                    threeCategoryAdapter.setNewData(null);
-//                    secondaryCategoryAdapter.setNewData(null);
                     if (firstIndex < primaryCategoryAdapter.getData().size() - 1) {
                         firstIndex += 1;
                         updateFirstData();
@@ -364,29 +569,44 @@ public class CategoryFragment extends BaseFragment {
                         mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
                         return;
                     } else {
-//                        binding.refreshLayout.finishRefresh();
                         binding.refreshLayout.finishLoadMore();
                         return;
                     }
+                } else {
+                    binding.lilaThree.setVisibility(View.GONE);
                 }
                 //没有三级分类 有二级分类
 //                threeIndex = -1;
-                if (!secondaryCategoryAdapter.getData().isEmpty()) {
+                if (secondaryCategoryAdapter.getData() != null && secondaryCategoryAdapter.getData().size() > 0) {
                     if (secondIndex < secondaryCategoryAdapter.getData().size() - 1) {
                         secondIndex += 1;
                         updateSecondData();
                         threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
-                        if (!threeCategoryAdapter.getData().isEmpty()) {
+                        if (threeCategoryAdapter.getData() != null && threeCategoryAdapter.getData().size() > 0) {
                             binding.lilaThree.setVisibility(View.VISIBLE);
                             threeIndex = 0;
                             updateThreeData();
-                            loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+                            params.setNavCategoryIds(threeCategoryAdapter.getData().get(threeIndex).getId());
+                            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                            params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+                            params.setThirdFrontCateIds(String.valueOf(threeCategoryAdapter.getData().get(threeIndex).getId()));
+                            params.firstPage();
+                            params.setSearchRequestType(5);
+                            getProducts();
+//                            loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
                             return;
                         } else {
                             binding.lilaThree.setVisibility(View.GONE);
+                            params.setNavCategoryIds(0);
+                            params.setSearchRequestType(5);
+                            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                            params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+                            params.setThirdFrontCateIds(String.valueOf("0"));
+                            binding.lilaThree.setVisibility(View.GONE);
                         }
                         threeIndex = -1;
-                        loadMoreData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
+                        getProducts();
+//                        loadMoreData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
                         return;
                     }
 
@@ -430,6 +650,7 @@ public class CategoryFragment extends BaseFragment {
     }
 
     private void refresh(@NonNull RefreshLayout refreshLayout) {
+        mViewModel.isNewProduct = 1;
         // 下拉刷新时，加载前一个三级分类数据，如果没有三级分类或者三级分类已加载完，
         // 就加载二级分类前一个类的数据（此时三级分类默认加载第一个）
         //如果二级分类加载完就加载一级分类前一个分类的数据
@@ -453,7 +674,6 @@ public class CategoryFragment extends BaseFragment {
                 mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
 
             } else {
-                //TODO
                 refreshLayout.finishRefresh();
                 return;
             }
@@ -465,17 +685,27 @@ public class CategoryFragment extends BaseFragment {
             if (secondIndex > 0) {
                 secondIndex -= 1;
                 updateSecondData();
+                params.firstPage();
                 threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
                 if (!threeCategoryAdapter.getData().isEmpty()) {
                     binding.lilaThree.setVisibility(View.VISIBLE);
                     threeIndex = threeCategoryAdapter.getData().size() - 1;
                     updateThreeData();
-                    refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
-                    return;
+                    long id = threeCategoryAdapter.getItem(threeIndex).getId();
+                    params.setNavCategoryIds(id);
+                    params.setSearchRequestType(5);
+                    params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                    params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+                    params.setThirdFrontCateIds(String.valueOf(id));
                 } else {
                     binding.lilaThree.setVisibility(View.GONE);
+                    params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
+                    params.setSearchRequestType(4);
+                    params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+                    params.setThirdFrontCateIds("");
                 }
-                refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
+
+                getProducts();
                 return;
             }
             if (firstIndex > 0) {
@@ -506,38 +736,88 @@ public class CategoryFragment extends BaseFragment {
     private void refreshThird() {
         threeIndex -= 1;
         updateThreeData();
-        refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+//        refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+        long id = threeCategoryAdapter.getItem(threeIndex).getId();
+        params.setNavCategoryIds(id);
+        params.setSearchRequestType(5);
+        params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+        params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+        params.setThirdFrontCateIds(String.valueOf(id));
+        getProducts();
     }
 
     private void refreshSecondary() {
         secondIndex -= 1;
         updateSecondData();
-        threeCategoryAdapter.setNewData(secondaryCategoryAdapter.getItem(secondIndex).getChildren());
-        if (!threeCategoryAdapter.getData().isEmpty()) {
+        if (secondIndex == 0) {
+            threeCategoryAdapter.setNewData(null);
+            params.firstPage();
+            threeIndex = -1;
+            List<String> thirdFrontCateIdList = new ArrayList<>();
+            if (secondaryCategoryAdapter.getData() != null && secondaryCategoryAdapter.getData().size() > 0) {
+                for (SecondaryCategoryEntity item : secondaryCategoryAdapter.getData()) {
+                    if (item.getChildren() != null && item.getChildren().size() > 0) {
+                        for (SecondaryCategoryEntity item1 : item.getChildren()) {
+                            thirdFrontCateIdList.add(item1.getId() + "");
+                        }
+                    } else {
+                        if (item.getId() != 0) {
+                            thirdFrontCateIdList.add(item.getId() + "");
+                        }
+                    }
+                }
+            }
+            params.setThirdFrontCateIdList(thirdFrontCateIdList);
+
+            params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
+            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+            params.setSearchRequestType(4);
+            binding.lilaThree.setVisibility(View.GONE);
+
+        } else if (!threeCategoryAdapter.getData().isEmpty()) {
             threeIndex = threeCategoryAdapter.getData().size() - 1;
             updateThreeData();
-            refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
-            return;
+//            refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+
+
+            long id = threeCategoryAdapter.getItem(threeIndex).getId();
+            params.setNavCategoryIds(id);
+            params.setSearchRequestType(5);
+            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+            params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+            params.setThirdFrontCateIds(String.valueOf(id));
         } else {
+            threeIndex = -1;
+            params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
+            params.setSearchRequestType(4);
+            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+            params.setThirdFrontCateIds("");
+            params.setSecondFrontCateIds("");
             binding.lilaThree.setVisibility(View.GONE);
         }
-        threeIndex = -1;
-        refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
+        getProducts();
+
+//        refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
     }
 
     @Override
-    public void onSupportInvisible() {
-        super.onSupportInvisible();
+    public void onSupportVisible() {
+        super.onSupportVisible();
         ImmersionBar.with(this)
-                .fitsSystemWindows(true)
                 .titleBar(R.id.ll_top)
                 .autoDarkModeEnable(true)
-                .statusBarColor(R.color.color_white)
+                .statusBarColor(R.color.color_2Effffff)
                 .init();
+
+        if (isFirst) {
+            mViewModel.getCateList(this);
+            isFirst = false;
+        }
+        searchViewModel.getFilter(CategoryFragment.this);
     }
 
     private void getProducts() {
-        Log.d(CategoryFragment.class.getName(), "get product with param:" + JsonHelper.parseObj2Json(params));
+//        Log.d(CategoryFragment.class.getName(), "get product with param:" + JsonHelper.parseObj2Json(params));
         mViewModel.getProducts(CategoryFragment.this, params);
     }
 
@@ -558,7 +838,7 @@ public class CategoryFragment extends BaseFragment {
 
     private void loadMoreData(long id, int level) {
         params.setNavCategoryIds(id);
-        if (lastPage) {
+        if (mViewModel.isHaveNext == 0) {
             params.firstPage();
         } else {
             params.nextPage();
@@ -580,14 +860,62 @@ public class CategoryFragment extends BaseFragment {
         super.onActivityCreated(savedInstanceState);
 
         mViewModel = new ViewModelProvider(this).get(CategoryViewModel.class);
+        searchViewModel = new ViewModelProvider(this).get(SearchViewModel.class);
+        detailsViewModel = new ViewModelProvider(this).get(GoodsDetailsViewModel.class);
+
+        searchViewModel.defaultDelivery.observe(getViewLifecycleOwner(), data -> {
+            refreshDeliverImageText(data.deliveryCode, false);
+        });
 
         mViewModel.categoryData.observe(getViewLifecycleOwner(), data -> {
             List<CategoryEntity.CategoryList> list = data.getCategoryList();
             if (!ObjectUtils.isEmpty(list)) {
-                firstIndex = 0;
-                params.setFirstFrontCateIds(String.valueOf(list.get(firstIndex).getId()));
+
+                if (!StringUtil.isEmpty(categoryCode)) {
+                    for (int i = 0; i < list.size(); i++) {
+                        if (categoryCode.equals(list.get(i).getCategoryCode())) {
+                            firstIndex = i;
+                            break;
+                        }
+                    }
+                    params.setFirstFrontCateIds(String.valueOf(list.get(firstIndex).getId()));
+                    mViewModel.getNextLevelCateList(CategoryFragment.this, list.get(firstIndex).getId());
+                } else {
+                    firstIndex = 0;
+                    params.setFirstFrontCateIds(String.valueOf(list.get(firstIndex).getId()));
+                    mViewModel.getNextLevelCateList(CategoryFragment.this, list.get(firstIndex).getId());
+                }
                 primaryCategoryAdapter.setNewData(list);
-                mViewModel.getNextLevelCateList(CategoryFragment.this, list.get(0).getId());
+                updateFirstData();
+            }
+        });
+
+        detailsViewModel.addCartGoods.observe(getViewLifecycleOwner(), result -> {
+            if (result.first) {
+                if (result.second == null) {
+                    return;
+                }
+                showToast("已加入购物车");
+                List<CategoryProductEntity> itemList = productAdapter.getData();
+                for (int i = 0, len = itemList.size(); i < len; i++) {
+                    CategoryProductEntity entity = itemList.get(i);
+                    if (entity.mpId == null) {
+                        continue;
+                    }
+                    if (entity.mpId == Long.parseLong(result.second.storeMpId)) {
+                        if (entity.quantityInCart == null) {
+                            entity.quantityInCart = result.second.num;
+                        } else {
+                            entity.quantityInCart += result.second.num;
+                        }
+                        productAdapter.notifyItemChanged(i);
+                        break;
+                    }
+                }
+
+                EventBus.getDefault().post(new CartNumberEvent());
+            } else {
+                showToast("添加商品失败！");
             }
         });
 
@@ -612,10 +940,17 @@ public class CategoryFragment extends BaseFragment {
                             for (SecondaryCategoryEntity item1 : item.getChildren()) {
                                 thirdFrontCateIdList.add(item1.getId() + "");
                             }
+                        } else {
+                            if (item.getId() != 0) {
+                                thirdFrontCateIdList.add(item.getId() + "");
+                            } else {
+                                threeCategoryAdapter.setNewData(null);
+                            }
                         }
                     }
                 }
                 params.setThirdFrontCateIdList(thirdFrontCateIdList);
+                params.setNavCategoryIds(primaryCategoryAdapter.getItem(firstIndex).getId());
                 getProducts();
             } else {
                 binding.lilaThree.setVisibility(View.VISIBLE);
@@ -624,18 +959,13 @@ public class CategoryFragment extends BaseFragment {
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
             if (data == null || data.isEmpty()) {
-                if (productAdapter.getData().isEmpty()) {
-                    binding.llDefault.setVisibility(View.VISIBLE);
-                }
-                binding.llDefault.setVisibility(View.GONE);
                 productAdapter.getData().clear();
                 productAdapter.notifyDataSetChanged();
                 binding.refreshLayout.finishRefresh();
                 binding.refreshLayout.finishLoadMore();
             } else {
-                lastPage = data.size() < params.getPageSize();
-                binding.llDefault.setVisibility(View.GONE);
                 productAdapter.setNewData(data);
+                binding.llDefault.setVisibility(View.GONE);
             }
         });
 
@@ -645,11 +975,6 @@ public class CategoryFragment extends BaseFragment {
                 binding.refreshLayout.finishLoadMore();
             }
         });
-
-        mViewModel.filterData.observe(getViewLifecycleOwner(), data -> this.filterList = data);
-
-        mViewModel.getCateList(this);
-        mViewModel.getFilter(this);
     }
 
     private void setThreeCategoryData(List<SecondaryCategoryEntity> data) {
@@ -659,8 +984,11 @@ public class CategoryFragment extends BaseFragment {
             }
             threeIndex = 0;
             params.setNavCategoryIds(data.get(threeIndex).getId());
-            params.firstPage();
+            params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
+            params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
             params.setThirdFrontCateIds(String.valueOf(data.get(threeIndex).getId()));
+            params.firstPage();
+            params.setSearchRequestType(5);
             getProducts();
         }
         threeCategoryAdapter.setNewData(data);
@@ -669,39 +997,56 @@ public class CategoryFragment extends BaseFragment {
     private void updateFirstData() {
         for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
             primaryCategoryAdapter.getData().get(i).setChecked(i == firstIndex);
-            primaryCategoryAdapter.notifyItemChanged(i);
-            binding.rvCategory.post(new Runnable() {
-                @Override
-                public void run() {
-                    binding.rvCategory.scrollToPosition(firstIndex);
-                }
-            });
         }
+        primaryCategoryAdapter.notifyDataSetChanged();
+        rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), firstIndex);
     }
 
     private void updateSecondData() {
         for (int i = 0; i < secondaryCategoryAdapter.getData().size(); i++) {
             secondaryCategoryAdapter.getData().get(i).setSelected(i == secondIndex);
-            secondaryCategoryAdapter.notifyItemChanged(i);
-            binding.rvSecondaryCategory.post(new Runnable() {
-                @Override
-                public void run() {
-                    binding.rvSecondaryCategory.scrollToPosition(secondIndex);
-                }
-            });
         }
+        secondaryCategoryAdapter.notifyDataSetChanged();
+        rvSecondLayoutManager.smoothScrollToPosition(binding.rvSecondaryCategory, new RecyclerView.State(), secondIndex);
     }
 
     private void updateThreeData() {
         for (int i = 0; i < threeCategoryAdapter.getData().size(); i++) {
             threeCategoryAdapter.getData().get(i).setSelected(i == threeIndex);
-            threeCategoryAdapter.notifyItemChanged(i);
-            binding.rvThreeCategory.post(new Runnable() {
-                @Override
-                public void run() {
-                    binding.rvThreeCategory.scrollToPosition(threeIndex);
+        }
+        threeCategoryAdapter.notifyDataSetChanged();
+        rvThirdLayoutManager.smoothScrollToPosition(binding.rvThreeCategory, new RecyclerView.State(), threeIndex);
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void comeChangeCategory(CategoryEvent event) {
+        categoryCode = event.getCategoryId();
+        //todo:匹配类目
+        mViewModel.isNewProduct = 1;
+        if (primaryCategoryAdapter.getData() != null && primaryCategoryAdapter.getData().size() > 0) {
+            Long id = 0L;
+            for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
+                if (categoryCode.equals(primaryCategoryAdapter.getData().get(i).getCategoryCode())) {
+                    firstIndex = i;
+                    id = primaryCategoryAdapter.getData().get(i).getId();
+                    updateFirstData();
+                    break;
                 }
-            });
+            }
+            if (id != 0L) {
+                params.setFirstFrontCateIds(String.valueOf(id));
+                mViewModel.getNextLevelCateList(CategoryFragment.this, id);
+            } else {
+                showToast("没有该分类");
+            }
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        if (EventBus.getDefault().isRegistered(this)) {
+            EventBus.getDefault().unregister(this);
         }
     }
 }

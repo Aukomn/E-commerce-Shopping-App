@@ -6,7 +6,13 @@ import android.util.ArrayMap;
 import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
+import com.sobot.chat.camera.util.DeviceUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 import cn.walmart.app.base.BaseViewModel;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -19,12 +25,6 @@ import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.search.bean.FuzzySearchEntity;
 import cn.walmart.app.utils.ToastUtil;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -34,10 +34,11 @@ public class SearchViewModel extends BaseViewModel {
     public final MutableLiveData<List<FuzzySearchEntity>> fuzzyKeys = new MutableLiveData<>();
     public final MutableLiveData<List<CategoryProductEntity>> searchData = new MutableLiveData<>();
     public final MutableLiveData<List<CategoryProductEntity>> recommendedData = new MutableLiveData<>();
-    public final MutableLiveData<List<FilterEntity.DeliveryDTO>> filterData = new MutableLiveData<>();
+    public final MutableLiveData<FilterEntity.DeliveryDTO> defaultDelivery = new MutableLiveData<>();
     public final MutableLiveData<Boolean> needRefreshAllData = new MutableLiveData<>();
     public final MutableLiveData<Boolean> searchDataHasMore = new MutableLiveData<>();
     public final MutableLiveData<Boolean> recommendDataHasMore = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> firstPageSuccess = new MutableLiveData<>();
 
 
     public void fuzzySearch(BaseFragment context, String key) {
@@ -69,7 +70,8 @@ public class SearchViewModel extends BaseViewModel {
         if (isRecommended) {
             map = params.getRecommendedParams();
         } else {
-            map = params.getSearchParams();
+            String deviceId = DeviceUtil.getDeviceId(context.getContext());
+            map = params.getSearchParams(deviceId);
         }
 
         RetrofitClient.getInstance()
@@ -110,12 +112,18 @@ public class SearchViewModel extends BaseViewModel {
                         } else {
                             searchDataHasMore.setValue(hasMore);
                         }
+                    } else {
+                        if (!isRecommended && params.getPageNum() == 1) {
+                            firstPageSuccess.setValue(false);
+                        }
                     }
-
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
                     if (isLoading) {
                         hideLoading();
+                    }
+                    if (!isRecommended && params.getPageNum() == 1) {
+                        firstPageSuccess.setValue(false);
                     }
                     params.lastPage();
                 });
@@ -138,10 +146,19 @@ public class SearchViewModel extends BaseViewModel {
                         for (CategoryProductEntity item : list) {
                             for (CategoryProductsPriceEntity priceEntity : productsPrice) {
                                 if (Objects.equals(item.mpId, priceEntity.mpId)) {
+                                    item.salePriceWithoutTax = priceEntity.salePriceWithoutTax;
                                     item.salePriceWithTax = priceEntity.salePriceWithTax;
                                     item.marketPrice = priceEntity.marketPrice;
-//                                    item.minPrice = priceEntity.livePrice;
+                                    item.hermesPrice = priceEntity.hermesPrice;
+                                    item.memberPrice = priceEntity.memberPrice;
+                                    item.strikeThroughPrice = priceEntity.strikeThroughPrice;
+                                    item.unit = priceEntity.unit;
+
                                     item.stockNum = priceEntity.stockNum;
+                                    item.hermesPriceTag = priceEntity.hermesPriceTag;
+                                    item.hermesType = priceEntity.hermesType;
+                                    item.optionTagList = priceEntity.optionTagList;
+                                    item.couponTagList = priceEntity.couponTagList;
                                 }
                             }
                         }
@@ -156,15 +173,24 @@ public class SearchViewModel extends BaseViewModel {
                         } else {
                             searchDataHasMore.setValue(hasMore);
                         }
+                        if (!isRecommended && params.getPageNum() == 1) {
+                            firstPageSuccess.setValue(true);
+                        }
                         refreshCartItemsTagCount(context, list);
                         return;
                     }
                     ToastUtil.alertCenter(context.requireContext(), "价格更新失败");
+                    if (!isRecommended && params.getPageNum() == 1) {
+                        firstPageSuccess.setValue(false);
+                    }
                     params.lastPage();
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     if (isLoading) {
                         hideLoading();
+                    }
+                    if (!isRecommended && params.getPageNum() == 1) {
+                        firstPageSuccess.setValue(false);
                     }
                     params.lastPage();
                 });
@@ -230,17 +256,21 @@ public class SearchViewModel extends BaseViewModel {
     public void getFilter(BaseFragment context) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getFilterList()
+                .getFilterList(ShareInfo.getInstance().getPositioner())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     if (result.isSuccess()) {
-                        this.filterData.setValue(result.getData().deliveryFilterCriteria);
+                        this.defaultDelivery.setValue(result.getData().defaultDelivery);
                     }
 
                 }, throwable -> {
-                    this.filterData.setValue(new ArrayList<>());
+                    FilterEntity.DeliveryDTO defaultDelivery = new FilterEntity.DeliveryDTO();
+                    defaultDelivery.deliveryName = "极速达";
+                    defaultDelivery.deliveryCode = 1;
+                    defaultDelivery.isSelected = false;
+                    this.defaultDelivery.setValue(defaultDelivery);
                 });
     }
 

@@ -1,21 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.study.xuan.library.widget.EasyTextView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/tv_keyword"
     android:layout_width="wrap_content"
-    android:layout_height="@dimen/dp_24"
-    android:layout_marginRight="@dimen/dp_12"
-    android:layout_marginBottom="@dimen/dp_12"
-    android:background="@drawable/shape_bg_f3f5f6_co_30"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/dp_6"
+    android:background="@drawable/shape_bg_f3f5f6_co_30_fix"
     android:divider="@drawable/shape_separator_horizontal"
     android:gravity="center"
     android:orientation="vertical"
-    android:paddingLeft="@dimen/dp_12"
-    android:paddingRight="@dimen/dp_12"
     android:showDividers="middle"
-    android:textColor="@color/color_5c6163"
-    android:textSize="@dimen/sp_12"
     app:soildBac="@color/color_f7f7f7"
-    app:totalRadius="@dimen/dp_12"
-    tools:text="东北大米" />
+    app:totalRadius="@dimen/dp_12">
+
+    <TextView
+        android:id="@+id/tv_keyword"
+        android:layout_width="wrap_content"
+        android:layout_height="25dp"
+        android:gravity="center"
+        android:minWidth="45dp"
+        android:paddingLeft="@dimen/dp_12"
+        android:paddingRight="@dimen/dp_12"
+        android:textColor="@color/color_5c6163"
+        android:textSize="@dimen/sp_12"
+        tools:text="0" />
+
+    <ImageView
+        android:id="@+id/iv_keyword_fold"
+        android:layout_width="34dp"
+        android:layout_height="25dp"
+        android:paddingLeft="@dimen/dp_12"
+        android:paddingRight="@dimen/dp_12"
+        android:src="@drawable/icon_search_keyword_arrow"
+        android:visibility="gone" />
+
+</LinearLayout>

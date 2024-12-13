@@ -1,7 +1,10 @@
 package cn.walmart.app.platform.home.adapter;
 
+import static cn.walmart.app.utils.DrawableUtil.setRadiusBackground;
+
 import android.graphics.Color;
 import android.util.TypedValue;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -16,6 +19,9 @@ import com.sobot.chat.utils.ScreenUtils;
 import cn.walmart.app.R;
 import cn.walmart.app.platform.home.bean.MainNavAdapterBean;
 
+/**
+ * 首页金刚区Item
+ */
 public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseViewHolder> {
 
     public MainNavAdapter(int layoutResId) {
@@ -36,12 +42,28 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
         }*/
         TextView tvName = holder.getView(R.id.tvName);
         if (item.getName()!= null && item.getName().isEmpty()){
-            tvName.setText("name为空");
+            tvName.setText("");
         }else {
             tvName.setText(item.getName());
         }
         if (item.getFontColor()!= null && !item.getFontColor().isEmpty()){
             tvName.setTextColor(Color.parseColor(item.getFontColor()));
+        }
+        TextView tvTab = holder.getView(R.id.tvTab);
+        ImageView ivTab = holder.getView(R.id.ivTab);
+        if (item.isShowMark()){
+            if (item.getMarkImg() != null && !item.getMarkImg().isEmpty()){
+                tvTab.setVisibility(View.GONE);
+                ivTab.setVisibility(View.VISIBLE);
+                Glide.with(mContext).load(item.getMarkImg()).into(ivTab);
+            }else {
+                tvTab.setVisibility(View.VISIBLE);
+                ivTab.setVisibility(View.GONE);
+                tvTab.setText(item.getMarkTitle());
+                tvTab.setBackgroundDrawable(setRadiusBackground(item.getMarkColor(),4,0,4,4));
+            }
+        }else {
+            tvTab.setVisibility(View.GONE);
         }
         /*if (item.getFontSize() > 0){
             tvName.setTextSize(ScreenUtils.dip2px(mContext, item.getFontSize()));

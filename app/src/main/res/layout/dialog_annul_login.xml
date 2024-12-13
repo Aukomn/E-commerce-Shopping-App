@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
+    android:background="@drawable/shape_bg_white_co_12"
     android:layout_height="wrap_content">
 
     <LinearLayout
@@ -67,12 +68,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:layout_marginRight="10dp"
             android:background="@null"
             android:hint="请输入短信验证码"
             android:inputType="number"
             android:lines="1"
-            android:maxLength="11"
+            android:maxLength="6"
             android:singleLine="true"
+
             android:textColor="#333333"
             android:textSize="16sp"
             app:clear_icon="@mipmap/clear_btn" />
@@ -94,7 +97,7 @@
         android:layout_below="@id/ll"
         android:layout_marginLeft="50dp"
         android:layout_marginTop="4dp"
-        android:text="验证码有误"
+        android:text="验证码错误，请重新输入"
         android:textColor="#ED220B"
         android:textSize="12sp"
         android:visibility="invisible"

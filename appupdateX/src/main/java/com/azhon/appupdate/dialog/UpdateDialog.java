@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.net.Uri;
+import android.text.Html;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -90,11 +91,11 @@ public class UpdateDialog extends Dialog implements View.OnClickListener, OnDown
         TextView size = view.findViewById(R.id.tv_size);
         TextView description = view.findViewById(R.id.tv_description);
         progressBar = view.findViewById(R.id.np_bar);
-        if (url.endsWith(".apk")) {
+        /*if (url.endsWith(".apk")) {
             progressBar.setVisibility(forcedUpgrade ? View.VISIBLE : View.GONE);
         } else {
             progressBar.setVisibility(View.GONE);
-        }
+        }*/
 
         update = view.findViewById(R.id.btn_update);
         update.setTag(0);
@@ -143,13 +144,13 @@ public class UpdateDialog extends Dialog implements View.OnClickListener, OnDown
             size.setText(String.format(newVersionSize, manager.getApkSize()));
             size.setVisibility(View.VISIBLE);
         }
-        description.setText(manager.getApkDescription());
+        description.setText(Html.fromHtml(manager.getApkDescription()));
     }
 
     private void setWindowSize(Context context) {
         Window dialogWindow = this.getWindow();
         WindowManager.LayoutParams lp = dialogWindow.getAttributes();
-        lp.width = (int) (ScreenUtil.getWith(context) * 0.7f);
+        //lp.width = (int) (ScreenUtil.getWith(context) * 0.7f);
         lp.height = WindowManager.LayoutParams.WRAP_CONTENT;
         lp.gravity = Gravity.CENTER;
         dialogWindow.setAttributes(lp);
@@ -172,13 +173,10 @@ public class UpdateDialog extends Dialog implements View.OnClickListener, OnDown
                     installApk();
                     return;
                 }
-                if (forcedUpgrade) {
-                    update.setEnabled(false);
-                    update.setText(R.string.background_downloading);
-                } else {
-                    dismiss();
-                }
-
+                update.setEnabled(false);
+                update.setText(R.string.background_downloading);
+                //暂时不要进度条
+                //progressBar.setVisibility(View.VISIBLE);
                 context.startService(new Intent(context, DownloadService.class));
             } else {
                 openBrowser(url);

@@ -72,6 +72,16 @@ public class InvoicingNewFragment extends BaseFragment {
     Button commit_btn;
     @BindView(R.id.et_SPRenphone)
     EditText et_SPRenphone;
+    @BindView(R.id.et_SPRenphoneQY)
+    EditText et_SPRenphoneQY;
+    @BindView(R.id.et_danweidz)
+    EditText et_danweidz;
+    @BindView(R.id.et_danweiDH)
+    EditText et_danweiDH;
+    @BindView(R.id.et_yinhang)
+    EditText et_yinhang;
+    @BindView(R.id.et_yinhangZH)
+    EditText et_yinhangZH;
     private int invoiceTitleType=1;
 
     public static InvoicingNewFragment newInstance(String param1, String param2) {
@@ -116,9 +126,12 @@ public class InvoicingNewFragment extends BaseFragment {
                 super.onTextChanged(s, start, before, count);
                 if (TextUtils.isEmpty(et_SPRenName.getText().toString()) || TextUtils.isEmpty(et_SPRenphone.getText().toString()) || TextUtils.isEmpty(et_SPREmail.getText().toString())) {
                     commit_btn.setEnabled(false);
+                    commit_btn.setAlpha(0.4f);
                     return;
                 }
                 commit_btn.setEnabled(true);
+                commit_btn.setAlpha(1);
+
 
             }
         };
@@ -130,18 +143,21 @@ public class InvoicingNewFragment extends BaseFragment {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 super.onTextChanged(s, start, before, count);
-                if (TextUtils.isEmpty(et_QYName.getText().toString()) || TextUtils.isEmpty(et_NSRSbiehao.getText().toString()) || TextUtils.isEmpty(SPREmail2.getText().toString())) {
+                if (TextUtils.isEmpty(et_QYName.getText().toString())||TextUtils.isEmpty(et_SPRenphoneQY.getText().toString()) || TextUtils.isEmpty(et_NSRSbiehao.getText().toString()) || TextUtils.isEmpty(SPREmail2.getText().toString())) {
                     commit_btn.setEnabled(false);
+                    commit_btn.setAlpha(0.4f);
                     return;
                 }
                 commit_btn.setEnabled(true);
+                commit_btn.setAlpha(1);
+
 
             }
         };
         et_QYName.addTextChangedListener(onSimpleTextWatcher1);
         et_NSRSbiehao.addTextChangedListener(onSimpleTextWatcher1);
         SPREmail2.addTextChangedListener(onSimpleTextWatcher1);
-
+        et_SPRenphoneQY.addTextChangedListener(onSimpleTextWatcher1);
     }
     @OnClick({R.id.iv_goback,R.id.tv_personal,R.id.tv_enterprise_unit,R.id.commit_btn})
     public void OnEvenView(View view){
@@ -154,6 +170,7 @@ public class InvoicingNewFragment extends BaseFragment {
                 tv_personal.setSelected(true);
                 tv_enterprise_unit.setSelected(false);
                 commit_btn.setEnabled(false);
+                commit_btn.setAlpha(0.4f);
 
                 ll_personalView.setVisibility(View.VISIBLE);
                 ll_enterpriseView.setVisibility(View.GONE);
@@ -163,6 +180,7 @@ public class InvoicingNewFragment extends BaseFragment {
                 tv_personal.setSelected(false);
                 tv_enterprise_unit.setSelected(true);
                 commit_btn.setEnabled(false);
+                commit_btn.setAlpha(0.4f);
                 ll_personalView.setVisibility(View.GONE);
                 ll_enterpriseView.setVisibility(View.VISIBLE);
                 break;
@@ -191,6 +209,11 @@ public class InvoicingNewFragment extends BaseFragment {
                         showToast("请填写纳税人识别号");
                         return;
                     }
+                    if(TextUtils.isEmpty( et_SPRenphoneQY.getText().toString())){
+                        showToast("请填写收票人手机");
+                        return;
+                    }
+
                     if (TextUtils.isEmpty(SPREmail2.getText().toString()) || !StringUtil.isEmail(SPREmail2.getText().toString())) {
                         showToast("请确认邮箱是否输入正确");
                         return;
@@ -218,6 +241,12 @@ public class InvoicingNewFragment extends BaseFragment {
             option.put("invoiceTitleContent", et_QYName.getText().toString());
             option.put("taxpayerIdentificationCode", et_NSRSbiehao.getText().toString());
             option.put("email", SPREmail2.getText().toString());
+            option.put("registerAddress", et_danweidz.getText().toString());
+            option.put("registerPhone", et_danweiDH.getText().toString());
+            option.put("bankDeposit", et_yinhang.getText().toString());
+            option.put("bankAccount", et_yinhangZH.getText().toString());
+            option.put("phone", et_SPRenphoneQY.getText().toString());
+
 
         }
         showLoading();
@@ -261,6 +290,11 @@ public class InvoicingNewFragment extends BaseFragment {
             option.put("invoiceTitleContent", et_QYName.getText().toString());
             option.put("taxpayerIdentificationCode", et_NSRSbiehao.getText().toString());
             option.put("email", SPREmail2.getText().toString());
+            option.put("registerAddress", et_danweidz.getText().toString());
+            option.put("registerPhone", et_danweiDH.getText().toString());
+            option.put("bankDeposit", et_yinhang.getText().toString());
+            option.put("bankAccount", et_yinhangZH.getText().toString());
+            option.put("phone", et_SPRenphoneQY.getText().toString());
 
         }
         showLoading();

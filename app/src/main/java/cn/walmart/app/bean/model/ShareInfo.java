@@ -100,6 +100,15 @@ public class ShareInfo {
     private List<StoreIdTypeBean> storeIdTypeList;
     /** 店铺和配送拼接 */
     private String positioner;
+    private String sids;
+
+    public String getSids() {
+        return sids;
+    }
+
+    public void setSids(String sids) {
+        this.sids = sids;
+    }
 
     public void setPositioner(String positioner) {
         this.positioner = positioner;
@@ -121,6 +130,17 @@ public class ShareInfo {
     /** 收货地址列表 */
     private List<AddressListItem> deliveryAddressList;
 
+    /** 店铺信息是否初始化完成 */
+    private boolean isPositionerInited = false;
+
+    public boolean isPositionerInited() {
+        return isPositionerInited;
+    }
+
+    public void setPositionerInited(boolean positionerInited) {
+        isPositionerInited = positionerInited;
+    }
+
     public List<AddressListItem> getDeliveryAddressList() {
         return deliveryAddressList;
     }
@@ -141,13 +161,17 @@ public class ShareInfo {
     }
 
     //当前地址
-    public String getAddress() {
+    public String getAddress(boolean needDetailAddress) {
         if (mAddressInfo != null && mAddressInfo.deliveryAddressInfo != null) {
             String detail = mAddressInfo.deliveryAddressInfo.detailAddress;
             if (detail != null) {
                 String[] arrs = detail.split(" ");
                 if (arrs != null && arrs.length >= 3) {
-                    detail = arrs[1];
+                    if (needDetailAddress) {
+                        detail = arrs[1] + arrs[2];
+                    } else {
+                        detail = arrs[1];
+                    }
                 }
             }
             return TextUtils.isEmpty(detail) ? "未获取到地址" : detail;
@@ -156,6 +180,11 @@ public class ShareInfo {
         }
 
         return null;
+    }
+
+    //当前地址
+    public String getAddress() {
+        return getAddress(false);
     }
 
     //当前省名称
@@ -358,4 +387,13 @@ public class ShareInfo {
         this.isClickMemberPopup = isClickMemberPopup;
     }
 
+    /**
+     * 重置配送地址信息
+     */
+    public void reset() {
+        setCurrentAddressInfo(null);
+        setPositioner("");
+        setDeliveryAddressList(new ArrayList<>());
+        setStoreIdTypeList(new ArrayList<>());
+    }
 }

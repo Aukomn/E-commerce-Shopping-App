@@ -50,14 +50,12 @@ public class RSAEncryption {
     public static String getRSAEncryption(String version, String publicKeyStr, String phone) {
         try {
             PublicKey publicKey = getPublicKey(publicKeyStr);
-            System.out.println("测试11" +publicKey.getEncoded().toString()); // 输出加密后的结果
+            System.out.println("====测试11" +publicKey.getEncoded().toString()); // 输出加密后的结果
             String encryptedPhone = encrypt(phone, publicKey);
 
-            System.out.println("测试22"
-                    +encryptedPhone.toString());
+            System.out.println("测试22" +encryptedPhone.toString());
             String result = version + encryptedPhone;
-            System.out.println("测试333"
-                    +result); // 输出加密后的结果
+            System.out.println("测试333" +result); // 输出加密后的结果
             return result;
         } catch (Exception e) {
             e.printStackTrace();

@@ -8,6 +8,7 @@ import android.text.InputFilter;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.util.ArrayMap;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.CheckBox;
@@ -36,6 +37,7 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -87,6 +89,7 @@ public class AddressEditFragment extends BaseFragment {
     public static final String IS_DELETE_CURRENT_LOCATION = "com.yijiago.IS_DELETE_CURRENT_LOCATION";
     //店铺id
     public static final String SHOP_ID = "shopId";
+    public static final String IS_CHECKOUT = "isCheckout";
     private static final String DIY_NAME = "自定义";
     String shopId;
 
@@ -136,10 +139,19 @@ public class AddressEditFragment extends BaseFragment {
     private RecyclerView locationRecyclerView;
     private AddressViewModel mAddressViewModel;
     private AddressInfo resultInfo;
+    private ListPopup nameListPopup;
+    private ListPopup locationPopup;
+    /** 是否可删除地址 */
+    private boolean isCheckout;
 
     public static AddressEditFragment newInstance(@Nullable AddressInfo addressInfo) {
+        return newInstance(addressInfo, false);
+    }
+
+    public static AddressEditFragment newInstance(@Nullable AddressInfo addressInfo, boolean isCheckout) {
         final Bundle bundle = new Bundle();
         bundle.putParcelable(EDIT_ADDRESS_INFO, addressInfo);
+        bundle.putBoolean(IS_CHECKOUT, isCheckout);
 
         AddressEditFragment YJGAddressEditFragment = new AddressEditFragment();
         YJGAddressEditFragment.setArguments(bundle);
@@ -147,20 +159,21 @@ public class AddressEditFragment extends BaseFragment {
         return YJGAddressEditFragment;
     }
 
-    public static AddressEditFragment newInstance(@Nullable AddressInfo addressInfo, boolean isSaveLocation) {
-        final Bundle bundle = new Bundle();
-        bundle.putParcelable(EDIT_ADDRESS_INFO, addressInfo);
-        bundle.putBoolean(IS_SAVE_LOCATION, isSaveLocation);
-
-        AddressEditFragment YJGAddressEditFragment = new AddressEditFragment();
-        YJGAddressEditFragment.setArguments(bundle);
-
-        return YJGAddressEditFragment;
-    }
+//    public static AddressEditFragment newInstance(@Nullable AddressInfo addressInfo, boolean isSaveLocation) {
+//        final Bundle bundle = new Bundle();
+//        bundle.putParcelable(EDIT_ADDRESS_INFO, addressInfo);
+//        bundle.putBoolean(IS_SAVE_LOCATION, isSaveLocation);
+//
+//        AddressEditFragment YJGAddressEditFragment = new AddressEditFragment();
+//        YJGAddressEditFragment.setArguments(bundle);
+//
+//        return YJGAddressEditFragment;
+//    }
 
     public static AddressEditFragment newInstance(String shopId, boolean isCheckout) {
         final Bundle bundle = new Bundle();
         bundle.putString(SHOP_ID, shopId);
+        bundle.putBoolean(IS_CHECKOUT, isCheckout);
 
         AddressEditFragment YJGAddressEditFragment = new AddressEditFragment();
         YJGAddressEditFragment.setArguments(bundle);
@@ -259,9 +272,31 @@ public class AddressEditFragment extends BaseFragment {
                 });
     }
 
-    @OnTextChanged({R.id.consignee, R.id.mobile, R.id.number})
-    void onNameTextChanged(CharSequence s, int start, int before, int count) {
-        verifyInput();
+//    @OnTextChanged({R.id.consignee, R.id.mobile, R.id.number})
+//    void onNameTextChanged(CharSequence s, int start, int before, int count) {
+//        verifyInput();
+//    }
+
+
+    @Override
+    public void onDestroy() {
+        dismissPopUp();
+        super.onDestroy();
+    }
+
+    @Override
+    public boolean onBackPressedSupport() {
+        dismissPopUp();
+        return super.onBackPressedSupport();
+    }
+
+    private void dismissPopUp() {
+        if (locationPopup != null && locationPopup.isShowing()) {
+            locationPopup.dismiss();
+        }
+        if (nameListPopup != null && locationPopup.isShowing()) {
+            nameListPopup.dismiss();
+        }
     }
 
     @Override
@@ -269,6 +304,7 @@ public class AddressEditFragment extends BaseFragment {
 
         final Bundle arguments = getArguments();
         if (arguments != null) {
+            isCheckout = getArguments().getBoolean(IS_CHECKOUT);
             mAddressInfo = getArguments().getParcelable(EDIT_ADDRESS_INFO);
             isSaveLocation = getArguments().getBoolean(IS_SAVE_LOCATION, true);
             shopId = getArguments().getString(SHOP_ID);
@@ -308,7 +344,11 @@ public class AddressEditFragment extends BaseFragment {
             }
         });
         mTitleTV.setText(mAddressInfo != null ? "编辑收货地址" : "新增收货地址");
-        delete_btn.setVisibility(mAddressInfo != null ? View.VISIBLE : View.GONE);
+        if (!isCheckout) {
+            delete_btn.setVisibility(mAddressInfo != null ? View.VISIBLE : View.GONE);
+        } else {
+            delete_btn.setVisibility(View.GONE);
+        }
         mFemaleTextView.setSelected(true);
         if (mAddressInfo != null) {
             addressLocation.setVisibility(View.GONE);
@@ -358,7 +398,7 @@ public class AddressEditFragment extends BaseFragment {
             }
             cb_item_choice.setChecked(mAddressInfo.getIsChecked());
             labelLocation = mAddressInfo.addressLabel;
-            verifyInput();
+//            verifyInput();
         } else {
             //搜索附近点作为定位
             if (LocationManager.getInstance().getError() == LocationManager.ERROR_NOT) {
@@ -381,6 +421,14 @@ public class AddressEditFragment extends BaseFragment {
         List<AddressListItem> deliveryAddressList = ShareInfo.getInstance().getDeliveryAddressList();
         if (deliveryAddressList != null && !deliveryAddressList.isEmpty()) {
             //创建时间排序,取最近三个
+            LinkedHashMap<String, AddressListItem> map = new LinkedHashMap<>();
+            for (AddressListItem addressListItem : deliveryAddressList) {
+                if (map.size() >= 3) break;
+                String key = addressListItem.getUserName() + "," + addressListItem.getMobile();
+                AddressListItem value = map.get(key);
+                if (value != null) continue;
+                map.put(key, addressListItem);
+            }
             mNicknameET.addOnFocusChangeListener(new View.OnFocusChangeListener() {
                 @Override
                 public void onFocusChange(View v, boolean hasFocus) {
@@ -388,7 +436,8 @@ public class AddressEditFragment extends BaseFragment {
                     String deliveryName = mNicknameET.getText().toString().trim();
                     String deliveryMobile = mMobileET.getText().toString().trim();
                     if (hasFocus && TextUtils.isEmpty(deliveryName) && TextUtils.isEmpty(deliveryMobile)) {
-                        new ListPopup(getContext(), deliveryAddressList.subList(0, Math.min(deliveryAddressList.size(), 3)))
+                        nameListPopup = new ListPopup(getContext(), new ArrayList<>(map.values()));
+                        nameListPopup
                                 .setOnItemClickListener(new ListPopup.OnItemClickListener() {
                                     @Override
                                     public void onItemClick(ListPopup listPopup, int position) {
@@ -403,7 +452,6 @@ public class AddressEditFragment extends BaseFragment {
                 }
             });
         }
-
     }
 
     private void setLocationTagList() {
@@ -479,7 +527,8 @@ public class AddressEditFragment extends BaseFragment {
         if (autoAddressBean == null) return;
         List<AutoAddressBean> autoAddressList = new ArrayList<>();
         autoAddressList.add(autoAddressBean);
-        new ListPopup(getContext(), autoAddressList)
+        locationPopup = new ListPopup(getContext(), autoAddressList);
+        locationPopup
                 .setOnItemClickListener(new ListPopup.OnItemClickListener() {
                     @Override
                     public void onItemClick(ListPopup listPopup, int position) {
@@ -546,7 +595,7 @@ public class AddressEditFragment extends BaseFragment {
                         et_address_title.setText(poiInfo.poiItem.getTitle());
                     }
                 }
-                verifyInput();
+//                verifyInput();
                 LatLonPoint latLonPoint = poiInfo.getLatLonPoint();
                 if (latLonPoint == null || TextUtils.isEmpty(poiInfo.getAdCode())) return;
                 mAutoAddressBean = buildAutoAddressBeanByPoiItem(poiInfo.poiItem);
@@ -589,16 +638,32 @@ public class AddressEditFragment extends BaseFragment {
 
     //检测地址信息
     private void checkAddress() {
+        final String nickname = mNicknameET.getText().toString().trim();
         final String phone = mMobileET.getPhoneText();
-        if (TextUtils.isEmpty(phone) || !StringUtil.isMoile(phone)) {
-            showToast("请确认手机号是否输入正确");
-            return;
-        }
+        final String addressDetail = mAddressDetailET.getText().toString().trim();
+
         final String location = et_address_title.getText().toString().trim();
         if (TextUtils.isEmpty(location)) {
             showToast("请选择收货地址");
             return;
         }
+        if (TextUtils.isEmpty(addressDetail)) {
+            showToast("请输入门牌号");
+            return;
+        }
+        if (TextUtils.isEmpty(nickname)) {
+            showToast("请输入收货人");
+            return;
+        }
+        if (TextUtils.isEmpty(phone)) {
+            showToast("请输入手机号");
+            return;
+        }
+        if (!StringUtil.isMoile(phone)) {
+            showToast("请输入正确的手机号");
+            return;
+        }
+
 
 //        final AddressInfo info = new AddressInfo();
 //        if (mAutoAddressBean != null) {
@@ -632,6 +697,13 @@ public class AddressEditFragment extends BaseFragment {
             mAddressInfo.provinceCode = mAutoAddressBean.getProvinceCode();
             mAddressInfo.cityCode = mAutoAddressBean.getCityCode();
             mAddressInfo.regionCode = mAutoAddressBean.getAdCode();
+        } else {
+            if (!TextUtils.isEmpty(mAddressInfo.detailAddress)) {
+                String[] split = mAddressInfo.detailAddress.split(" ");
+                if (split.length >= 3) {
+                    mAddressInfo.detailAddress = split[0] + " " + split[1] + " " + mAddressDetailET.getText().toString().replaceAll(" ", "");
+                }
+            }
         }
         mAddressInfo.addressLabel = StringUtil.isEmpty(labelLocation) ? "" : labelLocation;
         mAddressInfo.isDefault = cb_item_choice.isChecked() ? 1 : 0;
@@ -644,7 +716,8 @@ public class AddressEditFragment extends BaseFragment {
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe(result -> {
                         hideLoading();
-                        popResult(mAddressInfo);
+//                        popResult(mAddressInfo);
+                        setAddressLocation(mAddressInfo);
                     }, throwable -> {
                         hideLoading();
                         Timber.e(throwable, throwable.getMessage());
@@ -672,6 +745,7 @@ public class AddressEditFragment extends BaseFragment {
         if (receiverId != 0) {
             options.put("id", info.receiverId);
         }
+        Log.d("===publicKey==", "==" + RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
         options.put("userName", info.userName);
         options.put("mobile", RSAEncryption.getRSAEncryption(version, publicKey, info.mobile));
         options.put("sex", sexInt);
@@ -744,14 +818,14 @@ public class AddressEditFragment extends BaseFragment {
             });
             helper.setOnClickListener(R.id.ll_location_tag, new View.OnClickListener() {
 
-                private DiyAddressTagDialog diyAddressTagPopup;
+                private DiyAddressTagDialog diyAddressTagDialog;
 
                 @Override
                 public void onClick(View view) {
                     if (isAddDiyTag) {
-                        if (diyAddressTagPopup == null) {
-                            diyAddressTagPopup = new DiyAddressTagDialog(getActivity());
-                            diyAddressTagPopup.setOnSuccessListener(new DiyAddressTagDialog.OnSuccessListener() {
+                        if (diyAddressTagDialog == null) {
+                            diyAddressTagDialog = new DiyAddressTagDialog(getActivity());
+                            diyAddressTagDialog.setOnSuccessListener(new DiyAddressTagDialog.OnSuccessListener() {
                                 @Override
                                 public void onSuccess(String tag) {
                                     LocationNameBean locationNameBean = buildLocationNameBean(tag, true);
@@ -765,9 +839,9 @@ public class AddressEditFragment extends BaseFragment {
                                 }
                             });
                         }
-                        if (!diyAddressTagPopup.isShowing()) {
+                        if (!diyAddressTagDialog.isShowing()) {
                             //显示窗口 设置layout在PopupWindow中显示的位置
-                            diyAddressTagPopup.show();
+                            diyAddressTagDialog.show();
                         }
                     } else {
                         select(item);
@@ -799,7 +873,7 @@ public class AddressEditFragment extends BaseFragment {
 //    public void checkIsIntersection(AddressInfo info) {
 //        Map<String, Object> options = new HashMap<>();
 //        options.put("storeId", shopId);
-//        options.put("companyId", "2100001");
+//        options.put("companyId", "3000");
 //        options.put("paltformId", "4");
 //        if (info != null) {
 //            options.put("longitude", info.longitude);

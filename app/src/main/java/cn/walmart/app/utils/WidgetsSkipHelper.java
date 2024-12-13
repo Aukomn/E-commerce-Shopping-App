@@ -29,7 +29,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.cmsformat.CmsFormatFragment;
 import cn.walmart.app.coupon.fragment.GetCouponFragment;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
@@ -285,7 +285,7 @@ public class WidgetsSkipHelper {
                 mFragment.start(PlatformClassificationContainerFragment.newInstance(true, "3"));
             }
             //精选好货
-            if (appData.contains("promotion/index.html")) {
+            if (appData.contains("promotion/lnvoiceindex.html")) {
                 String pageId = appData.substring(appData.indexOf("id=") + 3, appData.length());
                 mFragment.start(CmsFormatFragment.newInstance(pageId));
             }

@@ -15,7 +15,7 @@
         android:layout_height="wrap_content">
 
         <CheckBox
-            android:id="@+id/cb_item_choice"
+            android:id="@+id/cb_item_choice_fir"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
@@ -26,7 +26,7 @@
             />
         <TextView
             android:id="@+id/tv_deliveryName"
-            android:layout_toRightOf="@+id/cb_item_choice"
+            android:layout_toRightOf="@+id/cb_item_choice_fir"
             android:layout_centerVertical="true"
             android:textSize="16sp"
             android:textColor="#8E360D"
@@ -47,10 +47,13 @@
         <TextView
             android:id="@+id/tv_freightStatus"
             android:layout_width="wrap_content"
+
+            android:layout_toRightOf="@id/tv_deliveryDesc"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
+
             android:layout_marginLeft="6dp"
-            android:gravity="center"
+            android:gravity="center|right"
             android:layout_centerVertical="true"
             android:layout_marginRight="@dimen/dp_8"
             android:text="已包邮"

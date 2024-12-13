@@ -296,7 +296,7 @@ public class OpenVipPaymentPopup extends BasePopupWindow {
         if(/*PaymentChannelVO.TYPE_CZ_YL_WE_CHAT.equals(appId)*/platformId == 1 && !("702".equals(appId) || "703".equals(appId))){
             DialogUtil.dismissLoadingDialog();
             //银联微信支付
-            options.put("ut", AccountHelper.getInstance().getToken());
+//            options.put("ut", AccountHelper.getInstance().getToken());
             checkoutCmbWXPay(options);
         }else {
             RetrofitClient.getInstance()
@@ -397,7 +397,7 @@ public class OpenVipPaymentPopup extends BasePopupWindow {
         if(/*PaymentChannelVO.TYPE_CZ_YL_WE_CHAT.equals(appId)*/platformId == 1 && !("702".equals(appId) || "703".equals(appId))){
             DialogUtil.dismissLoadingDialog();
             //银联微信支付
-            couponPayMap.put("ut", AccountHelper.getInstance().getToken());
+//            couponPayMap.put("ut", AccountHelper.getInstance().getToken());
             checkoutCmbWXPay(couponPayMap);
         }else {
             RetrofitClient.getInstance()
@@ -586,7 +586,7 @@ public class OpenVipPaymentPopup extends BasePopupWindow {
         if(/*PaymentChannelVO.TYPE_CZ_YL_WE_CHAT.equals(appId)*/platformId == 1 && !("702".equals(appId) || "703".equals(appId))){
             DialogUtil.dismissLoadingDialog();
             //银联微信支付
-            option.put("ut", AccountHelper.getInstance().getToken());
+//            option.put("ut", AccountHelper.getInstance().getToken());
             checkoutCmbWXPay(option);
         }else {
             RetrofitClient.getInstance()

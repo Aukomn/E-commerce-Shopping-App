@@ -56,7 +56,6 @@ public class ApplySaleListFinshAdapter extends BaseQuickAdapter<MyorderdetailOrd
                   }
               }
 
-
           }catch (Exception e){
               e.printStackTrace();
           }

@@ -2,6 +2,7 @@ package cn.walmart.app.widget.business;
 
 import android.content.Context;
 import android.content.res.TypedArray;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -9,11 +10,16 @@ import android.text.method.DigitsKeyListener;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -29,6 +35,8 @@ import cn.walmart.app.popup.CartEditPopup;
  * @description : 购物车加减控件
  */
 public class BuyWidgetCart extends LinearLayout implements View.OnClickListener, TextWatcher {
+
+    private String previousValue;
 
     public BuyWidgetCart(@NonNull Context context) {
         this(context, null);
@@ -100,47 +108,97 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
             icPlus.setOnClickListener(this);
             icMinus.setOnClickListener(this);
             etInput.addTextChangedListener(this);
-
             setEditable(editable);
             etInput.setTextColor(contentTextColor);
-
-            etInput.setOnClickListener(new OnClickListener() {
+            etInput.setOnEditorActionListener(new TextView.OnEditorActionListener() {
                 @Override
-                public void onClick(View v) {
-                    if(isEdit){
-                        CartEditPopup popup = new CartEditPopup(getContext(), mFragment, getNumber());
-                        popup.setOnSuccessListener(new CartEditPopup.OnSuccessListener(){
-                            @Override
-                            public void onSuccess(int num) {
-                                if(minPurchaseQty > 0){
-                                    if(num < minPurchaseQty){
-                                        //补全
-                                        inputValue = minPurchaseQty;
-                                    }else {
-                                        if(mStep > 1){
-                                            if(num % minPurchaseQty != 0){
-                                                inputValue += (minPurchaseQty - inputValue % minPurchaseQty);
-                                            } else {
-                                                inputValue = num;
-                                            }
-                                        } else {
-                                            inputValue = num;
-                                        }
-                                    }
-                                }else {
-                                    inputValue = num;
-                                }
-                                onNumberInput();
-                            }
-                        });
-                        if (!popup.isShowing()) {
-                            //显示窗口 设置layout在PopupWindow中显示的位置
-                            popup.showAtLocation(etInput, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 0, 0);
-                        }
+                public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
+                    if (actionId == EditorInfo.IME_ACTION_DONE) {
+                        // 按下完成按钮，这里和上面imeOptions对应
+                        try {
 
+                            etInput.setText(etInput.getEditableText().toString());
+                            etInput.clearFocus();
+                        etInput.setFocusableInTouchMode(false);} catch (NullPointerException e) {
+                            e.printStackTrace();
+                        }
+                        etInput.setSelected(false); // 将光标移动到文本末尾
+                        onNumberInput();
+                        return false;   //返回true，保留软键盘。false，隐藏软键盘
+                    } else {
+                        etInput.clearFocus(); // 清除焦点
+                        try {
+                            etInput.setText(etInput.getText().toString());
+                            etInput.setSelection(previousValue.length()); // 将光标移动到文本末尾
+                        } catch (NullPointerException e) {
+                            e.printStackTrace();
+                        }
+//                        etInput.setText(previousValue); // 恢复之前的值
                     }
+                    return false;
                 }
             });
+//            mFragment.getView().getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+//                @Override
+//                public void onGlobalLayout() {
+//                    int screenHeight = etInput.getRootView().getHeight();
+//                    Rect rect = new Rect();
+//                    etInput.getRootView().getWindowVisibleDisplayFrame(rect);
+//                    int visibleHeight = rect.bottom - rect.top;
+//                    int keyboardHeight = screenHeight - visibleHeight;
+//
+//                    if (keyboardHeight > screenHeight / 3) {
+//                        // 软键盘显示
+//                    } else {
+//                        // 软键盘隐藏
+//                        etInput.clearFocus(); // 清除焦点
+//                        etInput.setText(previousValue); // 恢复之前的值
+//                        etInput.setSelection(previousValue.length()); // 将光标移动到文本末尾
+//                    }
+//                }
+//            });
+
+//            etInput.setOnClickListener(new OnClickListener() {
+//                @Override
+//                public void onClick(View v) {
+//                    showKeyboard();
+//                }
+//            });
+//                    showKeyboard();
+//                    if(isEdit){
+//                        CartEditPopup popup = new CartEditPopup(getContext(), mFragment, getNumber());
+//                        popup.setOnSuccessListener(new CartEditPopup.OnSuccessListener(){
+//                            @Override
+//                            public void onSuccess(int num) {
+//                                if(minPurchaseQty > 0){
+//                                    if(num < minPurchaseQty){
+//                                        //补全
+//                                        inputValue = minPurchaseQty;
+//                                    }else {
+//                                        if(mStep > 1){
+//                                            if(num % minPurchaseQty != 0){
+//                                                inputValue += (minPurchaseQty - inputValue % minPurchaseQty);
+//                                            } else {
+//                                                inputValue = num;
+//                                            }
+//                                        } else {
+//                                            inputValue = num;
+//                                        }
+//                                    }
+//                                }else {
+//                                    inputValue = num;
+//                                }
+//                                onNumberInput();
+//                            }
+//                        });
+//                        if (!popup.isShowing()) {
+//                            //显示窗口 设置layout在PopupWindow中显示的位置
+//                            popup.showAtLocation(etInput, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 0, 0);
+//                        }
+//
+//                    }
+//                }
+//            });
 
             // 设置两边按钮的宽度
             if (imageWidth > 0) {
@@ -186,13 +244,14 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
     }
 
     private void setEditable(boolean editable) {
-        if (editable) {
-            etInput.setFocusable(true);
-            etInput.setKeyListener(new DigitsKeyListener());
-        } else {
-            etInput.setFocusable(false);
-            etInput.setKeyListener(null);
-        }
+//        if (editable) {
+//        etInput.setFocusable(true);
+
+//            etInput.setKeyListener(new DigitsKeyListener());
+//        } else {
+//            etInput.setFocusable(false);
+//            etInput.setKeyListener(null);
+//        }
     }
 
     @Override
@@ -202,13 +261,13 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
             // 加
             isAdd = true;
             if (inputValue < Math.min(mBuyMax, inventory)) {
-                if(minPurchaseQty > 0){
-                    if(inputValue < minPurchaseQty){
+                if (minPurchaseQty > 0) {
+                    if (inputValue < minPurchaseQty) {
                         //补全
                         inputValue = minPurchaseQty;
-                    }else {
-                        if(mStep > 1){
-                            if(inputValue % minPurchaseQty != 0){
+                    } else {
+                        if (mStep > 1) {
+                            if (inputValue % minPurchaseQty != 0) {
                                 inputValue += (minPurchaseQty - inputValue % minPurchaseQty);
                             } else {
                                 inputValue += mStep;
@@ -217,13 +276,15 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
                             inputValue += mStep;
                         }
                     }
-                }else {
+                } else {
                     inputValue += mStep;
                 }
                 //正常添加
-                //etInput.setText("" + inputValue);
+                etInput.setText("" + inputValue);
                 onNumberInput();
             } else if (inventory < mBuyMax) {
+//                icPlus.setColorFilter(Color.RED); // 将图片颜色设置为红色
+
                 //库存不足
                 warningForInventory();
             } else {
@@ -234,14 +295,14 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
             // 减
             isAdd = false;
             if (inputValue > mBuyMin) {
-                if(minPurchaseQty > 0){
-                    if(inputValue <= minPurchaseQty){
+                if (minPurchaseQty > 0) {
+                    if (inputValue <= minPurchaseQty) {
                         inputValue = 0;
-                    }else {
-                        if(mStep > 1){
-                            if(inputValue % minPurchaseQty != 0){
+                    } else {
+                        if (mStep > 1) {
+                            if (inputValue % minPurchaseQty != 0) {
                                 inputValue -= inputValue % minPurchaseQty;
-                            }else {
+                            } else {
                                 inputValue -= mStep;
                             }
                         } else {
@@ -251,15 +312,15 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
                 } else {
                     inputValue -= mStep;
                 }
-                //etInput.setText(inputValue + "");
+                etInput.setText(inputValue + "");
                 onNumberInput();
             } else {
                 // 低于最小购买数
                 warningForBuyMin();
             }
-        } else if (id == R.id.et_input) {
-            // 输入框
-            etInput.setSelection(etInput.getText().toString().length());
+//        } else if (id == R.id.et_input) {
+//            // 输入框
+//            etInput.setSelection(etInput.getText().toString().length());
         }
     }
 
@@ -272,7 +333,8 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
      * Warning for buy min.
      */
     private void warningForBuyMin() {
-        if (mOnWarnListener != null) mOnWarnListener.onWarningForBuyMin(mBuyMin);
+        if (mOnWarnListener != null)
+            mOnWarnListener.onWarningForBuyMin(mBuyMin);
     }
 
     /**
@@ -280,7 +342,8 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
      * Warning for buy max.
      */
     private void warningForBuyMax() {
-        if (mOnWarnListener != null) mOnWarnListener.onWarningForBuyMax(mBuyMax);
+        if (mOnWarnListener != null)
+            mOnWarnListener.onWarningForBuyMax(mBuyMax);
     }
 
     /**
@@ -288,7 +351,8 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
      * Warning for inventory.
      */
     private void warningForInventory() {
-        if (mOnWarnListener != null) mOnWarnListener.onWarningForInventory(inventory);
+        if (mOnWarnListener != null)
+            mOnWarnListener.onWarningForInventory(inventory);
     }
 
     @Override
@@ -297,7 +361,8 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
 
     @Override
     public void onTextChanged(CharSequence s, int start, int before, int count) {
-        //onNumberInput();
+        previousValue = s.toString(); // 更新上一次的值
+
     }
 
     /**
@@ -333,6 +398,7 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
     }
 
     public BuyWidgetCart setCurrentNumber(int currentNumber) {
+        etInput.clearFocus();
         if (currentNumber < mBuyMin) {
             inputValue = mBuyMin;
         } else {
@@ -359,6 +425,12 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
 
     public int getBuyMax() {
         return mBuyMax;
+    }
+
+    public void setFocus(boolean focus) {
+        etInput.clearFocus();
+//        etInput.setFocusable(focus);
+//        etInput.setFocusableInTouchMode(focus);
     }
 
     public BuyWidgetCart setBuyMax(int buyMax) {
@@ -398,8 +470,26 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
     public void setIsEdit(boolean isEdit) {
         this.isEdit = isEdit;
     }
+
     public void setBaseFragment(BaseFragment fragment) {
         this.mFragment = fragment;
+    }
+
+    public void showKeyboard() {
+        if (etInput != null) {
+            etInput.setFocusable(true);
+            etInput.requestFocus();
+            InputMethodManager inputManager = (InputMethodManager) etInput.getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+            inputManager.showSoftInput(etInput, 0);
+
+        }
+    }
+
+    public static void hideSoftKeyboard(EditText editText, Context context) {
+        if (editText != null && context != null) {
+            InputMethodManager imm = (InputMethodManager) context.getSystemService(Context.INPUT_METHOD_SERVICE);
+            imm.hideSoftInputFromWindow(editText.getWindowToken(), 0);
+        }
     }
 
     public int getStep() {
@@ -425,7 +515,7 @@ public class BuyWidgetCart extends LinearLayout implements View.OnClickListener,
     public int getNumber() {
         try {
             int etInputNum = Integer.parseInt(etInput.getText().toString());
-            return inputValue;
+            return etInputNum;
         } catch (NumberFormatException e) {
             e.printStackTrace();
         }

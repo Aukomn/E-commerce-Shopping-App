@@ -594,7 +594,7 @@ public class PaymentFragment extends BaseFragment {
         if(PaymentChannelVO.TYPE_DD_YL_WE_CHAT.equals(choiceOuterAppId) || PaymentChannelVO.TYPE_BFZ_YL_WE_CHAT.equals(choiceOuterAppId)){
             //订单-银联-微信
             DialogUtil.dismissYJGLoadingDialog();
-            options.put("ut", AccountHelper.getInstance().getToken());
+//            options.put("ut", AccountHelper.getInstance().getToken());
             checkoutCmbWXPay(options);
         }else {
             RetrofitClient.getInstance()
@@ -793,7 +793,7 @@ public class PaymentFragment extends BaseFragment {
         if("wxpayApp".equals(appId)){
             //银联微信支付
             DialogUtil.dismissYJGLoadingDialog();
-            options.put("ut", AccountHelper.getInstance().getToken());
+//            options.put("ut", AccountHelper.getInstance().getToken());
             checkoutCmbWXPay(options);
         }else/* if("alipayApp".equals(appId) || "flashPayment".equals(appId)) */{
 

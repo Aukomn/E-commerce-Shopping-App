@@ -33,6 +33,7 @@ public class ImproveViewModel extends BaseViewModel {
 
     public final MutableLiveData<List<CategoryProductEntity>> improveItemList = new MutableLiveData<>();
     public final MutableLiveData<Boolean> loadDataHasMore = new MutableLiveData<>();
+    public final MutableLiveData<Boolean> firstPageSuccess = new MutableLiveData<>();
     public final MutableLiveData<ImproveEntity> improveEntity = new MutableLiveData<>();
 
     public void getImproveData(BaseFragment context, CategoryProductReq params, boolean isLoading) {
@@ -69,12 +70,18 @@ public class ImproveViewModel extends BaseViewModel {
                         }
                         improveItemList.setValue(new ArrayList<>());
                         loadDataHasMore.setValue(hasMore);
+                    } else {
+                        if (params.getPageNum() == 1) {
+                            firstPageSuccess.setValue(false);
+                        }
                     }
-
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
                     if (isLoading) {
                         hideLoading();
+                    }
+                    if (params.getPageNum() == 1) {
+                        firstPageSuccess.setValue(false);
                     }
                     params.lastPage();
                 });
@@ -142,7 +149,7 @@ public class ImproveViewModel extends BaseViewModel {
                         if (result.getData() != null) {
                             JSONObject jsonObject = JSON.parseObject(result.getData());
                             ImproveEntity entity = new ImproveEntity();
-                            entity.tag = "运费凑单";
+                            entity.tag = jsonObject.getString("freightTag");
                             entity.tagDesc = jsonObject.getString("freightDesc");
                             entity.deliverAmount = jsonObject.getDouble("freight");
                             improveEntity.setValue(entity);
@@ -184,14 +191,23 @@ public class ImproveViewModel extends BaseViewModel {
                         }
                         improveItemList.setValue(list);
                         loadDataHasMore.setValue(hasMore);
+                        if (params.getPageNum() == 1) {
+                            firstPageSuccess.setValue(true);
+                        }
                         return;
                     }
                     ToastUtil.alertCenter(context.requireContext(), "刷新价格失败！");
+                    if (params.getPageNum() == 1) {
+                        firstPageSuccess.setValue(false);
+                    }
                     params.lastPage();
                 }, throwable -> {
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());
                     if (isLoading) {
                         hideLoading();
+                    }
+                    if (params.getPageNum() == 1) {
+                        firstPageSuccess.setValue(false);
                     }
                     params.lastPage();
                 });

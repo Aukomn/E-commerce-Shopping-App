@@ -45,6 +45,7 @@
         android:id="@+id/ll_delivery_info"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
         android:orientation="horizontal"
         android:visibility="gone">
 

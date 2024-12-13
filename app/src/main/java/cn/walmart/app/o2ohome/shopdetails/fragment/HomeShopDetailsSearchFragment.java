@@ -33,7 +33,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.shopdetails.adapter.HotWorkRecommendAdapter;
 import cn.walmart.app.o2ohome.shopdetails.adapter.ShopDataAdapter;
@@ -309,7 +309,7 @@ public class HomeShopDetailsSearchFragment extends HomeShopBaseFragment {
     private void queryStorePromotionTags() {
         Map<String, Object> options = new HashMap<>();
         options.put("storeId", mShopId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .queryStorePromotionTags(options)
@@ -415,7 +415,7 @@ public class HomeShopDetailsSearchFragment extends HomeShopBaseFragment {
             map.put("navCategoryIds", navCategoryIds);
         }
         map.put("storeId", mShopId);
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("coverProvinceIds", "");
         map.put("areaCode", ShareInfo.getInstance().getAreaCode());
         map.put("priceRange", "");

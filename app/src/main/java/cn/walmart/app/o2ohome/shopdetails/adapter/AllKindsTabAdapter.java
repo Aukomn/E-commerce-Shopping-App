@@ -1,6 +1,7 @@
 package cn.walmart.app.o2ohome.shopdetails.adapter;
 
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageView;
@@ -16,6 +17,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
+import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.StringUtil;
@@ -43,11 +45,11 @@ public class AllKindsTabAdapter extends BaseQuickAdapter<ThreeColumnsTitle, Base
 
         if (threeColumnsTitle.getCheck()) {
             tvName.setTextColor(Color.parseColor("#ff0787f3"));
-            tvName.getPaint().setFakeBoldText(true);
+//            tvName.getPaint().setFakeBoldText(true);
             helper.itemView.setSelected(true);
         } else {
             tvName.setTextColor(Color.parseColor("#ff111314"));
-            tvName.getPaint().setFakeBoldText(false);
+//            tvName.getPaint().setFakeBoldText(false);
             helper.itemView.setSelected(false);
         }
         helper.addOnClickListener(R.id.tv_name);

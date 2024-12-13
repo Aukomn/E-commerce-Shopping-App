@@ -1,6 +1,5 @@
 package cn.walmart.app.order.aftersales.fragment;
 
-import android.Manifest;
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.util.Log;
@@ -9,54 +8,40 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.CheckBox;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.alibaba.fastjson.JSON;
-import com.blankj.utilcode.util.GsonUtils;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
-
-import com.scwang.smartrefresh.layout.SmartRefreshLayout;
-import com.scwang.smartrefresh.layout.api.RefreshLayout;
-import com.scwang.smartrefresh.layout.listener.OnRefreshListener;
-import com.shuyu.gsyvideoplayer.utils.FileUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.base.FileWriteUtils;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
-
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
-import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.order.o2ohome.adapter.ApplySaleListAdapter;
 import cn.walmart.app.order.o2ohome.adapter.ApplySaleListFinshAdapter;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.BigDecimalUtils;
-import cn.walmart.app.utils.FileUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
-import kotlinx.coroutines.flow.Flow;
-import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
-
-//售后列表
+//选择退货商品
 public class ApplySaleListsFragment extends BaseFragment {
     @BindView(R.id.rv_order_list)
     RecyclerView mOrderListRV;
@@ -64,25 +49,24 @@ public class ApplySaleListsFragment extends BaseFragment {
     ImageView iv_goback;
     @BindView(R.id.go_pay)
     TextView go_pay;
-
     @BindView(R.id.cb_item_choice)
     CheckBox cb_item_choice;
     @BindView(R.id.tv_select_all)
     TextView tv_select_all;
 
     @BindView(R.id.ctl_enter)
-    ConstraintLayout ctl_enter;
+    RelativeLayout ctl_enter;
 
     String orderCode = "";
+    String returnFlag="0";
     ApplySaleListAdapter applySaleListAdapter;
     ApplySaleListFinshAdapter applySaleListFinshAdapter;
     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> itemsDTOList;
-    @BindView(R.id.smartrefreshlayout)
-    SmartRefreshLayout smartrefreshlayout;
+    View foot_applysalelists;
     RecyclerView salefinshrecyclerview;
     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList;
-   String storeId="";
-
+    String storeId = "";
+    String selecttotal="0";
     @Override
     protected int getLayoutId() {
         getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
@@ -122,7 +106,7 @@ public class ApplySaleListsFragment extends BaseFragment {
         applySaleListAdapter = new ApplySaleListAdapter();
         mOrderListRV.setLayoutManager(new LinearLayoutManager(getContext()));
         mOrderListRV.setAdapter(applySaleListAdapter);
-        View foot_applysalelists = LayoutInflater.from(requireContext()).inflate(R.layout.foot_applysalelists, null);
+        foot_applysalelists = LayoutInflater.from(requireContext()).inflate(R.layout.foot_applysalelists, null);
         applySaleListAdapter.addFooterView(foot_applysalelists);
         salefinshrecyclerview = foot_applysalelists.findViewById(R.id.salefinshrecyclerview);
         salefinshrecyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -148,12 +132,20 @@ public class ApplySaleListsFragment extends BaseFragment {
                     }
                     applySaleListAdapter.notifyItemChanged(position);
                     List<String> selectList = new ArrayList<>();
+                    String totalresult="0";
                     for (int index = 0; index < itemsDTOList.size(); index++) {
                         if (itemsDTOList.get(index).getChecked().equals("1")) {
+                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
                             selectList.add(itemsDTOList.get(index).getChecked());
                         }
                     }
-                    go_pay.setText("确定(" + selectList.size() + ")");
+                    selecttotal=totalresult;
+                    go_pay.setText("确定(" +totalresult.toString() + ")");
+                    if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
+                        go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
+                    }else {
+                        go_pay.setBackgroundResource(R.drawable.shape_34dp_cfe9ff);
+                    }
                     if (itemsDTOList.size() == selectList.size()) {
                         cb_item_choice.setChecked(true);
                     } else {
@@ -161,10 +153,23 @@ public class ApplySaleListsFragment extends BaseFragment {
                     }
                 }
                 if (view.getId() == R.id.iv_reduce) {
-                    if (BigDecimalUtils.compareBig(itemsDTOList.get(position).getApplynum(), "0")) {
+                    if (BigDecimalUtils.compareBig(itemsDTOList.get(position).getApplynum(), "1")) {
                         itemsDTOList.get(position).setApplynum(BigDecimalUtils.sub(itemsDTOList.get(position).getApplynum(), "1").toString());
                     }
                     applySaleListAdapter.notifyItemChanged(position);
+                    String totalresult="0";
+                    for (int index = 0; index < itemsDTOList.size(); index++) {
+                        if (itemsDTOList.get(index).getChecked().equals("1")) {
+                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                        }
+                    }
+                    selecttotal=totalresult;
+                    go_pay.setText("确定(" + totalresult + ")");
+                    if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
+                        go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
+                    }else {
+                        go_pay.setBackgroundResource(R.drawable.shape_34dp_cfe9ff);
+                    }
                 }
 
                 if (view.getId() == R.id.iv_add) {
@@ -172,6 +177,19 @@ public class ApplySaleListsFragment extends BaseFragment {
                         itemsDTOList.get(position).setApplynum(BigDecimalUtils.add(itemsDTOList.get(position).getApplynum(), "1").toString());
                     }
                     applySaleListAdapter.notifyItemChanged(position);
+                    String totalresult="0";
+                    for (int index = 0; index < itemsDTOList.size(); index++) {
+                        if (itemsDTOList.get(index).getChecked().equals("1")) {
+                            totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
+                        }
+                    }
+                    selecttotal=totalresult;
+                    go_pay.setText("确定(" + totalresult + ")");
+                    if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
+                        go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
+                    }else {
+                        go_pay.setBackgroundResource(R.drawable.shape_34dp_cfe9ff);
+                    }
                 }
             }
         });
@@ -194,13 +212,20 @@ public class ApplySaleListsFragment extends BaseFragment {
                 }
                 applySaleListAdapter.notifyDataSetChanged();
                 List<String> selectList = new ArrayList<>();
+                String totalresult="0";
                 for (int index = 0; index < itemsDTOList.size(); index++) {
                     if (itemsDTOList.get(index).getChecked().equals("1")) {
+                        totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
                         selectList.add(itemsDTOList.get(index).getChecked());
                     }
                 }
-
-                go_pay.setText("确定(" + selectList.size() + ")");
+                selecttotal=totalresult;
+                go_pay.setText("确定(" + totalresult + ")");
+                if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
+                    go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
+                }else {
+                    go_pay.setBackgroundResource(R.drawable.shape_34dp_cfe9ff);
+                }
             }
         });
 
@@ -223,39 +248,37 @@ public class ApplySaleListsFragment extends BaseFragment {
                 }
                 applySaleListAdapter.notifyDataSetChanged();
                 List<String> selectList = new ArrayList<>();
+                String totalresult="0";
                 for (int index = 0; index < itemsDTOList.size(); index++) {
                     if (itemsDTOList.get(index).getChecked().equals("1")) {
+                        totalresult=BigDecimalUtils.add1(totalresult,itemsDTOList.get(index).getApplynum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
                         selectList.add(itemsDTOList.get(index).getChecked());
                     }
                 }
-
-                go_pay.setText("确定(" + selectList.size() + ")");
+                selecttotal=totalresult;
+                go_pay.setText("确定(" + totalresult + ")");
+                if(BigDecimalUtils.compareBig2(totalresult,"0")==1){
+                    go_pay.setBackgroundResource(R.drawable.shape_34dp_delete);
+                }else {
+                    go_pay.setBackgroundResource(R.drawable.shape_34dp_cfe9ff);
+                }
             }
         });
-        smartrefreshlayout.setEnableLoadMore(false);
-        smartrefreshlayout.setOnRefreshListener(new OnRefreshListener() {
-            @Override
-            public void onRefresh(@NonNull RefreshLayout refreshLayout) {
-                smartrefreshlayout.postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        smartrefreshlayout.finishRefresh();
-                    }
-                }, 1000);
 
-            }
-        });
         go_pay.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                String total="0";
+
                 List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> selectlist = new ArrayList<>();
                 for (int index = 0; index < itemsDTOList.size(); index++) {
+
                     if (itemsDTOList.get(index).checked.equals("1")) {
+                        total=BigDecimalUtils.add1(total,itemsDTOList.get(index).getSupportedReturnTypes().get(0).getAvailableReturnProductAmount()).toString();
                         for (int kkk = 0; kkk < itemsDTOList.get(index).getSupportedReturnTypes().size(); kkk++) {
-                            Log.v("--->SupportedReturn",""+new Gson().toJson(itemsDTOList.get(index).getSupportedReturnTypes().get(kkk)));
-                           if(!itemsDTOList.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")){
-                               itemsDTOList.get(index).getSupportedReturnTypes().remove(kkk);
-                           }
+                            if (!itemsDTOList.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
+                                itemsDTOList.get(index).getSupportedReturnTypes().remove(kkk);
+                            }
                         }
                         selectlist.add(itemsDTOList.get(index));
                     }
@@ -265,7 +288,15 @@ public class ApplySaleListsFragment extends BaseFragment {
                     return;
                 }
 
-                startWithPop(ChooseAfterSalesFragment.newInstance(orderCode, new Gson().toJson(selectlist),storeId));
+                Log.v("--->returnFlag","returnFlag="+returnFlag);
+                if(returnFlag.equals("1")){
+                    if(BigDecimalUtils.compareBig2(selecttotal,total)==0){
+
+                    }else {
+                        returnFlag="0";
+                    }
+                }
+                startWithPop(ChooseAfterSalesFragment.newInstance(orderCode, new Gson().toJson(selectlist), storeId,returnFlag));
 
             }
         });
@@ -274,7 +305,6 @@ public class ApplySaleListsFragment extends BaseFragment {
 
     @SuppressLint("CheckResult")
     public void getmyorderdetailOrderCode() {
-
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getmyorderdetailOrderCode(orderCode, "fdpimcsro")
@@ -284,47 +314,53 @@ public class ApplySaleListsFragment extends BaseFragment {
                 .subscribe(result -> {
                     try {
                         String results = result.string();
-
-                         FileWriteUtils.writeTxtToFile(results);
+                        Log.v("--->getNewApiService", results);
+                       // FileWriteUtils.writeTxtToFile(results);
                         MyorderdetailOrderBean myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
                         if (myorderdetailOrderBean.getCode().equals("0")) {
-                            storeId=myorderdetailOrderBean.getData().getStoreId();
-
+                            storeId = myorderdetailOrderBean.getData().getStoreId();
+                            returnFlag=myorderdetailOrderBean.getData().getOrders().get(0).getReturnFlag();
                             if (myorderdetailOrderBean.getData().getOperations().getCanAfterSale().isDisplay()) {
                                 ctl_enter.setVisibility(View.VISIBLE);
                             } else {
                                 ctl_enter.setVisibility(View.GONE);
                             }
-                            List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO>  ordersDTOItems = myorderdetailOrderBean.getData().getOrders().get(0).getItems();
-                            for(int index=0;index<ordersDTOItems.size();index++){
-                                if(ordersDTOItems.get(index).getSupportedReturnTypes().isEmpty()){
+                            List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> ordersDTOItems = myorderdetailOrderBean.getData().getOrders().get(0).getItems();
+                            for (int index = 0; index < ordersDTOItems.size(); index++) {
+                                if (ordersDTOItems.get(index).getSupportedReturnTypes().isEmpty()) {
                                     salefinshList.add(ordersDTOItems.get(index));
-                                  }else {
+                                } else {
                                     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO> supportedReturnTypes = ordersDTOItems.get(index).getSupportedReturnTypes();
-                                    for(int kkk=0;kkk<supportedReturnTypes.size();kkk++){
-                                        if(supportedReturnTypes.get(kkk).getType().equals("2")){
+                                    for (int kkk = 0; kkk < supportedReturnTypes.size(); kkk++) {
+                                        if (supportedReturnTypes.get(kkk).getType().equals("2")) {
                                             itemsDTOList.add(ordersDTOItems.get(index));
-                                            if(BigDecimalUtils.compareBig1(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum(),"0")){
+                                            if (BigDecimalUtils.compareBig1(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum(), "0")) {
                                                 ordersDTOItems.get(index).setApplynum(supportedReturnTypes.get(kkk).getReturnedReturnProductItemNum());
                                                 salefinshList.add(ordersDTOItems.get(index));
                                             }
                                         }
                                     }
-                                 }
                                 }
-                            for(int index=0;index<itemsDTOList.size();index++){
+                            }
+                            for (int index = 0; index < itemsDTOList.size(); index++) {
                                 List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO> supportedReturnTypes = itemsDTOList.get(index).getSupportedReturnTypes();
-                                for(int kkk=0;kkk<supportedReturnTypes.size();kkk++){
+                                for (int kkk = 0; kkk < supportedReturnTypes.size(); kkk++) {
                                     BigDecimal bigDecimal = new BigDecimal(supportedReturnTypes.get(kkk).getAvailableReturnProductItemNum()).setScale(0, RoundingMode.DOWN);
                                     itemsDTOList.get(index).setApplynum(bigDecimal.toString());
                                 }
                             }
                             applySaleListAdapter.setNewData(itemsDTOList);
                             applySaleListFinshAdapter.setNewData(salefinshList);
+                            if (salefinshList.size() > 0) {
+                                foot_applysalelists.setVisibility(View.VISIBLE);
+                            } else {
+                                foot_applysalelists.setVisibility(View.GONE);
+                            }
+                            returnFlag=myorderdetailOrderBean.getData().getOrders().get(0).getReturnFlag();
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
-                        Log.v("--->Exception","getMessage="+e.getMessage());
+                        Log.v("--->Exception", "getMessage=" + e.getMessage());
                     }
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());

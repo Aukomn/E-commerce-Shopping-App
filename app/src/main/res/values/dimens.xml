@@ -55,6 +55,7 @@
     <dimen name="dp_127">127dp</dimen>
     <dimen name="dp_136">136dp</dimen>
     <dimen name="dp_200">200dp</dimen>
+    <dimen name="dp_205">205dp</dimen>
     <dimen name="dp_193">193dp</dimen>
     <dimen name="dp_250">250dp</dimen>
     <dimen name="dp_300">300dp</dimen>
@@ -63,18 +64,18 @@
 
     <dimen name="sp_8">8sp</dimen>
     <dimen name="sp_9">9sp</dimen>
-    <dimen name="sp_10">10sp</dimen>
+    <dimen name="sp_10">10sp</dimen><!-- T10 Regular 标签、表单等辅助文字，特殊场景使用 -->
     <dimen name="sp_11">11sp</dimen>
-    <dimen name="sp_12">12sp</dimen>
-    <dimen name="sp_13">13sp</dimen>
-    <dimen name="sp_14">14sp</dimen>
+    <dimen name="sp_12">12sp</dimen><!-- T12 Regular/Medium(500) 正文1、次要描述文字，特殊场景下可独立使用 -->
+    <dimen name="sp_13">13sp</dimen><!-- T12 Regular/Medium(500) 正文1、次要描述文字，特殊场景下可独立使用 -->
+    <dimen name="sp_14">14sp</dimen><!-- T14 Regular/Medium(500) 正文3信息较多时使用 -->
     <dimen name="sp_15">15sp</dimen>
-    <dimen name="sp_16">16sp</dimen>
+    <dimen name="sp_16">16sp</dimen><!-- T16 Regular/Medium(500) 标题、正文、主要层级信息，如弹窗主标题 -->
     <dimen name="sp_17">17sp</dimen>
-    <dimen name="sp_18">18sp</dimen>
-    <dimen name="sp_20">20sp</dimen>
+    <dimen name="sp_18">18sp</dimen><!-- T18 Medium(500) 标题、主要层级信息，如导航栏标题 -->
+    <dimen name="sp_20">20sp</dimen><!-- T20 Medium(500) 大标题，需特别强调 -->
     <dimen name="sp_22">22sp</dimen>
-    <dimen name="sp_24">24sp</dimen>
+    <dimen name="sp_24">24sp</dimen><!-- T24 Medium(500) 大标题，特殊场景使用，具体自行定义 -->
     <dimen name="sp_26">26sp</dimen>
     <dimen name="sp_28">28sp</dimen>
     <dimen name="sp_32">32sp</dimen>

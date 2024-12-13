@@ -19,6 +19,8 @@ public class MyreverseordercenterRequest {
 
     private List<ItemListDTO> itemList;
 
+    private Integer goodsStatus;
+
     private String returnRemark;
 
     public List<String> returnPicList;
@@ -26,7 +28,13 @@ public class MyreverseordercenterRequest {
     private String returnReason;
 
     private String returnReasonId;
+    public Integer getGoodsStatus() {
+        return goodsStatus;
+    }
 
+    public void setGoodsStatus(Integer goodsStatus) {
+        this.goodsStatus = goodsStatus;
+    }
     public String getReturnReasonId() {
         return returnReasonId;
     }
@@ -119,7 +127,7 @@ public class MyreverseordercenterRequest {
 
         private String applyUnionReturnAmount;
 
-        private Integer goodsStatus;
+
 
         private Integer goodsReturnType;
 
@@ -163,13 +171,7 @@ public class MyreverseordercenterRequest {
             this.applyUnionReturnAmount = applyUnionReturnAmount;
         }
 
-        public Integer getGoodsStatus() {
-            return goodsStatus;
-        }
 
-        public void setGoodsStatus(Integer goodsStatus) {
-            this.goodsStatus = goodsStatus;
-        }
 
         public Integer getGoodsReturnType() {
             return goodsReturnType;

@@ -755,7 +755,7 @@ public class SearchHomeProvider extends BaseItemProvider<SearchMultiItem, BaseVi
         } catch (NullPointerException e) {
             e.printStackTrace();
         }
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("sortType", 10);
         map.put("modeType", "1");
         map.put("pageNum", 1);

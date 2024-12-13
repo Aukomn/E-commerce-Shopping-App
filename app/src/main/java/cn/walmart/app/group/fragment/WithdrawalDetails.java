@@ -116,7 +116,7 @@ public class WithdrawalDetails extends BaseFragment {
             mRcList = findViewById(R.id.rc_list);
             mRcList.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
             mAdapter = new WithdrawalDetailsAdaper(result.getListObj());
-            mAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_WITH_DRAWAL_DETAIL));
+//            mAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_WITH_DRAWAL_DETAIL));
             mAdapter.setLoadMoreView(new YJGLoadMoreView());
             mAdapter.setEnableLoadMore(true);
             mAdapter.setOnLoadMoreListener(() -> {

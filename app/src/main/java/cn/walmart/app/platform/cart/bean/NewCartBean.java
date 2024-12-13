@@ -252,6 +252,7 @@ public static class HermesBean implements Serializable {
     public boolean satisfy;
     public boolean satisfyLimit;
     public String tips;
+    public String desc;
     public int hasGift;
     public int hasExchange;
     public List<Long> storeMpIds;
@@ -334,6 +335,14 @@ public static class HermesBean implements Serializable {
 
     public void setHasExchange(int hasExchange) {
         this.hasExchange = hasExchange;
+    }
+
+    public String getDesc() {
+        return desc;
+    }
+
+    public void setDesc(String desc) {
+        this.desc = desc;
     }
 
     public List<Long> getStoreMpIds() {
@@ -740,7 +749,7 @@ public class PlatformSummaryHermesBean implements Serializable {
         private double freight;
         private int   freightStatus;
         private String freightDesc;
-        private int[] freightCategoryList;
+        private long[] freightCategoryList;
         private double packageFee;
         private String warehouseCode;
         private String deliveryName;
@@ -882,11 +891,11 @@ public class PlatformSummaryHermesBean implements Serializable {
             this.freightDesc = freightDesc;
         }
 
-        public int[] getFreightCategoryList() {
+        public long[] getFreightCategoryList() {
             return freightCategoryList;
         }
 
-        public void setFreightCategoryList(int[] freightCategoryList) {
+        public void setFreightCategoryList(long[] freightCategoryList) {
             this.freightCategoryList = freightCategoryList;
         }
 
@@ -1179,6 +1188,7 @@ public class PlatformSummaryHermesBean implements Serializable {
                 private String max;
                 private String chineseName;
                 private String picUrl;
+                private String reducedAmount;
                 private int distributionStatus;
                 private Object attr;
                 private int status;
@@ -1186,7 +1196,7 @@ public class PlatformSummaryHermesBean implements Serializable {
                 private boolean useVipPrice;
                 private Object vipPrice;
                 private String estimatePrice;
-                private Object hermesPrice;
+                private String hermesPrice;
                 private Object orderStartNum;
                 private Object orderMultipleNum;
                 private Object combineType;
@@ -1303,6 +1313,14 @@ public class PlatformSummaryHermesBean implements Serializable {
                     this.picUrl = picUrl;
                 }
 
+                public String getReducedAmount() {
+                    return reducedAmount;
+                }
+
+                public void setReducedAmount(String reducedAmount) {
+                    this.reducedAmount = reducedAmount;
+                }
+
                 public int getDistributionStatus() {
                     return distributionStatus;
                 }
@@ -1359,11 +1377,11 @@ public class PlatformSummaryHermesBean implements Serializable {
                     this.estimatePrice = estimatePrice;
                 }
 
-                public Object getHermesPrice() {
+                public String getHermesPrice() {
                     return hermesPrice;
                 }
 
-                public void setHermesPrice(Object hermesPrice) {
+                public void setHermesPrice(String hermesPrice) {
                     this.hermesPrice = hermesPrice;
                 }
 

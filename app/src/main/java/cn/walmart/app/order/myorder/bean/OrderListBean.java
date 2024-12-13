@@ -5,6 +5,9 @@ import android.util.Log;
 import java.util.Arrays;
 import java.util.List;
 
+import cn.walmart.app.platform.usercenter.bean.LocalMedia;
+import cn.walmart.app.platform.usercenter.bean.ShopBiaoQianDataBean;
+
 
 public class OrderListBean {
 
@@ -152,6 +155,7 @@ public class OrderListBean {
         private int refundingNum;
         //已售后数量
         private int refundedNum;
+        private String returnPolicy;
 
         private int minPurchaserTurn;//起订量开关：0-关，1-开
         private int multiple;//是否倍量：0-否，1-是
@@ -160,10 +164,78 @@ public class OrderListBean {
         private String typePJ;
         private String contentPJ;
 
+        private int returnSuccessItemNum;
+        private int returnIngItemNum;
+        private int returnFailItemNum;
+        private int returnOrderNum;
+        private List<String> returnIds;
 
+        public  List<LocalMedia> selectList;
+        public  List<ShopBiaoQianDataBean.evaluateTagNamesDTO> evaluateTagNamesDTOList;
 
+        public List<ShopBiaoQianDataBean.evaluateTagNamesDTO> getEvaluateTagNamesDTOList() {
+            return evaluateTagNamesDTOList;
+        }
 
+        public void setEvaluateTagNamesDTOList(List<ShopBiaoQianDataBean.evaluateTagNamesDTO> evaluateTagNamesDTOList) {
+            this.evaluateTagNamesDTOList = evaluateTagNamesDTOList;
+        }
 
+        public String getReturnPolicy() {
+            return returnPolicy;
+        }
+
+        public void setReturnPolicy(String returnPolicy) {
+            this.returnPolicy = returnPolicy;
+        }
+
+        public List<LocalMedia> getSelectList() {
+            return selectList;
+        }
+
+        public void setSelectList(List<LocalMedia> selectList) {
+            this.selectList = selectList;
+        }
+
+        public int getReturnSuccessItemNum() {
+            return returnSuccessItemNum;
+        }
+
+        public void setReturnSuccessItemNum(int returnSuccessItemNum) {
+            this.returnSuccessItemNum = returnSuccessItemNum;
+        }
+
+        public int getReturnIngItemNum() {
+            return returnIngItemNum;
+        }
+
+        public void setReturnIngItemNum(int returnIngItemNum) {
+            this.returnIngItemNum = returnIngItemNum;
+        }
+
+        public int getReturnFailItemNum() {
+            return returnFailItemNum;
+        }
+
+        public void setReturnFailItemNum(int returnFailItemNum) {
+            this.returnFailItemNum = returnFailItemNum;
+        }
+
+        public int getReturnOrderNum() {
+            return returnOrderNum;
+        }
+
+        public void setReturnOrderNum(int returnOrderNum) {
+            this.returnOrderNum = returnOrderNum;
+        }
+
+        public List<String> getReturnIds() {
+            return returnIds;
+        }
+
+        public void setReturnIds(List<String> returnIds) {
+            this.returnIds = returnIds;
+        }
 
         public String getContentPJ() {
             return contentPJ;
@@ -723,6 +795,7 @@ public class OrderListBean {
         private String endDeliverGoodTime;
         private String selfPositionName;
 
+
         public String getId() {
             return id;
         }
@@ -1038,7 +1111,7 @@ public class OrderListBean {
         private String orderCancelReasonStr;
         private String orderCsCancelReason;
         private String orderCancelDateStr;
-        private List<Items> items;
+        public List<Items> items;
 
         private List<SoVerificationCodeBean> soVerificationCodeList;
         //private String packageList;
@@ -1714,7 +1787,7 @@ public class OrderListBean {
         private int pmUsedMoney;
         private int pmPaidByAccount;
         private int pmGiftCardAmount;
-        private int amountShareDeliveryFee;
+        private double amountShareDeliveryFee;
         private String amountSharePackaging;
         private String extField1;
         private String extField2;
@@ -1813,11 +1886,11 @@ public class OrderListBean {
             this.pmGiftCardAmount = pmGiftCardAmount;
         }
 
-        public int getAmountShareDeliveryFee() {
+        public double getAmountShareDeliveryFee() {
             return amountShareDeliveryFee;
         }
 
-        public void setAmountShareDeliveryFee(int amountShareDeliveryFee) {
+        public void setAmountShareDeliveryFee(double amountShareDeliveryFee) {
             this.amountShareDeliveryFee = amountShareDeliveryFee;
         }
 
@@ -1912,51 +1985,8 @@ public class OrderListBean {
         private int returnedGrossWeight;
         private String availableReturnGrossWeight;
         private String packagingFee;
-        private int returnSuccessItemNum;
-        private int returnIngItemNum;
-        private int returnFailItemNum;
-        private int returnOrderNum;
-        private List<String> returnIds;
 
-        public int getReturnSuccessItemNum() {
-            return returnSuccessItemNum;
-        }
 
-        public void setReturnSuccessItemNum(int returnSuccessItemNum) {
-            this.returnSuccessItemNum = returnSuccessItemNum;
-        }
-
-        public int getReturnIngItemNum() {
-            return returnIngItemNum;
-        }
-
-        public void setReturnIngItemNum(int returnIngItemNum) {
-            this.returnIngItemNum = returnIngItemNum;
-        }
-
-        public int getReturnFailItemNum() {
-            return returnFailItemNum;
-        }
-
-        public void setReturnFailItemNum(int returnFailItemNum) {
-            this.returnFailItemNum = returnFailItemNum;
-        }
-
-        public int getReturnOrderNum() {
-            return returnOrderNum;
-        }
-
-        public void setReturnOrderNum(int returnOrderNum) {
-            this.returnOrderNum = returnOrderNum;
-        }
-
-        public List<String> getReturnIds() {
-            return returnIds;
-        }
-
-        public void setReturnIds(List<String> returnIds) {
-            this.returnIds = returnIds;
-        }
 
         public int getType() {
             return type;
@@ -2296,6 +2326,9 @@ public class OrderListBean {
         private String serviceTimeStart;
         private String expectArrivalStartTime;
         private String expectArrivalEndTime;
+        private String expectArrivalTimeStr;
+
+
         private String deductType;
         private double deductAmount;
         private String paymentChannelStr;
@@ -2336,6 +2369,15 @@ public class OrderListBean {
         private int isDeductPackingFee;
         private String orderReceiveDateStr;
         private String payNo;
+        private String orderRemarkUser;
+
+        public String getOrderRemarkUser() {
+            return orderRemarkUser;
+        }
+
+        public void setOrderRemarkUser(String orderRemarkUser) {
+            this.orderRemarkUser = orderRemarkUser;
+        }
 
         public String getPayNo() {
             return payNo;
@@ -3143,6 +3185,14 @@ public class OrderListBean {
 
         public void setExpectArrivalStartTime(String expectArrivalStartTime) {
             this.expectArrivalStartTime = expectArrivalStartTime;
+        }
+
+        public String getExpectArrivalTimeStr() {
+            return expectArrivalTimeStr;
+        }
+
+        public void setExpectArrivalTimeStr(String expectArrivalTimeStr) {
+            this.expectArrivalTimeStr = expectArrivalTimeStr;
         }
 
         public String getExpectArrivalEndTime() {

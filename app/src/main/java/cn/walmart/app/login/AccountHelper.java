@@ -8,10 +8,15 @@ import android.text.TextUtils;
 import android.util.Log;
 
 //import cn.jpush.android.api.JPushInterface;
+import org.greenrobot.eventbus.EventBus;
+
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.base.network.PersistentCookieStore;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.walmartCookie;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.event.UserInfoSavedEvent;
 import cn.walmart.app.login.bean.MemberInfoBean;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.fragment.LoginBaseActivity;
@@ -97,7 +102,7 @@ public class AccountHelper {
         initUserInfo(loginFragment);
         //if (loginHandler != null) {
 //        Map<String, Object> options = new HashMap<>();
-//        options.put("companyId", "2100001");
+//        options.put("companyId", "3000");
 //        RetrofitClient.getInstance()
 //                .getNewApiService()
 //                .getUserInfo(options)
@@ -167,6 +172,8 @@ public class AccountHelper {
                                         CacheUtil.savePrefs(App.getInstance(), "com.yijiago.user.mobile", null == result.getData().getMobile() ?
                                                 "" : result.getData().getMobile());
                                     }
+
+                                    EventBus.getDefault().post(new UserInfoSavedEvent());
                                 }
 
 //                                personalInfoUid.setText("" + mBean.getId());
@@ -213,7 +220,7 @@ public class AccountHelper {
     private void queryOnlineState(String ut, SupportFragment loginFragment) {
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .queryOnlineState(ut)
+                .queryOnlineState()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
@@ -248,6 +255,8 @@ public class AccountHelper {
          * OneLogin 初始化
          */
         OneLoginUtils.init(App.getInstance());
+        walmartCookie mWalmartCookie = new walmartCookie(App.getInstance());
+        mWalmartCookie.removeAll();
     }
 
     public void unbundleAlias() {

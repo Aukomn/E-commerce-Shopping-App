@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:layout_width="@dimen/dp_104"
-    android:layout_height="@dimen/dp_193"
+    android:layout_height="@dimen/dp_205"
     android:background="@drawable/bg_home_new_customer_adapter_view"
     android:id="@+id/ll_new_customer_item"
     android:layout_marginTop="@dimen/dp_5"
@@ -18,13 +19,29 @@
         app:cardElevation="@dimen/dp_0"
         app:cardUseCompatPadding="true"
         android:background="@drawable/bg_new_customer_item_picture">
-        <ImageView
-            android:id="@+id/iv_home_new_customer_shopping"
-            android:layout_width="@dimen/dp_104"
-            android:layout_height="@dimen/dp_104"
-            android:scaleType="fitXY"
-            android:src="@mipmap/girl_avatar"
-            android:background="@drawable/bg_home_new_customer_adapter_view_image"/>
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:id="@+id/iv_home_new_customer_shopping"
+                android:layout_width="@dimen/dp_104"
+                android:layout_height="@dimen/dp_104"
+                android:scaleType="fitXY"
+                android:src="@mipmap/girl_avatar"
+                android:background="@drawable/bg_home_new_customer_adapter_view_image"/>
+
+            <TextView
+                android:id="@+id/tv_new_customer_failure_state"
+                android:layout_width="@dimen/dp_104"
+                android:layout_height="@dimen/dp_104"
+                android:background="#99000000"
+                android:gravity="center"
+                android:text="已售完"
+                android:textColor="@color/color_white"
+                android:textSize="15sp"
+                android:visibility="gone"
+                />
+        </RelativeLayout>
 
     </androidx.cardview.widget.CardView>
     <RelativeLayout
@@ -44,15 +61,43 @@
             android:textColor="#000000"
             android:textStyle="bold"
             android:layout_marginLeft="@dimen/dp_2"
+            android:ellipsize="end"
             android:maxLines="2"/>
+
         <ImageView
             android:id="@+id/iv_new_customer_notice_flag"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@mipmap/icon_home_new_customer_notice"
-            android:layout_marginTop="@dimen/dp_2" />
+            android:layout_marginTop="@dimen/dp_2"
+            android:src="@mipmap/icon_home_new_customer_notice" />
     </RelativeLayout>
     <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_send_type_new"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/dp_6"
+            android:visibility="gone"
+            android:text="ss"/>
+        <TextView
+            android:id="@+id/tv_goods_coupon_save_discout_info"
+            android:layout_width="wrap_content"
+            android:layout_marginLeft="-2dp"
+            android:layout_height="@dimen/dp_16"
+            android:gravity="center"
+            android:paddingRight="@dimen/dp_3"
+            android:textColor="#ff0a3c66"
+            android:textSize="11sp"
+            android:tooltipText="满29元减5元"
+            android:visibility="visible" />
+    </LinearLayout>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -61,10 +106,12 @@
 
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/dp_0"
             android:orientation="vertical"
-            android:layout_weight="1"
-            >
+            android:gravity="center_vertical"
+            app:layout_constraintTop_toTopOf="@id/rlAdd"
+            app:layout_constraintBottom_toBottomOf="@id/rlAdd"
+            app:layout_constraintStart_toStartOf="parent">
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -74,7 +121,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="¥"
-                    android:textSize="@dimen/sp_14"
+                    android:textSize="@dimen/sp_12"
                     android:textColor="#ED220B"
                     android:textStyle="bold"/>
                 <TextView
@@ -82,7 +129,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="36.9"
-                    android:textSize="@dimen/sp_12"
+                    android:textSize="@dimen/sp_18"
                     android:textColor="#ED220B"
                     android:textStyle="bold" />
 
@@ -92,24 +139,50 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="¥62.9"
-                android:textSize="@dimen/sp_12"
+                android:textSize="@dimen/sp_11"
                 android:textColor="#AFB4B6"
                 android:paddingBottom="@dimen/dp_8"/>
 
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center"
-            android:layout_weight="1">
+        <RelativeLayout
+            android:id="@+id/rlAdd"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginTop="@dimen/dp_5"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
             <ImageView
-                android:id="@+id/iv_new_customer_add_shopping_to_cart"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@mipmap/add_cart_new"/>
-        </LinearLayout>
-    </LinearLayout>
+                android:id="@+id/ivAddBack"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_centerInParent="true"
+                android:src="@drawable/bg_text_good_count" />
+
+            <ImageView
+                android:id="@+id/ivAddCart"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_centerInParent="true"
+                android:src="@mipmap/icon_add_white" />
+
+            <TextView
+                android:id="@+id/tv_goods_count"
+                android:gravity="center"
+                android:textSize="10sp"
+                android:visibility="visible"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentEnd="true"
+                android:background="@drawable/bg_text_good_count"
+                android:textColor="#ffffffff"
+                android:minHeight="@dimen/dp_14"
+                android:minWidth="@dimen/dp_14"
+                android:layout_width="@dimen/dp_14"
+                android:layout_height="@dimen/dp_14"/>
+
+
+        </RelativeLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </LinearLayout>

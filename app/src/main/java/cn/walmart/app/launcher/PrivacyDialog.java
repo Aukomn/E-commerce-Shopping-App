@@ -11,6 +11,7 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -53,8 +54,10 @@ public class PrivacyDialog extends DialogFragment {
     private String mTitle;
     private Map<Integer, EntryTerm> mContent;
 
+    private long mLastBackTime = 0;
+
     public static PrivacyDialog instance(String title, List<EntryTerm> content) {
-        if(null==content){
+        if (null == content) {
             content = new ArrayList<>();
         }
         Bundle arguments = new Bundle();
@@ -95,6 +98,21 @@ public class PrivacyDialog extends DialogFragment {
                 .setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         dialog.setCancelable(false);
         dialog.setCanceledOnTouchOutside(false);
+        dialog.setOnKeyListener((dialog1, keyCode, event) -> {
+            if (keyCode == KeyEvent.KEYCODE_BACK && event.getAction() == KeyEvent.ACTION_UP) {
+                final long current = System.currentTimeMillis();
+                if (current - mLastBackTime > 2000) {
+                    mLastBackTime = current;
+                    ToastUtil.alertCenter(getContext(), getString(R.string.back_again_to_exit));
+
+                } else {
+                    Objects.requireNonNull(getActivity()).finish();
+                }
+                return true;
+            }
+
+            return false;
+        });
         return dialog;
     }
 
@@ -128,7 +146,7 @@ public class PrivacyDialog extends DialogFragment {
                 ToastUtil.alertCenter(getContext(), getString(R.string.pls_read_and_agree_customer_policy));
                 return;
             }
-           CacheUtil.savePrefs(App.getInstance(), KEY_PRIVACY_POLICY, new Gson().toJson(mContent));
+            CacheUtil.savePrefs(App.getInstance(), KEY_PRIVACY_POLICY, new Gson().toJson(mContent));
             mOnConfirmListener.onConfirm(true);
             dismiss();
         });
@@ -144,7 +162,7 @@ public class PrivacyDialog extends DialogFragment {
 
     private Map<Integer, EntryTerm> convert() {
         List<EntryTerm> list = Objects.requireNonNull(getArguments()).getParcelableArrayList(KEY_CONTENT);
-        if(null==list||list.size()==0){
+        if (null == list || list.size() == 0) {
             ToastUtil.alertCenter(getContext(), "获取用户协议失败");
         }
         Map<Integer, EntryTerm> result = new LinkedHashMap<>();

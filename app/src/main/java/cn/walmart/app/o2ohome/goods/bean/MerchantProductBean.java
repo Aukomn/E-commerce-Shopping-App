@@ -35,7 +35,7 @@ public class MerchantProductBean {
         public Double price;
         public Double marketPrice;
         public Double hermesPrice;
-        public Double stockNum;
+        public Integer stockNum;
 
         public String getMainAttrValueId() {
             return mainAttrValueId;
@@ -44,6 +44,11 @@ public class MerchantProductBean {
         public String getSecondaryAttrValueId() {
             return secondaryAttrValueId;
         }
+
+        public String getSecondaryAttrValueIdMark() {
+            return getMainAttrValueId() + "_" + getSecondaryAttrValueId();
+        }
+
     }
 
     public static class SerialMerchantProdMedia {
@@ -89,7 +94,9 @@ public class MerchantProductBean {
         public Double price;
         public Double marketPrice;
         public Double hermesPrice;
+        public Double strikeThroughPrice;
         public String hermesPriceTag;
+        public Integer hermesType;
         public Double minPrice;
         public Double stockNum;
         public Integer isWeighted;//是否称重产品0：否 1：是
@@ -103,7 +110,7 @@ public class MerchantProductBean {
         public String mainUnitName; //主计量单位名称
         public String mainUnitCode; //主计量单位code
         public String mainPictureUrl;
-        public String deliveryTypes; //配送类型 1:极速达 2:半日达 3:次日达 4:全球购  (用英文逗号隔开)
+        public String deliveryTypes; //配送类型 1:极速达 2:准时达 3:次日达 4:全球购  (用英文逗号隔开)
 
     }
 
@@ -215,7 +222,8 @@ public class MerchantProductBean {
         public Long merchantId;
         public Integer storeId;
         public Object deliveryType;
-        public Object specialProductDescUrl;
+        public String specialProductDescUrl;
+        public String complianceDesc;
         public Object refundRate;
 
         public String extField1;//温区(1:常温，2:活鲜，3:冷鲜，4:冰鲜，5:冷藏，6:冷冻)

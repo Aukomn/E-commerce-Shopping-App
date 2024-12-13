@@ -75,11 +75,11 @@ public class ConsumptionDetailsListFragment extends BaseFragment implements View
         options.put("pageNo",1);
         options.put("pageSize",15);
         options.put("groupId","03");
-        options.put("companyId","2100001");
+        options.put("companyId","3000");
 
         RetrofitClient.getInstance().getNewApiService()
                 //.getAccountDetail(options)
-                .getAccountDetail(cid, 1, 15, "03","2100001" )
+                .getAccountDetail(cid, 1, 15, "03","3000" )
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())

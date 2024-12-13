@@ -6,6 +6,7 @@
     <string name="disagree">不同意</string>
     <string name="pls_read_and_agree_customer_policy">请阅读并勾选用户协议</string>
     <string name="read_and_agree_format">已阅读并同意%s和%s</string>
+    <string name="back_again_to_exit">再次返回退出软件</string>
 
     <string name="protocol_privacy_policy">《隐私政策》</string>
     <string name="protocol_of_user_service">《用户服务协议》</string>
@@ -15,12 +16,14 @@
     <string name="go_shopping">去选购商品</string>
 
     <string name="fast_delivery">极速达</string>
-    <string name="half_day_delivery">半日达</string>
+    <string name="half_day_delivery">准时达</string>
     <string name="city_wide_delivery">全城配</string>
     <string name="wal_certificated">沃选购</string>
     <string name="global_purchasing">全球购</string>
     <string name="empty_products">暂无商品</string>
     <string name="take_high_quality_products_home">把好物带回家</string>
+    <string name="cart_newcomer_people_price_more">新人价商品限购1件，超出以原价加入购物车</string>
+
 
     <string name="msg_notification">消息通知</string>
     <string name="clear_unread">清除未读</string>
@@ -43,4 +46,8 @@
     <string name="special_category">特色分类</string>
 
     <string name="coupon">券</string>
+    <string name="detail">详情</string>
+    <string name="replenishing">补货中</string>
+    <string name="release_to_next_category">释放 至下一分类</string>
+    <string name="pull_up_to_next_category">上拉 至下一分类</string>
 </resources>

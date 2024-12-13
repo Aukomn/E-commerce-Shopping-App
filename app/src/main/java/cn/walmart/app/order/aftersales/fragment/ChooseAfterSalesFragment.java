@@ -2,28 +2,39 @@ package cn.walmart.app.order.aftersales.fragment;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.util.ArrayMap;
 import android.util.Base64;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.FileProvider;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -31,13 +42,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.blankj.utilcode.util.GsonUtils;
-import com.blankj.utilcode.util.NetworkUtils;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.google.gson.Gson;
 import com.gyf.immersionbar.ImmersionBar;
 
+import com.huawei.hms.framework.common.NetworkUtil;
 import com.karumi.dexter.Dexter;
+import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
+import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.karumi.dexter.listener.single.BasePermissionListener;
 import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
@@ -45,24 +58,35 @@ import com.luck.picture.lib.basic.PictureSelector;
 import com.luck.picture.lib.config.PictureConfig;
 import com.luck.picture.lib.config.SelectMimeType;
 import com.luck.picture.lib.entity.LocalMedia;
+import com.shuyu.gsyvideoplayer.utils.NetworkUtils;
 import com.sobot.chat.api.apiUtils.GsonUtil;
+import com.sobot.chat.utils.ToastUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
+import java.io.File;
+import java.io.IOException;
 import java.io.InputStream;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AddressInfo;
 import cn.walmart.app.address.fragment.LocationFragment;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
+import cn.walmart.app.address.viewmodel.AddressViewModel;
+import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.HttpObserver;
 import cn.walmart.app.base.network.HttpSchedulers;
@@ -70,7 +94,11 @@ import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
+import cn.walmart.app.location.CurrentAddressInfo;
+import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
+import cn.walmart.app.order.aftersales.dialog.ApplySaleOrderReasonDialog1;
+import cn.walmart.app.order.aftersales.dialog.StoreaAddressDialog;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.order.myorder.bean.MyreverseordercenterRequest;
 import cn.walmart.app.order.o2ohome.adapter.ChooseAfterSalesAdapter;
@@ -81,15 +109,27 @@ import cn.walmart.app.order.platform.bean.ShopMessageDataBean;
 import cn.walmart.app.order.platform.bean2.WalmartCheckoutBean;
 import cn.walmart.app.order.platform.dialog.ApplySaleOrderReasonDialog;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
+import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.UrlUtils;
+import io.reactivex.Observable;
+import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.disposables.Disposable;
+import io.reactivex.functions.Function;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.ISupportFragment;
+import okhttp3.ResponseBody;
+import razerdp.basepopup.QuickPopupBuilder;
+import razerdp.basepopup.QuickPopupConfig;
+import razerdp.util.SimpleAnimationUtils;
 import timber.log.Timber;
+
 //申请售后
 public class ChooseAfterSalesFragment extends BaseFragment {
     @BindView(R.id.recyclerview)
@@ -98,13 +138,11 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     ImageView iv_goback;
     @BindView(R.id.tv_apply)
     TextView tv_apply;
-
     @BindView(R.id.tv_price)
     TextView tvPrice;
     ConstraintLayout ctl_refund;
-
     ConstraintLayout ctl_return;
-
+    LinearLayout ly_bottom;
     TextView tv_select_reason;
     CheckBox cb_refund;
     CheckBox cb_refund_return;
@@ -123,19 +161,26 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     EditText et_reason;
     RecyclerView picry;
     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> selectresultlist;
-    PictureSelector pictureSelector;
+
     SelectPicAdapter selectPicAdapter;
-    ArrayList<LocalMedia> localMedialist;
-    List<String> returnPicList;
+
+    ArrayList<String> returnPicList;
     ConstraintLayout ctl_store_address;
     ConstraintLayout ctl_update_address;
-    TextView tv_update_address;
+    StoreaAddressDialog storeaAddressDialog;
     TextView tv_store_address;
     TextView tv_phone;
     String contactMobileNo = "";
     TextView tv_name_phone;
     TextView tv_address;
-
+    MyorderdetailOrderBean myorderdetailOrderBean;
+    @BindView(R.id.tv_return_fee)
+    TextView tv_return_fee;
+    private static final int REQUEST_CODE_TAKE_PHOTO = 1;
+    private static final int REQUEST_CODE_CHOICE_PHOTO = 2;
+    private AddressViewModel mAddressViewModel;
+String returnFlag;
+    Uri photoUri;
 
     @Override
     protected int getLayoutId() {
@@ -157,12 +202,14 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     public static final String ITEMLIST = "itemList";
     public static final String STOREID = "storeId";
     public static final String ADDRESSINFO = "addressInfo";
+    public static final String RETURNFLAG = "returnFlag";
 
-    public static ChooseAfterSalesFragment newInstance(String orderCode, String selectresult, String storeId) {
+    public static ChooseAfterSalesFragment newInstance(String orderCode, String selectresult, String storeId, String returnFlag ) {
         Bundle bundle = new Bundle();
         bundle.putString(EXTRA_ORDER_CODE, orderCode);
         bundle.putString(ITEMLIST, selectresult);
         bundle.putString(STOREID, storeId);
+        bundle.putString(RETURNFLAG, returnFlag);
         ChooseAfterSalesFragment fragment = new ChooseAfterSalesFragment();
         fragment.setArguments(bundle);
         return fragment;
@@ -170,7 +217,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
     @SuppressLint({"CheckResult", "MissingInflatedId"})
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
-
+        storeaAddressDialog = new StoreaAddressDialog(requireContext());
         iv_goback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -178,10 +225,12 @@ public class ChooseAfterSalesFragment extends BaseFragment {
             }
         });
         returnPicList = new ArrayList<>();
+        returnPicList.add("");
         recyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
         chooseAfterSalesAdapter = new ChooseAfterSalesAdapter();
         //添加默认的分割线
         try {
+            returnFlag= getArguments().getString(RETURNFLAG);
             selectresultlist = JSON.parseArray(getArguments().getString(ITEMLIST, ""), MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.class);
             Log.v("--->selectresultlist", new Gson().toJson(selectresultlist));
             for (int index = 0; index < selectresultlist.size(); index++) {
@@ -190,10 +239,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 for (int kkk = 0; kkk < supportedReturnTypes.size(); kkk++) {
                     if (supportedReturnTypes.get(kkk).getType().equals("2")) {
                         Map map = JSONObject.parseObject(supportedReturnTypes.get(kkk).getProportionMap(), Map.class);
-                        Log.v("--->selectresultlist","map.size()="+ map.size());
-                        if (map.size()==0) {
-
-                        } else {
+                        if (map.size() > 0) {
                             String[] splits = supportedReturnTypes.get(kkk).getProportionMap().split(",");
                             for (int iii = 0; iii < splits.length; iii++) {
                                 MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean proportionDTO3 = new MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean();
@@ -210,19 +256,26 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                         }
                     }
                 }
+
                 selectresultlist.get(index).setProportionlist(proportionBeanList);
+
                 for (int kkk = 0; kkk < selectresultlist.get(index).getSupportedReturnTypes().size(); kkk++) {
+                    Log.v("--->selectresultlist", "getSupportedReturnTypes=" + selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType());
                     if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
-                        selectresultlist.get(index).setTotalAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getSupportedReturnTypes().get(0).getProductItemUnionAmount(), selectresultlist.get(index).getApplynum()).toString());
+                        selectresultlist.get(index).setTotalAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice(), selectresultlist.get(index).getApplynum()).toString());
                     }
                 }
+                Log.v("--->selectresultlist", "2");
             }
+
             tv_apply.setText("提交申请(" + selectresultlist.size() + ")");
             chooseAfterSalesAdapter.setNewData(selectresultlist);
+
             recyclerview.setAdapter(chooseAfterSalesAdapter);
             for (int index = 0; index < selectresultlist.size(); index++) {
                 addresult = BigDecimalUtils.add1(addresult, selectresultlist.get(index).getTotalAmount()).toString();
             }
+            Log.v("--->selectresultlist", "6");
             tvPrice.setText("¥ " + addresult);
             chooseAfterSalesAdapter.setChoosepercent(new ChooseAfterSalesAdapter.Choosepercent() {
                 @Override
@@ -230,14 +283,13 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     addresult = "0";
                     for (int index = 0; index < selectresultlist.size(); index++) {
                         addresult = BigDecimalUtils.add1(addresult, selectresultlist.get(index).getTotalAmount()).toString();
-
                     }
                     tvPrice.setText("¥ " + addresult);
                 }
             });
         } catch (Exception e) {
             e.printStackTrace();
-            Log.v("--->selectlist", "itemList=" + e.getMessage());
+
         }
 
         View head_chooseaftersales = LayoutInflater.from(requireContext()).inflate(R.layout.head_chooseaftersales, null);
@@ -252,13 +304,57 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         cb_store = foot_chooseaftersales.findViewById(R.id.cb_store);
         cb_floor = foot_chooseaftersales.findViewById(R.id.cb_floor);
         et_reason = foot_chooseaftersales.findViewById(R.id.et_reason);
+        TextView tv_wordText=foot_chooseaftersales.findViewById(R.id.tv_wordText);
+        et_reason.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+            @Override
+            public void afterTextChanged(Editable s) {
+                String content=s.toString().trim();
+                if(content.length()>0){
+                    if(s.length()>200){
+                        String content2=et_reason.getText().toString();
+                        String sss=content2.substring(0,200);
+                        et_reason.setText(sss);
+                        tv_wordText.setText(""+sss.length()+"/200");
+                        ToastUtil.showToast(getActivity(),"评价字数超出范围");
+                        return;
+                    }else {
+                        tv_wordText.setText(""+content.length()+"/200");
+                    }
+
+                }
+            }
+        });
+        et_reason.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent motionEvent) {
+                v.getParent().requestDisallowInterceptTouchEvent(true);
+                switch (motionEvent.getAction() & MotionEvent.ACTION_MASK) {
+                    case MotionEvent.ACTION_MOVE:
+                        et_reason.setFocusable(false);
+                        break;
+                    case MotionEvent.ACTION_UP:
+                        et_reason.setFocusable(true);
+                        et_reason.setFocusableInTouchMode(true);
+                        v.getParent().requestDisallowInterceptTouchEvent(false);
+                        break;
+                }
+                return false;
+            }
+        });
+
         ctl_store_refund = foot_chooseaftersales.findViewById(R.id.ctl_store_refund);
         ctl_floor_return = foot_chooseaftersales.findViewById(R.id.ctl_floor_return);
         picry = foot_chooseaftersales.findViewById(R.id.picry);
         ctl_store_address = foot_chooseaftersales.findViewById(R.id.ctl_store_address);
         ctl_store_address.setVisibility(View.GONE);
         ctl_update_address = foot_chooseaftersales.findViewById(R.id.ctl_update_address);
-        tv_update_address = foot_chooseaftersales.findViewById(R.id.tv_update_address);
+        ly_bottom = foot_chooseaftersales.findViewById(R.id.ly_bottom);
         tv_store_address = foot_chooseaftersales.findViewById(R.id.tv_store_address);
         tv_phone = foot_chooseaftersales.findViewById(R.id.tv_phone);
         tv_name_phone = foot_chooseaftersales.findViewById(R.id.tv_name_phone);
@@ -266,29 +362,32 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
         ctl_update_address.setVisibility(View.GONE);
         picry.setLayoutManager(new GridLayoutManager(requireContext(), 3));
-        pictureSelector = PictureSelector.create(requireActivity());
-        localMedialist = new ArrayList<LocalMedia>();
+
         selectPicAdapter = new SelectPicAdapter();
-        localMedialist.add(new LocalMedia());
+
         picry.setAdapter(selectPicAdapter);
-        selectPicAdapter.setList(localMedialist);
+        selectPicAdapter.setList(returnPicList);
         selectPicAdapter.setOnItem(new SelectPicAdapter.OnItemClick() {
             @Override
             public void Click(int position) {
-                if (localMedialist.size() - 1 == position) {
-                    if (TextUtils.isEmpty(localMedialist.get(position).getPath())) {
-                        choicePic();
-                    }
+                if (!NetworkUtils.isConnected(requireContext())) {
+                    ToastUtils.show(R.string.network_errormsg);
+                    return;
+                }
+                if (TextUtils.isEmpty(returnPicList.get(position))) {
+                    addImage();
                 }
             }
 
             @Override
             public void delete(int position) {
-                localMedialist.remove(position);
-                if (!TextUtils.isEmpty(localMedialist.get(localMedialist.size() - 1).getPath())) {
-                    localMedialist.add(new LocalMedia());
+                returnPicList.remove(position);
+                if (returnPicList.size() < 6) {
+                    if (!TextUtils.isEmpty(returnPicList.get(returnPicList.size() - 1))) {
+                        returnPicList.add("");
+                    }
                 }
-                selectPicAdapter.setList(localMedialist);
+                selectPicAdapter.setList(returnPicList);
             }
         });
 
@@ -316,10 +415,17 @@ public class ChooseAfterSalesFragment extends BaseFragment {
 
             }
         });
-
+        ctl_store_address.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                storeaAddressDialog.show();
+            }
+        });
+        ly_bottom.setVisibility(View.GONE);
         ctl_refund.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                ly_bottom.setVisibility(View.GONE);
                 type = "2";
                 cb_refund.setChecked(true);
                 cb_refund_return.setChecked(false);
@@ -329,33 +435,52 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         ctl_return.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                ly_bottom.setVisibility(View.VISIBLE);
                 type = "3";
                 cb_refund.setChecked(false);
                 cb_refund_return.setChecked(true);
             }
         });
-
+//        ctl_update_address.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                startForResult(ShopAddressSelectFragment.newInstance("1"),1000);
+//            }
+//        });
         tv_apply.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if (!NetworkUtils.isConnected(requireContext())) {
+                    ToastUtils.show(R.string.network_errormsg);
+                    return;
+                }
+
                 if (type.isEmpty()) {
                     ToastUtils.show("请选择退款方式");
                     return;
                 }
-                if (goodsReturnType.isEmpty()) {
+                if (type.equals("3") && goodsReturnType.isEmpty()) {
                     ToastUtils.show("请选择退货方式");
                     return;
                 }
 
                 MyreverseordercenterRequest myreverseordercenterRequest = new MyreverseordercenterRequest();
                 List<MyreverseordercenterRequest.ItemListDTO> itemListDTOList = new ArrayList<>();
-
+                myreverseordercenterRequest.setGoodsStatus(1);
                 for (int index = 0; index < selectresultlist.size(); index++) {
                     MyreverseordercenterRequest.ItemListDTO itemListDTO = new MyreverseordercenterRequest.ItemListDTO();
-                    itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString());
-                    itemListDTO.setGoodsStatus(1);
+                    for (int kkk = 0; kkk < selectresultlist.get(index).getSupportedReturnTypes().size(); kkk++) {
+                        if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
+                            itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice()).toString());
+                        }
+                    }
                     itemListDTO.setReturnProductItemNum(Integer.parseInt(selectresultlist.get(index).getApplynum()));
-                    itemListDTO.setProportion(selectresultlist.get(index).getProportion());
+                    if (TextUtils.isEmpty(selectresultlist.get(index).getProportion())) {
+                        itemListDTO.setProportion("1");
+                    } else {
+                        itemListDTO.setProportion(selectresultlist.get(index).getProportion());
+                    }
+
                     itemListDTO.setSoItemId(selectresultlist.get(index).getSoItemId());
                     itemListDTOList.add(itemListDTO);
                 }
@@ -369,16 +494,22 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     ToastUtils.show("请选择退款原因");
                     return;
                 } else {
-                    myreverseordercenterRequest.setReturnReason(returnReason);
-                    myreverseordercenterRequest.setReturnReasonId(returnReasonId);
+                    myreverseordercenterRequest.setReturnReason(returnReasonId);
+                    myreverseordercenterRequest.setReturnReasonId(returnReason);
                 }
                 myreverseordercenterRequest.setItemList(itemListDTOList);
                 myreverseordercenterRequest.setType(type);
-                myreverseordercenterRequest.setGoodsReturnType(goodsReturnType);
                 myreverseordercenterRequest.setOrderCode(getArguments().getString(EXTRA_ORDER_CODE));
+                for (int index = 0; index < returnPicList.size(); index++) {
+                    if (TextUtils.isEmpty(returnPicList.get(index))) {
+                        returnPicList.remove(index);
+                    }
+                }
                 myreverseordercenterRequest.setReturnPicList(returnPicList);
-                Log.v("--->myreverseo", "myreverseordercenterRequest=" + new Gson().toJson(myreverseordercenterRequest));
-                showLoading();
+                Log.v("--->goodsReturnType", "goodsReturnType=" + goodsReturnType + ",type=" + type);
+                myreverseordercenterRequest.setGoodsReturnType(goodsReturnType);
+                Log.v("--->myreverseo", "myreverseo=" + new Gson().toJson(myreverseordercenterRequest));
+
                 RetrofitClient.getInstance()
                         .getNewApiService()
                         .postMyreverseordercenter(myreverseordercenterRequest)
@@ -407,134 +538,20 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                         });
             }
         });
-        tv_phone.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                doContractService(contactMobileNo);
-            }
-        });
+
         tv_select_reason.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if (!NetworkUtils.isConnected(requireContext())) {
+                    ToastUtils.show(R.string.network_errormsg);
+                    return;
+                }
                 getCancelReason(getArguments().getString(EXTRA_ORDER_CODE));
             }
         });
+        mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
         storeInfo();
-    }
-
-    private void getCancelReason(String orderNo) {
-        List<String> list = new ArrayList<>();
-        list.add("ORDER_CANCEL_REASON_NEW");
-        Map<String, Object> params = new ArrayMap<>();
-        params.put("categorys", list);
-        params.put("platformId", 3);
-        showLoading();
-        RetrofitClient.getInstance().getNewApiService()
-                .getCancelReason(params)
-                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(result -> {
-                    hideLoading();
-                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        showCancelDialog(orderNo, result.getData().getCancelReasonList());
-                    }
-                }, throwable -> {
-                    hideLoading();
-
-                    Timber.e(throwable, throwable.getMessage());
-                });
-    }
-
-    private void showCancelDialog(String orderNo, List<CancelOrderReason> list) {
-        ApplySaleOrderReasonDialog.newInstance(getContext(), list)
-                .setOnCheckListener(item -> {
-                    tv_select_reason.setText(item.value);
-                    cancelOrderReason = item;
-                    returnReason = item.code;
-                    returnReasonId = item.value;
-                }).show();
-    }
-
-    private void choicePic() {
-        for (int index = 0; index < localMedialist.size(); index++) {
-            if (TextUtils.isEmpty(localMedialist.get(index).getPath())) {
-                localMedialist.remove(index);
-            }
-        }
-        pictureSelector.create(this)
-                .openGallery(SelectMimeType.ofImage())
-                .setImageEngine(new GlideEngine()) // 这里就是设置图片加载引擎
-                .setMaxSelectNum(6)
-                .setSelectedData(localMedialist) // 设置已被选中的数据
-                .forResult(PictureConfig.CHOOSE_REQUEST);
-    }
-
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (resultCode == RESULT_OK) {
-            if (requestCode == PictureConfig.CHOOSE_REQUEST || requestCode == PictureConfig.REQUEST_CAMERA) {
-
-                try {
-                    ArrayList<LocalMedia> result = PictureSelector.obtainSelectorList(data);
-                    updatePersonAvatar(result);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
-            }
-        } else if (resultCode == RESULT_CANCELED) {
-            if (localMedialist.size() == 0 || localMedialist.size() < 6) {
-                localMedialist.add(new LocalMedia());
-            }
-            selectPicAdapter.setList(localMedialist);
-        }
-    }
-
-    @SuppressLint("CheckResult")
-    public void updatePersonAvatar(ArrayList<LocalMedia> urilist) throws Exception {
-        localMedialist.clear();
-        returnPicList.clear();
-        showLoading();
-        for (int index = 0; index < urilist.size(); index++) {
-            final InputStream inputStream = getContext().getContentResolver().openInputStream(Uri.parse(urilist.get(index).getPath()));
-            final byte[] bytes = FileUtil.toByteArray(inputStream);
-            final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
-
-            StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
-            String str = stringBuilder.toString();
-
-            HashMap<String, String> map = new HashMap<>();
-            map.put("file", str);
-
-            RetrofitClient.getInstance().getNewApiService().updatePersonAvatar1(map)
-                    .map(new ResultCodeTransformFunction<>())
-                    .subscribeOn(Schedulers.io())
-                    .observeOn(AndroidSchedulers.mainThread())
-                    .subscribe(result -> {
-                        if (!TextUtils.isEmpty(result.getUrl())) {
-                            LocalMedia localMedia = new LocalMedia();
-                            localMedia.setPath(result.getUrl());
-                            localMedialist.add(localMedia);
-
-                            returnPicList.add(result.getUrl());
-                        }
-                        if (urilist.size() == localMedialist.size()) {
-                            if (localMedialist.size() < 6) {
-                                localMedialist.clear();
-                                localMedialist.addAll(urilist);
-                                localMedialist.add(new LocalMedia());
-                            }
-                            selectPicAdapter.setList(localMedialist);
-                            hideLoading();
-                            Log.v("--->returnPicList", "gson=" + new Gson().toJson(returnPicList));
-                        }
-
-                    }, throwable -> {
-                        hideLoading();
-                        Timber.e(throwable, throwable.getMessage());
-                    });
-        }
-
+        getmyorderdetailOrderCode();
     }
 
     @SuppressLint("CheckResult")
@@ -547,12 +564,12 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
-                    Log.d("=====result==", "==" + result.data);
+                    Log.d("=====STOREID==", "==" + new Gson().toJson(result.data));
                     hideLoading();
                     if (result != null && result.code.equals("0")) {
-
-                        tv_store_address.setText("门店地址:" + result.data.detailAddress);
+                        tv_store_address.setText("门店地址:" + result.data.provinceName + result.data.cityName + result.data.regionName + result.data.detailAddress + result.data.storeName);
                         contactMobileNo = result.data.contactMobileNo;
+                        storeaAddressDialog.setdata(result.data);
                     }
                 }, throwable -> {
                     hideLoading();
@@ -561,106 +578,315 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 });
     }
 
-    private PopupWindow popupWindowShop;
+    @SuppressLint("CheckResult")
+    public void getmyorderdetailOrderCode() {
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getmyorderdetailOrderCode(getArguments().getString(EXTRA_ORDER_CODE), "fdpimcsro")
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    try {
+                        String results = result.string();
+                          myorderdetailOrderBean = JSON.parseObject(results, MyorderdetailOrderBean.class);
+                        if (myorderdetailOrderBean.getCode().equals("0")) {
+                            tv_name_phone.setText(myorderdetailOrderBean.getData().getGoodReceiverName() + "  " + myorderdetailOrderBean.getData().getGoodReceiverMobile());
+                            tv_address.setText(myorderdetailOrderBean.getData().getFullGoodReceiverAddress());
 
-    private void ShowCenterDialog(ShopMessageDataBean result) {
-        if (popupWindowShop != null) {
-            if (popupWindowShop.isShowing()) {
-                return;
-            }
-        }
-        View inflateCard = View.inflate(getActivity(), R.layout.show_centershop_messagelayout, null);
-        popupWindowShop = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
-        popupWindowShop.setFocusable(true);
-        popupWindowShop.setOutsideTouchable(true);
-        popupWindowShop.setAnimationStyle(R.style.anim_popup_centerbar);
-        WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
-        lp.alpha = 0.8f;
-        getActivity().getWindow().setAttributes(lp);
-        TextView tv_mendianMessage = inflateCard.findViewById(R.id.tv_mendianMessage);
-        TextView tv_mendianAddress = inflateCard.findViewById(R.id.tv_mendianAddress);
-        TextView tv_mendianPhone = inflateCard.findViewById(R.id.tv_mendianPhone);
-        tv_mendianMessage.setText("" + result.data.storeName);
-        tv_mendianAddress.setText("" + result.data.provinceName + result.data.cityName + result.data.regionName + result.data.detailAddress);
-        tv_mendianPhone.setText("" + result.data.contactMobileNo);
+                            if(returnFlag.equals("1")){
+                                if (!TextUtils.isEmpty(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee())) {
+                                    tv_return_fee.setVisibility(View.VISIBLE);
+                                    tv_return_fee.setText("(包装费" + PriceUtils.formatPrice(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountSharePackaging()) + ",运费" +PriceUtils.formatPrice(Double.parseDouble(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee()))+ ")");
+                                   double peiceall=0;
+                                    for (int index = 0; index < selectresultlist.size(); index++) {
+                                        peiceall =peiceall+Double.parseDouble(selectresultlist.get(index).getTotalAmount());
+                                    }
+                                    double addresultprice=myorderdetailOrderBean.getData().getOrderShareAmount().getAmountSharePackaging()+Double.parseDouble(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee());
+                                    double priceAll=peiceall+addresultprice;
+                                    tvPrice.setText(PriceUtils.formatPrice(priceAll));
 
-        popupWindowShop.setOnDismissListener(new PopupWindow.OnDismissListener() {
-            @Override
-            public void onDismiss() {
-                WindowManager.LayoutParams lp = getActivity().getWindow().getAttributes();
-                lp.alpha = 1f;
-                getActivity().getWindow().setAttributes(lp);
-            }
-        });
-        inflateCard.findViewById(R.id.btn_closeBtn).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                popupWindowShop.dismiss();
-            }
-        });
-        popupWindowShop.showAtLocation(getActivity().findViewById(R.id.all_linyout),
-                Gravity.CENTER, 0, 0);
-    }
-
-    private void CheckStore() {
-        DialogUtil.showYJGLoadingDialog(getContext());
-        String positioner = ShareInfo.getInstance().getPositioner();
-        Map<String, Object> options = new HashMap<>();
-        options.put("positioner", positioner);
-        options.put("businessType", "1");
-        options.put("activityPlatform", "1");
-        String userAddressId = ShareInfo.getInstance().getAddressId();
-        options.put("userAddressId", userAddressId);
-        HttpObserver<WalmartCheckoutBean> httpObserver = new HttpObserver<WalmartCheckoutBean>(_mActivity) {
-            @Override
-            public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
-                DialogUtil.dismissYJGLoadingDialog();
-                Log.v("--->WalmartCheckoutBean", "walmartCheckoutBean" + new Gson().toJson(walmartCheckoutBean));
-            }
-
-            @Override
-            public void onFailure(String code, String message) {
-                super.onFailure(code, message);
-                DialogUtil.dismissYJGLoadingDialog();
-
-            }
-        };
-        httpObserver.setToastErro(false);
-        RetrofitClient.getInstance().getNewApiService()
-                .initorder(options)
-                .compose(HttpSchedulers.applySchedulers())
-                .subscribe(httpObserver);
-    }
-
-
-    private void doContractService(String tel) {
-        if (TextUtils.isEmpty(tel)) {
-            showToast("未发现商家联系方式");
-            return;
-        }
-
-        final PromptPopup promptPopup = new PromptPopup(getContext());
-        promptPopup.setContent("是否拨打 " + tel);
-        promptPopup.setConfirmText("拨打");
-        promptPopup.withConfirmClick(v -> {
-            final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
-                    .with(getView(), "权限被拒绝，请授权后使用")
-                    .withOpenSettingsButton(R.string.str_opening)
-                    .build();
-
-            Dexter.withActivity(getActivity())
-                    .withPermission(Manifest.permission.CALL_PHONE)
-                    .withListener(new CompositePermissionListener(new BasePermissionListener() {
-                        @Override
-                        public void onPermissionGranted(PermissionGrantedResponse response) {
-                            super.onPermissionGranted(response);
-
-                            AppUtil.makeSafePhoneCall(getContext(), tel);
+                                } else {
+                                    tv_return_fee.setVisibility(View.GONE);
+                                }
+                            }else {
+                                tv_return_fee.setVisibility(View.GONE);
+                            }
                         }
-                    }, snackbarOnDeniedPermissionListener))
-                    .check();
-        }, true);
-        promptPopup.showPopupWindow();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        Log.v("--->Exception", "getMessage=" + e.getMessage());
+                    }
+                }, throwable -> {
+                    Timber.e(throwable, throwable.getMessage());
+
+                });
+    }
+
+    private void getCancelReason(String orderNo) {
+        List<String> list = new ArrayList<>();
+        list.add("RETURN_REASON_NEW");
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("categorys", list);
+        params.put("platformId", 3);
+        showLoading();
+//        RetrofitClient.getInstance().getNewApiService()
+//                .getCancelReason(params)
+//                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(result -> {
+//                    Log.v("--->getCancelReason", "" + new Gson().toJson(result));
+//                    hideLoading();
+//                    List<CancelOrderReason> cancelReasonList = result.getData().getCancelReasonList();
+//
+//                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
+//                        showCancelDialog( result.getData().getCancelReasonList());
+//                    }
+//                }, throwable -> {
+//                    hideLoading();
+//
+//                    Timber.e(throwable, throwable.getMessage());
+//                });
+
+        RetrofitClient.getInstance().getNewApiService()
+                .getCancelReason1(params)
+                .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(new Observer<ResponseBody>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
+
+                    }
+
+                    @Override
+                    public void onNext(ResponseBody responseBody) {
+                        try {
+                            String result = responseBody.string();
+
+                            org.json.JSONObject jsonObject = new org.json.JSONObject(result);
+                            List<CancelOrderReason> cancelOrderReasonList = new ArrayList<>();
+                            ConcurrentHashMap<String, String> proportionMap = JSONObject.parseObject(jsonObject.getJSONObject("data").getJSONObject("RETURN_REASON_NEW").toString(), ConcurrentHashMap.class);
+                            for (ConcurrentHashMap.Entry<String, String> entry : proportionMap.entrySet()) {
+                                cancelOrderReasonList.add(new CancelOrderReason(entry.getKey().toString(), entry.getValue().toString()));
+                            }
+                            cancelOrderReasonList.add(cancelOrderReasonList.get(0));
+                            cancelOrderReasonList.remove(0);
+                            showCancelDialog(cancelOrderReasonList);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+
+                    }
+
+                    @Override
+                    public void onComplete() {
+                        hideLoading();
+                    }
+                });
+    }
+
+    private void showCancelDialog(List<CancelOrderReason> list) {
+        Log.v("--->CancelOrderReason", "CancelOrderReason=" + new Gson().toJson(list));
+        ApplySaleOrderReasonDialog1.newInstance(getContext(), list, returnReason)
+                .setOnCheckListener(item -> {
+                    tv_select_reason.setText(item.value);
+                    cancelOrderReason = item;
+                    returnReason = item.code;
+                    returnReasonId = item.value;
+                }).show();
+    }
+
+    CurrentAddressInfo currentAddressInfo;
+
+//    @Override
+//    public void onFragmentResult(int requestCode, int resultCode, Bundle data) {
+//        super.onFragmentResult(requestCode, resultCode, data);
+//        try {
+//            if(requestCode==1000){
+//                if(!TextUtils.isEmpty(data.getString(Constant.CURRENTADDRESSINFO))){
+//                    currentAddressInfo=     new Gson().fromJson(data.getString(Constant.CURRENTADDRESSINFO),CurrentAddressInfo.class);
+//                    tv_name_phone.setText(currentAddressInfo.deliveryAddressInfo.userName+"  "+currentAddressInfo.deliveryAddressInfo.mobile);
+//                    tv_address.setText(currentAddressInfo.deliveryAddressInfo.detailAddress);
+//                }
+//            }
+//        }catch (Exception e){
+//        }
+//    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+
+        if (resultCode == Activity.RESULT_OK) {
+            switch (requestCode) {
+                case REQUEST_CODE_TAKE_PHOTO:
+                case REQUEST_CODE_CHOICE_PHOTO:
+                    if (data != null) {
+                        photoUri = data.getData();
+                    }
+                    doUploadPhoto(photoUri);
+                    break;
+            }
+        }
+    }
+
+    @SuppressLint("CheckResult")
+    private void doUploadPhoto(Uri photoUri) {
+        DialogUtil.showLoadingDialog(getContext());
+        Observable.just(photoUri)
+                .flatMap(new Function<Uri, Observable<GetUrlPicBean>>() {
+                    @Override
+                    public Observable<GetUrlPicBean> apply(Uri uri) throws Exception {
+
+                        final InputStream inputStream = getContext().getContentResolver().openInputStream(uri);
+                        Bitmap bm = BitmapFactory.decodeStream(inputStream);
+                        String urlType = "";
+                        if (uri != null && uri.toString().contains(".")) {
+                            urlType = uri.toString().substring(uri.toString().lastIndexOf("."));
+                        }
+                        final byte[] bytes = FileUtil.bmpToByteArray(bm, urlType);
+                        final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
+
+                        StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
+                        String str = stringBuilder.toString();
+                        Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
+
+                        HashMap<String, String> map = new HashMap<>();
+                        map.put("file", str);
+                        Log.v("accv", "photoBase64==" + photoBase64);
+                        return RetrofitClient.getInstance().getNewApiService()
+                                .putStringWithForm(map)
+                                .map(new ResultCodeTransformFunction<>());
+                    }
+                })
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(uploadVO -> {
+                    Log.v("--->uploadVO", "getUrl=" + uploadVO.getUrl());
+                    DialogUtil.dismissLoadingDialog();
+                    returnPicList.add(returnPicList.size() - 1, uploadVO.getUrl());
+                    if (returnPicList.size() == 7) {
+                        for (int index = 0; index < returnPicList.size(); index++) {
+                            if (TextUtils.isEmpty(returnPicList.get(index))) {
+                                returnPicList.remove(index);
+                            }
+                        }
+                    }
+                    selectPicAdapter.setList(returnPicList);
+                    hideLoading();
+                }, throwable -> {
+                    DialogUtil.dismissLoadingDialog();
+                    cn.walmart.app.utils.ToastUtil.alert(getContext(), throwable.getMessage());
+
+                    Timber.e(throwable, throwable.getMessage());
+                });
+    }
+
+    //添加图片
+    private void addImage() {
+        QuickPopupBuilder.with(getContext())
+                .contentView(R.layout.popup_choice_picture_source)
+                .config(new QuickPopupConfig()
+                        .gravity(Gravity.BOTTOM)
+                        .withShowAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(1f, 0f, 400))
+                        .withDismissAnimation(SimpleAnimationUtils.getTranslateVerticalAnimation(0, 1f, 400))
+                        .withClick(R.id.btn_cancel, null, true)
+                        .withClick(R.id.tv_take_photo, v -> {
+                            doTakePhotoWithVerifyPermissions();
+                        }, true)
+                        .withClick(R.id.tv_choice_photo, v -> {
+                            doChoicePhotoWithVerifyPermissions();
+                        }, true)
+                )
+                .show();
+    }
+
+
+    private void doTakePhotoWithVerifyPermissions() {
+        Dexter.withActivity(getActivity())
+                .withPermissions(
+                        Manifest.permission.CAMERA,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                        Manifest.permission.READ_EXTERNAL_STORAGE)
+                .withListener(new BaseMultiplePermissionsListener() {
+                    @Override
+                    public void onPermissionsChecked(MultiplePermissionsReport report) {
+                        super.onPermissionsChecked(report);
+                        if (report.areAllPermissionsGranted()) {
+                            doTakePhoto();
+                        }
+                    }
+                })
+                .check();
+    }
+
+    private void doTakePhoto() {
+        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        // Ensure that there's a camera activity to handle the intent
+        if (takePictureIntent.resolveActivity(getContext().getPackageManager()) != null) {
+            // Create the File where the photo should go
+            File photoFile = null;
+            try {
+                photoFile = createImageFile();
+            } catch (IOException ex) {
+                // Error occurred while creating the File
+            }
+            // Continue only if the File was successfully created
+            if (photoFile != null) {
+                final String packageName = getContext().getPackageName();
+                photoUri = FileProvider.getUriForFile(getContext(),
+                        packageName + ".fileprovider",
+                        photoFile);
+                takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, photoUri);
+                startActivityForResult(takePictureIntent, REQUEST_CODE_TAKE_PHOTO);
+            }
+        }
+    }
+
+    private File createImageFile() throws IOException {
+        // Create an image file name
+        String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+        String imageFileName = "JPEG_" + timeStamp + "_";
+        File storageDir = getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        File image = File.createTempFile(
+                imageFileName,  /* prefix */
+                ".jpg",         /* suffix */
+                storageDir      /* directory */
+        );
+
+        Timber.e("File: %s", image.getAbsolutePath());
+
+        return image;
+    }
+
+    private void doChoicePhotoWithVerifyPermissions() {
+        Dexter.withActivity(getActivity())
+                .withPermissions(
+                        Manifest.permission.CAMERA,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                        Manifest.permission.READ_EXTERNAL_STORAGE)
+                .withListener(new BaseMultiplePermissionsListener() {
+                    @Override
+                    public void onPermissionsChecked(MultiplePermissionsReport report) {
+                        super.onPermissionsChecked(report);
+                        if (report.areAllPermissionsGranted()) {
+                            doChoicePhoto();
+                        }
+                    }
+                })
+                .check();
+    }
+
+    private void doChoicePhoto() {
+        final Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        startActivityForResult(intent, REQUEST_CODE_CHOICE_PHOTO);
     }
 
 }

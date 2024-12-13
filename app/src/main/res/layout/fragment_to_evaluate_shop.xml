@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -12,6 +12,8 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_48"
         android:background="#F5F5F5"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         android:orientation="horizontal">
 
         <ImageView
@@ -36,230 +38,260 @@
 
     </RelativeLayout>
 
-    <cn.walmart.app.base.BaseScrollView
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_above="@id/bt_view"
-        android:layout_below="@id/ly_title_bar"
-        android:scrollbars="none">
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/ly_title_bar"
+        android:layout_marginBottom="@dimen/dp_56"
+        android:layout_weight="1">
 
-        <LinearLayout
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical">
+            android:layout_above="@id/bt_view"
+            android:layout_below="@id/ly_title_bar"
+            android:scrollbars="none">
+
             <LinearLayout
-                android:id="@+id/ll_PJView"
+                android:id="@+id/llAllLayoutView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/shape_bg_white_co_12"
                 android:orientation="vertical">
                 <LinearLayout
+                    android:id="@+id/ll_PJView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="50dp"
-                        android:textSize="@dimen/dp_16"
-                        android:layout_weight="1"
-                        android:textStyle="bold"
-                        android:gravity="center_vertical"
-                        android:textColor="#111314"
-                        android:paddingLeft="@dimen/dp_16"
-                        android:text="商品评价"/>
-                    <cn.walmart.app.widget.StateButton
-                        android:id="@+id/btn_yijianHP"
-                        android:layout_width="wrap_content"
+                    android:background="@drawable/shape_bg_white_co_12"
+                    android:orientation="vertical">
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:lines="1"
-                        android:minWidth="0dp"
-                        android:minHeight="0dp"
-                        android:paddingLeft="@dimen/dp_12"
-                        android:paddingTop="@dimen/dp_4"
-                        android:paddingRight="@dimen/dp_12"
-                        android:paddingBottom="@dimen/dp_4"
-                        android:stateListAnimator="@null"
-                        android:text="一键好评"
-                        android:textSize="12dp"
-                        android:layout_marginRight="16dp"
-                        app:normalBackgroundColor="@color/color_white"
-                        app:normalStrokeColor="@color/color_0787f3"
-                        app:normalStrokeWidth="@dimen/dp_1"
-                        app:normalTextColor="@color/color_0787f3"
-                        app:radius="@dimen/dp_16" />
-                </LinearLayout>
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginLeft="@dimen/dp_16"
-                    android:layout_marginRight="@dimen/dp_16"
-                    android:background="#E3E5E6"/>
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="50dp"
+                            android:textSize="@dimen/dp_16"
+                            android:layout_weight="1"
+                            android:textStyle="bold"
+                            android:gravity="center_vertical"
+                            android:textColor="#111314"
+                            android:paddingLeft="@dimen/dp_16"
+                            android:text="商品评价"/>
+                        <cn.walmart.app.widget.StateButton
+                            android:id="@+id/btn_yijianHP"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:lines="1"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:paddingLeft="@dimen/dp_12"
+                            android:paddingTop="@dimen/dp_4"
+                            android:paddingRight="@dimen/dp_12"
+                            android:paddingBottom="@dimen/dp_4"
+                            android:stateListAnimator="@null"
+                            android:text="一键好评"
+                            android:textSize="12dp"
+                            android:layout_marginRight="16dp"
+                            app:normalBackgroundColor="@color/color_white"
+                            app:normalStrokeColor="@color/color_0787f3"
+                            app:normalStrokeWidth="@dimen/dp_1"
+                            app:normalTextColor="@color/color_0787f3"
+                            app:radius="@dimen/dp_16" />
+                    </LinearLayout>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:layout_marginLeft="@dimen/dp_16"
+                        android:layout_marginRight="@dimen/dp_16"
+                        android:background="#E3E5E6"/>
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/recyclerEvaluate"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    tools:itemCount="1"
-                    app:layout_behavior="@string/appbar_scrolling_view_behavior"
-                    tools:listitem="@layout/recy_shoppinglist_item_layout" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/ll_serviceView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical"
-                android:background="@drawable/shape_bg_white_co_12">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:textSize="@dimen/dp_16"
-                    android:textStyle="bold"
-                    android:gravity="center_vertical"
-                    android:textColor="#111314"
-                    android:paddingLeft="@dimen/dp_16"
-                    android:text="服务评价"/>
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginLeft="@dimen/dp_16"
-                    android:layout_marginRight="@dimen/dp_16"
-                    android:background="#E3E5E6"/>
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:layout_marginTop="12dp"
-                    android:paddingLeft="@dimen/dp_16"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerEvaluate"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center_vertical"
-                        android:text="骑手满意度"
-                        android:textColor="@color/color_333333"
-                        android:textSize="15sp"/>
-
-                    <cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView
-                        android:id="@+id/shop_QSscore"
-                        android:layout_width="wrap_content"
-                        android:layout_height="30dp"
                         app:layout_behavior="@string/appbar_scrolling_view_behavior"
-                        android:layout_marginLeft="12dp" />
-                    <TextView
-                        android:id="@+id/tv_QSMYD"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="#F16E0D"
-                        android:visibility="gone"
-                        android:textSize="12dp"
-                        android:layout_marginLeft="12dp"
-                        android:text="非常满意"/>
+                        tools:itemCount="1"
+                        tools:listitem="@layout/recy_shoppinglist_item_layout" />
                 </LinearLayout>
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/reccy_QSMYDView"
-                    android:layout_width="match_parent"
-                    android:paddingLeft="@dimen/dp_12"
-                    android:layout_height="wrap_content"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    app:layout_behavior="@string/appbar_scrolling_view_behavior"
-                    android:paddingTop="@dimen/dp_12"/>
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:paddingLeft="@dimen/dp_16"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center_vertical"
-                        android:text="商家满意度"
-                        android:textColor="@color/color_333333"
-                        android:textSize="15sp"/>
-
-
-                    <cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView
-                        android:id="@+id/logistics_SJscore"
-                        android:layout_width="wrap_content"
-                        android:layout_height="30dp"
-                        android:layout_marginLeft="12dp" />
-                    <TextView
-                        android:id="@+id/tv_SJMYD"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="#F16E0D"
-                        android:textSize="12dp"
-                        android:visibility="gone"
-                        android:layout_marginLeft="12dp"
-                        android:text="非常满意"/>
-                </LinearLayout>
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/reccy_SJMYDView"
+                    android:id="@+id/ll_serviceViewAll"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/dp_12"
-                    android:paddingLeft="12dp"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    app:layout_behavior="@string/appbar_scrolling_view_behavior"
-                    android:paddingTop="@dimen/dp_12"/>
+                    android:orientation="vertical">
+                    <LinearLayout
+                        android:id="@+id/ll_serviceView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="vertical"
+                        android:background="@drawable/shape_bg_white_co_12">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:textSize="@dimen/dp_16"
+                            android:textStyle="bold"
+                            android:gravity="center_vertical"
+                            android:textColor="#111314"
+                            android:paddingLeft="@dimen/dp_16"
+                            android:text="服务评价"/>
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="0.5dp"
+                            android:layout_marginLeft="@dimen/dp_16"
+                            android:layout_marginRight="@dimen/dp_16"
+                            android:background="#E3E5E6"/>
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="12dp"
+                            android:paddingLeft="@dimen/dp_16"
+                            android:orientation="horizontal">
 
-            </LinearLayout>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:text="骑手满意度"
+                                android:textColor="@color/color_333333"
+                                android:textSize="15sp"/>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingRight="24dp"
-                android:orientation="horizontal">
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="40dp"
-                    android:textSize="14dp"
-                    android:layout_weight="1"
-                    android:gravity="center_vertical"
-                    android:textColor="#111314"
-                    android:paddingLeft="@dimen/dp_16"
-                    android:text="评价规则"/>
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:drawableRight="@mipmap/ic_arrow_right_big"
-                    android:drawablePadding="@dimen/dp_4"
-                    android:text="查看完整规则"
-                    android:textColor="#5C6163"
-                    android:textSize="12dp"
-                    app:layout_constraintRight_toRightOf="parent"/>
-            </LinearLayout>
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="12dp"
-                android:gravity="center_vertical"
-                android:textColor="#888E91"
-                android:paddingLeft="@dimen/dp_16"
-                android:layout_marginBottom="@dimen/dp_10"
-                android:paddingRight="16dp"
-                android:text="1. 在订单完成后14日对所购商品作出首次评价晒单，评价后30日内进行追加评价。\n
+                            <cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView
+                                android:id="@+id/shop_QSscore"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                                android:layout_marginLeft="12dp" />
+                            <TextView
+                                android:id="@+id/tv_QSMYD"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="#F16E0D"
+                                android:visibility="gone"
+                                android:textSize="12dp"
+                                android:layout_marginLeft="12dp"
+                                android:text="非常满意"/>
+                        </LinearLayout>
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/reccy_QSMYDView"
+                            android:layout_width="match_parent"
+                            android:paddingLeft="@dimen/dp_12"
+                            android:layout_height="wrap_content"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                            android:paddingTop="@dimen/dp_12"/>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:paddingLeft="@dimen/dp_16"
+                            android:layout_marginBottom="@dimen/dp_12"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:text="商家满意度"
+                                android:textColor="@color/color_333333"
+                                android:textSize="15sp"/>
+
+
+                            <cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView
+                                android:id="@+id/logistics_SJscore"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_marginLeft="12dp" />
+                            <TextView
+                                android:id="@+id/tv_SJMYD"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="#F16E0D"
+                                android:textSize="12dp"
+                                android:visibility="gone"
+                                android:layout_marginLeft="12dp"
+                                android:text="非常满意"/>
+                        </LinearLayout>
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/reccy_SJMYDView"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/dp_12"
+                            android:paddingLeft="12dp"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/ll_pjguize"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <LinearLayout
+                            android:id="@+id/ll_pingjiaGZ"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingRight="24dp"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="40dp"
+                                android:textSize="14dp"
+                                android:layout_weight="1"
+                                android:gravity="center_vertical"
+                                android:textColor="#111314"
+                                android:paddingLeft="@dimen/dp_16"
+                                android:text="评价规则"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:drawableRight="@mipmap/ic_arrow_right_big"
+                                android:drawablePadding="@dimen/dp_4"
+                                android:text="查看完整规则"
+                                android:textColor="#5C6163"
+                                android:textSize="12dp"
+                                app:layout_constraintRight_toRightOf="parent"/>
+                        </LinearLayout>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="12dp"
+                            android:gravity="center_vertical"
+                            android:textColor="#888E91"
+                            android:paddingLeft="@dimen/dp_16"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginBottom="@dimen/dp_10"
+                            android:paddingRight="16dp"
+                            android:text="1. 在订单完成后14日对所购商品作出首次评价晒单，评价后30日内进行追加评价。\n
 2. 订单完成后，超过14天没有评价，系统将显示默认评价，但是您可以在30日内继续追加评论。\n
-3. 评价晒带在2个工作日内审核通过后展示，遇节假日顺延3-7个工作日。"/>
-        </LinearLayout>
+3. 评价晒单在2个工作日内审核通过后展示，遇节假日顺延3-7个工作日。"/>
+                    </LinearLayout>
 
-    </cn.walmart.app.base.BaseScrollView>
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+
+    </FrameLayout>
     <View
+        android:id="@+id/view_Line"
         android:layout_width="match_parent"
         android:layout_height="1dp"
+        app:layout_constraintTop_toTopOf="@+id/bt_view"
         android:background="#F5F5F5"/>
     <LinearLayout
         android:id="@+id/bt_view"
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:background="@color/white"
-        android:layout_alignParentBottom="true"
+
+        app:layout_constraintBottom_toBottomOf="parent"
         android:orientation="horizontal">
         <TextView
             android:id="@+id/tv_NMPingJ"
@@ -290,4 +322,4 @@
             app:unableTextColor="@color/color_white" />
     </LinearLayout>
 
-</RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

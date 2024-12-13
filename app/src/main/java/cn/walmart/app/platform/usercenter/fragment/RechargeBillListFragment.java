@@ -66,7 +66,7 @@ public class RechargeBillListFragment extends BaseFragment implements View.OnCli
         Map<String, Object> options = new HashMap<>();
         options.put("pageNo",1);
         options.put("pageSize",15);
-        options.put("companyId","2100001");
+        options.put("companyId","3000");
         RetrofitClient.getInstance().getNewApiService()
                 .getGwkPayRechargeDetail(options)
                 .map(new ResultCodeTransformFunction<>())

@@ -4,6 +4,7 @@ import android.text.TextUtils;
 import android.util.ArrayMap;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -99,12 +100,18 @@ public class CategoryProductReq {
 
     public void setSecondFrontCateIds(String secondFrontCateIds) {
         this.secondFrontCateIds.clear();
+        this.thirdFrontCateIds.clear();
         this.secondFrontCateIds.add(secondFrontCateIds);
     }
 
     public void setThirdFrontCateIds(String thirdFrontCateIds) {
         this.thirdFrontCateIds.clear();
         this.thirdFrontCateIds.add(thirdFrontCateIds);
+    }
+
+    public void setThirdFrontCateIds(String[] thirdFrontCateIds) {
+        this.thirdFrontCateIds.clear();
+        this.thirdFrontCateIds.addAll(Arrays.asList(thirdFrontCateIds));
     }
 
     public void setThirdFrontCateIdList(List<String> thirdFrontCateIds) {
@@ -144,10 +151,7 @@ public class CategoryProductReq {
     }
 
     public Map<String, Object> getParams() {
-        Map<String, Object> params = createMap();
-        params.put("navCategoryIds", navCategoryIds);
-        params.put("searchRequestType", 4);
-        return params;
+        return createMap();
     }
 
     public Map<String, Object> getImproveParams() {
@@ -167,12 +171,13 @@ public class CategoryProductReq {
         params.put("preview", 1);
         if (field != null) {
             params.put("field", field);
+            if (sortBy != null) {
+                params.put("sortBy", sortBy);
+            }
         } else {
+            // 默认按销量从高到低
             params.put("field", FieldType.SALE_NUM);
-            params.put("sortBy", SortType.ASC);
-        }
-        if (sortBy != null) {
-            params.put("sortBy", sortBy);
+            params.put("sortBy", SortType.DEC);
         }
 
         params.put("searchRequestType", searchRequestType);
@@ -216,8 +221,9 @@ public class CategoryProductReq {
         return params;
     }
 
-    public Map<String, Object> getSearchParams() {
+    public Map<String, Object> getSearchParams(String deviceId) {
         Map<String, Object> params = createMapSearch();
+        params.put("guid", deviceId);
         params.put("keyword", keyword);
         params.put("searchRequestType", 3);
         params.put("is_point_mp", 0);
@@ -241,11 +247,7 @@ public class CategoryProductReq {
         params.put("historyType", 0);
         params.put("preview", 1);
         params.put("keyword", keyword);
-        if (!TextUtils.isEmpty(positioner)) {
-            params.put("positioner", positioner);
-        } else {
-            params.put("positioner", ShareInfo.getInstance().getPositioner());
-        }
+        params.put("positioner", ShareInfo.getInstance().getPositioner());
         if (!TextUtils.isEmpty(sequenceId)) {
             params.put("sequenceId", sequenceId);
         }
@@ -259,7 +261,7 @@ public class CategoryProductReq {
         if (ShareInfo.getInstance().getLatLng() != null) {
             params.put("latitude", ShareInfo.getInstance().getLatLng().latitude);
             params.put("longitude", ShareInfo.getInstance().getLatLng().longitude);
-        } else { //test
+        } else {
             params.put("latitude", 22.544656);
             params.put("longitude", 114.012133);
         }
@@ -268,30 +270,29 @@ public class CategoryProductReq {
         params.put("preview", 1);
         if (field != null) {
             params.put("field", field);
+            if (sortBy != null) {
+                params.put("sortBy", sortBy);
+            }
         }
-        if (sortBy != null) {
-            params.put("sortBy", sortBy);
+        boolean isRecommend = "0".equals(secondFrontCateIds.get(0));
+        params.put("searchRequestType", isRecommend ? 4 : 5);
+        if (!isRecommend && thirdFrontCateIds.isEmpty()) {
+            params.put("navCategoryIds", "");
+            navCategoryIds = "";
+        } else {
+            params.put("navCategoryIds", (isRecommend ? firstFrontCateIds : thirdFrontCateIds).get(0));
+            navCategoryIds = (isRecommend ? firstFrontCateIds : thirdFrontCateIds).get(0);
         }
-
         params.put("firstFrontCateIds", firstFrontCateIds);
-        params.put("secondFrontCateIds", secondFrontCateIds);
         params.put("thirdFrontCateIds", thirdFrontCateIds);
-//        String positioner = ShareInfo.getInstance().getPositioner();
-//        String storeId = ShareInfo.getInstance().getConfirmShopInfo().id;
-//        positioner = positioner + "-" + deliveryCode;
         List<StoreIdTypeBean> stores = ShareInfo.getInstance().getStoreIdTypeList();
         if (stores != null && !stores.isEmpty()) {
-            //替换deliverCode方式
-//            positioner = replaceDeliverCode(positioner, deliveryCode);
-            //筛选deliverCode方式
-//            positioner = searchDeliverCode(positioner, deliveryCode);
-            //筛选deliverCode方式
             positioner = searchDeliverCode(stores, deliveryCode);
             params.put("positioner", positioner);
-        } else { //test
+        } else {
             params.put("positioner", ShareInfo.getInstance().getPositioner());
         }
-        if (!TextUtils.isEmpty(priceRange)) {
+        if (!TextUtils.isEmpty(priceRange) && !priceRange.equals("0.0,")) {
             params.put("priceRange", priceRange);
         }
         if (!TextUtils.isEmpty(sequenceId)) {
@@ -316,9 +317,9 @@ public class CategoryProductReq {
         params.put("preview", 1);
         if (field != null) {
             params.put("field", field);
-        }
-        if (sortBy != null) {
-            params.put("sortBy", sortBy);
+            if (sortBy != null) {
+                params.put("sortBy", sortBy);
+            }
         }
 
 //        String positioner = ShareInfo.getInstance().getPositioner();

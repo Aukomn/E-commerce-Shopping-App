@@ -31,7 +31,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.constant.SysGlobal;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.platform.goods.bean.SaleStatus;
 import cn.walmart.app.platform.usercenter.bean.CollectionGoodBean;
@@ -40,11 +40,11 @@ import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SpanUtils;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
+import me.yokeyword.fragmentation.SupportFragment;
 import timber.log.Timber;
 
 /**
@@ -84,13 +84,14 @@ public class MyCollectionGoodsFragment extends BaseFragment {
         super.onLazyInitView(savedInstanceState);
 
         goodsItemAdapter = new GoodsItemAdapter(null);
-        goodsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_COLLECTION_GOOD));
+//        goodsItemAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_COLLECTION_GOOD));
         goodsItemAdapter.setOnItemChildClickListener(getOnItemChildClickListener());
         goodsItemAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             //进入商品详情页
             if (goodsItemAdapter.getItem(i) != null) {
 //                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(goodsItemAdapter.getItem(i).getMpId())));
-                GoodsDetailFragment.startFragment(this, String.valueOf(goodsItemAdapter.getItem(i).getMpId()));
+//                GoodsDetailFragment.startFragment(this, String.valueOf(goodsItemAdapter.getItem(i).getMpId()));
+                ((SupportFragment) getParentFragment()).start(GoodsDetailFragment.newInstance(String.valueOf(goodsItemAdapter.getItem(i).getMpId())));
             }
         });
         goodsItemAdapter.setOnLoadMoreListener(new BaseQuickAdapter.RequestLoadMoreListener() {
@@ -279,7 +280,7 @@ public class MyCollectionGoodsFragment extends BaseFragment {
         showLoading();
         Map<String, Object> options = new HashMap<>();
         options.put("mpIds", goodsId);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("platformId", "3");
         RetrofitClient.getInstance()
                 .getNewApiService()

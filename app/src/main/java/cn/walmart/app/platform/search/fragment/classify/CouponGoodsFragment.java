@@ -46,7 +46,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.login.AccountHelper;
@@ -390,9 +390,9 @@ public class CouponGoodsFragment extends BaseFragment implements OnRefreshListen
         // "type":2,
         // "longitude":116.00146,
         // "latitude":29.70548,
-        // "companyId":2100001}
+        // "companyId":3000}
         Map<String, Object> map = new HashMap<>();
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("type", 2);
         map.put("platformId", 3);
         map.put("areaCode", ShareInfo.getInstance().getAreaCode());
@@ -432,10 +432,10 @@ public class CouponGoodsFragment extends BaseFragment implements OnRefreshListen
         // isAllChannel=1&
         // couponThemeIdList=2107250000015139&
         // returnCustomFields=operateType,merchantFlag,operateType,typeOfOperation,merchantRate,storeStatus,merchantType
-        // &companyId=2100001&
+        // &companyId=3000&
         // guid=t1628769188802
         Map<String, Object> map = new HashMap<>();
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("sortType", sortType);
         map.put("pageNo", page);
         map.put("pageSize", 20);
@@ -563,7 +563,7 @@ public class CouponGoodsFragment extends BaseFragment implements OnRefreshListen
     @SuppressLint("CheckResult")
     private void getPromotionDetail() {
 //        Map<String, Object> map = new HashMap<>();
-//        map.put("companyId", "2100001");
+//        map.put("companyId", "3000");
 //        map.put("merchantId", storeId);
 //        map.put("platformId", 3);
 //        map.put("areaCode", ShareInfo.getInstance().getAreaCode());
@@ -609,14 +609,14 @@ public class CouponGoodsFragment extends BaseFragment implements OnRefreshListen
         // "myCouponType":1,
         // "couponStatus":1,
         // "couponId":"2108050000000131",
-        // "companyId":2100001}
+        // "companyId":3000}
         Map<String, Object> options = new HashMap<>();
         options.put("pageNo", 1);
         options.put("pageSize", 10);
         options.put("platformId", 3);
         options.put("myCouponType", 1);
         options.put("couponStatus", 1);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("couponId", couponId);
 
         RetrofitClient.getInstance()
@@ -677,7 +677,7 @@ public class CouponGoodsFragment extends BaseFragment implements OnRefreshListen
         itemIdsString = TextUtils.join(",", itemIds);
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPriceStockList2(itemIdsString, "2100001", SysGlobal.getAreaCode())
+                .getPriceStockList2(itemIdsString, "3000", SysGlobal.getAreaCode())
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -772,8 +772,8 @@ public class CouponGoodsFragment extends BaseFragment implements OnRefreshListen
         codeList.add(codes);
         options.put("hermesId", promotionId);
         options.put("codes", codeList);
-        options.put("companyId", "2100001");
-//        {"hermesId":"2107060000007359","codes":["tpnhsgdlyq","2106200000003682","dkhfsr","2106200000003820","2021061503"],"companyId":2100001}
+        options.put("companyId", "3000");
+//        {"hermesId":"2107060000007359","codes":["tpnhsgdlyq","2106200000003682","dkhfsr","2106200000003820","2021061503"],"companyId":3000}
 
         RetrofitClient.getInstance().getNewApiService()
                 .getShareMoney(options)
@@ -809,7 +809,7 @@ public class CouponGoodsFragment extends BaseFragment implements OnRefreshListen
 
         Map<String, Object> options = new HashMap<>();
         options.put("mpIds", itemIds);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("guid", "t1624675607801");
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng != null) {

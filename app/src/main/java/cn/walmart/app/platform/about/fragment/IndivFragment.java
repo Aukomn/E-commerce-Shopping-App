@@ -73,8 +73,6 @@ public class IndivFragment extends BaseFragment {
         if (!isFirst) {
             mViewModel.updateCustomizeStatus(IndivFragment.this, "1");
             CacheUtil.savePrefs(App.getInstance(), Constants.INDIVIDUATION_SWITCH, true);
-            CacheUtil.savePrefs(App.getInstance(), KEY_CUSTOMIZE_SWITCH, true);
-            mBinding.switchIndiv.open();
         } else {
             final boolean open = CacheUtil.loadPrefsBoolean(requireContext(), KEY_CUSTOMIZE_SWITCH, false);
             if (open) {

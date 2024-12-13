@@ -180,7 +180,7 @@
                         android:layout_width="169.5dp"
                         android:layout_height="140dp"
                         android:scaleType="centerCrop"
-                        android:src="@mipmap/ic_auth_front" />
+                       />
 
                 </LinearLayout>
 
@@ -197,7 +197,7 @@
                         android:layout_width="169.5dp"
                         android:layout_height="140dp"
                         android:scaleType="centerCrop"
-                        android:src="@mipmap/ic_auth_back" />
+                     />
 
                 </LinearLayout>
 

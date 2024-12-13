@@ -29,6 +29,7 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
 
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
@@ -139,7 +140,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
         if (!StringUtil.isEmpty(ShareInfo.getInstance().getCity())) {
             locationCity = ShareInfo.getInstance().getCity();
         }
-        curSelCity = locationCity;
+        curSelCity = ShareInfo.getInstance().getSelectCity();
     }
 
     private void initData() {
@@ -150,7 +151,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
         totalCityLv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                if (position > 1) {
+                if (position > 0) {
                     CityEntity cityEntity = totalCityList.get(position);
                     showSetCityDialog(cityEntity.getName(), cityEntity.getCityCode());
                 }
@@ -491,8 +492,11 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
     public void homePageLocation() {
         DialogUtil.showYJGLoadingDialog(this);
         LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener());
-        LocationManager.getInstance().fetchAddress(() -> {
-            return null;
+        LocationManager.getInstance().startLocation(false, new LocationManager.LocationPermissionHandler() {
+            @Override
+            public Fragment getFragment() {
+                return null;
+            }
         });
     }
 

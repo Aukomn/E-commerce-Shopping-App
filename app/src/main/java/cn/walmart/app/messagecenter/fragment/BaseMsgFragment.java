@@ -2,6 +2,7 @@ package cn.walmart.app.messagecenter.fragment;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,6 +13,8 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
 import com.gyf.immersionbar.ImmersionBar;
 
 import cn.walmart.app.R;
@@ -27,7 +30,7 @@ import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDe
  */
 public abstract class BaseMsgFragment extends BaseFragment {
     protected FragmentCommonMsgBinding mViewBinding;
-    protected CommonMsgAdapter mAdapter;
+    protected BaseQuickAdapter<OrderSectionEntity, BaseViewHolder> mAdapter;
     protected MsgCentreViewModel mViewModel;
 
     protected int mCurrentPageNo = 1;
@@ -67,6 +70,10 @@ public abstract class BaseMsgFragment extends BaseFragment {
                 .init();
     }
 
+    protected BaseQuickAdapter<OrderSectionEntity, BaseViewHolder> createAdapter() {
+        return new CommonMsgAdapter();
+    }
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -74,14 +81,14 @@ public abstract class BaseMsgFragment extends BaseFragment {
         mViewBinding.backIv.setOnClickListener(v -> pop());
         mViewBinding.titleTv.setText(getPageTitle());
 
-        mAdapter = new CommonMsgAdapter();
+        mAdapter = createAdapter();
         View emptyView = LayoutInflater.from(requireContext())
                 .inflate(R.layout.view_msg_list_empty, mViewBinding.getRoot(), false);
         TextView tipView = emptyView.findViewById(R.id.tip_tv);
         tipView.setText(getTip());
         mAdapter.setEmptyView(emptyView);
 
-        mViewBinding.msgList.setAdapter(mAdapter);
+        mAdapter.bindToRecyclerView(mViewBinding.msgList);
         LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
         mViewBinding.msgList.setLayoutManager(layoutManager);
         mViewBinding.msgList.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext())
@@ -97,25 +104,19 @@ public abstract class BaseMsgFragment extends BaseFragment {
                 return;
             }
 
-            if (item.t.pageType == 18 || item.t.pageType == 19) {
+            if (ignoreType(item)) {
                 return;
             }
 
             onClickMsg(item);
         });
 
-        mAdapter.setUpFetchEnable(true);
-        mAdapter.setUpFetchListener(() -> mViewModel.getMsgPage(getFragment(), 1, getMsgType()));
-
-        mAdapter.setEnableLoadMore(true);
-        mAdapter.setOnLoadMoreListener(() -> mViewBinding.msgList.post(() -> {
+        mAdapter.setOnLoadMoreListener(() -> {
             if (mCurrentPageNo < mTotalPage) {
                 mAdapter.setUpFetching(true);
                 mViewModel.getMsgPage(this, mCurrentPageNo + 1, getMsgType());
-            } else {
-                mAdapter.loadMoreEnd();
             }
-        }), mViewBinding.msgList);
+        }, mViewBinding.msgList);
     }
 
     @Override
@@ -125,27 +126,35 @@ public abstract class BaseMsgFragment extends BaseFragment {
         mViewModel = new ViewModelProvider(this).get(MsgCentreViewModel.class);
 
         mViewModel.msgPageLiveData.observe(this, orderVO -> {
+            mAdapter.setUpFetching(false);
+
             if (orderVO.succeed) {
                 mCurrentPageNo = orderVO.pageNo;
                 mTotalPage = orderVO.totalPage;
 
                 if (mCurrentPageNo == 1) {
-                    mAdapter.setUpFetching(false);
                     mAdapter.setNewData(orderVO.data);
-                } else if (mCurrentPageNo < mTotalPage) {
+                } else {
                     mAdapter.addData(orderVO.data);
+                }
+
+                if (mCurrentPageNo < mTotalPage) {
                     mAdapter.loadMoreComplete();
+                } else {
+                    mAdapter.loadMoreEnd(false);
                 }
 
             } else {
                 if (orderVO.targetPageNo > 1) {
                     mAdapter.loadMoreFail();
-                } else {
-                    mAdapter.setUpFetching(false);
                 }
             }
         });
 
         mViewModel.getMsgPage(this, 1, getMsgType());
+    }
+
+    protected boolean ignoreType(OrderSectionEntity item) {
+        return item.t.pageType == 18 || item.t.pageType == 19;
     }
 }

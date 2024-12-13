@@ -66,7 +66,7 @@
                 android:layout_marginRight="6dp"
                 android:layout_weight="1"
                 android:gravity="right"
-                android:text="201606CP08415210"
+                android:text=""
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_15" />
 
@@ -130,7 +130,7 @@
                 android:layout_marginRight="6dp"
                 android:layout_weight="1"
                 android:gravity="right"
-                android:text="2020-12-12 15:59:32"
+                android:text=""
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_15"  />
 
@@ -218,6 +218,7 @@
 
         </LinearLayout>
         <LinearLayout
+            android:id="@+id/ll_JYdanhao"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
             android:gravity="center_vertical"
@@ -254,7 +255,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:text="确认收获时间"
+                android:text="收货时间"
                 android:textColor="@color/color_5c6163"
                 android:textSize="@dimen/sp_14"  />
 
@@ -328,7 +329,7 @@
                 android:layout_marginRight="6dp"
                 android:layout_weight="1"
                 android:gravity="right"
-                android:text="60"
+                android:text=""
                 android:textColor="@color/color_111314"
                 android:textSize="@dimen/sp_15"  />
 
@@ -338,8 +339,6 @@
             android:id="@+id/ly_invoice"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
-            
-            
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -368,6 +367,7 @@
             android:id="@+id/ly_remarks"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
+            android:visibility="gone"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 

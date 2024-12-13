@@ -36,6 +36,15 @@ public class ShopBiaoQianDataBean {
         public String evaluateTagNames;
         private  boolean isSelect=false;
         public String evaluateTagId;
+        public   List<LocalMedia> selectList;
+
+        public List<LocalMedia> getSelectList() {
+            return selectList;
+        }
+
+        public void setSelectList(List<LocalMedia> selectList) {
+            this.selectList = selectList;
+        }
 
         public String getEvaluateTagNames() {
             return evaluateTagNames;

@@ -15,7 +15,6 @@
         android:id="@+id/llTitle"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_48"
-        android:layout_marginTop="@dimen/dp_40"
         android:orientation="horizontal"
         app:layout_constraintTop_toTopOf="parent">
         <ImageView
@@ -60,7 +59,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            tools:ignore="WebViewLayout">
+            tools:ignore="WebViewLayout"
+            android:descendantFocusability="blocksDescendants">
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/clTop"
                 android:layout_width="match_parent"
@@ -206,6 +206,7 @@
                     android:paddingTop="@dimen/dp_8"
                     app:layout_constraintTop_toBottomOf="@id/tvMoneyCardSlogan"
                     app:spanCount="2"
+                    android:paddingHorizontal="@dimen/dp_8"
                     android:orientation="horizontal"
                     app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"/>
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -219,6 +220,7 @@
                     android:id="@+id/clBuy"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:visibility="gone"
                     android:paddingTop="@dimen/dp_24">
                     <View
                         android:id="@+id/buyBg"
@@ -246,12 +248,16 @@
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"/>
-                        <ImageView
-                            android:id="@+id/ivSale"
+                        <TextView
+                            android:id="@+id/tvSale"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:src="@mipmap/icon_sale_price"
-                            android:visibility="gone"
+                            android:background="@drawable/shape_ed220b_r6_lb2"
+                            android:visibility="visible"
+                            android:text="特惠低价"
+                            android:textSize="@dimen/sp_12"
+                            android:textColor="@color/white"
+                            android:paddingHorizontal="@dimen/dp_4"
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintEnd_toEndOf="@id/lineTip"/>
                         <TextView
@@ -259,7 +265,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/shape_ed220b_r6_lb2"
-                            android:visibility="gone"
+                            android:visibility="visible"
                             android:text="您已过期，请及时续费"
                             android:textSize="@dimen/sp_12"
                             android:textColor="@color/white"
@@ -376,6 +382,8 @@
                 android:id="@+id/webDesc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:clickable="false"
+                android:nestedScrollingEnabled="false"
                 android:background="@color/white"/>
             <!--<View
                 android:layout_width="match_parent"

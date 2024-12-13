@@ -22,8 +22,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="很抱歉"
-        android:textColor="@color/main_tv_color"
+        android:text="当前地址无法服务"
+        android:textColor="@color/color_111314"
         android:textSize="@dimen/sp_16"
         android:visibility="gone"
         tools:visibility="visible" />
@@ -34,7 +34,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:layout_marginTop="@dimen/dp_4"
-        android:text="没有发现内容呀"
+        android:text="换个地址看看"
         android:textColor="#888E91"
         android:textSize="@dimen/sp_14" />
 
@@ -53,12 +53,12 @@
         android:textSize="@dimen/sp_16"
         android:textStyle="bold"
         android:visibility="gone"
-        app:normalBackgroundColor="@color/color_ff101b"
-        app:normalStrokeColor="@color/color_ff101b"
+        app:normalBackgroundColor="@color/white"
+        app:normalStrokeColor="@color/color_c9cdcf"
         app:normalStrokeWidth="@dimen/dp_1"
-        app:normalTextColor="@color/color_white"
+        app:normalTextColor="@color/color_111314"
         app:radius="999dp"
-        tools:text="切换地址"
+        android:text="切换地址"
         tools:visibility="visible" />
 
 </LinearLayout>

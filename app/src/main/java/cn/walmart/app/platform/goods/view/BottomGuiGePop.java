@@ -524,7 +524,7 @@ public class BottomGuiGePop extends BasePopupWindow implements CenterGuiGeAdapte
 
         StringBuilder sb = new StringBuilder("{");
         sb.append("\"mpIds\"").append(":").append("[\"" + goodsId + "\"]").append(",");
-        sb.append("\"companyId\"").append(":").append("2100001").append(",");
+        sb.append("\"companyId\"").append(":").append("3000").append(",");
         sb.append("\"platformId\"").append(":").append("3").append(",");
         sb.append("\"type\"").append(":").append("0");
         sb.append("}");

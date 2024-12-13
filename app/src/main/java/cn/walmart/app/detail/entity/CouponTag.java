@@ -2,22 +2,35 @@ package cn.walmart.app.detail.entity;
 
 public class CouponTag {
 
-    private Integer discountAmount;
+    private Double discountAmount;
     private Integer subType;
+    private Integer hasCoupon;
+    private Integer couponStatus;
+    private Integer receivable;
+    private int[] stackingCouponTypeList;
     private String startTime;
     private Long id;
     private String endTime;
     private String tagName;
     private Integer type;
     private String tagDesc;
+    private String title;
     private Integer appCanUse;
     private Integer storeCanUse;
     private Integer couponScope;
     private Integer isInterestCard;
+    private Integer useLimit;
     private String interestCardTag;
 
+    public Integer getCouponStatus() {
+        return couponStatus;
+    }
 
-    public void setDiscountAmount(Integer discountAmount) {
+    public void setCouponStatus(Integer couponStatus) {
+        this.couponStatus = couponStatus;
+    }
+
+    public void setDiscountAmount(Double discountAmount) {
         this.discountAmount = discountAmount;
     }
 
@@ -49,7 +62,7 @@ public class CouponTag {
         this.tagDesc = tagDesc;
     }
 
-    public Integer getDiscountAmount() {
+    public Double getDiscountAmount() {
         return discountAmount;
     }
 
@@ -119,5 +132,45 @@ public class CouponTag {
 
     public void setInterestCardTag(String interestCardTag) {
         this.interestCardTag = interestCardTag;
+    }
+
+    public Integer getHasCoupon() {
+        return hasCoupon;
+    }
+
+    public void setHasCoupon(Integer hasCoupon) {
+        this.hasCoupon = hasCoupon;
+    }
+
+    public Integer getReceivable() {
+        return receivable;
+    }
+
+    public void setReceivable(Integer receivable) {
+        this.receivable = receivable;
+    }
+
+    public int[] getStackingCouponTypeList() {
+        return stackingCouponTypeList;
+    }
+
+    public void setStackingCouponTypeList(int[] stackingCouponTypeList) {
+        this.stackingCouponTypeList = stackingCouponTypeList;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public Integer getUseLimit() {
+        return useLimit;
+    }
+
+    public void setUseLimit(Integer useLimit) {
+        this.useLimit = useLimit;
     }
 }

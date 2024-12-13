@@ -1,7 +1,6 @@
 package cn.walmart.app.platform;
 
 import android.annotation.SuppressLint;
-import android.content.Intent;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.util.ArrayMap;
@@ -27,9 +26,9 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 import butterknife.BindView;
+import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -41,9 +40,10 @@ import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.event.CartEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.MainTabSelectEvent;
+import cn.walmart.app.event.PushEvent;
+import cn.walmart.app.event.PushOnlineEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.UserEvent;
-import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.flutter.HyperFlutterActivity;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
@@ -55,18 +55,17 @@ import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.membercode.fragment.MemberCodeFragment;
 import cn.walmart.app.platform.usercenter.UserCenterFragment;
 import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.push.PushAction;
+import cn.walmart.app.push.PushReport;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.ShakeHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToMemberCodeUtil;
-import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.tabBar.TabEntity;
 import cn.walmart.app.widget.tabBar.TabLayout;
 import cn.walmart.app.widget.tabBar.TabWalmartBean;
 import io.flutter.embedding.android.FlutterActivity;
-import io.flutter.embedding.engine.FlutterEngine;
-import io.flutter.embedding.engine.dart.DartExecutor;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -158,25 +157,9 @@ public class MainFragment extends BaseFragment {
         mTabLayout.setTabData(getTabEntities(null));
         mTabLayout.setOnTabSelectListener(getTabSelectListener());
         if (isNetTab) {
-            //默认深圳北站
-            double longitude = 114.0295;
-            double latitude = 22.609875;
-            String areaCode = "440309";
-            LatLng latLng = ShareInfo.getInstance().getLatLng();
-            if (latLng != null) {
-                longitude = latLng.longitude;
-                latitude = latLng.latitude;
-            }
-            if (!StringUtil.isEmpty(SysGlobal.getAreaCode())) {
-                areaCode = SysGlobal.getAreaCode();
-            }
-            String positioner = ShareInfo.getInstance().getPositioner();
-            if (positioner == null || positioner.isEmpty()) {
-                positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
-            }
             RetrofitClient.getInstance()
                     .getNewApiService()
-                    .getPageWidget("zh_CN", "22", areaCode, "",latitude, longitude, positioner, null, null, null)
+                    .getPageWidget("zh_CN", "22", "", "", 0f, 0f, "", null, null, null)
                     .map(new ResultCodeTransformFunction<>())
                     .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                     .subscribeOn(Schedulers.io())
@@ -213,7 +196,7 @@ public class MainFragment extends BaseFragment {
                             }
                         }
                         // 更新购物车数量
-                        updateCartCount();
+//                        updateCartCount();
                     }, throwable -> {
                         Log.v("dsfdsdss", "==" + throwable.getMessage());
                         hideLoading();
@@ -230,7 +213,9 @@ public class MainFragment extends BaseFragment {
             mShakeHelper.start();
         }
         // 更新购物车数量
-        updateCartCount();
+        if (ShareInfo.getInstance().isPositionerInited()) {
+            updateCartCount();
+        }
     }
 
     @Override
@@ -282,29 +267,28 @@ public class MainFragment extends BaseFragment {
             @Override
             public boolean onTabSelect(int position) {
                 if (position == TAB_INDEX_MEMBER_CODE) {
-                    if (AccountHelper.getInstance().isLogin()) {
-                        startScanBuy(AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile(),
+                    AccountHelper.getInstance().doLoginIfNeed(MainFragment.this, (currentFragment) -> {
+                        startScanBuy(
                                 AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
                                 AccountHelper.getInstance().getToken());
-                    } else {
-                        ToastUtil.alertCenter(getContext(), "请先登录");
-                    }
+                    });
                     return true;
                 } else if (position == TAB_INDEX_DISCOVER) {
                     showHideFragment(mFragments.get(position));
                     updateTabViewHolder(position);
                 } else if (position == TAB_INDEX_CART) {
-                    // 已经登录不拦截 tab 切换
-                    //final boolean isLogin = AccountHelper.getInstance().doLoginIfNeed(MainFragment.this, (currentFragment) -> {
-                    mTabLayout.setCurrentTab(TAB_INDEX_CART);
+                    if (AccountHelper.getInstance().isLogin()){
+                        mTabLayout.setCurrentTab(TAB_INDEX_CART);
+                        showHideFragment(mFragments.get(position));
+                        updateTabViewHolder(position);
+                    }else {
+                        LinkDataUtil.goToLogin();
+                    }
+                    return true;
+                }else {
                     showHideFragment(mFragments.get(position));
                     updateTabViewHolder(position);
-                    //});
-                    return false;
                 }
-
-                showHideFragment(mFragments.get(position));
-                updateTabViewHolder(position);
                 return super.onTabSelect(position);
             }
 
@@ -318,19 +302,16 @@ public class MainFragment extends BaseFragment {
     /**
      * 开始扫码购
      */
-    private void startScanBuy(String mobile, String uid, String token) {
-        FlutterEngine engine = FlutterEngineHandler.instance().getEngine(FlutterEngineHandler.ENGINE_ID_SGO);
+    private void startScanBuy(String uid, String token) {
+        if (getContext() == null) return;
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng == null) {
             latLng = LocationAddressInfo.buildDefault().latLng;
         }
-        engine.getNavigationChannel().setInitialRoute(
-                "/sgo/main?uid=" + uid + "&mobile=" + mobile + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude
-        );
-        engine.getDartExecutor()
-                .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("main"));
-        Intent intent = new FlutterActivity.CachedEngineIntentBuilder(HyperFlutterActivity.class, FlutterEngineHandler.ENGINE_ID_SGO).build(Objects.requireNonNull(getActivity()));
-        startActivity(intent);
+        startActivity(new FlutterActivity.NewEngineIntentBuilder(HyperFlutterActivity.class)
+                .initialRoute("/sgo/main?uid=" + uid + "&token=" + token + "&latitude=" + latLng.latitude + "&longitude=" + latLng.longitude)
+                .dartEntrypointArgs(Collections.singletonList("main"))
+                .build(getContext()));
     }
 
     private void startPartnerCodePage(boolean isPlaySound) {
@@ -415,16 +396,16 @@ public class MainFragment extends BaseFragment {
                     Glide.with(getContext()).load(bigHomeIcon).into(iv_holder);
                 }
             }
-            iv_holder.setVisibility(View.VISIBLE);
             llTap.setVisibility(View.INVISIBLE);
+            iv_holder.setVisibility(View.VISIBLE);
             homeTabLy.findViewById(R.id.iv_holder).setOnClickListener(v -> {
                 if (mHomeFragment != null && isShowScrollTop) {
                     mHomeFragment.rollBackTop();
                 }
             });
         } else {
-            llTap.setVisibility(View.VISIBLE);
             iv_holder.setVisibility(View.GONE);
+            llTap.setVisibility(View.VISIBLE);
         }
 
         final View curTabLy = mTabLayout.getTabView(TAB_INDEX_MEMBER_CODE);
@@ -473,7 +454,7 @@ public class MainFragment extends BaseFragment {
     @SuppressLint("CheckResult")
     private void verifyToken() {
         Map<String, Object> options = new HashMap<>();
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .getUserInfo(options)
@@ -518,11 +499,9 @@ public class MainFragment extends BaseFragment {
             params.put("businessType", 1);
             String positioner = ShareInfo.getInstance().getPositioner();
             if (positioner == null || positioner.isEmpty()) {
-                //positioner = "2410170000000004-1-0,2410180000000029-2-0,2410160000000308-3-7.468023";
                 positioner = "";
             }
             params.put("positioner", positioner);
-            //params.put("positioner", "2410170000000004-1-0");
             RetrofitClient.getInstance()
                     .getNewApiService()
                     .getCartCount2(params)
@@ -549,14 +528,6 @@ public class MainFragment extends BaseFragment {
     public void updateTabBar(CartNumberEvent event) {
         // 更新购物车数量
         updateCartCount();
-        int count = event.getNum();
-        /*if (count > 0){
-            AccountHelper.getInstance().getShopcart().setCount(count);
-            updateTabViewBadge(count);
-        }else {
-            // 更新购物车数量
-            updateCartCount();
-        }*/
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -607,6 +578,27 @@ public class MainFragment extends BaseFragment {
         }
     }
 
+    @Subscribe(sticky = true, threadMode = ThreadMode.MAIN)
+    public void onPushMsg(PushEvent event) {
+        final String payload = event.getPayload();
+        final String taskId = event.getTaskId();
+        final String messageId = event.getMessageId();
+
+        EventBus.getDefault().removeStickyEvent(event);
+
+        PushAction.onReceiveMsg(payload, this);
+
+        if (taskId != null && messageId != null) {
+            PushReport.pushGtClick(getContext(), taskId, messageId);
+        }
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onPushOnlineMsg(PushOnlineEvent event) {
+        final String payload = event.getPayload();
+        PushAction.onReceiveOnlineMsg(getContext(), payload, event.getTaskId(), event.getMessageId());
+    }
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();
@@ -614,5 +606,4 @@ public class MainFragment extends BaseFragment {
             EventBus.getDefault().unregister(this);
         }
     }
-
 }

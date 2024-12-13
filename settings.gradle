@@ -2,4 +2,4 @@ include ':appupdateX'
 include ':icbcPaySDK'
 include ':app'
 include ':sobotsdk-mall-x'
-rootProject.name = "MyYiJiaGo"
+rootProject.name = "walmart_hyper_app"

@@ -56,11 +56,12 @@ public class DiscountDetailsDialog extends NewBaseDialog {
     @NonNull
     @Override
     public View getContentView(AppBaseContainer parent) {
-        parent.setBackgroundColor(Color.WHITE);
+        parent.setBackgroundResource(R.drawable.shape_bg_f6f7fb_top_co_16);
+
         View view = LayoutInflater.from(mContext).inflate(R.layout.dialog_order_detail, parent, false);
         total_price_tv = view.findViewById(R.id.total_price_tv);
         if (cartSummaryBean != null) {
-            total_price_tv.setText("" + MoneyTextUtils.toMoney2(cartSummaryBean.getTotalAmount()));
+            total_price_tv.setText("" + MoneyTextUtils.toMoney2(cartSummaryBean.getTotalOriginalAmount()));
 
         }
         //关闭

@@ -1,18 +1,24 @@
 package cn.walmart.app.address.viewmodel;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
+import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.MutableLiveData;
 
 import com.amap.api.maps2d.model.LatLng;
+import com.google.gson.Gson;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import cn.walmart.app.address.bean.AddressListBean;
 import cn.walmart.app.address.bean.AddressListItem;
@@ -24,8 +30,11 @@ import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
+import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.home.bean.HomepageStoreBean;
 import cn.walmart.app.platform.home.bean.StoreIdTypeBean;
+import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.utils.PreferenceUtil;
 import io.reactivex.Observable;
 import io.reactivex.ObservableSource;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -36,11 +45,16 @@ import timber.log.Timber;
 
 public class AddressViewModel extends BaseViewModel {
 
+    private static final String TAG = "AddressViewModel";
+    /** 临时缓存地址key */
+    public static final String CACHE_LOCATION_TIME = "cache_location_time";
     public final MutableLiveData<List<AddressListItem>> addressInfosLiveData = new MutableLiveData<>();
     public final MutableLiveData<String> addressInfosFailLiveData = new MutableLiveData<>();
     public final MutableLiveData<List<StoreIdTypeBean>> positionerLiveData = new MutableLiveData<>();
     public final MutableLiveData<String> positionerFailLiveData = new MutableLiveData<>();
     public final MutableLiveData<Boolean> callAddressChangeLiveData = new MutableLiveData<>();
+    /** 是否有默认地址 */
+    private boolean hasDefaultAddress;
 
 
     /** 是否有地址 */
@@ -53,6 +67,11 @@ public class AddressViewModel extends BaseViewModel {
     @SuppressLint("CheckResult")
     public void initAddress(BaseFragment fragment, boolean isOpenLocation) {
         //默认收货地址>实时地址>最近一次历史实物订单地址>最近一次地址薄登记地址>临时地址>平台兜底地址
+        if (!AccountHelper.getInstance().isLogin()) {
+            //没有登录,直接走定位
+            startLocation(fragment, isOpenLocation, null);
+            return;
+        }
         getAddressInfosObservable(fragment, null)
                 .subscribe(addressInfos -> {
                     if (addressInfos.isEmpty()) {//无收货地址
@@ -62,6 +81,7 @@ public class AddressViewModel extends BaseViewModel {
                     for (AddressListItem addressInfo : addressInfos) {
                         if (addressInfo.getIsDefault() == 1) {
                             //默认收货地址
+                            hasDefaultAddress = true;
                             callAddressChange(fragment, null, CurrentAddressInfo.buildCurrentAddressInfo(addressInfo));
                             return;
                         }
@@ -96,7 +116,7 @@ public class AddressViewModel extends BaseViewModel {
                 int error = LocationManager.getInstance().getError();
                 if (error == LocationManager.ERROR_NOT) {//定位成功
                     LocationAddressInfo locationAddressInfo = LocationManager.getInstance().generateLocationAddressInfo();
-                    if (addressInfos == null || addressInfos.isEmpty()) {
+                    if (!hasDefaultAddress) {//无默认地址,定位成功后,取定位成功的地址
                         callAddressChange(fragment, locationAddressInfo, null);
                     } else {
                         locationFail(fragment, addressInfos);
@@ -117,13 +137,14 @@ public class AddressViewModel extends BaseViewModel {
 
     //定位失败
     public void locationFail(BaseFragment fragment, List<AddressListItem> addressInfos) {
+        //最近一次的添加地址
         AddressListItem recentAddress = getRecentAddress(addressInfos);
         if (recentAddress != null) {
             callAddressChange(fragment, null, CurrentAddressInfo.buildCurrentAddressInfo(recentAddress));
             return;
         }
         //临时缓存地址
-        LocationAddressInfo cacheLocationAddressInfo = getCacheLocation();
+        LocationAddressInfo cacheLocationAddressInfo = getCacheLocation(fragment.getContext());
         if (cacheLocationAddressInfo != null) {
             callAddressChange(fragment, cacheLocationAddressInfo, null);
             return;
@@ -132,8 +153,20 @@ public class AddressViewModel extends BaseViewModel {
         callAddressChange(fragment, LocationAddressInfo.buildDefault(), null);
     }
 
-    /** 缓存最后一次地址 */
-    private LocationAddressInfo getCacheLocation() {
+    /** 缓存最后一次24小时内的地址 */
+    private LocationAddressInfo getCacheLocation(Context context) {
+        String cacheLocationStr = PreferenceUtil.getString(context, AddressViewModel.CACHE_LOCATION_TIME, "");
+        if (TextUtils.isEmpty(cacheLocationStr)) return null;
+        try {
+            LocationAddressInfo locationAddressInfo = new Gson().fromJson(cacheLocationStr, LocationAddressInfo.class);
+            //24小时内缓存地址
+            boolean isIn24Hour = System.currentTimeMillis() - locationAddressInfo.cacheTime <= 24 * 60 * 60 * 1000;
+            if (locationAddressInfo != null && isIn24Hour) {
+                return locationAddressInfo;
+            }
+        } catch (Exception e) {
+            LogUtils.e(TAG, "getCacheLocation parse error");
+        }
         return null;
     }
 
@@ -195,12 +228,14 @@ public class AddressViewModel extends BaseViewModel {
                         if (deliveryStoreList != null && deliveryStoreList.size() > 0) {
                             for (HomepageStoreBean.DeliveryStoreList deliveryStore : deliveryStoreList) {
                                 long storeId2 = deliveryStore.getStoreId();
+                                long storeCoverageId = deliveryStore.getStoreCoverageId();
                                 int deliveryType2 = deliveryStore.getDeliveryType();
                                 double storeDistance = deliveryStore.getStoreDistance();
                                 StoreIdTypeBean storeIdTypeBean2 = new StoreIdTypeBean();
                                 storeIdTypeBean2.setStoreId(storeId2);
                                 storeIdTypeBean2.setDeliveryType(deliveryType2);
                                 storeIdTypeBean2.setStoreDistance(storeDistance);
+                                storeIdTypeBean2.setStoreCoverageId(storeCoverageId);
                                 storeIdTypeList.add(storeIdTypeBean2);
                             }
                         }
@@ -210,14 +245,30 @@ public class AddressViewModel extends BaseViewModel {
                 }).subscribe(storeIdTypeList -> {
                     List<String> positioners = new ArrayList<>();
                     String positioner = "";
+                    StringBuffer sids = new StringBuffer();
+                    List<Integer> storeDeliveryTypeList = new ArrayList<>();
+                    Map<Integer,Long> storeCoverageIdMap = new HashMap<>();
                     if (storeIdTypeList != null && storeIdTypeList.size() > 0) {
                         for (StoreIdTypeBean storeIdTypeBean : storeIdTypeList) {
+                            storeDeliveryTypeList.add(storeIdTypeBean.getDeliveryType());
+                            storeCoverageIdMap.put(storeIdTypeBean.getDeliveryType(),storeIdTypeBean.getStoreCoverageId());
                             positioners.add(storeIdTypeBean.getStoreId() + "-" + storeIdTypeBean.getDeliveryType() + "-" + storeIdTypeBean.getStoreDistance());
                         }
                         positioner = String.join(",", positioners);
+                        //升序排序,然后获取storeCoverageId
+                        Collections.sort(storeDeliveryTypeList);
+                        for (int i = 0 ;i<storeDeliveryTypeList.size();i++){
+                            if (i == 0){
+                                sids.append(storeCoverageIdMap.get(storeDeliveryTypeList.get(i)));
+                            }else {
+                                sids.append(",");
+                                sids.append(storeCoverageIdMap.get(storeDeliveryTypeList.get(i)));
+                            }
+                        }
                     }
                     ShareInfo info = ShareInfo.getInstance();
                     info.setPositioner(positioner);
+                    info.setSids(sids.toString());
                     info.setStoreIdTypeList(storeIdTypeList);
                     try {
                         if (locationAddressInfo != null) {
@@ -257,14 +308,6 @@ public class AddressViewModel extends BaseViewModel {
                         addressInfos = new ArrayList<>();
                     }
                     ShareInfo.getInstance().setDeliveryAddressList(addressInfos);
-                    if (addressInfos.size() > 0){
-                        CurrentAddressInfo currentAddressInfo = new CurrentAddressInfo();
-                        currentAddressInfo.deliveryAddressInfo.latitude = addressInfos.get(0).getLatitude();
-                        currentAddressInfo.deliveryAddressInfo.longitude = addressInfos.get(0).getLongitude();
-                        currentAddressInfo.deliveryAddressInfo.regionCode = addressInfos.get(0).getRegionCode();
-                        currentAddressInfo.deliveryAddressInfo.cityCode = addressInfos.get(0).getCityCode();
-                        callAddressChange(fragment,null,currentAddressInfo);
-                    }
                     return Observable.just(addressInfos);
                 });
     }

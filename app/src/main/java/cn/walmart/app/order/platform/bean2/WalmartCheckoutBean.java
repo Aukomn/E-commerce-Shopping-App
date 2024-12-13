@@ -68,7 +68,7 @@ public class WalmartCheckoutBean implements Parcelable {
     private String giftCardCode;
     private String orderWeight;
     private String taxAmount;
-    private int hermesAmount;
+    private double hermesAmount;
     private int exchangeHermesAmount;
     private int num;
     private String bargainOrderId;
@@ -96,6 +96,7 @@ public class WalmartCheckoutBean implements Parcelable {
     private String pointPriceType;
     private boolean consolidatedSettlement;
     private boolean ignoreChildrenOnSummary;
+    private String splitOrderComment;
     private String selfLiftingId;
     private String groupBuyCode;
 
@@ -175,7 +176,7 @@ public class WalmartCheckoutBean implements Parcelable {
         giftCardCode = in.readString();
         orderWeight = in.readString();
         taxAmount = in.readString();
-        hermesAmount = in.readInt();
+        hermesAmount = in.readDouble();
         exchangeHermesAmount = in.readInt();
         num = in.readInt();
         bargainOrderId = in.readString();
@@ -200,6 +201,7 @@ public class WalmartCheckoutBean implements Parcelable {
         needTotalPoint = in.readString();
         needTotalPrice = in.readString();
         pointPriceType = in.readString();
+        splitOrderComment = in.readString();
         consolidatedSettlement = in.readByte() != 0;
         ignoreChildrenOnSummary = in.readByte() != 0;
         selfLiftingId = in.readString();
@@ -697,10 +699,10 @@ public class WalmartCheckoutBean implements Parcelable {
         return taxAmount;
     }
 
-    public void setHermesAmount(int hermesAmount) {
+    public void setHermesAmount(double hermesAmount) {
         this.hermesAmount = hermesAmount;
     }
-    public int getHermesAmount() {
+    public double getHermesAmount() {
         return hermesAmount;
     }
 
@@ -879,6 +881,13 @@ public class WalmartCheckoutBean implements Parcelable {
         return pointPriceType;
     }
 
+    public void setSplitOrderComment(String splitOrderComment) {
+        this.splitOrderComment = splitOrderComment;
+    }
+    public String getSplitOrderComment() {
+        return splitOrderComment;
+    }
+
     public void setConsolidatedSettlement(boolean consolidatedSettlement) {
         this.consolidatedSettlement = consolidatedSettlement;
     }
@@ -958,7 +967,7 @@ public class WalmartCheckoutBean implements Parcelable {
         parcel.writeString(giftCardCode);
         parcel.writeString(orderWeight);
         parcel.writeString(taxAmount);
-        parcel.writeInt(hermesAmount);
+        parcel.writeDouble(hermesAmount);
         parcel.writeInt(exchangeHermesAmount);
         parcel.writeInt(num);
         parcel.writeString(bargainOrderId);
@@ -983,6 +992,7 @@ public class WalmartCheckoutBean implements Parcelable {
         parcel.writeString(needTotalPoint);
         parcel.writeString(needTotalPrice);
         parcel.writeString(pointPriceType);
+        parcel.writeString(splitOrderComment);
         parcel.writeByte((byte) (consolidatedSettlement ? 1 : 0));
         parcel.writeByte((byte) (ignoreChildrenOnSummary ? 1 : 0));
         parcel.writeString(selfLiftingId);
@@ -1091,7 +1101,7 @@ public class WalmartCheckoutBean implements Parcelable {
         private String pointShare;
         private int commissionAmount;
         private int giftCardAmount;
-        private int hermesAmount;
+        private double hermesAmount;
         private String usedCouponCodes;
         private String usedReferralCodes;
         private List<VirtualPays> virtualPays;
@@ -1147,6 +1157,13 @@ public class WalmartCheckoutBean implements Parcelable {
         private String shareCombineProductOriginalAmount;
         private List<String> combinationGroupList;
         private double productOriginalAmount;
+        private int returnPolicy = -1;
+        public void setReturnPolicy(int returnPolicy) {
+            this.returnPolicy = returnPolicy;
+        }
+        public int getReturnPolicy() {
+            return returnPolicy;
+        }
         public void setOrderId(long orderId) {
             this.orderId = orderId;
         }
@@ -1567,10 +1584,10 @@ public class WalmartCheckoutBean implements Parcelable {
             return giftCardAmount;
         }
 
-        public void setHermesAmount(int hermesAmount) {
+        public void setHermesAmount(double hermesAmount) {
             this.hermesAmount = hermesAmount;
         }
-        public int getHermesAmount() {
+        public double getHermesAmount() {
             return hermesAmount;
         }
 
@@ -3681,6 +3698,13 @@ public class WalmartCheckoutBean implements Parcelable {
         private boolean selected;
         private String estimateDate;
 
+        // 方法来比较两个EstimateTimeList对象的指定字段
+        public static boolean areFieldsEqual(EstimateTimeList list1, EstimateTimeList list2) {
+            return list1.getBeginTime().equals(list2.getBeginTime()) &&
+                    list1.getEndTime().equals(list2.getEndTime()) &&
+                    list1.getEstimateDate().equals(list2.getEstimateDate());
+        }
+
         public String getEstimateDate() {
             return estimateDate;
         }
@@ -3729,7 +3753,7 @@ public class WalmartCheckoutBean implements Parcelable {
     public static class PackageFeeSummary {
         public JidasuDa 极速达;
         public JidasuDa 全城配;
-        public JidasuDa 半日达;
+        public JidasuDa 准时达;
 
         // 内部类，用于表示"极速达"的数据
         public static class JidasuDa {
@@ -3747,7 +3771,7 @@ public class WalmartCheckoutBean implements Parcelable {
     public static class FrightSummary {
         public FrightDa 极速达;
         public FrightDa 全城配;
-        public FrightDa 半日达;
+        public FrightDa 准时达;
         // 内部类，用于表示"极速达"的数据
         public static class FrightDa {
             public String frightName;
@@ -3768,6 +3792,7 @@ public class WalmartCheckoutBean implements Parcelable {
         public String orderWeight;
         public int num;
         public boolean isSplit;//是否拆单
+        public double productOriginalAmount;//这一单的价格
     }
 
     public static class CouponList {
@@ -3782,7 +3807,7 @@ public class WalmartCheckoutBean implements Parcelable {
         private String startTime;
         private String endTime;
         private String bindUserId;
-        private int faceValue;
+        private double faceValue;
         private int couponType;
         private int scope;
         private String couponTypeStr;
@@ -3810,6 +3835,32 @@ public class WalmartCheckoutBean implements Parcelable {
 
         private boolean appCanUse;
         private boolean storeCanUse;
+        private String tips;
+
+        private List<Long> conflictedCouponIds;
+
+        private boolean isStackable;//是否可叠加
+
+        public void setIsStackable(boolean isStackable) {
+            this.isStackable = isStackable;
+        }
+        public boolean getIsStackable() {
+            return isStackable;
+        }
+
+        public void setConflictedCouponIds(List<Long> conflictedCouponIds) {
+            this.conflictedCouponIds = conflictedCouponIds;
+        }
+        public List<Long> getConflictedCouponIds() {
+            return conflictedCouponIds;
+        }
+
+        public void setTips(String tips) {
+            this.tips = tips;
+        }
+        public String getTips() {
+            return tips;
+        }
 
         public boolean getAppCanUse() {
             return getPlatformTypeNames().contains("App");
@@ -3889,10 +3940,10 @@ public class WalmartCheckoutBean implements Parcelable {
             return bindUserId;
         }
 
-        public void setFaceValue(int faceValue) {
+        public void setFaceValue(double faceValue) {
             this.faceValue = faceValue;
         }
-        public int getFaceValue() {
+        public double getFaceValue() {
             return faceValue;
         }
 

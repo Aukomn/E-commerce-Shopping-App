@@ -48,7 +48,9 @@ import cn.walmart.app.widget.keyboad.KeyboardVisibleEvent;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import butterknife.BindView;
 
@@ -79,12 +81,16 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             splitOrderInformation.mpList = mpList;
             splitOrderInformation.hasNotSupportReturnPolicy = item.getHasNotSupportReturnPolicy();
             splitOrderInformation.orderWeight = item.getOrderWeight();
+            splitOrderInformation.productOriginalAmount = item.getProductOriginalAmount();
             splitOrderInformation.num = item.getNum();
             splitOrderInformation.isSplit = false;
             mpListSplitOrder.add(splitOrderInformation);
             item.setMpListSplitOrder(mpListSplitOrder);
         }
         helper.setGone(R.id.iv_jisu_split_order_tips, isSplitOrder);
+        if(!StringUtil.isEmpty(item.getSplitOrderComment())){
+            helper.setText(R.id.iv_jisu_split_order_tips, item.getSplitOrderComment());
+        }
         RecyclerView rv_order_goods_list = helper.getView(R.id.rv_order_goods_list);
         OrderGoodsItemAdapter orderGoodsItemAdapter = new OrderGoodsItemAdapter(item.getMpListSplitOrder());
         rv_order_goods_list.setAdapter(orderGoodsItemAdapter);
@@ -125,9 +131,15 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                         helper.setText(R.id.tv_location_index, placeItem.getName());
                     }
                 }
+            } else {
+                helper.setText(R.id.tv_location_index, "请选择");
             }
         }
         SeaEditText etRemark = helper.getView(R.id.et_remark);
+        String note = item.getNote();
+        if(!StringUtil.isEmpty(note)){
+            etRemark.setText(note);
+        }
         etRemark.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
@@ -176,7 +188,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     /**
      * 处理商品信息
      */
-    private void handlerGoodsInfo(BaseViewHolderExt helper,WalmartCheckoutBean.SplitOrderInformation item) {
+    private void handlerGoodsInfo(BaseViewHolderExt helper,WalmartCheckoutBean.SplitOrderInformation item, int interestsIndex) {
         List<WalmartCheckoutBean.MpList> productList = item.mpList;
         int hasNotSupportReturnPolicy = item.hasNotSupportReturnPolicy;
         String orderWeight = item.orderWeight;
@@ -185,13 +197,15 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         RelativeLayout rlOnceShopInfo = helper.getView(R.id.rl_once_shop_info);
         RecyclerView rv_multi_goods_list = helper.getView(R.id.rv_multi_goods_list);
         TextView tv_multi_count = helper.getView(R.id.tv_multi_count);
+        TextView tv_multi_goods_price = helper.getView(R.id.tv_multi_goods_price);
         RoundedImageView ivGoodsCover = helper.getView(R.id.iv_goods_cover);
         TextView tvGoodsName = helper.getView(R.id.tv_goods_name);
         TextView tvGoodsPrice = helper.getView(R.id.tv_goods_price);
-        TextView tvGoodsMarketPrice = helper.getView(R.id.tv_goods_market_price);
+        //TextView tvGoodsMarketPrice = helper.getView(R.id.tv_goods_market_price);
         TextView tvGoodsCount = helper.getView(R.id.tv_goods_count);
         TextView tv_return_goods_type = helper.getView(R.id.tv_return_goods_type);
-        tv_multi_count.setText("共" + num + "件商品");
+        tv_multi_count.setText("共" + num + "件");
+        tv_multi_goods_price.setText("￥"+PriceUtils.zHuan22(item.productOriginalAmount));
         if (productList != null && productList.size() > 1) {
             //多商品类表信息
             DataHolder.getInstance().setProductList(productList);
@@ -204,7 +218,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             MultiGoodsItemAdapter multiGoodsItemAdapter = new MultiGoodsItemAdapter(productList);
             rv_multi_goods_list.setAdapter(multiGoodsItemAdapter);
             helper.setOnClickListener(R.id.rl_multi_goods_item, v -> {
-                MultiGoodsDetailPopup multiGoodsDetailPopup = new MultiGoodsDetailPopup(fragment.getContext(), productList, orderWeight);
+                MultiGoodsDetailPopup multiGoodsDetailPopup = new MultiGoodsDetailPopup(fragment.getContext(), productList, orderWeight, interestsIndex, item.isSplit);
                 multiGoodsDetailPopup.showPopupWindow();
             });
         } else if (productList != null && productList.size() > 0) {
@@ -217,26 +231,38 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             tvGoodsName.setText(productBean.getMpName());
 
             //商品价格
-            tvGoodsPrice.setText(PriceUtils.formatPrice(productBean.getFinalPrice()));
+            tvGoodsPrice.setText(PriceUtils.formatPrice(productBean.getSalePrice()));
 
             //划线价
-            if (productBean.getSalePrice() > productBean.getFinalPrice()) {
+            /*if (productBean.getSalePrice() > productBean.getFinalPrice()) {
                 tvGoodsMarketPrice.setVisibility(View.VISIBLE);
                 tvGoodsMarketPrice.setText(PriceUtils.formatPrice(productBean.getSalePrice()));
                 tvGoodsMarketPrice.getPaint().setFlags(Paint.STRIKE_THRU_TEXT_FLAG);
             } else {
                 tvGoodsMarketPrice.setVisibility(View.GONE);
                 tvGoodsCount.setText("x" + productBean.getNum());
-            }
+            }*/
             //商品数量
             tvGoodsCount.setText("x" + productBean.getNum());
-            tv_return_goods_type.setVisibility(hasNotSupportReturnPolicy == 1 ? View.VISIBLE : View.GONE);
+            //不用这个判断
+            //tv_return_goods_type.setVisibility(hasNotSupportReturnPolicy == 1 ? View.VISIBLE : View.GONE);
+            tv_return_goods_type.setVisibility(productBean.getReturnPolicy() == 0 ? View.VISIBLE : View.GONE);
         }
     }
 
     private DeliveryTimeListDialog timeListDialog;
+    private Map<Long, WalmartCheckoutBean.EstimateTimeList> checkedMap = new HashMap<>();
     private void showDeliveryTime(List<WalmartCheckoutBean.EstimateDateTimeList> estimateDateTimeList, WalmartCheckoutBean item) {
-        timeListDialog = new DeliveryTimeListDialog(fragment.getContext(), fragment);
+        WalmartCheckoutBean.DeliveryMode deliveryMode = item.getDeliveryMode();
+        if(deliveryMode != null){
+            WalmartCheckoutBean.EstimateTimeList estimateTime = new WalmartCheckoutBean.EstimateTimeList();
+            estimateTime.setBeginTime(deliveryMode.getEstimateStartTime());
+            estimateTime.setEndTime(deliveryMode.getEstimateEndTime());
+            estimateTime.setEstimateDate(deliveryMode.getEstimateDate());
+            checkedMap.put(item.getOrderId(), estimateTime);
+        }
+        timeListDialog = new DeliveryTimeListDialog(fragment.getContext(), fragment, checkedMap);
+        timeListDialog.setOrderId(item.getOrderId());
         timeListDialog.setTimeData(estimateDateTimeList);
         timeListDialog.setUpdateTimeCallBack(new DeliveryTimeListDialog.UpdateTimeCallBack() {
             @Override
@@ -246,6 +272,8 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
                     return;
                 }
                 callBackListener.onItemClick(data, item);
+                Log.v("dsasasss","=="+item.getOrderId());
+                //checkedMap.put(item.getOrderId(), data);
             }
         });
         if (!timeListDialog.isShowing()) {
@@ -277,8 +305,8 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         protected void convert(@NonNull BaseViewHolderExt helper, WalmartCheckoutBean.SplitOrderInformation item) {
             helper.setGone(R.id.tv_order_num, item.isSplit);
             helper.setText(R.id.tv_order_num, "配送单"+interestsIndex);
+            handlerGoodsInfo(helper, item, interestsIndex);
             interestsIndex++;
-            handlerGoodsInfo(helper, item);
         }
 
     }

@@ -3,6 +3,7 @@ package cn.walmart.app.utils;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.database.Cursor;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -54,7 +55,32 @@ public class FileUtil {
         }
         return appFolder;
     }
+    public static boolean hasSDCard() {
+        return Environment.getExternalStorageState().equals(Environment.MEDIA_MOUNTED);
+    }
 
+    public static String getRootFilePath() {
+        if (hasSDCard()) { // filePath:/sdcard/
+            return Environment.getExternalStorageDirectory().getAbsolutePath() + "/";
+        } else { // filePath: /data/data/
+            return Environment.getDataDirectory().getAbsolutePath() + "/data/";
+        }
+    }
+    public static boolean createDirectory(String path) {
+        File dir = new File(path);
+
+        // 使用mkdirs创建多级目录
+        boolean created = dir.mkdirs();
+
+        // 检查目录是否创建成功
+        if (created) {
+            // 目录创建成功的操作
+        } else {
+            // 目录创建失败的操作
+        }
+
+        return created;
+    }
     public static String getCacheFolder(Context context) {
         if (cacheFolder == null) {
             cacheFolder = getAppFolder(context) + ".cache" + File.separator;
@@ -375,6 +401,43 @@ public class FileUtil {
         }
 
         return true;
+    }
+    public static byte[] bmpToByteArray(final Bitmap bmp, String urlType) {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+        //图片压缩到500kb
+        if(!StringUtil.isEmpty(urlType) && ".jpg".equals(urlType)){
+            bmp.compress(Bitmap.CompressFormat.JPEG, 100, output);
+
+            int options = 100;
+            while (output.toByteArray().length > 512000 && options != 0) {
+                output.reset(); //清空output
+                bmp.compress(Bitmap.CompressFormat.JPEG, options, output);//这里压缩options%，把压缩后的数据存放到output中
+                options -= 10;
+            }
+
+        }else {
+            bmp.compress(Bitmap.CompressFormat.PNG, 100, output);
+
+            int options = 100;
+            while (output.toByteArray().length > 512000 && options != 0) {
+                output.reset(); //清空output
+                bmp.compress(Bitmap.CompressFormat.JPEG, options, output);//这里压缩options%，把压缩后的数据存放到output中
+                options -= 10;
+            }
+
+        }
+
+        bmp.recycle();
+
+        byte[] result = output.toByteArray();
+        try {
+            output.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return result;
     }
 
     public static byte[] toByteArray(InputStream input) throws IOException {

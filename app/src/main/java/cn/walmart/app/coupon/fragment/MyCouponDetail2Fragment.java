@@ -34,13 +34,17 @@ import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.CouponUseRecordBean;
 import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
 import cn.walmart.app.coupon.bean.MyCouponDetailBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
+import cn.walmart.app.detail.utils.AmountUtil;
+import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.search.fragment.classify.CouponGoodsFragment;
 import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.utils.StringUtil;
 import io.flutter.Log;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -53,8 +57,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
 
     @BindView(R.id.lila3)
     LinearLayout lila1;
-    @BindView(R.id.lila_shiyongmendian)
-    LinearLayout lila_shiyongmendian;
+
     @BindView(R.id.lila4)
     ConstraintLayout lila2;
 
@@ -107,12 +110,22 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     ImageView iv_stat2;
 
 
+    @BindView(R.id.tv_shiyongmendian)
+    TextView tv_shiyongmendian;
+    @BindView(R.id.lila_shiyongmendian)
+    LinearLayout lila_shiyongmendian;
+    @BindView(R.id.view1)
+    View view1;
     @BindView(R.id.tv_shiyongmendian_content)
     TextView tv_shiyongmendian_content;
     @BindView(R.id.tv_peisongfangshi_content)
     TextView tv_peisongfangshi_content;
+    @BindView(R.id.tv_diejiashuoming)
+    TextView tv_diejiashuoming;
     @BindView(R.id.tv_diejiashuoming_content)
     TextView tv_diejiashuoming_content;
+    @BindView(R.id.view3)
+    View view3;
     @BindView(R.id.tv_shiyongxuzhi_content)
     TextView tv_shiyongxuzhi_content;
 
@@ -169,16 +182,18 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMyCouponDetail(hermesId, couponId)
-//                .getMyCouponDetail("903021241202004", "1863430829872635909")
+                .getMyCouponDetail(hermesId, couponId, ShareInfo.getInstance().getPositioner())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.e("dddd", "dddd =  "+result.toString());
-                    item = result.getData();
-                    initData();
+                    if (result.getCode().equals("0")) {
+                        item = result.getData();
+                        initData();
+                    } else {
+                        ToastUtils.show(result.getMessage());
+                    }
                 }, throwable -> {
                     hideLoading();
                 });
@@ -186,13 +201,16 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
 
 
     private void initData() {
-        String storeNames = "";
         if (item.getStoreList() != null && item.getStoreList().size() > 0 && !item.getStoreList().equals("[]")) {
-            for (MyCouponDetail2Bean.DataDTO.StoreListDTO item1 : item.getStoreList()) {
-                storeNames += item1.getName() + ";";
-            }
+            MyCouponDetail2Bean.DataDTO.StoreListDTO item1 = item.getStoreList().get(0);
+            tv_shiyongmendian_content.setText(item1.getName());
+        } else {
+            tv_shiyongmendian_content.setVisibility(View.GONE);
+            lila_shiyongmendian.setVisibility(View.GONE);
+            tv_shiyongmendian_content.setVisibility(View.GONE);
+            view1.setVisibility(View.GONE);
         }
-        tv_shiyongmendian_content.setText(storeNames);
+
         String deliveryFangshis = "";
         if (item.getDeliveryTypeList() != null && item.getDeliveryTypeList().size() > 0 && !item.getDeliveryTypeList().equals("[]")) {
             for (String item1 : item.getDeliveryTypeList()) {
@@ -202,42 +220,40 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         tv_peisongfangshi_content.setText(deliveryFangshis);
 
         lila_shiyongmendian.setOnClickListener(this);
-        if (item.getCouponScope() == 2) {
-            tv_diejiashuoming_content.setText("");
-        } else if (item.getCouponScope() == 21) {
+
+        if (item.getCouponScope() == 21) {
             String stackingCouponType = "";
             if (item.getStackingCouponTypeList() != null && item.getStackingCouponTypeList().size() > 0 && !item.getStackingCouponTypeList().equals("[]")) {
                 for (int item1 : item.getStackingCouponTypeList()) {
                     if (item1 == 2) {
                         stackingCouponType = "可叠加全场券";
-                    }
-                    if (item1 == 21) {
-                        stackingCouponType = "";
+                        tv_diejiashuoming_content.setVisibility(View.VISIBLE);
+                        tv_diejiashuoming.setVisibility(View.VISIBLE);
+                        view3.setVisibility(View.VISIBLE);
+                        tv_diejiashuoming_content.setText(stackingCouponType);//未完成
                     }
                 }
             }
-            tv_diejiashuoming_content.setText(stackingCouponType);//未完成
         }
 
-
         tv_shiyongxuzhi_content.setText(item.getDescZh());
-        if (item.getIsInterestCard() == "1") {
+        if (item.getIsInterestCard().equals("1")) {
             if (TextUtils.isEmpty(item.getInterestCardTag())) {
                 //创建SpannableString对象
-                SpannableString string = new SpannableString(item.getTitle());
+                SpannableString string = new SpannableString("  " + item.getTitle());
                 //创建ImageSpan对象
-                ImageSpan imageSpan2 = new ImageSpan(getActivity(), R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
+                ImageSpan imageSpan2 = new ImageSpan(getActivity(), couponType.equals("-1") ? R.mipmap.coupon_saving_xianshi_h : R.mipmap.coupon_saving_xianshi, DynamicDrawableSpan.ALIGN_CENTER);
                 //给SpannableString对象设置ImageSpan
-                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_INCLUSIVE_INCLUSIVE);
+                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                 tv_coupons_title.setText(string);
                 tv_coupons_title2.setText(string);
             } else {
                 //创建SpannableString对象
-                SpannableString string = new SpannableString(item.getTitle());
+                SpannableString string = new SpannableString("  " + item.getTitle());
                 //创建ImageSpan对象
-                ImageSpan imageSpan2 = new ImageSpan(getActivity(), R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
+                ImageSpan imageSpan2 = new ImageSpan(getActivity(), couponType.equals("-1") ? R.mipmap.coupon_saving_h : R.mipmap.coupon_saving, DynamicDrawableSpan.ALIGN_CENTER);
                 //给SpannableString对象设置ImageSpan
-                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_INCLUSIVE_INCLUSIVE);
+                string.setSpan(imageSpan2, 0, 1, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
                 tv_coupons_title.setText(string);
                 tv_coupons_title2.setText(string);
             }
@@ -247,28 +263,30 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         }
 
         tv_coupons_time2.setText(DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd"));
-        tv_coupons_face.setText(item.getFaceValue() + "");
-        tv_coupons_face2.setText(item.getFaceValue() + "");
+//        tv_coupons_face.setText(item.getFaceValue() + "");
+//        tv_coupons_face2.setText(item.getFaceValue() + "");
 
+        AmountUtil.formatCouponAmount(tv_coupons_face, Double.valueOf(item.getFaceValue()));
+        AmountUtil.formatCouponAmount(tv_coupons_face2, Double.valueOf(item.getFaceValue()));
         if (item.getUseLimit() != 0) {
             tv_coupons_rule.setText(String.format("满%s可用", item.getUseLimit()));
             tv_coupons_rule2.setText(String.format("满%s可用", item.getUseLimit()));
 
-            tv_coupons_rule.setVisibility(View.GONE);
-            tv_coupons_rule2.setVisibility(View.GONE);
-        } else {
             tv_coupons_rule.setVisibility(View.VISIBLE);
             tv_coupons_rule2.setVisibility(View.VISIBLE);
+        } else {
+            tv_coupons_rule.setVisibility(View.GONE);
+            tv_coupons_rule2.setVisibility(View.GONE);
         }
-        if (item.getAppCanUse() == 0 && item.getStoreCanUse() == 0) {
+        if (item.getAppCanUse() == 1 && item.getStoreCanUse() == 1) {
             tv_coupons_use.setText("APP可用 | 门店可用");
             tv_coupons_use2.setText("APP可用 | 门店可用");
-        } else if (item.getAppCanUse() == 0) {
-            tv_coupons_use.setText("APP可用");
-            tv_coupons_use2.setText("APP可用");
-        } else if (item.getStoreCanUse() == 0) {
-            tv_coupons_use.setText("APP可用");
-            tv_coupons_use2.setText("门店可用");
+        } else if (item.getAppCanUse() == 1) {
+            tv_coupons_use.setText("仅APP可用");
+            tv_coupons_use2.setText("仅APP可用");
+        } else if (item.getStoreCanUse() == 1) {
+            tv_coupons_use.setText("仅门店可用");
+            tv_coupons_use2.setText("仅门店可用");
         } else {
             tv_coupons_use.setText("");
             tv_coupons_use2.setText("");
@@ -291,6 +309,8 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
             iv_coupons_over.setImageResource(R.mipmap.bg_coupon_guoqi);
             tv_coupons_type.setBackgroundResource(R.drawable.bg_coupon_type_three);
             tv_coupons_type.setTextColor(getResources().getColor(R.color.color_afb4b6));
+            tv_coupons_type2.setBackgroundResource(R.drawable.bg_coupon_type_three);
+            tv_coupons_type2.setTextColor(getResources().getColor(R.color.color_afb4b6));
             tv_coupons_face_pre.setTextColor(getResources().getColor(R.color.color_afb4b6));
             tv_coupons_face.setTextColor(getResources().getColor(R.color.color_afb4b6));
             tv_coupons_rule.setTextColor(getResources().getColor(R.color.color_afb4b6));
@@ -309,12 +329,13 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
             }
         } else {
             tv_coupons_time.setText(formatData(item));
-            tv_shiyong.setVisibility(View.VISIBLE);
+
             iv_stat.setVisibility(View.GONE);
 
             tv_coupons_time.setTextColor(getResources().getColor(R.color.color_888E91));
             tv_coupons_use.setTextColor(getResources().getColor(R.color.color_5c6163));
             tv_coupons_type.setTextColor(getResources().getColor(R.color.color_111314));
+            tv_coupons_type2.setTextColor(getResources().getColor(R.color.color_111314));
             iv_coupons_over.setImageResource(R.mipmap.bg_coupon_def);
 
 
@@ -322,9 +343,10 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                 lila1.setVisibility(View.GONE);
                 lila2.setVisibility(View.VISIBLE);
                 tv_tishi2.setText("未到生效日期");
-                tv_shiyong2.setText("未生效");
-                tv_shiyong2.setTextColor(getResources().getColor(R.color.color_c9cdcf));
-                tv_shiyong2.setBackgroundResource(R.drawable.shape_border_c9cdcf2_co_34);
+//                tv_shiyong2.setText("未生效");
+                tv_shiyong2.setVisibility(View.GONE);
+//                tv_shiyong2.setTextColor(getResources().getColor(R.color.color_c9cdcf));
+//                tv_shiyong2.setBackgroundResource(R.drawable.shape_border_c9cdcf2_co_34);
 
             } else {
                 tv_shiyong.setVisibility(View.GONE);
@@ -332,20 +354,23 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                 tv_shiyong.setText("去使用");
                 tv_shiyong2.setText("去使用");
 
-                if (TextUtils.isEmpty(item.getUnusableReasons())) {
-                    lila1.setVisibility(View.VISIBLE);
-                    lila2.setVisibility(View.GONE);
 
-                    tv_shiyong.setOnClickListener(this);
-                    tv_shiyong2.setOnClickListener(this);
-
-                    tv_shiyong.setBackgroundResource(R.drawable.shape_border_red_co_34);
+                if (item.getUnusableReasons() != null && item.getUnusableReasons().size() > 0) {
+                    String unusableReasons = "";
+                    for (String str : item.getUnusableReasons()) {
+                        unusableReasons += str + ",";
+                    }
+                    if (!TextUtils.isEmpty(unusableReasons)) {
+                        unusableReasons = unusableReasons.substring(0, unusableReasons.length() - 1);
+                    }
+                    lila2.setVisibility(View.VISIBLE);
+                    lila1.setVisibility(View.GONE);
+                    tv_tishi2.setText(unusableReasons);
 
                 } else {
-                    lila1.setVisibility(View.GONE);
-                    lila2.setVisibility(View.VISIBLE);
-                    tv_shiyong2.setText(item.getUnusableReasons());
-                    tv_shiyong2.setBackgroundResource(R.drawable.shape_border_c9cdcf2_co_34);
+                    lila1.setVisibility(View.VISIBLE);
+                    lila2.setVisibility(View.GONE);
+                    tv_shiyong2.setText("");
                 }
             }
 
@@ -357,7 +382,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                 tv_coupons_type2.setBackgroundResource(R.drawable.bg_coupon_type_one);
             }
             //省钱卡显示
-            if (item.getIsInterestCard() == "1") {
+            if (item.getIsInterestCard().equals("1")) {
                 RoundedCorners roundedCorners = new RoundedCorners(6);
                 RoundedCorners roundedCorners2 = new RoundedCorners(6);
                 RequestOptions options = RequestOptions.bitmapTransform(roundedCorners);
@@ -458,6 +483,9 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     private String formatData(MyCouponDetail2Bean.DataDTO item) {
         Calendar now = Calendar.getInstance();
         Calendar end = Calendar.getInstance();
+        if (StringUtil.isEmpty(item.getStartTime()) || StringUtil.isEmpty(item.getEndTime())) {
+            return "";
+        }
         end.setTime(DateUtil.parseTime(item.getEndTime(), "yyyy-MM-dd HH:mm:ss"));
         if (end.before(now)) {
             return DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd");
@@ -478,6 +506,9 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
     private boolean isEffective(MyCouponDetail2Bean.DataDTO item) {
         Calendar now = Calendar.getInstance();
         Calendar start = Calendar.getInstance();
+        if (StringUtil.isEmpty(item.getStartTime())) {
+            return false;
+        }
         start.setTime(DateUtil.parseTime(item.getStartTime(), "yyyy-MM-dd HH:mm:ss"));
         if (now.before(start)) {
             return true;

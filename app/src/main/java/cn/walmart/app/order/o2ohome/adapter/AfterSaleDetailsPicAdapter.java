@@ -1,5 +1,6 @@
 package cn.walmart.app.order.o2ohome.adapter;
 
+import android.view.View;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -26,6 +27,7 @@ public class AfterSaleDetailsPicAdapter extends BaseQuickAdapter<String, BaseVie
              ImageView iv= baseViewHolder.getView(R.id.iv);
              baseViewHolder.itemView.setBackgroundResource(R.color.white);
              Glide.with(baseViewHolder.itemView.getContext()).load(s).apply(GlideUtils.circleCrop(8)).into(iv);
+
          }catch (Exception e){
              e.printStackTrace();
          }

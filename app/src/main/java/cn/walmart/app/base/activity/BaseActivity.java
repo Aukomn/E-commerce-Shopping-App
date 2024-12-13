@@ -13,8 +13,8 @@ import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.alex.apps.lib.logcat.logcatDialog.LogFilter;
-import com.alex.apps.lib.logcat.logcatDialog.LogcatDialog;
+import com.alex.libs.logcat.logcatDialog.LogFilter;
+import com.alex.libs.logcat.logcatDialog.LogcatDialog;
 import com.trello.rxlifecycle3.LifecycleProvider;
 import com.trello.rxlifecycle3.LifecycleTransformer;
 import com.trello.rxlifecycle3.RxLifecycle;
@@ -135,9 +135,11 @@ public abstract class BaseActivity extends SupportActivity implements LifecycleP
 
     public static void showLogDialog(Activity activity) {
         List<LogFilter> logFilters = new ArrayList<>();
+        logFilters.add(new LogFilter("网络", "OkHttp", 'a'));
+        logFilters.add(new LogFilter("网络2", "httpLog", 'a'));
         List<LogFilter> filterLog = new ArrayList<>();
-        logFilters.add(new LogFilter("网络", null, 'a').setContainTag("OkHttp").setMerge(false));
         filterLog.add(new LogFilter("过滤", "Geetest_OneLogin", 'a'));
+        filterLog.add(new LogFilter("过滤", "chatty", 'a'));
         new LogcatDialog(activity, logFilters, filterLog).show();
     }
 

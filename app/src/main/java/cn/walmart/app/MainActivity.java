@@ -1,5 +1,6 @@
 package cn.walmart.app;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -13,20 +14,28 @@ import androidx.annotation.Nullable;
 import com.chinapay.mobilepayment.global.ResultInfo;
 import com.chinapay.mobilepayment.utils.Utils;
 import com.tencent.bugly.crashreport.CrashReport;
+import com.zhihu.matisse.Matisse;
 
 import org.greenrobot.eventbus.EventBus;
 
-//import cn.jpush.android.api.JPushInterface;
+import java.util.ArrayList;
+import java.util.List;
+
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.activity.BaseActivity;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.event.PayEvent;
+import cn.walmart.app.event.PushEvent;
 import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyEmptyFragment;
+import cn.walmart.app.order.myorder.bean.ImageLocalMedia;
+import cn.walmart.app.platform.usercenter.bean.LocalMedia;
+import cn.walmart.app.push.PushAction;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
+import cn.walmart.app.utils.StringUtil;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**
@@ -61,11 +70,8 @@ public class MainActivity extends BaseActivity {
         Log.d("极光推送registrationID", registrationID);*/
 //        JPushInterface.setBadgeNumber(this, 0);
         // 只有在测试环境才打开bugly
-        if (BuildConfig.DEBUG) {
-            CrashReport.initCrashReport(this, "2fcd91acd3", true);
-        }
+        CrashReport.initCrashReport(this, "2fcd91acd3", true);
     }
-
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
@@ -92,6 +98,7 @@ public class MainActivity extends BaseActivity {
                         EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_CANCEL));
                     }
                 }
+
             } catch (Exception e) {
 
             }
@@ -105,6 +112,7 @@ public class MainActivity extends BaseActivity {
         if (getIntent().getData() != null) {
             data = getIntent().getData().toString();
         }
+
         //获取fcm/oppo/小米/vivo/魅族/荣耀 平台附带的jpush信息
         if (TextUtils.isEmpty(data) && getIntent().getExtras() != null) {
             data = getIntent().getExtras().getString("JMessageExtra");
@@ -112,6 +120,10 @@ public class MainActivity extends BaseActivity {
 
         if (!newIntent && !TextUtils.isEmpty(data) && data.contains("n_extras")) {
             CacheUtil.savePrefs(App.getInstance(), "com.yijiago.jiguang.data", data);
+        }
+
+        if (!StringUtil.isEmpty(data) && data.startsWith("lianshenghlb://cn.walmart.app")) {
+            CacheUtil.savePrefs(App.getInstance(), "shareCode", data.split("=")[1]);
         }
 
         Log.v("jiguangdata", "data==" + data);
@@ -122,7 +134,25 @@ public class MainActivity extends BaseActivity {
             JiGuangJumpHelper jiGuangJumpHelper = new JiGuangJumpHelper(baseFragment);
             jiGuangJumpHelper.linkJump(data);
         }
+
+        handlePush();
     }
+
+    @SuppressLint("LogNotTimber")
+    private void handlePush() {
+        String payload = getIntent().getStringExtra(PushAction.PUSH_DATA_KEY);
+        if (!TextUtils.isEmpty(payload)) {
+            Log.d("MainActivity", "PUSH MSG ====> main activity receive: " + payload);
+
+            final String taskId = getIntent().getStringExtra(PushAction.PUSH_ONLINE_TASK_ID_KEY);
+            final String messageId = getIntent().getStringExtra(PushAction.PUSH_ONLINE_MSG_ID_KEY);
+
+            EventBus.getDefault().postSticky(new PushEvent(payload, taskId, messageId));
+        }
+    }
+
+    private List<String> mCurrentSelectedPath = new ArrayList<>();//图片集合
+    private List<Uri> mCurrentSelecteduri = new ArrayList<>();//图片集合
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -130,6 +160,23 @@ public class MainActivity extends BaseActivity {
         if (data == null || data.getExtras() == null) {
             return;
         }
+        if (requestCode == Constant.CHOOSE_REQUEST) {
+            ImageLocalMedia imageLocalMedia = new ImageLocalMedia(true);
+            List<LocalMedia> localList = new ArrayList<>();
+            mCurrentSelectedPath = Matisse.obtainPathResult(data);
+            mCurrentSelecteduri = Matisse.obtainResult(data);
+            Log.d("====回掉==", "=222=" + mCurrentSelecteduri.size());
+            for (Uri uripath : mCurrentSelecteduri) {
+                LocalMedia localMedia = new LocalMedia();
+                localMedia.setUriPath(uripath);
+                localMedia.setPath(uripath.getPath());
+                localList.add(localMedia);
+            }
+            imageLocalMedia.setSelectList(localList);
+            EventBus.getDefault().post(imageLocalMedia);
+
+        }
+
         String pay_result = data.getExtras().getString("pay_result");
         if ("success".equalsIgnoreCase(pay_result)) {
             EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_SUCCESS));
@@ -145,7 +192,7 @@ public class MainActivity extends BaseActivity {
         super.onResume();
         //云闪付结果
         ResultInfo resultInfo = Utils.getResultInfo();
-        if(resultInfo != null){
+        if (resultInfo != null) {
             String respCode = resultInfo.getRespCode();//0000成功，其他失败
             if ("0000".equals(respCode)) {
                 EventBus.getDefault().post(new PayEvent(this, PayEvent.TYPE_PAY_SUCCESS));

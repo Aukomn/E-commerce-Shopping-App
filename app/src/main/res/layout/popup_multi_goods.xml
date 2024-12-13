@@ -38,12 +38,13 @@
 
     </RelativeLayout>
 
-    <androidx.recyclerview.widget.RecyclerView
+    <cn.walmart.app.widget.view.MaxHeightRecyclerView
         android:id="@+id/recycler_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        android:background="@color/white"/>
+        android:background="@color/white"
+        app:maxHeight="540dp"/>
 
     <RelativeLayout
         android:layout_width="match_parent"

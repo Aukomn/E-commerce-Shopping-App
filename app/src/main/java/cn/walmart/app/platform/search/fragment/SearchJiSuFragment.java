@@ -51,7 +51,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.globalshop.GlobalShopFragment;
 import cn.walmart.app.group.GroupFragment;
 import cn.walmart.app.location.LocationManager;
@@ -248,7 +248,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
         options.put("areaCode", ShareInfo.getInstance().getAreaCode());
         options.put("v", "1.2");
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
 
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng != null) {
@@ -298,7 +298,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
             Map<String, Object> options = new HashMap<>();
             options.put("areaCode", ShareInfo.getInstance().getAreaCode());
             options.put("platformId", "3");
-            options.put("companyId", "2100001");
+            options.put("companyId", "3000");
             String sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
             options.put("sessionId", sessionId);
             RetrofitClient.getInstance()
@@ -524,7 +524,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
      * showProduct=1&
      * returnCustomFields=operateType,merchantFlag,operateType,typeOfOperation,merchantRate&ignoreDelivery=1&
      * channelCode=-1
-     * companyId=2100001
+     * companyId=3000
      * keyword=%E9%80%97%E5%BD%A4
      */
     private void getShopList() {
@@ -536,7 +536,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
         } catch (NullPointerException e) {
             e.printStackTrace();
         }
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("sortType", shopSortType);
         map.put("modeType", "1");
         map.put("pageNum", page);
@@ -746,7 +746,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
      */
     private void getList() {
         Map<String, Object> map = new HashMap<>();
-        map.put("companyId", "2100001");
+        map.put("companyId", "3000");
         map.put("sortType", sortType);
         map.put("pageNo", page);
         map.put("pageSize", 20);
@@ -877,7 +877,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
         itemIdsString = TextUtils.join(",", itemIds);
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPriceStockList2(itemIdsString, "2100001", SysGlobal.getAreaCode())
+                .getPriceStockList2(itemIdsString, "3000", SysGlobal.getAreaCode())
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -933,7 +933,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
         itemIdsString = TextUtils.join(",", itemIds);
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getPriceStockList2(itemIdsString, "2100001", SysGlobal.getAreaCode())
+                .getPriceStockList2(itemIdsString, "3000", SysGlobal.getAreaCode())
                 .map(new ResultCodeTransformFunction<>())
                 .compose(this.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
@@ -1019,8 +1019,8 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
         codeList.add(codes);
         options.put("hermesId", promotionId);
         options.put("codes", codeList);
-        options.put("companyId", "2100001");
-//        {"hermesId":"2107060000007359","codes":["tpnhsgdlyq","2106200000003682","dkhfsr","2106200000003820","2021061503"],"companyId":2100001}
+        options.put("companyId", "3000");
+//        {"hermesId":"2107060000007359","codes":["tpnhsgdlyq","2106200000003682","dkhfsr","2106200000003820","2021061503"],"companyId":3000}
 
         RetrofitClient.getInstance().getNewApiService()
                 .getShareMoney(options)
@@ -1059,7 +1059,7 @@ public class SearchJiSuFragment extends BaseFragment implements IGoodsCallback, 
         }
         Map<String, Object> options = new HashMap<>();
         options.put("mpIds", itemIds);
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         if (latLng != null) {
             options.put("customerLongitude", latLng.longitude);

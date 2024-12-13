@@ -383,4 +383,13 @@ public class DateUtil {
         return isToday(date);
     }
 
+    public static String timestampToDate(long timestamp) {
+        // 创建SimpleDateFormat对象，指定日期格式
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy.MM.dd");
+        // 根据时间戳创建Date对象
+        Date date = new Date(timestamp);
+        // 格式化Date对象为指定格式的字符串并返回
+        return sdf.format(date);
+    }
+
 }

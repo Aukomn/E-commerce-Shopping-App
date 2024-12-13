@@ -3,6 +3,7 @@ package com.azhon.appupdate.manager;
 import android.content.Context;
 import android.content.Intent;
 import android.text.TextUtils;
+import android.util.Log;
 import android.widget.Toast;
 
 import com.azhon.appupdate.R;
@@ -327,16 +328,8 @@ public class DownloadManager {
         if (checkVersionCode()) {
             context.get().startService(new Intent(context.get(), DownloadService.class));
         } else {
-            //对版本进行判断，是否显示升级对话框
-            if (apkVersionCode > ApkUtil.getVersionCode(context.get())) {
-                dialog = new UpdateDialog(context.get());
-                dialog.show();
-            } else {
-                if (showNewerToast) {
-                    Toast.makeText(context.get(), R.string.latest_version, Toast.LENGTH_SHORT).show();
-                }
-                LogUtil.e(TAG, "当前已是最新版本");
-            }
+            dialog = new UpdateDialog(context.get());
+            dialog.show();
         }
     }
 

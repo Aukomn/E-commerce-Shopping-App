@@ -1,7 +1,6 @@
 package cn.walmart.app.platform.home.adapter;
 
 import android.os.Build;
-import android.util.Log;
 import android.widget.TextView;
 
 import androidx.annotation.RequiresApi;
@@ -14,7 +13,6 @@ import cn.walmart.app.platform.home.fragment.PlatformHomeFragment;
 import cn.walmart.app.platform.home.mode.ThreeColumnsTitle;
 import cn.walmart.app.platform.home.provider.BannerProvider;
 import cn.walmart.app.platform.home.provider.BlankSpaceProvider;
-import cn.walmart.app.platform.home.provider.BulletinProvider;
 import cn.walmart.app.platform.home.provider.Cdata0Provider;
 import cn.walmart.app.platform.home.provider.Cdata10Provider;
 import cn.walmart.app.platform.home.provider.Cdata1Provider;
@@ -31,16 +29,13 @@ import cn.walmart.app.platform.home.provider.CouponProvider;
 import cn.walmart.app.platform.home.provider.CustomerNewTryBuyProvider;
 import cn.walmart.app.platform.home.provider.DefaultProvider;
 import cn.walmart.app.platform.home.provider.DisplayWindowProvider;
-import cn.walmart.app.platform.home.provider.FuncBannerProvider;
 import cn.walmart.app.platform.home.provider.HeatMapProvider;
 import cn.walmart.app.platform.home.provider.LianShengGroupPagingProvider;
-import cn.walmart.app.platform.home.provider.LianShengGroupProvider;
 import cn.walmart.app.platform.home.provider.MainNavigationProvider;
 import cn.walmart.app.platform.home.provider.MultiPicProvider;
 import cn.walmart.app.platform.home.provider.NavSearchProviderStyle1;
 import cn.walmart.app.platform.home.provider.NavSearchProviderStyle2;
 import cn.walmart.app.platform.home.provider.NearbyShopsPagingProvider;
-import cn.walmart.app.platform.home.provider.NearbyShopsProvider;
 import cn.walmart.app.platform.home.provider.RectangleShopPagingProvider;
 import cn.walmart.app.platform.home.provider.RectangleShopProvider;
 import cn.walmart.app.platform.home.provider.RichTextProvider;
@@ -182,10 +177,10 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     //通知页签里的内容去分页
     @RequiresApi(api = Build.VERSION_CODES.O)
     public void load(int lastCmsTypeNum){
+        lastCmsTypeNum = CmsHomeAdapter.ITEM_TABS;
         switch (lastCmsTypeNum) {
             case CmsHomeAdapter.ITEM_TABS:
                 if(widgetsTabsProvider != null){
-                    Log.v("asdasdasdas","00000==========tabCurrentWidgets");
                     widgetsTabsProvider.load();
                 }
                 break;
@@ -194,11 +189,11 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
                     shopListPagingProvider.load();
                 }
                 break;
-            /*case CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY:
+            case CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY:
                 if(customerNewTryBuyProvider != null){
                     customerNewTryBuyProvider.load();
-                }*/
-                /*break;*/
+                }
+                break;
             case CmsHomeAdapter.ITEM_GOODS_R1C2:
                 if(twoColumnsPagingProvider != null){
                     twoColumnsPagingProvider.load();
@@ -268,9 +263,10 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         threeColumnsPagingProvider = new ThreeColumnsPagingProvider(mFragment);
         mProviderDelegate.registerProvider(threeColumnsPagingProvider);
         //优惠劵
-        mProviderDelegate.registerProvider(new CouponProvider(mFragment));
-        //新人尝鲜价
-        mProviderDelegate.registerProvider(new CustomerNewTryBuyProvider(mFragment));
+        mProviderDelegate.registerProvider(new CouponProvider(mFragment,this));
+        //新人尝鲜价（商品组件）
+        customerNewTryBuyProvider = new CustomerNewTryBuyProvider(mFragment,this);
+        mProviderDelegate.registerProvider(customerNewTryBuyProvider);
         //辅助空白
         mProviderDelegate.registerProvider(new BlankSpaceProvider(mFragment));
 
@@ -375,6 +371,19 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         }
     }
 
+//    @Override
+//    public void onBindViewHolder(BaseViewHolderExt holder, int position) {
+//        super.onBindViewHolder(holder, position);
+//        onLisionRecyBing.onRecyViewHolser(holder,position);
+//    }
+//    public OnLisionRecyBing onLisionRecyBing;
+//    public void setOnLisonViewHolder(OnLisionRecyBing onLisionRecy){
+//        onLisionRecyBing=onLisionRecy;
+//    }
+
+    public interface OnLisionRecyBing{
+        void onRecyViewHolser(BaseViewHolderExt holder,int position);
+    }
     public void setSortTypeDesc(String sortTypeDesc){
         if(cmsHomePageFragment != null){
             cmsHomePageFragment.setSortTypeDesc(sortTypeDesc);
@@ -385,5 +394,9 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         if(cmsHomePageFragment != null){
             cmsHomePageFragment.setAdapterEmpty();
         }
+    }
+    public void removeItem(PlatformPageMultiItem item){
+        getData().remove(item);
+        notifyDataSetChanged();
     }
 }

@@ -65,7 +65,7 @@ import cn.walmart.app.bean.ShareInfoBean;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.detail.GoodsDetailFragment;
+import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.group.adapter.GoodSearchNewMultiItemAdapter;
 import cn.walmart.app.group.adapter.GoodsCategoryAdapter;
 import cn.walmart.app.group.bean.GroupGoodsListBean;
@@ -1220,7 +1220,7 @@ public class PeriodAllGoodsFragment extends BaseFragment {
         options.put("areaCode", "130302");
         options.put("v", "1.2");
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         options.put("receiverId", "");
         LatLng latLng = ShareInfo.getInstance().getLatLng();// 当前位置
         if (latLng != null) {
@@ -1376,7 +1376,7 @@ public class PeriodAllGoodsFragment extends BaseFragment {
     /**
      * 分享赚钱
      * <p>
-     * {"hermesId":"2106300000008821","codes":["2106170000029296","2106170000029271"],"companyId":2100001}
+     * {"hermesId":"2106300000008821","codes":["2106170000029296","2106170000029271"],"companyId":3000}
      */
     @SuppressLint("CheckResult")
     private void getShareMoney(List<GoodsSearchBean.ProductList> itemList, boolean isSelectionGoods) {
@@ -1760,7 +1760,7 @@ public class PeriodAllGoodsFragment extends BaseFragment {
         Map<String, Object> options = new HashMap<>();
         options.put("areaCode", ShareInfo.getInstance().getAreaCode());
         options.put("platformId", "3");
-        options.put("companyId", "2100001");
+        options.put("companyId", "3000");
         String sessionId = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
         options.put("sessionId", sessionId);
         RetrofitClient.getInstance().getNewApiService()

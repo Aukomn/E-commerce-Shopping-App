@@ -15,6 +15,7 @@
         android:id="@+id/rl_user_coupon"
         android:layout_width="match_parent"
         android:layout_height="36dp"
+        android:visibility="gone"
         android:gravity="center_vertical">
 
         <TextView
@@ -55,22 +56,6 @@
         android:paddingLeft="@dimen/dp_8"
         android:paddingRight="@dimen/dp_12"
         android:scrollbars="none"
-        tools:listitem="@layout/popup_shop_coupons_list_item" />
+        tools:listitem="@layout/checkout_coupons_list_item" />
 
-    <TextView
-        android:id="@+id/tv_confirm"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginLeft="@dimen/dp_16"
-        android:layout_marginTop="@dimen/dp_8"
-        android:layout_marginRight="@dimen/dp_16"
-        android:layout_marginBottom="@dimen/dp_8"
-        android:background="@drawable/bg_0787f3_r34"
-        android:gravity="center"
-        android:paddingTop="@dimen/dp_10"
-        android:paddingBottom="@dimen/dp_10"
-        android:text="确定"
-        android:textColor="@color/white"
-        android:textSize="@dimen/sp_14"
-        android:textStyle="bold" />
 </LinearLayout>

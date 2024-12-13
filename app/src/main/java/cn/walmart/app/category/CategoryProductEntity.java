@@ -10,10 +10,10 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
 
     @Override
     public int getItemType() {
-        if (categoryName.equals("GUESS_LIKE")) {
+        if ("GUESS_LIKE".equals(categoryName)) {
             return -1;
         }
-        if (categoryName.equals("NO_MORE_DATA")) {
+        if ("NO_MORE_DATA".equals(categoryName)) {
             return -2;
         }
         return StringUtils.isEmpty(mpName) && StringUtils.isEmpty(picUrl) ? 0 : 1;
@@ -50,11 +50,16 @@ public class CategoryProductEntity implements MultiItemEntity, Serializable {
     public Double hermesPrice;
     // 会员价
     public Double memberPrice;
+    public Double strikeThroughPrice;
 
     public Double stockNum;
 
-    public CategoryProductsPriceEntity.Tags optionTagList;
+    // 只有满减
+    public List<CategoryProductsPriceEntity.OptionTag> optionTagList;
     public String hermesPriceTag;
+    public Integer hermesType;
+    // 优惠券和省钱卡, 这个才加券的标记
+    public List<CategoryProductsPriceEntity.CouponTag> couponTagList;
 
     public String unit;
 

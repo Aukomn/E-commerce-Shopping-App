@@ -18,6 +18,16 @@ public class GoodModuleDataBean {
     private int total;
     private int totalPage;
 
+    private boolean hasMore;
+
+    public boolean isHasMore() {
+        return hasMore;
+    }
+
+    public void setHasMore(boolean hasMore) {
+        this.hasMore = hasMore;
+    }
+
     public void setListObj(List<ListObj> listObj) {
         this.listObj = listObj;
     }
@@ -195,6 +205,7 @@ public class GoodModuleDataBean {
         private boolean isLianSheng;//是联盛团商品
         public double captainCommission;//团长佣金
         public double minPrice;//起送价
+        private String strikeThroughPrice; // NEW:划线价（null则不展示）
 
         private boolean isOpen;//店铺营业状态
 
@@ -203,7 +214,7 @@ public class GoodModuleDataBean {
         private int addCartFlag;//0是不可加购，1是可加购
 
         // 1:极速达
-        //2:半日达
+        //2:准时达
         //3:全城配
         //4:全球购
         private int deliveryType;
@@ -211,6 +222,23 @@ public class GoodModuleDataBean {
         private int quantityInCart; //  已加车个数
 
         private String index;//首页橱窗栏目
+        private String hermesType;//促销类型
+
+        public String getStrikeThroughPrice() {
+            return strikeThroughPrice;
+        }
+
+        public void setStrikeThroughPrice(String strikeThroughPrice) {
+            this.strikeThroughPrice = strikeThroughPrice;
+        }
+
+        public String getHermesType() {
+            return hermesType;
+        }
+
+        public void setHermesType(String hermesType) {
+            this.hermesType = hermesType;
+        }
 
         public String getIndex() {
             return index;
