@@ -115,6 +115,7 @@ public final class PushAction {
             case 3:
             case 4:
             case 8:
+                fragment.popTo(MainFragment.class, false);
                 EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
@@ -153,6 +154,7 @@ public final class PushAction {
             case 16:
             case 17:
                 // 去首页
+                fragment.popTo(MainFragment.class, false);
                 EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
