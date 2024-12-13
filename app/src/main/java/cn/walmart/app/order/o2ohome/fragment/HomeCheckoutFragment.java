@@ -2195,14 +2195,19 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     } else if (PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(choiceOuterAppId)) {
                         JSONObject jsonObject = JSONObject.parseObject(result);
                         JSONObject dataJSON = jsonObject.getJSONObject("data");
-                        JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
-                        String payStatus = paymentMessageJSON.getString("payStatus");
-                        String payResult = paymentMessageJSON.getString("payResult");
+                        String payStatus = "";
+                        String payResult = "";
+                        if(dataJSON != null){
+                            JSONObject paymentMessageJSON = dataJSON.getJSONObject("paymentMessage");
+                            payStatus = paymentMessageJSON.getString("payStatus");
+                            payResult = paymentMessageJSON.getString("payResult");
+                        }
+                        String message = jsonObject.getString("message");
                         if("PAY_SUCCESS".equals(payStatus)){
                             showToast(payResult);
                             startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", true, deliveryDesc));
                         } else {
-                            showToast(payResult);
+                            showToast(message);
                             startWithPop(PaymentResultFragment.newInstance(orderCode, mMerchantList, orderAmount+"", false, deliveryDesc, walmartCheckoutBean));
                         }
                     }
