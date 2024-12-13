@@ -376,7 +376,7 @@
         android:orientation="horizontal"
         android:background="#F3F5F6"
         android:tag="sticky"
-        android:visibility="gone">
+        android:visibility="visible">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_category_filter"

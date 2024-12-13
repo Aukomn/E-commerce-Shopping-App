@@ -5,12 +5,24 @@ package cn.walmart.app.event;
  */
 public class PushOnlineEvent {
     private final String payload;
+    private final String taskId;
+    private final String messageId;
 
-    public PushOnlineEvent(String payload) {
+    public PushOnlineEvent(String payload, String taskId, String messageId) {
         this.payload = payload;
+        this.taskId = taskId;
+        this.messageId = messageId;
     }
 
     public String getPayload() {
         return payload;
+    }
+
+    public String getTaskId() {
+        return taskId;
+    }
+
+    public String getMessageId() {
+        return messageId;
     }
 }
