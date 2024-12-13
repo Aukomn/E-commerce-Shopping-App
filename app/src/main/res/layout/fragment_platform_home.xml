@@ -30,7 +30,6 @@
                 android:id="@+id/rv_container"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:nestedScrollingEnabled="false"
                 android:descendantFocusability="blocksDescendants"
                 android:overScrollMode="never"
                 android:scrollbars="none" />
@@ -271,8 +270,8 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentTop="true"
                     android:layout_alignParentRight="true"
-                    android:layout_marginTop="@dimen/dp_4"
-                    android:layout_marginRight="@dimen/dp_8"
+                    android:layout_marginTop="@dimen/dp_6"
+                    android:layout_marginRight="@dimen/dp_2"
                     android:background="@color/color_ff1621"
                     android:textColor="@color/color_white"
                     android:textSize="@dimen/sp_10"
@@ -369,19 +368,21 @@
         android:layout_marginTop="72dp"
         android:visibility="gone" />
 
-    <RelativeLayout
+    <LinearLayout
         android:id="@+id/layout_category_filter"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/ly_search_bar_style_A"
         android:orientation="horizontal"
+        android:background="#F3F5F6"
         android:tag="sticky"
         android:visibility="gone">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_category_filter"
-            android:layout_width="match_parent"
+            android:layout_width="@dimen/dp_0"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:orientation="horizontal"
             android:paddingLeft="16dp"
             android:paddingTop="@dimen/dp_12"
@@ -394,14 +395,16 @@
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/iv_tab_arrow"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:layout_marginEnd="@dimen/dp_12"
+            android:layout_width="34dp"
+            android:layout_height="21dp"
+            android:paddingStart="@dimen/dp_10"
+            android:paddingEnd="@dimen/dp_12"
+            android:paddingTop="@dimen/dp_4"
+            android:paddingBottom="@dimen/dp_3"
+            android:layout_gravity="center_vertical"
             android:src="@mipmap/tab_arrow" />
 
-    </RelativeLayout>
+    </LinearLayout>
 
     <ImageView
         android:id="@+id/iv_active_small_picture"

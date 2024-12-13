@@ -16,7 +16,7 @@
         android:layout_marginTop="-7dp"
         android:text="全部"
         android:textColor="#ff111314"
-        android:textSize="14sp" />
+        android:textSize="14dp" />
 
     <ImageView
         android:id="@+id/iv_tab_icon"
