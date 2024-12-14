@@ -21,6 +21,8 @@ import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
 import com.scwang.smartrefresh.layout.listener.OnLoadMoreListener;
 
+import org.greenrobot.eventbus.EventBus;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -34,7 +36,9 @@ import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.FieldType;
 import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.dialog.BottomDialog;
+import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
@@ -427,7 +431,12 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 break;
             case R.id.goto_cart_layout:
                 AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-                    start(CartContainerFragment.newInstance());
+//                    start(CartContainerFragment.newInstance());//修改bug--WALMART-1975
+                    popTo(MainFragment.class, false);//跳转到一级菜单的购物车
+                    EventBus.getDefault().post(new TabBarEvent()
+                            .setPageType(TabBarEvent.PAGE_HOME)
+                            .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                            .setIndex(MainFragment.TAB_INDEX_CART));
                 });
                 break;
             case R.id.filter_deliverType:

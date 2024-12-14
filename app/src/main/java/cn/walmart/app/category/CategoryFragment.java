@@ -28,6 +28,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 
+import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -35,11 +36,14 @@ import cn.walmart.app.databinding.FragmentCategoryBinding;
 import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.CategoryEvent;
+import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.UserInfoSavedEvent;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
+import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.platform.search.fragment.SearchViewModel;
@@ -125,10 +129,14 @@ public class CategoryFragment extends BaseFragment {
         binding.gotoCartLayout.setVisibility(showBack ? View.VISIBLE : View.GONE);
         binding.btnBack.setOnClickListener(v -> EventBus.getDefault().post(new CategoryContainerEvent()));
 
-        binding.btnCart.setOnClickListener(v -> {
+        binding.gotoCartLayout.setOnClickListener(v -> {
             //进入购物车
             AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-                ((SupportFragment) getParentFragment()).start(CartContainerFragment.newInstance());
+//                ((SupportFragment) getParentFragment()).start(CartContainerFragment.newInstance());
+                LinkBean linkBean = new LinkBean();
+                linkBean.setType("4");
+                linkBean.setData("购物车");
+                LinkDataUtil.setLinkClick((BaseFragment) getParentFragment(), linkBean);
             });
         });
         binding.etKey.setOnClickListener(v -> {
