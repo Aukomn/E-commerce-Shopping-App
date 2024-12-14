@@ -597,11 +597,9 @@ public class PlatformHomeFragment extends BaseFragment {
                         @Override
                         public void onItemHeight(int position, int height) {
                             // 使用position和height变量
-                            Log.d("====position--", position + "==" + height);
                             if (tabsIndex != -1 && tabsIndex > position && !positionList.contains(position)) {
                                 positionList.add(position);
                                 tabsTopHeight += height;
-                                Log.d("====position--", "ffff==" + tabsTopHeight);
                             }
                         }
                     });
@@ -643,14 +641,13 @@ public class PlatformHomeFragment extends BaseFragment {
                 if (titleAlpha < 0) {
                     titleAlpha = 0f;
                 }
-                Log.e("====position--",""+titleAlpha);
                 llLocationAddress.setAlpha(titleAlpha);
                 searchLayoutParams.topMargin = (int) searchLayoutNewTopMargin;
                 searchLayoutParams.width = (int) searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
                 //判断页签组件导航是否滚动到顶部
                 if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy / 0.65f - categoryHeight) > tabsTopHeight) {
-                    Log.e("==position--", dy + "-----" + tabsIndex + "----height---------" + tabsTopHeight + "----" + categoryHeight);
+//                    Log.e("==position--", dy + "-----" + tabsIndex + "----height---------" + tabsTopHeight + "----" + categoryHeight);
                     if (layoutCategoryFilter != null) {
                         showTab();
                         layoutCategoryFilter.setVisibility(View.VISIBLE);
@@ -724,7 +721,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 homePageLocation(true);
             }
             // 接口请求 - 站内更新
-//            updataAPKData();
+            updataAPKData();
             new Handler().postDelayed(new Runnable() {
                 @Override
                 public void run() {

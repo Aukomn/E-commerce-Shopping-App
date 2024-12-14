@@ -23,7 +23,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.FindDateStatusUtil;
 import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
 import cn.walmart.app.utils.BigDecimalUtils;
-
+//售后列表
 public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrderBean.DataDTO, BaseViewHolder> {
     public OnLineAfterSalesListorderAdapter() {
         super(R.layout.item_onlineaftersaleslistorder);

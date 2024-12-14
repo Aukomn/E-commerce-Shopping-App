@@ -33,6 +33,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
@@ -500,6 +501,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                         ImageView iv_imageshow=holder.getImageView(R.id.iv_imageshow);
                         TextView tv_Addimage=holder.getTextView(R.id.tv_Addimage);
                         ImageView iv_remove=holder.getImageView(R.id.iv_remove);
+                        RelativeLayout rl_ImageView=holder.getView(R.id.rl_ImageView);
                         if(position3==orderlist.get(position).getSelectList().size()-1){
                             if(position3>0){
                                 tv_Addimage.setText(orderlist.get(position).getSelectList().size()-1+"/6");
@@ -510,6 +512,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                             iv_remove.setVisibility(View.GONE);
                             tv_Addimage.setVisibility(View.VISIBLE);
                             iv_imageshow.setVisibility(View.GONE);
+
                         }else {
                             iv_imageshow.setVisibility(View.VISIBLE);
                             iv_remove.setVisibility(View.VISIBLE);
@@ -518,6 +521,13 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                     .apply(GlideUtils.circleCrop(8))
                                     .into(iv_imageshow);
                             tv_Addimage.setVisibility(View.GONE);
+                        }
+
+                        if(position3==6){
+                            rl_ImageView.setVisibility(View.GONE);
+                        }else {
+                            rl_ImageView.setVisibility(View.VISIBLE);
+
                         }
                         iv_remove.setOnClickListener(new View.OnClickListener() {
                             @Override
@@ -729,8 +739,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                 baseRVAdapterAll.notifyDataSetChanged();
 //                tv_QSMYD.setVisibility(View.VISIBLE);
 //                tv_SJMYD.setVisibility(View.VISIBLE);
-                reccy_QSMYDView.setVisibility(View.VISIBLE);
-                reccy_SJMYDView.setVisibility(View.VISIBLE);
+//                reccy_QSMYDView.setVisibility(View.VISIBLE);
+//                reccy_SJMYDView.setVisibility(View.VISIBLE);
                 break;
             case R.id.tv_NMPingJ:
                 if(tv_NMPingJ.isSelected()){
