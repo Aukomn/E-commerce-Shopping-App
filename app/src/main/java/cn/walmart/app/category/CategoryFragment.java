@@ -2,6 +2,7 @@ package cn.walmart.app.category;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -26,15 +27,18 @@ import java.util.List;
 import java.util.Objects;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
 import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.CategoryEvent;
+import cn.walmart.app.event.UserInfoSavedEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
+import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.widget.FilterView;
@@ -43,6 +47,9 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.CenterLinearLayoutManager;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.widget.refresh.CategoryRefreshFooter;
+import cn.walmart.app.widget.refresh.CategoryRefreshHeader;
+import cn.walmart.app.widget.refresh.HomeRefreshHeader;
 import cn.walmart.app.widget.tabBar.TabLayout;
 import me.yokeyword.fragmentation.SupportFragment;
 
@@ -54,7 +61,7 @@ public class CategoryFragment extends BaseFragment {
 
     private String categoryCode = "";
     private boolean showBack = false;
-    private boolean isFirst = true;
+    //    private boolean isFirst = true;
     private final CategoryProductReq params = new CategoryProductReq();
 
     private final PrimaryCategoryAdapter primaryCategoryAdapter = new PrimaryCategoryAdapter();
@@ -73,17 +80,18 @@ public class CategoryFragment extends BaseFragment {
     // 标记3级分类的当前选定的index  没有三级分类index为-1
     private int threeIndex = -1;
     // 最后一页
-//    private boolean lastPage = false;
+//    private booleaHn lastPage = false;
     private CenterLinearLayoutManager rvFirstLayoutManager;
     private CenterLinearLayoutManager rvSecondLayoutManager;
     private CenterLinearLayoutManager rvThirdLayoutManager;
 
-    public static CategoryFragment newInstance(boolean showBack) {
+    public static CategoryFragment newInstance(boolean showBack, String categoryCode) {
         CategoryFragment fragment = new CategoryFragment();
         Bundle bundle = new Bundle();
         bundle.putBoolean("showBack", showBack);
+        bundle.putString("categoryCode", categoryCode);
         fragment.setArguments(bundle);
-        return new CategoryFragment();
+        return fragment;
     }
 
 
@@ -95,11 +103,7 @@ public class CategoryFragment extends BaseFragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Bundle bundle = getArguments();
-        if (bundle == null) {
-            return;
-        }
-        showBack = bundle.getBoolean("showBack");
+
 
     }
 
@@ -109,22 +113,38 @@ public class CategoryFragment extends BaseFragment {
         if (!EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
         }
+
+
+        showBack = getIntentShowBack();
+        categoryCode = getIntentCategoryCode();
         binding = FragmentCategoryBinding.bind(view);
 
         binding.btnBack.setVisibility(showBack ? View.VISIBLE : View.GONE);
-        binding.btnBack.setOnClickListener(v -> pop());
+        binding.btnCart.setVisibility(showBack ? View.VISIBLE : View.GONE);
+        binding.btnBack.setOnClickListener(v -> EventBus.getDefault().post(new CategoryContainerEvent()));
 
         binding.btnCart.setOnClickListener(v -> {
             //进入购物车
             AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-                start(CartContainerFragment.newInstance());
+                ((SupportFragment) getParentFragment()).start(CartContainerFragment.newInstance());
             });
         });
         binding.etKey.setOnClickListener(v -> {
             ((SupportFragment) getParentFragment()).start(PlatformSearchFragment.newInstance("category"));
         });
 
+        //设置全局的Header构建器
+        binding.refreshLayout.setRefreshHeader(new CategoryRefreshHeader(getContext()));
+        binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
 
+//        //设置全局的Footer构建器
+//        binding.refreshLayout.setDefaultRefreshFooterCreator(new DefaultRefreshFooterCreator() {
+//            @Override
+//            public RefreshFooter createRefreshFooter(Context context, RefreshLayout layout) {
+//                //指定为经典Footer，默认是 BallPulseFooter
+//                return new ClassicsFooter(context).setDrawableSize(20);
+//            }
+//        });
         setPrimary();
         setSecondary();
         setThird();
@@ -284,10 +304,7 @@ public class CategoryFragment extends BaseFragment {
             });
         });
 
-        LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
-        layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
         binding.rvCategory.setItemAnimator(null);
-        //binding.rvCategory.setLayoutManager(layoutManager);
         rvFirstLayoutManager = new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false);
         binding.rvCategory.setLayoutManager(rvFirstLayoutManager);
         binding.rvCategory.addItemDecoration(
@@ -809,11 +826,19 @@ public class CategoryFragment extends BaseFragment {
                 .statusBarColor(R.color.color_2Effffff)
                 .init();
 
-        if (isFirst) {
-            mViewModel.getCateList(this);
-            isFirst = false;
-        }
+//        if (isFirst) {
+        mViewModel.getCateList(this);
+//            isFirst = false;
+//        } else {
+//            if (showBack) {
+//                mViewModel.getCateList(this);
+//            }
+//        }
         searchViewModel.getFilter(CategoryFragment.this);
+        if (AccountHelper.getInstance().isLogin()) {
+            mViewModel.updateCartCount();
+        }
+
     }
 
     private void getProducts() {
@@ -869,17 +894,25 @@ public class CategoryFragment extends BaseFragment {
 
         mViewModel.categoryData.observe(getViewLifecycleOwner(), data -> {
             List<CategoryEntity.CategoryList> list = data.getCategoryList();
-            if (!ObjectUtils.isEmpty(list)) {
-
+            if (list != null && list.size() > 0) {
+                Long id = 0L;
                 if (!StringUtil.isEmpty(categoryCode)) {
                     for (int i = 0; i < list.size(); i++) {
                         if (categoryCode.equals(list.get(i).getCategoryCode())) {
                             firstIndex = i;
+                            id = list.get(i).getId();
                             break;
                         }
                     }
-                    params.setFirstFrontCateIds(String.valueOf(list.get(firstIndex).getId()));
-                    mViewModel.getNextLevelCateList(CategoryFragment.this, list.get(firstIndex).getId());
+                    if (id != 0L) {
+                        params.setFirstFrontCateIds(String.valueOf(id));
+                        mViewModel.getNextLevelCateList(CategoryFragment.this, id);
+                    } else {
+                        showToast("没有该分类");
+                        id = list.get(0).getId();
+                        params.setFirstFrontCateIds(String.valueOf(id));
+                        mViewModel.getNextLevelCateList(CategoryFragment.this, id);
+                    }
                 } else {
                     firstIndex = 0;
                     params.setFirstFrontCateIds(String.valueOf(list.get(firstIndex).getId()));
@@ -887,6 +920,7 @@ public class CategoryFragment extends BaseFragment {
                 }
                 primaryCategoryAdapter.setNewData(list);
                 updateFirstData();
+
             }
         });
 
@@ -967,6 +1001,9 @@ public class CategoryFragment extends BaseFragment {
                 productAdapter.setNewData(data);
                 binding.llDefault.setVisibility(View.GONE);
             }
+//            getActivity().runOnUiThread(() -> {
+//                rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), firstIndex);
+//            });
         });
 
         mViewModel.refreshOrLoadMore.observe(getViewLifecycleOwner(), aBoolean -> {
@@ -975,6 +1012,16 @@ public class CategoryFragment extends BaseFragment {
                 binding.refreshLayout.finishLoadMore();
             }
         });
+        mViewModel.cartCount.observe(getViewLifecycleOwner(), str -> {
+
+            if (!StringUtil.isEmpty(str) && !str.equals("0")) {
+                binding.tvCartBadge.setVisibility(View.VISIBLE);
+                binding.tvCartBadge.setText(str);
+            } else {
+                binding.tvCartBadge.setVisibility(View.GONE);
+            }
+        });
+
     }
 
     private void setThreeCategoryData(List<SecondaryCategoryEntity> data) {
@@ -999,7 +1046,8 @@ public class CategoryFragment extends BaseFragment {
             primaryCategoryAdapter.getData().get(i).setChecked(i == firstIndex);
         }
         primaryCategoryAdapter.notifyDataSetChanged();
-        rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), firstIndex);
+
+//        binding.rvCategory.postInvalidate();
     }
 
     private void updateSecondData() {
@@ -1016,6 +1064,11 @@ public class CategoryFragment extends BaseFragment {
         }
         threeCategoryAdapter.notifyDataSetChanged();
         rvThirdLayoutManager.smoothScrollToPosition(binding.rvThreeCategory, new RecyclerView.State(), threeIndex);
+    }
+
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void categoryBack(UserInfoSavedEvent event) {
+
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -1038,8 +1091,25 @@ public class CategoryFragment extends BaseFragment {
                 mViewModel.getNextLevelCateList(CategoryFragment.this, id);
             } else {
                 showToast("没有该分类");
+                id = primaryCategoryAdapter.getData().get(0).getId();
+                params.setFirstFrontCateIds(String.valueOf(id));
+                mViewModel.getNextLevelCateList(CategoryFragment.this, id);
             }
         }
+    }
+
+    private boolean getIntentShowBack() {
+        if (getArguments() != null) {
+            return getArguments().getBoolean("showBack");
+        }
+        return false;
+    }
+
+    private String getIntentCategoryCode() {
+        if (getArguments() != null && !TextUtils.isEmpty(getArguments().getString("categoryCode"))) {
+            return getArguments().getString("categoryCode");
+        }
+        return null;
     }
 
     @Override

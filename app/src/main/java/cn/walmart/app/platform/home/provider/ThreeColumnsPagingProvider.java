@@ -524,7 +524,7 @@ public class ThreeColumnsPagingProvider extends BaseItemProvider<PlatformPageMul
                         .setText(R.id.tv_indicator, "距离" + distanceFormat(item.getGoodsDistance().getDistance()))*/
                         .setOnClickListener(R.id.ly_item, v -> {
                             WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                            widgetsGoodsCommonsHelper.clickItem(item);
+                            widgetsGoodsCommonsHelper.clickItem(item.getMpId());
                         }).setOnClickListener(R.id.add, v -> {
                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                     widgetsGoodsCommonsHelper.clickAddButtonIfLogin(item,storeIsRest, Long.parseLong(finalPromotionId));

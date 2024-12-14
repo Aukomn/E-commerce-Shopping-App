@@ -1511,11 +1511,14 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     if (detailInfo!=null&&detailInfo.getOrderSource() == 6) {
                         return;
                     }
-                    if(!TextUtils.isEmpty(ShareInfo.getInstance().getPositioner())){
-                        long mpid = orderDetailItemAdapter2.getData().get(i).getSeriesParentId();
+                    if(detailInfo.getOrderSource()!=19){
+                        if(!TextUtils.isEmpty(ShareInfo.getInstance().getPositioner())){
+                            long mpid = orderDetailItemAdapter2.getData().get(i).getSeriesParentId();
 //                    start(GoodsDetailFragment.newInstance(String.valueOf(mpid)));
-                        GoodsDetailFragment.startFragment(PlatformOrderDetailFragment.this,String.valueOf(mpid));
+                            GoodsDetailFragment.startFragment(PlatformOrderDetailFragment.this,String.valueOf(mpid));
+                        }
                     }
+
 
                 });
                 tv_goods_list_New.setAdapter(orderDetailItemAdapter2);
@@ -1571,7 +1574,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             public void onScrollChange(NestedScrollView v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
                 // 这里可以添加你的逻辑代码
                 // 例如，检查scrollY值来判断NestedScrollView是否滑动到顶部或底部
-                if (scrollY <=50) {
+                if (scrollY <=60) {
                     StatusTopBar(true);
                     if(ly_title_bar!=null){
                         ly_title_bar.setBackgroundColor(Color.parseColor("#00000000"));

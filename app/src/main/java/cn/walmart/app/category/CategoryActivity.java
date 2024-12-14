@@ -28,7 +28,7 @@ public class CategoryActivity extends BaseActivity implements ISupportActivity {
         setTheme(R.style.splashTheme_content);
         getSupportFragmentManager()
                 .beginTransaction()
-                .add(R.id.fragment_layout, CategoryFragment.newInstance(true))
+                .add(R.id.fragment_layout, CategoryFragment.newInstance(true, ""))
                 .commit();
     }
 

@@ -948,7 +948,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
                                 .setOnClickListener(R.id.rl_top_view, v -> {
                                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                    widgetsGoodsCommonsHelper.clickItem(item);
+                                    widgetsGoodsCommonsHelper.clickItem(item.getMpId());
                                 }).setOnClickListener(R.id.add, v -> {
                                     if(AccountHelper.getInstance().isLogin()){
                                         WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
