@@ -54,6 +54,7 @@ import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.utils.ColorUtil;
 import cn.walmart.app.utils.MySpannableString;
+import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.RatioImageView;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -569,6 +570,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
     }
 
     private void setTextPrice(TextView tv, String price) {
+        tv.setTypeface(OtfUtil.getBogleBold());
         if (price != null && !price.isEmpty()) {
             String pri = String.format("%.2f", Float.valueOf(price));
             MySpannableString mySpan = new MySpannableString(mContext, "¥" + pri);
