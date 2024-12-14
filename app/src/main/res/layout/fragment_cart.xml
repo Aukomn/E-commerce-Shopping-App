@@ -198,7 +198,7 @@
                         android:drawablePadding="2dp"
                         android:gravity="center"
                         android:text="去凑单"
-                        android:drawableRight="@mipmap/person_info_arrow"
+                        android:drawableRight="@mipmap/cart_arrow"
 
                         android:textColor="#FF5C6163"
                         android:textSize="@dimen/sp_12" />

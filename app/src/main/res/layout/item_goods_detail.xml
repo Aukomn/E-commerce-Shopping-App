@@ -5,7 +5,6 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="8dp"
     android:background="#ffffff"
 
     android:orientation="vertical"
@@ -68,7 +67,7 @@
 
                     android:layout_alignParentRight="true"
                     android:layout_marginRight="@dimen/dp_8"
-                    android:drawableRight="@mipmap/person_info_arrow"
+                    android:drawableRight="@mipmap/cart_arrow"
                     android:text="去凑单" />
             </RelativeLayout>
 
@@ -105,10 +104,11 @@
 
                 <CheckBox
                     android:id="@+id/cb_item_choice"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
                     android:layout_marginLeft="8dp"
+                    android:gravity="center"
                     android:layout_marginTop="@dimen/dp_36"
                     android:layout_marginRight="@dimen/dp_4"
                     android:button="@drawable/tick_selector_cart" />
@@ -118,7 +118,7 @@
                     android:layout_width="70dp"
                     android:layout_height="70dp"
                     android:layout_marginVertical="@dimen/dp_8"
-                    android:layout_marginLeft="@dimen/dp_8"
+                    android:layout_marginLeft="@dimen/dp_2"
                     android:layout_toRightOf="@+id/cb_item_choice"
                     app:riv_corner_radius="@dimen/dp_8" />
 

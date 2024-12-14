@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.MotionEvent;
@@ -49,6 +50,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 import butterknife.BindView;
 import butterknife.OnClick;
@@ -924,55 +926,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         notLocationDialog.showPopupWindow();
     }
 
-    /**
-     * 结算 - 跳转 订单确认页
-     */
-    public void doSettlement(CartListBean.MerchantList
-                                     mBean, ArrayList<String> itemIds) {
-        //判断getParentFragment()是否为空
-        SupportFragment fragment = (SupportFragment) getParentFragment();
-        if (fragment == null) {
-            fragment = this;
-        }
-        // 结算 - 跳转 我的订单 ( 订单确认 )
-        switch (mBean.getChannelType()) {
-            case 0: // 到家商家
-                fragment.start(HomeCheckoutFragment.newInstance(itemIds, mBean.getStoreId()));
-                break;
-            case 3: // 服务类商家
-                fragment.start(ServiceCheckoutFragment.newInstance(itemIds));
-                break;
-            case 2: // 跨境购商家
-                fragment.start(PlatformCheckoutFragment.newInstance(CartMode.MODE_CART, Trade.TYPE_OVERSEA, itemIds, isCouponGoods));
-                break;
-            case 1: // 实物类商家
-            case 4: // 全平台
-                if (mBean.getProductGroups() != null && mBean.getProductGroups().size() > 0) {
-                    if (mBean.getProductGroups().get(0).getProductList() != null && mBean.getProductGroups().get(0).getProductList().size() > 0) {
-                        isCouponGoods = mBean.getProductGroups().get(0).getProductList().get(0).getType() == 40;
-                    }
-                }
-                fragment.start(PlatformCheckoutFragment.newInstance(CartMode.MODE_CART, mBean.getChannelType(), itemIds, isCouponGoods));
-                break;
-            case 5: // 联盛团
-                List<CartListBean.ProductGroups> productGroups = mBean.getProductGroups();
-                int operateType = 0;
-                if (productGroups != null && !productGroups.isEmpty()) {
-                    operateType = productGroups.get(0).getOperateType();
-                }
-                fragment.start(GroupBuyCheckoutFragment.newInstance(itemIds, mBean.getPromotionId(), operateType, mBean.getGroupType() + ""));
-                break;
-        }
-        if (mBean.getChannelType() == -1 && mBean.getChannelFlag() == 1) {
-            List<CartListBean.ProductGroups> productGroups = mBean.getProductGroups();
-            int operateType = 0;
-            if (productGroups != null && !productGroups.isEmpty()) {
-                operateType = productGroups.get(0).getOperateType();
-            }
-            fragment.start(GroupBuyCheckoutFragment.newInstance(itemIds, mBean.getPromotionId(), operateType, mBean.getGroupType() + ""));
-        }
-    }
-
     private void getAdFirst() {
         getShopcarInfo();
     }
@@ -988,7 +941,6 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
     @SuppressLint("CheckResult")
     private void getShopcarInfo() {
         DialogUtil.showYJGLoadingDialog(getContext());
-        String sessionId1 = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.sessionId", "");
         LatLng latLng = ShareInfo.getInstance().getLatLng();
 
         RetrofitClient.getInstance()
@@ -1108,7 +1060,14 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     firstItemAdapter.replaceData(new ArrayList<>());
                     resetScrollHeight();
                     mCouonDec = "";
-
+                    if (throwable instanceof TimeoutException) {
+                       new Handler().post(new Runnable() {
+                           @Override
+                           public void run() {
+                               ToastUtil.alertDefault(getContext(), "网络超时");
+                           }
+                       }) ;
+                    }
 
                     Timber.e(throwable, throwable.getMessage());
                 });
@@ -1128,7 +1087,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 if (mList != null && mList.size() > 0) {
 //                    empty_rl.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
                     empty_rl.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                            mRefreshLy.getHeight()));       } else {
+                            mRefreshLy.getHeight()));
+                } else {
                     empty_rl.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 }
                 bottom_view.setVisibility(View.GONE);
@@ -1181,8 +1141,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 ((GroupFragment) parentFragment).popTo(MainFragment.class, false);
             }
         });
-
+        empty_rl.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                mRefreshLy.getHeight()));
         empty_rl.addView(emptyView);
+        mRefreshLy.requestLayout();
 
     }
 
