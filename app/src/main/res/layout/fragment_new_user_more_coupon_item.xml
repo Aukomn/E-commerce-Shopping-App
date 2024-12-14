@@ -11,15 +11,13 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:padding="@dimen/dp_3"
         android:background="@mipmap/bg_new_user_more_coupon_view"
         android:orientation="horizontal">
 
         <RelativeLayout
             android:layout_width="0dp"
             android:layout_height="65dp"
-            android:layout_marginLeft="@dimen/dp_3"
-            android:layout_marginTop="@dimen/dp_3"
-            android:layout_marginBottom="@dimen/dp_3"
             android:layout_weight="0.38"
             android:background="@drawable/bg_new_user_single_coupon_fix_item_money"
             android:orientation="vertical">

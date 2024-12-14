@@ -33,6 +33,8 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.login.AccountHelper;
+import cn.walmart.app.order.myorder.NoScrollGridLayoutManager;
+import cn.walmart.app.order.myorder.NoScrollLayoutManager;
 import cn.walmart.app.order.platform.bean.CouponInfo;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.CmsCouponBean;
@@ -296,6 +298,11 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 //                        ?View.INVISIBLE:View.VISIBLE);
             }
         };
+        if (recyclerView.getItemDecorationCount()>0){
+            for (int i = 0; i< recyclerView.getItemDecorationCount() - 1;i++){
+                recyclerView.removeItemDecorationAt(i);
+            }
+        }
         if (rowCouponNum == 1) {
             if (recyclerView.getItemDecorationCount() == 0) {
                 recyclerView.addItemDecoration(new HorizontalDividerItemDecoration.Builder(mContext)
@@ -303,11 +310,11 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                         .colorResId(R.color.color_transparent)
                         .build());
             }
-            recyclerView.setLayoutManager(new LinearLayoutManager(mContext, LinearLayoutManager.VERTICAL,
+            recyclerView.setLayoutManager(new NoScrollLayoutManager(mContext, LinearLayoutManager.VERTICAL,
                     false));
             recyclerView.setAdapter(oneAdapter);
         } else {
-            recyclerView.setLayoutManager(new GridLayoutManager(mContext, 2));
+            recyclerView.setLayoutManager(new NoScrollGridLayoutManager(mContext, 2));
 //            recyclerView.addItemDecoration(new HorizontalSpaceItemDecoration(DisplayUtil.dip2px(mContext,7f)));
             recyclerView.addItemDecoration(new GridItemDecoration.Builder(mContext)
                     .size(DisplayUtil.dip2px(mContext,7f))
@@ -444,7 +451,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
                         .colorResId(R.color.color_transparent)
                         .build());
             }
-            recyclerView.setLayoutManager(new LinearLayoutManager(mContext, LinearLayoutManager.VERTICAL,
+            recyclerView.setLayoutManager(new NoScrollLayoutManager(mContext, LinearLayoutManager.VERTICAL,
                     false));
             recyclerView.setAdapter(oneAdapter);
         } else {
