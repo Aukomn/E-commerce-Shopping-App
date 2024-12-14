@@ -122,7 +122,7 @@ public class CategoryFragment extends BaseFragment {
         binding = FragmentCategoryBinding.bind(view);
 
         binding.btnBack.setVisibility(showBack ? View.VISIBLE : View.GONE);
-        binding.btnCart.setVisibility(showBack ? View.VISIBLE : View.GONE);
+        binding.gotoCartLayout.setVisibility(showBack ? View.VISIBLE : View.GONE);
         binding.btnBack.setOnClickListener(v -> EventBus.getDefault().post(new CategoryContainerEvent()));
 
         binding.btnCart.setOnClickListener(v -> {
