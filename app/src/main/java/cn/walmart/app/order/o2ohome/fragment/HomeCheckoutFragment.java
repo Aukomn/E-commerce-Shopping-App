@@ -2569,6 +2569,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             public void onSuccess(WalmartCheckoutBean walmartCheckoutBean) {
                 DialogUtil.dismissYJGLoadingDialog();
                 Log.v("dsaassss","onSuccess==");
+                reMake = "";
                 bindGoodsInfo(walmartCheckoutBean);
             }
 
@@ -2576,6 +2577,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             public void onFailure(String code, String message) {
                 super.onFailure(code, message);
                 DialogUtil.dismissYJGLoadingDialog();
+                reMake = "";
                 Log.v("dsaassss","message=="+message);
                 //llContainer.setVisibility(View.GONE);
                 //emptyView.setVisibility(View.VISIBLE);

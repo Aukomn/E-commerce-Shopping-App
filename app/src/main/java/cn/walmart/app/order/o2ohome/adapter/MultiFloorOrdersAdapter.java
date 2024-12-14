@@ -59,6 +59,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     private BaseFragment fragment;
     private boolean isMultiFloor;//是否是多业态
     private boolean isSplitOrder;//是否是拆单
+    private boolean isTextChangedProgrammatically;//备注是否是赋值
 
     public MultiFloorOrdersAdapter(@Nullable List<WalmartCheckoutBean> data, BaseFragment fragment) {
         super(R.layout.home_checkout_multi_floor_item, data);
@@ -138,6 +139,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         SeaEditText etRemark = helper.getView(R.id.et_remark);
         String note = item.getNote();
         if(!StringUtil.isEmpty(note)){
+            isTextChangedProgrammatically = true;
             etRemark.setText(note);
         }
         etRemark.addTextChangedListener(new TextWatcher() {
@@ -152,8 +154,12 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
 
             @Override
             public void afterTextChanged(Editable s) {
-                String reMake = etRemark.getText().toString();
-                callBackListener.onItemRemark(item, reMake);
+                if (!isTextChangedProgrammatically) {
+                    String reMake = etRemark.getText().toString();
+                    callBackListener.onItemRemark(item, reMake);
+                }
+                // 重置标志位，确保下次输入时标志位是false
+                isTextChangedProgrammatically = false;
             }
         });
         helper.setText(R.id.tv_shop_name, item.getStoreName())
