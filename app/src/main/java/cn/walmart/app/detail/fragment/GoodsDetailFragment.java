@@ -22,6 +22,7 @@ import org.greenrobot.eventbus.EventBus;
 
 import java.util.Objects;
 
+import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.HyperBaseFragment;
 import cn.walmart.app.databinding.FragmentGoodsDetailBinding;
 import cn.walmart.app.detail.module.ModuleFeature;
@@ -34,6 +35,7 @@ import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
 import cn.walmart.app.platform.MainFragment;
+import cn.walmart.app.utils.AddToCartAnimator;
 import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsDetailFragment extends HyperBaseFragment {
@@ -230,7 +232,16 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                             viewModel.cartItemCount.getValue() > 0
                     ) {
                         showToast("新人价商品限购1件，超出将以原价加入购物车");
-                    }
+                    } // 加购物车动画
+                    ViewGroup rootView = (ViewGroup) getView().getRootView();
+                    AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView,     binding.viewCartIcon
+                          );
+                    addToCartAnimator.startAnimation(
+                            binding.btnAddCart,
+                            R.drawable.bg_0787f3,
+                            () ->  viewModel.addCart(getGoodsId(), 1),
+                            AddToCartAnimator.TYPE_DETAIL
+        );
                     viewModel.addCart(getGoodsId(), 1);
                 }
             } else {
