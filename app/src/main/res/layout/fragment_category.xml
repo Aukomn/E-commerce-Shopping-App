@@ -31,33 +31,73 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/dp_6"
                 android:src="@mipmap/ic_back_blank"
-                android:visibility="gone"
-                tools:visibility="visible" />
+                android:visibility="gone" />
 
-            <TextView
-                android:id="@+id/et_key"
+
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/dp_36"
                 android:layout_weight="1"
-                android:background="@drawable/shape_bg_white_co_44"
-                android:drawableLeft="@mipmap/ic_search"
-                android:drawablePadding="@dimen/dp_8"
-                android:gravity="center_vertical"
-                android:hint="@string/category_search_hint"
-                android:paddingStart="@dimen/dp_14"
-                android:paddingEnd="@dimen/dp_14"
-                android:textColor="@color/color_888E91"
-                android:textSize="13sp"
-                tools:text="搜索店铺内商品" />
+                android:background="@drawable/shape_bg_white_co_44">
 
-            <ImageView
-                android:id="@+id/btn_cart"
+
+                <ImageView
+                    android:id="@+id/iv_search_logo"
+                    android:layout_width="@dimen/dp_20"
+                    android:layout_height="@dimen/dp_20"
+                    android:layout_marginStart="@dimen/dp_12"
+                    android:padding="@dimen/dp_2"
+                    android:src="@mipmap/ic_search"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/et_key"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/dp_6"
+                    android:text="搜索店铺内商品"
+                    android:textColor="@color/color_888E91"
+                    android:textSize="@dimen/sp_13"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/iv_search_logo"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/goto_cart_layout"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/dp_16"
-                android:src="@mipmap/ic_cart_blank"
-                android:visibility="gone"
-                tools:visibility="visible" />
+                android:paddingStart="@dimen/dp_12"
+                android:paddingTop="@dimen/dp_6"
+                android:paddingBottom="@dimen/dp_6">
+
+                <ImageView
+                    android:id="@+id/btn_cart"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@mipmap/ic_cart_blank"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <cn.walmart.app.widget.BadgeValueTextView
+                    android:id="@+id/tv_cart_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/color_white"
+                    android:textSize="10sp"
+                    android:visibility="gone"
+                    app:badge_fill_color="@color/color_ff101b"
+                    app:layout_constraintCircle="@id/btn_cart"
+                    app:layout_constraintCircleAngle="45"
+                    app:layout_constraintCircleRadius="12dp"
+                    tools:text="99" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
 
         <!-- 头部总分类-->
@@ -88,7 +128,6 @@
                 android:orientation="horizontal"
                 android:overScrollMode="never"
                 android:scrollbars="none"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 tools:ignore="RtlSymmetry"
                 tools:itemCount="10"
                 tools:listitem="@layout/item_primary_category" />

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.text.TextUtils;
 
 import com.amap.api.maps2d.model.LatLng;
+import com.blankj.utilcode.util.ObjectUtils;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
@@ -19,6 +20,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.globalshop.GlobalShopFragment;
@@ -507,9 +509,9 @@ public class WidgetsGoodsCommonsHelper {
     }
 
     //点击商品图片
-    public void clickItem(GoodModuleDataBean.ListObj item) {
+    public void clickItem(String mpId) {
         // 类型 0到家商家 1实物类商家 2跨境购商家 3服务类商家
-        mFragment.start(GoodsDetailFragment.newInstance(String.valueOf(item.getMpId())));
+        mFragment.start(GoodsDetailFragment.newInstance(mpId));
     }
 
     public void clickItemAction(GoodModuleDataBean.ListObj item) {
@@ -518,13 +520,49 @@ public class WidgetsGoodsCommonsHelper {
     }
     /**
      * 有加车动效的方法
-     * @param item
+     * @param mpId 商品id
      * @param rlAddLocation 传入加车控件的位置 如没有可传null
      */
-    public void addCartNew(GoodModuleDataBean.ListObj item,int[] rlAddLocation) {
+    @SuppressLint("CheckResult")
+    public void addCartNew(String mpId, int[] rlAddLocation) {
+        //加车之前先获取实时价格，获取itemType:新人价8,普通0
+        getAddGoodsPrice(mpId,rlAddLocation);
+    }
+
+    /**
+     * 获取商品实时价格，判断是否是新人价
+     * @param mpId
+     * @param rlAddLocation
+     */
+    @SuppressLint("CheckResult")
+    private void getAddGoodsPrice(String mpId,int[] rlAddLocation){
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getProductPrice(mpId, ShareInfo.getInstance().getAreaCode(),
+                        ShareInfo.getInstance().getPositioner())
+                .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(result -> {
+                    if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
+                        List<CategoryProductsPriceEntity> productsPrice = result.getData();
+                        addCartNow(mpId,0,rlAddLocation);
+                    }else {
+                        mFragment.showToast(result.getMessage());
+                    }
+                },
+                throwable -> {
+                    mFragment.showToast("获取商品价格失败");
+                } );
+    }
+
+    /**
+     * 加车
+     */
+    private void addCartNow(String mpId,int itemType,int[] rlAddLocation){
         AddCartReq params = AddCartReq.getParams();
         AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(
-                0, 1, item.getMpId()
+                itemType, 1, mpId
         );
         params.detail = req;
         params.positioner = ShareInfo.getInstance().getPositioner();

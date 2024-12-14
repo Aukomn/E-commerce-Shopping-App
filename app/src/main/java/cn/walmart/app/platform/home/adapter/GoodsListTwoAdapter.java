@@ -275,13 +275,13 @@ public class GoodsListTwoAdapter extends BaseQuickAdapter<GoodModuleDataBean.Lis
                     .setText(R.id.tv_goods_unit, "/" + item.getPricedData().getUnit()) //  销售单位
                     .setOnClickListener(R.id.rl_top_view, v -> {
                         WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                        widgetsGoodsCommonsHelper.clickItem(item);
+                        widgetsGoodsCommonsHelper.clickItem(item.getMpId());
                     }).setOnClickListener(R.id.rlAdd, v -> {
                         if (AccountHelper.getInstance().isLogin()) {
                             WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                             int[] rlAddLocation=new int[2];
                             rlAdd.getLocationOnScreen(rlAddLocation);
-                            widgetsGoodsCommonsHelper.addCartInHomeTabs(item,rlAddLocation);
+                            widgetsGoodsCommonsHelper.addCartNew(item.getMpId(),rlAddLocation);
                         } else {
                             // 暂时使用 Activity 跳转（Fragment）
                             final Activity activity = App.getInstance().getTopActivity();

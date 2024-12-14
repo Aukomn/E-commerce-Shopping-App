@@ -267,5 +267,5 @@
     <string name="unnul_dialog_phone">已发送短信验证码到手机\n %1$s</string>
     <string name="coupon_title">满%1$d元可用</string>
     <string name="network_errormsg">没有连接到网络</string>
-    <string name="immediate_order">去订单</string>
+    <string name="immediate_order">返回订单</string>
 </resources>

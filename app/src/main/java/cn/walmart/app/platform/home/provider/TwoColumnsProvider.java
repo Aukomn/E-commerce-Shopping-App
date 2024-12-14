@@ -465,10 +465,10 @@ public class TwoColumnsProvider extends BaseItemProvider<PlatformPageMultiItem, 
                             .setText(R.id.tv_goods_sub_title, item.getSubtitle())
                             .setOnClickListener(R.id.rl_top_view, v -> {
                                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                widgetsGoodsCommonsHelper.clickItem(item);
+                                widgetsGoodsCommonsHelper.clickItem(item.getMpId());
                             }).setOnClickListener(R.id.add, v -> {
                                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                widgetsGoodsCommonsHelper.addCartNew(item,null);
+                                widgetsGoodsCommonsHelper.addCartNew(item.getMpId(),null);
                             });
                 } catch (Exception e) {
                     e.printStackTrace();

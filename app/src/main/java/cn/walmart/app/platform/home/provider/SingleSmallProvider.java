@@ -554,7 +554,7 @@ public class SingleSmallProvider extends BaseItemProvider<PlatformPageMultiItem,
                             .setText(R.id.tv_goods_sub_title, item.getSubtitle())
                             .setOnClickListener(R.id.ly_item, v -> {
                                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                widgetsGoodsCommonsHelper.clickItem(item);
+                                widgetsGoodsCommonsHelper.clickItem(item.getMpId());
                             })
                             .setOnClickListener(R.id.tv_rush_purchase, v -> {
                                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);

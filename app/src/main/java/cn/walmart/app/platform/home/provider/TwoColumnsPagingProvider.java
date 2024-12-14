@@ -536,7 +536,7 @@ public class TwoColumnsPagingProvider extends BaseItemProvider<PlatformPageMulti
                         .setText(R.id.tv_goods_sub_title, item.getSubtitle())
                         .setOnClickListener(R.id.rl_top_view, v -> {
                             WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                            widgetsGoodsCommonsHelper.clickItem(item);
+                            widgetsGoodsCommonsHelper.clickItem(item.getMpId());
                         }).setOnClickListener(R.id.add, v -> {
                     /*WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
                     widgetsGoodsCommonsHelper.clickAddButtonIfLogin(item, storeIsRest, Long.parseLong(finalPromotionId));*/
