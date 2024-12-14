@@ -545,8 +545,13 @@ public class WidgetsGoodsCommonsHelper {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
-                        List<CategoryProductsPriceEntity> productsPrice = result.getData();
-                        addCartNow(mpId,0,rlAddLocation);
+                        CategoryProductsPriceEntity productsPrice = result.getData().get(0);
+                        if( "1400".equals(productsPrice.hermesType)){
+                            addCartNow(mpId,8,rlAddLocation);
+                        }else {
+                            addCartNow(mpId,0,rlAddLocation);
+                        }
+
                     }else {
                         mFragment.showToast(result.getMessage());
                     }
