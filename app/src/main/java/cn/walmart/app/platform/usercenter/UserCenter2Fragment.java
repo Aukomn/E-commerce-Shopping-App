@@ -868,14 +868,14 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
 
                             .setOnClickListener(R.id.rl_top_view, v -> {
                                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                widgetsGoodsCommonsHelper.clickItem(categoryProductEntityToListObj(item));
+                                widgetsGoodsCommonsHelper.clickItem(String.valueOf(item.mpId));
                             }).setOnClickListener(R.id.add, v -> {
                                 if (!AccountHelper.getInstance().isLogin()) {
                                     // 登录/注册
                                     AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
                                 } else {
                                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                    widgetsGoodsCommonsHelper.addCartNew(categoryProductEntityToListObj(item),null);
+                                    widgetsGoodsCommonsHelper.addCartNew(String.valueOf(item.mpId),null);
                                 }
 
                             });

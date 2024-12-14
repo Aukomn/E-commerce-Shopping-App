@@ -98,12 +98,14 @@ public class LinkDataUtil {
             case "7"://任务组（不清楚是什么）
                 break;
             case "8"://加车动作
-                if (bean.getRef() != null && bean.getRef().size() > 0) {
-                    long mpId1 = bean.getRef().get(0).getMpId();
-                    WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                    GoodModuleDataBean.ListObj item = new GoodModuleDataBean.ListObj();
-                    item.setMpId(String.valueOf(mpId1));
-                    widgetsGoodsCommonsHelper.addCartNew(item,null);
+                if (AccountHelper.getInstance().isLogin()) {
+                    if (bean.getRef() != null && bean.getRef().size() > 0) {
+                        long mpId1 = bean.getRef().get(0).getMpId();
+                        WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
+                        widgetsGoodsCommonsHelper.addCartNew(String.valueOf(mpId1),null);
+                    }
+                }else {
+                    goToLogin();
                 }
                 break;
             default:
