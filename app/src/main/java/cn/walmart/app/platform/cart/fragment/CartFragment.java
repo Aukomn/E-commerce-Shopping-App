@@ -1348,6 +1348,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     }
                 }
             });
+            // 为列表项添加进入动画
+//            baseViewHolder.itemView.setTranslationY(100); // 设置初始偏移量
+//            baseViewHolder.itemView.animate()
+//                    .translationY(0) // 设置目标偏移量为0
+//                    .setDuration(300) // 设置动画持续时间
+//                    .start(); // 开始动画
 //            if (!TextUtils.isEmpty(cartStoreListBean.getDeliveryType())) {
             switch (cartStoreListBean.getDeliveryType()) {
                 case 1:
@@ -1480,7 +1486,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     status.setText("正常");
                     break;
                 case CartConstant.CART_PRODUCT_INSUFFICIENT_INVENTORY:
-                    status.setText("库存不足");
+                    status.setText("商品补货中");
                     break;
                 case CartConstant.CART_PRODUCT_INVENTORY_SHORTAGE:
                     status.setText("库存紧张");
