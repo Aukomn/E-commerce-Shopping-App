@@ -222,7 +222,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     private HashMap<String, Boolean> flagCartFlagMap = new LinkedHashMap<>();
 
     @OnClick({R.id.iv_message,
-            R.id.tv_check_orders, R.id.ly_pre_payment,
+            R.id.my_orderbt, R.id.ly_pre_payment,
             R.id.ly_pre_distribution, R.id.ly_distribution, R.id.ly_consumed_order, R.id.ly_refund_after_sales
             , R.id.tv_login_or_register, R.id.coupon_ly, R.id.iv_avatar, R.id.ly_about, R.id.ly_card, R.id.ly_pre_service,
             R.id.ly_receive_address})
@@ -254,7 +254,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 }
 
                 break;
-            case R.id.tv_check_orders:
+            case R.id.my_orderbt:
                 // 查看全部订单 (我的订单)
                 startOrdersIfLogin(OrderFragment.TYPE_ALL, false);
                 break;

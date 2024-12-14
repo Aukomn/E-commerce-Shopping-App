@@ -1478,6 +1478,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             public void onBind(BaseViewHolder holder, int position) {
                 LinearLayout ll_ShopView=holder.getView(R.id.ll_ShopView);
                 RecyclerView tv_goods_list_New=holder.getView(R.id.tv_goods_list_New);
+                ImageView iv_newpeopleicon=holder.getImageView(R.id.iv_newpeopleicon);
                 NoScrollLayoutManager layoutManager2 = new NoScrollLayoutManager(getActivity());
                 layoutManager2.setOrientation(LinearLayoutManager.VERTICAL);
                 tv_goods_list_New.setLayoutManager(layoutManager2);

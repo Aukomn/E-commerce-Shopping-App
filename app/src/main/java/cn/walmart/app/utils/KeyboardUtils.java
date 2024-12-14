@@ -69,6 +69,16 @@ public class KeyboardUtils {
         }
         hideSoftInput(view);
     }
+    /**
+     * 隐藏软键盘
+     * */
+    public static void hideSoftKeyboard(Activity act){
+        InputMethodManager manager = (InputMethodManager) act.getSystemService(Activity.INPUT_METHOD_SERVICE);
+        View focus = act.getCurrentFocus();
+        manager.hideSoftInputFromWindow(
+                focus == null ? null : focus.getWindowToken(),
+                InputMethodManager.HIDE_NOT_ALWAYS);
+    }
 
     /**
      * 软键盘切换

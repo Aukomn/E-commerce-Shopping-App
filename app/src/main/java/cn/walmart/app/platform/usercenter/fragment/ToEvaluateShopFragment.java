@@ -13,6 +13,7 @@ import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.core.content.FileProvider;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 
 import android.os.Environment;
@@ -45,6 +46,7 @@ import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
 import com.sobot.chat.utils.ToastUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+import com.wanglu.photoviewerlibrary.PhotoViewer;
 import com.zhihu.matisse.Matisse;
 import com.zhihu.matisse.MimeType;
 import com.zhihu.matisse.internal.entity.CaptureStrategy;
@@ -63,6 +65,7 @@ import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
 import cn.walmart.app.launcher.bean.EntryTerm;
+import cn.walmart.app.order.aftersales.fragment.AfterSaleDetailsFragment;
 import cn.walmart.app.order.comment.bean.AddCommentGoodsBean;
 import cn.walmart.app.order.comment.widget.GoodsCommentAddScoreView;
 import cn.walmart.app.order.myorder.NoScrollLayoutManager;
@@ -83,6 +86,7 @@ import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.KeyboardUtils;
 import cn.walmart.app.utils.NewGlideEngine;
 import cn.walmart.app.utils.UrlUtils;
+import cn.walmart.app.view.Round8ImageView;
 import cn.walmart.app.widget.StateButton;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -170,6 +174,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
     StateButton btn_yijianHP;
     @BindView(R.id.llAllLayoutView)
     LinearLayout llAllLayoutView;
+    @BindView(R.id.scrollview)
+    NestedScrollView scrollview;
 
     private int imageSelPosinfather;
     private int imageSelPosinson;
@@ -206,6 +212,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
             EventBus.getDefault().register(this);
         }
         initView();
+        hideParentSoftKeyborad();
     }
 //    private List<LocalMedia> selectList = new ArrayList<>();
 
@@ -383,6 +390,23 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
 
     }
+    protected void hideParentSoftKeyborad(){
+        //以前的：点空白处隐藏软键盘
+        scrollview.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                switch (event.getAction()) {
+                    case MotionEvent.ACTION_DOWN:
+                        KeyboardUtils.hideSoftKeyboard(getActivity());
+                        break;
+                    case MotionEvent.ACTION_MOVE:
+                        KeyboardUtils.hideSoftKeyboard(getActivity());
+                        break;
+                }
+                return false;
+            }
+        });
+    }
     private void setLayoutVieweHeight(){
         int heightInPxTop = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, ll_PJView.getHeight(), getResources().getDisplayMetrics());
         int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, ll_serviceView.getHeight(), getResources().getDisplayMetrics());
@@ -498,7 +522,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
 
                     @Override
                     public void onBind(BaseViewHolder holder, int position3) {
-                        ImageView iv_imageshow=holder.getImageView(R.id.iv_imageshow);
+                        Round8ImageView iv_imageshow=holder.getView(R.id.iv_imageshow);
                         TextView tv_Addimage=holder.getTextView(R.id.tv_Addimage);
                         ImageView iv_remove=holder.getImageView(R.id.iv_remove);
                         RelativeLayout rl_ImageView=holder.getView(R.id.rl_ImageView);
@@ -529,6 +553,34 @@ public class ToEvaluateShopFragment extends BaseFragment {
                             rl_ImageView.setVisibility(View.VISIBLE);
 
                         }
+                        iv_imageshow.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View view) {
+                                List<String> imageList=new ArrayList<>();
+                                imageList.clear();
+                                for (int i = 0; i < orderlist.get(position).getSelectList().size()-1; i++) {
+                                    imageList.add(orderlist.get(position).getSelectList().get(i).getPath());
+                                }
+                                PhotoViewer.INSTANCE
+                                        //设置图片数据
+                                        .setData((ArrayList<String>)  imageList)
+                                        //设置当前位置
+                                        .setCurrentPage(position3)
+                                        .setIndicatorType("INDICATOR_TYPE_TEXT")
+                                        //设置图片控件容器
+                                        //他需要容器的目的是
+                                        //显示缩放动画
+                                        .setImgContainer(recy_imageView)
+                                        //设置图片加载回调
+                                        .setShowImageViewInterface((imageView, url) -> {
+                                            Glide.with(getActivity())
+                                                    .load(url)
+                                                    .into(imageView);
+                                        })
+                                        //启动界面
+                                        .start(ToEvaluateShopFragment.this);
+                            }
+                        });
                         iv_remove.setOnClickListener(new View.OnClickListener() {
                             @Override
                             public void onClick(View view) {
@@ -734,6 +786,9 @@ public class ToEvaluateShopFragment extends BaseFragment {
 //                serviceRate=5+"";
                 for (int i=0;i<orderlist.size();i++){
                     orderlist.get(i).setTypePJ("0");
+                    if(orderlist.get(i).getEvaluateTagNamesDTOList()!=null){
+                        orderlist.get(i).getEvaluateTagNamesDTOList().clear();
+                    }
                 }
                 KeyboardUtils.showSoftInput(editTextInput);
                 baseRVAdapterAll.notifyDataSetChanged();
@@ -871,25 +926,30 @@ public class ToEvaluateShopFragment extends BaseFragment {
             List<CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO> evaluateItemsDTOS=new ArrayList<>();
 
             String ids = "";
-            for (int ii=0;ii<orderlist.get(i).getEvaluateTagNamesDTOList().size();ii++){
-
-                if(orderlist.get(i).getEvaluateTagNamesDTOList().get(ii).isSelect()){
-                    if (!ids.equals(orderlist.get(i).getEvaluateTagNamesDTOList().get(ii).evaluateTagId)){
-                        CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO evaluateItemsDTO=new CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO();
-                        ArrayList<String> nameList = new ArrayList<>();
-                        evaluateItemsDTO.evaluateTagId=orderlist.get(i).getEvaluateTagNamesDTOList().get(ii).evaluateTagId;
-                        nameList.add(orderlist.get(i).getEvaluateTagNamesDTOList().get(ii).evaluateTagNames);
-                        evaluateItemsDTO.chooseTags = nameList;
-                        evaluateItemsDTOS.add(evaluateItemsDTO);
-                    }else {
+            List<ShopBiaoQianDataBean.evaluateTagNamesDTO> tagList = orderlist.get(i).getEvaluateTagNamesDTOList();
+            for (int ii=0;ii<tagList.size();ii++){
+                ShopBiaoQianDataBean.evaluateTagNamesDTO bean = tagList.get(ii);
+                String id = bean.evaluateTagId;
+                if (bean.isSelect()){
+                    if (ids.equals(id)){
                         for (CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO dto : evaluateItemsDTOS){
-                            if (ids.equals(dto.evaluateTagId)){
-                                dto.chooseTags.add(orderlist.get(i).getEvaluateTagNamesDTOList().get(ii).evaluateTagNames);
+                            if (dto.evaluateTagId.equals(id)){
+                                List<String> nameList = dto.chooseTags;
+                                nameList.add(bean.evaluateTagNames);
+                                break;
                             }
                         }
+                    }else {
+                        ids = id;
+                        CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO evaluateItemsDTO=new CommentNewAddBean.UserMPCommentListDTO.EvaluateItemsDTO();
+                        ArrayList<String> nameList = new ArrayList<>();
+                        evaluateItemsDTO.evaluateTagId=bean.evaluateTagId;
+                        nameList.add(bean.evaluateTagNames);
+                        evaluateItemsDTO.chooseTags = nameList;
+                        evaluateItemsDTOS.add(evaluateItemsDTO);
                     }
                 }
-                ids = orderlist.get(i).getEvaluateTagNamesDTOList().get(ii).evaluateTagId;
+
 
             }
             userMPCommentListDTO.evaluateItems=evaluateItemsDTOS;
