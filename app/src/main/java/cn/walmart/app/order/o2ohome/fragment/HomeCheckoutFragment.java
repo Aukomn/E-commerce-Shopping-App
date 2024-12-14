@@ -1979,8 +1979,14 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         if (paymentChannelVOList == null) {
             return;
         }
-        mRechargeChannelItemAdapter.setNewData(paymentChannelList);
-        mRechargeChannelItemPopupAdapter.setNewData(paymentChannelList);
+        //默认勾选第一个
+        if(paymentChannelList.size() > 0){
+            paymentChannelList.get(0).setChoice(true);
+            refreshSelectedPayment(paymentChannelList.get(0));
+            refreshSelectedPopupPayment(paymentChannelList.get(0));
+        }
+        /*mRechargeChannelItemAdapter.setNewData(paymentChannelList);
+        mRechargeChannelItemPopupAdapter.setNewData(paymentChannelList);*/
     }
 
     public class RechargeChannelItemAdapter extends BaseQuickAdapter<PaymentChannelVO, BaseViewHolderExt> {

@@ -1,12 +1,13 @@
 package cn.walmart.app.platform.home.adapter;
 
+import static cn.walmart.app.utils.AppCommonValueUtils.setTextPriceNoUnit;
+
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.SpannableStringBuilder;
@@ -43,7 +44,7 @@ import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.utils.AppCommonValueUtils;
 import cn.walmart.app.utils.BitmapUtils;
-import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.CenteredImageSpan;
@@ -250,15 +251,17 @@ public class GoodsListTwoAdapter extends BaseQuickAdapter<GoodModuleDataBean.Lis
             }
             //价格
             TextView tvPrice = helper.getView(R.id.tv_recommend_goods_price);
-            if (textIsBold){
+            tvPrice.setTypeface(OtfUtil.getBogleBold());
+            /*if (textIsBold){
                 tvPrice.setTypeface(Typeface.defaultFromStyle(Typeface.BOLD));
             }else {
                 tvPrice.setTypeface(Typeface.DEFAULT);
-            }
+            }*/
+
             /*if (textSize>0){
                 tvPrice.setTextSize(ScreenUtil.px2dp(textSize));
             }*/
-            tvPrice.setText(PriceUtils.getPrice("" + PriceUtils.zHuan2(realPrice)));
+            setTextPriceNoUnit(mContext,tvPrice,realPrice,18,12);
             //划线价
             TextView tvPrice2 = helper.getView(R.id.tv_price2);
             if (item.getStrikeThroughPrice() != null && !item.getStrikeThroughPrice().isEmpty()){

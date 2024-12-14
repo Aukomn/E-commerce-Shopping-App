@@ -10,6 +10,7 @@ import android.text.SpannableStringBuilder;
 import android.text.style.AbsoluteSizeSpan;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.listener.PermissionGrantedResponse;
@@ -151,5 +152,22 @@ public class AppCommonValueUtils {
         }
         LogUtils.d("计算价格","realPrice=="+realPrice);
         return realPrice;
+    }
+
+
+    public static void setTextPriceNoUnit(Context mContext,TextView tv, double price,int start,int end) {
+        tv.setTypeface(OtfUtil.getBogleBold());
+        if (price > 0) {
+            DecimalFormat df = new DecimalFormat("0.##");
+            String pri = df.format(price);
+            MySpannableString mySpan = new MySpannableString(mContext, pri);
+            mySpan.size(start);
+            if (pri.contains(".")){
+                mySpan.first(pri.substring(pri.indexOf("."))).size(end);
+            }
+            tv.setText(mySpan);
+        } else {
+            tv.setText("");
+        }
     }
 }

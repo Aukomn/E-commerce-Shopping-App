@@ -1,20 +1,23 @@
 package cn.walmart.app.platform.home.provider;
 
+import static cn.walmart.app.utils.AppCommonValueUtils.getRealPirce;
+import static cn.walmart.app.utils.AppCommonValueUtils.setTextPriceNoUnit;
+
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
+import android.text.style.ImageSpan;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -27,6 +30,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import com.amap.api.maps2d.model.LatLng;
+import com.blankj.utilcode.util.ObjectUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
@@ -39,9 +43,9 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
@@ -49,7 +53,7 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.constant.SysGlobal;
+import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.login.AccountHelper;
@@ -67,11 +71,9 @@ import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
 import cn.walmart.app.utils.AppCommonValueUtils;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.LogUtils;
-import cn.walmart.app.utils.PriceUtils;
+import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.ScreenUtil;
-import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.CenteredImageSpan;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -324,29 +326,32 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 }
             }
             if ("1400".equals(item.getHermesType())){//是否有新人价标签
-                holder.setVisible(R.id.iv_new_customer_notice_flag, true);
-                holder.setGone(R.id.tv_home_new_customer_address, !StringUtil.isEmpty(mpName));
+                //holder.setVisible(R.id.iv_new_customer_notice_flag, true);
+                //holder.setGone(R.id.tvGoodsName, !StringUtil.isEmpty(mpName));
                 //holder.setText(R.id.tv_home_new_customer_address, "           "+mpName);
-                SpannableStringBuilder spannableString1 = new SpannableStringBuilder("");
+                /*SpannableStringBuilder spannableString1 = new SpannableStringBuilder("");
                 spannableString1.append(" ");  // 添加一个空格占位，便于图片显示位置调整
                 CenteredImageSpan centeredImageSpan = new CenteredImageSpan(mContext.getResources().getDrawable(R.mipmap.icon_home_new_customer_notice));
                 spannableString1.setSpan(centeredImageSpan, spannableString1.length() - 1, spannableString1.length(), 0);
-                spannableString1.append(item.getMpName());
-                holder.setText(R.id.tv_home_new_customer_address, spannableString1);
+                spannableString1.append(item.getMpName());*/
+                SpannableString sb = new SpannableString(" "+item.getMpName());
+                Drawable drawable = Objects.requireNonNull(ContextCompat.getDrawable(mContext,
+                        R.mipmap.icon_home_new_customer_notice));
+                drawable.setBounds(0, 0, drawable.getMinimumWidth(), drawable.getMinimumHeight());
+                //imageSpan使用drawable
+                ImageSpan imageSpan = new ImageSpan(drawable);
+                sb.setSpan(imageSpan,0,1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                holder.setText(R.id.tvGoodsName, sb);
             }else {
-                holder.setGone(R.id.iv_new_customer_notice_flag, false);
-                holder.setText(R.id.tv_home_new_customer_address, mpName);
+                //holder.setGone(R.id.iv_new_customer_notice_flag, false);
+                holder.setText(R.id.tvGoodsName, mpName);
             }
             TextView tvPrice = holder.getView(R.id.tv_new_customer_go_shopping_real_price);
-            if (textIsBold){
-                tvPrice.setTypeface(Typeface.defaultFromStyle(Typeface.BOLD));
-            }else {
-                tvPrice.setTypeface(Typeface.DEFAULT);
-            }
+            tvPrice.setTypeface(OtfUtil.getBogleBold());
             if (textSize>0){
-                tvPrice.setTextSize(ScreenUtil.px2dp(textSize));
+                //tvPrice.setTextSize(ScreenUtil.px2dp(textSize));
             }
-            tvPrice.setText(getPrice("" + PriceUtils.zHuan2(realPrice)));
+            setTextPriceNoUnit(mContext,tvPrice,realPrice,18,12);
 
             holder.setOnClickListener(R.id.ll_new_customer_item, v -> {
                 WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
@@ -432,7 +437,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                             setProviderTitle(helper,multiItem.getModuleListBean().getTemplateVariable());
                         }
                         //获取价格再一起显示
-                        getPriceStockList(result.getListObj());
+                        getGoodsPrice(result.getListObj());
                     }
                 }, throwable -> {
                     if(mPageNum == 1){
@@ -490,12 +495,61 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     }
 
     /**
-     * 获取对应商品的实时价格
-     * @param listObj
+     * 获取实时价格
+     *
+     * @param list
      */
     @SuppressLint("CheckResult")
+    private void getGoodsPrice(List<GoodModuleDataBean.ListObj> list) {
+        StringBuffer sb = new StringBuffer();
+        for (int i = 0; i < list.size(); i++) {
+            if (i == list.size() - 1) {
+                sb.append(list.get(i).getMpId());
+            } else {
+                sb.append(list.get(i).getMpId()).append(",");
+            }
+        }
+        if (!sb.toString().isEmpty()) {
+            RetrofitClient.getInstance()
+                    .getNewApiService()
+                    .getProductPrice(sb.toString(), ShareInfo.getInstance().getAreaCode(),
+                            ShareInfo.getInstance().getPositioner())
+                    .compose(mFragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(result -> {
+                        if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
+                            List<CategoryProductsPriceEntity> productsPrice = result.getData();
+                            for (GoodModuleDataBean.ListObj obj : list) {//商品列表匹配价格
+                                String id = obj.getMpId();
+                                for (CategoryProductsPriceEntity entity : productsPrice) {
+                                    String id2 = String.valueOf(entity.getMpId());
+                                    if (id2.equals(id)) {
+                                        obj.setHermesType(String.valueOf(entity.hermesType));
+                                        double price = getRealPirce(entity.salePriceWithTax, String.valueOf(entity.memberPrice), String.valueOf(entity.hermesPrice));
+                                        obj.setPrice(String.valueOf(price));
+                                        break;
+                                    }
+                                }
+
+                            }
+                            if (mPageNum == 1){
+                                customerNewTryBuyViewAdapter.setNewData(list);
+                            }else {
+                                customerNewTryBuyViewAdapter.addData(list);
+                            }
+                            customerNewTryBuyViewAdapter.notifyDataSetChanged();
+                        }
+
+                    }, throwable -> {
+                        Timber.e(throwable, throwable.getMessage());
+                    });
+        }
+    }
+
+
+    /*@SuppressLint("CheckResult")
     public void getPriceStockList(List<GoodModuleDataBean.ListObj> listObj) {
-        List<GoodModuleDataBean.ListObj> targetList = new ArrayList<>();
         ArrayList<String> goodsIdList = new ArrayList<>();
         for (GoodModuleDataBean.ListObj obj : listObj) {
             goodsIdList.add(obj.getMpId()+"");
@@ -508,11 +562,25 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
+                    List<GoodModuleDataBean.ListObj> targetList = new ArrayList<>();
                     if(result != null && result.getData() != null){
                         int i = 0;
                         for (GoodModuleDataBean.ListObj obj : listObj) {
                             targetList.add(i, choiceSaleAction(listObj,obj,result.getData(),i));
                             i++;
+                        }
+                        List<CategoryProductsPriceEntity> productsPrice = result.getData();
+                        for (GoodModuleDataBean.ListObj obj : list) {//商品列表匹配价格
+                            String id = obj.getMpId();
+                            for (CategoryProductsPriceEntity entity : productsPrice) {
+                                String id2 = String.valueOf(entity.getMpId());
+                                if (id2.equals(id)) {
+                                    double price = getRealPirce(entity.salePriceWithTax, String.valueOf(entity.memberPrice), String.valueOf(entity.hermesPrice));
+                                    obj.setPrice(String.valueOf(price));
+                                    break;
+                                }
+                            }
+
                         }
                     }
 
@@ -527,7 +595,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 }, throwable -> {
                     Timber.e(throwable, throwable.getMessage());
                 });
-    }
+    }*/
     private GoodModuleDataBean.ListObj choiceSaleAction(List<GoodModuleDataBean.ListObj> targetList, GoodModuleDataBean.ListObj obj, List<PriceNewBean.Data> list, int targetNum){
         for(int i = 0 ; i < list.size(); i++){
             PriceNewBean.Data entity = list.get(i);
