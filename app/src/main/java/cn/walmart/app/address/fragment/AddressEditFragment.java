@@ -294,7 +294,7 @@ public class AddressEditFragment extends BaseFragment {
         if (locationPopup != null && locationPopup.isShowing()) {
             locationPopup.dismiss();
         }
-        if (nameListPopup != null && locationPopup.isShowing()) {
+        if (nameListPopup != null && nameListPopup.isShowing()) {
             nameListPopup.dismiss();
         }
     }
