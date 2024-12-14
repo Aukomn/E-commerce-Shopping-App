@@ -12,7 +12,8 @@ import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.detail.fragment.GoodsDetailFragment;
-import cn.walmart.app.event.CategoryEvent;
+import cn.walmart.app.category.CategoryBackFragment;
+
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
@@ -69,18 +70,21 @@ public class LinkDataUtil {
                 startToAppPage(mFragment, bean);
                 break;
             case "5"://搜索(类目)
-                mFragment.popTo(MainFragment.class, false);
-                EventBus.getDefault().post(new TabBarEvent()
-                        .setPageType(TabBarEvent.PAGE_HOME)
-                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
-                        .setIndex(MainFragment.TAB_INDEX_DISCOVER));
+//                mFragment.popTo(MainFragment.class, false);
+//                EventBus.getDefault().post(new TabBarEvent()
+//                        .setPageType(TabBarEvent.PAGE_HOME)
+//                        .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+//                        .setIndex(MainFragment.TAB_INDEX_DISCOVER));
                 List<RefBean> categoryRef = bean.getRef();
                 if (categoryRef != null && categoryRef.size() > 0) {
-                    CategoryEvent categoryEvent = new CategoryEvent();
+//                    CategoryEvent categoryEvent = new CategoryEvent();
                     String categoryCode = categoryRef.get(0).getCategoryCode();
-                    categoryEvent.setCategoryId(categoryCode);
-                    EventBus.getDefault().post(categoryEvent);
+//                    categoryEvent.setCategoryId(categoryCode);
+//                    EventBus.getDefault().post(categoryEvent);
+                    mFragment.start(CategoryBackFragment.newInstance(true, categoryCode));
                 }
+
+
                 break;
             case "6"://营销页
                 String pageName = bean.getData();
