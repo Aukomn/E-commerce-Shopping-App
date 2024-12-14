@@ -350,7 +350,6 @@
                 android:id="@+id/ivLocation"
                 android:layout_width="@dimen/dp_20"
                 android:layout_height="@dimen/dp_20"
-                android:src="@mipmap/gps_icon"
                 android:layout_marginStart="@dimen/dp_8"
                 app:layout_constraintTop_toTopOf="@id/vSearch"
                 app:layout_constraintBottom_toBottomOf="@id/vSearch"
