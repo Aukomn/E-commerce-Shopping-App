@@ -824,9 +824,6 @@ public class PlatformHomeFragment extends BaseFragment {
                 .subscribe(result -> {
                     if (result.isSuccessful()) {
                         //更新标志位(0:不更新,1:更新)
-                        if (AppUtil.getAppVersionName(getContext()).equals(result.getData().versionCode)) {
-                            return;
-                        }
                         //result.getData().updateFlag = 1;//测试用，让它更新
                         if (result.getData().updateFlag != 0) {
                             if (AppUtil.getAppVersionName(getContext()).equals(result.getData().versionCode)) {
@@ -842,7 +839,7 @@ public class PlatformHomeFragment extends BaseFragment {
     }
 
     private void getUpdateInfo(String url, String describe, boolean forcedUpgrade, String versionCode) {
-//        getAgreeInfo(url, describe, forcedUpgrade, versionCode);
+        getAgreeInfo(url, describe, forcedUpgrade, versionCode);
     }
 
 

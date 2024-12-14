@@ -77,6 +77,7 @@ import cn.walmart.app.pay.dialog.PayPassView;
 import cn.walmart.app.pay.fragment.PaymentResultFragment;
 import cn.walmart.app.pay.model.PayGatewayInfo;
 import cn.walmart.app.platform.membercode.mode.PaymentChannelVO;
+import cn.walmart.app.popup.PaymentTipsPopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.JsonHelper;
@@ -341,7 +342,17 @@ public class PaymentMethodPopup extends BasePopupWindow {
                     .setText(R.id.tv_promotion_msg, item.getApp_des())
                     .setGone(R.id.tv_promotion_msg, !TextUtils.isEmpty(item.getApp_des()))
                     .setGone(R.id.tv_gift_card_tips, PaymentChannelVO.TYPE_WFT_GIFT_CARD.equals(item.getApp_id()))
-                    .setText(R.id.tv_channel_name, item.getApp_display_name());
+                    .setText(R.id.tv_channel_name, item.getApp_display_name())
+                    .setOnClickListener(R.id.tv_promotion_msg, (view) -> {
+                        if(StringUtil.isEmpty(item.getMsgDesc()) && StringUtil.isEmpty(item.getMsgUrl())){
+                            return;
+                        }
+                        new PaymentTipsPopup(getContext())
+                                .setImg(item.getMsgUrl())
+                                .setContent(item.getMsgDesc())
+                                .setRightText("我知道了")
+                                .showPopupWindow();
+                    });
 //                    .setOnCheckedChangeListener(R.id.cb_item_choice, (buttonView, isChecked) -> {
 //                        if (isChecked) {
 //                            final List<PaymentChannelVO> data = getData();
