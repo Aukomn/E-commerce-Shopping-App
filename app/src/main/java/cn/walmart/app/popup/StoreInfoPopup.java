@@ -72,7 +72,7 @@ public class StoreInfoPopup extends BasePopupWindow {
             itemList.add(storeInfoItemBean);
             StoreInfoItemBean storeInfoItemBean2 = new StoreInfoItemBean();
             storeInfoItemBean2.setTitle("门店地址");
-            storeInfoItemBean2.setContent(storeInfo.getProvinceName() + storeInfo.getRegionName() + storeInfo.getDetailAddress());
+            storeInfoItemBean2.setContent(storeInfo.getProvinceName() + storeInfo.getCityName() + storeInfo.getRegionName() + storeInfo.getDetailAddress());
             itemList.add(storeInfoItemBean2);
             StoreInfoItemBean storeInfoItemBean3 = new StoreInfoItemBean();
             storeInfoItemBean3.setTitle("门店联系方式");
