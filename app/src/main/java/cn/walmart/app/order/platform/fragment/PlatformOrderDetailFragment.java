@@ -1478,7 +1478,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             public void onBind(BaseViewHolder holder, int position) {
                 LinearLayout ll_ShopView=holder.getView(R.id.ll_ShopView);
                 RecyclerView tv_goods_list_New=holder.getView(R.id.tv_goods_list_New);
-                ImageView iv_newpeopleicon=holder.getImageView(R.id.iv_newpeopleicon);
                 NoScrollLayoutManager layoutManager2 = new NoScrollLayoutManager(getActivity());
                 layoutManager2.setOrientation(LinearLayoutManager.VERTICAL);
                 tv_goods_list_New.setLayoutManager(layoutManager2);
@@ -3304,6 +3303,14 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
             RatioImageView iv_picture=helper.getView(R.id.iv_picture);
             TextView tv_qiqtianwuliyou=helper.getView(R.id.tv_qiqtianwuliyou);
+            ImageView iv_newpeopleicon=helper.getView(R.id.iv_newpeopleicon);
+
+            if(item.getNewPriceFlag()==1){
+                iv_newpeopleicon.setVisibility(View.VISIBLE);
+            }else {
+                iv_newpeopleicon.setVisibility(View.GONE);
+
+            }
             Log.d("====","ReturnPolicy=="+item.getReturnPolicy());
             if(!TextUtils.isEmpty(item.getReturnPolicy())){
                 tv_qiqtianwuliyou.setVisibility(View.VISIBLE);

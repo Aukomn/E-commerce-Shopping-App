@@ -713,7 +713,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 homePageLocation(true);
             }
             // 接口请求 - 站内更新
-            updataAPKData();
+//            updataAPKData();
             new Handler().postDelayed(new Runnable() {
                 @Override
                 public void run() {
