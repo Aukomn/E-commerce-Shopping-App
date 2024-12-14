@@ -111,13 +111,20 @@
 
     </RelativeLayout>
 
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="44dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingLeft="12dp"
         android:paddingRight="12dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
         <TextView
             android:id="@+id/tv_placement_location_tips"
@@ -126,8 +133,12 @@
             android:drawableRight="@mipmap/settlement_page_weizhi_icon"
             android:drawablePadding="6dp"
             android:text="若联系不上您，骑手将放指定位置"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:textColor="#ff111314"
             android:textSize="14sp" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/tv_location_index"
@@ -136,11 +147,12 @@
             android:layout_alignParentRight="true"
             android:drawableRight="@mipmap/arrow_dark_big"
             android:drawablePadding="4dp"
-            android:text="请选择"
+            android:hint="请选择"
+            android:textColorHint="#888E91"
             android:textColor="#ff111314"
             android:textSize="14sp" />
 
-    </RelativeLayout>
+    </LinearLayout>
 
     <!--配送费-->
     <cn.walmart.app.order.layout.DistributeFeeLayout
