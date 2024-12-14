@@ -35,6 +35,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.adapter.MainNavAdapter;
+import cn.walmart.app.platform.home.adapter.MainNavigationListAdapter;
 import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.ListBean;
 import cn.walmart.app.platform.home.bean.MainNavAdapterBean;
@@ -161,69 +162,31 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 }
             }
             //设置大金刚区数据
-            //每行显示的数量
-            //todo 制造假数据，调整UI
-//            bigList = setNavList(13);
-//            smallList = setNavList(4);
-            int clo = bigList.size() / row;
+            int clo = ((bigList.size()-1) / row) + 1;//每行显示的最大数量
             if (bigList.size()>0){
                 rvBig.setVisibility(View.VISIBLE);
-                MainNavAdapter bigAdapter;
-                if (row > 1){
-                    if (bigList.size() % row > 0){
-                        clo++;
+                MainNavigationListAdapter listAdapter = new MainNavigationListAdapter(clo, new MainNavigationListAdapter.MainNavOnClick() {
+                    @Override
+                    public void onClick(MainNavAdapterBean bean) {
+                        LinkDataUtil.setLinkClick(mFragment,bean.getLink());
                     }
-                    if (clo>5){//横向滑动
-                        rvBig.setLayoutManager(new GridLayoutManager(mContext,row,RecyclerView.HORIZONTAL,false));
-                        bigAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav3);
-
-                        int c = (bigList.size()-1) / row +1;//列数
-                        int start = -1;
-                        // 进行转换并输出
-                        ArrayList<List<MainNavAdapterBean>> bigListMap = new ArrayList();
-                        for (int r = 1; r <= row; r++) {
-                            ArrayList<MainNavAdapterBean> list = new ArrayList();
-                            for (int index = 0; index < bigList.size(); index++) {
-                                if (index > start && index < r * c){
-                                    start = index;
-                                    list.add(bigList.get(index));
-                                }
-                            }
-                            bigListMap.add(list);
-                        }
-                        bigList.clear();
-                        for (int cl = 0;cl < c;cl++){
-                            for (int m = 0;m<bigListMap.size();m++){
-                                List<MainNavAdapterBean> rowList = bigListMap.get(m);
-                                int index = cl;
-                                if (cl > rowList.size()){
-                                    index = rowList.size()-1;
-                                }
-                                if(rowList.size() > index){
-                                    bigList.add(rowList.get(index));
-                                }
-
-                            }
-                        }
-                    }else{//均分
-                        rvBig.setLayoutManager(new GridLayoutManager(mContext,clo));
-                        bigAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav);
-                    }
-                }else {
-                    if (clo>5){//横向滑动
-                        rvBig.setLayoutManager(new LinearLayoutManager(mContext,RecyclerView.HORIZONTAL,false));
-                        bigAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav2);
-                    }else {//整屏均分
-                        rvBig.setLayoutManager(new GridLayoutManager(mContext,bigList.size()));
-                        bigAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav);
-                    }
-                }
-                rvBig.setAdapter(bigAdapter);
-                bigAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
-                    MainNavAdapterBean bean = bigAdapter.getData().get(i);
-                    LinkDataUtil.setLinkClick(mFragment,bean.getLink());
                 });
-                bigAdapter.setNewData(bigList);
+                rvBig.setLayoutManager(new LinearLayoutManager(mContext));
+                rvBig.setAdapter(listAdapter);
+                //根据行数，将list拆分为多个list
+                int start = -1;
+                ArrayList<List<MainNavAdapterBean>> bigListList = new ArrayList();
+                for (int r = 1; r <= row; r++) {
+                    ArrayList<MainNavAdapterBean> list = new ArrayList();
+                    for (int index = 0; index < bigList.size(); index++) {
+                        if (index > start && index < r * clo){
+                            start = index;
+                            list.add(bigList.get(index));
+                        }
+                    }
+                    bigListList.add(list);
+                }
+                listAdapter.setNewData(bigListList);
             }else {
                 rvBig.setVisibility(View.GONE);
             }

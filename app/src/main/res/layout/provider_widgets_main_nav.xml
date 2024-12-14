@@ -97,25 +97,34 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scaleType="fitXY" />
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rv_big_function"
+                <HorizontalScrollView
+                    android:id="@+id/vBig"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingTop="@dimen/dp_12"
-                    android:paddingLeft="@dimen/dp_12"
-                    android:orientation="vertical"
-                    android:overScrollMode="never"
-                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                    tools:itemCount="6"
-                    app:spanCount="5"
-                    tools:listitem="@layout/item_widgets_main_nav" />
+                    android:scrollbars="none">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingEnd="@dimen/dp_12">
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rv_big_function"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingTop="@dimen/dp_12"
+                            android:orientation="vertical"
+                            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                            tools:itemCount="6"
+                            app:spanCount="5"
+                            tools:listitem="@layout/item_widgets_main_nav" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rv_small_function"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/rv_big_function"
+                    android:layout_below="@id/vBig"
                     android:paddingLeft="@dimen/dp_12"
                     android:orientation="horizontal"
                     android:overScrollMode="never"
