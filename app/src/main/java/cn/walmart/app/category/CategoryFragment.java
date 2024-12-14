@@ -1,6 +1,5 @@
 package cn.walmart.app.category;
 
-import android.content.Context;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -16,13 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.blankj.utilcode.util.ObjectUtils;
 import com.gyf.immersionbar.ImmersionBar;
-import com.scwang.smartrefresh.layout.SmartRefreshLayout;
-import com.scwang.smartrefresh.layout.api.DefaultRefreshFooterCreator;
-import com.scwang.smartrefresh.layout.api.DefaultRefreshHeaderCreator;
-import com.scwang.smartrefresh.layout.api.RefreshFooter;
-import com.scwang.smartrefresh.layout.api.RefreshHeader;
 import com.scwang.smartrefresh.layout.api.RefreshLayout;
-import com.scwang.smartrefresh.layout.footer.ClassicsFooter;
 import com.scwang.smartrefresh.layout.listener.OnRefreshLoadMoreListener;
 
 import org.greenrobot.eventbus.EventBus;
@@ -34,6 +27,7 @@ import java.util.List;
 import java.util.Objects;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
 import cn.walmart.app.detail.GoodsDetailFragment;
@@ -44,6 +38,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
+import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.widget.FilterView;
@@ -52,6 +47,8 @@ import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.CenterLinearLayoutManager;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
+import cn.walmart.app.widget.refresh.CategoryRefreshFooter;
+import cn.walmart.app.widget.refresh.CategoryRefreshHeader;
 import cn.walmart.app.widget.refresh.HomeRefreshHeader;
 import cn.walmart.app.widget.tabBar.TabLayout;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -64,7 +61,7 @@ public class CategoryFragment extends BaseFragment {
 
     private String categoryCode = "";
     private boolean showBack = false;
-    private boolean isFirst = true;
+    //    private boolean isFirst = true;
     private final CategoryProductReq params = new CategoryProductReq();
 
     private final PrimaryCategoryAdapter primaryCategoryAdapter = new PrimaryCategoryAdapter();
@@ -117,22 +114,6 @@ public class CategoryFragment extends BaseFragment {
             EventBus.getDefault().register(this);
         }
 
-        //设置全局的Header构建器
-        binding.refreshLayout.setDefaultRefreshHeaderCreator(new DefaultRefreshHeaderCreator() {
-            @Override
-            public RefreshHeader createRefreshHeader(Context context, RefreshLayout layout) {
-                layout.setPrimaryColorsId(R.color.colorPrimary, android.R.color.white);//全局设置主题颜色
-                return new HomeRefreshHeader(context);
-            }
-        });
-        //设置全局的Footer构建器
-        SmartRefreshLayout.setDefaultRefreshFooterCreator(new DefaultRefreshFooterCreator() {
-            @Override
-            public RefreshFooter createRefreshFooter(Context context, RefreshLayout layout) {
-                //指定为经典Footer，默认是 BallPulseFooter
-                return new ClassicsFooter(context).setDrawableSize(20);
-            }
-        });
 
         showBack = getIntentShowBack();
         categoryCode = getIntentCategoryCode();
@@ -145,14 +126,25 @@ public class CategoryFragment extends BaseFragment {
         binding.btnCart.setOnClickListener(v -> {
             //进入购物车
             AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-                start(CartContainerFragment.newInstance());
+                ((SupportFragment) getParentFragment()).start(CartContainerFragment.newInstance());
             });
         });
         binding.etKey.setOnClickListener(v -> {
             ((SupportFragment) getParentFragment()).start(PlatformSearchFragment.newInstance("category"));
         });
 
+        //设置全局的Header构建器
+        binding.refreshLayout.setRefreshHeader(new CategoryRefreshHeader(getContext()));
+        binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
 
+//        //设置全局的Footer构建器
+//        binding.refreshLayout.setDefaultRefreshFooterCreator(new DefaultRefreshFooterCreator() {
+//            @Override
+//            public RefreshFooter createRefreshFooter(Context context, RefreshLayout layout) {
+//                //指定为经典Footer，默认是 BallPulseFooter
+//                return new ClassicsFooter(context).setDrawableSize(20);
+//            }
+//        });
         setPrimary();
         setSecondary();
         setThird();
@@ -312,10 +304,7 @@ public class CategoryFragment extends BaseFragment {
             });
         });
 
-        LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
-        layoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
         binding.rvCategory.setItemAnimator(null);
-        //binding.rvCategory.setLayoutManager(layoutManager);
         rvFirstLayoutManager = new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false);
         binding.rvCategory.setLayoutManager(rvFirstLayoutManager);
         binding.rvCategory.addItemDecoration(
@@ -850,14 +839,14 @@ public class CategoryFragment extends BaseFragment {
                 .statusBarColor(R.color.color_2Effffff)
                 .init();
 
-        if (isFirst) {
-            mViewModel.getCateList(this);
-            isFirst = false;
-        } else {
-            if (showBack) {
-                mViewModel.getCateList(this);
-            }
-        }
+//        if (isFirst) {
+        mViewModel.getCateList(this);
+//            isFirst = false;
+//        } else {
+//            if (showBack) {
+//                mViewModel.getCateList(this);
+//            }
+//        }
         searchViewModel.getFilter(CategoryFragment.this);
         if (AccountHelper.getInstance().isLogin()) {
             mViewModel.updateCartCount();
@@ -1025,6 +1014,9 @@ public class CategoryFragment extends BaseFragment {
                 productAdapter.setNewData(data);
                 binding.llDefault.setVisibility(View.GONE);
             }
+//            getActivity().runOnUiThread(() -> {
+//                rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), firstIndex);
+//            });
         });
 
         mViewModel.refreshOrLoadMore.observe(getViewLifecycleOwner(), aBoolean -> {
@@ -1067,8 +1059,8 @@ public class CategoryFragment extends BaseFragment {
             primaryCategoryAdapter.getData().get(i).setChecked(i == firstIndex);
         }
         primaryCategoryAdapter.notifyDataSetChanged();
-        rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), firstIndex);
-        binding.rvCategory.postInvalidate();
+
+//        binding.rvCategory.postInvalidate();
     }
 
     private void updateSecondData() {

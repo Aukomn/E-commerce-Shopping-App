@@ -35,7 +35,7 @@ public class CategoryRefreshHeader extends RefreshHeader {
 
     public CategoryRefreshHeader(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        LayoutInflater.from(getContext()).inflate(R.layout.layout_refresh_header, this, true);
+        LayoutInflater.from(getContext()).inflate(R.layout.layout_refresh_category_header, this, true);
 
         mRefreshStateTV = findViewById(R.id.tv_state);
 
@@ -55,16 +55,16 @@ public class CategoryRefreshHeader extends RefreshHeader {
         super.onStateChanged(refreshLayout, oldState, newState);
         switch (newState) {
             case PullDownToRefresh:
-                mRefreshStateTV.setText("下拉刷新");
-                Glide.with(getContext()).load(R.mipmap.gif_loading).fitCenter().into(mRefreshGifIV);
+//                mRefreshStateTV.setText("下拉刷新");
+//                Glide.with(getContext()).load(R.mipmap.gif_loading).fitCenter().into(mRefreshGifIV);
                 break;
             case Refreshing:
-                mRefreshStateTV.setText("刷新中...");
-                Glide.with(getContext()).load(R.mipmap.gif_loading).fitCenter().into(mRefreshGifIV);
+//                mRefreshStateTV.setText("刷新中...");
+//                Glide.with(getContext()).load(R.mipmap.gif_loading).fitCenter().into(mRefreshGifIV);
                 break;
             case ReleaseToRefresh:
-                mRefreshStateTV.setText("松开后刷新");
-                Glide.with(getContext()).load(R.mipmap.gif_loading).fitCenter().into(mRefreshGifIV);
+//                mRefreshStateTV.setText("松开后刷新");
+//                Glide.with(getContext()).load(R.mipmap.gif_loading).fitCenter().into(mRefreshGifIV);
                 break;
         }
     }

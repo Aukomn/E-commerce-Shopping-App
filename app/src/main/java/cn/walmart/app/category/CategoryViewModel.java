@@ -14,6 +14,7 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -94,6 +95,17 @@ public class CategoryViewModel extends BaseViewModel {
                             List<SecondaryCategoryEntity> child = new ArrayList();
                             entity.setChildren(child);
                         }
+
+//                        Iterator iterator = entity.getChildren().iterator();
+//                        while (iterator.hasNext()) {
+//                            SecondaryCategoryEntity children = (SecondaryCategoryEntity) iterator.next();
+//                            if (children == null || children.getChildren().size() == 0) {
+//                                iterator.remove();
+//                            }
+//                        }
+//
+//                        SecondaryCategoryEntity entity2 = new SecondaryCategoryEntity();
+
 
                         SecondaryCategoryEntity recommend = new SecondaryCategoryEntity();
                         recommend.setSelected(true);
@@ -351,31 +363,31 @@ public class CategoryViewModel extends BaseViewModel {
      */
     public void updateCartCount() {
 
-            Log.v("dsaaaaa", "updateCartCount==");
-            Map<String, Object> params = new ArrayMap<>();
-            params.put("activityPlatform", 1);
-            params.put("businessType", 1);
-            String positioner = ShareInfo.getInstance().getPositioner();
-            if (positioner == null || positioner.isEmpty()) {
-                positioner = "";
-            }
-            params.put("positioner", positioner);
-            RetrofitClient.getInstance()
-                    .getNewApiService()
-                    .getCartCount2(params)
-                    .subscribeOn(Schedulers.io())
-                    .observeOn(AndroidSchedulers.mainThread())
-                    .subscribe(result -> {
-                        Log.v("dsaaaaa", "updateCartCount11==");
-                        if (result.isSuccess()) {
-                            int count = result.getData();
-                            cartCount.setValue(String.valueOf(count));
-                            AccountHelper.getInstance().getShopcart().setCount(count);
-                        }
-                    }, throwable -> {
-                        Log.v("dsaaaaa", "updateCartCount222==");
-                        Log.e("goods", "getCartCount--" + throwable.getMessage());
-                    });
+        Log.v("dsaaaaa", "updateCartCount==");
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("activityPlatform", 1);
+        params.put("businessType", 1);
+        String positioner = ShareInfo.getInstance().getPositioner();
+        if (positioner == null || positioner.isEmpty()) {
+            positioner = "";
+        }
+        params.put("positioner", positioner);
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .getCartCount2(params)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(result -> {
+                    Log.v("dsaaaaa", "updateCartCount11==");
+                    if (result.isSuccess()) {
+                        int count = result.getData();
+                        cartCount.setValue(String.valueOf(count));
+                        AccountHelper.getInstance().getShopcart().setCount(count);
+                    }
+                }, throwable -> {
+                    Log.v("dsaaaaa", "updateCartCount222==");
+                    Log.e("goods", "getCartCount--" + throwable.getMessage());
+                });
 
     }
 }
