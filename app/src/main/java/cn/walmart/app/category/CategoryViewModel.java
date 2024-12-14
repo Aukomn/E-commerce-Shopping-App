@@ -86,6 +86,7 @@ public class CategoryViewModel extends BaseViewModel {
 
                         String str = result.getData().get(String.valueOf(cateId));
                         SecondaryCategoryEntity entity = GsonUtils.fromJson(str, SecondaryCategoryEntity.class);
+
                         if (entity != null && entity.getChildren() != null) {
                             for (SecondaryCategoryEntity child : entity.getChildren()) {
                                 child.setSelected(false);
@@ -95,17 +96,6 @@ public class CategoryViewModel extends BaseViewModel {
                             List<SecondaryCategoryEntity> child = new ArrayList();
                             entity.setChildren(child);
                         }
-
-//                        Iterator iterator = entity.getChildren().iterator();
-//                        while (iterator.hasNext()) {
-//                            SecondaryCategoryEntity children = (SecondaryCategoryEntity) iterator.next();
-//                            if (children == null || children.getChildren().size() == 0) {
-//                                iterator.remove();
-//                            }
-//                        }
-//
-//                        SecondaryCategoryEntity entity2 = new SecondaryCategoryEntity();
-
 
                         SecondaryCategoryEntity recommend = new SecondaryCategoryEntity();
                         recommend.setSelected(true);

@@ -2,6 +2,7 @@ package cn.walmart.app.category;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
 import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
@@ -23,6 +24,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 
@@ -49,7 +51,7 @@ import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDe
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.refresh.CategoryRefreshFooter;
 import cn.walmart.app.widget.refresh.CategoryRefreshHeader;
-import cn.walmart.app.widget.refresh.HomeRefreshHeader;
+import cn.walmart.app.widget.refresh.CategoryRefreshNextFooter;
 import cn.walmart.app.widget.tabBar.TabLayout;
 import me.yokeyword.fragmentation.SupportFragment;
 
@@ -135,16 +137,7 @@ public class CategoryFragment extends BaseFragment {
 
         //设置全局的Header构建器
         binding.refreshLayout.setRefreshHeader(new CategoryRefreshHeader(getContext()));
-        binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
 
-//        //设置全局的Footer构建器
-//        binding.refreshLayout.setDefaultRefreshFooterCreator(new DefaultRefreshFooterCreator() {
-//            @Override
-//            public RefreshFooter createRefreshFooter(Context context, RefreshLayout layout) {
-//                //指定为经典Footer，默认是 BallPulseFooter
-//                return new ClassicsFooter(context).setDrawableSize(20);
-//            }
-//        });
         setPrimary();
         setSecondary();
         setThird();
@@ -319,6 +312,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvCategory.setAdapter(primaryCategoryAdapter);
 
         primaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
             rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), position);
             //  刷新二级分类列表、三级分类列表 、 商品列表数据
             mViewModel.isNewProduct = 1;
@@ -346,6 +340,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvSecondaryCategory.setItemAnimator(null);
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
             rvSecondLayoutManager.smoothScrollToPosition(binding.rvSecondaryCategory, new RecyclerView.State(), position);
             mViewModel.isNewProduct = 1;
             //   刷新三级分类列表、商品列表
@@ -411,6 +406,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvThreeCategory.setItemAnimator(null);
         binding.rvThreeCategory.setAdapter(threeCategoryAdapter);
         threeCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
+            binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
             rvThirdLayoutManager.smoothScrollToPosition(binding.rvThreeCategory, new RecyclerView.State(), position);
             mViewModel.isNewProduct = 1;
             //  刷新商品数据
@@ -443,27 +439,39 @@ public class CategoryFragment extends BaseFragment {
 
         productAdapter.setOnAddShoppingListener((item, position)
                 -> AccountHelper.getInstance().doLoginIfNeed(CategoryFragment.this, currentFragment -> {
-            ViewGroup rootView = (ViewGroup) getParentFragment().getView().getRootView();
-            TabLayout tabLayout = rootView.findViewById(R.id.ly_main_tabs);
-            View cartIcon = tabLayout.getIconView(3);
 
-            AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, cartIcon);
-            addToCartAnimator.startAnimation(
-                    Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),
-                    R.drawable.icon_add_cart,
-                    () -> {
-                        AddCartReq.GoodsReq req = new AddCartReq.GoodsReq((item.hermesType != null && item.hermesType == 1400)
-                                ? 8
-                                : 0,
-                                1,
-                                item.mpId.toString()
-                        );
-                        AddCartReq params = AddCartReq.getParams();
-                        params.detail = req;
-                        detailsViewModel.addCart(CategoryFragment.this, params);
-                    },
-                    AddToCartAnimator.TYPE_CATEGORY
-            );
+            if (showBack) {
+                AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
+                AddCartReq params = AddCartReq.getParams();
+                params.detail = req;
+                // 加购物车动画
+                ViewGroup rootView = (ViewGroup) getRootView();
+                AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, binding.btnCart);
+                addToCartAnimator.startAnimation(
+                        Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),
+                        R.mipmap.ic_add,
+                        () -> detailsViewModel.addCart(CategoryFragment.this, params),
+                        AddToCartAnimator.TYPE_IMPROVE
+                );
+                mViewModel.updateCartCount();
+            } else {
+                ViewGroup rootView = (ViewGroup) getParentFragment().getView().getRootView();
+                TabLayout tabLayout = rootView.findViewById(R.id.ly_main_tabs);
+                View cartIcon = tabLayout.getIconView(3);
+                AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, cartIcon);
+                addToCartAnimator.startAnimation(
+                        Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),
+                        R.drawable.icon_add_cart,() -> {
+                            AddCartReq.GoodsReq req = new AddCartReq.GoodsReq((item.hermesType != null && item.hermesType == 1400)
+                                    ? 8: 0,1,item.mpId.toString()
+                            );
+                            AddCartReq params = AddCartReq.getParams();
+                            params.detail = req;
+                            detailsViewModel.addCart(CategoryFragment.this, params);
+                        },
+                        AddToCartAnimator.TYPE_CATEGORY
+                );
+            }
         }));
 
         productAdapter.setOnItemClickListener((baseQuickAdapter, v, i) -> {
@@ -479,6 +487,8 @@ public class CategoryFragment extends BaseFragment {
             @Override
             public void onLoadMore(@NonNull RefreshLayout refreshLayout) {
                 if (mViewModel.isHaveNext == 1) {
+                    binding.refreshLayout.setRefreshFooter(new CategoryRefreshNextFooter(getContext()));
+
                     mViewModel.isNewProduct = 0;
 
                     params.nextPage();
@@ -506,6 +516,7 @@ public class CategoryFragment extends BaseFragment {
 //                    loadMoreData(productAdapter.getData().get(productAdapter.getItemCount() - 1).categoryId, 0);
                     return;
                 }
+                binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
                 params.setSequenceId("");
                 params.firstPage();
                 mViewModel.isNewProduct = 1;
@@ -960,6 +971,17 @@ public class CategoryFragment extends BaseFragment {
                 getProducts();
                 return;
             }
+
+            Iterator iterator = data.getChildren().iterator();
+            while (iterator.hasNext()) {
+                SecondaryCategoryEntity children = (SecondaryCategoryEntity) iterator.next();
+                if (children != null) {
+                    if (children.getId() != 0 && (children.getChildren() == null || children.getChildren().size() == 0)) {
+                        iterator.remove();
+                    }
+                }
+            }
+
             secondIndex = 0;
 
             secondaryCategoryAdapter.setNewData(data.getChildren());
@@ -992,6 +1014,11 @@ public class CategoryFragment extends BaseFragment {
         });
 
         mViewModel.categoryProduct.observe(getViewLifecycleOwner(), data -> {
+            if (mViewModel.isHaveNext == 1) {
+                binding.refreshLayout.setRefreshFooter(new CategoryRefreshNextFooter(getContext()));
+            } else {
+                binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
+            }
             if (data == null || data.isEmpty()) {
                 productAdapter.getData().clear();
                 productAdapter.notifyDataSetChanged();
@@ -1001,9 +1028,6 @@ public class CategoryFragment extends BaseFragment {
                 productAdapter.setNewData(data);
                 binding.llDefault.setVisibility(View.GONE);
             }
-//            getActivity().runOnUiThread(() -> {
-//                rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), firstIndex);
-//            });
         });
 
         mViewModel.refreshOrLoadMore.observe(getViewLifecycleOwner(), aBoolean -> {
@@ -1013,7 +1037,6 @@ public class CategoryFragment extends BaseFragment {
             }
         });
         mViewModel.cartCount.observe(getViewLifecycleOwner(), str -> {
-
             if (!StringUtil.isEmpty(str) && !str.equals("0")) {
                 binding.tvCartBadge.setVisibility(View.VISIBLE);
                 binding.tvCartBadge.setText(str);
@@ -1047,7 +1070,7 @@ public class CategoryFragment extends BaseFragment {
         }
         primaryCategoryAdapter.notifyDataSetChanged();
 
-//        binding.rvCategory.postInvalidate();
+        new Handler().postDelayed(() -> rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), firstIndex), 500);
     }
 
     private void updateSecondData() {
