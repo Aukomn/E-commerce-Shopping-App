@@ -156,7 +156,7 @@ public class OrderListBean {
         //已售后数量
         private int refundedNum;
         private String returnPolicy;
-
+        private int newPriceFlag;
         private int minPurchaserTurn;//起订量开关：0-关，1-开
         private int multiple;//是否倍量：0-否，1-是
         private int minPurchaseQty;//起订量
@@ -177,8 +177,17 @@ public class OrderListBean {
             return evaluateTagNamesDTOList;
         }
 
+
         public void setEvaluateTagNamesDTOList(List<ShopBiaoQianDataBean.evaluateTagNamesDTO> evaluateTagNamesDTOList) {
             this.evaluateTagNamesDTOList = evaluateTagNamesDTOList;
+        }
+
+        public int getNewPriceFlag() {
+            return newPriceFlag;
+        }
+
+        public void setNewPriceFlag(int newPriceFlag) {
+            this.newPriceFlag = newPriceFlag;
         }
 
         public String getReturnPolicy() {
