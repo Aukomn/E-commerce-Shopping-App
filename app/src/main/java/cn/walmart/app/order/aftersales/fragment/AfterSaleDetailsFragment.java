@@ -248,6 +248,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                 } else if (tv_arrivestorestarttime.getText().toString().equals("联系门店")) {
                     ShowCallDialog(contactMobileNo);
                 } else {
+                    //returnStatus  退货状态 4000 待审核；4010 审核通过；4020 审核不通过；4030 待验货；4040 验货通过；4041 验货不通过；4099 已完成；9000 已关闭
                     if (!TextUtils.isEmpty(returnStatus)) {
                         if (returnStatus.equals("4000")) {
 
@@ -256,7 +257,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                             start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode()));
                         }
                         if (returnStatus.equals("4020")) {
-                            ShowCallDialog(contactMobileNo);
+                           // ShowCallDialog(contactMobileNo);
                         }
                         if (returnStatus.equals("4030")) {
                             start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode()));
@@ -454,11 +455,11 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 }
                                 tv_total_amount.setText("共" + totalresult + "件");
 
-                                String result_total_money = "0";
-                                for (int index = 0; index < orderdetailreturnBean.getData().getReturnProduct().size(); index++) {
-                                    result_total_money =BigDecimalUtils.multiply(returnProductList.get(index).getNum()+"",returnProductList.get(index).getProductPriceSale()+"").toString();
-                                }
-                                tv_total_money.setText(PriceUtils.formatPrice(result_total_money));
+                                String result_total_money = orderdetailreturnBean.getData().getApplyUnionReturnAmount()+"";
+//                                for (int index = 0; index < orderdetailreturnBean.getData().getReturnProduct().size(); index++) {
+//                                    result_total_money =BigDecimalUtils.multiply(returnProductList.get(index).getNum()+"",returnProductList.get(index).getProductPriceSale()+"").toString();
+//                                }
+                                tv_total_money.setText(PriceUtils.formatPrice( result_total_money));
 
                                 if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getActualReturnPackagingFee())&&!TextUtils.isEmpty(orderdetailreturnBean.getData().getFreight())) {
                                     tv_freight.setVisibility(View.VISIBLE);

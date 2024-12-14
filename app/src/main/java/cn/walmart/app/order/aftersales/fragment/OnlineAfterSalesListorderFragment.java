@@ -344,7 +344,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     }
                 });
     }
-  BroadcastReceiver broadcastReceiver=new BroadcastReceiver() {
+        BroadcastReceiver broadcastReceiver=new BroadcastReceiver() {
       @Override
       public void onReceive(Context context, Intent intent) {
           try {

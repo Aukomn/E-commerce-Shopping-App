@@ -524,7 +524,7 @@ String returnFlag;
                 Log.v("--->goodsReturnType", "goodsReturnType=" + goodsReturnType + ",type=" + type);
                 myreverseordercenterRequest.setGoodsReturnType(goodsReturnType);
                 Log.v("--->myreverseo", "myreverseo=" + new Gson().toJson(myreverseordercenterRequest));
-
+                showLoading();
                 RetrofitClient.getInstance()
                         .getNewApiService()
                         .postMyreverseordercenter(myreverseordercenterRequest)
@@ -532,18 +532,18 @@ String returnFlag;
                         .subscribeOn(Schedulers.io())
                         .subscribe(result -> {
                             try {
+                                hideLoading();
                                 String results = result.string();
-                                Log.v("--->myreverseo", "myreverseordercenterRequest=" + results);
+                                Log.v("====myreverseo", "myreverseordercenterRequest=" + results);
                                 if (!TextUtils.isEmpty(results)) {
                                     MyreverseordercenterBean commonResultBean = new Gson().fromJson(results, MyreverseordercenterBean.class);
                                     if (commonResultBean.getCode().equals("0")) {
                                         startWithPop(AfterSaleDetailsFragment.newInstance(commonResultBean.getData().get(0)));
                                     } else {
-                                        ToastUtils.show(commonResultBean.getMessage());
+                                        showToast(commonResultBean.getMessage());
                                     }
 
                                 }
-                                hideLoading();
                             } catch (Exception e) {
                                 e.printStackTrace();
                             }

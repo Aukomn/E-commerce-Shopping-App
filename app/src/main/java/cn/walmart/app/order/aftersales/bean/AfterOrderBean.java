@@ -79,7 +79,7 @@ public class AfterOrderBean {
 
         private String returnStatusNote;
 
-        private Object applyUnionReturnAmount;
+        private double applyUnionReturnAmount;
 
         private Object actualUnionReturnAmount;
 
@@ -139,6 +139,15 @@ public class AfterOrderBean {
         private String arriveStoreEndTime;
         String address;
         private String returnReason;
+        private String isCancel;
+
+        public String getIsCancel() {
+            return isCancel;
+        }
+
+        public void setIsCancel(String isCancel) {
+            this.isCancel = isCancel;
+        }
 
         public String getReturnReason() {
             return returnReason;
@@ -238,11 +247,11 @@ public class AfterOrderBean {
             this.returnStatusNote = returnStatusNote;
         }
 
-        public Object getApplyUnionReturnAmount() {
+        public double getApplyUnionReturnAmount() {
             return applyUnionReturnAmount;
         }
 
-        public void setApplyUnionReturnAmount(Object applyUnionReturnAmount) {
+        public void setApplyUnionReturnAmount(double applyUnionReturnAmount) {
             this.applyUnionReturnAmount = applyUnionReturnAmount;
         }
 

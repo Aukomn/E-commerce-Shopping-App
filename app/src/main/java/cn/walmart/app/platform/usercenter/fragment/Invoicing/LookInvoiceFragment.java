@@ -167,7 +167,7 @@ public class LookInvoiceFragment extends BaseFragment {
         }
         tv_FKFText.setText(""+dataDTO.invoiceTitleContent);
         tv_SKFText.setText("沃尔玛");
-        tv_InvoiceMoney.setText(""+dataDTO.invoiceValue);
+        tv_InvoiceMoney.setText("￥"+dataDTO.invoiceValue);
         tv_ShengQTime.setText(""+dataDTO.createTime);
         tv_PhoneNum.setText(""+dataDTO.goodReceiverMobile);
         tv_email.setText(""+dataDTO.goodReceiverMail);

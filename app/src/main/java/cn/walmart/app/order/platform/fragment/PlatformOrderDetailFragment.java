@@ -60,6 +60,7 @@ import com.karumi.dexter.listener.single.CompositePermissionListener;
 import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.tencent.mm.opensdk.modelmsg.SendMessageToWX;
 import com.trello.rxlifecycle3.android.FragmentEvent;
+import com.wanglu.photoviewerlibrary.PhotoViewer;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -151,6 +152,7 @@ import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.ShareWXHelper;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.view.Round8ImageView;
 import cn.walmart.app.widget.RatioImageView;
 import cn.walmart.app.widget.StateButton;
 import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
@@ -347,6 +349,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     private String extField4 = "0";//订单类型（区分一下普通和联盛团）
     private boolean isJdStore;
     private boolean isLookMore=false;
+    @BindView(R.id.recy_imageView)
+    RecyclerView recy_imageView;
 
     private PlatformOrderDetailFragmentBinding binding;
 
@@ -1594,6 +1598,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }
             }
         });
+        recy_imageView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
         getGoodList();
         getShowPopup();
         lotteryThemeWrite();
@@ -2847,7 +2852,50 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }else {
                             tv_create_time.setVisibility(View.GONE);
                         }
+                        if(result.data.receiveFinishImgList.size()>0){
+                            recy_imageView.setVisibility(View.VISIBLE);
+                        }else {
+                            recy_imageView.setVisibility(View.GONE);
+                        }
+                        recy_imageView.setAdapter(new BaseRVAdapter(getActivity(),result.data.receiveFinishImgList) {
+                            @Override
+                            public int getLayoutId(int viewType) {
+                                return R.layout.recy_wuliu_layout_image;
+                            }
 
+                            @Override
+                            public void onBind(BaseViewHolder holder, int position) {
+                                Round8ImageView image_show=holder.getView(R.id.image_show);
+                                Glide.with(mContext)
+                                        .load(result.data.receiveFinishImgList.get(position))
+                                        .apply(GlideUtils.circleCrop(8))
+                                        .into(image_show);
+                                image_show.setOnClickListener(new View.OnClickListener() {
+                                    @Override
+                                    public void onClick(View view) {
+                                        PhotoViewer.INSTANCE
+                                                //设置图片数据
+                                                .setData((ArrayList<String>)  result.data.receiveFinishImgList)
+                                                //设置当前位置
+                                                .setCurrentPage(position)
+                                                .setIndicatorType("INDICATOR_TYPE_TEXT")
+                                                //设置图片控件容器
+                                                //他需要容器的目的是
+                                                //显示缩放动画
+                                                .setImgContainer(recy_imageView)
+                                                //设置图片加载回调
+                                                .setShowImageViewInterface((imageView, url) -> {
+                                                    Glide.with(getActivity())
+                                                            .load(url)
+                                                            .into(imageView);
+                                                })
+                                                //启动界面
+                                                .start(PlatformOrderDetailFragment.this);
+                                    }
+                                });
+                            }
+
+                        });
 
                     }
                 }, throwable -> {
