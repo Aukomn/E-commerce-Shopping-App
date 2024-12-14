@@ -4,6 +4,7 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -32,12 +33,15 @@ import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
 import cn.walmart.app.detail.fragment.GoodsDetailFragment;
+import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.CategoryEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.UserInfoSavedEvent;
+import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
@@ -1122,6 +1126,29 @@ public class CategoryFragment extends BaseFragment {
             return getArguments().getString("categoryCode");
         }
         return null;
+    }
+
+    /**
+     * 更改店铺事件触发
+     */
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onPositionerSuccess(AddressChangeSuccessEvent event) {
+        switch (event.getType()) {
+            case AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS:
+                //修改地址成功
+                Log.v("分类页", "有修改地址，监听到刷新");
+                ShareInfo info = ShareInfo.getInstance();
+                if (info.getLocationError() == LocationManager.ERROR_NOT) {
+//                    if (isVisible()) {
+                        mViewModel.getCateList(this);
+                        searchViewModel.getFilter(this);
+                        if (AccountHelper.getInstance().isLogin()) {
+                            mViewModel.updateCartCount();
+                        }
+//                    }
+                }
+                break;
+        }
     }
 
     @Override
