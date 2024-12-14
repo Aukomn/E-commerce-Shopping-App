@@ -318,11 +318,10 @@ public class PlatformHomeFragment extends BaseFragment {
     private String type = "1";
     private String id = null;
 
-    public static PlatformHomeFragment newInstance(String id, String name) {
+    public static PlatformHomeFragment newInstance(String id) {
         Bundle args = new Bundle();
         PlatformHomeFragment fragment = new PlatformHomeFragment();
         args.putString("id", id);
-        args.putString("name", name);
         fragment.setArguments(args);
         return fragment;
     }
@@ -330,7 +329,7 @@ public class PlatformHomeFragment extends BaseFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        if (getIntentId() != null && getIntentName() != null) {
+        if (getIntentId() != null) {
             isHomeModel = false;
             type = "2";
             id = getIntentId();
@@ -340,13 +339,6 @@ public class PlatformHomeFragment extends BaseFragment {
     private String getIntentId() {
         if (getArguments() != null && !TextUtils.isEmpty(getArguments().getString("id"))) {
             return getArguments().getString("id");
-        }
-        return null;
-    }
-
-    private String getIntentName() {
-        if (getArguments() != null && !TextUtils.isEmpty(getArguments().getString("name"))) {
-            return getArguments().getString("name");
         }
         return null;
     }
@@ -747,7 +739,6 @@ public class PlatformHomeFragment extends BaseFragment {
             });
             getView().findViewById(R.id.iv_not_home_back).setVisibility(View.VISIBLE);
             getView().findViewById(R.id.tv_not_home_title).setVisibility(View.VISIBLE);
-            ((TextView) getView().findViewById(R.id.tv_not_home_title)).setText(getIntentName());
         }
 
         imagePopup = new ImagePopup(getContext());
@@ -1156,6 +1147,9 @@ public class PlatformHomeFragment extends BaseFragment {
                     if (loading) {
                         DialogUtil.dismissYJGLoadingDialog();
                         positioning_failed.setVisibility(View.GONE);
+                    }
+                    if (!isHomeModel){
+                        ((TextView) getView().findViewById(R.id.tv_not_home_title)).setText(ReleasePageBeans.getDisplayTitle());
                     }
                     //背景颜色
                     String bgImg = ReleasePageBeans.getBgImg();

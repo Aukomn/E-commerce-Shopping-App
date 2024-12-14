@@ -20,11 +20,10 @@ import cn.walmart.app.event.HomeContainerEvent;
 public class HomeContainerFragment extends BaseFragment {
 
 
-    public static HomeContainerFragment newInstance(String id, String name) {
+    public static HomeContainerFragment newInstance(String id) {
         HomeContainerFragment fragment = new HomeContainerFragment();
         Bundle args = new Bundle();
         args.putString("id", id);
-        args.putString("name", name);
         fragment.setArguments(args);
         return fragment;
     }
@@ -52,7 +51,7 @@ public class HomeContainerFragment extends BaseFragment {
         super.onLazyInitView(savedInstanceState);
         FragmentTransaction transaction = getChildFragmentManager().beginTransaction();
         assert getArguments() != null;
-        transaction.replace(R.id.fl_container, PlatformHomeFragment.newInstance(getArguments().getString("id"), getArguments().getString("name")));
+        transaction.replace(R.id.fl_container, PlatformHomeFragment.newInstance(getArguments().getString("id")));
         transaction.commit();
     }
 

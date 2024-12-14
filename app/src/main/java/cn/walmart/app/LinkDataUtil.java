@@ -87,17 +87,16 @@ public class LinkDataUtil {
 
                 break;
             case "6"://营销页
-                String pageName = bean.getData();
+                //营销页标题，用接口返回的
                 String pageId = "";
                 if (bean.getRef() != null && !bean.getRef().isEmpty() && !TextUtils.isEmpty(bean.getRef().get(0).getId())) {
                     pageId = bean.getRef().get(0).getId();
-                    pageName = bean.getRef().get(0).getShareTitle();
                 }
-                if (TextUtils.isEmpty(pageName) || TextUtils.isEmpty(pageId)) {
-                    mFragment.showToast("pageName或者pageId为空");
+                if (TextUtils.isEmpty(pageId)) {
+                    mFragment.showToast("pageId为空");
                     return;
                 }
-                mFragment.start(HomeContainerFragment.newInstance(pageId, pageName));
+                mFragment.start(HomeContainerFragment.newInstance(pageId));
                 break;
             case "7"://任务组（不清楚是什么）
                 break;
