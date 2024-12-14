@@ -1176,6 +1176,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 ((GroupFragment) parentFragment).popTo(MainFragment.class, false);
             }
         });
+
         empty_rl.addView(emptyView);
 
     }
@@ -1325,7 +1326,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 if (cartStoreListBean.getFreightStatus() == 0 || cartStoreListBean.getFreightStatus() == 2) {
                     //NEW-0-未命中减免规则，无需凑单；1-命中减免规则但未满金额，需要凑单 2-命中减免规则且达到金额，已减运费，无需凑单；3-还命中下一级减免规则，可继续凑单
                     tv_freightStatus.setText(!TextUtils.isEmpty(cartStoreListBean.getFreightDesc()) ? cartStoreListBean.getFreightDesc() + " " : "");
-                    tv_freightStatus.setClickable(false);
+                    tv_freightStatus.setClickable(true);
 
                     tv_freightStatus.setVisibility(!TextUtils.isEmpty(cartStoreListBean.getFreightDesc()) ? View.VISIBLE : View.GONE);
                 } else {
@@ -1486,19 +1487,19 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     status.setText("正常");
                     break;
                 case CartConstant.CART_PRODUCT_INSUFFICIENT_INVENTORY:
-                    status.setText("商品补货中");
+                    status.setText("商品已下架");
                     break;
                 case CartConstant.CART_PRODUCT_INVENTORY_SHORTAGE:
-                    status.setText("库存紧张");
+                    status.setText("商品已下架");
                     break;
                 case CartConstant.CART_PRODUCT_PRODUCT_HAS_EXPIRED:
-                    status.setText("商品已失效");
+                    status.setText("商品已下架");
                     break;
                 case CartConstant.CART_PRODUCT_CANNOT_BE_PURCHASED:
-                    status.setText("不支持购买");
+                    status.setText("商品已下架");
                     break;
                 case CartConstant.CART_PRODUCT_NOT_IN_SALES_AREA:
-                    status.setText("不在销售区域");
+                    status.setText("商品已下架");
                     break;
             }
 
@@ -1564,7 +1565,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 tips.setText(!TextUtils.isEmpty(hermesListBean.get(baseViewHolder.getAdapterPosition()).getTips()) ? hermesListBean.get(baseViewHolder.getAdapterPosition()).getTips() : "");
                 tv_manjian.setText(!TextUtils.isEmpty(hermesListBean.get(baseViewHolder.getAdapterPosition()).getTagName()) ? hermesListBean.get(baseViewHolder.getAdapterPosition()).getTagName() : "");
                 //已满足
-                go_coudan.setVisibility(!hermesListBean.get(baseViewHolder.getAdapterPosition()).isSatisfy() || !hermesListBean.get(baseViewHolder.getAdapterPosition()).isSatisfyLimit() ? View.VISIBLE : View.GONE);
+                go_coudan.setText(!hermesListBean.get(baseViewHolder.getAdapterPosition()).isSatisfy() || !hermesListBean.get(baseViewHolder.getAdapterPosition()).isSatisfyLimit() ? "去凑单":  "去逛逛");
 //                } else {
 //                    rl_manjian.setVisibility(View.GONE);
 //                }
