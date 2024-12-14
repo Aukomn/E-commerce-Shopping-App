@@ -291,13 +291,9 @@ public class CategoryFragment extends BaseFragment {
             // 显示全部一级分类
             List<CategoryEntity.CategoryList> data = primaryCategoryAdapter.getData();
             CategoryPopup.showAllPrimaryCategory(requireContext(), binding.llQuery, data, (item, position) -> {
-                rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), position);
-                for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
-                    primaryCategoryAdapter.getData().get(i).setChecked(i == position);
-                    primaryCategoryAdapter.notifyItemChanged(i);
-                }
 
                 firstIndex = position;
+                updateFirstData();
                 params.setNavCategoryIds(item.getId());
                 params.firstPage();
 
@@ -321,14 +317,10 @@ public class CategoryFragment extends BaseFragment {
 
         primaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
-            rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), position);
             //  刷新二级分类列表、三级分类列表 、 商品列表数据
             mViewModel.isNewProduct = 1;
-            for (int i = 0; i < primaryCategoryAdapter.getData().size(); i++) {
-                primaryCategoryAdapter.getData().get(i).setChecked(i == position);
-                primaryCategoryAdapter.notifyItemChanged(i);
-            }
             firstIndex = position;
+            updateFirstData();
             Long id = primaryCategoryAdapter.getItem(position).getId();
             params.setNavCategoryIds(id);
             params.firstPage();
@@ -349,14 +341,9 @@ public class CategoryFragment extends BaseFragment {
         binding.rvSecondaryCategory.setAdapter(secondaryCategoryAdapter);
         secondaryCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
-            rvSecondLayoutManager.smoothScrollToPosition(binding.rvSecondaryCategory, new RecyclerView.State(), position);
             mViewModel.isNewProduct = 1;
-            //   刷新三级分类列表、商品列表
-            for (int i = 0; i < secondaryCategoryAdapter.getData().size(); i++) {
-                secondaryCategoryAdapter.getData().get(i).setSelected(i == position);
-                secondaryCategoryAdapter.notifyItemChanged(i);
-            }
             secondIndex = position;
+            updateSecondData();
             if (secondIndex == 0) {
                 binding.lilaThree.setVisibility(View.GONE);
             } else {
@@ -415,19 +402,14 @@ public class CategoryFragment extends BaseFragment {
         binding.rvThreeCategory.setAdapter(threeCategoryAdapter);
         threeCategoryAdapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
-            rvThirdLayoutManager.smoothScrollToPosition(binding.rvThreeCategory, new RecyclerView.State(), position);
             mViewModel.isNewProduct = 1;
-            //  刷新商品数据
-            for (int i = 0; i < threeCategoryAdapter.getData().size(); i++) {
-                threeCategoryAdapter.getData().get(i).setSelected(i == position);
-                threeCategoryAdapter.notifyItemChanged(i);
-            }
+            threeIndex = position;
+            updateThreeData();
             long id = threeCategoryAdapter.getItem(position).getId();
             params.setNavCategoryIds(id);
             params.firstPage();
             params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
             params.setThirdFrontCateIds(String.valueOf(id));
-            threeIndex = position;
             getProducts();
         });
     }
@@ -469,9 +451,9 @@ public class CategoryFragment extends BaseFragment {
                 AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView, cartIcon);
                 addToCartAnimator.startAnimation(
                         Objects.requireNonNull(productAdapter.getViewByPosition(position, R.id.btn_add)),
-                        R.drawable.icon_add_cart,() -> {
+                        R.drawable.icon_add_cart, () -> {
                             AddCartReq.GoodsReq req = new AddCartReq.GoodsReq((item.hermesType != null && item.hermesType == 1400)
-                                    ? 8: 0,1,item.mpId.toString()
+                                    ? 8 : 0, 1, item.mpId.toString()
                             );
                             AddCartReq params = AddCartReq.getParams();
                             params.detail = req;
@@ -1077,7 +1059,6 @@ public class CategoryFragment extends BaseFragment {
             primaryCategoryAdapter.getData().get(i).setChecked(i == firstIndex);
         }
         primaryCategoryAdapter.notifyDataSetChanged();
-
         new Handler().postDelayed(() -> rvFirstLayoutManager.smoothScrollToPosition(binding.rvCategory, new RecyclerView.State(), firstIndex), 500);
     }
 
@@ -1086,7 +1067,7 @@ public class CategoryFragment extends BaseFragment {
             secondaryCategoryAdapter.getData().get(i).setSelected(i == secondIndex);
         }
         secondaryCategoryAdapter.notifyDataSetChanged();
-        rvSecondLayoutManager.smoothScrollToPosition(binding.rvSecondaryCategory, new RecyclerView.State(), secondIndex);
+        new Handler().postDelayed(() -> rvSecondLayoutManager.smoothScrollToPosition(binding.rvSecondaryCategory, new RecyclerView.State(), secondIndex), 500);
     }
 
     private void updateThreeData() {
@@ -1094,7 +1075,7 @@ public class CategoryFragment extends BaseFragment {
             threeCategoryAdapter.getData().get(i).setSelected(i == threeIndex);
         }
         threeCategoryAdapter.notifyDataSetChanged();
-        rvThirdLayoutManager.smoothScrollToPosition(binding.rvThreeCategory, new RecyclerView.State(), threeIndex);
+        new Handler().postDelayed(() -> rvThirdLayoutManager.smoothScrollToPosition(binding.rvThreeCategory, new RecyclerView.State(), threeIndex), 500);
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
