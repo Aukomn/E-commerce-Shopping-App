@@ -12,6 +12,8 @@ import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
+import cn.walmart.app.R;
+
 /**
  * @author j0d0pdy
  */
@@ -20,6 +22,7 @@ public class AddToCartAnimator {
     public static final String TYPE_CATEGORY = "TYPE_CATEGORY";
     public static final String TYPE_SEARCH = "TYPE_SEARCH";
     public static final String TYPE_IMPROVE = "TYPE_IMPROVE";
+    public static final String TYPE_DETAIL = "TYPE_DETAIL";
 
     private final Context context;
     private final ViewGroup rootView;
@@ -49,12 +52,13 @@ public class AddToCartAnimator {
         // Create the flying item view
         if (flyingItem == null) {
             flyingItem = new ImageView(context);
-            flyingItem.setImageResource(productImageResId);
+            flyingItem.setImageResource(R.drawable.bg_0787f3);
             flyingItem.setScaleType(ImageView.ScaleType.FIT_CENTER);
 
             // Set initial size (same as source view)
             int size = Math.min(sourceView.getWidth(), sourceView.getHeight());
-            RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(size, size);
+            RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(
+                    fromType.equals(TYPE_DETAIL) ? size / 2 : size, fromType.equals(TYPE_DETAIL) ? size / 2 : size);
             flyingItem.setLayoutParams(params);
 
             // Add to root view
@@ -80,6 +84,16 @@ public class AddToCartAnimator {
             case TYPE_CATEGORY:
                 // Control point for bezier curve (peak of the arc)
                 controlX = (startX + endX) / 2f;
+                // Adjust this value to change arc height
+                controlY = Math.min(startY, endY) - 300f;
+                break;
+            case TYPE_DETAIL:
+                // Control point for bezier curve (peak of the arc)
+                float marginTempY = Math.abs(startX - endX);
+                controlX = startX;
+                endX=endX+ (float) cartView.getWidth() /2;
+                startX = (float) sourceView.getWidth() / 2 + startX;
+
                 // Adjust this value to change arc height
                 controlY = Math.min(startY, endY) - 300f;
                 break;
