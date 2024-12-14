@@ -71,7 +71,7 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_toRightOf="@id/iv_location"
-            android:ellipsize="middle"
+            android:ellipsize="end"
             android:maxWidth="260dp"
 
             android:singleLine="true"
