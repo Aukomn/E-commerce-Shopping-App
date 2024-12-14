@@ -162,8 +162,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     @BindView(R.id.tv_refund_after_sales_badge)
     BadgeValueTextView mRefundAfterSalesBadgeTV;
 
-    @BindView(R.id.iv_avatar)
-    ImageView mAvatarIV;
+
     @BindView(R.id.iv_avatar2)
     ImageView mAvatarIV2;
 
@@ -224,7 +223,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     @OnClick({R.id.iv_message,
             R.id.my_orderbt, R.id.ly_pre_payment,
             R.id.ly_pre_distribution, R.id.ly_distribution, R.id.ly_consumed_order, R.id.ly_refund_after_sales
-            , R.id.tv_login_or_register, R.id.coupon_ly, R.id.iv_avatar, R.id.ly_about, R.id.ly_card, R.id.ly_pre_service,
+            , R.id.tv_login_or_register, R.id.coupon_ly, R.id.iv_avatar2, R.id.ly_about, R.id.ly_card, R.id.ly_pre_service,
             R.id.ly_receive_address})
     public void onClick(View view) {
         switch (view.getId()) {
@@ -233,7 +232,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 startMessageIfLogin();
                 break;
             case R.id.tv_login_or_register:
-            case R.id.iv_avatar:
+            case R.id.iv_avatar2:
                 /*recreateNum++;
                 if(recreateNum == 5){
                     showToast("1s后重启App，切换环境");
@@ -340,21 +339,13 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         mFragment = this;
         if (AccountHelper.getInstance().isLogin()) {
             try {
-//                final String headPicUrl = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.headPicUrl", "");
-//                Glide.with(_mActivity).load(headPicUrl).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);//暂时不用远端太丑的图片该功能暂时注释
-//                Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);
-                int type =  SharedPreferencesUtils.getInt(getContext(),"headImageType",0);
-                setHeadImage(type);
-            } catch (NullPointerException e) {
-                e.printStackTrace();
-            }
-            try {
                 //final String moblie = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
                 UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
                 String mobile = userInfoBean.getMobile();
                 String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
                 mLoginWithRegisterTV.setText(phoneNumber);
-                /*mLoginWithRegisterTV.setClickable(false);*/
+
+                Glide.with(getActivity()).load(userInfoBean.getHeadPicUrl()).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }
@@ -362,21 +353,12 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             getMsgCount();
         } else {
             mLoginWithRegisterTV.setClickable(true);
-            mAvatarIV.setImageResource(R.mipmap.default_avatar_icon);
+            mAvatarIV2.setImageResource(R.mipmap.default_avatar_icon);
             mLoginWithRegisterTV.setText(getResources().getString(R.string.str_login_register));
         }
         //省钱卡信息
         getMoneySaveCardInfo();
-        getGoodsShoppingAction(false,false);
-    }
-
-    private String getMipmapToUri(int resId) {
-        Resources r = getResources();
-        Uri uri = Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE + "://"
-                + r.getResourcePackageName(resId) + "/"
-                + r.getResourceTypeName(resId) + "/"
-                + r.getResourceEntryName(resId));
-        return uri.toString();
+        getGoodsShoppingAction(false, false);
     }
 
     @Override
@@ -392,9 +374,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 .statusBarDarkFont(false)
                 .init();
 
-        if (!EventBus.getDefault().isRegistered(this)) {
-            EventBus.getDefault().register(this);
-        }
+//        if (!EventBus.getDefault().isRegistered(this)) {
+//            EventBus.getDefault().register(this);
+//        }
         mTvMoneyCard.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -653,7 +635,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         if (isShowLoading) {
             showLoading();
         }
-        if(!isLoadMore){
+        if (!isLoadMore) {
             mPageNum = 1;
         }
         String cityCode = ShareInfo.getInstance().getCityCode();
@@ -676,7 +658,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     if (result == null || result.productList == null || result.productList.isEmpty()) {
                         if (mGoodsAdapter != null) {
                             /*page--;*/
-                            if(mPageNum == 1){
+                            if (mPageNum == 1) {
                                 mGoodsAdapter.setNewData(null);
 //                                mGoodsAdapter.notifyDataSetChanged();
                             }
@@ -686,7 +668,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                         return;
                     }
                     //获取价格再一起显示
-                    getPriceStockList(result.productList,result.isHasMore());
+                    getPriceStockList(result.productList, result.isHasMore());
                 }, throwable -> {
                     Log.v("daasssaa", "==" + throwable.getMessage());
                     DialogUtil.dismissYJGLoadingDialog();
@@ -699,7 +681,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 
     //获取价格
     @SuppressLint("CheckResult")
-    public void getPriceStockList(List<CategoryProductEntity> listObj,boolean hasMore) {
+    public void getPriceStockList(List<CategoryProductEntity> listObj, boolean hasMore) {
         List<CategoryProductEntity> targetList = new ArrayList<>();
         ArrayList<String> goodsIdList = new ArrayList<>();
         for (CategoryProductEntity obj : listObj) {
@@ -722,10 +704,10 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     }
 //                    mCatList.clear();
 //                    mCatList.addAll(targetList);
-                    bindData(targetList,hasMore);
+                    bindData(targetList, hasMore);
 //                    mGoodsAdapter.notifyDataSetChanged();
                 }, throwable -> {
-                    bindData(listObj,hasMore);
+                    bindData(listObj, hasMore);
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -876,7 +858,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                     }
 
                                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
-                                    widgetsGoodsCommonsHelper.addCartNew(String.valueOf(item.mpId),null);
+                                    widgetsGoodsCommonsHelper.addCartNew(String.valueOf(item.mpId), null);
                                 }
 
                             });
@@ -1502,7 +1484,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         getGoodsShoppingAction(false, true);
     }
 
-    private void bindData(List<CategoryProductEntity> itemList,boolean hasMore) {
+    private void bindData(List<CategoryProductEntity> itemList, boolean hasMore) {
         refreshLayout.finishRefresh();//完成刷新
         refreshLayout.finishLoadMore();
         if (itemList == null || itemList.isEmpty()) {
@@ -1513,9 +1495,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 mGoodsAdapter.setEmptyView(new YJGEmptyView(getContext(), YJGEmptyView.TYPE_DEFAULT));
             }
         } else {
-            if(hasMore){
+            if (hasMore) {
                 refreshLayout.setEnableLoadMore(true);
-            }else {
+            } else {
                 refreshLayout.setEnableLoadMore(false);
             }
 
@@ -1533,11 +1515,11 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         } else {
             int start = mGoodsAdapter.getData().size();
             mGoodsAdapter.addData(itemList);
-            mGoodsAdapter.notifyItemRangeInserted(start,itemList.size());
+            mGoodsAdapter.notifyItemRangeInserted(start, itemList.size());
 //            mGoodsAdapter.addData(itemList);
         }
         mCatList.addAll(itemList);
-        if(hasMore){
+        if (hasMore) {
             mPageNum++;
         }
     }
@@ -1596,26 +1578,26 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         }
     }
 
-    //更改头像成功监听
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    public void onPayEvent(PictureEntityEvent event) throws FileNotFoundException {
-        switch (event.getType()) {
-            case 1:
-                Glide.with(_mActivity).load(event.getPictureUrl()).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);
-                mAvatarIV2.setImageBitmap(BitmapFactory.decodeStream(this.getContext().getContentResolver().openInputStream(event.getPictureUrl())));
-                break;
-            case 2:
-                Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
-                break;
-            case 3:
-                Glide.with(_mActivity).load(R.mipmap.boy_avatar).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
-                break;
-            case 4:
-                Glide.with(_mActivity).load(R.mipmap.girl_avatar).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
-                break;
-        }
-
-    }
+//    //更改头像成功监听
+//    @Subscribe(threadMode = ThreadMode.MAIN)
+//    public void onPayEvent(PictureEntityEvent event) throws FileNotFoundException {
+//        switch (event.getType()) {
+//            case 1:
+//                Glide.with(_mActivity).load(event.getPictureUrl()).apply(GlideUtils.circleCrop(4)).into(mAvatarIV);
+//                mAvatarIV2.setImageBitmap(BitmapFactory.decodeStream(this.getContext().getContentResolver().openInputStream(event.getPictureUrl())));
+//                break;
+//            case 2:
+//                Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
+//                break;
+//            case 3:
+//                Glide.with(_mActivity).load(R.mipmap.boy_avatar).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
+//                break;
+//            case 4:
+//                Glide.with(_mActivity).load(R.mipmap.girl_avatar).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
+//                break;
+//        }
+//
+//    }
 
     @Override
     public void onDestroy() {
@@ -1691,18 +1673,4 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         return false;
     }
 
-    private void setHeadImage(int type){
-        switch (type){
-            case 0:
-            case 2:
-                Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
-                break;
-            case 3:
-                Glide.with(_mActivity).load(R.mipmap.boy_avatar).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
-                break;
-            case 4:
-                Glide.with(_mActivity).load(R.mipmap.girl_avatar).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
-                break;
-        }
-    }
 }

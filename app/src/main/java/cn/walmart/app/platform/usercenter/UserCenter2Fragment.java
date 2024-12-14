@@ -670,27 +670,27 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
         EventBus.getDefault().unregister(this);
     }
 
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    public void onPayEvent(PictureEntityEvent event) throws FileNotFoundException {
-        switch (event.getType()) {
-            case 1:
-                Glide.with(_mActivity).load(event.getPictureUrl()).apply(GlideUtils.circleCrop(4)).into(ivAvatar);
-                //ivAvatar.setImageBitmap(BitmapFactory.decodeStream(this.getContext().getContentResolver().openInputStream(event.getPictureUrl())));
-                break;
-            case 2:
-                Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(ivAvatar);
-                break;
-            case 3:
-                Glide.with(_mActivity).load(R.mipmap.boy_avatar).apply(GlideUtils.circleCrop(4)).into(ivAvatar);
-
-                break;
-            case 4:
-                Glide.with(_mActivity).load(R.mipmap.girl_avatar).apply(GlideUtils.circleCrop(4)).into(ivAvatar);
-
-                break;
-        }
-
-    }
+//    @Subscribe(threadMode = ThreadMode.MAIN)
+//    public void onPayEvent(PictureEntityEvent event) throws FileNotFoundException {
+//        switch (event.getType()) {
+//            case 1:
+//                Glide.with(_mActivity).load(event.getPictureUrl()).apply(GlideUtils.circleCrop(4)).into(ivAvatar);
+//                //ivAvatar.setImageBitmap(BitmapFactory.decodeStream(this.getContext().getContentResolver().openInputStream(event.getPictureUrl())));
+//                break;
+//            case 2:
+//                Glide.with(_mActivity).load(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(ivAvatar);
+//                break;
+//            case 3:
+//                Glide.with(_mActivity).load(R.mipmap.boy_avatar).apply(GlideUtils.circleCrop(4)).into(ivAvatar);
+//
+//                break;
+//            case 4:
+//                Glide.with(_mActivity).load(R.mipmap.girl_avatar).apply(GlideUtils.circleCrop(4)).into(ivAvatar);
+//
+//                break;
+//        }
+//
+//    }
 
     /**
      * 获取好物推荐信息

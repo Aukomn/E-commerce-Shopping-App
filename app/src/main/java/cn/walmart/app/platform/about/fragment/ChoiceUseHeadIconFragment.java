@@ -1,60 +1,62 @@
 package cn.walmart.app.platform.about.fragment;
 
-import android.Manifest;
 import android.annotation.SuppressLint;
-import android.app.Activity;
-import android.content.ContentResolver;
-import android.content.Context;
-import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Environment;
-import android.provider.MediaStore;
 import android.util.Base64;
-import android.view.Gravity;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
-import android.widget.ImageView;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
-import com.bumptech.glide.Glide;
 import com.gyf.immersionbar.ImmersionBar;
+import com.sobot.chat.utils.ImageUtils;
+import com.sobot.chat.utils.ScreenUtils;
+import com.sobot.chat.widget.attachment.SpaceItemDecoration;
 
-import org.greenrobot.eventbus.EventBus;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 
-
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.event.PictureEntityEvent;
+import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.utils.SharedPreferencesUtils;
+import cn.walmart.app.login.bean.UserInfoBean;
+import cn.walmart.app.platform.about.adapter.PictureAdapter;
+import cn.walmart.app.platform.about.viewmodel.PictureBean;
+import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
+import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
+import cn.walmart.app.utils.DialogUtil;
+import cn.walmart.app.utils.FileUtil;
+import io.reactivex.Observable;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.functions.Function;
+import io.reactivex.schedulers.Schedulers;
+import timber.log.Timber;
 
 public class ChoiceUseHeadIconFragment extends BaseFragment {
-    @BindView(R.id.default_avatar)
-    RelativeLayout defaultAvatar;
-    @BindView(R.id.boy_rl_ava)
-    RelativeLayout boyRlAva;
-    @BindView(R.id.girl_rl_ava)
-    RelativeLayout girlRlAva;
+
+    @BindView(R.id.recycler_view)
+    RecyclerView recycler_view;
+
     @BindView(R.id.tv_persion_picture_head_btn)
     TextView tvPersionPictureHeadBtn;
-    @BindView(R.id.iv_default_choice_head_icon)
-    ImageView ivDefaultChoiceHeadIcon;
-    @BindView(R.id.iv_choice_boy_head_icon)
-    ImageView ivChoiceBoyHeadIcon;
-    @BindView(R.id.iv_choice_girl_head_icon)
-    ImageView ivChoiceGirlHeadIcon;
-    private boolean isChoiceDefaultIcon;
 
-    private boolean isChoiceBodyIcon;
-    private boolean isChoiceGirlIcon;
+    private PictureAdapter adapter;
+
+    private int mPosition = -1;
+
     @Override
     protected int getLayoutId() {
         getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
@@ -62,7 +64,26 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
     }
 
     private void initInfo() {
-
+        List<PictureBean> list = new ArrayList<>();
+        list.add(new PictureBean(1, false, R.mipmap.picture1));
+        list.add(new PictureBean(2, false, R.mipmap.picture2));
+        list.add(new PictureBean(3, false, R.mipmap.picture3));
+        list.add(new PictureBean(4, false, R.mipmap.picture4));
+        list.add(new PictureBean(5, false, R.mipmap.picture5));
+        list.add(new PictureBean(6, false, R.mipmap.picture6));
+        GridLayoutManager gridlayoutmanager = new GridLayoutManager(getContext(), 3);
+        adapter = new PictureAdapter(R.layout.item_picture_update);
+        recycler_view.addItemDecoration(new SpaceItemDecoration(ScreenUtils.dip2px(getContext(), 10), ScreenUtils.dip2px(getContext(), 10), 0, SpaceItemDecoration.GRIDLAYOUT));
+        recycler_view.setLayoutManager(gridlayoutmanager);
+        recycler_view.setAdapter(adapter);
+        adapter.setOnItemClickListener((adapter, view, position) -> {
+            mPosition = position;
+            for (int i = 0; i < adapter.getData().size(); i++) {
+                ((PictureBean) adapter.getData().get(i)).setSelect(i == position);
+            }
+            adapter.notifyDataSetChanged();
+        });
+        adapter.setNewData(list);
     }
 
     @Override
@@ -80,104 +101,74 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
                 .autoDarkModeEnable(true)
                 .statusBarColor(R.color.status_bar)
                 .init();
-        int type =  SharedPreferencesUtils.getInt(getContext(),"headImageType",0);
-        switch (type){
-            case 0:
-            case 2:
-                ivDefaultChoiceHeadIcon.setVisibility(View.VISIBLE);
-                break;
-            case 3:
-                ivChoiceBoyHeadIcon.setVisibility(View.VISIBLE);
-                break;
-            case 4:
-                ivChoiceGirlHeadIcon.setVisibility(View.VISIBLE);
-                break;
-        }
+
+
     }
 
-    @OnClick({R.id.iv_goback, R.id.default_avatar, R.id.boy_rl_ava, R.id.girl_rl_ava,R.id.tv_persion_picture_head_btn})
+    @OnClick({R.id.iv_goback, R.id.tv_persion_picture_head_btn})
     public void onViewClicked(View view) {
         int i = 0;
         switch (view.getId()) {
             case R.id.iv_goback:
                 pop();
                 break;
-            case R.id.default_avatar:
-                i++;
-                  if(i % 2 == 0){
-                     isChoiceDefaultIcon = false;
-                  }else{
-                      isChoiceDefaultIcon = true;
-                      ivDefaultChoiceHeadIcon.setVisibility(View.VISIBLE);
-                  }
-                isChoiceBodyIcon  = false;
-                isChoiceGirlIcon = false;
-                ivChoiceBoyHeadIcon.setVisibility(View.GONE);
-                ivChoiceGirlHeadIcon.setVisibility(View.GONE);
-                break;
-            case R.id.boy_rl_ava:
-                i++;
-                if(i % 2 == 0){
-                    isChoiceBodyIcon = false;
-                }else{
-                    isChoiceBodyIcon = true;
-                    ivChoiceBoyHeadIcon.setVisibility(View.VISIBLE);
-                }
-                isChoiceDefaultIcon  = false;
-                isChoiceGirlIcon = false;
-                ivDefaultChoiceHeadIcon.setVisibility(View.GONE);
-                ivChoiceGirlHeadIcon.setVisibility(View.GONE);
-                break;
-            case R.id.girl_rl_ava:
-                i++;
-                if(i % 2 == 0){
-                    isChoiceGirlIcon = false;
-                }else{
-                    isChoiceGirlIcon = true;
-                    ivChoiceGirlHeadIcon.setVisibility(View.VISIBLE);
-                }
-                isChoiceBodyIcon = false;
-                isChoiceDefaultIcon = false;
-                ivDefaultChoiceHeadIcon.setVisibility(View.GONE);
-                ivChoiceBoyHeadIcon.setVisibility(View.GONE);
-                break;
+
             case R.id.tv_persion_picture_head_btn:
-                int choiceNumFlag = R.mipmap.default_avatar_icon;
-                int type = 0;
-                if(isChoiceDefaultIcon){
-                    choiceNumFlag = R.mipmap.default_avatar_icon;
-                    EventBus.getDefault().post(new PictureEntityEvent(this,2,null));
-                    type = 2;
+                if (mPosition == -1) {
+                    ToastUtils.show("请选择头像");
+                    return;
                 }
-                if(isChoiceBodyIcon){
-                    choiceNumFlag = R.mipmap.boy_avatar;
-                    EventBus.getDefault().post(new PictureEntityEvent(this,3,null));
-                    type = 3;
-                }
-                if(isChoiceGirlIcon){
-                    choiceNumFlag = R.mipmap.girl_avatar;
-                    EventBus.getDefault().post(new PictureEntityEvent(this,4,null));
-                    type = 4;
-                }
-                //todo: 保存用户修改的头像，应该调用接口保存，暂时使用本地头像
-                if(AccountHelper.getInstance().getUserInfo() != null){
-                    AccountHelper.getInstance().getUserInfo().getData().getUserInfo().setHeadPicUrl(""+choiceNumFlag);
-                }
-                SharedPreferencesUtils.saveInt(getContext(),"headImageType",type);
-                pop();
+                doUploadPhoto(ImageUtils.getMipmapUri(getActivity(), adapter.getItem(mPosition).getIcon()));
                 break;
         }
     }
 
+    @SuppressLint("CheckResult")
+    private void doUploadPhoto(Uri photoUri) {
+        DialogUtil.showLoadingDialog(getContext());
+        Observable.just(photoUri)
+                .flatMap(new Function<Uri, Observable<GetUrlPicBean>>() {
+                    @Override
+                    public Observable<GetUrlPicBean> apply(Uri uri) throws Exception {
 
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (resultCode == Activity.RESULT_OK) {
-            switch (requestCode) {
-            }
-        }
+                        final InputStream inputStream = getContext().getContentResolver().openInputStream(uri);
+                        Bitmap bm = BitmapFactory.decodeStream(inputStream);
+                        String urlType = "";
+                        if (uri != null && uri.toString().contains(".")) {
+                            urlType = uri.toString().substring(uri.toString().lastIndexOf("."));
+                        }
+                        final byte[] bytes = FileUtil.bmpToByteArray(bm, urlType);
+                        final String photoBase64 = Base64.encodeToString(bytes, Base64.NO_WRAP);
+
+                        StringBuilder stringBuilder = new StringBuilder().append("data:image/png;base64,").append(photoBase64);
+                        String str = stringBuilder.toString();
+                        Timber.i("Uri: %s, Base64：%s ", uri.toString(), photoBase64);
+
+                        HashMap<String, String> map = new HashMap<>();
+                        map.put("file", str);
+
+                        Log.v("accv", "photoBase64==" + photoBase64);
+                        return RetrofitClient.getInstance().getNewApiService()
+                                .putStringWithForm(map)
+                                .map(new ResultCodeTransformFunction<>());
+                    }
+                })
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(uploadVO -> {
+                    DialogUtil.dismissLoadingDialog();
+                    final String uploadVOUrl = uploadVO.getUrl();
+                    Log.d("===uploadVOUrl==", "==" + uploadVOUrl);
+                    UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
+                    userInfoBean.setHeadPicUrl(uploadVOUrl);
+                    ToastUtils.show("上传成功");
+                    pop();
+                }, throwable -> {
+                    DialogUtil.dismissLoadingDialog();
+                    cn.walmart.app.utils.ToastUtil.alert(getContext(), throwable.getMessage());
+
+                    Timber.e(throwable, throwable.getMessage());
+                });
     }
-
 }
 
