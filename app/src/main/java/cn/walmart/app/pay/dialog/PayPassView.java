@@ -4,12 +4,14 @@ import android.app.Activity;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
+import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.EditText;
 import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -23,11 +25,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class PayPassView extends RelativeLayout {
+public class PayPassView extends RelativeLayout implements View.OnFocusChangeListener {
     private Activity mContext;//上下文
     private GridView mGridView; //支付键盘
     private String strPass = "";//保存密码
-    private TextView[] mTvPass;//密码数字控件
+    private EditText[] mTvPass;//密码数字控件
     private ImageView mImageViewClose;//关闭
     private TextView mTvForget;//忘记密码
     private TextView mTvHint;//提示 (提示:密码错误,重新输入)
@@ -108,6 +110,9 @@ public class PayPassView extends RelativeLayout {
                         } else {
                             strPass = strPass + listNumber.get(position);//得到当前数字并累加
                             mTvPass[strPass.length() - 1].setText("*"); //设置界面*
+                            if(strPass.length() < 6){
+                                mTvPass[strPass.length()].requestFocus();//移动光标
+                            }
                             //输入完成
                             if (strPass.length() == 6) {
                                 mPayClickListener.onPassFinish(strPass);//请求服务器验证密码
@@ -116,6 +121,7 @@ public class PayPassView extends RelativeLayout {
                     } else if (position == 11) {//删除
                         if (strPass.length() > 0) {
                             mTvPass[strPass.length() - 1].setText("");//去掉界面*
+                            mTvPass[strPass.length() - 1].requestFocus();//移动光标
                             strPass = strPass.substring(0, strPass.length() - 1);//删除一位
                         }
                     }
@@ -159,13 +165,20 @@ public class PayPassView extends RelativeLayout {
         mImageViewClose = mPassLayout.findViewById(R.id.iv_close);//关闭
         mTvForget = mPassLayout.findViewById(R.id.tv_forget);//忘记密码
         mTvHint = mPassLayout.findViewById(R.id.tv_passText);//提示文字
-        mTvPass = new TextView[6];                                  //密码控件
+        mTvPass = new EditText[6];                                  //密码控件
         mTvPass[0] = mPassLayout.findViewById(R.id.tv_pass1);
         mTvPass[1] = mPassLayout.findViewById(R.id.tv_pass2);
         mTvPass[2] = mPassLayout.findViewById(R.id.tv_pass3);
         mTvPass[3] = mPassLayout.findViewById(R.id.tv_pass4);
         mTvPass[4] = mPassLayout.findViewById(R.id.tv_pass5);
         mTvPass[5] = mPassLayout.findViewById(R.id.tv_pass6);
+        mTvPass[0].requestFocus();
+        mTvPass[0].setOnFocusChangeListener(this);
+        mTvPass[1].setOnFocusChangeListener(this);
+        mTvPass[2].setOnFocusChangeListener(this);
+        mTvPass[3].setOnFocusChangeListener(this);
+        mTvPass[4].setOnFocusChangeListener(this);
+        mTvPass[5].setOnFocusChangeListener(this);
         mGridView = mPassLayout.findViewById(R.id.gv_pass);
 
         mImageViewClose.setOnClickListener(new OnClickListener() {
@@ -313,6 +326,34 @@ public class PayPassView extends RelativeLayout {
             mTvPass[i].setText("");
         }
         return this;
+    }
+
+    @Override
+    public void onFocusChange(View view, boolean b) {
+        if (b) {
+            focus();
+        }
+    }
+
+    /**
+     * 获取焦点
+     */
+    private void focus() {
+        EditText editText;
+        //利用for循环找出还最前面那个还没被输入字符的EditText，并把焦点移交给它。
+        for (int i = 0; i < mTvPass.length; i++) {
+            editText = mTvPass[i];
+            if (editText.getText().length() < 1) {
+                editText.setCursorVisible(true);
+                editText.requestFocus();
+                return;
+            } else {
+                editText.setCursorVisible(false);
+                if (i == mTvPass.length - 1) {
+                    editText.requestFocus();
+                }
+            }
+        }
     }
 
     /**
