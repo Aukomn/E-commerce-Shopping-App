@@ -22,7 +22,7 @@
             android:layout_width="@dimen/dp_48"
             android:layout_height="@dimen/dp_48"
             android:scaleType="centerInside"
-            android:src="@mipmap/back_icon"
+            android:src="@mipmap/icon_money_card_back"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>
         <TextView
@@ -183,7 +183,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="bottom"
                     android:text="超值券包 多用多省"
-                    android:textSize="@dimen/sp_14"
+                    android:textSize="14dp"
                     android:textColor="#014680"
                     android:paddingHorizontal="@dimen/dp_5"
                     android:layout_marginTop="@dimen/dp_16"
@@ -203,7 +203,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@color/white"
-                    android:paddingTop="@dimen/dp_8"
+                    android:paddingTop="@dimen/dp_7"
                     app:layout_constraintTop_toBottomOf="@id/tvMoneyCardSlogan"
                     app:spanCount="2"
                     android:paddingHorizontal="@dimen/dp_8"
