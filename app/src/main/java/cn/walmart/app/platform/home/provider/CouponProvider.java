@@ -329,7 +329,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             recyclerView.setLayoutManager(new NoScrollGridLayoutManager(mContext, 2));
 //            recyclerView.addItemDecoration(new HorizontalSpaceItemDecoration(DisplayUtil.dip2px(mContext,7f)));
             recyclerView.addItemDecoration(new GridItemDecoration.Builder(mContext)
-                    .size(DisplayUtil.dip2px(mContext,7f))
+                    .size(DisplayUtil.dip2px(mContext,3.5f))
                     .color(R.color.color_transparent)
                     .build());
             recyclerView.setAdapter(twoAdapter);
