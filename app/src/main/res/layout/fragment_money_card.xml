@@ -66,7 +66,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
                 <ImageView
-                    android:id="@+id/ivNoBg"
+                    android:id="@+id/ivCardBg"
                     android:layout_width="match_parent"
                     android:layout_height="150dp"
                     android:scaleType="fitXY"
@@ -98,14 +98,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     app:constraint_referenced_ids="ivNoBg,ivNo1,tvNoText"/>-->
-                <ImageView
+                <!--<ImageView
                     android:id="@+id/ivHaveBg"
                     android:layout_width="match_parent"
                     android:layout_height="150dp"
                     android:scaleType="fitXY"
                     android:layout_marginHorizontal="@dimen/dp_20"
                     android:src="@mipmap/bg_money_card_card"
-                    app:layout_constraintTop_toTopOf="parent"/>
+                    app:layout_constraintTop_toTopOf="parent"/>-->
                 <TextView
                     android:id="@+id/tvHave1"
                     android:layout_width="wrap_content"
@@ -156,7 +156,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:visibility="gone"
-                    app:constraint_referenced_ids="ivHaveBg,tvHaveUnit,tvHave1,tvHaveValue,tvHaveEndTime"/>
+                    app:constraint_referenced_ids="tvHaveUnit,tvHave1,tvHaveValue,tvHaveEndTime"/>
             </androidx.constraintlayout.widget.ConstraintLayout>
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -214,6 +214,7 @@
                 android:id="@+id/llLogin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/dp_12"
                 android:background="@color/white"
                 android:orientation="vertical">
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -221,7 +222,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:visibility="gone"
-                    android:paddingTop="@dimen/dp_24">
+                    android:paddingTop="@dimen/dp_8">
                     <View
                         android:id="@+id/buyBg"
                         android:layout_width="match_parent"
@@ -349,7 +350,7 @@
                     android:id="@+id/clLogin"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingTop="@dimen/dp_20">
+                    android:paddingTop="@dimen/dp_8">
                     <TextView
                         android:id="@+id/tvLogin"
                         android:layout_width="match_parent"
