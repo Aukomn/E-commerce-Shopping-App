@@ -75,7 +75,7 @@ public class CategoryFragment extends BaseFragment {
     //    private boolean isFirst = true;
     private final CategoryProductReq params = new CategoryProductReq();
 
-    private final PrimaryCategoryAdapter primaryCategoryAdapter = new PrimaryCategoryAdapter();
+    private PrimaryCategoryAdapter primaryCategoryAdapter;
 
     private final SecondaryCategoryAdapter secondaryCategoryAdapter = new SecondaryCategoryAdapter();
 
@@ -306,6 +306,7 @@ public class CategoryFragment extends BaseFragment {
             });
         });
 
+        primaryCategoryAdapter = new PrimaryCategoryAdapter(R.layout.item_primary_category);
         binding.rvCategory.setItemAnimator(null);
         rvFirstLayoutManager = new CenterLinearLayoutManager(requireContext(), RecyclerView.HORIZONTAL, false);
         binding.rvCategory.setLayoutManager(rvFirstLayoutManager);

@@ -29,8 +29,9 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
             android:text="适用商店"
-            android:textColor="#333333"
-            android:textSize="17dp" />
+            android:textStyle="bold"
+            android:textColor="@color/color_111314"
+            android:textSize="@dimen/sp_18" />
 
     </RelativeLayout>
 

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/dp_8"
+    android:paddingBottom="@dimen/dp_4">
+
+    <ImageView
+        android:id="@+id/iv_icon"
+        android:layout_width="@dimen/dp_48"
+        android:layout_height="@dimen/dp_48"
+        android:scaleType="centerCrop"
+        android:background="@drawable/shape_border_078773"
+        android:padding="@dimen/dp_3"
+        android:src="@mipmap/ic_launcher" />
+
+    <CheckedTextView
+        android:id="@+id/tv_title"
+        android:layout_width="60dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_3"
+        android:background="@drawable/select_bg_blue_transparent"
+        android:checked="true"
+        android:gravity="center"
+        android:maxLength="4"
+        android:textAlignment="center"
+        android:textColor="@drawable/select_text_color_white_323638"
+        android:textSize="12sp"
+        tools:text="生鲜果蔬" />
+</LinearLayout>
