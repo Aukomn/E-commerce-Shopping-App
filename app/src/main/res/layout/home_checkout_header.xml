@@ -40,6 +40,7 @@
                 android:visibility="visible">
 
                 <LinearLayout
+                    android:gravity="center_vertical"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -82,7 +83,7 @@
                     android:layout_toRightOf="@id/iv_location_icon"
                     android:ellipsize="end"
                     android:includeFontPadding="false"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="6dp"
                     android:maxLines="1"
                     android:textColor="#111314"
                     android:textSize="20sp"
@@ -90,9 +91,10 @@
                     tools:text="九江市柴桑区沙河街道鑫盛公园一号1期2幢三单元502室 " />
 
                 <LinearLayout
+                    android:gravity="center_vertical"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="6dp"
                     android:orientation="horizontal">
 
                     <TextView
@@ -107,7 +109,7 @@
                         android:id="@+id/tv_mobile"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="12dp"
+                        android:layout_marginStart="10dp"
                         android:textColor="#111314"
                         android:textSize="13sp"
                         tools:text="1329328844" />

@@ -30,6 +30,7 @@ import com.youth.banner.Banner;
 import com.youth.banner.adapter.BannerAdapter;
 import com.youth.banner.listener.OnPageChangeListener;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -55,6 +56,7 @@ import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.utils.ColorUtil;
 import cn.walmart.app.utils.MySpannableString;
 import cn.walmart.app.utils.OtfUtil;
+import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.RatioImageView;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -85,6 +87,9 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
 
     @Override
     public void convert(@NonNull BaseViewHolderExt holder, PlatformPageMultiItem item, int position) {
+        if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+            return;
+        }
         ReleasePageBean.ModuleListBean moduleListBean = item.getModuleListBean();
         TemplateVariableBean templateVariableBean = moduleListBean.getTemplateVariable();
         if (templateVariableBean.getMagicCubes() != null) {
@@ -572,9 +577,14 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
     private void setTextPrice(TextView tv, String price) {
         tv.setTypeface(OtfUtil.getBogleBold());
         if (price != null && !price.isEmpty()) {
-            String pri = String.format("%.2f", Float.valueOf(price));
+            //String pri = String.format("%.2f", Float.valueOf(price));
+            String pri = PriceUtils.zHuan2(Double.parseDouble(price));
             MySpannableString mySpan = new MySpannableString(mContext, "¥" + pri);
-            mySpan.first("¥").size(10).first(pri.substring(pri.indexOf("."))).size(12);
+            if (pri.contains(".")){
+                mySpan.first("¥").size(10).first(pri.substring(pri.indexOf("."))).size(12);
+            }else {
+                mySpan.first("¥").size(10);
+            }
             tv.setText(mySpan);
             tv.setBackgroundResource(R.drawable.bg_fde9e7_r20);
         } else {

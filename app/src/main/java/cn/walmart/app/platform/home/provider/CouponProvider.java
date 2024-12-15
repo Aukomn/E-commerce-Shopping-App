@@ -104,6 +104,9 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
+        if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+            return;
+        }
         this.mHelper = helper;
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
         final TemplateVariableBean templateVariableBean = module.getTemplateVariable();
@@ -326,7 +329,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             recyclerView.setLayoutManager(new NoScrollGridLayoutManager(mContext, 2));
 //            recyclerView.addItemDecoration(new HorizontalSpaceItemDecoration(DisplayUtil.dip2px(mContext,7f)));
             recyclerView.addItemDecoration(new GridItemDecoration.Builder(mContext)
-                    .size(DisplayUtil.dip2px(mContext,7f))
+                    .size(DisplayUtil.dip2px(mContext,3.5f))
                     .color(R.color.color_transparent)
                     .build());
             recyclerView.setAdapter(twoAdapter);

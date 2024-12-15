@@ -103,6 +103,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     }
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
+        /*if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+            return;
+        }*/
         if (EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
         }
@@ -190,11 +193,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
      */
     @SuppressLint("CheckResult")
     private void getGoods(BaseViewHolderExt helper, PlatformPageMultiItem multiItem,int row) {
-        String cityCode = ShareInfo.getInstance().getCityCode();
-        LatLng latLng = ShareInfo.getInstance().getLatLng();
-        String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
-        if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
+        if (TextUtils.isEmpty(positioner)) {
             return;
         }
         RetrofitClient.getInstance().getNewApiService()

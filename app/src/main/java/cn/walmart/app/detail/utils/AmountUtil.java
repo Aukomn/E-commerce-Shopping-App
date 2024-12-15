@@ -10,15 +10,33 @@ import java.util.Locale;
 public class AmountUtil {
 
     public static void formatAmount(TextView textView, double amount) {
-        String formattedAmount = String.format(Locale.getDefault(), "%.2f", amount);
+        String formattedAmount;
         String symbol = "¥";
-        String integerPart = formattedAmount.split("\\.")[0]; // 整数部分
-        String decimalPart = formattedAmount.split("\\.").length > 1 ? formattedAmount.split("\\.")[1] : ""; // 小数部分
-        String fullText = symbol + integerPart + "." + decimalPart;
+        String integerPart;
+        String decimalPart = "";
+        if (amount == (long) amount) {
+            formattedAmount = String.format(Locale.getDefault(), "%.0f", amount);
+            integerPart = formattedAmount;
+        } else {
+            formattedAmount = String.format(Locale.getDefault(), "%.2f", amount);
+            integerPart = formattedAmount.split("\\.")[0];
+            decimalPart = formattedAmount.split("\\.")[1];
+            while (decimalPart.endsWith("0")) {
+                decimalPart = decimalPart.substring(0, decimalPart.length() - 1);
+            }
+        }
+        String fullText;
+        if (decimalPart.isEmpty()) {
+            fullText = symbol + integerPart;
+        } else {
+            fullText = symbol + integerPart + "." + decimalPart;
+        }
         SpannableString spannableString = new SpannableString(fullText);
         spannableString.setSpan(new AbsoluteSizeSpan(16, true), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         spannableString.setSpan(new AbsoluteSizeSpan(28, true), 1, 1 + integerPart.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        spannableString.setSpan(new AbsoluteSizeSpan(18, true), 1 + integerPart.length() + 1, fullText.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        if (!decimalPart.isEmpty()) {
+            spannableString.setSpan(new AbsoluteSizeSpan(18, true), 1 + integerPart.length() + 1, fullText.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
         textView.setText(spannableString);
     }
 

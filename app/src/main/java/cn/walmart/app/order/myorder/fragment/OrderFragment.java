@@ -2,6 +2,7 @@ package cn.walmart.app.order.myorder.fragment;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.RadioButton;
 
 import androidx.annotation.IntDef;
 import androidx.annotation.NonNull;
@@ -21,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
@@ -59,6 +61,10 @@ public class OrderFragment extends BaseFragment {
     boolean isTab;
     boolean isGroup;
 
+    @BindView(R.id.rbtn_network_order)
+    RadioButton rbtn_network_order;
+    @BindView(R.id.rbtn_store_order)
+    RadioButton rbtn_store_order;
     private FragmentOrderBinding binding;
 
     public static OrderFragment newInstance(@OrderType int orderType, boolean isTabFragment) {
@@ -146,11 +152,23 @@ public class OrderFragment extends BaseFragment {
 
         binding.radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == R.id.rbtn_store_order) {
-                AccountHelper.getInstance().doLoginIfNeed(OrderFragment.this, (currentFragment) -> {
-                    startToShopOrder(
-                            AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
-                            AccountHelper.getInstance().getToken());
-                });
+                rbtn_store_order.setActivated(true);
+                rbtn_network_order.setActivated(false);
+                try {
+                    AccountHelper.getInstance().doLoginIfNeed(OrderFragment.this, (currentFragment) -> {
+                        startToShopOrder(
+                                AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
+                                AccountHelper.getInstance().getToken());
+
+                    });
+                }catch (Exception e){
+                    e.printStackTrace();
+                }
+
+            }else if(checkedId == R.id.rbtn_network_order){
+                rbtn_store_order.setActivated(false);
+                rbtn_network_order.setActivated(true);
+
             }
         });
     }

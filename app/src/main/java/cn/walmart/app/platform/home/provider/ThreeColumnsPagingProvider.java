@@ -131,6 +131,9 @@ public class ThreeColumnsPagingProvider extends BaseItemProvider<PlatformPageMul
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
+        if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+            return;
+        }
         this.helper = helper;
         pageBgColor = item.getModuleListBean().getPageBgColor();
         isLastWidgets = item.getIsLastWidgets();

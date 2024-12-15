@@ -158,7 +158,6 @@
 
                         <include
                             android:id="@+id/view_address"
-
                             layout="@layout/view_order_details_address" />
 
 

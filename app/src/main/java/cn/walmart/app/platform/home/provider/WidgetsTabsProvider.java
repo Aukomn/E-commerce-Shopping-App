@@ -142,7 +142,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
     private StaggeredGridLayoutManager layoutManager;
 
-    static final int PAGE_SIZE = 20;
+    static final int PAGE_SIZE = 10;
     private int mPageNum = 1;
     //  是否可以加载下一页商品数据
     private boolean canLoadMore;
@@ -252,6 +252,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     @SuppressLint("NewApi")
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
+        if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+            return;
+        }
         this.mhelper = helper;
         curTabPos = 0;
         mPageNum = 1;

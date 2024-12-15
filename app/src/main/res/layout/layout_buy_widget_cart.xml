@@ -14,7 +14,7 @@
         android:id="@+id/ic_minus"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/dp_26"
-        android:layout_marginRight="2dp"
+        android:paddingEnd="6dp"
         android:clickable="true"
         android:scaleType="centerInside"
         android:src="@mipmap/iv_minus" />
@@ -53,6 +53,7 @@
         android:paddingRight="6dp"
         android:layout_height="@dimen/dp_26"
         android:clickable="true"
+        android:paddingStart="6dp"
         android:scaleType="centerInside"
         android:src="@mipmap/ic_plus" />
 

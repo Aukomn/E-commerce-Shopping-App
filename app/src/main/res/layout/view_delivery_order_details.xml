@@ -63,9 +63,9 @@
                 app:layout_constraintLeft_toLeftOf="parent" />
             <LinearLayout
                 android:id="@+id/ll_user_info_PS"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
+                android:layout_marginRight="55dp"
                 android:layout_marginTop="@dimen/dp_4"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tv_stateOrder"
@@ -77,15 +77,18 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:maxLines="1"
+                    android:maxLength="14"
                     android:ellipsize="end"
-                    android:text="配送员"
+                    android:text=""
                     android:textColor="#999999"
-                    android:textSize="@dimen/sp_13" />
+                    android:textSize="13dp" />
                 <TextView
                     android:id="@+id/ll_lianxiPhone"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingLeft="6dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
                     android:textSize="13dp"
                     android:textColor="#0787F3"
                     android:text="联系骑手"/>

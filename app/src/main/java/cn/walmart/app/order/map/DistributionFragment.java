@@ -57,7 +57,6 @@ import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.base.network.RetrofitClient;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
-import cn.walmart.app.event.OrderButtonEvent;
 import cn.walmart.app.popup.PromptPopup;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DateUtil;
@@ -436,9 +435,10 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
         getActivity().getWindow().setAttributes(lp);
         TextView tv_callPhone=inflateCard.findViewById(R.id.tv_callPhone);
         TextView tv_lianxititle=inflateCard.findViewById(R.id.tv_lianxititle);
-
+        TextView tv_titlevalue=inflateCard.findViewById(R.id.tv_titlevalue);
         tv_lianxititle.setText("联系骑手");
-
+        tv_titlevalue.setVisibility(View.GONE);
+        tv_lianxititle.setVisibility(View.GONE);
         tv_callPhone.setText("呼叫 "+phone);
         popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
             @Override
