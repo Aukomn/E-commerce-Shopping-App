@@ -58,7 +58,8 @@
                     android:inputType="numberDecimal"
                     android:maxLength="12"
                     android:paddingLeft="3dp"
-                    android:textColor="@color/color_888E91"
+                    android:textColor="@color/color_111314"
+                    android:textColorHint="@color/color_888E91"
                     android:textSize="@dimen/sp_14" />
 
             </LinearLayout>
@@ -97,7 +98,8 @@
                     android:inputType="numberDecimal"
                     android:maxLength="12"
                     android:paddingLeft="3dp"
-                    android:textColor="@color/color_888E91"
+                    android:textColor="@color/color_111314"
+                    android:textColorHint="@color/color_888E91"
                     android:textSize="@dimen/sp_14" />
 
             </LinearLayout>
