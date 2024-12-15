@@ -14,6 +14,7 @@ import com.youth.banner.util.BannerUtils;
 import java.util.List;
 
 import cn.walmart.app.R;
+import cn.walmart.app.detail.widget.GoodsControlVideo;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
 
 
@@ -22,11 +23,13 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
     private final Context context;
     private final SparseArray<RecyclerView.ViewHolder> vHMap = new SparseArray<>();
     private final List<GoodsBannerBean> list;
+    private final OnVideoClickListener fullWindowsListener;
 
-    public BannerMultipleTypesAdapter(Context context, List<GoodsBannerBean> list) {
+    public BannerMultipleTypesAdapter(Context context, List<GoodsBannerBean> list, OnVideoClickListener fullWindowsListener) {
         super(list);
         this.list = list;
         this.context = context;
+        this.fullWindowsListener = fullWindowsListener;
     }
 
     @Override
@@ -50,6 +53,9 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
             ImageView imageView = new ImageView(context);
             Glide.with(imageView).load(data.pictureUrl).centerCrop().into(imageView);
             videoHolder.player.setThumbImageView(imageView);
+            imageView.setOnClickListener(v -> {
+                fullWindowsListener.click(videoHolder.player, data.pictureUrl);
+            });
             vHMap.append(position, videoHolder);
         } else {
             BannerImageHolder imageHolder = (BannerImageHolder) holder;
@@ -65,6 +71,10 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
 
     public SparseArray<RecyclerView.ViewHolder> getVHMap() {
         return vHMap;
+    }
+
+    public interface OnVideoClickListener {
+        void click(GoodsControlVideo player, String url);
     }
 
 }

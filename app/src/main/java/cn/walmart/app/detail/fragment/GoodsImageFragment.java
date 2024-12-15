@@ -1,5 +1,6 @@
 package cn.walmart.app.detail.fragment;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -22,10 +23,11 @@ import me.yokeyword.fragmentation.SupportFragment;
 
 public class GoodsImageFragment extends HyperBaseFragment {
 
-    public static SupportFragment newInstance(ArrayList<String> images) {
+    public static SupportFragment newInstance(ArrayList<String> images, int index) {
         GoodsImageFragment fragment = new GoodsImageFragment();
         Bundle bundle = new Bundle();
         bundle.putStringArrayList("images", images);
+        bundle.putInt("index", index);
         fragment.setArguments(bundle);
         return fragment;
     }
@@ -36,6 +38,8 @@ public class GoodsImageFragment extends HyperBaseFragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         binding = FragmentGoodsImageBinding.inflate(inflater, container, false);
+        binding.appBar.setBackgroundColor(Color.TRANSPARENT);
+        binding.appBar.setOutlineProvider(null);
         return binding.getRoot();
     }
 
@@ -47,24 +51,30 @@ public class GoodsImageFragment extends HyperBaseFragment {
     }
 
     private void initArguments() {
-        if (getIntentData() == null || getIntentData().isEmpty()) {
+        if (getImages() == null || getImages().isEmpty()) {
             showToast("缺少 images 参数");
             pop();
         }
     }
 
-    private ArrayList<String> getIntentData() {
+    private ArrayList<String> getImages() {
         if (getArguments() == null) return null;
         return getArguments().getStringArrayList("images");
     }
 
+    private int getIndex(){
+        if (getArguments() == null) return 0;
+        return getArguments().getInt("index",0);
+    }
+
     private void initView() {
-        binding.viewPager.setAdapter(new ImageAdapter(getIntentData()));
+        binding.viewPager.setAdapter(new ImageAdapter(getImages()));
+        binding.viewPager.setCurrentItem(getIndex());
         binding.viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
                 super.onPageScrolled(position, positionOffset, positionOffsetPixels);
-                binding.tvToolbarTitle.setText(String.format(Locale.getDefault(), "%d / %d", position + 1, Objects.requireNonNull(getIntentData()).size()));
+                binding.tvToolbarTitle.setText(String.format(Locale.getDefault(), "%d / %d", position + 1, Objects.requireNonNull(getImages()).size()));
             }
         });
     }
