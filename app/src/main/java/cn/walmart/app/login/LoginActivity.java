@@ -119,9 +119,16 @@ public class LoginActivity extends HyperBaseActivity {
             public void afterTextChanged(Editable s) {
                 binding.btnLogin.setEnabled(s.length() == 11 && Objects.requireNonNull(binding.editPhoneSmsCode.getText()).length() == 6);
                 if (s.length() == 11) {
+                    binding.tvLoginSmsCode.setOnClickListener(LoginActivity.this::fetchSmsCode);
+                    binding.tvLoginSmsCode.setTextColor(Color.parseColor("#0787F3"));
                     binding.tvMobileError.setVisibility(StringUtil.isMoile(s.toString()) ? View.GONE : View.VISIBLE);
                 } else {
+                    binding.tvLoginSmsCode.setOnClickListener(null);
+                    binding.tvLoginSmsCode.setTextColor(Color.parseColor("#888E91"));
                     binding.tvMobileError.setVisibility(View.GONE);
+                }
+                if (s.length() > 0 && s.charAt(0) != '1') {
+                    binding.tvMobileError.setVisibility(View.VISIBLE);
                 }
             }
         });
@@ -139,9 +146,7 @@ public class LoginActivity extends HyperBaseActivity {
     private void initView() {
         initPrivacyText();
         initSDKText();
-
         shareCode = CacheUtil.loadPrefsString(App.getInstance(), "shareCode", "");
-//        binding.editPhoneInviteCode.setText(StringUtil.isEmpty(shareCode) ? "" : shareCode);
     }
 
     private Observable<List<EntryTerm>> fetchProtocol(int protocolId) {
@@ -157,6 +162,9 @@ public class LoginActivity extends HyperBaseActivity {
     private void switchBindPhoneModel() {
         binding.groupRegister.setVisibility(View.VISIBLE);
         binding.groupWechatLogin.setVisibility(View.GONE);
+        binding.editPhoneNumber.setText("");
+        binding.editPhoneSmsCode.setText("");
+        binding.editPhoneInviteCode.setText("");
     }
 
     private void wechatClick(View view) {
@@ -375,7 +383,6 @@ public class LoginActivity extends HyperBaseActivity {
                     options.put("mobile", mobile);
                     options.put("shareCode", shareCode);
                     options.put("captchas", phoneCode);
-//                    options.put("bpId", Objects.requireNonNull(binding.editPhoneInviteCode.getText()).toString());
                     options.put("bpId", "");
                     options.put("deviceInfo", getDeviceInfo());
                     return RetrofitClient.getInstance()
@@ -535,11 +542,9 @@ public class LoginActivity extends HyperBaseActivity {
     }
 
     private void bumpProtocolPage(int protocolId) {
-        showLoading();
         Disposable subscribe = fetchProtocol(protocolId)
                 .subscribe(
                         result -> {
-                            hideLoading();
                             if (result == null || result.isEmpty()) {
                                 showToast("获取协议内容失败");
                                 return;
@@ -550,7 +555,6 @@ public class LoginActivity extends HyperBaseActivity {
                         }, throwable -> {
                             Timber.e(throwable);
                             showToast(throwable.getMessage());
-                            hideLoading();
                         }
                 );
     }
