@@ -345,7 +345,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
                 mLoginWithRegisterTV.setText(phoneNumber);
 
-                Glide.with(getActivity()).load(userInfoBean.getHeadPicUrl()).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
+                Glide.with(getActivity()).load(userInfoBean.getHeadPicUrl()).error(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }
@@ -768,7 +768,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                 params.height = (int) (((float) itemWidth) / width * height);
                                 cardView.setLayoutParams(params);
                                 resource = zoomImg(resource, params.width, params.height);
-                                Glide.with(imageView).load(resource).into(imageView);
+                                Glide.with(imageView).load(resource).error(R.mipmap.default_avatar_icon).into(imageView);
                             }
                         }
                     });
@@ -909,7 +909,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                 if (beans.displayType == 1) {  //  左上
                                     if (!StringUtil.isEmpty(beans.scriptIconUrl)) {
                                         ivLeftTop.setVisibility(View.VISIBLE);
-                                        Glide.with(mContext).load(beans.scriptIconUrl).into(ivLeftTop);
+                                        Glide.with(mContext).load(beans.scriptIconUrl).error(R.mipmap.default_avatar_icon).into(ivLeftTop);
                                     } else {
                                         ivLeftTop.setVisibility(View.GONE);
                                     }
@@ -917,7 +917,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                     ImageView ivRightTop = helper.getView(R.id.right_top_icon);
                                     if (!StringUtil.isEmpty(beans.scriptIconUrl)) {
                                         ivRightTop.setVisibility(View.VISIBLE);
-                                        Glide.with(mContext).load(beans.scriptIconUrl).into(ivRightTop);
+                                        Glide.with(mContext).load(beans.scriptIconUrl).error(R.mipmap.default_avatar_icon).into(ivRightTop);
                                     } else {
                                         ivRightTop.setVisibility(View.GONE);
                                     }
@@ -930,6 +930,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                         Glide.with(mContext)
                                                 .asBitmap()
                                                 .load(beans.scriptIconUrl)
+                                                .error(R.mipmap.default_avatar_icon)
                                                 .into(new CustomTarget<Bitmap>() {
                                                     @Override
                                                     public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
@@ -951,7 +952,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                     ImageView priceTag = helper.getView(R.id.iv_icon_price);
                                     if (!StringUtil.isEmpty(beans.scriptIconUrl)) {
                                         priceTag.setVisibility(View.VISIBLE);
-                                        Glide.with(mContext).load(beans.scriptIconUrl).into(priceTag);
+                                        Glide.with(mContext).load(beans.scriptIconUrl).error(R.mipmap.default_avatar_icon).into(priceTag);
                                     } else {
                                         priceTag.setVisibility(View.GONE);
                                     }
