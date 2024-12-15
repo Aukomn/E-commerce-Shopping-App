@@ -154,12 +154,17 @@ public class OrderFragment extends BaseFragment {
             if (checkedId == R.id.rbtn_store_order) {
                 rbtn_store_order.setActivated(true);
                 rbtn_network_order.setActivated(false);
+                try {
+                    AccountHelper.getInstance().doLoginIfNeed(OrderFragment.this, (currentFragment) -> {
+                        startToShopOrder(
+                                AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
+                                AccountHelper.getInstance().getToken());
 
-                AccountHelper.getInstance().doLoginIfNeed(OrderFragment.this, (currentFragment) -> {
-                    startToShopOrder(
-                            AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId(),
-                            AccountHelper.getInstance().getToken());
-                });
+                    });
+                }catch (Exception e){
+                    e.printStackTrace();
+                }
+
             }else if(checkedId == R.id.rbtn_network_order){
                 rbtn_store_order.setActivated(false);
                 rbtn_network_order.setActivated(true);

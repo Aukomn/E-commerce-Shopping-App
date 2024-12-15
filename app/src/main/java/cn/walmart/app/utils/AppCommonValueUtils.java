@@ -170,4 +170,23 @@ public class AppCommonValueUtils {
             tv.setText("");
         }
     }
+    public static void setTextPrice(Context mContext,TextView tv, String price) {
+        tv.setTypeface(OtfUtil.getBogleBold());
+        if (price != null && !price.isEmpty()) {
+            //String pri = String.format("%.2f", Float.valueOf(price));
+            String pri = PriceUtils.zHuan2(Double.parseDouble(price));
+            MySpannableString mySpan = new MySpannableString(mContext, "¥" + pri);
+            if (pri.contains(".")){
+                mySpan.first("¥").size(10).first(pri.substring(pri.indexOf("."))).size(12);
+            }else {
+                mySpan.first("¥").size(10);
+            }
+            tv.setText(mySpan);
+            tv.setBackgroundResource(R.drawable.bg_fde9e7_r20);
+        } else {
+            tv.setText("");
+            tv.setBackground(null);
+        }
+    }
+
 }

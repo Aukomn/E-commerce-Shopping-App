@@ -473,9 +473,10 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         getActivity().getWindow().setAttributes(lp);
         TextView tv_callPhone=inflateCard.findViewById(R.id.tv_callPhone);
         TextView tv_lianxititle=inflateCard.findViewById(R.id.tv_lianxititle);
-
+        TextView tv_titlevalue=inflateCard.findViewById(R.id.tv_titlevalue);
         tv_lianxititle.setText("联系骑手");
-
+        tv_titlevalue.setVisibility(View.GONE);
+        tv_lianxititle.setVisibility(View.GONE);
         tv_callPhone.setText("呼叫 "+phone);
         popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
             @Override

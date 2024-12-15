@@ -1,5 +1,7 @@
 package cn.walmart.app.order.platform.fragment;
 
+import static cn.walmart.app.utils.AppCommonValueUtils.setTextPriceNoUnit;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ClipData;
@@ -141,6 +143,7 @@ import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.popup.TurntablePopup;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
+import cn.walmart.app.utils.AppCommonValueUtils;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DateUtil;
@@ -881,7 +884,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 break;
             case "2":
                 inflateCard.findViewById(R.id.tv_titlevalue).setVisibility(View.GONE);
-                tv_lianxititle.setText("联系骑手");
+//                tv_lianxititle.setText("联系骑手");
+                tv_lianxititle.setVisibility(View.GONE);
                 break;
         }
         tv_callPhone.setText("呼叫 "+phone);
@@ -1982,6 +1986,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 tv_count.setText("共"+num+"件");
                 SpannableString span6 = StringUtil.changTVsize("￥" + orders.get(position).getPaymentAmount(), 0.7f);
                 tv_price.setText(span6);
+                AppCommonValueUtils.setTextPrice(mContext,tv_price,orders.get(position).getPaymentAmount()+"");
 
                 rv_pictureView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
                 rv_pictureView.setAdapter(new BaseRVAdapter(getActivity(),orders.get(position).getItems()) {
@@ -2411,7 +2416,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         if(result.getOrderSource()==19){
             ly_remarkNew.setVisibility(View.GONE);
             ly_invoice.setVisibility(View.GONE);
-            ll_pay_type.setVisibility(View.GONE);
             ll_jiaoyimend.setVisibility(View.VISIBLE);
             tv_jiaoyimendian.setText(ordersBean.getStoreName());
             binding.viewOrderInfo.llJYdanhao.setVisibility(View.GONE);
