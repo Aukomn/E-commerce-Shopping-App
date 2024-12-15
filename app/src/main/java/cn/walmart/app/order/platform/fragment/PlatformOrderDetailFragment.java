@@ -2402,6 +2402,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
         if(result.getOrderSource()==19){
             ly_remarkNew.setVisibility(View.GONE);
+            ly_invoice.setVisibility(View.GONE);
 
             //  //orderStatus: 1010待支付  1050待发货  1060已发货  1070待评价 1999已完成 9000已取消
             binding.viewDelivery.rootLayout.setVisibility(View.GONE);
@@ -3394,10 +3395,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }
             if(detailInfo.getOrderSource()==19){
                 iv_picture.setImageResource(R.mipmap.shengqianka_image);
+                helper.setText(R.id.tv_count,"x"+item.getProductItemNum());
             }else {
                 helper.loadImage(R.id.iv_picture, getContext(), item.getProductPicPath(), 20)
                         .setText(R.id.tv_title, item.getProductCname())
                         .setText(R.id.tv_count, "x" + item.getProductItemNum());
+
             }
 
             helper.setText(R.id.tv_price, span7);
