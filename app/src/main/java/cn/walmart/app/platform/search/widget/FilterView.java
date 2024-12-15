@@ -2,9 +2,7 @@ package cn.walmart.app.platform.search.widget;
 
 import android.content.Context;
 import android.graphics.Typeface;
-import android.text.Editable;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -265,7 +263,9 @@ public class FilterView extends LinearLayout {
             }
         }
 
+        LinearLayout etLowLayout = findViewById(R.id.et_low_layout);
         EditText etLow = findViewById(R.id.et_low);
+        LinearLayout etHighLayout = findViewById(R.id.et_high_layout);
         EditText etHigh = findViewById(R.id.et_high);
 
         adapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
@@ -303,40 +303,11 @@ public class FilterView extends LinearLayout {
                         adapter.notifyItemChanged(i);
                     }
                     etLow.setTextColor(0xFF111314);
-                    etLow.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
+                    etLowLayout.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
                 } else {
                     if (!etLow.getText().toString().isEmpty()) {
                         etLow.setTextColor(0xFF0787F3);
-                        etLow.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
-                    }
-                }
-            }
-        });
-        etLow.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-                String text = s.toString();
-                if (text.startsWith("￥ ")) {
-                    if (text.length() == 2) {
-                        etLow.setText("");//清除，显示hint
-                    }
-                } else {
-                    if (text.isEmpty()) {
-                        //清除，显示hint
-                    } else {
-                        String newText = "￥ " + text;
-                        etLow.setText(newText);
-                        etLow.setSelection(newText.length());
+                        etLowLayout.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
                     }
                 }
             }
@@ -351,40 +322,11 @@ public class FilterView extends LinearLayout {
                         adapter.notifyItemChanged(i);
                     }
                     etHigh.setTextColor(0xFF111314);
-                    etHigh.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
+                    etHighLayout.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
                 } else {
                     if (!etHigh.getText().toString().isEmpty()) {
                         etHigh.setTextColor(0xFF0787F3);
-                        etHigh.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
-                    }
-                }
-            }
-        });
-        etHigh.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-                String text = s.toString();
-                if (text.startsWith("￥ ")) {
-                    if (text.length() == 2) {
-                        etHigh.setText("");//清除，显示hint
-                    }
-                } else {
-                    if (text.isEmpty()) {
-                        //清除，显示hint
-                    } else {
-                        String newText = "￥ " + text;
-                        etHigh.setText(newText);
-                        etHigh.setSelection(newText.length());
+                        etHighLayout.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
                     }
                 }
             }
@@ -394,11 +336,11 @@ public class FilterView extends LinearLayout {
             resumePriceRange(priceRange, etLow, etHigh);
             if (!etLow.getText().toString().isEmpty()) {
                 etLow.setTextColor(0xFF0787F3);
-                etLow.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
+                etLowLayout.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
             }
             if (!etHigh.getText().toString().isEmpty()) {
                 etHigh.setTextColor(0xFF0787F3);
-                etHigh.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
+                etHighLayout.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
             }
         }
 
