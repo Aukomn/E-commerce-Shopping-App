@@ -179,35 +179,6 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
 
         }
     }
-    private void doContractService(String tel) {
-        if (TextUtils.isEmpty(tel)) {
-            showToast("未发现骑手联系方式");
-            return;
-        }
-
-        final PromptPopup promptPopup = new PromptPopup(getContext());
-        promptPopup.setContent("是否拨打 " + tel);
-        promptPopup.setConfirmText("拨打");
-        promptPopup.withConfirmClick(v -> {
-            final SnackbarOnDeniedPermissionListener snackbarOnDeniedPermissionListener = SnackbarOnDeniedPermissionListener.Builder
-                    .with(getView(), "权限被拒绝，请授权后使用")
-                    .withOpenSettingsButton(R.string.str_opening)
-                    .build();
-
-            Dexter.withActivity(getActivity())
-                    .withPermission(Manifest.permission.CALL_PHONE)
-                    .withListener(new CompositePermissionListener(new BasePermissionListener() {
-                        @Override
-                        public void onPermissionGranted(PermissionGrantedResponse response) {
-                            super.onPermissionGranted(response);
-
-                            AppUtil.makeSafePhoneCall(getContext(), tel);
-                        }
-                    }, snackbarOnDeniedPermissionListener))
-                    .check();
-        }, true);
-        promptPopup.showPopupWindow();
-    }
 
     @Override
     protected int getLayoutId() {
@@ -327,7 +298,7 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                     user_info.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View view) {
-                        doContractService(qsPhone);
+                            ShowCallDialog(qsPhone);
                         }
                     });
                     TextView tv_stateText=holder.getTextView(R.id.tv_stateText);
@@ -845,7 +816,7 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
 
         @Override
         public void onClick(View widget) {//点击事件
-            doContractService(qsPhone);
+            ShowCallDialog(sjPhone);
         }
     }
 }
