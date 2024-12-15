@@ -973,6 +973,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     if (result != null && result.isSuccessful()) {
                         pop();
                         EventBus.getDefault().post(new OrderButtonEvent(true));
+                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, mParam1));
                         showToast("提交成功");
                     }
                 }, throwable -> {
