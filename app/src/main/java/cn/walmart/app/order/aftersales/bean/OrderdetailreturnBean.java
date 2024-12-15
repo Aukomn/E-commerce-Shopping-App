@@ -149,8 +149,26 @@ public class OrderdetailreturnBean {
         private List<AllowModificationTypeListDTO> allowModificationTypeList;
 
         private String storeId;
+        private String extField1;
+        private String isCancel;
 
         private String actualReturnPackagingFee;
+
+        public String getExtField1() {
+            return extField1;
+        }
+
+        public void setExtField1(String extField1) {
+            this.extField1 = extField1;
+        }
+
+        public String getIsCancel() {
+            return isCancel;
+        }
+
+        public void setIsCancel(String isCancel) {
+            this.isCancel = isCancel;
+        }
 
         public String getActualReturnPackagingFee() {
             return actualReturnPackagingFee;

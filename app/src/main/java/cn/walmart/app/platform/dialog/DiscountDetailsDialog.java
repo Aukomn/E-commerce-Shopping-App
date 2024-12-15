@@ -76,8 +76,8 @@ public class DiscountDetailsDialog extends NewBaseDialog {
         discountDetailsAdapter.setOnItemChildClickListener(getOnItemChildClickListener());
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerView.addItemDecoration(new VerticalDividerItemDecoration.Builder(getContext())
-                .colorResId(R.color.color_eeeeee)
-                .sizeResId(R.dimen.dp_1)
+                .colorResId(R.color.color_e3e5e6)
+                .sizeResId(R.dimen.dp_1_half)
                 .margin(0, 16)
                 .showLastDivider()
                 .build());

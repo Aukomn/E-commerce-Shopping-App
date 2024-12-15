@@ -10,7 +10,9 @@ import java.util.Map;
 import cn.walmart.app.base.BaseReq;
 import cn.walmart.app.base.HyperBaseViewModel;
 import cn.walmart.app.base.network.RetrofitClient;
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.detail.entity.ReviewsData;
+import cn.walmart.app.login.AccountHelper;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -20,6 +22,7 @@ import timber.log.Timber;
 public class GoodsReviewsViewModel extends HyperBaseViewModel {
 
     public final MutableLiveData<ArrayList<ReviewsData>> reviewsList = new MutableLiveData<>();
+    public final MutableLiveData<Integer> cartCount = new MutableLiveData<>();
 
     public void fetchCommonList(String goodsId, int key, int limit, int page, Long tagId, String tagName, int sortBy) {
         showLoading();
@@ -39,6 +42,41 @@ public class GoodsReviewsViewModel extends HyperBaseViewModel {
                             dismissLoading();
                         }
                 );
+    }
+
+    public void getScreenCartCount(String goodsId) {
+        showLoading();
+        Disposable subscribe = getCartCount()
+                .subscribe(
+                        result -> {
+                            cartCount.setValue(result);
+                            dismissLoading();
+                        }, throwable -> {
+                            showToast(throwable.getMessage());
+                            dismissLoading();
+                        }
+                );
+    }
+
+    private Observable<Integer> getCartCount() {
+        if (!AccountHelper.getInstance().isLogin()) {
+            return Observable.just(0);
+        }
+        Map<String, Object> params = new ArrayMap<>();
+        params.put("activityPlatform", 1);
+        params.put("businessType", 1);
+        params.put("positioner", ShareInfo.getInstance().getPositioner());
+        return RetrofitClient.getInstance()
+                .getNewApiService()
+                .getCartCount2(params)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .flatMap(it -> {
+                    if (it.isSuccess()) {
+                        return Observable.just(it.getData());
+                    }
+                    return Observable.error(new RuntimeException(it.getMessage()));
+                });
     }
 
     public Observable<BaseReq<ArrayList<ReviewsData>>> getCommonList(String goodsId, int key, int limit, int page, Long tagId, String tagName, int sortBy) {

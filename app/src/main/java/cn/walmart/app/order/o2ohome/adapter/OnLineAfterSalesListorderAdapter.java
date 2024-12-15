@@ -57,7 +57,9 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             TextView tv_number = baseViewHolder.getView(R.id.tv_number);
             ConstraintLayout ctl_apply = baseViewHolder.getView(R.id.ctl_apply);
             TextView tv_pick_time = baseViewHolder.getView(R.id.tv_pick_time);
+            TextView tv_hintTime=baseViewHolder.getView(R.id.tv_hintTime);
             TextView tv_hint = baseViewHolder.getView(R.id.tv_hint);
+            tv_hintTime.setVisibility(View.GONE);
             String result = "0";
             for (int index = 0; index < dataDTO.getReturnProduct().size(); index++) {
                 result = BigDecimalUtils.add1(result, dataDTO.getReturnProduct().get(index).getProductItemNum() + "").setScale(0, BigDecimal.ROUND_DOWN).toString();
@@ -159,8 +161,6 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 if (dataDTO.getType() == 3 && dataDTO.getGoodsReturnType().equals("1") && !TextUtils.isEmpty(dataDTO.getArriveStoreStartTime())) {
                     tv_hint.setVisibility(View.GONE);
                     tv_pick_time.setVisibility(View.VISIBLE);
-                   // tv_pick_time.setText("请尽快前往门店退货");
-
 
                     LocalDate localDate=LocalDate.now();
                     LocalDate  tomorrow=  localDate.plusDays(1);
@@ -174,7 +174,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
 //                        Log.v("====--->", "=222=" + tomorrow+ "===" + dataDTO.getArriveStoreStartTime().split(" ")[0]);
                         tv_pick_time.setText("明天"+dataDTO.getArriveStoreStartTime().split(" ")[1]+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]+" 上门取件");
                     }else {
-                        tv_pick_time.setText(dataDTO.getArriveStoreStartTime().split(" ")[0]+dataDTO.getArriveStoreStartTime().split(" ")[1]+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]+" 上门取件");
+                        tv_pick_time.setText(dataDTO.getArriveStoreStartTime().split(" ")[0]+" "+dataDTO.getArriveStoreStartTime().split(" ")[1]+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]+"\n上门取件");
                     }
 
                     ctl_address.setVisibility(View.VISIBLE);
@@ -201,6 +201,15 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                         baseViewHolder.itemView.getContext().sendBroadcast(intent);
                     }
 
+                }else {
+                    tv_hintTime.setVisibility(View.VISIBLE);
+                    tv_hintTime.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            onClickItem.onclickTimeSelecle(baseViewHolder.getLayoutPosition());
+
+                        }
+                    });
 
                 }
             } else if (dataDTO.getReturnStatus() == 4041) {
@@ -226,5 +235,6 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
 
     public interface OnClickItem {
         public void onClick(int fatpostion, int sonpositon);
+        void onclickTimeSelecle(int postion );
     }
 }

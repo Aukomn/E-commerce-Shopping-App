@@ -31,8 +31,7 @@
             android:paddingEnd="@dimen/dp_14"
             android:text="凑单专区"
             android:textColor="@color/main_tv_color"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textSize="18sp" />
 
         <RelativeLayout
             android:id="@+id/goto_cart_layout"

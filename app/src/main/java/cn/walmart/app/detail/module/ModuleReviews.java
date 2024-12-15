@@ -24,7 +24,7 @@ import cn.walmart.app.detail.utils.ReviewsUtil;
 
 public class ModuleReviews {
 
-    private ModuleReviewsBinding binding;
+    private final ModuleReviewsBinding binding;
     private final HyperBaseFragment fragment;
     private final GoodsDetailViewModel viewModel;
 

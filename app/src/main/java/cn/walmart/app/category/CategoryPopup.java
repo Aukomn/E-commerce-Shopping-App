@@ -38,7 +38,7 @@ public class CategoryPopup {
         popupWindow.showAsDropDown(view);
         binding.btnPackUp.setOnClickListener(v -> popupWindow.dismiss());
         PrimaryCategoryAdapter adapter = new PrimaryCategoryAdapter();
-        binding.recyclerView.setLayoutManager(new GridLayoutManager(context, 4));
+        binding.recyclerView.setLayoutManager(new GridLayoutManager(context, 5));
         binding.recyclerView.setItemAnimator(null);
         binding.recyclerView.setAdapter(adapter);
         adapter.setNewData(data);
@@ -67,12 +67,13 @@ public class CategoryPopup {
         binding.contentCl.setBackground(ContextCompat.getDrawable(context, R.drawable.bg_ffffff_bottom_r12));
         binding.btnPackUp.setOnClickListener(view1 -> popupWindow.dismiss());
         ThreeCategoryPopupAdapter adapter = new ThreeCategoryPopupAdapter();
-        FlexboxLayoutManager flexboxLayoutManager = new FlexboxLayoutManager(context);
-        flexboxLayoutManager.setFlexWrap(FlexWrap.WRAP);
-        flexboxLayoutManager.setFlexDirection(FlexDirection.ROW);
-        flexboxLayoutManager.setAlignItems(AlignItems.STRETCH);
-        flexboxLayoutManager.setJustifyContent(JustifyContent.FLEX_START);
-        binding.recyclerView.setLayoutManager(flexboxLayoutManager);
+//        FlexboxLayoutManager flexboxLayoutManager = new FlexboxLayoutManager(context);
+//        flexboxLayoutManager.setFlexWrap(FlexWrap.WRAP);
+//        flexboxLayoutManager.setFlexDirection(FlexDirection.ROW);
+//        flexboxLayoutManager.setAlignItems(AlignItems.STRETCH);
+//        flexboxLayoutManager.setJustifyContent(JustifyContent.FLEX_START);
+        GridLayoutManager layoutManager = new GridLayoutManager(context,3);
+        binding.recyclerView.setLayoutManager(layoutManager);
         binding.recyclerView.setItemAnimator(null);
         binding.recyclerView.setAdapter(adapter);
         adapter.setNewData(data);
