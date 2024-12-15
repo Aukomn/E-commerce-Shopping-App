@@ -268,16 +268,17 @@ public class FilterView extends LinearLayout {
         EditText etLow = findViewById(R.id.et_low);
         EditText etHigh = findViewById(R.id.et_high);
 
-        AtomicInteger mPosition = new AtomicInteger();
         adapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
             for (int i = 0; i < adapter.getData().size(); i++) {
                 adapter.getData().get(i).isSelected = i == position;
                 adapter.notifyItemChanged(i);
             }
-            mPosition.set(position);
+            PriceFilterAdapter.PriceRangeChoice priceRangeChoice = adapter.getItem(position);
+            callback.callback(false, priceRangeChoice.name, priceRangeChoice.priceRange);
             etLow.clearFocus();
             etHigh.clearFocus();
-            KeyboardUtils.hideSoftInput(view);
+            currentTab = "clear";
+            clear();
         });
 
         TextView btnReset = findViewById(R.id.btn_reset);
@@ -301,7 +302,6 @@ public class FilterView extends LinearLayout {
                         adapter.getData().get(i).isSelected = false;
                         adapter.notifyItemChanged(i);
                     }
-                    mPosition.set(-1);
                     etLow.setTextColor(0xFF111314);
                     etLow.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
                 } else {
@@ -350,7 +350,6 @@ public class FilterView extends LinearLayout {
                         adapter.getData().get(i).isSelected = false;
                         adapter.notifyItemChanged(i);
                     }
-                    mPosition.set(-1);
                     etHigh.setTextColor(0xFF111314);
                     etHigh.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
                 } else {
@@ -392,7 +391,6 @@ public class FilterView extends LinearLayout {
         });
 
         if (!isMatched) {
-            mPosition.set(-1);
             resumePriceRange(priceRange, etLow, etHigh);
             if (!etLow.getText().toString().isEmpty()) {
                 etLow.setTextColor(0xFF0787F3);
@@ -406,15 +404,10 @@ public class FilterView extends LinearLayout {
 
         TextView btnDone = findViewById(R.id.btn_done);
         btnDone.setOnClickListener(v -> {
-            if (mPosition.get() == -1) {
-                if (inputError(etLow, etHigh)) {
-                    callback.callback(true, null, null);
-                } else {
-                    callback.callback(false, "自定义区间", getPriceRange(etLow, etHigh));
-                }
+            if (inputError(etLow, etHigh)) {
+                callback.callback(true, null, null);
             } else {
-                PriceFilterAdapter.PriceRangeChoice priceRangeChoice = adapter.getItem(mPosition.get());
-                callback.callback(false, priceRangeChoice.name, priceRangeChoice.priceRange);
+                callback.callback(false, "自定义区间", getPriceRange(etLow, etHigh));
             }
             etLow.clearFocus();
             etHigh.clearFocus();
@@ -426,6 +419,7 @@ public class FilterView extends LinearLayout {
             callback.callback(true, null, null);
             etLow.clearFocus();
             etHigh.clearFocus();
+            KeyboardUtils.hideSoftInput(view);
             currentTab = "clear";
             clear();
         });
