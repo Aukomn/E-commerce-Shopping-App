@@ -36,7 +36,7 @@
                 android:hint="自定义标签 (最多6个中文字符)"
                 android:imeOptions="actionSearch"
                 android:maxLines="1"
-                android:maxLength="6"
+                android:maxLength="10"
                 android:paddingLeft="@dimen/dp_16"
                 android:paddingRight="@dimen/dp_16"
                 android:singleLine="true"

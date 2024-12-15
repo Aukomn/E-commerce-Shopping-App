@@ -22,7 +22,7 @@
             android:layout_gravity="center_vertical"
             android:layout_marginLeft="@dimen/dp_12"
             android:layout_marginRight="@dimen/dp_4"
-            android:button="@drawable/tick_selector"
+            android:button="@drawable/tick_selector_cart"
 
             android:drawablePadding="@dimen/dp_3" />
         <!--        <CheckBox-->
@@ -100,7 +100,6 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/total_price"
             android:layout_alignRight="@id/total_price"
-            android:layout_marginRight="@dimen/dp_8"
             android:text="明细 >"
             android:textColor="@color/red"
 

@@ -21,6 +21,7 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.CategoryProductsPriceEntity;
+import cn.walmart.app.category.CategoryViewModel;
 import cn.walmart.app.category.FilterEntity;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.platform.search.bean.FuzzySearchEntity;
@@ -146,19 +147,7 @@ public class SearchViewModel extends BaseViewModel {
                         for (CategoryProductEntity item : list) {
                             for (CategoryProductsPriceEntity priceEntity : productsPrice) {
                                 if (Objects.equals(item.mpId, priceEntity.mpId)) {
-                                    item.salePriceWithoutTax = priceEntity.salePriceWithoutTax;
-                                    item.salePriceWithTax = priceEntity.salePriceWithTax;
-                                    item.marketPrice = priceEntity.marketPrice;
-                                    item.hermesPrice = priceEntity.hermesPrice;
-                                    item.memberPrice = priceEntity.memberPrice;
-                                    item.strikeThroughPrice = priceEntity.strikeThroughPrice;
-                                    item.unit = priceEntity.unit;
-
-                                    item.stockNum = priceEntity.stockNum;
-                                    item.hermesPriceTag = priceEntity.hermesPriceTag;
-                                    item.hermesType = priceEntity.hermesType;
-                                    item.optionTagList = priceEntity.optionTagList;
-                                    item.couponTagList = priceEntity.couponTagList;
+                                    CategoryViewModel.refreshItemInfo(item, priceEntity);
                                 }
                             }
                         }

@@ -70,7 +70,6 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     WidgetsTabsProvider widgetsTabsProvider;
     TwoColumnsPagingProvider twoColumnsPagingProvider;
     ShopListPagingProvider shopListPagingProvider;
-    CustomerNewTryBuyProvider customerNewTryBuyProvider;
     NearbyShopsPagingProvider nearbyShopsPagingProvider;
     RectangleShopPagingProvider rectangleShopPagingProvider;
     ThreeColumnsPagingProvider threeColumnsPagingProvider;
@@ -189,11 +188,6 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
                     shopListPagingProvider.load();
                 }
                 break;
-            case CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY:
-                if(customerNewTryBuyProvider != null){
-                    customerNewTryBuyProvider.load();
-                }
-                break;
             case CmsHomeAdapter.ITEM_GOODS_R1C2:
                 if(twoColumnsPagingProvider != null){
                     twoColumnsPagingProvider.load();
@@ -265,8 +259,7 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         //优惠劵
         mProviderDelegate.registerProvider(new CouponProvider(mFragment,this));
         //新人尝鲜价（商品组件）
-        customerNewTryBuyProvider = new CustomerNewTryBuyProvider(mFragment,this);
-        mProviderDelegate.registerProvider(customerNewTryBuyProvider);
+        mProviderDelegate.registerProvider(new CustomerNewTryBuyProvider(mFragment,this));
         //辅助空白
         mProviderDelegate.registerProvider(new BlankSpaceProvider(mFragment));
 

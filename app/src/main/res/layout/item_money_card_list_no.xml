@@ -30,14 +30,13 @@
         android:textSize="12sp"
         android:text="元"
         android:textColor="#014680"
-        android:layout_marginBottom="@dimen/dp_6"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/tvCardPrice"
         app:layout_constraintBottom_toBottomOf="@id/tvCardPrice"
         />
     <TextView
         android:id="@+id/tvCardNotice"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="满69可用"
         android:textSize="12sp"
@@ -45,6 +44,9 @@
         android:maxLines="1"
         android:ellipsize="end"
         android:alpha="0.5"
+        android:gravity="center"
+        android:layout_marginHorizontal="@dimen/dp_6"
+        android:layout_marginTop="@dimen/dp_2"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvCardPrice"/>
@@ -79,7 +81,6 @@
         android:layout_marginHorizontal="@dimen/dp_8"
         android:gravity="center"
         android:textSize="12sp"
-        android:textStyle="bold"
         android:textColor="#014680"
         android:layout_marginTop="@dimen/dp_12"
         app:layout_constraintTop_toBottomOf="@id/tvCardNotice"/>

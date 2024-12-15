@@ -219,6 +219,7 @@ public class DeliveryTimeListDialog extends BaseDialog {
                         if(checkedEstimateTime != null){
                             if (WalmartCheckoutBean.EstimateTimeList.areFieldsEqual(checkedEstimateTime, estimateTimeList)) {
                                 estimateTimeList.setSelected(true);
+                                checkTimeItem = estimateTimeList;
                             }
                         }
                     }

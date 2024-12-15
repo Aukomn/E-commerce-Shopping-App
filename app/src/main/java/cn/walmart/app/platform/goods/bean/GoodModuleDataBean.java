@@ -2,6 +2,7 @@ package cn.walmart.app.platform.goods.bean;
 
 import android.text.TextUtils;
 
+import cn.walmart.app.category.CategoryProductsPriceEntity;
 import cn.walmart.app.o2ohome.goods.bean.DetailPriceBean;
 import cn.walmart.app.platform.goods.model.ShopType;
 import cn.walmart.app.platform.home.bean.GoodsDistanceBean;
@@ -19,6 +20,15 @@ public class GoodModuleDataBean {
     private int totalPage;
 
     private boolean hasMore;
+    private String sequenceId;
+
+    public String getSequenceId() {
+        return sequenceId;
+    }
+
+    public void setSequenceId(String sequenceId) {
+        this.sequenceId = sequenceId;
+    }
 
     public boolean isHasMore() {
         return hasMore;
@@ -135,7 +145,10 @@ public class GoodModuleDataBean {
     }
 
     public static class ListObj {
-
+        // 优惠券和省钱卡, 这个才加券的标记
+        public List<CategoryProductsPriceEntity.CouponTag> couponTagList;
+        // 只有满减
+        public List<CategoryProductsPriceEntity.OptionTag> optionTagList;
         private String brandId;
         private String brandName;
         private String calculationUnit;
@@ -223,6 +236,22 @@ public class GoodModuleDataBean {
 
         private String index;//首页橱窗栏目
         private String hermesType;//促销类型
+
+        public List<CategoryProductsPriceEntity.CouponTag> getCouponTagList() {
+            return couponTagList;
+        }
+
+        public void setCouponTagList(List<CategoryProductsPriceEntity.CouponTag> couponTagList) {
+            this.couponTagList = couponTagList;
+        }
+
+        public List<CategoryProductsPriceEntity.OptionTag> getOptionTagList() {
+            return optionTagList;
+        }
+
+        public void setOptionTagList(List<CategoryProductsPriceEntity.OptionTag> optionTagList) {
+            this.optionTagList = optionTagList;
+        }
 
         public String getStrikeThroughPrice() {
             return strikeThroughPrice;

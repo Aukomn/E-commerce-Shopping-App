@@ -6,8 +6,10 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
@@ -43,6 +45,8 @@ public abstract class BaseMsgFragment extends BaseFragment {
     protected abstract void onClickMsg(OrderSectionEntity item);
 
     protected abstract String getTip();
+
+    protected abstract @DrawableRes int getEmptyIconRes();
 
     protected final BaseFragment getFragment() {
         return this;
@@ -86,6 +90,8 @@ public abstract class BaseMsgFragment extends BaseFragment {
                 .inflate(R.layout.view_msg_list_empty, mViewBinding.getRoot(), false);
         TextView tipView = emptyView.findViewById(R.id.tip_tv);
         tipView.setText(getTip());
+        ImageView emptyIconView = emptyView.findViewById(R.id.icon_iv);
+        emptyIconView.setImageResource(getEmptyIconRes());
         mAdapter.setEmptyView(emptyView);
 
         mAdapter.bindToRecyclerView(mViewBinding.msgList);

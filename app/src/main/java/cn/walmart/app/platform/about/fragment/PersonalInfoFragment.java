@@ -3,17 +3,11 @@ package cn.walmart.app.platform.about.fragment;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.ContentResolver;
-import android.content.Context;
 import android.content.Intent;
-import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
-import android.text.TextUtils;
-import android.util.Base64;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
@@ -24,64 +18,31 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.resource.bitmap.CircleCrop;
-import com.bumptech.glide.request.RequestOptions;
 import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
-import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-import org.greenrobot.eventbus.ThreadMode;
 
 import cn.walmart.app.R;
-import cn.walmart.app.address.fragment.AddressEditFragment;
 import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.HttpObserver;
-import cn.walmart.app.base.network.HttpSchedulers;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
-import cn.walmart.app.bean.ResultCode;
-import cn.walmart.app.event.PictureEntityEvent;
 import cn.walmart.app.event.UserEvent;
-import cn.walmart.app.group.bean.GroupBannerBean;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
-import cn.walmart.app.order.comment.model.ImageUploadInfo;
-import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
 import cn.walmart.app.platform.usercenter.personinfo.PersonInfoBean;
-import cn.walmart.app.popup.CommonPopup;
 import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.CacheUtil;
-import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.FileUtil;
 import cn.walmart.app.utils.GlideUtils;
-import cn.walmart.app.utils.LogUtils;
-import cn.walmart.app.utils.SharedPreferencesUtils;
-import cn.walmart.app.utils.ToastUtil;
-
-import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.InputStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.HashMap;
 
 import butterknife.BindView;
 import butterknife.OnClick;
-import io.reactivex.Observable;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.functions.Function;
-import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 import razerdp.basepopup.QuickPopupBuilder;
 import razerdp.basepopup.QuickPopupConfig;
 import razerdp.util.SimpleAnimationUtils;
@@ -119,7 +80,7 @@ public class PersonalInfoFragment extends BaseFragment {
     private void initInfo() {
         UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
 
-        Glide.with(_mActivity).load(userInfoBean.getHeadPicUrl()).apply(GlideUtils.circleCrop(4)).into(avatar);
+        Glide.with(_mActivity).load(userInfoBean.getHeadPicUrl()).error(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(avatar);
         try {
             final String moblie = CacheUtil.loadPrefsString(App.getInstance(), "com.yijiago.user.mobile", "");
             personalInfoPhone.setText(moblie);

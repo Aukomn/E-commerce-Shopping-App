@@ -261,7 +261,7 @@ public class GoodsListTwoAdapter extends BaseQuickAdapter<GoodModuleDataBean.Lis
             /*if (textSize>0){
                 tvPrice.setTextSize(ScreenUtil.px2dp(textSize));
             }*/
-            setTextPriceNoUnit(mContext,tvPrice,realPrice,18,12);
+            setTextPriceNoUnit(mContext,tvPrice,realPrice,18,13);
             //划线价
             TextView tvPrice2 = helper.getView(R.id.tv_price2);
             if (item.getStrikeThroughPrice() != null && !item.getStrikeThroughPrice().isEmpty()){

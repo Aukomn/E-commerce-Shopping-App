@@ -81,6 +81,8 @@ import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.detail.widget.StaggeredDividerItemDecoration;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
+import cn.walmart.app.utils.AppCommonValueUtils;
+import cn.walmart.app.utils.BitmapUtils;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
@@ -114,7 +116,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     SingleLargePagingProvider singleLargePagingProvider;
     LianShengGroupPagingProvider lianShengGroupPagingProvider;
     CustomerNewTryBuyProvider customerNewTryBuyProvider;
-    CmsTabHomeAdapter cmsTabHomeAdapter;
 
 
 
@@ -141,7 +142,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
     private StaggeredGridLayoutManager layoutManager;
 
-    static final int PAGE_SIZE = 10;
+    static final int PAGE_SIZE = 20;
     private int mPageNum = 1;
     //  是否可以加载下一页商品数据
     private boolean canLoadMore;
@@ -598,31 +599,23 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         canLoadMore = false;
         smoothScrollToPos(index);
     }
-
+    private String sequenceId = "";
     //获取商品
     @SuppressLint("CheckResult")
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void getGoods(BaseViewHolderExt helper,String moduleId,boolean refreshCate) {
         LatLng latLng = ShareInfo.getInstance().getLatLng();
-        double latitude = 31.245267;
-        double longitude = 121.523335;
-        if (latLng != null) {
-            latitude = latLng.latitude;
-            longitude = latLng.longitude;
-        }
         String positioner = ShareInfo.getInstance().getPositioner();
-
         Map<String, Object> params = new ArrayMap<>();
         params.put("moduleId", moduleId);
         params.put("positioner", positioner);
-//        params.put("pageType", 1);
-//        params.put("areaCode", SysGlobal.getAreaCode());
-//        params.put("longitude", longitude);
-//        params.put("latitude", latitude);
         params.put("currentPage", mPageNum);
         params.put("itemsPerPage", PAGE_SIZE);
-        if(mPageNum > 1){
-            params.put("sequenceId", 0);
+        params.put("preview", "0");
+        if(mPageNum == 1){
+            params.put("sequenceId", "");
+        }else {
+            params.put("sequenceId", sequenceId);
         }
         try {
             RetrofitClient.getInstance()
@@ -636,18 +629,19 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         mFragment.hideLoading();
                         if(result == null || result.getListObj() == null || result.getListObj().isEmpty()){
                             canLoadMore = false;
-//                        helper.setGone(R.id.load_tips, false);
                             if(mPageNum == 1 && mGoodsAdapter != null){
                                 mGoodsAdapter.setNewData(null);
                             }
                             return;
                         }
+                        sequenceId = result.getSequenceId();
                         canLoadMore = result.isHasMore();
-                        //分类
-//                    if(refreshCate) setCategory(helper, result.getNavCategoryList());
                         //获取价格再一起显示
                         getPriceStockList(helper, result.getListObj());
                     }, throwable -> {
+                        if(mPageNum == 1 && mGoodsAdapter != null){
+                            mGoodsAdapter.setNewData(null);
+                        }
                         mFragment.hideLoading();
                         Timber.e(throwable, throwable.getMessage());
                     });
@@ -791,7 +785,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                     params.width = itemWidth;
                                     params.height =(int)(((float)itemWidth) / width * height);
                                     cardView.setLayoutParams(params);
-                                    resource = zoomImg(resource, params.width, params.height);
+                                    resource = BitmapUtils.zoomImg(resource, params.width, params.height);
                                     Glide.with(imageView).load(resource).into(imageView);
                                 }
                             }
@@ -799,7 +793,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
                         //促销id
                         ImageView ivSendType = helper.getView(R.id.iv_send_type);
-                        int resId = getResID(item.getDeliveryType()) ;
+                        int resId = AppCommonValueUtils.getResID(item.getDeliveryType()) ;
                         if(resId != -1){
                             ivSendType.setImageResource(resId);
                             ivSendType.setVisibility(View.VISIBLE);
@@ -829,6 +823,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             helper.setGone(R.id.ll_coupon_save,false);
                             helper.setGone(R.id.ll_coupon_common,false);
                         }
+
+                        //  先清除缓存图片
+                        helper.getView(R.id.left_top_icon).setVisibility(View.GONE);
+                        helper.getView(R.id.right_top_icon).setVisibility(View.GONE);
+//                        helper.getView(R.id.tv_recommend_goods_description).setVisibility(View.GONE);
+//                        helper.getView(R.id.iv_icon_price).setVisibility(View.GONE);
 
                         // scipt 角标图片
                         List<GoodModuleDataBean.ListObj.ScriptBean> scriptBeans = item.getScripts();
@@ -1076,40 +1076,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         }
         LogUtils.d(TAG,"realPrice=="+realPrice);
         return realPrice;
-    }
-
-    private int getResID(int type){
-        int resId = -1 ;
-        if(type == 1){
-            resId = R.mipmap.send_fast;
-        }else if(type == 2){
-            resId = R.mipmap.send_half_day;
-        }else if(type == 3){
-            resId = R.mipmap.send_whole_city;
-        }else if(type == 4){
-            resId = R.mipmap.send_gloabl;
-        }else if(type == 5){
-            resId = R.mipmap.send_wo;
-        }
-        return resId;
-    }
-
-    //改变bitmap尺寸的方法
-    public static Bitmap zoomImg(Bitmap bm, int newWidth, int newHeight) {
-        // 获得图片的宽高
-        int width = bm.getWidth();
-        int height = bm.getHeight();
-        // 计算缩放比例
-        float scaleWidth = ((float) newWidth) / width;
-        float scaleHeight = ((float) newHeight) / height;
-        // 取得想要缩放的matrix参数
-        Matrix matrix = new Matrix();
-        //  设置宽高同等比例拉伸或缩放
-        matrix.postScale(scaleWidth, scaleWidth);
-//        matrix.postScale(scaleWidth, scaleHeight);
-        // 得到新的图片
-        Bitmap newbm = Bitmap.createBitmap(bm, 0, 0, width, height, matrix, true);
-        return newbm;
     }
 
     private List<PlatformPageMultiItem> transformDataForProvider(List<ReleasePageBean.ModuleListBean> moduleList) {

@@ -34,6 +34,11 @@ public class AccountMsgFragment extends BaseMsgFragment {
     }
 
     @Override
+    protected int getEmptyIconRes() {
+        return R.drawable.icon_empty_account_msg;
+    }
+
+    @Override
     protected BaseQuickAdapter<OrderSectionEntity, BaseViewHolder> createAdapter() {
         return new AccountMsgAdapter();
     }

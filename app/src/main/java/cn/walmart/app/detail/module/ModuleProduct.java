@@ -61,7 +61,7 @@ import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDeco
 
 public class ModuleProduct {
 
-    private ModuleProductBinding binding;
+    private final ModuleProductBinding binding;
     private final HyperBaseFragment fragment;
     private final GoodsDetailViewModel viewModel;
 

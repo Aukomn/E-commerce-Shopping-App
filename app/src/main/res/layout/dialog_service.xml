@@ -31,7 +31,7 @@
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="@dimen/dp_14"
         android:textSize="@dimen/sp_16"
-        android:text="呼叫 0755-56666875"
+        android:text="呼叫 400-830-1366"
         android:textColor="@color/color_0787f3" />
 
     <TextView

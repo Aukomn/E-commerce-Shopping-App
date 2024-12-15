@@ -2,6 +2,8 @@ package cn.walmart.app.platform.usercenter.adapters;
 
 import static cn.walmart.app.utils.StringUtil.floatToString;
 
+import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -12,6 +14,7 @@ import java.util.List;
 
 import cn.walmart.app.R;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
+import cn.walmart.app.utils.OtfUtil;
 
 /**
  * 省钱卡优惠券列表适配器
@@ -32,6 +35,8 @@ public class UserMoneyCardListAdapter extends BaseQuickAdapter<MoneyCardItemBean
         }
 
         helper.setText(R.id.tv_coupon_value, item.getFaceValue());
+        TextView tv_coupon_value = helper.getView(R.id.tv_coupon_value);
+        tv_coupon_value.setTypeface(OtfUtil.getBogleBold());
         helper.setText(R.id.tv_coupon_notice, "满" + floatToString(item.getUseLimit()) + "元可用");
         helper.addOnClickListener(R.id.ll_coupon_item);
 

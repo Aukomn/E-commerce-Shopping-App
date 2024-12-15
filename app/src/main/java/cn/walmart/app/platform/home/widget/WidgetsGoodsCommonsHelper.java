@@ -528,6 +528,18 @@ public class WidgetsGoodsCommonsHelper {
         //加车之前先获取实时价格，获取itemType:新人价8,普通0
         getAddGoodsPrice(mpId,rlAddLocation);
     }
+    /**
+     * 有加车动效的方法,不需要判断是否是新人价
+     */
+    @SuppressLint("CheckResult")
+    public void addCartNew(String mpId, int[] rlAddLocation,String hermesType) {
+        //获取itemType:新人价8,普通0
+        if( "1400".equals(hermesType)){
+            addCartNow(mpId,8,rlAddLocation);
+        }else {
+            addCartNow(mpId,0,rlAddLocation);
+        }
+    }
 
     /**
      * 获取商品实时价格，判断是否是新人价
@@ -546,7 +558,7 @@ public class WidgetsGoodsCommonsHelper {
                 .subscribe(result -> {
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
                         CategoryProductsPriceEntity productsPrice = result.getData().get(0);
-                        if( "1400".equals(productsPrice.hermesType)){
+                        if( productsPrice.hermesType != null && "1400".equals(String.valueOf(productsPrice.hermesType))){
                             addCartNow(mpId,8,rlAddLocation);
                         }else {
                             addCartNow(mpId,0,rlAddLocation);
@@ -571,7 +583,7 @@ public class WidgetsGoodsCommonsHelper {
         );
         params.detail = req;
         params.positioner = ShareInfo.getInstance().getPositioner();
-        mFragment.showLoading();
+        //mFragment.showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .addCart2(params)
@@ -579,9 +591,9 @@ public class WidgetsGoodsCommonsHelper {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    mFragment.hideLoading();
+                    //mFragment.hideLoading();
                     if (result.isSuccess()) {
-                        mFragment.showToast("加入购物车成功");
+                        //mFragment.showToast("加入购物车成功");
                         CartNumberEvent event = new CartNumberEvent();
                         event.setStartLocation(rlAddLocation);
                         EventBus.getDefault().post(event);
@@ -589,8 +601,7 @@ public class WidgetsGoodsCommonsHelper {
                         mFragment.showToast(result.getMessage());
                     }
                 }, throwable -> {
-                    mFragment.showToast("加入购物车失败");
-                    ToastUtil.alertCenter(mFragment.getContext(), throwable.getMessage());
+                    mFragment.showToast("加入购物车失败"+throwable.getMessage());
                 });
     }
 
@@ -611,7 +622,7 @@ public class WidgetsGoodsCommonsHelper {
         AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(itemType, 1, item.getMpId());
         params.detail = req;
         params.positioner = ShareInfo.getInstance().getPositioner();
-        mFragment.showLoading();
+        //mFragment.showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .addCart2(params)

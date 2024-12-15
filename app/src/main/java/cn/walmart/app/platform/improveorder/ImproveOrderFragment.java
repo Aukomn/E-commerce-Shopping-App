@@ -201,6 +201,10 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
     public void onLazyInitView(@Nullable Bundle savedInstanceState) {
         super.onLazyInitView(savedInstanceState);
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+        float density = getResources().getDisplayMetrics().density;
+        float marginLeft = 100 * density;
+        float lineHeight = 0.5f * density;
+        recyclerView.addItemDecoration(new SearchAdapter.DividerItemDecoration(mAdapter, marginLeft, lineHeight));
         recyclerView.setAdapter(mAdapter);
         refreshLayout.setEnableRefresh(false);
         refreshLayout.setOnLoadMoreListener(this);

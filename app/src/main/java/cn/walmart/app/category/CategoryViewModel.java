@@ -220,19 +220,7 @@ public class CategoryViewModel extends BaseViewModel {
                 for (CategoryProductEntity item : list) {
                     for (CategoryProductsPriceEntity priceEntity : prices) {
                         if (Objects.equals(item.mpId, priceEntity.mpId)) {
-                            item.salePriceWithoutTax = priceEntity.salePriceWithoutTax;
-                            item.salePriceWithTax = priceEntity.salePriceWithTax;
-                            item.marketPrice = priceEntity.marketPrice;
-                            item.hermesPrice = priceEntity.hermesPrice;
-                            item.memberPrice = priceEntity.memberPrice;
-                            item.strikeThroughPrice = priceEntity.strikeThroughPrice;
-                            item.unit = priceEntity.unit;
-
-                            item.stockNum = priceEntity.stockNum;
-                            item.hermesPriceTag = priceEntity.hermesPriceTag;
-                            item.hermesType = priceEntity.hermesType;
-                            item.optionTagList = priceEntity.optionTagList;
-                            item.couponTagList = priceEntity.couponTagList;
+                            refreshItemInfo(item,priceEntity);
                         }
                     }
                 }
@@ -261,6 +249,22 @@ public class CategoryViewModel extends BaseViewModel {
             categoryProduct.setValue(list);
             refreshOrLoadMore.setValue(true);
         });
+    }
+
+    public static void refreshItemInfo(CategoryProductEntity item, CategoryProductsPriceEntity priceEntity) {
+        item.salePriceWithoutTax = priceEntity.salePriceWithoutTax;
+        item.salePriceWithTax = priceEntity.salePriceWithTax;
+        item.marketPrice = priceEntity.marketPrice;
+        item.hermesPrice = priceEntity.hermesPrice;
+        item.memberPrice = priceEntity.memberPrice;
+        item.strikeThroughPrice = priceEntity.strikeThroughPrice;
+        item.unit = priceEntity.unit;
+
+        item.stockNum = priceEntity.stockNum;
+        item.hermesPriceTag = priceEntity.hermesPriceTag;
+        item.hermesType = priceEntity.hermesType;
+        item.optionTagList = priceEntity.optionTagList;
+        item.couponTagList = priceEntity.couponTagList;
     }
 
     private Observable<BaseReq<List<CategoryProductsPriceEntity>>> getPrices(BaseFragment context, List<CategoryProductEntity> list) {

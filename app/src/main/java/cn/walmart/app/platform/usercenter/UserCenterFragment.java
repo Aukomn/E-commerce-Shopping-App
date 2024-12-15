@@ -120,6 +120,7 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SharedPreferencesUtils;
@@ -221,7 +222,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     private HashMap<String, Boolean> flagCartFlagMap = new LinkedHashMap<>();
 
     @OnClick({R.id.iv_message,
-            R.id.my_orderbt, R.id.ly_pre_payment,
+            R.id.my_orderbt, R.id.ly_pre_payment,R.id.clCardView,
             R.id.ly_pre_distribution, R.id.ly_distribution, R.id.ly_consumed_order, R.id.ly_refund_after_sales
             , R.id.tv_login_or_register, R.id.coupon_ly, R.id.iv_avatar2, R.id.ly_about, R.id.ly_card, R.id.ly_pre_service,
             R.id.ly_receive_address})
@@ -323,6 +324,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 serviceDialog.setBackgroundColor(CornerRound.Top, 12, getResources().getColor(R.color.white));
                 serviceDialog.show();
                 break;
+            case R.id.clCardView:
+                ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
+                break;
 
         }
     }
@@ -345,7 +349,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
                 mLoginWithRegisterTV.setText(phoneNumber);
 
-                Glide.with(getActivity()).load(userInfoBean.getHeadPicUrl()).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
+                Glide.with(getActivity()).load(userInfoBean.getHeadPicUrl()).error(R.mipmap.default_avatar_icon).apply(GlideUtils.circleCrop(4)).into(mAvatarIV2);
             } catch (NullPointerException e) {
                 e.printStackTrace();
             }
@@ -377,16 +381,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 //        if (!EventBus.getDefault().isRegistered(this)) {
 //            EventBus.getDefault().register(this);
 //        }
-        mTvMoneyCard.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (mTvMoneyCard.getText().equals("立即开通") || mTvMoneyCard.getText().equals("立即续费")) {
-                    AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
-                        ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
-                    });
-                }
-            }
-        });
 
 
 //        getGoodsShoppingAction(false, false);
@@ -768,7 +762,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                 params.height = (int) (((float) itemWidth) / width * height);
                                 cardView.setLayoutParams(params);
                                 resource = zoomImg(resource, params.width, params.height);
-                                Glide.with(imageView).load(resource).into(imageView);
+                                Glide.with(imageView).load(resource).error(R.mipmap.default_avatar_icon).into(imageView);
                             }
                         }
                     });
@@ -909,7 +903,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                 if (beans.displayType == 1) {  //  左上
                                     if (!StringUtil.isEmpty(beans.scriptIconUrl)) {
                                         ivLeftTop.setVisibility(View.VISIBLE);
-                                        Glide.with(mContext).load(beans.scriptIconUrl).into(ivLeftTop);
+                                        Glide.with(mContext).load(beans.scriptIconUrl).error(R.mipmap.default_avatar_icon).into(ivLeftTop);
                                     } else {
                                         ivLeftTop.setVisibility(View.GONE);
                                     }
@@ -917,7 +911,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                     ImageView ivRightTop = helper.getView(R.id.right_top_icon);
                                     if (!StringUtil.isEmpty(beans.scriptIconUrl)) {
                                         ivRightTop.setVisibility(View.VISIBLE);
-                                        Glide.with(mContext).load(beans.scriptIconUrl).into(ivRightTop);
+                                        Glide.with(mContext).load(beans.scriptIconUrl).error(R.mipmap.default_avatar_icon).into(ivRightTop);
                                     } else {
                                         ivRightTop.setVisibility(View.GONE);
                                     }
@@ -930,6 +924,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                         Glide.with(mContext)
                                                 .asBitmap()
                                                 .load(beans.scriptIconUrl)
+                                                .error(R.mipmap.default_avatar_icon)
                                                 .into(new CustomTarget<Bitmap>() {
                                                     @Override
                                                     public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
@@ -951,7 +946,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                     ImageView priceTag = helper.getView(R.id.iv_icon_price);
                                     if (!StringUtil.isEmpty(beans.scriptIconUrl)) {
                                         priceTag.setVisibility(View.VISIBLE);
-                                        Glide.with(mContext).load(beans.scriptIconUrl).into(priceTag);
+                                        Glide.with(mContext).load(beans.scriptIconUrl).error(R.mipmap.default_avatar_icon).into(priceTag);
                                     } else {
                                         priceTag.setVisibility(View.GONE);
                                     }
@@ -1370,6 +1365,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         llCardDesc.setVisibility(View.VISIBLE);
         clCardNum.setVisibility(View.GONE);
         tvCardStatus.setText("");
+        tvCardNum.setTypeface(OtfUtil.getBogleBold());
         boolean isLogin = AccountHelper.getInstance().isLogin();
         //开卡状态 0.未开过卡 1.未过期  2.即将过期（7天内） 3.已过期30天内  4.已过期30天以上
         if (!isLogin) {

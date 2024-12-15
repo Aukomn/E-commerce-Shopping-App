@@ -11,10 +11,11 @@
         android:id="@+id/content_cl"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/shape_bg_gradient_e3f2ff_fff_bottom_co_16"
+        android:background="@drawable/shape_bg_ffffff_bottom_co_16"
         android:padding="@dimen/dp_12">
 
         <TextView
+            android:id="@+id/tv_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/all_category"
@@ -24,23 +25,38 @@
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/btn_pack_up"
+        <LinearLayout
+            android:id="@+id/lila_pack_up"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:drawableRight="@mipmap/ic_up_array"
-            android:text="@string/pack_up"
-            android:textColor="@color/color_5c6163"
-            android:textSize="@dimen/sp_12"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/btn_pack_up"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/pack_up"
+                android:textColor="@color/color_5c6163"
+                android:textSize="@dimen/sp_12" />
+
+            <ImageView
+                android:layout_width="@dimen/dp_12"
+                android:layout_height="@dimen/dp_14"
+                android:layout_marginStart="@dimen/dp_2"
+                android:src="@mipmap/ic_up_blank_three" />
+
+        </LinearLayout>
+
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/dp_8"
-            app:layout_constraintTop_toBottomOf="@id/btn_pack_up"
+            app:layout_constraintTop_toBottomOf="@id/lila_pack_up"
             tools:itemCount="2"
             tools:listitem="@layout/item_primary_category" />
 

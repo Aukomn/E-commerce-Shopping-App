@@ -394,4 +394,7 @@
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowIsTranslucent">true</item>
     </style>
+    <style name="EditTextCursor" parent="Widget.AppCompat.EditText">
+        <item name="android:textCursorDrawable">@drawable/edit_text_cursor</item>
+    </style>
 </resources>

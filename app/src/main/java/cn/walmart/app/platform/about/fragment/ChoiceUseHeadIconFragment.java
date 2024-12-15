@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import butterknife.BindView;
@@ -34,11 +35,14 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.platform.about.adapter.PictureAdapter;
+import cn.walmart.app.platform.about.viewmodel.IndividualViewModel;
 import cn.walmart.app.platform.about.viewmodel.PictureBean;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.usercenter.bean.GetUrlPicBean;
+import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.FileUtil;
+import cn.walmart.app.utils.StringUtil;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Function;
@@ -56,6 +60,8 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
     private PictureAdapter adapter;
 
     private int mPosition = -1;
+    private IndividualViewModel mViewModel;
+    private static final String KEY_CUSTOMIZE_SWITCH = "customizeSwitch";
 
     @Override
     protected int getLayoutId() {
@@ -64,6 +70,7 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
     }
 
     private void initInfo() {
+        mViewModel = new ViewModelProvider(this).get(IndividualViewModel.class);
         List<PictureBean> list = new ArrayList<>();
         list.add(new PictureBean(1, false, R.mipmap.picture1));
         list.add(new PictureBean(2, false, R.mipmap.picture2));
@@ -84,6 +91,13 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
             adapter.notifyDataSetChanged();
         });
         adapter.setNewData(list);
+
+        mViewModel.updateLiveData.observe(getViewLifecycleOwner(),s -> {
+            if(!StringUtil.isEmpty(s)){
+                ToastUtils.show("头像更换成功");
+                pop();
+            }
+        });
     }
 
     @Override
@@ -162,7 +176,9 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
                     UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
                     userInfoBean.setHeadPicUrl(uploadVOUrl);
                     ToastUtils.show("上传成功");
-                    pop();
+                    final boolean open = CacheUtil.loadPrefsBoolean(requireContext(), KEY_CUSTOMIZE_SWITCH, false);
+                    mViewModel.updateCustomizeStatus(ChoiceUseHeadIconFragment.this, open ? "1" : "0");
+
                 }, throwable -> {
                     DialogUtil.dismissLoadingDialog();
                     cn.walmart.app.utils.ToastUtil.alert(getContext(), throwable.getMessage());
