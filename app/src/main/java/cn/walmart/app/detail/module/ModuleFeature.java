@@ -13,7 +13,7 @@ import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 
 public class ModuleFeature {
 
-    private ModuleFeatureBinding binding;
+    private final ModuleFeatureBinding binding;
     private final HyperBaseFragment fragment;
     private final GoodsDetailViewModel viewModel;
 
