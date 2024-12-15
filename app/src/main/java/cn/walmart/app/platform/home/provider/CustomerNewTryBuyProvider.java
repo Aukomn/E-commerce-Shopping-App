@@ -412,7 +412,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     int[] location = new int[2];
                     holder.getView(R.id.rlAdd).getLocationOnScreen(location);
                     //增加加购动效需点击位置
-                    widgetsGoodsCommonsHelper.addCartNew(item.getMpId(), location);
+                    widgetsGoodsCommonsHelper.addCartNew(item.getMpId(), location,item.getHermesType());
                 }
             });
             TextView tvPrice2 = holder.getView(R.id.tv_new_customer_go_shopping_target_price);
