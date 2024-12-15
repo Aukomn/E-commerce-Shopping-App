@@ -32,7 +32,7 @@
                 android:layout_alignParentRight="true"
                 android:layout_centerVertical="true"
                 android:layout_marginLeft="8dp"
-                android:src="@mipmap/arrow_dark_big" />
+                android:src="@mipmap/cart_arrow" />
 
             <TextView
                 android:id="@+id/tv_ziti_shop_name"
