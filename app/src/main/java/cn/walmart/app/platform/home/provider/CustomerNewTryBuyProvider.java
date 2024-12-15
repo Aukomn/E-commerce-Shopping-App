@@ -193,11 +193,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
      */
     @SuppressLint("CheckResult")
     private void getGoods(BaseViewHolderExt helper, PlatformPageMultiItem multiItem,int row) {
-        String cityCode = ShareInfo.getInstance().getCityCode();
-        LatLng latLng = ShareInfo.getInstance().getLatLng();
-        String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
-        if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
+        if (TextUtils.isEmpty(positioner)) {
             return;
         }
         RetrofitClient.getInstance().getNewApiService()
