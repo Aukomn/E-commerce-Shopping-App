@@ -48,7 +48,6 @@
         mv:mv_backgroundColor="@color/color_ff3a49"
         mv:mv_isRadiusHalfHeight="true"
         mv:mv_strokeColor="@color/color_white"
-        mv:mv_strokeWidth="1dp"
         tools:text="5"
         tools:visibility="visible" />
 
