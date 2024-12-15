@@ -63,9 +63,9 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
     }
     @Override
     public void convert(@NonNull BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
-        if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+        /*if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
             return;
-        }
+        }*/
         String pageBgColor = item.getModuleListBean().getPageBgColor();
         if (!StringUtil.isEmpty(pageBgColor)) {
             //helper.setBackgroundColor(R.id.ly_func_bg, Color.parseColor(pageBgColor));
