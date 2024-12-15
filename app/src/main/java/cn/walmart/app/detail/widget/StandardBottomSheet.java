@@ -18,6 +18,8 @@ import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
+import org.greenrobot.eventbus.EventBus;
+
 import java.util.Arrays;
 
 import cn.walmart.app.R;
@@ -25,6 +27,7 @@ import cn.walmart.app.databinding.LayoutStandardBottomSheetBinding;
 import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.detail.adapter.StandardAdapter;
 import cn.walmart.app.detail.utils.AmountUtil;
+import cn.walmart.app.event.AddCartEvent;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 
 public class StandardBottomSheet extends BottomSheetDialogFragment {
@@ -60,7 +63,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
         binding.btnAddCart.setOnClickListener(v -> {
             if (viewModel.standardUI.getValue() != null) {
                 dismiss();
-                viewModel.addCart(viewModel.standardUI.getValue().getCheckItemMpId(), viewModel.standardUI.getValue().step.getValue());
+                EventBus.getDefault().post(new AddCartEvent().setType(1));
             }
         });
 

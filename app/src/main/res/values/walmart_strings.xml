@@ -28,7 +28,7 @@
     <string name="msg_notification">消息通知</string>
     <string name="clear_unread">清除未读</string>
     <string name="go_open">去开启</string>
-    <string name="open_notification_hint">去开启消息通知，及时了解订单及沃尔玛优惠信息</string>
+    <string name="open_notification_hint">开启消息通知，及时了解订单及沃尔玛优惠信息</string>
     <string name="cleared">已清除</string>
     <string name="msg_of_order">订单信息</string>
     <string name="my_account">我的账户</string>

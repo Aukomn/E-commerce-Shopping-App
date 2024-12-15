@@ -2820,10 +2820,23 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    if (result != null && result.code.equals("0")) {
+                    Log.d("====极速达=2=",""+result.toString());
 
-                        tv_peisongren_desc.setText("配送员："+result.data.courierName);
+                    if (result != null && result.code.equals("0")) {
+                        if(!TextUtils.isEmpty(result.data.courierName)){
+                            tv_peisongren_desc.setText("配送员："+result.data.courierName);
+                            ll_user_info_PS.setVisibility(View.VISIBLE);
+
+                        }else {
+                            ll_user_info_PS.setVisibility(View.GONE);
+
+                        }
                         phonePS=result.data.courierPhone;
+                        if(!TextUtils.isEmpty(phonePS)){
+                            ll_lianxiPhone.setVisibility(View.VISIBLE);
+                        }else {
+                            ll_lianxiPhone.setVisibility(View.GONE);
+                        }
                         if(result.data.longitude>0){
                             Marker marker1 = aMap.addMarker(new MarkerOptions()
                                     .anchor(0.5f, 0.5f)
@@ -2836,16 +2849,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                             aMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(result.data.latitude,
                                     result.data.longitude), 15));
                         }
-                        if(!TextUtils.isEmpty(result.data.courierName)){
-                            ll_user_info_PS.setVisibility(View.VISIBLE);
-                        }else {
-                            ll_user_info_PS.setVisibility(View.GONE);
-                        }
-                        if(!TextUtils.isEmpty(phonePS)){
-                            ll_lianxiPhone.setVisibility(View.VISIBLE);
-                        }else {
-                            ll_lianxiPhone.setVisibility(View.GONE);
-                        }
+
+
                         if(!TextUtils.isEmpty(result.data.latestUpdateTime)){
                             tv_create_time.setVisibility(View.VISIBLE);
                             tv_create_time.setText(""+result.data.latestUpdateTime);
@@ -2958,7 +2963,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                                 tv_delivery_details.setVisibility(View.VISIBLE);
 
                             }
-                            ll_user_info_PS.setVisibility(View.VISIBLE);
+                            if(!TextUtils.isEmpty(result.data.orderInfoDelivery.deliverySheetCompanyName)){
+                                ll_user_info_PS.setVisibility(View.VISIBLE);
+                            }
                         }else {
                             ll_user_info_PS.setVisibility(View.GONE);
                             tv_delivery_details.setVisibility(View.GONE);

@@ -247,33 +247,36 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                     selectTimeDialog.show();
                 } else if (tv_arrivestorestarttime.getText().toString().equals("联系门店")) {
                     ShowCallDialog(contactMobileNo);
-                } else {
+                } else if(tv_arrivestorestarttime.getText().toString().equals("查看物流")){
+                    start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode(),orderdetailreturnBeandto.getExtField1()));
+
+                }else {
                     //returnStatus  退货状态 4000 待审核；4010 审核通过；4020 审核不通过；4030 待验货；4040 验货通过；4041 验货不通过；4099 已完成；9000 已关闭
                     if (!TextUtils.isEmpty(returnStatus)) {
                         if (returnStatus.equals("4000")) {
 
                         }
-                        if (returnStatus.equals("4010")) {
-                            start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode()));
-                        }
-                        if (returnStatus.equals("4020")) {
-                           // ShowCallDialog(contactMobileNo);
-                        }
-                        if (returnStatus.equals("4030")) {
-                            start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode()));
-                        }
-                        if (returnStatus.equals("4040")) {
-                            start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode()));
-                        }
-                        if (returnStatus.equals("4041")) {
-
-                        }
-                        if (returnStatus.equals("4099")) {
-                            start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode()));
-                        }
-                        if (returnStatus.equals("9000")) {
-
-                        }
+//                        if (returnStatus.equals("4010")) {
+//                            start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode()));
+//                        }
+//                        if (returnStatus.equals("4020")) {
+//                           // ShowCallDialog(contactMobileNo);
+//                        }
+//                        if (returnStatus.equals("4030")) {
+//                            start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode()));
+//                        }
+//                        if (returnStatus.equals("4040")) {
+//                            start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode()));
+//                        }
+//                        if (returnStatus.equals("4041")) {
+//
+//                        }
+//                        if (returnStatus.equals("4099")) {
+//                            start(AfterDetailsLogisticsFragment.newInstance(orderdetailreturnBeandto.getReturnCode()));
+//                        }
+//                        if (returnStatus.equals("9000")) {
+//
+//                        }
                     }
                 }
             }

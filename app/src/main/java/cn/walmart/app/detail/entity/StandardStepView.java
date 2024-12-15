@@ -37,10 +37,18 @@ public class StandardStepView implements MultiItemEntity {
         }
     }
 
+    public int getStock() {
+        return stock;
+    }
+
     public void autoAdd() {
         if (canAdd()) {
             value++;
         }
+    }
+
+    public void setValue(int value) {
+        this.value = value;
     }
 
     public void autoRemove() {

@@ -19,7 +19,7 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_layout_step"
-        android:layout_width="118dp"
+        android:layout_width="wrap_content"
         android:layout_height="32dp"
         android:layout_marginEnd="16dp"
         android:background="@drawable/bg_f3f5f6_round_r34"
@@ -38,6 +38,7 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <View
+            android:id="@+id/view_step_remove_line"
             android:layout_width="1dp"
             android:layout_height="0dp"
             android:layout_marginStart="4dp"
@@ -48,19 +49,29 @@
             app:layout_constraintStart_toEndOf="@id/iv_step_remove"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/tv_step_value"
+        <EditText
+            android:id="@+id/edit_step_value"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:autofillHints="1"
+            android:background="@null"
+            android:hint="1"
+            android:inputType="number"
             android:textColor="#111314"
+            android:minWidth="36dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textColorHint="#888E91"
+            android:gravity="center"
             android:textSize="16sp"
             android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/view_step_remove_line"
+            app:layout_constraintEnd_toStartOf="@id/view_step_add_line"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <View
+            android:id="@+id/view_step_add_line"
             android:layout_width="1dp"
             android:layout_height="0dp"
             android:layout_marginTop="6dp"

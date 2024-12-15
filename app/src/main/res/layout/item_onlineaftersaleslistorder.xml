@@ -154,6 +154,20 @@
             android:textStyle="bold"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tv_state" />
+        <TextView
+            android:id="@+id/tv_hintTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="选择上门取货时间"
+            android:visibility="gone"
+            android:textColor="@color/color_5c6163"
+            android:drawableRight="@drawable/iv_arrow"
+            android:drawablePadding="@dimen/dp_5"
+            android:gravity="right"
+            android:textSize="12dp"
+            android:textStyle="bold"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_state" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/ctl_address"

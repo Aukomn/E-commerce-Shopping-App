@@ -306,16 +306,14 @@
         android:background="@color/color_ff4050">
 
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:gravity="center"
             android:text="删除"
+            android:layout_centerHorizontal="true"
             android:textColor="@color/color_white"
             android:textSize="@dimen/sp_14" />
 
-        <View
-            android:layout_width="5dp"
-            android:layout_height="match_parent"
-            android:background="#ffffff" />
+
     </RelativeLayout>
 </com.mcxtzhang.swipemenulib.SwipeMenuLayout>
