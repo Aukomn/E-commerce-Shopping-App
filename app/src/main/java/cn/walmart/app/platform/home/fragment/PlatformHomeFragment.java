@@ -1229,22 +1229,6 @@ public class PlatformHomeFragment extends BaseFragment {
                     multiItems.add(platformPageMultiItem);
                     tabTVB = module.getTemplateVariable();
                 } else if ("goods".equals(widgets_type)) {//商品模块组件 一行两列商品
-                    /*PlatformPageMultiItem platformPageMultiItem = null;
-                    if (module.getTemplateVariable() != null) {
-                        if (null != module.getTemplateVariable().getTitleText() && "新人尝鲜价".equals(module.getTemplateVariable().getTitleText())) {
-                            platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
-                        }
-                    } else {
-                        if (id == module.getId()) {//带分页
-                            platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2, module);
-                            platformPageMultiItem.setIsLastWidgets(true);
-                            lastCmsTypeNum = CmsHomeAdapter.ITEM_GOODS_R1C2;
-                        } else {
-                            platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.ITEM_GOODS_R1C2_FIX_NUM, module);
-                            platformPageMultiItem.setIsLastWidgets(false);
-                        }
-                    }*/
-
                     PlatformPageMultiItem platformPageMultiItem = new PlatformPageMultiItem(CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY, module);
                     multiItems.add(platformPageMultiItem);
                 } else if ("img-map".equals(widgets_type)) {//热区图组件
