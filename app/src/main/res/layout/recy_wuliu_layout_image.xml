@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<cn.walmart.app.view.Round8ImageView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/image_show"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-</cn.walmart.app.view.Round8ImageView>
+    <cn.walmart.app.view.Round8ImageView
+        android:id="@+id/image_show"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="@dimen/dp_12"
+        android:src="@mipmap/fangda_iconss"/>
+</RelativeLayout>

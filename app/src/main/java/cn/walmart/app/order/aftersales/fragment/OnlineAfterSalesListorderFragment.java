@@ -40,7 +40,9 @@ import cn.walmart.app.databinding.FragmentOnlineAftersaleslistorderBinding;
 import cn.walmart.app.databinding.FragmentStoreAftersaleslistorderBinding;
 import cn.walmart.app.order.aftersales.bean.AfterOrderBean;
 import cn.walmart.app.order.aftersales.bean.MyorderdetailreturncancelBean;
+import cn.walmart.app.order.aftersales.bean.MyreverseordercenterBean;
 import cn.walmart.app.order.aftersales.bean.StoreInfoBean;
+import cn.walmart.app.order.aftersales.dialog.SelectTimeBean;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeDialog;
 import cn.walmart.app.order.aftersales.dialog.SelectTimeResultDialog;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
@@ -65,6 +67,10 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
     List<AfterOrderBean.DataDTO> dataDTOList;
     FragmentOnlineAftersaleslistorderBinding binding;
     OnLineAfterSalesListorderAdapter afterSalesListorderAdapter;
+    SelectTimeResultDialog selectTimeResultDialog;
+    SelectTimeDialog   selectTimeDialog;
+    Map<String, Object> options;
+    String selectTimeResult = "";
 
 
     @Override
@@ -119,10 +125,35 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
            ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTOList.get(i).getId().toString()));
             }
         });
+        selectTimeDialog = new SelectTimeDialog(requireActivity());
+        selectTimeResultDialog = new SelectTimeResultDialog(requireActivity());
+
+        queryarriveStoreTimelist();
+
         afterSalesListorderAdapter.setOnClickItem(new OnLineAfterSalesListorderAdapter.OnClickItem() {
             @Override
             public void onClick(int fatpostion, int sonpositon) {
                 ((SupportFragment) getParentFragment()).start(AfterSaleDetailsFragment.newInstance(dataDTOList.get(fatpostion).getId()+""));
+
+            }
+
+            @Override
+            public void onclickTimeSelecle(int postion) {//选择收货时间
+                selectTimeDialog.show();
+                options = new HashMap<>();
+                options.put("id",dataDTOList.get(postion).getId());
+
+            }
+        });
+        selectTimeDialog.selectTime(new SelectTimeDialog.SelectTime() {
+            @Override
+            public void selectime(List<String> list) {
+
+                options.put("arriveStoreStartTime", list.get(0));
+                options.put("arriveStoreEndTime", list.get(1));
+                selectTimeResult = list.get(0) + "-" + list.get(1).split(" ")[1];
+                selectTimeResultDialog.selectTime(selectTimeResult);
+                arriveStoreTimeupdate();
             }
         });
         afterSalesListorderAdapter.setOnItemChildClickListener(new BaseQuickAdapter.OnItemChildClickListener() {
@@ -163,6 +194,95 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
 
         myreverseordercenterquerylist();
     }
+    public void queryarriveStoreTimelist() {
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .queryarriveStoreTimelist()
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(new Observer<ResponseBody>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
+
+                    }
+
+                    @Override
+                    public void onNext(ResponseBody responseBody) {
+                        try {
+                            String results = responseBody.string();
+                            Log.d("====时间--->", "results=" + results);
+                            SelectTimeBean selectTimeBean = new Gson().fromJson(results, SelectTimeBean.class);
+                            for (int index = 0; index < selectTimeBean.getData().getArriveStoreTimeList().size(); index++) {
+                                selectTimeBean.getData().getArriveStoreTimeList().get(index).setCanChoice(false);
+                            }
+                            Log.d("====时间--->", "results=" + selectTimeBean.getData().getArriveStoreTimeList().size());
+
+                            selectTimeDialog.setList(selectTimeBean.getData().getArriveStoreTimeList(), selectTimeBean.getData().getDate());
+
+                        } catch (Exception e) {
+                            e.printStackTrace();
+
+                        }
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+                        Log.v("--->orderdetailcancel", "results=" + e.getMessage());
+                    }
+
+                    @Override
+                    public void onComplete() {
+                        hideLoading();
+                    }
+                });
+    }
+
+    public void arriveStoreTimeupdate() {
+        showLoading();
+        RetrofitClient.getInstance()
+                .getNewApiService()
+                .arriveStoreTimeupdate(options)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(new Observer<ResponseBody>() {
+                    @Override
+                    public void onSubscribe(Disposable d) {
+
+                    }
+
+                    @Override
+                    public void onNext(ResponseBody responseBody) {
+                        try {
+                            String results = responseBody.string();
+                            Log.v("--->myreverseo", "myreverseordercenterRequest=" + results);
+                            if (!TextUtils.isEmpty(results)) {
+                                MyreverseordercenterBean commonResultBean = new Gson().fromJson(results, MyreverseordercenterBean.class);
+                                if (commonResultBean.getCode().equals("0")) {
+                                    selectTimeResultDialog.show();
+                                } else {
+                                    cn.walmart.app.platform.home.selectcity.utils.ToastUtils.show(commonResultBean.getMessage());
+                                }
+                            }
+                            hideLoading();
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            Log.v("--->myreverseo", "e=" + e.getMessage());
+                        }
+                    }
+
+                    @Override
+                    public void onError(Throwable e) {
+
+                    }
+
+                    @Override
+                    public void onComplete() {
+                        hideLoading();
+                    }
+                });
+    }
+
     public static final String EXTRA_ORDER_CODE = "orderCodeids";
     private static String orderCodeIds;
 

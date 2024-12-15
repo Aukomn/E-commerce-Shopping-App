@@ -1,37 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/layout_all_kinds"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_all_kind">
+    android:background="#80111314"
+    android:orientation="vertical">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="18dp"
-        android:layout_marginTop="11dp"
-        android:text="全部频道"
-        android:textColor="#ff111314"
-        android:textSize="14sp"
-        android:textStyle="bold" />
+    <RelativeLayout
 
-    <ImageView
-        android:id="@+id/iv_close"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentRight="true"
-        android:layout_marginTop="15dp"
-        android:layout_marginRight="16dp"
-        android:src="@mipmap/tab_all_kind_arrow" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_all_tabs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/iv_close"
-        android:layout_marginTop="15dp"
-        android:paddingBottom="@dimen/dp_6"
-        android:paddingLeft="@dimen/dp_6"
-        android:paddingRight="@dimen/dp_6" />
+        android:background="@drawable/bg_all_kind">
 
-</RelativeLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="18dp"
+            android:layout_marginTop="11dp"
+            android:text="全部频道"
+            android:textColor="#ff111314"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/iv_close"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_marginTop="15dp"
+            android:layout_marginRight="16dp"
+            android:src="@mipmap/tab_all_kind_arrow" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_all_tabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/iv_close"
+            android:layout_marginTop="15dp"
+            android:paddingBottom="@dimen/dp_6"
+            android:paddingLeft="@dimen/dp_6"
+            android:paddingRight="@dimen/dp_6" />
+
+    </RelativeLayout>
+
+    <View
+        android:id="@+id/empty_area"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+</LinearLayout>

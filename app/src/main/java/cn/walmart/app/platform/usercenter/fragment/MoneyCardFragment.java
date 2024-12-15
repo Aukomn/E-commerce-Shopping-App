@@ -196,7 +196,7 @@ public class MoneyCardFragment extends BaseFragment {
                             .init();
                     llTitle.setBackgroundColor(Color.parseColor("#ffffff"));
                     tvTitle.setTextColor(Color.parseColor("#111314"));
-                    setTint(ivBack, R.mipmap.back_icon, R.color.color_black);
+                    setTint(ivBack, R.mipmap.icon_money_card_back, R.color.color_black);
                 } else {
                     llBottom.setVisibility(View.GONE);
                     ImmersionBar.with(requireActivity())
@@ -206,7 +206,7 @@ public class MoneyCardFragment extends BaseFragment {
                             .init();
                     llTitle.setBackgroundResource(R.color.transparent);
                     tvTitle.setTextColor(Color.parseColor("#ffffff"));
-                    setTint(ivBack, R.mipmap.back_icon, R.color.color_white);
+                    setTint(ivBack, R.mipmap.icon_money_card_back, R.color.color_white);
                 }
             }
         });
