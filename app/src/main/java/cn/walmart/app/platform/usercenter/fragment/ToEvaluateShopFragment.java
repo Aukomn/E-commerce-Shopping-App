@@ -61,6 +61,7 @@ import cn.walmart.app.base.network.transform.ResultCodeTransformFunction;
 import cn.walmart.app.baseadapter.BaseRVAdapter;
 import cn.walmart.app.baseadapter.BaseViewHolder;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.event.OrderButtonEvent;
 import cn.walmart.app.event.OrderEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.launcher.ProtocolDetailActivity;
@@ -971,7 +972,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     hideLoading();
                     if (result != null && result.isSuccessful()) {
                         pop();
-                        EventBus.getDefault().post(new OrderEvent(this, OrderEvent.TYPE_UPDATE_DATA, mParam1));
+                        EventBus.getDefault().post(new OrderButtonEvent(true));
                         showToast("提交成功");
                     }
                 }, throwable -> {
