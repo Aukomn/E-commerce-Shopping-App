@@ -103,6 +103,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     }
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
+        if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+            return;
+        }
         if (EventBus.getDefault().isRegistered(this)) {
             EventBus.getDefault().register(this);
         }

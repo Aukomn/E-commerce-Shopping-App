@@ -85,6 +85,9 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
 
     @Override
     public void convert(@NonNull BaseViewHolderExt holder, PlatformPageMultiItem item, int position) {
+        if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+            return;
+        }
         ReleasePageBean.ModuleListBean moduleListBean = item.getModuleListBean();
         TemplateVariableBean templateVariableBean = moduleListBean.getTemplateVariable();
         if (templateVariableBean.getMagicCubes() != null) {

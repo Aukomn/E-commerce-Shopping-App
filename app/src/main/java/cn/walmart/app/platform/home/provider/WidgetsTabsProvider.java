@@ -252,6 +252,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     @SuppressLint("NewApi")
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
+        if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+            return;
+        }
         this.mhelper = helper;
         curTabPos = 0;
         mPageNum = 1;
