@@ -43,7 +43,6 @@ public class JudgeNestedScrollView extends NestedScrollView {
                 yDistance += Math.abs(curY - yLast);
                 xLast = curX;
                 yLast = curY;
-                Log.e("SiberiaDante", "xDistance ：" + xDistance + "---yDistance:" + yDistance);
                 return !(xDistance >= yDistance || yDistance < scaledTouchSlop) && isNeedScroll;
 
         }
