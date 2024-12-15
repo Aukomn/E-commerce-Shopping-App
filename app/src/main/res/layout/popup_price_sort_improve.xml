@@ -33,6 +33,7 @@
 
             <EditText
                 android:id="@+id/et_low"
+                style="@style/EditTextCursor"
                 android:layout_width="match_parent"
                 android:layout_height="38dp"
                 android:layout_weight="1"
@@ -53,6 +54,7 @@
 
             <EditText
                 android:id="@+id/et_high"
+                style="@style/EditTextCursor"
                 android:layout_width="match_parent"
                 android:layout_height="38dp"
                 android:layout_weight="1"
