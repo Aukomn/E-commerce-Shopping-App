@@ -16,20 +16,23 @@
 
         <CheckBox
             android:id="@+id/cb_item_choice_fir"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
             android:layout_centerVertical="true"
             android:layout_gravity="center_vertical"
             android:layout_marginLeft="8dp"
-            android:layout_marginRight="@dimen/dp_4"
-            android:button="@drawable/tick_selector"
-            />
+
+            android:layout_marginRight="@dimen/dp_1"
+            android:button="@drawable/tick_selector_cart" />
         <TextView
             android:id="@+id/tv_deliveryName"
             android:layout_toRightOf="@+id/cb_item_choice_fir"
             android:layout_centerVertical="true"
             android:textSize="16sp"
             android:textColor="#8E360D"
+            android:layout_alignTop="@id/cb_item_choice_fir"
+            android:gravity="center"
+            android:layout_alignBottom="@id/cb_item_choice_fir"
             android:textStyle="bold"
             android:text="极速达"
             android:layout_width="wrap_content"
@@ -39,6 +42,9 @@
             android:textColor="#FF5C6163"
             android:layout_centerVertical="true"
             android:layout_marginLeft="@dimen/dp_6"
+            android:layout_alignTop="@id/cb_item_choice_fir"
+            android:gravity="center"
+            android:layout_alignBottom="@id/cb_item_choice_fir"
             android:id="@+id/tv_deliveryDesc"
             android:text="最快30分钟送达"
             android:layout_width="wrap_content"
@@ -51,7 +57,8 @@
             android:layout_toRightOf="@id/tv_deliveryDesc"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
-
+            android:layout_alignTop="@id/cb_item_choice_fir"
+            android:layout_alignBottom="@id/cb_item_choice_fir"
             android:layout_marginLeft="6dp"
             android:gravity="center|right"
             android:layout_centerVertical="true"
