@@ -22,6 +22,7 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.category.CategoryProductEntity;
 import cn.walmart.app.category.CategoryProductReq;
 import cn.walmart.app.category.CategoryProductsPriceEntity;
+import cn.walmart.app.category.CategoryViewModel;
 import cn.walmart.app.search.DataMaker;
 import cn.walmart.app.utils.ToastUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -182,10 +183,7 @@ public class ImproveViewModel extends BaseViewModel {
                         for (CategoryProductEntity item : list) {
                             for (CategoryProductsPriceEntity priceEntity : productsPrice) {
                                 if (Objects.equals(item.mpId, priceEntity.mpId)) {
-                                    item.salePriceWithTax = priceEntity.salePriceWithTax;
-                                    item.marketPrice = priceEntity.marketPrice;
-//                                    item.minPrice = priceEntity.livePrice;
-                                    item.stockNum = priceEntity.stockNum;
+                                    CategoryViewModel.refreshItemInfo(item, priceEntity);
                                 }
                             }
                         }
