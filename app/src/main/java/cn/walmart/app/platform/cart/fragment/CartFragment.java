@@ -96,6 +96,7 @@ import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.usercenter.fragment.BuyCouponListFragment;
 import cn.walmart.app.popup.PromptCartWeightPopup;
 import cn.walmart.app.popup.PromptNewPopup;
+import cn.walmart.app.utils.AppCommonValueUtils;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.MoneyTextUtils;
@@ -1061,12 +1062,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     resetScrollHeight();
                     mCouonDec = "";
                     if (throwable instanceof TimeoutException) {
-                       new Handler().post(new Runnable() {
-                           @Override
-                           public void run() {
-                               ToastUtil.alertDefault(getContext(), "网络超时");
-                           }
-                       }) ;
+                        new Handler().post(new Runnable() {
+                            @Override
+                            public void run() {
+                                ToastUtil.alertDefault(getContext(), "网络超时");
+                            }
+                        });
                     }
 
                     Timber.e(throwable, throwable.getMessage());
@@ -1632,7 +1633,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             Glide.with(getContext()).load(itemListBean.getPicUrl()).into(pic);
             baseViewHolder.setText(R.id.goods_des, itemListBean.getChineseName());
             if (!TextUtils.isEmpty(itemListBean.getEstimatePrice())) {
-                baseViewHolder.setText(R.id.price, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(itemListBean.getEstimatePrice()) + ""));
+//                baseViewHolder.setText(R.id.price, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(itemListBean.getEstimatePrice()) + ""));
+                AppCommonValueUtils.setTextPriceNoUnit(mContext, baseViewHolder.getView(R.id.price), Double.parseDouble(itemListBean.getEstimatePrice()), 16, 12);
+
                 price.setVisibility(View.VISIBLE);
                 price_tip.setVisibility(View.VISIBLE);
                 baseViewHolder.getView(R.id.pri_lin).setVisibility(View.VISIBLE);
@@ -1643,7 +1646,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 price_tip.setVisibility(View.GONE);
             }
             try {
-                baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(Double.min(itemListBean.getPrice(), !TextUtils.isEmpty(itemListBean.getHermesPrice()) ? Double.parseDouble(itemListBean.getHermesPrice()) : itemListBean.getPrice()) + "")));
+//                baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(Double.min(itemListBean.getPrice(), !TextUtils.isEmpty(itemListBean.getHermesPrice()) ? Double.parseDouble(itemListBean.getHermesPrice()) : itemListBean.getPrice()) + "")));
+                AppCommonValueUtils.setTextPriceNoUnit(mContext, baseViewHolder.getView(R.id.price1), Double.min(itemListBean.getPrice(), !TextUtils.isEmpty(itemListBean.getHermesPrice()) ? Double.parseDouble(itemListBean.getHermesPrice()) : itemListBean.getPrice()), 18, 12);
             } catch (Exception e) {
                 baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(itemListBean.getPrice()) + ""));
 
