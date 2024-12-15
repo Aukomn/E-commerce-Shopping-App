@@ -17,6 +17,7 @@ import android.os.Bundle;
 import android.os.Parcelable;
 import android.text.TextUtils;
 import android.util.AttributeSet;
+import android.util.DisplayMetrics;
 import android.util.Log;
 import android.util.SparseArray;
 import android.util.TypedValue;
@@ -925,6 +926,8 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
             float textWidth = mTextPaint.measureText(tv_tab_title.getText().toString());
             float textHeight = mTextPaint.descent() - mTextPaint.ascent();
             MarginLayoutParams lp = (MarginLayoutParams) tipView.getLayoutParams();
+            DisplayMetrics dm = tipView.getResources().getDisplayMetrics();
+            lp.width=lp.height= (int) (14 * dm.density);
 
             float iconH = mIconHeight;
             float margin = 0;
