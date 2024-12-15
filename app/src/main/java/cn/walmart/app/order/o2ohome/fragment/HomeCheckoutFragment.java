@@ -761,6 +761,12 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                     payDialog();
                     return;
                 }
+                if(PaymentChannelVO.TYPE_WE_CHAT.equals(choiceOuterChannel.getApp_id())){
+                    if (!AppUtil.isWeChatInstalled(getContext())) {
+                        showToast("请先安装微信，或选择其它支付方式");
+                        return;
+                    }
+                }
                 submitorderPost();
                 //getItemCateData();
                 break;
