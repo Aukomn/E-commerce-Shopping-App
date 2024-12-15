@@ -141,7 +141,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
     private StaggeredGridLayoutManager layoutManager;
 
-    static final int PAGE_SIZE = 10;
+    static final int PAGE_SIZE = 2;
     private int mPageNum = 1;
     //  是否可以加载下一页商品数据
     private boolean canLoadMore;
@@ -598,31 +598,23 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
         canLoadMore = false;
         smoothScrollToPos(index);
     }
-
+    private String sequenceId = "";
     //获取商品
     @SuppressLint("CheckResult")
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void getGoods(BaseViewHolderExt helper,String moduleId,boolean refreshCate) {
         LatLng latLng = ShareInfo.getInstance().getLatLng();
-        double latitude = 31.245267;
-        double longitude = 121.523335;
-        if (latLng != null) {
-            latitude = latLng.latitude;
-            longitude = latLng.longitude;
-        }
         String positioner = ShareInfo.getInstance().getPositioner();
-
         Map<String, Object> params = new ArrayMap<>();
         params.put("moduleId", moduleId);
         params.put("positioner", positioner);
-//        params.put("pageType", 1);
-//        params.put("areaCode", SysGlobal.getAreaCode());
-//        params.put("longitude", longitude);
-//        params.put("latitude", latitude);
         params.put("currentPage", mPageNum);
         params.put("itemsPerPage", PAGE_SIZE);
-        if(mPageNum > 1){
-            params.put("sequenceId", 0);
+        params.put("preview", "0");
+        if(mPageNum == 1){
+            params.put("sequenceId", "");
+        }else {
+            params.put("sequenceId", sequenceId);
         }
         try {
             RetrofitClient.getInstance()
@@ -636,18 +628,19 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         mFragment.hideLoading();
                         if(result == null || result.getListObj() == null || result.getListObj().isEmpty()){
                             canLoadMore = false;
-//                        helper.setGone(R.id.load_tips, false);
                             if(mPageNum == 1 && mGoodsAdapter != null){
                                 mGoodsAdapter.setNewData(null);
                             }
                             return;
                         }
+                        sequenceId = result.getSequenceId();
                         canLoadMore = result.isHasMore();
-                        //分类
-//                    if(refreshCate) setCategory(helper, result.getNavCategoryList());
                         //获取价格再一起显示
                         getPriceStockList(helper, result.getListObj());
                     }, throwable -> {
+                        if(mPageNum == 1 && mGoodsAdapter != null){
+                            mGoodsAdapter.setNewData(null);
+                        }
                         mFragment.hideLoading();
                         Timber.e(throwable, throwable.getMessage());
                     });
