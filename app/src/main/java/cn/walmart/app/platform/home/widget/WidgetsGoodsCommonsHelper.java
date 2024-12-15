@@ -546,7 +546,7 @@ public class WidgetsGoodsCommonsHelper {
                 .subscribe(result -> {
                     if (result.isSuccess() && !ObjectUtils.isEmpty(result.getData())) {
                         CategoryProductsPriceEntity productsPrice = result.getData().get(0);
-                        if( "1400".equals(productsPrice.hermesType)){
+                        if( productsPrice.hermesType != null && "1400".equals(String.valueOf(productsPrice.hermesType))){
                             addCartNow(mpId,8,rlAddLocation);
                         }else {
                             addCartNow(mpId,0,rlAddLocation);

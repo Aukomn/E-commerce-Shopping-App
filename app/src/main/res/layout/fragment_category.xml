@@ -128,6 +128,7 @@
                 android:orientation="horizontal"
                 android:overScrollMode="never"
                 android:scrollbars="none"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 tools:ignore="RtlSymmetry"
                 tools:itemCount="10"
                 tools:listitem="@layout/item_primary_category" />
@@ -144,7 +145,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@+id/ll_top"
-        android:layout_marginTop="-25dp"
+        android:layout_marginTop="-20dp"
         android:background="@drawable/shape_bg_white_top_co_12"
         android:orientation="horizontal">
 
@@ -172,6 +173,7 @@
                 android:id="@+id/lila_three"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_35"
+                android:layout_marginEnd="@dimen/dp_8"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -202,6 +204,7 @@
                 android:id="@+id/ll_sort"
                 android:layout_width="match_parent"
                 android:layout_height="34dp"
+                android:layout_marginEnd="@dimen/dp_8"
                 android:background="#FFFFFFFF">
 
                 <LinearLayout
@@ -255,6 +258,7 @@
                     android:id="@+id/filter_price"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:layout_marginEnd="@dimen/dp_8"
                     android:layout_weight="1"
                     android:gravity="center">
 
@@ -285,7 +289,7 @@
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="0.8dp"
+                android:layout_height="@dimen/dp_line_top"
                 android:background="@color/color_e3e5e6" />
 
             <RelativeLayout
