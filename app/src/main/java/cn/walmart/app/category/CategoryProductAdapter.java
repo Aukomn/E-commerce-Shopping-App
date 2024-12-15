@@ -312,14 +312,16 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
                 .setBold();
 
         if (prices.length == 2) {
-            spanUtils.append(".")
-                    .setFontSize(ConvertUtils.sp2px(12))
-                    .setForegroundColor(Color.parseColor("#ED220B"))
-                    .setBold()
-                    .append(prices[1])
-                    .setFontSize(ConvertUtils.sp2px(12))
-                    .setForegroundColor(Color.parseColor("#ED220B"))
-                    .setBold();
+            if (!prices[1].equals("0") && !prices[1].equals("00")) {
+                spanUtils.append(".")
+                        .setFontSize(ConvertUtils.sp2px(12))
+                        .setForegroundColor(Color.parseColor("#ED220B"))
+                        .setBold()
+                        .append(prices[1])
+                        .setFontSize(ConvertUtils.sp2px(12))
+                        .setForegroundColor(Color.parseColor("#ED220B"))
+                        .setBold();
+            }
         }
 
         if (item.unit != null) {

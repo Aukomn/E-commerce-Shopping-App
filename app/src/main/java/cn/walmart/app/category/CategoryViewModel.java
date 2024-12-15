@@ -131,7 +131,7 @@ public class CategoryViewModel extends BaseViewModel {
 
                             if (isNewProduct == 1) {
                                 if (resp.dataList != null && resp.dataList.size() > 0) {
-                                    getPriceAndCartQuantity(context, resp.dataList);
+                                    getPriceAndCartQuantity(context, null, resp.dataList);
                                 } else {
                                     categoryProduct.postValue(null);
                                     refreshOrLoadMore.setValue(true);
@@ -139,8 +139,8 @@ public class CategoryViewModel extends BaseViewModel {
                             } else {
                                 if (resp.dataList != null && resp.dataList.size() > 0) {
                                     List<CategoryProductEntity> list = categoryProduct.getValue();
-                                    list.addAll(resp.dataList);
-                                    getPriceAndCartQuantity(context, list);
+//                                    list.addAll(resp.dataList);
+                                    getPriceAndCartQuantity(context, list, resp.dataList);
                                 } else {
                                     refreshOrLoadMore.setValue(true);
                                 }
@@ -210,7 +210,7 @@ public class CategoryViewModel extends BaseViewModel {
 //                });
 //    }
 
-    private void getPriceAndCartQuantity(BaseFragment context, List<CategoryProductEntity> list) {
+    private void getPriceAndCartQuantity(BaseFragment context, List<CategoryProductEntity> oldlist, List<CategoryProductEntity> list) {
         Disposable subscribe = Observable.zip(
                 getPrices(context, list), getCartItemQuantity(context, list),
                 (pricesResponse, quantityResponse) -> new Pair<>(pricesResponse.getData(), quantityResponse.getData())
@@ -220,7 +220,7 @@ public class CategoryViewModel extends BaseViewModel {
                 for (CategoryProductEntity item : list) {
                     for (CategoryProductsPriceEntity priceEntity : prices) {
                         if (Objects.equals(item.mpId, priceEntity.mpId)) {
-                            refreshItemInfo(item,priceEntity);
+                            refreshItemInfo(item, priceEntity);
                         }
                     }
                 }
@@ -238,8 +238,12 @@ public class CategoryViewModel extends BaseViewModel {
                     entity.quantityInCart = 0;
                 }
             }
-
-            categoryProduct.setValue(list);
+            if (oldlist != null && oldlist.size() >= 0) {
+                oldlist.addAll(list);
+                categoryProduct.setValue(oldlist);
+            } else {
+                categoryProduct.setValue(list);
+            }
             refreshOrLoadMore.setValue(true);
             hideLoading();
 
@@ -380,6 +384,7 @@ public class CategoryViewModel extends BaseViewModel {
                     }
                 }, throwable -> {
                     Log.v("dsaaaaa", "updateCartCount222==");
+                    Log.v("url", "/frontier-trade-web/frontapi/cart/count/get");
                     Log.e("goods", "getCartCount--" + throwable.getMessage());
                 });
 
