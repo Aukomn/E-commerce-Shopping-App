@@ -162,6 +162,9 @@ public class LoginActivity extends HyperBaseActivity {
     private void switchBindPhoneModel() {
         binding.groupRegister.setVisibility(View.VISIBLE);
         binding.groupWechatLogin.setVisibility(View.GONE);
+        binding.editPhoneNumber.setText("");
+        binding.editPhoneSmsCode.setText("");
+        binding.editPhoneInviteCode.setText("");
     }
 
     private void wechatClick(View view) {

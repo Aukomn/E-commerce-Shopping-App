@@ -234,24 +234,7 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                     StandardBottomSheet bottomSheet = new StandardBottomSheet(viewModel);
                     bottomSheet.show(getChildFragmentManager(), "bottom_sheet");
                 } else {
-                    if (viewModel.productVO.getValue() != null &&
-                            viewModel.productVO.getValue().hermesType != null &&
-                            viewModel.productVO.getValue().hermesType == 1400 &&
-                            viewModel.cartItemCount.getValue() != null &&
-                            viewModel.cartItemCount.getValue() > 0
-                    ) {
-                        showToast("新人价商品限购1件，超出将以原价加入购物车");
-                    } // 加购物车动画
-                    ViewGroup rootView = (ViewGroup) getView().getRootView();
-                    AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), rootView,     binding.viewCartIcon
-                          );
-                    addToCartAnimator.startAnimation(
-                            binding.btnAddCart,
-                            R.drawable.bg_0787f3,
-                            () ->  viewModel.addCart(getGoodsId(), 1),
-                            AddToCartAnimator.TYPE_DETAIL
-        );
-                    viewModel.addCart(getGoodsId(), 1);
+                    addCart();
                 }
             } else {
                 startActivity(new Intent(getContext(), LoginActivity.class));
@@ -264,6 +247,25 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                     .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
                     .setIndex(MainFragment.TAB_INDEX_CART));
         });
+    }
+
+    private void addCart() {
+        if (viewModel.productVO.getValue() != null &&
+                viewModel.productVO.getValue().hermesType != null &&
+                viewModel.productVO.getValue().hermesType == 1400 &&
+                viewModel.cartItemCount.getValue() != null &&
+                viewModel.cartItemCount.getValue() > 0
+        ) {
+            showToast("新人价商品限购1件，超出将以原价加入购物车");
+        }
+        AddToCartAnimator addToCartAnimator = new AddToCartAnimator(getContext(), binding.getRoot(), binding.viewCartIcon);
+        addToCartAnimator.startAnimation(
+                binding.btnAddCart,
+                R.drawable.bg_0787f3,
+                () -> viewModel.addCart(getGoodsId(), 1),
+                AddToCartAnimator.TYPE_DETAIL
+        );
+        viewModel.addCart(getGoodsId(), 1);
     }
 
     private void updateTabSelection(int scrollY) {
@@ -311,8 +313,16 @@ public class GoodsDetailFragment extends HyperBaseFragment {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onAddCartEvent(AddCartEvent event) {
-        if(binding!=null){
-            binding.btnAddCart.performClick();
+        if (binding != null) {
+            if (event.getType() == 0) {
+                binding.btnAddCart.performClick();
+            } else {
+                if (AccountHelper.getInstance().isLogin()) {
+                    addCart();
+                } else {
+                    startActivity(new Intent(getContext(), LoginActivity.class));
+                }
+            }
         }
     }
 

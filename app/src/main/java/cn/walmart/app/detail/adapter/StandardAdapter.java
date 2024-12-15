@@ -29,6 +29,7 @@ import cn.walmart.app.detail.entity.StandardStepView;
 import cn.walmart.app.detail.entity.StandardView;
 import cn.walmart.app.utils.ThreadUtil;
 import cn.walmart.app.utils.ToastUtil;
+import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
 
 public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, BaseViewHolder> {
 
@@ -119,17 +120,35 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                 StandardStepView stepView = (StandardStepView) entity;
                 LayoutStandardStepItemBinding itemStepBinding = LayoutStandardStepItemBinding.bind(baseViewHolder.itemView);
                 itemStepBinding.tvStandardTitle.setText(stepView.getTitle());
-                itemStepBinding.tvStepValue.setText(String.valueOf(stepView.getValue()));
+                itemStepBinding.editStepValue.setText(String.valueOf(stepView.getValue()));
                 updateImageIcon(itemStepBinding, stepView);
                 itemStepBinding.ivStepAdd.setOnClickListener(v -> {
                     stepView.autoAdd();
-                    itemStepBinding.tvStepValue.setText(String.valueOf(stepView.getValue()));
+                    itemStepBinding.editStepValue.setText(String.valueOf(stepView.getValue()));
                     updateImageIcon(itemStepBinding, stepView);
                 });
                 itemStepBinding.ivStepRemove.setOnClickListener(v -> {
                     stepView.autoRemove();
-                    itemStepBinding.tvStepValue.setText(String.valueOf(stepView.getValue()));
+                    itemStepBinding.editStepValue.setText(String.valueOf(stepView.getValue()));
                     updateImageIcon(itemStepBinding, stepView);
+                });
+                itemStepBinding.editStepValue.addTextChangedListener(new OnSimpleTextWatcher() {
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                        super.onTextChanged(s, start, before, count);
+                        try {
+                            int value = Integer.parseInt(s.toString());
+                            if (value > stepView.getStock()) {
+                                value = stepView.getStock();
+                                itemStepBinding.editStepValue.setText(String.valueOf(value));
+                                itemStepBinding.editStepValue.setSelection(itemStepBinding.editStepValue.getText().toString().length());
+                            }
+                            stepView.setValue(value);
+                        } catch (Exception e) {
+                            itemStepBinding.editStepValue.setText("0");
+                        }
+                        updateImageIcon(itemStepBinding, stepView);
+                    }
                 });
                 break;
         }

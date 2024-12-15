@@ -130,7 +130,6 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                             it.setEighth(standardUI);
                                             return Observable.just(it);
                                         } catch (Exception e) {
-                                            e.printStackTrace();
                                             Timber.e(e);
                                             showToast("存在错误的无法格式化规格数据");
                                             return Observable.just(it);
