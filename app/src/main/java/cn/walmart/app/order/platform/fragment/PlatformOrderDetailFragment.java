@@ -295,7 +295,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     @BindView(R.id.ll_LookMoreShopList)
     LinearLayout ll_LookMoreShopList;
     @BindView(R.id.ll_peisongXQ)
-    ConstraintLayout ll_peisongXQ;
+    LinearLayout ll_peisongXQ;
     @BindView(R.id.tv_delivery_details)
     TextView tv_delivery_details;
     @BindView(R.id.recy_StoreView)

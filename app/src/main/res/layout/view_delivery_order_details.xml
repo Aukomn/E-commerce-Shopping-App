@@ -45,32 +45,39 @@
         android:layout_height="wrap_content"
         android:layout_marginLeft="@dimen/dp_26"
         app:layout_constraintTop_toBottomOf="@id/line">
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:id="@+id/ll_peisongXQ"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingBottom="@dimen/dp_12"
-            android:visibility="visible">
-            <TextView
-                android:id="@+id/tv_stateOrder"
-                android:layout_width="wrap_content"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dp_10"
-                android:text="商品待揽收"
-                android:textColor="@color/color_111314"
-                android:textSize="@dimen/sp_14"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintLeft_toLeftOf="parent" />
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/tv_stateOrder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:text="商品待揽收"
+                    android:textColor="@color/color_111314"
+                    android:textSize="@dimen/sp_14"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintLeft_toLeftOf="parent" />
+
+            </LinearLayout>
+
             <LinearLayout
                 android:id="@+id/ll_user_info_PS"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginRight="55dp"
+                android:visibility="gone"
                 android:layout_marginTop="@dimen/dp_4"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tv_stateOrder"
                 android:orientation="horizontal">
-
 
                 <TextView
                     android:id="@+id/tv_peisongren_desc"
@@ -94,34 +101,33 @@
                     android:text="联系骑手"/>
             </LinearLayout>
             <TextView
-                android:id="@+id/tv_delivery_details"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:paddingTop="@dimen/dp_12"
-                android:visibility="gone"
-                android:paddingLeft="@dimen/dp_12"
-                android:paddingBottom="@dimen/dp_12"
-                android:drawableRight="@mipmap/ic_arrow_right_big"
-                android:drawablePadding="@dimen/dp_4"
-                android:text="配送详情"
-                android:textColor="@color/color_0787f3"
-                android:textSize="13sp"
-                app:layout_constraintRight_toRightOf="parent"/>
-
-            <TextView
                 android:id="@+id/tv_create_time"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/dp_4"
-                android:text=""
                 android:visibility="gone"
+                android:text=" "
                 android:textColor="@color/color_888E91"
-                android:textSize="@dimen/sp_12"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/ll_user_info_PS" />
+                android:textSize="12dp" />
 
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_delivery_details"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/dp_12"
+            android:visibility="visible"
+            android:layout_alignParentRight="true"
+            android:paddingLeft="@dimen/dp_12"
+            android:paddingBottom="@dimen/dp_12"
+            android:drawableRight="@mipmap/ic_arrow_right_big"
+            android:drawablePadding="@dimen/dp_4"
+            android:text="配送详情"
+            android:textColor="@color/color_0787f3"
+            android:textSize="13sp"
+            app:layout_constraintRight_toRightOf="parent"/>
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recy_imageView"
             android:layout_width="@dimen/dp_50"
