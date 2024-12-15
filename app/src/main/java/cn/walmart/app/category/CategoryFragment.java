@@ -432,7 +432,7 @@ public class CategoryFragment extends BaseFragment {
         binding.rvProduct.setItemAnimator(null);
 
         productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
-        productAdapter.getEmptyView().findViewById(R.id.empty_hint_tv).setVisibility(View.GONE);
+        productAdapter.getEmptyView().findViewById(R.id.empty_hint_tv2).setVisibility(View.GONE);
 
         productAdapter.bindToRecyclerView(binding.rvProduct);
 
