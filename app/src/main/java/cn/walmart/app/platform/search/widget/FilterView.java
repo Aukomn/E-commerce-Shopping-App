@@ -263,9 +263,9 @@ public class FilterView extends LinearLayout {
             }
         }
 
-        LinearLayout etLowLayout = findViewById(R.id.et_low_layout);
+//        LinearLayout etLowLayout = findViewById(R.id.et_low_layout);
         EditText etLow = findViewById(R.id.et_low);
-        LinearLayout etHighLayout = findViewById(R.id.et_high_layout);
+//        LinearLayout etHighLayout = findViewById(R.id.et_high_layout);
         EditText etHigh = findViewById(R.id.et_high);
 
         adapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
@@ -302,13 +302,6 @@ public class FilterView extends LinearLayout {
                         adapter.getData().get(i).isSelected = false;
                         adapter.notifyItemChanged(i);
                     }
-                    etLow.setTextColor(0xFF111314);
-                    etLowLayout.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
-                } else {
-                    if (!etLow.getText().toString().isEmpty()) {
-                        etLow.setTextColor(0xFF0787F3);
-                        etLowLayout.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
-                    }
                 }
             }
         });
@@ -321,27 +314,12 @@ public class FilterView extends LinearLayout {
                         adapter.getData().get(i).isSelected = false;
                         adapter.notifyItemChanged(i);
                     }
-                    etHigh.setTextColor(0xFF111314);
-                    etHighLayout.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
-                } else {
-                    if (!etHigh.getText().toString().isEmpty()) {
-                        etHigh.setTextColor(0xFF0787F3);
-                        etHighLayout.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
-                    }
                 }
             }
         });
 
         if (!isMatched) {
             resumePriceRange(priceRange, etLow, etHigh);
-            if (!etLow.getText().toString().isEmpty()) {
-                etLow.setTextColor(0xFF0787F3);
-                etLowLayout.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
-            }
-            if (!etHigh.getText().toString().isEmpty()) {
-                etHigh.setTextColor(0xFF0787F3);
-                etHighLayout.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
-            }
         }
 
         TextView btnDone = findViewById(R.id.btn_done);
