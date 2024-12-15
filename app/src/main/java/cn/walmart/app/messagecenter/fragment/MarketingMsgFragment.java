@@ -25,6 +25,11 @@ public class MarketingMsgFragment extends BaseMsgFragment {
     }
 
     @Override
+    protected int getEmptyIconRes() {
+        return R.drawable.icon_empty_marketing_msg;
+    }
+
+    @Override
     protected void onClickMsg(OrderSectionEntity item) {
         if (item.t.pageType == 20) {
             // 去优惠券
