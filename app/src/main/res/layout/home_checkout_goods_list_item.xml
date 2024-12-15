@@ -68,7 +68,7 @@
                 android:paddingBottom="1dp"
                 android:background="@drawable/bg_0787f3_round"
                 android:gravity="center"
-                android:text="不支持7天无理由退换"
+                android:text="不支持7天无理由退货"
                 android:textColor="#0787F3"
                 android:visibility="gone"
                 android:textSize="10sp"

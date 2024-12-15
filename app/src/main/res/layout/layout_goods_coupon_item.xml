@@ -198,8 +198,9 @@
             android:layout_marginBottom="10dp"
             android:text="规则"
             android:textColor="#5C6163"
+            android:drawablePadding="2dp"
             android:textSize="12sp"
-            app:drawableEndCompat="@drawable/ic_goods_detail_arrow_gray_12"
+            app:drawableEndCompat="@drawable/ic_goods_reviews_all_arrow"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 

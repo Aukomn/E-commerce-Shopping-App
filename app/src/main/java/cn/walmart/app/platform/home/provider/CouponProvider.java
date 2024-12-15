@@ -6,6 +6,7 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
@@ -24,6 +25,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.SimpleTarget;
+import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
@@ -45,6 +47,7 @@ import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
+import cn.walmart.app.utils.ColorUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.OtfUtil;
@@ -101,6 +104,9 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
+        if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+            return;
+        }
         this.mHelper = helper;
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
         final TemplateVariableBean templateVariableBean = module.getTemplateVariable();
@@ -144,8 +150,14 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
         }
         //  设置控件背景颜色或图片
         try{
-            if(mBgStyle == 1 &&!StringUtil.isEmpty(templateVariableBean.getBgColor()) && templateVariableBean.getBgColor().startsWith("#")){
-                helper.getView(R.id.ly_item).setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
+            if(mBgStyle == 1 &&!StringUtil.isEmpty(templateVariableBean.getBgColor())){
+                if (templateVariableBean.getBgColor().contains("linear-gradient")) {
+                    Drawable drw = ColorUtil.parseLinearGradient(templateVariableBean.getBgColor());
+                    helper.getView(R.id.ly_item).setBackground(drw);
+                }else {
+                    helper.getView(R.id.ly_item).setBackgroundColor(Color.parseColor(templateVariableBean.getBgColor()));
+                }
+
             }else if(mBgStyle == 2 &&!TextUtils.isEmpty(templateVariableBean.getBgImg())){
                 Glide.with(mContext)
                         .asBitmap()
@@ -317,7 +329,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             recyclerView.setLayoutManager(new NoScrollGridLayoutManager(mContext, 2));
 //            recyclerView.addItemDecoration(new HorizontalSpaceItemDecoration(DisplayUtil.dip2px(mContext,7f)));
             recyclerView.addItemDecoration(new GridItemDecoration.Builder(mContext)
-                    .size(DisplayUtil.dip2px(mContext,7f))
+                    .size(DisplayUtil.dip2px(mContext,3.5f))
                     .color(R.color.color_transparent)
                     .build());
             recyclerView.setAdapter(twoAdapter);

@@ -14,7 +14,7 @@
         android:checked="true"
         android:gravity="center"
         android:textAlignment="center"
-        android:textColor="@drawable/select_text_color_0787f3_5c6163"
+        android:textColor="@drawable/select_text_color_0787f3_111314"
         android:textSize="@dimen/sp_13"
         tools:text="有机瓜果" />
 

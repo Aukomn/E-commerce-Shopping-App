@@ -20,6 +20,15 @@ public class GoodModuleDataBean {
     private int totalPage;
 
     private boolean hasMore;
+    private String sequenceId;
+
+    public String getSequenceId() {
+        return sequenceId;
+    }
+
+    public void setSequenceId(String sequenceId) {
+        this.sequenceId = sequenceId;
+    }
 
     public boolean isHasMore() {
         return hasMore;

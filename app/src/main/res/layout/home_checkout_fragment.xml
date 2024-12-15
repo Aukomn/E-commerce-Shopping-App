@@ -129,7 +129,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:layout_marginLeft="@dimen/dp_5"
-                    android:text="我已知悉本单包含不支持7天无理由退换货商品"
+                    android:text="我已知悉本单包含不支持7天无理由退货商品"
                     android:textColor="#5C6163"
                     android:textSize="13sp" />
 

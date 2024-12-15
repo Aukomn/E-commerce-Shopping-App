@@ -3,9 +3,13 @@ package cn.walmart.app.platform.home.adapter;
 import android.os.Build;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import com.chad.library.adapter.base.MultipleItemRvAdapter;
+
+import java.util.List;
+
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.cmsformat.homepage.CmsHomePageFragment;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
@@ -70,7 +74,6 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     WidgetsTabsProvider widgetsTabsProvider;
     TwoColumnsPagingProvider twoColumnsPagingProvider;
     ShopListPagingProvider shopListPagingProvider;
-    CustomerNewTryBuyProvider customerNewTryBuyProvider;
     NearbyShopsPagingProvider nearbyShopsPagingProvider;
     RectangleShopPagingProvider rectangleShopPagingProvider;
     ThreeColumnsPagingProvider threeColumnsPagingProvider;
@@ -189,11 +192,6 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
                     shopListPagingProvider.load();
                 }
                 break;
-            case CmsHomeAdapter.CUSTOMER_NEW_TRY_BUY:
-                if(customerNewTryBuyProvider != null){
-                    customerNewTryBuyProvider.load();
-                }
-                break;
             case CmsHomeAdapter.ITEM_GOODS_R1C2:
                 if(twoColumnsPagingProvider != null){
                     twoColumnsPagingProvider.load();
@@ -265,8 +263,7 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         //优惠劵
         mProviderDelegate.registerProvider(new CouponProvider(mFragment,this));
         //新人尝鲜价（商品组件）
-        customerNewTryBuyProvider = new CustomerNewTryBuyProvider(mFragment,this);
-        mProviderDelegate.registerProvider(customerNewTryBuyProvider);
+        mProviderDelegate.registerProvider(new CustomerNewTryBuyProvider(mFragment,this));
         //辅助空白
         mProviderDelegate.registerProvider(new BlankSpaceProvider(mFragment));
 
@@ -395,8 +392,21 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
             cmsHomePageFragment.setAdapterEmpty();
         }
     }
+    public static boolean isHttp = true;//避免removeItem的时候，接口重复请求，暂时使用
+
+    /**
+     * 移除无数据的item
+     * @param item
+     */
     public void removeItem(PlatformPageMultiItem item){
         getData().remove(item);
+        isHttp = false;
         notifyDataSetChanged();
+    }
+
+    @Override
+    public void setNewData(@Nullable List<PlatformPageMultiItem> data) {
+        super.setNewData(data);
+        isHttp = true;
     }
 }

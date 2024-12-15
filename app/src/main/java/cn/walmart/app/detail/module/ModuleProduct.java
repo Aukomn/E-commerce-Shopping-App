@@ -48,6 +48,7 @@ import cn.walmart.app.detail.fragment.GoodsImageFragment;
 import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.detail.widget.CouponBottomSheet;
+import cn.walmart.app.detail.widget.GoodsControlVideo;
 import cn.walmart.app.detail.widget.ImageNumIndicator;
 import cn.walmart.app.detail.widget.StandardBottomSheet;
 import cn.walmart.app.detail.widget.VideoNumIndicator;
@@ -100,7 +101,7 @@ public class ModuleProduct {
     public void initViewModel() {
         viewModel.bannerList.observe(fragment, list -> {
             Banner<GoodsBannerBean, BannerMultipleTypesAdapter> banner = binding.banner;
-            BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list.stream().limit(8).collect(Collectors.toList()));
+            BannerMultipleTypesAdapter adapter = new BannerMultipleTypesAdapter(fragment.getContext(), list.stream().limit(8).collect(Collectors.toList()), this::videoFullWindows);
             banner.setAdapter(adapter);
             boolean hasVideo = false;
             for (int i = 0; i < list.stream().limit(8).collect(Collectors.toList()).size(); i++) {
@@ -116,7 +117,7 @@ public class ModuleProduct {
                 banner.setIndicator(videoNumIndicator);
                 banner.setOnBannerListener((data, position) -> {
                     ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
-                    startToImageActivity(new ArrayList<>(newList.stream().filter(it -> it.type != 7).collect(Collectors.toList())));
+                    startToImageActivity(new ArrayList<>(newList.stream().limit(8).filter(it -> it.type != 7).collect(Collectors.toList())), position - 1);
                 });
                 banner.addOnPageChangeListener(new OnSimplePageChangeListener() {
                     @Override
@@ -135,6 +136,14 @@ public class ModuleProduct {
                                     banner.stop();
                                     banner.isAutoLoop(false);
                                 }
+
+                                @Override
+                                public void onClickBlank(String url, Object... objects) {
+                                    super.onClickBlank(url, objects);
+                                    if (objects.length > 1 && objects[1] instanceof GoodsControlVideo) {
+                                        videoFullWindows((GoodsControlVideo) objects[1], url);
+                                    }
+                                }
                             });
                         }
                     }
@@ -143,7 +152,7 @@ public class ModuleProduct {
                 banner.setIndicator(new ImageNumIndicator(fragment.getContext()));
                 banner.setOnBannerListener((data, position) -> {
                     if (viewModel.bannerList.getValue() == null) return;
-                    startToImageActivity(viewModel.bannerList.getValue());
+                    startToImageActivity(viewModel.bannerList.getValue(), position - 1);
                 });
             }
         });
@@ -270,7 +279,7 @@ public class ModuleProduct {
                             TextView text = view.findViewById(R.id.coupon_text);
                             text.setText(respCouponTag.getCouponTagList().get(i).getTagDesc());
                             if (binding.flCouponLayout.getChildCount() > 0) {
-                                params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
+                                params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_6));
                             }
                             view.setLayoutParams(params);
                             binding.flCouponLayout.addView(view);
@@ -285,7 +294,7 @@ public class ModuleProduct {
                             TextView text = view.findViewById(R.id.promotions_text);
                             text.setText(respCouponTag.getOptionTagList().get(i).getTagDesc());
                             if (binding.flCouponLayout.getChildCount() > 0) {
-                                params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
+                                params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_6));
                             }
                             view.setLayoutParams(params);
                             binding.flCouponLayout.addView(view);
@@ -375,8 +384,12 @@ public class ModuleProduct {
         });
     }
 
-    private void startToImageActivity(ArrayList<GoodsBannerBean> list) {
-        fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(8).collect(Collectors.toList()))));
+    private void videoFullWindows(GoodsControlVideo player, String url) {
+        System.out.println(url);
+    }
+
+    private void startToImageActivity(ArrayList<GoodsBannerBean> list, int index) {
+        fragment.start(GoodsImageFragment.newInstance(new ArrayList<>(list.stream().map(it -> it.pictureUrl).limit(8).collect(Collectors.toList())), index));
     }
 
 }

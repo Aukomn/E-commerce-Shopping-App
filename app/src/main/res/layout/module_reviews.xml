@@ -47,7 +47,8 @@
             android:text="全部"
             android:textColor="#888E91"
             android:textSize="13sp"
-            app:drawableEndCompat="@drawable/ic_goods_detail_arrow_gray_12"
+            android:drawablePadding="2dp"
+            app:drawableEndCompat="@drawable/ic_goods_reviews_all_arrow"
             app:layout_constraintBottom_toBottomOf="@id/tv_reviews_title"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/tv_reviews_title" />
