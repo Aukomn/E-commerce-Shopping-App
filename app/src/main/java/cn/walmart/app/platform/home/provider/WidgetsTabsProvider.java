@@ -142,7 +142,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
     private StaggeredGridLayoutManager layoutManager;
 
-    static final int PAGE_SIZE = 20;
+    static final int PAGE_SIZE = 10;
     private int mPageNum = 1;
     //  是否可以加载下一页商品数据
     private boolean canLoadMore;
