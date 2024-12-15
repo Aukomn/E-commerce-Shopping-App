@@ -142,7 +142,6 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             isTextChangedProgrammatically = true;
             etRemark.setText(note);
         } else {
-            isTextChangedProgrammatically = true;
             etRemark.setText("");
         }
         etRemark.addTextChangedListener(new TextWatcher() {
