@@ -107,7 +107,7 @@
                         android:id="@+id/tv_mobile"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="16dp"
+                        android:layout_marginLeft="12dp"
                         android:textColor="#111314"
                         android:textSize="13sp"
                         tools:text="1329328844" />

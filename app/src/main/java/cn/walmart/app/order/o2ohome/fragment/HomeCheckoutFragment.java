@@ -1659,7 +1659,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             } else {
                 tv_address_type.setVisibility(View.GONE);
             }
-            tv_distribute_num.setText(receiver.getProvinceName() + receiver.getCityName() + receiver.getRegionName());
+            tv_distribute_num.setText(receiver.getProvinceName() + " " + receiver.getCityName() + " " + receiver.getRegionName());
             String detail = detailAddress;
             if (detailAddress != null) {
                 String[] arrs = detailAddress.split(" ");
