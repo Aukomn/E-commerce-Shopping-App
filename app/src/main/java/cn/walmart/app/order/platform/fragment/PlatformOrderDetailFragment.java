@@ -355,6 +355,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     private boolean isLookMore=false;
     @BindView(R.id.recy_imageView)
     RecyclerView recy_imageView;
+    @BindView(R.id.ll_jiaoyimend)
+    LinearLayout ll_jiaoyimend;
+    @BindView(R.id.tv_jiaoyimendian)
+    TextView tv_jiaoyimendian;
+    @BindView(R.id.iv_MenDianIcon)
+    ImageView iv_MenDianIcon;
 
     private PlatformOrderDetailFragmentBinding binding;
 
@@ -457,7 +463,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             R.id.btn_delivery_check, R.id.btn_logistics_track, R.id.btn_confirm_order, R.id.ll_right, R.id.tv_order_code_copy, R.id.ll_right_sun, R.id.order_detail_phone_linear, R.id.order_detail_wecht_linear,
             R.id.order_detail_red_package_fragment, R.id.order_detail_red_package_close, R.id.fr_lucky, R.id.btn_sun_order, R.id.tv_more_details
     ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.tv_delivery_details,R.id.btn_OpenFP,R.id.btn_LookInvoice,R.id.iv_kefuBtn,R.id.btn_MoreOrBtn
-    ,R.id.tv_shanchudingdan,R.id.tv_shenqingshou,R.id.tv_ZaiCiOpen,R.id.btn_GouPingJBtn})
+    ,R.id.tv_shanchudingdan,R.id.tv_shenqingshou,R.id.tv_ZaiCiOpen,R.id.btn_GouPingJBtn,R.id.iv_MenDianIcon})
     void onClick(View view) {
         switch (view.getId()) {
 
@@ -740,7 +746,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 doDeleteOrder(detailInfo.getOrderCode());
                 break;
             case R.id.iv_kefuBtn://客服
-                ShowCallDialog("1","400-830-1366");
+                ShowCallDialog("1","400-096-0918");
+                break;
+            case R.id.iv_MenDianIcon://省钱卡门店
+                getShopData(ordersList.get(0).getStoreId()+"");
                 break;
 
         }
@@ -871,6 +880,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 tv_lianxititle.setText("联系客服");
                 break;
             case "2":
+                inflateCard.findViewById(R.id.tv_titlevalue).setVisibility(View.GONE);
                 tv_lianxititle.setText("联系骑手");
                 break;
         }
@@ -2375,8 +2385,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
 
 
-
-
 //        if (result.getProductOperateType().getIconText().equals("到家") || result.getProductOperateType().getIconText().equals("外卖")) {
 //            helper.setGone(R.id.ll_sd_time, true);
 //
@@ -2403,6 +2411,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         if(result.getOrderSource()==19){
             ly_remarkNew.setVisibility(View.GONE);
             ly_invoice.setVisibility(View.GONE);
+            ll_pay_type.setVisibility(View.GONE);
+            ll_jiaoyimend.setVisibility(View.VISIBLE);
+            tv_jiaoyimendian.setText(ordersBean.getStoreName());
+            binding.viewOrderInfo.llJYdanhao.setVisibility(View.GONE);
 
             //  //orderStatus: 1010待支付  1050待发货  1060已发货  1070待评价 1999已完成 9000已取消
             binding.viewDelivery.rootLayout.setVisibility(View.GONE);
