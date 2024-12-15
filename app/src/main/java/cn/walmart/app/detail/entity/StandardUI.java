@@ -42,11 +42,17 @@ public class StandardUI {
         marketPrice = goodsSerial.marketPrice;
         hermesPrice = goodsSerial.hermesPrice;
 
+        Map<String, String> groupedMPid = this.database.stream()
+                .collect(Collectors.groupingBy(
+                        MerchantProductBean.GoodsSerial::getMainAttrValueId,
+                        Collectors.mapping(MerchantProductBean.GoodsSerial::getMpid, Collectors.joining(","))
+                ));
+
         main.setList(
                 this.database.stream()
                         .filter(distinctByKey(MerchantProductBean.GoodsSerial::getMainAttrValueId))
                         .map(it -> {
-                            Standard standard = new Standard(it.mainAttrValueId, it.mainAttrValueName, it.mpid);
+                            Standard standard = new Standard(it.mainAttrValueId, it.mainAttrValueName, groupedMPid.get(it.mainAttrValueId));
                             if (it.merchantProdMedia != null && !TextUtils.isEmpty(it.merchantProdMedia.pictureUrl)) {
                                 standard.setImage(it.merchantProdMedia.pictureUrl);
                             }
@@ -78,7 +84,7 @@ public class StandardUI {
             );
         });
         main.getList().stream()
-                .filter(it -> it.getMpId().equals(mpId))
+                .filter(it -> it.getMpId().contains(mpId))
                 .findFirst()
                 .get()
                 .setCheck(true);
@@ -124,7 +130,7 @@ public class StandardUI {
                 });
     }
 
-    public void updateStock(){
+    public void updateStock() {
         step.setStock(getCheckItemStock());
     }
 

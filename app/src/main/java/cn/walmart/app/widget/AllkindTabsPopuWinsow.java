@@ -49,7 +49,7 @@ public class AllkindTabsPopuWinsow {
         // 获取窗口的属性对象
         WindowManager.LayoutParams layoutParams = window.getAttributes();
         // 设置透明度，取值范围是0.0f（完全透明）到1.0f（完全不透明），这里设置为0.5f表示半透明，可根据需求调整
-        layoutParams.alpha = 0.5f;
+//        layoutParams.alpha = 0.5f;
         // 将修改后的属性应用到窗口
         window.setAttributes(layoutParams);
         // 加载布局视图
@@ -66,14 +66,14 @@ public class AllkindTabsPopuWinsow {
         popupWindow.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
 
         // 为PopupWindow添加关闭监听，当关闭时恢复窗口的透明度
-        popupWindow.setOnDismissListener(new PopupWindow.OnDismissListener() {
-            @Override
-            public void onDismiss() {
-                WindowManager.LayoutParams layoutParams = mWindow.getAttributes();
-                layoutParams.alpha = 1.0f;
-                mWindow.setAttributes(layoutParams);
-            }
-        });
+//        popupWindow.setOnDismissListener(new PopupWindow.OnDismissListener() {
+//            @Override
+//            public void onDismiss() {
+//                WindowManager.LayoutParams layoutParams = mWindow.getAttributes();
+//                layoutParams.alpha = 1.0f;
+//                mWindow.setAttributes(layoutParams);
+//            }
+//        });
 
         View closeButton = contentView.findViewById(R.id.iv_close);
         if (closeButton!= null) {
@@ -106,6 +106,7 @@ public class AllkindTabsPopuWinsow {
                 mAllKindsAdapter.notifyDataSetChanged();
             }
         });
+        contentView.findViewById(R.id.empty_area).setOnClickListener(v -> popupWindow.dismiss());
     }
 
     //  刷新页签 tab数据

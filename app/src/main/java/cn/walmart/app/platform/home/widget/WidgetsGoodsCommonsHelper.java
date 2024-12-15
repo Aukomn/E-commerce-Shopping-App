@@ -571,7 +571,7 @@ public class WidgetsGoodsCommonsHelper {
         );
         params.detail = req;
         params.positioner = ShareInfo.getInstance().getPositioner();
-        mFragment.showLoading();
+        //mFragment.showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .addCart2(params)
@@ -579,9 +579,9 @@ public class WidgetsGoodsCommonsHelper {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    mFragment.hideLoading();
+                    //mFragment.hideLoading();
                     if (result.isSuccess()) {
-                        mFragment.showToast("加入购物车成功");
+                        //mFragment.showToast("加入购物车成功");
                         CartNumberEvent event = new CartNumberEvent();
                         event.setStartLocation(rlAddLocation);
                         EventBus.getDefault().post(event);
@@ -589,8 +589,7 @@ public class WidgetsGoodsCommonsHelper {
                         mFragment.showToast(result.getMessage());
                     }
                 }, throwable -> {
-                    mFragment.showToast("加入购物车失败");
-                    ToastUtil.alertCenter(mFragment.getContext(), throwable.getMessage());
+                    mFragment.showToast("加入购物车失败"+throwable.getMessage());
                 });
     }
 
@@ -611,7 +610,7 @@ public class WidgetsGoodsCommonsHelper {
         AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(itemType, 1, item.getMpId());
         params.detail = req;
         params.positioner = ShareInfo.getInstance().getPositioner();
-        mFragment.showLoading();
+        //mFragment.showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .addCart2(params)

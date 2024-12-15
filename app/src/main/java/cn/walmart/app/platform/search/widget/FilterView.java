@@ -2,9 +2,7 @@ package cn.walmart.app.platform.search.widget;
 
 import android.content.Context;
 import android.graphics.Typeface;
-import android.text.Editable;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -265,7 +263,9 @@ public class FilterView extends LinearLayout {
             }
         }
 
+//        LinearLayout etLowLayout = findViewById(R.id.et_low_layout);
         EditText etLow = findViewById(R.id.et_low);
+//        LinearLayout etHighLayout = findViewById(R.id.et_high_layout);
         EditText etHigh = findViewById(R.id.et_high);
 
         adapter.setOnItemClickListener((baseQuickAdapter, v, position) -> {
@@ -302,42 +302,6 @@ public class FilterView extends LinearLayout {
                         adapter.getData().get(i).isSelected = false;
                         adapter.notifyItemChanged(i);
                     }
-                    etLow.setTextColor(0xFF111314);
-                    etLow.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
-                } else {
-                    if (!etLow.getText().toString().isEmpty()) {
-                        etLow.setTextColor(0xFF0787F3);
-                        etLow.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
-                    }
-                }
-            }
-        });
-        etLow.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-                String text = s.toString();
-                if (text.startsWith("￥ ")) {
-                    if (text.length() == 2) {
-                        etLow.setText("");//清除，显示hint
-                    }
-                } else {
-                    if (text.isEmpty()) {
-                        //清除，显示hint
-                    } else {
-                        String newText = "￥ " + text;
-                        etLow.setText(newText);
-                        etLow.setSelection(newText.length());
-                    }
                 }
             }
         });
@@ -350,56 +314,12 @@ public class FilterView extends LinearLayout {
                         adapter.getData().get(i).isSelected = false;
                         adapter.notifyItemChanged(i);
                     }
-                    etHigh.setTextColor(0xFF111314);
-                    etHigh.setBackgroundResource(R.drawable.shape_bg_f3f5f6_co_90);
-                } else {
-                    if (!etHigh.getText().toString().isEmpty()) {
-                        etHigh.setTextColor(0xFF0787F3);
-                        etHigh.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
-                    }
-                }
-            }
-        });
-        etHigh.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-                String text = s.toString();
-                if (text.startsWith("￥ ")) {
-                    if (text.length() == 2) {
-                        etHigh.setText("");//清除，显示hint
-                    }
-                } else {
-                    if (text.isEmpty()) {
-                        //清除，显示hint
-                    } else {
-                        String newText = "￥ " + text;
-                        etHigh.setText(newText);
-                        etHigh.setSelection(newText.length());
-                    }
                 }
             }
         });
 
         if (!isMatched) {
             resumePriceRange(priceRange, etLow, etHigh);
-            if (!etLow.getText().toString().isEmpty()) {
-                etLow.setTextColor(0xFF0787F3);
-                etLow.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
-            }
-            if (!etHigh.getText().toString().isEmpty()) {
-                etHigh.setTextColor(0xFF0787F3);
-                etHigh.setBackgroundResource(R.drawable.shape_bg_e6f3f6_co_90);
-            }
         }
 
         TextView btnDone = findViewById(R.id.btn_done);
@@ -444,35 +364,35 @@ public class FilterView extends LinearLayout {
         if (currentLabel == null || currentLabel.equals(textDefault)) {
             if (hasDefault) {
                 ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(true);
-                ((RadioButton) view.findViewById(R.id.btn_default)).setTypeface(null, Typeface.BOLD);
+//                ((RadioButton) view.findViewById(R.id.btn_default)).setTypeface(null, Typeface.BOLD);
             } else {
                 ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
-                ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
+//                ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
             }
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         } else if (currentLabel.equals(textSale)) {
             ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
-            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
+//            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         } else if (currentLabel.equals(textPriceLowToHigh)) {
             ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(true);
-            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setTypeface(null, Typeface.BOLD);
+//            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setTypeface(null, Typeface.BOLD);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         } else if (currentLabel.equals(textPriceHighToLow)) {
             ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(true);
-            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setTypeface(null, Typeface.BOLD);
+//            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setTypeface(null, Typeface.BOLD);
         } else {
             ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
-            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
+//            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         }

@@ -37,6 +37,10 @@ public class MerchantProductBean {
         public Double hermesPrice;
         public Integer stockNum;
 
+        public String getMpid() {
+            return mpid;
+        }
+
         public String getMainAttrValueId() {
             return mainAttrValueId;
         }

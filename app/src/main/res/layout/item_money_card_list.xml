@@ -43,7 +43,6 @@
         android:textSize="12sp"
         android:text="元"
         android:textColor="#014680"
-        android:layout_marginBottom="@dimen/dp_6"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/tvCardPrice"
         app:layout_constraintBottom_toBottomOf="@id/tvCardPrice"

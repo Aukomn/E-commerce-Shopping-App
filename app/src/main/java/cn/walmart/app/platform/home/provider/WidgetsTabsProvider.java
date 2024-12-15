@@ -830,6 +830,12 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             helper.setGone(R.id.ll_coupon_common,false);
                         }
 
+                        //  先清除缓存图片
+                        helper.getView(R.id.left_top_icon).setVisibility(View.GONE);
+                        helper.getView(R.id.right_top_icon).setVisibility(View.GONE);
+//                        helper.getView(R.id.tv_recommend_goods_description).setVisibility(View.GONE);
+//                        helper.getView(R.id.iv_icon_price).setVisibility(View.GONE);
+
                         // scipt 角标图片
                         List<GoodModuleDataBean.ListObj.ScriptBean> scriptBeans = item.getScripts();
                         if(scriptBeans != null && !scriptBeans.isEmpty()){

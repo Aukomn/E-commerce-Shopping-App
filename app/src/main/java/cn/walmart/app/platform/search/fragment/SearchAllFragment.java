@@ -483,14 +483,18 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         detailsViewModel = new ViewModelProvider(this).get(GoodsDetailsViewModel.class);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
-        recyclerView.addItemDecoration(
-                new HorizontalDividerItemDecoration.Builder(getContext())
-                        .colorResId(R.color.color_e3e5e6)
-                        .sizeResId(R.dimen.dp_1_half)
-//                        .showLastDivider()
-//                        .marginResId(R.dimen.dp_100, R.dimen.dp_0)
-                        .build()
-        );
+//        recyclerView.addItemDecoration(
+//                new HorizontalDividerItemDecoration.Builder(getContext())
+//                        .colorResId(R.color.color_e3e5e6)
+//                        .sizeResId(R.dimen.dp_1_half)
+////                        .showLastDivider()
+////                        .marginResId(R.dimen.dp_100, R.dimen.dp_0)
+//                        .build()
+//        );
+        float density = getResources().getDisplayMetrics().density;
+        float marginLeft = 100 * density;
+        float lineHeight = 0.5f * density;
+        recyclerView.addItemDecoration(new SearchAdapter.DividerItemDecoration(mAdapter, marginLeft, lineHeight));
         recyclerView.setAdapter(mAdapter);
 
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {

@@ -22,7 +22,7 @@
             android:layout_width="@dimen/dp_48"
             android:layout_height="@dimen/dp_48"
             android:scaleType="centerInside"
-            android:src="@mipmap/back_icon"
+            android:src="@mipmap/icon_money_card_back"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>
         <TextView
@@ -66,7 +66,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
                 <ImageView
-                    android:id="@+id/ivNoBg"
+                    android:id="@+id/ivCardBg"
                     android:layout_width="match_parent"
                     android:layout_height="150dp"
                     android:scaleType="fitXY"
@@ -98,14 +98,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     app:constraint_referenced_ids="ivNoBg,ivNo1,tvNoText"/>-->
-                <ImageView
+                <!--<ImageView
                     android:id="@+id/ivHaveBg"
                     android:layout_width="match_parent"
                     android:layout_height="150dp"
                     android:scaleType="fitXY"
                     android:layout_marginHorizontal="@dimen/dp_20"
                     android:src="@mipmap/bg_money_card_card"
-                    app:layout_constraintTop_toTopOf="parent"/>
+                    app:layout_constraintTop_toTopOf="parent"/>-->
                 <TextView
                     android:id="@+id/tvHave1"
                     android:layout_width="wrap_content"
@@ -156,7 +156,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:visibility="gone"
-                    app:constraint_referenced_ids="ivHaveBg,tvHaveUnit,tvHave1,tvHaveValue,tvHaveEndTime"/>
+                    app:constraint_referenced_ids="tvHaveUnit,tvHave1,tvHaveValue,tvHaveEndTime"/>
             </androidx.constraintlayout.widget.ConstraintLayout>
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -183,7 +183,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="bottom"
                     android:text="超值券包 多用多省"
-                    android:textSize="@dimen/sp_14"
+                    android:textSize="14dp"
                     android:textColor="#014680"
                     android:paddingHorizontal="@dimen/dp_5"
                     android:layout_marginTop="@dimen/dp_16"
@@ -203,7 +203,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@color/white"
-                    android:paddingTop="@dimen/dp_8"
+                    android:paddingTop="@dimen/dp_7"
                     app:layout_constraintTop_toBottomOf="@id/tvMoneyCardSlogan"
                     app:spanCount="2"
                     android:paddingHorizontal="@dimen/dp_8"
@@ -214,6 +214,7 @@
                 android:id="@+id/llLogin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/dp_12"
                 android:background="@color/white"
                 android:orientation="vertical">
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -221,7 +222,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:visibility="gone"
-                    android:paddingTop="@dimen/dp_24">
+                    android:paddingTop="@dimen/dp_8">
                     <View
                         android:id="@+id/buyBg"
                         android:layout_width="match_parent"
@@ -349,7 +350,7 @@
                     android:id="@+id/clLogin"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingTop="@dimen/dp_20">
+                    android:paddingTop="@dimen/dp_8">
                     <TextView
                         android:id="@+id/tvLogin"
                         android:layout_width="match_parent"
