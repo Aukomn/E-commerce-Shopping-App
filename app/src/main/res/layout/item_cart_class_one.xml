@@ -100,7 +100,6 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/total_price"
             android:layout_alignRight="@id/total_price"
-            android:layout_marginRight="@dimen/dp_8"
             android:text="明细 >"
             android:textColor="@color/red"
 
