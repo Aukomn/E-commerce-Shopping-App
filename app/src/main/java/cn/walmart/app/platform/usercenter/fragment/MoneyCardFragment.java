@@ -41,6 +41,7 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
+import org.w3c.dom.Text;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -71,6 +72,7 @@ import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
 import cn.walmart.app.popup.PaymentPopup;
+import cn.walmart.app.utils.OtfUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -89,10 +91,10 @@ public class MoneyCardFragment extends BaseFragment {
     ImageView ivSaleBottom;
     @BindView(R.id.tvRule)
     TextView tvRule;
-    @BindView(R.id.ivNoBg)
-    ImageView ivNoBg;
-    @BindView(R.id.ivHaveBg)
-    ImageView ivHaveBg;
+    @BindView(R.id.ivCardBg)
+    ImageView ivCardBg;
+    /*@BindView(R.id.ivHaveBg)
+    ImageView ivHaveBg;*/
     @BindView(R.id.groupCardHave)
     Group groupCardHave;
     @BindView(R.id.tvHave1)
@@ -231,17 +233,23 @@ public class MoneyCardFragment extends BaseFragment {
             mAdapter = new CouponListAdapter(R.layout.item_money_card_list_no);
         } else {
             mAdapter = new CouponListAdapter(R.layout.item_money_card_list);
-            mAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
-                @Override
-                public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+
+        }
+        mAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
+            @Override
+            public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
+                if (!AccountHelper.getInstance().isLogin()) {
+                    // 登录/注册
+                    AccountHelper.getInstance().doLoginIfNeed(mFragment, null);
+                }else {
                     //去使用，跳转到优惠券凑单页
                     MoneyCardItemBean bean = mAdapter.getData().get(i);
                     if (bean.getCouponStatus().equals("0")) {
                         mFragment.start(ImproveOrderFragment.newInstancePromotion(bean.getHermesId(), String.valueOf(bean.getHermesType())));
                     }
                 }
-            });
-        }
+            }
+        });
         mAdapter.setStatus(status);
         rvList.setAdapter(mAdapter);
         mAdapter.setNewData(list);
@@ -524,7 +532,6 @@ public class MoneyCardFragment extends BaseFragment {
         }
         if (status == 0 ||status == 4) {//未开卡,已过期30天以上
             ivBg.setImageResource(R.mipmap.bg_money_card_top_no);
-            ivNoBg.setVisibility(View.VISIBLE);
             tvSale.setVisibility(View.VISIBLE);
             if (cardBean.getToApplyDetail()!= null && cardBean.getToApplyDetail().getTag() != null){
                 tvSale.setText(cardBean.getToApplyDetail().getTag());
@@ -540,7 +547,6 @@ public class MoneyCardFragment extends BaseFragment {
             tvMoneyCardSlogan.setText("超值券包 多用多省");
         } else {//status 1，2，3
             ivBg.setImageResource(R.mipmap.bg_money_card_top);
-            ivNoBg.setVisibility(View.GONE);
             groupCardHave.setVisibility(View.VISIBLE);
             tvMoneyCardSlogan.setText("本月还有 " + cardBean.getCanUsedCouponNum() + " 张券可用");
             //顶部优惠券总信息
@@ -556,6 +562,7 @@ public class MoneyCardFragment extends BaseFragment {
                     tvHaveValue.setText(floatToString(cardBean.getTotalMoney()));
                 }
             }
+            tvHaveValue.setTypeface(OtfUtil.getBogleBold());
             if (cardBean.getCurrentDetail() != null) {
                 if (status == 1 || status == 2) {//未过期
                     tvHaveEndTime.setText("有效期至" + cardBean.getCurrentDetail().getRealExpirationTime());
@@ -606,6 +613,8 @@ public class MoneyCardFragment extends BaseFragment {
             }
             cardNo = applyInfo.getNo();
             moneyCardRuleStr = applyInfo.getInformation();
+            tvCardPriceRealBottom.setTypeface(OtfUtil.getBogleBold());
+            tvCardPriceReal.setTypeface(OtfUtil.getBogleBold());
             tvCardPriceRealBottom.setText(floatToString(applyInfo.getReceiveValue()));
             tvCardPriceReal.setText(floatToString(applyInfo.getReceiveValue()));
             if (applyInfo.getCrossedPrice()>0f){
@@ -625,8 +634,11 @@ public class MoneyCardFragment extends BaseFragment {
             }
             list = currentInfo.getInterests();
         }
-        Glide.with(requireContext()).load(unBackgroundUrl).into(ivNoBg);
-        Glide.with(requireContext()).load(backgroundUrl).into(ivHaveBg);
+        if (status == 0 || status == 4){
+            Glide.with(requireContext()).load(unBackgroundUrl).into(ivCardBg);
+        }else {
+            Glide.with(requireContext()).load(backgroundUrl).into(ivCardBg);
+        }
         if (desc!= null && !desc.isEmpty()){
             WebSettings webSettings = webDesc.getSettings();
             webSettings.setLoadWithOverviewMode(true); // 设置WebView的缩放级别为100%
@@ -665,6 +677,8 @@ public class MoneyCardFragment extends BaseFragment {
                 helper.setText(R.id.tvTag, "");
             }
             helper.setText(R.id.tvCardPrice, item.getFaceValue());
+            TextView tvCardPrice = helper.getView(R.id.tvCardPrice);
+            tvCardPrice.setTypeface(OtfUtil.getBogleBold());
             helper.setText(R.id.tvCardNotice, "满" + floatToString(item.getUseLimit()) + "元可用");
             String cardType = "";
             if (item.getCouponScope() == 2) {

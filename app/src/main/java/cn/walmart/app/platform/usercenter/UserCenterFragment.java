@@ -120,6 +120,7 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.GlideUtils;
 import cn.walmart.app.utils.LogUtils;
+import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.SharedPreferencesUtils;
@@ -221,7 +222,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     private HashMap<String, Boolean> flagCartFlagMap = new LinkedHashMap<>();
 
     @OnClick({R.id.iv_message,
-            R.id.my_orderbt, R.id.ly_pre_payment,
+            R.id.my_orderbt, R.id.ly_pre_payment,R.id.clCardView,
             R.id.ly_pre_distribution, R.id.ly_distribution, R.id.ly_consumed_order, R.id.ly_refund_after_sales
             , R.id.tv_login_or_register, R.id.coupon_ly, R.id.iv_avatar2, R.id.ly_about, R.id.ly_card, R.id.ly_pre_service,
             R.id.ly_receive_address})
@@ -323,6 +324,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 serviceDialog.setBackgroundColor(CornerRound.Top, 12, getResources().getColor(R.color.white));
                 serviceDialog.show();
                 break;
+            case R.id.clCardView:
+                ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
+                break;
 
         }
     }
@@ -377,16 +381,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 //        if (!EventBus.getDefault().isRegistered(this)) {
 //            EventBus.getDefault().register(this);
 //        }
-        mTvMoneyCard.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (mTvMoneyCard.getText().equals("立即开通") || mTvMoneyCard.getText().equals("立即续费")) {
-                    AccountHelper.getInstance().doLoginIfNeed(mFragment, (currentFragment) -> {
-                        ((SupportFragment) getParentFragment()).start(new MoneyCardFragment());
-                    });
-                }
-            }
-        });
 
 
 //        getGoodsShoppingAction(false, false);
@@ -1371,6 +1365,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         llCardDesc.setVisibility(View.VISIBLE);
         clCardNum.setVisibility(View.GONE);
         tvCardStatus.setText("");
+        tvCardNum.setTypeface(OtfUtil.getBogleBold());
         boolean isLogin = AccountHelper.getInstance().isLogin();
         //开卡状态 0.未开过卡 1.未过期  2.即将过期（7天内） 3.已过期30天内  4.已过期30天以上
         if (!isLogin) {
