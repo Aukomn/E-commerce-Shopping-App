@@ -19,6 +19,8 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.shuyu.gsyvideoplayer.GSYVideoManager;
 
 import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.Objects;
 
@@ -31,6 +33,7 @@ import cn.walmart.app.detail.module.ModuleReviews;
 import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.detail.widget.OnSimpleTabSelectedListener;
 import cn.walmart.app.detail.widget.StandardBottomSheet;
+import cn.walmart.app.event.AddCartEvent;
 import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.LoginActivity;
@@ -71,6 +74,12 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         binding.appBarLayout.setBackgroundColor(Color.TRANSPARENT);
         binding.appBarLayout.setOutlineProvider(null);
         return binding.getRoot();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        EventBus.getDefault().register(this);
     }
 
     @Override
@@ -300,9 +309,17 @@ public class GoodsDetailFragment extends HyperBaseFragment {
         GSYVideoManager.onPause();
     }
 
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onAddCartEvent(AddCartEvent event) {
+        if(binding!=null){
+            binding.btnAddCart.performClick();
+        }
+    }
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        EventBus.getDefault().unregister(this);
         GSYVideoManager.releaseAllVideos();
         binding = null;
     }

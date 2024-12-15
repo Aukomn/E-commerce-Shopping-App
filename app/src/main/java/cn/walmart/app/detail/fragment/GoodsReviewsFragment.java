@@ -20,6 +20,10 @@ import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.flexbox.FlexboxLayout;
 import com.gyf.immersionbar.ImmersionBar;
 
+import org.greenrobot.eventbus.EventBus;
+import org.greenrobot.eventbus.Subscribe;
+import org.greenrobot.eventbus.ThreadMode;
+
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.Objects;
@@ -33,6 +37,10 @@ import cn.walmart.app.detail.entity.EvaluateTag;
 import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.detail.utils.ReviewsUtil;
 import cn.walmart.app.detail.viewmodel.GoodsReviewsViewModel;
+import cn.walmart.app.event.AddCartEvent;
+import cn.walmart.app.event.AddCartSuccessEvent;
+import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import me.yokeyword.fragmentation.SupportFragment;
 
@@ -64,6 +72,12 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
         binding.appBar.setBackgroundColor(Color.TRANSPARENT);
         binding.appBar.setOutlineProvider(null);
         return binding.getRoot();
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        EventBus.getDefault().register(this);
     }
 
     @Override
@@ -111,6 +125,7 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
             adapter.notifyItemRangeChanged(position, it.size());
             page++;
         });
+        viewModel.cartCount.observe(this, it -> binding.viewCartIcon.setBadgeCount(it));
     }
 
     private void initView() {
@@ -135,6 +150,7 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
             it.stream().filter(obj -> obj.getKey() == 4).collect(Collectors.toList()).forEach(obj -> binding.flex.addView(createTag(obj, obj.getEvaluateTagName())));
             setStyle(it.get(0));
         }
+        viewModel.getScreenCartCount(getGoodsId());
     }
 
 
@@ -206,6 +222,16 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
             sortBy = 1;
             fetch();
         });
+        binding.btnAddCart.setOnClickListener(v -> {
+            EventBus.getDefault().post(new AddCartEvent());
+        });
+        binding.viewCartIcon.setOnClickListener(v -> {
+            popTo(MainFragment.class, false);
+            EventBus.getDefault().post(new TabBarEvent()
+                    .setPageType(TabBarEvent.PAGE_HOME)
+                    .setEventType(TabBarEvent.EVENT_TYPE_CHANGED)
+                    .setIndex(MainFragment.TAB_INDEX_CART));
+        });
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -222,9 +248,17 @@ public class GoodsReviewsFragment extends HyperBaseFragment {
         ImmersionBar.with(this).titleBar(binding.toolbar).statusBarDarkFont(true).init();
     }
 
+    @Subscribe(threadMode = ThreadMode.MAIN)
+    public void onAddCartEvent(AddCartSuccessEvent event) {
+        if (binding != null) {
+            viewModel.getScreenCartCount(getGoodsId());
+        }
+    }
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        EventBus.getDefault().unregister(this);
         binding = null;
     }
 }

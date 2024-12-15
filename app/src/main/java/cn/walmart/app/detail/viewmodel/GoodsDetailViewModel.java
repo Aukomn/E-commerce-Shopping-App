@@ -7,6 +7,8 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.blankj.utilcode.util.ObjectUtils;
 
+import org.greenrobot.eventbus.EventBus;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -26,6 +28,7 @@ import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.entity.ReviewsData;
 import cn.walmart.app.detail.entity.StandardUI;
 import cn.walmart.app.detail.entity.Tuple8;
+import cn.walmart.app.event.AddCartSuccessEvent;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
@@ -127,8 +130,9 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                             it.setEighth(standardUI);
                                             return Observable.just(it);
                                         } catch (Exception e) {
+                                            e.printStackTrace();
                                             Timber.e(e);
-                                            showToast("存在错误的无法格式化的规格数据");
+                                            showToast("存在错误的无法格式化规格数据");
                                             return Observable.just(it);
                                         }
                                     }
@@ -351,19 +355,6 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 .subscribeOn(Schedulers.io());
     }
 
-    public void getScreenCartCount(String goodsId) {
-        showLoading();
-        Disposable subscribe = getCartCount()
-                .flatMap(it -> getCartItem(goodsId).doOnNext(cartItemCount::setValue))
-                .subscribe(
-                        result -> {
-                            dismissLoading();
-                        }, throwable -> {
-                            showToast(throwable.getMessage());
-                            dismissLoading();
-                        }
-                );
-    }
 
     public void addCart(String goodsId, int num) {
         showLoading();
@@ -382,6 +373,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                 })
                 .flatMap(it -> getCartItem(goodsId).doOnNext(cartItemCount::setValue))
                 .subscribe(result -> {
+                    EventBus.getDefault().post(new AddCartSuccessEvent());
                     dismissLoading();
                 }, throwable -> {
                     showToast(throwable.getMessage());
