@@ -7,8 +7,7 @@
     android:layout_height="wrap_content"
     android:background="@drawable/bg_home_new_customer_adapter_view"
     android:id="@+id/ll_new_customer_item"
-    android:layout_marginTop="@dimen/dp_5"
-    android:layout_marginEnd="@dimen/dp_5">
+    android:layout_marginTop="@dimen/dp_4">
 
     <androidx.cardview.widget.CardView
         android:id="@+id/cv_new_customer_card"

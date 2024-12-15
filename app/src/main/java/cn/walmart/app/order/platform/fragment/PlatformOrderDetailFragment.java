@@ -239,6 +239,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     LinearLayout orderDetailWechtLinear;
     @BindView(R.id.contact_merchant_line)
     TextView contactMerchantLine;
+    @BindView(R.id.tv_stateOrder)
+    TextView tv_stateOrder;
 
     @BindView(R.id.order_detail_red_package_fragment)
     FrameLayout orderDetailRedPackageFragment;
@@ -311,6 +313,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     TimerWidget tw_activeNew_timer;
     @BindView(R.id.map_Newview)
     MapView map_Newview;
+    @BindView(R.id.ll_ordertiltlems)
+    LinearLayout ll_ordertiltlems;
     @BindView(R.id.ll_pay_type)
     LinearLayout ll_pay_type;
     @BindView(R.id.ly_title_bar)
@@ -1598,6 +1602,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 }
             }
         });
+
         recy_imageView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
         getGoodList();
         getShowPopup();
@@ -2211,9 +2216,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }
         }else if(result.getOrderStatus()==1050){
             binding.actionBtns.btnOpenFP.setVisibility(View.GONE);
+            ll_peisongXQ.setVisibility(View.GONE);
+
         }else if(result.getOrderStatus()==1060){
             ll_peisongXQ.setVisibility(View.VISIBLE);
             map_Newview.setVisibility(View.VISIBLE);
+            ll_ordertiltlems.setVisibility(View.GONE);
+            title_status.setVisibility(View.GONE);
             btn_MoreOrBtn.setVisibility(View.GONE);
 //            if(result.operations.canReorderInvoice.display){
 //                tv_ZaiCiOpen.setVisibility(View.VISIBLE);
@@ -2393,6 +2402,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
         if(result.getOrderSource()==19){
             ly_remarkNew.setVisibility(View.GONE);
+            ly_invoice.setVisibility(View.GONE);
 
             //  //orderStatus: 1010待支付  1050待发货  1060已发货  1070待评价 1999已完成 9000已取消
             binding.viewDelivery.rootLayout.setVisibility(View.GONE);
@@ -2429,17 +2439,17 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 if(result.getOrderStatus()==1999){
                     binding.viewDelivery.tvDeliveryTime.setText("商品已送达："+result.getOrderReceiveDateStr());
 
-                    binding.viewDelivery.tvStateOrder.setText("已为您放在指定位置");
+                    tv_stateOrder.setText("已为您放在指定位置");
 
                 }else {
                     if(result.getOrderStatus()==1050){
-                        binding.viewDelivery.tvStateOrder.setText("商品揽收中");
+                        tv_stateOrder.setText("商品揽收中");
 
                     }else if(result.getOrderStatus()==1060){
-                        binding.viewDelivery.tvStateOrder.setText("商品配送中");
+                        tv_stateOrder.setText("商品配送中");
                     }
                     if(extField1.equals("3")){
-                        binding.viewDelivery.tvStateOrder.setText("订单正在处理配送中，请耐心等待");
+                        tv_stateOrder.setText("订单正在处理配送中，请耐心等待");
                     }
 
                 }
@@ -2820,10 +2830,23 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    if (result != null && result.code.equals("0")) {
+                    Log.d("====极速达=2=",""+result.toString());
 
-                        tv_peisongren_desc.setText("配送员："+result.data.courierName);
+                    if (result != null && result.code.equals("0")) {
+                        if(!TextUtils.isEmpty(result.data.courierName)){
+                            tv_peisongren_desc.setText("配送员："+result.data.courierName);
+                            ll_user_info_PS.setVisibility(View.VISIBLE);
+
+                        }else {
+                            ll_user_info_PS.setVisibility(View.GONE);
+
+                        }
                         phonePS=result.data.courierPhone;
+                        if(!TextUtils.isEmpty(phonePS)){
+                            ll_lianxiPhone.setVisibility(View.VISIBLE);
+                        }else {
+                            ll_lianxiPhone.setVisibility(View.GONE);
+                        }
                         if(result.data.longitude>0){
                             Marker marker1 = aMap.addMarker(new MarkerOptions()
                                     .anchor(0.5f, 0.5f)
@@ -2836,21 +2859,16 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                             aMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(result.data.latitude,
                                     result.data.longitude), 15));
                         }
-                        if(!TextUtils.isEmpty(result.data.courierName)){
-                            ll_user_info_PS.setVisibility(View.VISIBLE);
-                        }else {
-                            ll_user_info_PS.setVisibility(View.GONE);
-                        }
-                        if(!TextUtils.isEmpty(phonePS)){
-                            ll_lianxiPhone.setVisibility(View.VISIBLE);
-                        }else {
-                            ll_lianxiPhone.setVisibility(View.GONE);
-                        }
+
+
                         if(!TextUtils.isEmpty(result.data.latestUpdateTime)){
                             tv_create_time.setVisibility(View.VISIBLE);
                             tv_create_time.setText(""+result.data.latestUpdateTime);
                         }else {
                             tv_create_time.setVisibility(View.GONE);
+                        }
+                        if(!TextUtils.isEmpty(result.data.remark)){
+                            tv_stateOrder.setText(""+result.data.remark);
                         }
                         if(result.data.receiveFinishImgList.size()>0){
                             recy_imageView.setVisibility(View.VISIBLE);
@@ -2958,7 +2976,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                                 tv_delivery_details.setVisibility(View.VISIBLE);
 
                             }
-                            ll_user_info_PS.setVisibility(View.VISIBLE);
+                            if(!TextUtils.isEmpty(result.data.orderInfoDelivery.deliverySheetCompanyName)){
+                                ll_user_info_PS.setVisibility(View.VISIBLE);
+                            }
                         }else {
                             ll_user_info_PS.setVisibility(View.GONE);
                             tv_delivery_details.setVisibility(View.GONE);
@@ -2976,6 +2996,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                             tv_create_time.setVisibility(View.GONE);
                         }
 
+                        if(!TextUtils.isEmpty(result.data.remark)){
+                            tv_stateOrder.setText(""+result.data.remark);
+                        }
                     } else {
                         ToastUtil.alert(getContext(), result.message);
                     }
@@ -3372,10 +3395,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }
             if(detailInfo.getOrderSource()==19){
                 iv_picture.setImageResource(R.mipmap.shengqianka_image);
+                helper.setText(R.id.tv_count,"x"+item.getProductItemNum());
             }else {
                 helper.loadImage(R.id.iv_picture, getContext(), item.getProductPicPath(), 20)
                         .setText(R.id.tv_title, item.getProductCname())
                         .setText(R.id.tv_count, "x" + item.getProductItemNum());
+
             }
 
             helper.setText(R.id.tv_price, span7);

@@ -7,8 +7,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 
 import com.bumptech.glide.Glide;
-import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseMultiItemQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
+
+import java.util.Collections;
 
 import cn.walmart.app.R;
 import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
@@ -16,9 +18,11 @@ import cn.walmart.app.messagecenter.model.entity.UnreadMsg;
 /**
  * @author j0d0pdy
  */
-public class MsgListAdapter extends BaseQuickAdapter<UnreadMsg, BaseViewHolder> {
+public class MsgListAdapter extends BaseMultiItemQuickAdapter<UnreadMsg, BaseViewHolder> {
     public MsgListAdapter() {
-        super(R.layout.item_private_msg);
+        super(Collections.emptyList());
+        addItemType(UnreadMsg.TYPE_NORMAL, R.layout.item_private_msg);
+        addItemType(UnreadMsg.TYPE_EMPTY, R.layout.item_private_msg_empty_content);
     }
 
     @Override
@@ -45,17 +49,16 @@ public class MsgListAdapter extends BaseQuickAdapter<UnreadMsg, BaseViewHolder> 
             }
         }
 
-        baseViewHolder.setText(R.id.content_tv, unreadMsg.msgContent);
-        if (TextUtils.isEmpty(unreadMsg.msgContent)){
-            baseViewHolder.setGone(R.id.content_iv,false);
-        }else {
-            baseViewHolder.setGone(R.id.content_iv,true);
+        if (unreadMsg.getItemType() == UnreadMsg.TYPE_NORMAL) {
+            baseViewHolder.setText(R.id.content_tv, unreadMsg.msgContent);
+            baseViewHolder.setGone(R.id.content_iv, !TextUtils.isEmpty(unreadMsg.msgContent));
         }
+
         if (unreadMsg.unReadMsgCount > 0) {
             baseViewHolder.setVisible(R.id.unread_count_tv, true);
             baseViewHolder.setText(R.id.unread_count_tv,
                     unreadMsg.unReadMsgCount > 99
-                            ? "99+":String.valueOf(unreadMsg.unReadMsgCount));
+                            ? "99+" : String.valueOf(unreadMsg.unReadMsgCount));
 
         } else {
             baseViewHolder.setVisible(R.id.unread_count_tv, false);

@@ -578,6 +578,18 @@ public class AppUtil {
         return pName.contains("com.unionpay");//判断pName中是否有目标程序的包名，有TRUE，没有FALSE
     }
 
+    public static boolean isWeChatInstalled(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        try {
+            // 获取微信应用程序的信息
+            packageManager.getPackageInfo("com.tencent.mm", PackageManager.GET_META_DATA);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            // 未找到微信应用程序
+            return false;
+        }
+    }
+
     public static boolean isCyberIdentityInstalled(Context context) {
         final PackageManager packageManager = context.getPackageManager();//获取packagemanager
         List<PackageInfo> pinfo = packageManager.getInstalledPackages(0);//获取所有已安装程序的包信息

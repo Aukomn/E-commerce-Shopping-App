@@ -265,7 +265,6 @@ public class GoodsDetailFragment extends HyperBaseFragment {
                 () -> viewModel.addCart(getGoodsId(), 1),
                 AddToCartAnimator.TYPE_DETAIL
         );
-        viewModel.addCart(getGoodsId(), 1);
     }
 
     private void updateTabSelection(int scrollY) {

@@ -29,6 +29,11 @@ public class OrderMsgFragment extends BaseMsgFragment {
     }
 
     @Override
+    protected int getEmptyIconRes() {
+        return R.drawable.icon_empty_account_msg_list;
+    }
+
+    @Override
     protected void onClickMsg(OrderSectionEntity item) {
         switch (item.t.pageType) {
             // 去订单详情

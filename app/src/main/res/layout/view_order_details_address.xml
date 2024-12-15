@@ -5,6 +5,8 @@
     android:layout_width="match_parent"
     android:id="@+id/ll_addressView"
     android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="8dp"
     android:background="@drawable/shape_bg_white_co_12"
     android:padding="@dimen/dp_16">
 
