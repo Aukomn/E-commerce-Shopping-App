@@ -43,14 +43,14 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="@dimen/dp_12"
+        android:layout_marginLeft="@dimen/dp_26"
         app:layout_constraintTop_toBottomOf="@id/line">
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/ll_peisongXQ"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="visible"
-            >
+            android:paddingBottom="@dimen/dp_12"
+            android:visibility="visible">
             <TextView
                 android:id="@+id/tv_stateOrder"
                 android:layout_width="wrap_content"

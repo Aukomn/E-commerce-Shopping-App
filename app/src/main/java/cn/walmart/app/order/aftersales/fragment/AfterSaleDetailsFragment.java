@@ -128,7 +128,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
     ConstraintLayout ctl_pick_time;
     String contactMobileNo = "";
     TextView tv_freight;
-
+    View view_lineXX;
     @Override
     protected int getLayoutId() {
         return R.layout.fragment_aftersaledetails;
@@ -215,7 +215,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         tv_arrivestorestarttime = head_aftersaledetails.findViewById(R.id.tv_arrivestorestarttime);
         tv_total_money = head_aftersaledetails.findViewById(R.id.tv_total_money);
         ctl_pick_time = head_aftersaledetails.findViewById(R.id.ctl_pick_time);
-
+        view_lineXX=head_aftersaledetails.findViewById(R.id.view_lineXX);
         foot_down.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -338,7 +338,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                             //returnStatus  退货状态 4000 待审核；4010 审核通过；4020 审核不通过；4030 待验货；4040 验货通过；4041 验货不通过；4099 已完成；9000 已关闭
                             if (orderdetailreturnBean.getCode().equals("0")) {
 
-                                Log.v("--->Myorderdetail", "getReturnStatus=" + orderdetailreturnBean.getData().getReturnStatus() + ",getType=" + orderdetailreturnBean.getData().getType() + "," + ",getGoodsReturnType=" + orderdetailreturnBean.getData().getGoodsReturnType());
+                                Log.d("====--->Myorderdetail", "getReturnStatus==" + orderdetailreturnBean.getData().getReturnStatus() + ",getType=" + orderdetailreturnBean.getData().getType() + "," + ",getGoodsReturnType=" + orderdetailreturnBean.getData().getGoodsReturnType());
                                 tv_apply.setVisibility(View.GONE);
                                 ctl_apply.setVisibility(View.GONE);
                                 actualReturnExtField1 = orderdetailreturnBean.getData().getActualReturnExtField1();
@@ -393,9 +393,6 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                         }
                                     }
                                 }
-                                if (orderdetailreturnBean.getData().getReturnStatus().equals("4040")) {
-
-                                }
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4041")) {
                                     tv_apply.setText(R.string.immediate_order);
                                     tv_apply.setVisibility(View.VISIBLE);
@@ -418,6 +415,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 }
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("9000")) {
                                     ctl_pick_time.setVisibility(View.GONE);
+                                    view_lineXX.setVisibility(View.GONE);
                                     tv_apply.setText(R.string.immediate_order);
                                     tv_apply.setVisibility(View.VISIBLE);
                                     ctl_apply.setVisibility(View.VISIBLE);
@@ -426,13 +424,16 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
                                 if (orderdetailreturnBean.getData().getType() == 2) {
                                     ctl_pick_time.setVisibility(View.GONE);
+                                    view_lineXX.setVisibility(View.GONE);
+
                                 }
                                 if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getReturnStatusNote())){
                                     tv_returnstatusstr.setText(orderdetailreturnBean.getData().getReturnStatusNote());
                                 }else {
                                     if(orderdetailreturnBean.getData().getReturnStatus().equals("4020")){
                                         tv_returnstatusstr.setText("与顾客协商一致，取消售后单");
-
+                                    }else if(orderdetailreturnBean.getData().getReturnStatus().equals("9000")){
+                                        tv_returnstatusstr.setText("您已撤销本次退款申请");
                                     }
                                 }
                                 tv_returnstatusnote.setText(orderdetailreturnBean.getData().getReturnStatusStr());
@@ -553,6 +554,10 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                         tv_name_phone.setVisibility(View.GONE);
                                         tv_consigneeAddress.setText("门店地址:" + orderdetailreturnBean.getData().getFullGoodReceiverAddress());
                                         tv_consigneeAddress.setVisibility(View.VISIBLE);
+                                        if (orderdetailreturnBean.getData().getReturnStatus().equals("9000")) {
+                                            tv_consigneeAddress.setVisibility(View.GONE);
+
+                                        }
                                     }
                                 }
 
@@ -660,7 +665,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 contactMobileNo = storeInfoBean.getData().getContactMobileNo();
                                 tv_storeid.setText(storeInfoBean.getData().getStoreName());
                                 if (orderdetailreturnBeandto.getType() == 3 && orderdetailreturnBeandto.getGoodsReturnType() == 0) {
-                                    tv_consigneeAddress.setText(storeInfoBean.getData().getProvinceName() + storeInfoBean.getData().getCityName() + storeInfoBean.getData().getRegionName() + storeInfoBean.getData().getDetailAddress());
+                                    tv_consigneeAddress.setText("门店地址："+storeInfoBean.getData().getProvinceName() + storeInfoBean.getData().getCityName() + storeInfoBean.getData().getRegionName() + storeInfoBean.getData().getDetailAddress());
                                 }
                             }
                         } catch (Exception e) {
