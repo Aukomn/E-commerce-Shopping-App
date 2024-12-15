@@ -373,7 +373,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="16dp"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="12dp"
                     android:layout_marginRight="16dp"
                     android:overScrollMode="never"
                     android:scrollbars="none"
@@ -386,7 +386,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="0.5dp"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="6dp"
                 android:background="#E3E5E6" />
 
             <LinearLayout
