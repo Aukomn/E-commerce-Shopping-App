@@ -364,35 +364,35 @@ public class FilterView extends LinearLayout {
         if (currentLabel == null || currentLabel.equals(textDefault)) {
             if (hasDefault) {
                 ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(true);
-                ((RadioButton) view.findViewById(R.id.btn_default)).setTypeface(null, Typeface.BOLD);
+//                ((RadioButton) view.findViewById(R.id.btn_default)).setTypeface(null, Typeface.BOLD);
             } else {
                 ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
-                ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
+//                ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
             }
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         } else if (currentLabel.equals(textSale)) {
             ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
-            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
+//            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         } else if (currentLabel.equals(textPriceLowToHigh)) {
             ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(true);
-            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setTypeface(null, Typeface.BOLD);
+//            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setTypeface(null, Typeface.BOLD);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         } else if (currentLabel.equals(textPriceHighToLow)) {
             ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(true);
-            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setTypeface(null, Typeface.BOLD);
+//            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setTypeface(null, Typeface.BOLD);
         } else {
             ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
-            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
+//            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
             ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
             ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
         }
