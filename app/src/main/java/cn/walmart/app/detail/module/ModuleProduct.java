@@ -270,7 +270,7 @@ public class ModuleProduct {
                             TextView text = view.findViewById(R.id.coupon_text);
                             text.setText(respCouponTag.getCouponTagList().get(i).getTagDesc());
                             if (binding.flCouponLayout.getChildCount() > 0) {
-                                params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
+                                params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_6));
                             }
                             view.setLayoutParams(params);
                             binding.flCouponLayout.addView(view);
@@ -285,7 +285,7 @@ public class ModuleProduct {
                             TextView text = view.findViewById(R.id.promotions_text);
                             text.setText(respCouponTag.getOptionTagList().get(i).getTagDesc());
                             if (binding.flCouponLayout.getChildCount() > 0) {
-                                params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_12));
+                                params.setMarginStart(Objects.requireNonNull(fragment.getContext()).getResources().getDimensionPixelSize(R.dimen.dp_6));
                             }
                             view.setLayoutParams(params);
                             binding.flCouponLayout.addView(view);

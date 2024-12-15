@@ -217,7 +217,7 @@ public class StandardUI {
         if (secondary == null) {
             return String.format(Locale.getDefault(), "%s", getCheckItem4List(main).getAttrValueName());
         }
-        return getCheckItem4List(main).getAttrValueName() + " / " + getCheckItem4List(secondary).getAttrValueName();
+        return getCheckItem4List(main).getAttrValueName() + "/" + getCheckItem4List(secondary).getAttrValueName();
     }
 
     private Standard getCheckItem4List(StandardView view) {

@@ -70,7 +70,7 @@ public class GoodsImageFragment extends HyperBaseFragment {
     }
 
     private void initListener() {
-        binding.toolbar.setNavigationOnClickListener(v -> pop());
+        binding.ivAppBack.setOnClickListener(v -> pop());
     }
 
     @Override
