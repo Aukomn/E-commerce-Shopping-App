@@ -7,6 +7,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -428,7 +429,10 @@ public class CategoryFragment extends BaseFragment {
                         .build()
         );
         binding.rvProduct.setItemAnimator(null);
+
         productAdapter.setEmptyView(R.layout.view_empty_list, binding.rvProduct);
+        productAdapter.getEmptyView().findViewById(R.id.empty_hint_tv).setVisibility(View.GONE);
+
         productAdapter.bindToRecyclerView(binding.rvProduct);
 
         productAdapter.setOnAddShoppingListener((item, position)
@@ -1140,11 +1144,11 @@ public class CategoryFragment extends BaseFragment {
                 ShareInfo info = ShareInfo.getInstance();
                 if (info.getLocationError() == LocationManager.ERROR_NOT) {
 //                    if (isVisible()) {
-                        mViewModel.getCateList(this);
-                        searchViewModel.getFilter(this);
-                        if (AccountHelper.getInstance().isLogin()) {
-                            mViewModel.updateCartCount();
-                        }
+                    mViewModel.getCateList(this);
+                    searchViewModel.getFilter(this);
+                    if (AccountHelper.getInstance().isLogin()) {
+                        mViewModel.updateCartCount();
+                    }
 //                    }
                 }
                 break;

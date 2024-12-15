@@ -15,6 +15,7 @@
         android:padding="@dimen/dp_12">
 
         <TextView
+            android:id="@+id/tv_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/all_category"
@@ -45,7 +46,7 @@
                 android:layout_width="@dimen/dp_12"
                 android:layout_height="@dimen/dp_14"
                 android:layout_marginStart="@dimen/dp_2"
-                android:src="@mipmap/ic_up_array" />
+                android:src="@mipmap/ic_up_blank_three" />
 
         </LinearLayout>
 

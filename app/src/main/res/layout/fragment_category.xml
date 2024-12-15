@@ -197,7 +197,7 @@
                     android:paddingTop="@dimen/dp_8"
                     android:paddingEnd="@dimen/dp_6"
                     android:paddingBottom="@dimen/dp_8"
-                    android:src="@mipmap/ic_down_blank" />
+                    android:src="@mipmap/ic_down_blank_three" />
             </LinearLayout>
 
             <LinearLayout
