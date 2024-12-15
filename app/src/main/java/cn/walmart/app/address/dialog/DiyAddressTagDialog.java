@@ -17,6 +17,7 @@ import java.util.regex.Pattern;
 
 import cn.walmart.app.R;
 import cn.walmart.app.dialog.BaseDialog;
+import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.StateButton;
 
 /**
@@ -24,6 +25,7 @@ import cn.walmart.app.widget.StateButton;
  */
 public class DiyAddressTagDialog extends BaseDialog {
 
+    public static final String REG = "[0-9a-zA-Z|\u4e00-\u9fa5]+";
     private TextView cancel, errorTv;
     private StateButton confirm;
     private OnSuccessListener onSuccessListener;
@@ -62,6 +64,13 @@ public class DiyAddressTagDialog extends BaseDialog {
                         if (et_content != null) {
                             String tag = et_content.getText().toString();
                             if (!TextUtils.isEmpty(tag)) {
+                                Pattern p = Pattern.compile(REG);
+                                String content = et_content.getText().toString();
+                                Matcher m = p.matcher(content);
+                                if (!TextUtils.isEmpty(content) && !m.matches()) {
+                                    ToastUtil.alertCenter(getContext(), "不可含特殊字符，请重新输入");
+                                    return;
+                                }
                                 onSuccessListener.onSuccess(tag);
                             }
                             dismiss();
@@ -87,14 +96,22 @@ public class DiyAddressTagDialog extends BaseDialog {
 
             @Override
             public void afterTextChanged(Editable s) {
-                Pattern p = Pattern.compile("[0-9a-zA-Z|\u4e00-\u9fa5]+");
+                Pattern p = Pattern.compile(REG);
                 String content = et_content.getText().toString();
                 Matcher m = p.matcher(content);
-                if (!TextUtils.isEmpty(content) && !m.matches()) {
+                if (content.length() > 6) {
+                    String substring = content.substring(0, 6);
+                    et_content.setText(substring);
+                    et_content.setSelection(substring.length());
+                    errorTv.setText("最多展示6个字符");
                     errorTv.setVisibility(View.VISIBLE);
                 } else {
-                    errorTv.setVisibility(View.GONE);
-                    confirm.setEnabled(!TextUtils.isEmpty(content));
+                    if (!TextUtils.isEmpty(content) && !m.matches()) {
+                        errorTv.setText("不可含特殊字符，请重新输入");
+                        errorTv.setVisibility(View.VISIBLE);
+                    } else {
+                        errorTv.setVisibility(View.GONE);
+                    }
                 }
             }
         });
