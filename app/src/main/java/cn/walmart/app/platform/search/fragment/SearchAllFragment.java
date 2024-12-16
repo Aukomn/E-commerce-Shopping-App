@@ -319,7 +319,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 if (text.equals("综合")) {
                     text = FilterView.SORT_DEFAULT;
                 }
-                filterView.showImproveSortView(true, text, (closeClick, name, fieldType, sortType) -> {
+                filterView.showImproveSortView(FilterView.FROM_SEARCH, true, text, (closeClick, name, fieldType, sortType) -> {
                     cb_sort_saleNum.setChecked(false);
                     if (closeClick) {
                         return;
@@ -345,7 +345,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             case R.id.filter_price:
                 cb_sort_saleNum.setChecked(false);
                 cb_price.setChecked(true);
-                filterView.showImprovePriceView(params.getPriceRange(), (closeClick, name, priceRange) -> {
+                filterView.showImprovePriceView(FilterView.FROM_SEARCH, params.getPriceRange(), (closeClick, name, priceRange) -> {
                     cb_price.setChecked(false);
                     if (closeClick) {
                         return;
