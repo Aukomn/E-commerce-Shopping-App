@@ -485,17 +485,30 @@ String returnFlag;
                 for (int index = 0; index < selectresultlist.size(); index++) {
                     MyreverseordercenterRequest.ItemListDTO itemListDTO = new MyreverseordercenterRequest.ItemListDTO();
                     for (int kkk = 0; kkk < selectresultlist.get(index).getSupportedReturnTypes().size(); kkk++) {
-                        if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
-                            itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice()).toString());
+                        if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")||
+                                selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("3")) {
+
+                            if(!TextUtils.isEmpty(selectresultlist.get(index).getProportion())){
+                                Log.d("===getProportion==","=2="+selectresultlist.get(index).getProportion());
+                                String amount=BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice()).toString();
+                                Log.d("===getProportion==","==amount=="+amount);
+
+                                double amountall=Double.parseDouble(selectresultlist.get(index).getProportion())*Double.parseDouble(amount);
+                                itemListDTO.setApplyUnionReturnAmount(amountall+"");
+
+                            }else {
+                                itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice()).toString());
+                            }
                         }
                     }
-                    itemListDTO.setReturnProductItemNum(Integer.parseInt(selectresultlist.get(index).getApplynum()));
-                    if (TextUtils.isEmpty(selectresultlist.get(index).getProportion())) {
-                        itemListDTO.setProportion("1");
-                    } else {
-                        itemListDTO.setProportion(selectresultlist.get(index).getProportion());
-                    }
+                    Log.d("===getProportion==","==1=="+selectresultlist.get(index).getProportion());
 
+                    itemListDTO.setReturnProductItemNum(Integer.parseInt(selectresultlist.get(index).getApplynum()));
+                    if (!TextUtils.isEmpty(selectresultlist.get(index).getProportion())) {
+//                        itemListDTO.setProportion("1");
+                        itemListDTO.setProportion(selectresultlist.get(index).getProportion());
+
+                    }
                     itemListDTO.setSoItemId(selectresultlist.get(index).getSoItemId());
                     itemListDTOList.add(itemListDTO);
                 }

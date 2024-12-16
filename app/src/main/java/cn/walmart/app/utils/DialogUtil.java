@@ -63,7 +63,7 @@ public class DialogUtil {
         }
         mLoadingDialog = new LoadingDialog(context, delay);
         mLoadingDialog.setCancelable(cancelable);
-        mLoadingDialog.setCanceledOnTouchOutside(false);
+        mLoadingDialog.setCanceledOnTouchOutside(true);
         mLoadingDialog.setOnCancelListener(onCancelListener);
         mLoadingDialog.show();
 //        Log.d("", "菊花显示了");
@@ -93,7 +93,7 @@ public class DialogUtil {
 
     //  ---------------易佳购gif样式
     public static void showYJGLoadingDialog(Context context) {
-        showLoadingDialog(context, true, null);
+        showLoadingDialog(context, false, null);
     }
 
     public static boolean isYJGShowing() {
@@ -106,7 +106,7 @@ public class DialogUtil {
             return;
         sYJGLoadingDialog = new YJGLoadingDialog(context);
         sYJGLoadingDialog.setCancelable(cancelable);
-        sYJGLoadingDialog.setCanceledOnTouchOutside(true);
+        sYJGLoadingDialog.setCanceledOnTouchOutside(false);
         sYJGLoadingDialog.setOnCancelListener(onCancelListener);
         sYJGLoadingDialog.show();
     }
