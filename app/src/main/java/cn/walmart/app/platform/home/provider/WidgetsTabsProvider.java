@@ -795,7 +795,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                             }
                         });
 
-                        //促销id
+                        //业态（极速达，次日达）
                         ImageView ivSendType = helper.getView(R.id.iv_send_type);
                         int resId = AppCommonValueUtils.getResID(item.getDeliveryType()) ;
                         if(resId != -1){
@@ -804,7 +804,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         }else {
                             ivSendType.setVisibility(View.GONE);
                         }
-
+                        //优惠券
                         if(item.getPricedData().getCouponTagList() != null && !item.getPricedData().getCouponTagList().isEmpty()){
                             PriceNewBean.Data.CouponTag couponTAGItem = item.getPricedData().getCouponTagList().get(0);
                             if(couponTAGItem.getType()== 3500 || couponTAGItem.getType()== 4600){//  4600和3500是优惠券
@@ -1022,7 +1022,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                 );
 
             }
-            recommendGoodsRV.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            /*recommendGoodsRV.addOnScrollListener(new RecyclerView.OnScrollListener() {
                 @Override
                 public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
                     super.onScrollStateChanged(recyclerView, newState);
@@ -1034,7 +1034,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                         Glide.with(mContext).resumeRequests();
                     }
                 }
-            });
+            });*/
             recommendGoodsRV.setAdapter(mGoodsAdapter);
         }
     }

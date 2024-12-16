@@ -229,9 +229,6 @@ public class PlatformHomeFragment extends BaseFragment {
     @BindView(R.id.iv_hover_Window_small_picture)
     ImageView iv_hover_Window_small_picture;
 
-    @BindView(R.id.positioning_failed)
-    LinearLayout positioning_failed;
-
     @BindView(R.id.ly_positioning_instructions)
     LinearLayout ly_positioning_instructions;
 
@@ -680,7 +677,6 @@ public class PlatformHomeFragment extends BaseFragment {
             mAddressViewModel.addressInfosLiveData.observe(this, new Observer<List<AddressListItem>>() {
                 @Override
                 public void onChanged(List<AddressListItem> infos) {
-                    hideLoading();
                     if (AccountHelper.getInstance().isLogin()) {
                         if (!mAddressViewModel.hasAddress()) {
                             showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
@@ -691,7 +687,6 @@ public class PlatformHomeFragment extends BaseFragment {
             mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
                 @Override
                 public void onChanged(Boolean success) {
-                    hideLoading();
                     mLocationEnable = false;
                     ShareInfo.getInstance().setPositionerInited(true);
                     if (success == null) return;
@@ -949,7 +944,7 @@ public class PlatformHomeFragment extends BaseFragment {
     public void homePageLocation(boolean reqAddress) {
         city_name_style_A.setText("获取地址中...");
         showLoading();
-        DialogUtil.showYJGLoadingDialog(getContext());
+//        DialogUtil.showYJGLoadingDialog(getContext());
 //        LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener());
 //        if (reqAddress) {
         mLocationEnable = true;
@@ -981,7 +976,6 @@ public class PlatformHomeFragment extends BaseFragment {
                         if (report.areAllPermissionsGranted()) {
                             if (isGpsOPen(getContext())) {
                                 startLocationByEnable();
-                                positioning_failed.setVisibility(View.GONE);
                                 ly_positioning_instructions.setVisibility(View.GONE);
                             } else {
                                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
@@ -1141,6 +1135,7 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     @SuppressLint("CheckResult")
     private void getWidgetsInfo(boolean loading, String type, String id) {
+        showLoading();
         String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
@@ -1193,10 +1188,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     } else {
                         mCmsHomeAdapter.setNewData(multiItems);
                     }
-                    if (loading) {
-                        DialogUtil.dismissYJGLoadingDialog();
-                        positioning_failed.setVisibility(View.GONE);
-                    }
+                    hideLoading();
                     mCmsHomeAdapter.loadMoreEnd();
                 }, throwable -> {
                     Log.v("daasssaa", "==" + throwable.getMessage());
