@@ -2,22 +2,32 @@ package cn.walmart.app.platform.home.adapter;
 
 import static cn.walmart.app.utils.DrawableUtil.setRadiusBackground;
 
+import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.target.CustomTarget;
+import com.bumptech.glide.request.target.SimpleTarget;
+import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.sobot.chat.utils.ScreenUtils;
 
 import cn.walmart.app.R;
 import cn.walmart.app.platform.home.bean.MainNavAdapterBean;
+import cn.walmart.app.utils.BitmapUtils;
 
 /**
  * 首页金刚区Item
@@ -47,10 +57,14 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
                 ivTab.setVisibility(View.VISIBLE);
                 Glide.with(mContext).load(item.getMarkImg()).into(ivTab);
             }else {
-                tvTab.setVisibility(View.VISIBLE);
                 ivTab.setVisibility(View.GONE);
-                tvTab.setText(item.getMarkTitle());
-                tvTab.setBackgroundDrawable(setRadiusBackground(item.getMarkColor(),4,0,4,4));
+                if (TextUtils.isEmpty(item.getMarkTitle())){
+                    tvTab.setVisibility(View.GONE);
+                }else {
+                    tvTab.setVisibility(View.VISIBLE);
+                    tvTab.setText(item.getMarkTitle());
+                    tvTab.setBackgroundDrawable(setRadiusBackground(item.getMarkColor(),4,0,4,4));
+                }
             }
         }else {
             tvTab.setVisibility(View.GONE);

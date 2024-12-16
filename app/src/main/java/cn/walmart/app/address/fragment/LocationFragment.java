@@ -308,6 +308,7 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
         @Override
         protected void convert(@NonNull BaseViewHolderExt helper, PoiInfo item) {
             int position = helper.getLayoutPosition();
+            helper.setVisible(R.id.divider, position != (getItemCount() - 1));
             helper.setText(R.id.tv_location_poi, Html.fromHtml(position == 0
                             ? "<font color='#5C6163'>[当前位置]</font>" + item.poiItem.getTitle() : item.poiItem.getTitle()))
                     .setText(R.id.tv_location_detail, item.poiItem.getSnippet());

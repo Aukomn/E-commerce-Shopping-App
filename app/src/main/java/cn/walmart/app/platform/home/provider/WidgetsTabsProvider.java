@@ -142,7 +142,7 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
     private StaggeredGridLayoutManager layoutManager;
 
-    static final int PAGE_SIZE = 20;
+    static final int PAGE_SIZE = 10;
     private int mPageNum = 1;
     //  是否可以加载下一页商品数据
     private boolean canLoadMore;
@@ -445,7 +445,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
         long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
         LogUtils.d(TAG,"moduleId=="+moduleId);
-        getGoods(helper,String.valueOf(moduleId),true);
+        if (CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+            getGoods(helper,String.valueOf(moduleId),true);
+        }
     }
 
     @SuppressLint("NewApi")

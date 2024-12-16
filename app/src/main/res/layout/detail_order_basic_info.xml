@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"
         android:background="@color/color_white"
         android:layout_marginLeft="@dimen/dp_16"
-        android:layout_marginRight="@dimen/dp_16"
+        android:layout_marginRight="10dp"
         android:orientation="vertical">
         <LinearLayout
             android:layout_width="match_parent"
@@ -76,6 +76,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="复制"
+                android:layout_marginRight="@dimen/dp_6"
                 android:textSize="@dimen/sp_14"
                 android:textColor="@color/color_111314"
                 android:visibility="visible"/>
@@ -310,8 +311,6 @@
             android:id="@+id/ly_integral"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_36"
-            
-            
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -363,6 +362,37 @@
                 android:textSize="@dimen/sp_15" />
 
         </LinearLayout>
+        <LinearLayout
+            android:id="@+id/ll_jiaoyimend"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:visibility="gone"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="交易门店/主体"
+                android:textColor="@color/color_5c6163"
+                android:textSize="14dp"  />
+            <TextView
+                android:id="@+id/tv_jiaoyimendian"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="right"
+                android:text=""
+                android:textColor="@color/color_111314"
+                android:textSize="15dp"  />
+
+            <ImageView
+                android:id="@+id/iv_MenDianIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="4dp"
+                android:src="@mipmap/bangzhu_ssicon"/>
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/ly_remarks"
@@ -378,7 +408,7 @@
                 android:gravity="center_vertical"
                 android:text="备注"
                 android:textColor="@color/color_5c6163"
-                android:textSize="@dimen/sp_14"  />
+                android:textSize="14dp"  />
 
             <TextView
                 android:id="@+id/tv_remarks"

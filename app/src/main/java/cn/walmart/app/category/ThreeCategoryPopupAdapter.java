@@ -9,7 +9,7 @@ import cn.walmart.app.R;
 
 public class ThreeCategoryPopupAdapter extends BaseQuickAdapter<SecondaryCategoryEntity, BaseViewHolder> {
     public ThreeCategoryPopupAdapter() {
-        super(R.layout.item_three_category_poppup);
+        super(R.layout.item_three_category_popup);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package cn.walmart.app.order.platform.fragment;
 
+import static cn.walmart.app.utils.AppCommonValueUtils.setTextPriceNoUnit;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ClipData;
@@ -141,6 +143,7 @@ import cn.walmart.app.popup.PromptReceiveRedEnvelopePopup;
 import cn.walmart.app.popup.ShareNavPopup;
 import cn.walmart.app.popup.TurntablePopup;
 import cn.walmart.app.service.shopdetails.fragment.NewServiceShopDetailFragment;
+import cn.walmart.app.utils.AppCommonValueUtils;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DateUtil;
@@ -292,7 +295,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     @BindView(R.id.ll_LookMoreShopList)
     LinearLayout ll_LookMoreShopList;
     @BindView(R.id.ll_peisongXQ)
-    ConstraintLayout ll_peisongXQ;
+    LinearLayout ll_peisongXQ;
     @BindView(R.id.tv_delivery_details)
     TextView tv_delivery_details;
     @BindView(R.id.recy_StoreView)
@@ -355,6 +358,12 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     private boolean isLookMore=false;
     @BindView(R.id.recy_imageView)
     RecyclerView recy_imageView;
+    @BindView(R.id.ll_jiaoyimend)
+    LinearLayout ll_jiaoyimend;
+    @BindView(R.id.tv_jiaoyimendian)
+    TextView tv_jiaoyimendian;
+    @BindView(R.id.iv_MenDianIcon)
+    ImageView iv_MenDianIcon;
 
     private PlatformOrderDetailFragmentBinding binding;
 
@@ -457,7 +466,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             R.id.btn_delivery_check, R.id.btn_logistics_track, R.id.btn_confirm_order, R.id.ll_right, R.id.tv_order_code_copy, R.id.ll_right_sun, R.id.order_detail_phone_linear, R.id.order_detail_wecht_linear,
             R.id.order_detail_red_package_fragment, R.id.order_detail_red_package_close, R.id.fr_lucky, R.id.btn_sun_order, R.id.tv_more_details
     ,R.id.btn_buy_again,R.id.ll_LookMoreShopList,R.id.tv_delivery_details,R.id.btn_OpenFP,R.id.btn_LookInvoice,R.id.iv_kefuBtn,R.id.btn_MoreOrBtn
-    ,R.id.tv_shanchudingdan,R.id.tv_shenqingshou,R.id.tv_ZaiCiOpen,R.id.btn_GouPingJBtn})
+    ,R.id.tv_shanchudingdan,R.id.tv_shenqingshou,R.id.tv_ZaiCiOpen,R.id.btn_GouPingJBtn,R.id.iv_MenDianIcon})
     void onClick(View view) {
         switch (view.getId()) {
 
@@ -740,7 +749,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 doDeleteOrder(detailInfo.getOrderCode());
                 break;
             case R.id.iv_kefuBtn://客服
-                ShowCallDialog("1","400-830-1366");
+                ShowCallDialog("1","400-096-0918");
+                break;
+            case R.id.iv_MenDianIcon://省钱卡门店
+                getShopData(ordersList.get(0).getStoreId()+"");
                 break;
 
         }
@@ -871,7 +883,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 tv_lianxititle.setText("联系客服");
                 break;
             case "2":
-                tv_lianxititle.setText("联系骑手");
+                inflateCard.findViewById(R.id.tv_titlevalue).setVisibility(View.GONE);
+//                tv_lianxititle.setText("联系骑手");
+                tv_lianxititle.setVisibility(View.GONE);
                 break;
         }
         tv_callPhone.setText("呼叫 "+phone);
@@ -973,11 +987,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 addCart();
             }
         });
-        for (int i=0;i<itemListDTOS.size();i++){
-            if(itemListDTOS.get(i).status==1||itemListDTOS.get(i).status==3){
-                isxuanzheShop=isxuanzheShop+itemListDTOS.get(i).num;
-            }
-        }
+//        for (int i=0;i<itemListDTOS.size();i++){
+//            if(itemListDTOS.get(i).status==1||itemListDTOS.get(i).status==3){
+//                isxuanzheShop=isxuanzheShop+itemListDTOS.get(i).num;
+////                isxuanzheShop+=isxuanzheShop;
+//
+//            }
+//        }
         recyclerView_shop.setAdapter(new BaseRVAdapter(getActivity(),itemListDTOS) {
             @Override
             public int getLayoutId(int viewType) {
@@ -1026,13 +1042,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                         break;
                 }
-//                if(itemListDTOS.get(position2).isCheckBox){
-//                    checkbox_shop.setChecked(true);
-//                    isxuanzheShop++;
-//                }else {
-//                    checkbox_shop.setChecked(false);
-//                    isxuanzheShop--;
-//                }
+                if(itemListDTOS.get(position2).isCheckBox){
+                    checkbox_shop.setChecked(true);
+                    isxuanzheShop++;
+                }else {
+                    checkbox_shop.setChecked(false);
+                    isxuanzheShop--;
+                }
                 if(isxuanzheShop>0){
                     checkbox_shopAll.setChecked(true);
                     tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
@@ -1053,11 +1069,14 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                             return;
                         }
                         if(itemListDTOS.get(position2).isCheckBox){
-                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
+//                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
+                            isxuanzheShop=isxuanzheShop-1;
+
                             checkbox_shop.setChecked(false);
                             itemListDTOS.get(position2).isCheckBox=false;
                         }else {
-                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
+//                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
+                            isxuanzheShop=isxuanzheShop+1;
                             checkbox_shop.setChecked(true);
                             itemListDTOS.get(position2).isCheckBox=true;
                         }
@@ -1081,12 +1100,14 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                             return;
                         }
                         if(itemListDTOS.get(position2).isCheckBox){
-                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
+//                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
+                            isxuanzheShop=isxuanzheShop-1;
+
                             checkbox_shop.setChecked(false);
                             itemListDTOS.get(position2).isCheckBox=false;
                         }else {
-                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
-
+//                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
+                            isxuanzheShop=isxuanzheShop+1;
                             checkbox_shop.setChecked(true);
                             itemListDTOS.get(position2).isCheckBox=true;
                         }
@@ -1972,6 +1993,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 tv_count.setText("共"+num+"件");
                 SpannableString span6 = StringUtil.changTVsize("￥" + orders.get(position).getPaymentAmount(), 0.7f);
                 tv_price.setText(span6);
+                AppCommonValueUtils.setTextPrice(mContext,tv_price,orders.get(position).getPaymentAmount()+"");
 
                 rv_pictureView.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.HORIZONTAL,false));
                 rv_pictureView.setAdapter(new BaseRVAdapter(getActivity(),orders.get(position).getItems()) {
@@ -2292,7 +2314,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
 //        tv_running_tab.setText(result.geti);
 
-        SpannableString span1 = StringUtil.changTVsize("￥" + result.getOrderShareAmount().getAmountShareDeliveryFee(), 0.83f);
+        SpannableString span1 = StringUtil.changTVsize("" + PriceUtils.formatPrice(result.getOrderShareAmount().getAmountShareDeliveryFee()), 0.83f);
         tv_apple_peisong.setText(span1);//配送费
         //ll_gouwukaView.setVisibility(View.VISIBLE);
         //tv_gouwuka.setText("");//购物卡
@@ -2300,21 +2322,21 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         Log.d("=====包装费=","==="+result.getOrderShareAmount().getAmountSharePackaging());
         if (!TextUtils.isEmpty(result.getOrderShareAmount().getAmountSharePackaging())) {
-            SpannableString span3 = StringUtil.changTVsize("￥" + result.getOrderShareAmount().getAmountSharePackaging(), 0.83f);//包装费不显示负号
+            SpannableString span3 = StringUtil.changTVsize("" + PriceUtils.formatPrice(result.getOrderShareAmount().getAmountSharePackaging()), 0.83f);//包装费不显示负号
             helper.setText(R.id.tv_baozhuang, span3);//包装费
             helper.getView(R.id.ll_baozhuang).setVisibility(View.VISIBLE);
         } else {
             helper.getView(R.id.ll_baozhuang).setVisibility(View.VISIBLE);
         }
         if (result.getOrderShareAmount().getAmountShareCoupon() != 0) {
-            SpannableString span5 = StringUtil.changTVsize("-￥" + result.getOrderShareAmount().getAmountShareCoupon(), 0.83f);
+            SpannableString span5 = StringUtil.changTVsize("-" + PriceUtils.formatPrice(result.getOrderShareAmount().getAmountShareCoupon()), 0.83f);
             helper.setText(R.id.tv_shop_coupons, span5);
             helper.setGone(R.id.ly_shop_coupons, true);
         } else {
             helper.setGone(R.id.ly_shop_coupons, false);
         }
         if(result.getOrderShareAmount().getAmountSharePromotion()>0){
-            SpannableString span4 = StringUtil.changTVsize("-￥" + result.getOrderShareAmount().getAmountSharePromotion(), 0.83f);
+            SpannableString span4 = StringUtil.changTVsize("-" + PriceUtils.formatPrice(result.getOrderShareAmount().getAmountSharePromotion()), 0.83f);
             tv_cuxiao.setText(span4);
             ly_cuxiao.setVisibility(View.VISIBLE);
         }else {
@@ -2375,8 +2397,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
 
 
-
-
 //        if (result.getProductOperateType().getIconText().equals("到家") || result.getProductOperateType().getIconText().equals("外卖")) {
 //            helper.setGone(R.id.ll_sd_time, true);
 //
@@ -2403,6 +2423,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         if(result.getOrderSource()==19){
             ly_remarkNew.setVisibility(View.GONE);
             ly_invoice.setVisibility(View.GONE);
+            ll_jiaoyimend.setVisibility(View.VISIBLE);
+            tv_jiaoyimendian.setText(ordersBean.getStoreName());
+            binding.viewOrderInfo.llJYdanhao.setVisibility(View.GONE);
 
             //  //orderStatus: 1010待支付  1050待发货  1060已发货  1070待评价 1999已完成 9000已取消
             binding.viewDelivery.rootLayout.setVisibility(View.GONE);
@@ -2817,7 +2840,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     @BindView(R.id.tv_create_time)
     TextView tv_create_time;
     @BindView(R.id.ll_user_info_PS)
-    LinearLayout ll_user_info_PS;
+    RelativeLayout ll_user_info_PS;
     private String phonePS;
     private void getetLogisticInfoType() {
         HashMap<String, Object> map = new HashMap<>();
@@ -2869,6 +2892,8 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         }
                         if(!TextUtils.isEmpty(result.data.remark)){
                             tv_stateOrder.setText(""+result.data.remark);
+                        }else {
+
                         }
                         if(result.data.receiveFinishImgList.size()>0){
                             recy_imageView.setVisibility(View.VISIBLE);
@@ -3160,7 +3185,9 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                             isxuanzheShopAdd=0;
                             for (int i=0;i<itemListDTOS.size();i++){
                                 itemListDTOS.get(i).isCheckBox=true;
-                                isxuanzheShopAdd=isxuanzheShopAdd+itemListDTOS.get(i).num;
+//                                isxuanzheShopAdd=isxuanzheShopAdd+itemListDTOS.get(i).num;
+                                isxuanzheShopAdd=isxuanzheShopAdd+1;
+
                             }
                             addCart();
                         }

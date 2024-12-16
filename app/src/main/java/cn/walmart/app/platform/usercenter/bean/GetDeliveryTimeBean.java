@@ -4,16 +4,16 @@ package cn.walmart.app.platform.usercenter.bean;
  * 预计送达时间
  */
 public class GetDeliveryTimeBean {
-    private int deliveryday;//0：当天 1：明天 2：后天
+    private String deliveryday;//0：当天 1：明天 2：后天
     private int deliveryType;//0：当天 1：明天 2：后天
     private String deliveryStartTime;
     private String deliveryEndTime;
 
-    public int getDeliveryday() {
+    public String getDeliveryday() {
         return deliveryday;
     }
 
-    public void setDeliveryday(int deliveryday) {
+    public void setDeliveryday(String deliveryday) {
         this.deliveryday = deliveryday;
     }
 

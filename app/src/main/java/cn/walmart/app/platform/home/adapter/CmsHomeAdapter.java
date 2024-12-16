@@ -3,9 +3,13 @@ package cn.walmart.app.platform.home.adapter;
 import android.os.Build;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import com.chad.library.adapter.base.MultipleItemRvAdapter;
+
+import java.util.List;
+
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.cmsformat.homepage.CmsHomePageFragment;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
@@ -388,8 +392,21 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
             cmsHomePageFragment.setAdapterEmpty();
         }
     }
+    public static boolean isHttp = true;//避免removeItem的时候，接口重复请求，暂时使用
+
+    /**
+     * 移除无数据的item
+     * @param item
+     */
     public void removeItem(PlatformPageMultiItem item){
         getData().remove(item);
+        isHttp = false;
         notifyDataSetChanged();
+    }
+
+    @Override
+    public void setNewData(@Nullable List<PlatformPageMultiItem> data) {
+        super.setNewData(data);
+        isHttp = true;
     }
 }

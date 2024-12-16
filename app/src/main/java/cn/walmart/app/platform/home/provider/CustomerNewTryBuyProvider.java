@@ -126,8 +126,9 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         picRadius = templateVariableBean.getImgBorderRadius();
         addButtonColor = templateVariableBean.getBuyButtonColor();
         textSize = templateVariableBean.getTextSize();
-
-        getGoods(helper, item,rowNum);
+        if (CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+            getGoods(helper, item,rowNum);
+        }
     }
 
     /**
@@ -190,11 +191,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
      */
     @SuppressLint("CheckResult")
     private void getGoods(BaseViewHolderExt helper, PlatformPageMultiItem multiItem,int row) {
-        String cityCode = ShareInfo.getInstance().getCityCode();
-        LatLng latLng = ShareInfo.getInstance().getLatLng();
-        String areaCode = ShareInfo.getInstance().getAreaCode();
         String positioner = ShareInfo.getInstance().getPositioner();
-        if (TextUtils.isEmpty(positioner) || latLng == null || TextUtils.isEmpty(areaCode) || TextUtils.isEmpty(cityCode)) {
+        if (TextUtils.isEmpty(positioner)) {
             return;
         }
         RetrofitClient.getInstance().getNewApiService()
@@ -364,7 +362,6 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 mpName = item.getMpName();
             }
             if ("1400".equals(item.getHermesType())) {//是否有新人价标签
-                holder.setGone(R.id.llOptionTag, false);
                 SpannableString sb = new SpannableString("  " + item.getMpName());
                 Drawable drawable = Objects.requireNonNull(ContextCompat.getDrawable(mContext,
                         R.mipmap.icon_home_new_customer_notice));
@@ -374,25 +371,27 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 sb.setSpan(imageSpan, 0, 1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
                 holder.setText(R.id.tvGoodsName, sb);
             } else {
-                holder.setGone(R.id.llOptionTag, true);
                 holder.setText(R.id.tvGoodsName, mpName);
-                if (item.optionTagList != null && item.optionTagList.size() > 0) {
-                    String tag = item.optionTagList.get(0).tagDesc;
-                    if (!TextUtils.isEmpty(tag)){
-                        holder.setGone(R.id.llOptionTag, true);
-                        holder.setText(R.id.tv_goods_coupon_save_discout_info,tag);
-                    }else {
-                        holder.setGone(R.id.llOptionTag, false);
-                    }
-                }
-                ImageView tv_send_type_new = holder.getView(R.id.tv_send_type_new);
-                if (0 != item.getDeliveryType()) {
-                    holder.setGone(R.id.llOptionTag, true);
-                    AppCommonValueUtils.setDeliveryLabel(tv_send_type_new, item.getDeliveryType());
-                }else {
-                    holder.setGone(R.id.llOptionTag, false);
-                }
             }
+            if (item.optionTagList != null && item.optionTagList.size() > 0) {
+                String tag = item.optionTagList.get(0).tagDesc;
+                if (!TextUtils.isEmpty(tag)){
+                    holder.setGone(R.id.llOptionTag, true);
+                    holder.setText(R.id.tv_goods_coupon_save_discout_info,tag);
+                }else {
+                    holder.setGone(R.id.tv_goods_coupon_save_discout_info, false);
+                }
+            }else {
+                holder.setGone(R.id.tv_goods_coupon_save_discout_info, false);
+            }
+            //新人尝鲜价没有，极速达业态标签
+            /*ImageView tv_send_type_new = holder.getView(R.id.tv_send_type_new);
+            if (0 != item.getDeliveryType()) {
+                holder.setGone(R.id.llOptionTag, true);
+                AppCommonValueUtils.setDeliveryLabel(tv_send_type_new, item.getDeliveryType());
+            }else {
+                holder.setGone(R.id.llOptionTag, false);
+            }*/
             TextView tvPrice = holder.getView(R.id.tv_new_customer_go_shopping_real_price);
             tvPrice.setTypeface(OtfUtil.getBogleBold());
             if (textSize > 0) {

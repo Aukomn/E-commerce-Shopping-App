@@ -85,6 +85,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
                                         it.getFirst().productVO.price = priceEntity.salePriceWithTax;
                                         it.getFirst().productVO.marketPrice = priceEntity.marketPrice;
                                         it.getFirst().productVO.hermesPrice = priceEntity.hermesPrice;
+                                        it.getFirst().productVO.hermesStockNum = priceEntity.hermesStockNum;
                                         it.getFirst().productVO.stockNum = priceEntity.stockNum;
                                         it.getFirst().productVO.hermesType = priceEntity.hermesType;
                                         it.getFirst().productVO.strikeThroughPrice = priceEntity.strikeThroughPrice;

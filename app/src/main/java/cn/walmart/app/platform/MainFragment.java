@@ -389,11 +389,11 @@ public class MainFragment extends BaseFragment {
         ImageView iv_holder = homeTabLy.findViewById(R.id.iv_holder);
         if (currPosition == TAB_INDEX_HOME) {
             if (isShowScrollTop) {
-                if (!StringUtil.isEmpty(backTopIcon)) {
+                /*if (!StringUtil.isEmpty(backTopIcon)) {
                     Glide.with(getContext()).load(backTopIcon).into(iv_holder);
                 } else {
                     Glide.with(getContext()).load(R.mipmap.ic_tab_home_scroll_top).into(iv_holder);
-                }
+                }*/
             } else {
                 if (bigHomeIcon.isEmpty()) {
                     Glide.with(getContext()).load(R.mipmap.ic_tab_home_active).into(iv_holder);
@@ -403,11 +403,11 @@ public class MainFragment extends BaseFragment {
             }
             llTap.setVisibility(View.INVISIBLE);
             iv_holder.setVisibility(View.VISIBLE);
-            homeTabLy.findViewById(R.id.iv_holder).setOnClickListener(v -> {
+            /*homeTabLy.findViewById(R.id.iv_holder).setOnClickListener(v -> {
                 if (mHomeFragment != null && isShowScrollTop) {
                     mHomeFragment.rollBackTop();
                 }
-            });
+            });*/
         } else {
             iv_holder.setVisibility(View.GONE);
             llTap.setVisibility(View.VISIBLE);

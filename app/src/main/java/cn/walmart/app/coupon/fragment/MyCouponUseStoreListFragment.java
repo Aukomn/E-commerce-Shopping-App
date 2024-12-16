@@ -1,19 +1,11 @@
 package cn.walmart.app.coupon.fragment;
 
-import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 
 import com.blankj.utilcode.util.GsonUtils;
-import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
-import com.scwang.smartrefresh.layout.SmartRefreshLayout;
-import com.trello.rxlifecycle3.android.FragmentEvent;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
@@ -21,22 +13,10 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
-import cn.walmart.app.base.network.RetrofitClient;
-import cn.walmart.app.coupon.adapters.CouponChildAdapter;
-import cn.walmart.app.coupon.adapters.CouponListAdapter;
-import cn.walmart.app.coupon.adapters.CouponsItemAdapter;
 import cn.walmart.app.coupon.adapters.MyCouponUseStoreListAdapter;
-import cn.walmart.app.coupon.bean.CouponItemBean;
-import cn.walmart.app.coupon.bean.GetCouponListBean;
 import cn.walmart.app.coupon.bean.MyCouponDetail2Bean;
-import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.widget.YJGEmptyView;
-import cn.walmart.app.widget.YJGLoadMoreView;
 import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
-import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
-import io.reactivex.android.schedulers.AndroidSchedulers;
-import io.reactivex.schedulers.Schedulers;
-import me.yokeyword.fragmentation.SupportFragment;
 
 public class MyCouponUseStoreListFragment extends BaseFragment {
 
@@ -45,6 +25,7 @@ public class MyCouponUseStoreListFragment extends BaseFragment {
 
 
     private MyCouponDetail2Bean.DataDTO item;
+
     public static MyCouponUseStoreListFragment getInstance(String data) {
         MyCouponUseStoreListFragment fragment = new MyCouponUseStoreListFragment();
         Bundle bundle = new Bundle();
@@ -55,7 +36,6 @@ public class MyCouponUseStoreListFragment extends BaseFragment {
 
     @BindView(R.id.rv_coupons_use_store_list)
     RecyclerView rv_coupons_list;
-
 
     MyCouponUseStoreListAdapter adapter;
 
@@ -84,7 +64,6 @@ public class MyCouponUseStoreListFragment extends BaseFragment {
                 .build());
         rv_coupons_list.setAdapter(adapter);
     }
-
 
 
     @OnClick(R.id.iv_goback)

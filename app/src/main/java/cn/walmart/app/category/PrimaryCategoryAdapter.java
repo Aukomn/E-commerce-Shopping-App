@@ -2,6 +2,7 @@ package cn.walmart.app.category;
 
 import android.widget.ImageView;
 
+import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 
@@ -15,8 +16,8 @@ import cn.walmart.app.utils.GlideUtils;
 
 public class PrimaryCategoryAdapter extends BaseQuickAdapter<CategoryEntity.CategoryList, BaseViewHolder> {
 
-    public PrimaryCategoryAdapter() {
-        super(R.layout.item_primary_category);
+    public PrimaryCategoryAdapter(int layoutResId) {
+        super(layoutResId);
     }
 
     @Override
@@ -29,7 +30,7 @@ public class PrimaryCategoryAdapter extends BaseQuickAdapter<CategoryEntity.Cate
                 .centerCrop()
                 .into(imageView);
         if (item.isChecked()) {
-            imageView.setBackgroundResource(R.drawable.shape_border_078773);
+            imageView.setBackgroundResource(R.mipmap.ic_category_select_bg);
         } else {
             imageView.setBackgroundColor(ContextCompat.getColor(mContext, R.color.transparent));
 

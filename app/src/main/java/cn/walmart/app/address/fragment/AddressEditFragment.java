@@ -192,7 +192,7 @@ public class AddressEditFragment extends BaseFragment {
         ImmersionBar.with(this)
                 .titleBar(R.id.ly_title_bar)
                 .statusBarDarkFont(true)
-                .statusBarColor(R.color.color_f6f7fb)
+                .statusBarColor(R.color.color_white)
                 .init();
 
     }

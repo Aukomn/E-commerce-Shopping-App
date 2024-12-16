@@ -61,7 +61,6 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
     public int layout() {
         return R.layout.provider_widgets_main_nav;
     }
-
     @Override
     public void convert(@NonNull BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
         String pageBgColor = item.getModuleListBean().getPageBgColor();

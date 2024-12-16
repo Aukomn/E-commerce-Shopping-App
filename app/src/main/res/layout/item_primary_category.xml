@@ -12,9 +12,9 @@
         android:id="@+id/iv_icon"
         android:layout_width="@dimen/dp_48"
         android:layout_height="@dimen/dp_48"
-        android:scaleType="centerCrop"
-        android:background="@drawable/shape_border_078773"
+        android:background="@mipmap/ic_category_select_bg"
         android:padding="@dimen/dp_3"
+        android:scaleType="centerCrop"
         android:src="@mipmap/ic_launcher" />
 
     <CheckedTextView

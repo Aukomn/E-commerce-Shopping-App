@@ -1,6 +1,7 @@
 package cn.walmart.app.platform.improveorder;
 
 import android.graphics.Typeface;
+import android.util.TypedValue;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -18,10 +19,17 @@ public class PriceFilterAdapter extends BaseQuickAdapter<PriceFilterAdapter.Pric
         super(R.layout.item_filter_deliver_item);
     }
 
+    private int textSizeSP;
+
+    public void setTextSizeSP(int textSizeSP) {
+        this.textSizeSP = textSizeSP;
+    }
+
     @Override
     protected void convert(@NonNull BaseViewHolder holder, PriceRangeChoice item) {
         holder.setText(R.id.tv_content, item.name);
         holder.setChecked(R.id.tv_content, item.isSelected);
+        ((TextView) holder.getView(R.id.tv_content)).setTextSize(TypedValue.COMPLEX_UNIT_SP, textSizeSP);
 //        if (item.isSelected) {
 //            ((TextView) holder.getView(R.id.tv_content)).setTypeface(null, Typeface.BOLD);
 //        } else {

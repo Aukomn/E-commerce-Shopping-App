@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
@@ -29,15 +28,15 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="10dp"
             android:text="优惠券"
-            android:textColor="#333333"
-            android:textSize="17dp" />
+            android:textColor="@color/color_111314"
+            android:textSize="@dimen/sp_18"
+            android:textStyle="bold" />
 
     </RelativeLayout>
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="40dp"
-        android:layout_marginTop="@dimen/dp_2"
         android:background="@color/white">
 
         <com.flyco.tablayout.SlidingTabLayout
@@ -47,16 +46,17 @@
             android:background="@color/color_white"
             app:tl_indicator_color="@color/color_0787f3"
             app:tl_indicator_corner_radius="@dimen/dp_2"
-            app:tl_indicator_width="@dimen/dp_16"
             app:tl_indicator_gravity="BOTTOM"
-            app:tl_indicator_margin_bottom="@dimen/dp_8"
             app:tl_indicator_height="2dp"
+            app:tl_indicator_margin_bottom="@dimen/dp_8"
+            app:tl_indicator_width="@dimen/dp_16"
             app:tl_tab_space_equal="true"
             app:tl_textBold="SELECT"
             app:tl_textSelectColor="@color/color_0787f3"
             app:tl_textUnselectColor="@color/color_111314"
             app:tl_textsize="@dimen/sp_14" />
     </RelativeLayout>
+
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/my_coupons"
         android:layout_width="match_parent"

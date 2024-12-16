@@ -96,7 +96,7 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
             holder.setVisible(R.id.rl_once_shop_info, true);
             holder.setText(R.id.tv_goods_name, productBean.getMpName());
             StringBuilder builderTag = new StringBuilder();
-            holder.setText(R.id.tv_goods_price, "￥" + productBean.getSalePrice() + "");
+            holder.setText(R.id.tv_goods_price, "￥" + PriceUtils.zHuan22(productBean.getSalePrice()));
             holder.setText(R.id.tv_goods_count, "x" + productBean.getNum());
         }
     }

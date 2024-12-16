@@ -78,7 +78,6 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -319,7 +318,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 if (text.equals("综合")) {
                     text = FilterView.SORT_DEFAULT;
                 }
-                filterView.showImproveSortView(true, text, (closeClick, name, fieldType, sortType) -> {
+                filterView.showImproveSortView(FilterView.FROM_SEARCH, true, text, (closeClick, name, fieldType, sortType) -> {
                     cb_sort_saleNum.setChecked(false);
                     if (closeClick) {
                         return;
@@ -345,7 +344,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
             case R.id.filter_price:
                 cb_sort_saleNum.setChecked(false);
                 cb_price.setChecked(true);
-                filterView.showImprovePriceView(params.getPriceRange(), (closeClick, name, priceRange) -> {
+                filterView.showImprovePriceView(FilterView.FROM_SEARCH, params.getPriceRange(), (closeClick, name, priceRange) -> {
                     cb_price.setChecked(false);
                     if (closeClick) {
                         return;
@@ -644,7 +643,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 if (result.second == null) {
                     return;
                 }
-                showToast("已加入购物车");
+//                showToast("已加入购物车");
                 List<CategoryProductEntity> itemList = mAdapter.getData();
                 for (int i = 0, len = itemList.size(); i < len; i++) {
                     CategoryProductEntity entity = itemList.get(i);
@@ -654,6 +653,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     if (entity.mpId == Long.parseLong(result.second.storeMpId)) {
                         if (entity.quantityInCart == null) {
                             entity.quantityInCart = result.second.num;
+                            entity.showAddAnimation = true;
                         } else {
                             entity.quantityInCart += result.second.num;
                         }

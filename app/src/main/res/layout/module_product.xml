@@ -151,43 +151,34 @@
             android:id="@+id/tv_goods_look"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:drawablePadding="2dp"
             android:text="去看看"
             android:textColor="#ED220B"
             android:textSize="13sp"
+            app:drawableEndCompat="@drawable/ic_goods_info_look_arrow"
             app:layout_constraintBottom_toBottomOf="@id/fl_coupon_layout"
-            app:layout_constraintEnd_toStartOf="@id/iv_goods_look"
-            app:layout_constraintTop_toTopOf="@id/fl_coupon_layout" />
-
-        <ImageView
-            android:id="@+id/iv_goods_look"
-            android:layout_width="14dp"
-            android:layout_height="14dp"
-            android:layout_marginTop="1.8dp"
-            android:layout_marginEnd="12dp"
-            android:contentDescription="@string/app_name"
-            android:src="@drawable/ic_goods_detail_arrow_red"
-            app:layout_constraintBottom_toBottomOf="@id/tv_goods_look"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/tv_goods_look" />
+            app:layout_constraintTop_toTopOf="@id/fl_coupon_layout" />
 
         <TextView
             android:id="@+id/tv_goods_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="12dp"
-            app:layout_goneMarginTop="48dp"
             android:ellipsize="end"
             android:maxLines="2"
             android:textColor="#111314"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:layout_marginStart="12dp"
             app:layout_constraintBottom_toTopOf="@id/tv_goods_desc"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/fl_coupon_layout"
-            app:layout_goneMarginBottom="12dp" />
+            app:layout_goneMarginBottom="12dp"
+            app:layout_goneMarginTop="48dp" />
 
         <TextView
             android:id="@+id/tv_goods_desc"
@@ -195,12 +186,12 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="2dp"
+            android:layout_marginEnd="12dp"
             android:layout_marginBottom="12dp"
-            android:textColor="#888E91"
-            android:textSize="12sp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:layout_marginEnd="12dp"
+            android:textColor="#888E91"
+            android:textSize="12sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -263,9 +254,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="12dp"
+            android:drawablePadding="2dp"
             android:textColor="#5C6163"
             android:textSize="13sp"
-            app:drawableEndCompat="@drawable/ic_goods_detail_arrow_gray_14"
+            app:drawableEndCompat="@drawable/ic_goods_detail_arrow_14"
             app:layout_constraintBaseline_toBaselineOf="@id/tv_goods_standard_tips"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_goneMarginStart="8dp" />

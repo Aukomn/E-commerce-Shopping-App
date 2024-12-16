@@ -623,7 +623,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     ///最后的点击时间
     private long mLastTouchTime = 0;
 
-    @OnClick({R.id.iv_goback, R.id.rl_go_home, R.id.rl_let_me, R.id.tv_add, R.id.rl_distribute_address_info,
+    @OnClick({R.id.iv_goback, R.id.rl_go_home, R.id.rl_let_me, R.id.tv_add, R.id.ll_order_confirm_header,
             R.id.rl_ziti_address_info, R.id.iv_ziti_address_arrow, R.id.tv_contact_mobile, R.id.tv_ziti_reach_time, R.id.ll_prescription,
             R.id.ll_choice_coupons, R.id.tv_commit, R.id.iv_dismiss_bubble, R.id.ly_show_bubble, R.id.tv_show_bubble,
             R.id.user_protocol, R.id.iv_rule, R.id.iv_explain, R.id.tv_buyer_reading, R.id.tv_out_stock_tips
@@ -683,7 +683,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                 }
                 break;
 
-            case R.id.rl_distribute_address_info:
+            case R.id.ll_order_confirm_header:
             case R.id.tv_show_bubble:
                 //选择收货选择地址
                 start(ShopAddressSelectFragment.newInstance(true));
@@ -2127,6 +2127,15 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                             notifyDataSetChanged();
                         }
                         refreshSelectedPayment(choiceOuterChannel);
+                    }).setOnClickListener(R.id.tv_promotion_msg, (view) -> {
+                        if(StringUtil.isEmpty(item.getMsgDesc()) && StringUtil.isEmpty(item.getMsgUrl())){
+                            return;
+                        }
+                        new PaymentTipsPopup(getContext())
+                                .setImg(item.getMsgUrl())
+                                .setContent(item.getMsgDesc())
+                                .setRightText("我知道了")
+                                .showPopupWindow();
                     });
         }
 

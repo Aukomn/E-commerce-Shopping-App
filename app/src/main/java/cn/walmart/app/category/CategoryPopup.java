@@ -37,7 +37,7 @@ public class CategoryPopup {
         popupWindow.setOutsideTouchable(true);
         popupWindow.showAsDropDown(view);
         binding.btnPackUp.setOnClickListener(v -> popupWindow.dismiss());
-        PrimaryCategoryAdapter adapter = new PrimaryCategoryAdapter();
+        PrimaryCategoryAdapter adapter = new PrimaryCategoryAdapter(R.layout.item_primary_category_popup);
         binding.recyclerView.setLayoutManager(new GridLayoutManager(context, 5));
         binding.recyclerView.setItemAnimator(null);
         binding.recyclerView.setAdapter(adapter);

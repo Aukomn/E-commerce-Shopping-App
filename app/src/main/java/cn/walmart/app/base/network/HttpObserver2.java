@@ -66,8 +66,8 @@ public abstract class HttpObserver2<T> implements Observer<HttpResponse<T>> {
     @Override
     public final void onError(Throwable throwable) {
         try {
-//            ErrorMsgBean errorMsgBean = dealWithThrowable(throwable);
-//            onFailure(errorMsgBean.errorCode, errorMsgBean.errorMsg);
+            ErrorMsgBean errorMsgBean = dealWithThrowable(throwable);
+            onFailure(errorMsgBean.errorCode, errorMsgBean.errorMsg,"");
         } finally {
             onComplete();
         }

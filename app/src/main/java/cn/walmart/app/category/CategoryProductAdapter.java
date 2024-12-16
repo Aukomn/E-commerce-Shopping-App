@@ -1,9 +1,15 @@
 package cn.walmart.app.category;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.view.View;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -30,12 +36,14 @@ import java.util.List;
 import java.util.Map;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
 import cn.walmart.app.widget.view.textview.ImageTextHelper;
 
 
 public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryProductEntity, BaseViewHolder> {
     //  item.hermesType 1400 新人价，1500 秒杀价
     private static final Map<Integer, Integer> mPriceTagMap = new HashMap<>();
+    private final Typeface mPriceTypeface;
 
     static {
         mPriceTagMap.put(1400, R.drawable.ic_new_price);
@@ -46,8 +54,9 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         super(data);
         addItemType(0, R.layout.item_category_product2);
         addItemType(1, R.layout.item_category_product);
-    }
 
+        mPriceTypeface = Typeface.createFromAsset(App.getInstance().getAssets(), "fonts/Bogle-Bold_576244641.otf");
+    }
     @Override
     protected void convert(@NonNull BaseViewHolder holder, CategoryProductEntity item) {
         final int type = item.getItemType();
@@ -301,6 +310,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         spanUtils.append(mContext.getString(R.string.price_unit))
                 .setFontSize(ConvertUtils.sp2px(12))
+                .setTypeface(mPriceTypeface)
                 .setForegroundColor(Color.parseColor("#ED220B"))
                 .setBold();
 
@@ -308,18 +318,23 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         String[] prices = firstPrice.split("\\.");
         spanUtils.append(prices[0])
                 .setFontSize(ConvertUtils.sp2px(14))
+                .setTypeface(mPriceTypeface)
                 .setForegroundColor(Color.parseColor("#ED220B"))
                 .setBold();
 
         if (prices.length == 2) {
-            spanUtils.append(".")
-                    .setFontSize(ConvertUtils.sp2px(12))
-                    .setForegroundColor(Color.parseColor("#ED220B"))
-                    .setBold()
-                    .append(prices[1])
-                    .setFontSize(ConvertUtils.sp2px(12))
-                    .setForegroundColor(Color.parseColor("#ED220B"))
-                    .setBold();
+            if (!prices[1].equals("0") && !prices[1].equals("00")) {
+                spanUtils.append(".")
+                        .setFontSize(ConvertUtils.sp2px(12))
+                        .setTypeface(mPriceTypeface)
+                        .setForegroundColor(Color.parseColor("#ED220B"))
+                        .setBold()
+                        .append(prices[1])
+                        .setFontSize(ConvertUtils.sp2px(12))
+                        .setTypeface(mPriceTypeface)
+                        .setForegroundColor(Color.parseColor("#ED220B"))
+                        .setBold();
+            }
         }
 
         if (item.unit != null) {
@@ -353,6 +368,9 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         if (item.quantityInCart != null && item.quantityInCart > 0) {
             quantityInCart.setText(String.valueOf(item.quantityInCart));
             quantityInCart.setVisibility(View.VISIBLE);
+            if (item.showAddAnimation) {
+                playScaleAnimation(quantityInCart, item);
+            }
 
         } else {
             quantityInCart.setText("");
@@ -372,6 +390,38 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             holder.setEnabled(R.id.btn_add, false);
             holder.setImageResource(R.id.btn_add, R.drawable.icon_add_cart_disabled);
         }
+    }
+
+    private static void playScaleAnimation(View view, CategoryProductEntity item) {
+        // 缩放从 0 到 1.3
+        ObjectAnimator scaleUpX = ObjectAnimator.ofFloat(view, "scaleX", 0f, 1.3f);
+        ObjectAnimator scaleUpY = ObjectAnimator.ofFloat(view, "scaleY", 0f, 1.3f);
+        scaleUpX.setDuration(200);
+        scaleUpX.setInterpolator(new AccelerateDecelerateInterpolator());
+        scaleUpY.setDuration(200);
+        scaleUpY.setInterpolator(new AccelerateDecelerateInterpolator());
+
+        // 缩放从 1.3 到 1
+        ObjectAnimator scaleDownX = ObjectAnimator.ofFloat(view, "scaleX", 1.3f, 1f);
+        ObjectAnimator scaleDownY = ObjectAnimator.ofFloat(view, "scaleY", 1.3f, 1f);
+        scaleDownX.setDuration(200);
+        scaleDownX.setInterpolator(new AccelerateDecelerateInterpolator());
+        scaleDownY.setDuration(200);
+        scaleDownY.setInterpolator(new AccelerateDecelerateInterpolator());
+
+        // 将动画组合起来
+        AnimatorSet animatorSet = new AnimatorSet();
+        // 同时执行放大动画
+        animatorSet.play(scaleUpX).with(scaleUpY);
+        // 缩小动画在放大后执行
+        animatorSet.play(scaleDownX).with(scaleDownY).after(scaleUpX);
+        animatorSet.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                item.showAddAnimation = false;
+            }
+        });
+        animatorSet.start();
     }
 
     private OnAddShoppingListener shoppingListener;

@@ -44,15 +44,16 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text=" ¥ "
-                    android:textColor="#FF111314" />
+                    android:text="¥"
+                    android:textColor="#FF111314"
+                    android:textSize="16sp" />
 
                 <EditText
                     android:id="@+id/et_low"
                     style="@style/EditTextCursor"
                     android:layout_width="0dp"
-                    android:layout_weight="1"
                     android:layout_height="match_parent"
+                    android:layout_weight="1"
                     android:background="@drawable/bg_transparent"
                     android:gravity="left|center_vertical"
                     android:hint="最低价格"
@@ -85,15 +86,16 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text=" ¥ "
-                    android:textColor="#FF111314" />
+                    android:text="¥"
+                    android:textColor="#FF111314"
+                    android:textSize="16sp" />
 
                 <EditText
                     android:id="@+id/et_high"
                     style="@style/EditTextCursor"
                     android:layout_width="0dp"
-                    android:layout_weight="1"
                     android:layout_height="match_parent"
+                    android:layout_weight="1"
                     android:background="@drawable/bg_transparent"
                     android:gravity="left|center_vertical"
                     android:hint="最高价格"
