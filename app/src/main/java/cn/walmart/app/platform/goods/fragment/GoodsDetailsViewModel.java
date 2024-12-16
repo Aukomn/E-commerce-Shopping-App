@@ -110,7 +110,7 @@ public class GoodsDetailsViewModel extends BaseViewModel {
     }
 
     public void addCart(BaseFragment context, AddCartReq params) {
-        showLoading(context.requireContext());
+//        showLoading(context.requireContext());
         RetrofitClient.getInstance()
                 .getNewApiService()
                 .addCart2(params)
@@ -118,11 +118,11 @@ public class GoodsDetailsViewModel extends BaseViewModel {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
-                    hideLoading();
+//                    hideLoading();
                     addCartSuccess.setValue(result.isSuccess());
                     addCartGoods.setValue(new Pair<>(true, params.detail));
                 }, throwable -> {
-                    hideLoading();
+//                    hideLoading();
                     addCartSuccess.setValue(false);
                     addCartGoods.setValue(new Pair<>(false, params.detail));
                     ToastUtil.alertCenter(context.requireContext(), throwable.getMessage());

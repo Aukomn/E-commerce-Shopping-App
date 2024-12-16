@@ -252,9 +252,6 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
     @SuppressLint("NewApi")
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
-        if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
-            return;
-        }
         this.mhelper = helper;
         curTabPos = 0;
         mPageNum = 1;
@@ -448,7 +445,9 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
 
         long moduleId = tabs.get(curTabPos).getModules().get(0).getId();
         LogUtils.d(TAG,"moduleId=="+moduleId);
-        getGoods(helper,String.valueOf(moduleId),true);
+        if (CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+            getGoods(helper,String.valueOf(moduleId),true);
+        }
     }
 
     @SuppressLint("NewApi")

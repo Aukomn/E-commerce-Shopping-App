@@ -69,9 +69,6 @@ public class HeatMapProvider extends BaseItemProvider<PlatformPageMultiItem, Bas
 
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem data, int position) {
-        if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
-            return;
-        }
         pageBgColor = data.getModuleListBean().getPageBgColor();
         showChoice = data.getModuleListBean().getShowChoice();
         showYun = data.getModuleListBean().getShowYun();

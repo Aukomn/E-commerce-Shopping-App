@@ -939,7 +939,7 @@ public class CategoryFragment extends BaseFragment {
                 if (result.second == null) {
                     return;
                 }
-                showToast("已加入购物车");
+
                 List<CategoryProductEntity> itemList = productAdapter.getData();
                 for (int i = 0, len = itemList.size(); i < len; i++) {
                     CategoryProductEntity entity = itemList.get(i);

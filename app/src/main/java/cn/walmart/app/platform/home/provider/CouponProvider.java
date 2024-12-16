@@ -104,9 +104,6 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
 
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
-        if (!CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
-            return;
-        }
         this.mHelper = helper;
         ReleasePageBean.ModuleListBean module = item.getModuleListBean();
         final TemplateVariableBean templateVariableBean = module.getTemplateVariable();
@@ -203,7 +200,9 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             listObj.add(couponItem);
         }
 //        setCouponAdapter(listObj,helper);
-        getCouponInfoById(String.valueOf(module.getId()),helper,rowCouponNum,item);
+        if (CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
+            getCouponInfoById(String.valueOf(module.getId()),helper,rowCouponNum,item);
+        }
     }
 
     @SuppressLint("CheckResult")

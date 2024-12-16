@@ -5,6 +5,7 @@ import static cn.walmart.app.utils.DrawableUtil.setRadiusBackground;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
@@ -56,10 +57,14 @@ public class MainNavAdapter extends BaseQuickAdapter<MainNavAdapterBean, BaseVie
                 ivTab.setVisibility(View.VISIBLE);
                 Glide.with(mContext).load(item.getMarkImg()).into(ivTab);
             }else {
-                tvTab.setVisibility(View.VISIBLE);
                 ivTab.setVisibility(View.GONE);
-                tvTab.setText(item.getMarkTitle());
-                tvTab.setBackgroundDrawable(setRadiusBackground(item.getMarkColor(),4,0,4,4));
+                if (TextUtils.isEmpty(item.getMarkTitle())){
+                    tvTab.setVisibility(View.GONE);
+                }else {
+                    tvTab.setVisibility(View.VISIBLE);
+                    tvTab.setText(item.getMarkTitle());
+                    tvTab.setBackgroundDrawable(setRadiusBackground(item.getMarkColor(),4,0,4,4));
+                }
             }
         }else {
             tvTab.setVisibility(View.GONE);
