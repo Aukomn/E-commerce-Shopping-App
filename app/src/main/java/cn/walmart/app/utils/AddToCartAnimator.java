@@ -159,7 +159,7 @@ public class AddToCartAnimator {
                 sourceView.setEnabled(true);
 
                 // Optional: Add bounce animation to cart
-                animateCartBounce();
+//                animateCartBounce();
 
                 if (null != onFinish) {
                     onFinish.run();
