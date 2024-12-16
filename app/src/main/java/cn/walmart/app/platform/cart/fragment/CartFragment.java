@@ -597,15 +597,15 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                     if (bean.get(0).getOverWeight() == 1) {
                                         List<CartErrorBean.GroupListBean> groupListBean = bean.get(0).getGroupList();
 
-//                                        if (bean.get(0).getGroupList().size() == 1) {
-////                                            availableGrossWeight": 0, // 重量限制， 非全球购时有值，全球购为 null
-//                                            //   "subGrossWeight": 0, // 汇总的商品重量
-//                                            //"overGrossWeight": 0, // 超过的重量
-//                                            confirmOwenWeightDialog("超重提示", "订单商品总重：" +
-//                                                    groupListBean.get(0).getSubGrossWeight() + "kg，已超过" + groupListBean.get(0).getOverGrossWeight() + "kg\n" +
-//                                                    "请调整购物车"
-//                                            );
-//                                        } else {
+                                        if (bean.get(0).getGroupList().size() == 1) {
+//                                            availableGrossWeight": 0, // 重量限制， 非全球购时有值，全球购为 null
+                                            //   "subGrossWeight": 0, // 汇总的商品重量
+                                            //"overGrossWeight": 0, // 超过的重量
+                                            confirmOwenWeightDialog("超重提示", "订单商品总重：" +
+                                                    groupListBean.get(0).getSubGrossWeight() + "kg，已超过" + groupListBean.get(0).getOverGrossWeight() + "kg\n" +
+                                                    "请调整购物车"
+                                            );
+                                        } else {
                                         try {
 //                                                StringBuffer stringBuffer = new StringBuffer();
                                             String name1 = "", content1 = "", name2 = "", content2 = "", name3 = "", content3 = "";
@@ -630,7 +630,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                                  IndexOutOfBoundsException e) {
                                             e.printStackTrace();
                                         }
-//                                        }
+                                        }
                                     }
                                 }
 
