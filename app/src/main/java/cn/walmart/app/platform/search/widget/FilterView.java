@@ -377,7 +377,7 @@ public class FilterView extends LinearLayout {
         String textPriceLowToHigh = getContext().getString(R.string.price_from_low_to_high);
         String textPriceHighToLow = getContext().getString(R.string.price_from_high_to_low);
         if (!showDefaultChoice) {
-            findViewById(R.id.sort_default).setVisibility(GONE);
+            findViewById(R.id.sort_default_layout).setVisibility(GONE);
         }
         TextView sort_default = findViewById(R.id.sort_default);
         TextView sort_sale_num = findViewById(R.id.sort_sale_num);
