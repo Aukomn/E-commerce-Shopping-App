@@ -1,11 +1,14 @@
 package cn.walmart.app.category;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.text.TextUtils;
 import android.view.View;
-import android.view.animation.Animation;
-import android.view.animation.ScaleAnimation;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -358,8 +361,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             quantityInCart.setText(String.valueOf(item.quantityInCart));
             quantityInCart.setVisibility(View.VISIBLE);
             if (item.showAddAnimation) {
-                ScaleAnimation animation = getAddScaleAnimation(item, quantityInCart);
-                quantityInCart.startAnimation(animation);
+                playScaleAnimation(quantityInCart, item);
             }
 
         } else {
@@ -382,28 +384,36 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         }
     }
 
-    @NonNull
-    private static ScaleAnimation getAddScaleAnimation(CategoryProductEntity item, TextView quantityInCart) {
-        ScaleAnimation animation = new ScaleAnimation(0, 1.3f, 0, 1.3f,
-                0, (float) quantityInCart.getHeight());
-        animation.setDuration(200);
-        animation.setAnimationListener(new Animation.AnimationListener() {
-            @Override
-            public void onAnimationStart(Animation animation) {
+    private static void playScaleAnimation(View view, CategoryProductEntity item) {
+        // 缩放从 0 到 1.3
+        ObjectAnimator scaleUpX = ObjectAnimator.ofFloat(view, "scaleX", 0f, 1.3f);
+        ObjectAnimator scaleUpY = ObjectAnimator.ofFloat(view, "scaleY", 0f, 1.3f);
+        scaleUpX.setDuration(200);
+        scaleUpX.setInterpolator(new AccelerateDecelerateInterpolator());
+        scaleUpY.setDuration(200);
+        scaleUpY.setInterpolator(new AccelerateDecelerateInterpolator());
 
-            }
+        // 缩放从 1.3 到 1
+        ObjectAnimator scaleDownX = ObjectAnimator.ofFloat(view, "scaleX", 1.3f, 1f);
+        ObjectAnimator scaleDownY = ObjectAnimator.ofFloat(view, "scaleY", 1.3f, 1f);
+        scaleDownX.setDuration(200);
+        scaleDownX.setInterpolator(new AccelerateDecelerateInterpolator());
+        scaleDownY.setDuration(200);
+        scaleDownY.setInterpolator(new AccelerateDecelerateInterpolator());
 
+        // 将动画组合起来
+        AnimatorSet animatorSet = new AnimatorSet();
+        // 同时执行放大动画
+        animatorSet.play(scaleUpX).with(scaleUpY);
+        // 缩小动画在放大后执行
+        animatorSet.play(scaleDownX).with(scaleDownY).after(scaleUpX);
+        animatorSet.addListener(new AnimatorListenerAdapter() {
             @Override
-            public void onAnimationEnd(Animation animation) {
+            public void onAnimationEnd(Animator animation) {
                 item.showAddAnimation = false;
             }
-
-            @Override
-            public void onAnimationRepeat(Animation animation) {
-
-            }
         });
-        return animation;
+        animatorSet.start();
     }
 
     private OnAddShoppingListener shoppingListener;
