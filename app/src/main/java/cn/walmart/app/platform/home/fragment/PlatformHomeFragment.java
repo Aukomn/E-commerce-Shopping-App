@@ -72,6 +72,7 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
+import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
 import cn.walmart.app.base.RecyclerViewItemHeightDecoration;
@@ -146,6 +147,8 @@ public class PlatformHomeFragment extends BaseFragment {
 
     public static final int REQUEST_CODE_SELECT_CITY = 1;
     private static final int REQUEST_CODE_OPEN_GPS = 2;
+    /** 手动点击关闭定位提醒 */
+    private static final String MANUAL_CLOSE_LOCATION_KEY = "manualCloseLocation";
 
     private PushViewModel mPushViewModel;
 
@@ -305,8 +308,6 @@ public class PlatformHomeFragment extends BaseFragment {
     boolean mLocationEnable;
     boolean goToLocation;
 
-    boolean manualCloseLocationTip = false;
-
     private AddressViewModel mAddressViewModel;
     private boolean mShouldScroll;
     private int mToPostion;
@@ -425,7 +426,7 @@ public class PlatformHomeFragment extends BaseFragment {
             case R.id.location_view_close:
                 if (rl_new_location != null && rl_new_location.getVisibility() == View.VISIBLE) {
                     rl_new_location.setVisibility(View.GONE);
-                    manualCloseLocationTip = true;
+                    PreferenceUtil.putLong(getContext(), MANUAL_CLOSE_LOCATION_KEY, System.currentTimeMillis());
                 }
                 break;
             case R.id.iv_tab_arrow:
@@ -617,11 +618,11 @@ public class PlatformHomeFragment extends BaseFragment {
                 } else {
                     clPlatformHomeTop.setVisibility(View.GONE);
                     ly_search_style_A.setVisibility(View.VISIBLE);
-                    if (dy == 0){
+                    if (dy == 0) {
                         setStatusBarColor();
                         mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
                         iv_location_icon_style_A.setColorFilter(Color.parseColor("#ffffff"), PorterDuff.Mode.SRC_IN);
-                    }else {
+                    } else {
                         setTittle(true);
                         mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.white));
                         iv_location_icon_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
@@ -676,6 +677,17 @@ public class PlatformHomeFragment extends BaseFragment {
         EventBus.getDefault().register(this);
         if (isHomeModel) {
             mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
+            mAddressViewModel.addressInfosLiveData.observe(this, new Observer<List<AddressListItem>>() {
+                @Override
+                public void onChanged(List<AddressListItem> infos) {
+                    hideLoading();
+                    if (AccountHelper.getInstance().isLogin()) {
+                        if (!mAddressViewModel.hasAddress()) {
+                            showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
+                        }
+                    }
+                }
+            });
             mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
                 @Override
                 public void onChanged(Boolean success) {
@@ -804,6 +816,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     .withBottomClick(onClickListener)
                     .showPopupWindow();
             rl_new_location.setVisibility(View.GONE);
+            PreferenceUtil.putLong(getContext(), MANUAL_CLOSE_LOCATION_KEY, System.currentTimeMillis());
         } else {
             commonPopup.setTopText("新增收货地址").withTopClick(onClickListener);
         }
@@ -1016,7 +1029,13 @@ public class PlatformHomeFragment extends BaseFragment {
      * 开启定位是否显示
      */
     private void setRlNewLocationVisible() {
-        rl_new_location.setVisibility(manualCloseLocationTip || (locationEnable() && isGpsOPen(getContext())) ? View.GONE : View.VISIBLE);
+        long manualCloseLocationDate = PreferenceUtil.getLong(getContext(), MANUAL_CLOSE_LOCATION_KEY, 0);
+        if (DateUtil.isToday(manualCloseLocationDate)) {
+            rl_new_location.setVisibility(View.GONE);
+            return;
+        }
+        rl_new_location.setVisibility((locationEnable() && isGpsOPen(getContext())) ? View.GONE : View.VISIBLE);
+
     }
 
 
@@ -1140,7 +1159,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(ReleasePageBeans -> {
                     mRefreshLy.finishRefresh();
-                    if (!isHomeModel){
+                    if (!isHomeModel) {
                         ((TextView) getView().findViewById(R.id.tv_not_home_title)).setText(ReleasePageBeans.getDisplayTitle());
                     }
                     //背景颜色
@@ -1634,6 +1653,7 @@ public class PlatformHomeFragment extends BaseFragment {
 //            }
 //            homePageLocation(true);
 //        }
+        mAddressViewModel.getAddressList(this, null);
         //登录成功，不刷新地址，但是要刷新CMS组件
         getWidgetsInfo(true, type, id);
         getUnreadMsg();
@@ -1717,37 +1737,37 @@ public class PlatformHomeFragment extends BaseFragment {
                     String deliveryTime = GetDeliveryTimeBean.getDeliveryStartTime();
                     String time = "";
                     String data = "";
-                    if (!TextUtils.isEmpty(deliveryTime)){
+                    if (!TextUtils.isEmpty(deliveryTime)) {
                         time = deliveryTime;
                     }
-                    switch (type){
+                    switch (type) {
                         case 1:
-                            if (!TextUtils.isEmpty(time)){
-                                tvDeliveryTime.setText("最快"+time+"送达");
+                            if (!TextUtils.isEmpty(time)) {
+                                tvDeliveryTime.setText("最快" + time + "送达");
                             }
                             break;
                         case 2:
                         case 3:
-                            if (!TextUtils.isEmpty(day)){
-                                if ("0".equals(day)){
+                            if (!TextUtils.isEmpty(day)) {
+                                if ("0".equals(day)) {
                                     data = "今天";
-                                }else if ("1".equals(day)){
+                                } else if ("1".equals(day)) {
                                     data = "明天";
-                                }else if ("2".equals(day)){
+                                } else if ("2".equals(day)) {
                                     data = "后天";
                                 }
                             }
-                            if (!TextUtils.isEmpty(time) || !TextUtils.isEmpty(data)){
-                                tvDeliveryTime.setText("最快"+data+time+"送达");
+                            if (!TextUtils.isEmpty(time) || !TextUtils.isEmpty(data)) {
+                                tvDeliveryTime.setText("最快" + data + time + "送达");
                             }
                             break;
                         case 4:
                             tvDeliveryTime.setText("24小时内发货");
                             break;
                     }
-                    if (tvDeliveryTime.getText().toString().length() > 0){
+                    if (tvDeliveryTime.getText().toString().length() > 0) {
                         tvDeliveryTime.setVisibility(View.VISIBLE);
-                    }else {
+                    } else {
                         tvDeliveryTime.setVisibility(View.GONE);
                     }
                 }, throwable -> {
@@ -1756,10 +1776,11 @@ public class PlatformHomeFragment extends BaseFragment {
 
     /**
      * 是否是空数据的顶部样式
+     *
      * @param isEmpty
      */
-    private void setTopViewStyle(boolean isEmpty){
-        if (isEmpty){
+    private void setTopViewStyle(boolean isEmpty) {
+        if (isEmpty) {
             ly_search_style_A.setVisibility(View.GONE);
             clPlatformHomeTop.setVisibility(View.GONE);
             mSearchBarLy_style_A.setBackgroundColor(Color.parseColor("#ffffff"));
@@ -1767,7 +1788,7 @@ public class PlatformHomeFragment extends BaseFragment {
             iv_location_icon_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
             iv_message_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
             setTittle(true);
-        }else {
+        } else {
             setStatusBarColor();
             ly_search_style_A.setVisibility(View.VISIBLE);
             mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.transparent));
@@ -1776,6 +1797,7 @@ public class PlatformHomeFragment extends BaseFragment {
             iv_message_style_A.setColorFilter(Color.parseColor("#ffffff"), PorterDuff.Mode.SRC_IN);
         }
     }
+
     /**
      * 兜底图
      */
