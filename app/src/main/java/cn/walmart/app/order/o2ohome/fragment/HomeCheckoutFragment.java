@@ -2121,6 +2121,15 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                             notifyDataSetChanged();
                         }
                         refreshSelectedPayment(choiceOuterChannel);
+                    }).setOnClickListener(R.id.tv_promotion_msg, (view) -> {
+                        if(StringUtil.isEmpty(item.getMsgDesc()) && StringUtil.isEmpty(item.getMsgUrl())){
+                            return;
+                        }
+                        new PaymentTipsPopup(getContext())
+                                .setImg(item.getMsgUrl())
+                                .setContent(item.getMsgDesc())
+                                .setRightText("我知道了")
+                                .showPopupWindow();
                     });
         }
 
