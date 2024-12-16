@@ -25,6 +25,7 @@
         android:orientation="vertical">
 
         <LinearLayout
+            android:gravity="center_vertical"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
@@ -33,7 +34,6 @@
                 android:id="@+id/tv_channel_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
                 android:maxLines="1"
                 android:textColor="#111314"
                 android:textSize="14sp"
@@ -41,18 +41,18 @@
                 tools:text="微信支付" />
 
             <TextView
+                android:paddingVertical="1dp"
+                android:gravity="center"
                 android:id="@+id/tv_promotion_msg"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="8dp"
-                android:layout_marginTop="2dp"
+                android:layout_marginLeft="5dp"
                 android:layout_marginRight="60dp"
                 android:singleLine="true"
                 android:ellipsize="end"
                 android:background="@drawable/bg_ff2942_r4_group_bg"
-                android:paddingLeft="6dp"
-                android:paddingRight="6dp"
-                android:paddingBottom="2dp"
+                android:paddingLeft="4dp"
+                android:paddingRight="4dp"
                 android:textColor="#FF2942"
                 android:textSize="10sp"
                 tools:text="满减" />
@@ -73,17 +73,18 @@
     </LinearLayout>
 
     <CheckBox
+        android:button="@null"
         android:id="@+id/cb_item_choice"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentRight="true"
         android:layout_centerVertical="true"
-        android:button="@drawable/pay_tick_selector"
+        android:drawableStart="@drawable/pay_tick_selector"
         android:clickable="false"
         android:padding="12dp" />
-
-
     <View
+        android:id="@+id/v_line"
+        android:layout_marginEnd="12dp"
         android:layout_width="match_parent"
         android:layout_height="0.5dp"
         android:layout_alignParentBottom="true"
