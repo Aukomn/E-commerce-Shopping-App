@@ -87,7 +87,7 @@ public class SwitchYtaiDialog extends NewBaseDialog {
         recyclerView.addItemDecoration(new VerticalDividerItemDecoration.Builder(getContext())
 //                .colorResId(R.color.color_eeeeee)
 //                .sizeResId(R.dimen.dp_1)
-                .margin(0, 16)
+                .margin(0, R.dimen.dp_12)
 //                .showLastDivider()
                 .build());
         recyclerView.setAdapter(switchYtaiAdapter);
