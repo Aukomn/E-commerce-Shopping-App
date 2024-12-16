@@ -35,7 +35,7 @@ public class CartEmptyView extends RelativeLayout {
 
     TextView mEmptyDescriptionTV;
 
-    StateButton mEmptyAction;
+    TextView mEmptyAction;
 
     EmptyType mEmptyType;
 
@@ -111,28 +111,28 @@ public class CartEmptyView extends RelativeLayout {
     }
 
     public CartEmptyView setEmptyActionBg(int color) {
-        mEmptyAction.setNormalBackgroundColor(color);
+//        mEmptyAction.setNormalBackgroundColor(color);
         return this;
     }
     public CartEmptyView setEmptyActionStroke(int color) {
-        mEmptyAction.setNormalStrokeColor(color);
+//        mEmptyAction.setNormalStrokeColor(color);
         return this;
     }
     public CartEmptyView setEmptyActionTextColor(int color) {
-        mEmptyAction.setNormalTextColor(color);
+//        mEmptyAction.setNormalTextColor(color);
         return this;
     }
 
     public CartEmptyView setEmptyActionBgSe(int color) {
-        mEmptyAction.setPressedBackgroundColor(color);
+//        mEmptyAction.setPressedBackgroundColor(color);
         return this;
     }
     public CartEmptyView setEmptyActionStrokeSe(int color) {
-        mEmptyAction.setPressedStrokeColor(color);
+//        mEmptyAction.setPressedStrokeColor(color);
         return this;
     }
     public CartEmptyView setEmptyActionTextColorSe(int color) {
-        mEmptyAction.setPressedTextColor(color);
+//        mEmptyAction.setPressedTextColor(color);
         return this;
     }
 

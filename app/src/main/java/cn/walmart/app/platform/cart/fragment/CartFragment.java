@@ -1125,12 +1125,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         emptyView.setEmptyImage(R.mipmap.cert_null);
         emptyView.setEmptyActionEnable(true);
         emptyView.setEmptyActionText("去逛逛");
-        emptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
-        emptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
-        emptyView.setEmptyActionTextColor(Color.parseColor("#111314"));
-        emptyView.setEmptyActionBgSe(Color.parseColor("#FFFFFF"));
-        emptyView.setEmptyActionStrokeSe(Color.parseColor("#ffc9cdcf"));
-        emptyView.setEmptyActionTextColorSe(Color.parseColor("#111314"));
+//        emptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
+//        emptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
+//        emptyView.setEmptyActionTextColor(Color.parseColor("#111314"));
+//        emptyView.setEmptyActionBgSe(Color.parseColor("#FFFFFF"));
+//        emptyView.setEmptyActionStrokeSe(Color.parseColor("#ffc9cdcf"));
+//        emptyView.setEmptyActionTextColorSe(Color.parseColor("#111314"));
         emptyView.setEmptyActionListener(view -> {
             // 切换至首页
             EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_HOME));

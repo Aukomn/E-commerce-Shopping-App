@@ -45,7 +45,8 @@
         android:textColor="#888E91"
         android:textSize="@dimen/sp_14" />
 
-    <cn.walmart.app.widget.StateButton
+
+    <TextView
         android:id="@+id/btn_empty_action"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -61,13 +62,9 @@
         android:textSize="@dimen/sp_16"
         android:textStyle="bold"
         android:visibility="gone"
-        app:normalBackgroundColor="@color/color_ff101b"
-        app:normalStrokeColor="@color/color_ff101b"
-        app:normalStrokeWidth="@dimen/dp_1"
-        app:normalTextColor="@color/color_white"
-        app:radius="999dp"
         tools:text="切换地址"
-        tools:visibility="visible" />
+        android:background="@drawable/shape_radius_c9cdcf_100"
+        tools:visibility="visible"/>
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
