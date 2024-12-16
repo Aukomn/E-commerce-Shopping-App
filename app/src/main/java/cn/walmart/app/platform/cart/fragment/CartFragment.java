@@ -974,23 +974,41 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                 tv_invalid.setText("失效商品(" + result.getInvalidItemList().size() + ")");
 
 //                                invalidProductItemAdapter.setLoadMoreView(new YJGLoadMoreView());
+
                                 if (result.getInvalidItemList().size() > 2) {
+
                                     tempList.add(result.getInvalidItemList().get(0));
                                     tempList.add(result.getInvalidItemList().get(1));
+
                                 } else {
                                     tempList.addAll(result.getInvalidItemList());
                                 }
                                 invalidProductItemAdapter = new InvalidProductItemAdapter(tempList);
                                 rvListInvalidProduct.setAdapter(invalidProductItemAdapter);
+
+                                if (result.getInvalidItemList().size() > 2 && show_more_invalid.getVisibility() == View.VISIBLE && show_more_invalid.getText() != null
+                                        && show_more_invalid.getText().toString().contains("收起")) {
+                                    if (invalidProductItemAdapter != null) {
+                                        tempList = new ArrayList<>();
+                                        if (cartBean != null && cartBean.getInvalidItemList() != null && cartBean.getInvalidItemList().size() > 0) {
+                                            tempList = cartBean.getInvalidItemList();
+
+                                            invalidProductItemAdapter.replaceData(tempList);
+                                        }
+                                    }
+                                }
                             } else {
                                 rl_invalid.setVisibility(View.GONE);
                                 llCartNoMore.setVisibility(View.GONE);
+                                show_more_invalid.setText("查看更多");
                                 tv_invalid.setText("失效商品(0)");
                             }
                             show_more_invalid.setVisibility(result.getInvalidItemList().size() > 2 ? View.VISIBLE : View.GONE);
                         } else {
                             show_more_invalid.setVisibility(View.GONE);
                             tv_invalid.setText("失效商品(0)");
+                            show_more_invalid.setText("查看更多");
+
                             rl_invalid.setVisibility(View.GONE);
                             llCartNoMore.setVisibility(View.GONE);
                         }
@@ -1126,12 +1144,12 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
         emptyView.setEmptyImage(R.mipmap.cert_null);
         emptyView.setEmptyActionEnable(true);
         emptyView.setEmptyActionText("去逛逛");
-        emptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
-        emptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
-        emptyView.setEmptyActionTextColor(Color.parseColor("#111314"));
-        emptyView.setEmptyActionBgSe(Color.parseColor("#FFFFFF"));
-        emptyView.setEmptyActionStrokeSe(Color.parseColor("#ffc9cdcf"));
-        emptyView.setEmptyActionTextColorSe(Color.parseColor("#111314"));
+//        emptyView.setEmptyActionBg(Color.parseColor("#FFFFFF"));
+//        emptyView.setEmptyActionStroke(Color.parseColor("#ffc9cdcf"));
+//        emptyView.setEmptyActionTextColor(Color.parseColor("#111314"));
+//        emptyView.setEmptyActionBgSe(Color.parseColor("#FFFFFF"));
+//        emptyView.setEmptyActionStrokeSe(Color.parseColor("#ffc9cdcf"));
+//        emptyView.setEmptyActionTextColorSe(Color.parseColor("#111314"));
         emptyView.setEmptyActionListener(view -> {
             // 切换至首页
             EventBus.getDefault().post(new MainTabSelectEvent(MainFragment.TAB_INDEX_HOME));

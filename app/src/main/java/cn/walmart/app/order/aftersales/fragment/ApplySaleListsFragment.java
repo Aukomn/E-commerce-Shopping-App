@@ -67,6 +67,7 @@ public class ApplySaleListsFragment extends BaseFragment {
     List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> salefinshList;
     String storeId = "";
     String selecttotal="0";
+    TextView tv_titletip;
     @Override
     protected int getLayoutId() {
         getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
@@ -107,6 +108,7 @@ public class ApplySaleListsFragment extends BaseFragment {
         mOrderListRV.setLayoutManager(new LinearLayoutManager(getContext()));
         mOrderListRV.setAdapter(applySaleListAdapter);
         foot_applysalelists = LayoutInflater.from(requireContext()).inflate(R.layout.foot_applysalelists, null);
+        tv_titletip=foot_applysalelists.findViewById(R.id.tv_titletip);
         applySaleListAdapter.addFooterView(foot_applysalelists);
         salefinshrecyclerview = foot_applysalelists.findViewById(R.id.salefinshrecyclerview);
         salefinshrecyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -211,6 +213,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                     }
                 }
                 applySaleListAdapter.notifyDataSetChanged();
+
                 List<String> selectList = new ArrayList<>();
                 String totalresult="0";
                 for (int index = 0; index < itemsDTOList.size(); index++) {
@@ -353,6 +356,10 @@ public class ApplySaleListsFragment extends BaseFragment {
                                 }
                             }
                             applySaleListAdapter.setNewData(itemsDTOList);
+                            if(itemsDTOList.size()>0){
+                                tv_titletip.setText("以下商品已售后");
+                                tv_titletip.setVisibility(View.VISIBLE);
+                            }
                             applySaleListFinshAdapter.setNewData(salefinshList);
                             if (salefinshList.size() > 0) {
                                 foot_applysalelists.setVisibility(View.VISIBLE);

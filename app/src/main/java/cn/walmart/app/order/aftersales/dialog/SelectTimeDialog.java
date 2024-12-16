@@ -3,6 +3,7 @@ package cn.walmart.app.order.aftersales.dialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
@@ -17,9 +18,16 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.chad.library.adapter.base.BaseQuickAdapter;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import cn.walmart.app.R;
+import cn.walmart.app.base.App;
+import cn.walmart.app.utils.ToastUtil;
+
 public class SelectTimeDialog extends Dialog {
    TextView tv;
     RecyclerView rv_catalogue_content;
@@ -56,12 +64,29 @@ public class SelectTimeDialog extends Dialog {
         selectTimeAdapter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(BaseQuickAdapter baseQuickAdapter, View view, int i) {
-                for(int index=0;index<arriveStoreTimeListDTOS.size();index++){
-                    arriveStoreTimeListDTOS.get(index).setCanChoice(false);
+
+                try {
+                    // 获取当前时间
+                    Calendar calendar = Calendar.getInstance();
+                    Date currentTime = calendar.getTime();
+                    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                    Date   anotherTime = sdf.parse(arriveStoreTimeListDTOS.get(i).getTimeList().get(1));
+//                    Log.d("===选择时间==","==="+arriveStoreTimeListDTOS.get(i).getTimeList().get(1));
+                    int result = currentTime.compareTo(anotherTime);
+                    if(result < 0) {
+                        for(int index=0;index<arriveStoreTimeListDTOS.size();index++){
+                            arriveStoreTimeListDTOS.get(index).setCanChoice(false);
+                        }
+                        postion=i;
+                        arriveStoreTimeListDTOS.get(i).setCanChoice(true);
+                        selectTimeAdapter.notifyDataSetChanged();
+                    } else{
+                        ToastUtil.alertCenter(App.getInstance(), "选择时间不能小于当前时间");
+                    }
+                } catch (ParseException e) {
+                    throw new RuntimeException(e);
                 }
-                postion=i;
-                arriveStoreTimeListDTOS.get(i).setCanChoice(true);
-                selectTimeAdapter.notifyDataSetChanged();
+
             }
         });
         iv_close.setOnClickListener(new View.OnClickListener() {
