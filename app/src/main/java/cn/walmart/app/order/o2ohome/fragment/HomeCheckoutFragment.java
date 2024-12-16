@@ -2058,6 +2058,12 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                                 .setRightText("我知道了")
                                 .showPopupWindow();
                     });
+            View line=helper.getView(R.id.v_line);
+            if(helper.getAbsoluteAdapterPosition()==payGatewayList.size()-1){
+                line.setVisibility(View.GONE);
+            }else{
+                line.setVisibility(View.VISIBLE);
+            }
         }
 
         public PaymentChannelVO getChoiceOuterChannel() {

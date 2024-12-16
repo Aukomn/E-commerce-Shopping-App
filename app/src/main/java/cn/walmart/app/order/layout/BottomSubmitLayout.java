@@ -69,9 +69,9 @@ public class BottomSubmitLayout extends LinearLayout {
     private SpannableString getPrice(String price) {
         SpannableString spanColor = new SpannableString(price);
         if(!StringUtil.isEmpty(price) && price.contains(".")){
-            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.indexOf("."), 0);
+            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(24)), price.indexOf("¥") + 1, price.indexOf("."), 0);
         }else {
-            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(18)), price.indexOf("¥") + 1, price.length(), 0);
+            spanColor.setSpan(new AbsoluteSizeSpan(ScreenUtil.sp2px(24)), price.indexOf("¥") + 1, price.length(), 0);
         }
         return spanColor;
     }

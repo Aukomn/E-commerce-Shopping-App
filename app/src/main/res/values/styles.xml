@@ -13,6 +13,8 @@
         <item name="colorAccent">@color/color_ff101b</item>
         <!--8.0以上手机报错-->
         <!--        <item name="android:windowIsTranslucent">true</item>-->
+
+        <item name="android:textColorHint">#888E91</item>
     </style>
 
     <style name="AppTheme1" parent="Theme.AppCompat.Light.NoActionBar">

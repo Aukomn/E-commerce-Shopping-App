@@ -47,7 +47,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:background="@drawable/bg_ffffff_r12"
-        android:divider="@drawable/shape_separator_horizontal"
         android:orientation="vertical"
         android:paddingLeft="@dimen/dp_12"
         android:paddingRight="@dimen/dp_12"
@@ -239,7 +238,6 @@
                 android:drawablePadding="4dp"
                 android:textSize="14sp"
                 tools:text="其他商品继续配送 (缺货商品退款)" />
-
         </RelativeLayout>
 
     </LinearLayout>

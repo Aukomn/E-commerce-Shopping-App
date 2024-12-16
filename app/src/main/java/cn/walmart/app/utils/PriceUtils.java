@@ -146,20 +146,20 @@ public class PriceUtils {
 
     //保留两位，末尾0不要
     public static String zHuan2(double f) {
-        DecimalFormat df = new DecimalFormat("0.##");
+        DecimalFormat df = new DecimalFormat("#,###.##");
         return df.format(f);
     }
 
     //保留两位，末尾0要
     public static String zHuan22(double f) {
-        DecimalFormat df = new DecimalFormat("0.00");
+        DecimalFormat df = new DecimalFormat("#,###.00");
         return df.format(f);
     }
 
     //保留两位，末尾0不要
     public static String zHuan2String(String f) {
         if (!TextUtils.isEmpty(f)) {
-            DecimalFormat format = new DecimalFormat("0.##");
+            DecimalFormat format = new DecimalFormat("#,###.##");
             String a = format.format(new BigDecimal(f));
             return a;
         }
@@ -169,7 +169,7 @@ public class PriceUtils {
     //保留两位，末尾0要
     public static String zHuan2String2(String f) {
         if (!TextUtils.isEmpty(f)) {
-            DecimalFormat format = new DecimalFormat("0.00");
+            DecimalFormat format = new DecimalFormat("#,###.00");
             String a = format.format(new BigDecimal(f));
             return a;
         }
@@ -178,7 +178,7 @@ public class PriceUtils {
 
     //保留一位，末尾0不要
     public static String zHuan1(double f) {
-        DecimalFormat df = new DecimalFormat("0.#");
+        DecimalFormat df = new DecimalFormat("#,###.#");
         return df.format(f);
     }
 

@@ -34,6 +34,7 @@ import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.goods.event.RefreshCartInfo;
 import cn.walmart.app.platform.home.bean.MinPurchaseQtyBean;
 import cn.walmart.app.platform.search.bean.GoodsSearchBean;
+import cn.walmart.app.platform.usercenter.UserCenterFragment;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
@@ -597,6 +598,10 @@ public class WidgetsGoodsCommonsHelper {
                         CartNumberEvent event = new CartNumberEvent();
                         event.setStartLocation(rlAddLocation);
                         EventBus.getDefault().post(event);
+                        if (mFragment instanceof UserCenterFragment) {
+                            ((UserCenterFragment) mFragment).refreshCarInfo();
+                            return;
+                        }
                     } else {
                         mFragment.showToast(result.getMessage());
                     }

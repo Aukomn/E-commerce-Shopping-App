@@ -10,7 +10,7 @@
         android:strokeWidth="1"
         android:pathData="M24,24m-22.5,0a22.5,22.5 0,1 1,45 0a22.5,22.5 0,1 1,-45 0"
         android:fillColor="#ffffff"
-        android:strokeColor="#E3E5E6"/>
+        android:strokeColor="#29E3E5E6"/>
     <path
         android:strokeWidth="1"
         android:pathData="M12.5,13C12.5,12.724 12.724,12.5 13,12.5H35C35.276,12.5 35.5,12.724 35.5,13C35.5,13.276 35.276,13.5 35,13.5H13C12.724,13.5 12.5,13.276 12.5,13Z"
