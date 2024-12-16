@@ -24,6 +24,7 @@ import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.service.shopdetails.bean.ShopCommentBean;
 import cn.walmart.app.utils.ToastUtil;
+import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import timber.log.Timber;
@@ -119,8 +120,16 @@ public class GoodsDetailsViewModel extends BaseViewModel {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(result -> {
 //                    hideLoading();
-                    addCartSuccess.setValue(result.isSuccess());
-                    addCartGoods.setValue(new Pair<>(true, params.detail));
+
+                    if (result.isSuccess()){
+                        addCartSuccess.setValue(result.isSuccess());
+                        addCartGoods.setValue(new Pair<>(true, params.detail));
+                    }else {
+                        addCartSuccess.setValue(false);
+                        addCartGoods.setValue(new Pair<>(false, params.detail));
+                        ToastUtil.alertCenter(context.requireContext(), result.getMessage());
+                    }
+
                 }, throwable -> {
 //                    hideLoading();
                     addCartSuccess.setValue(false);
