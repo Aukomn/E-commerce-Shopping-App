@@ -4,6 +4,8 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.text.TextUtils;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.ScaleAnimation;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -355,6 +357,10 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         if (item.quantityInCart != null && item.quantityInCart > 0) {
             quantityInCart.setText(String.valueOf(item.quantityInCart));
             quantityInCart.setVisibility(View.VISIBLE);
+            if (item.showAddAnimation) {
+                ScaleAnimation animation = getAddScaleAnimation(item, quantityInCart);
+                quantityInCart.startAnimation(animation);
+            }
 
         } else {
             quantityInCart.setText("");
@@ -374,6 +380,30 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             holder.setEnabled(R.id.btn_add, false);
             holder.setImageResource(R.id.btn_add, R.drawable.icon_add_cart_disabled);
         }
+    }
+
+    @NonNull
+    private static ScaleAnimation getAddScaleAnimation(CategoryProductEntity item, TextView quantityInCart) {
+        ScaleAnimation animation = new ScaleAnimation(0, 1.3f, 0, 1.3f,
+                0, (float) quantityInCart.getHeight());
+        animation.setDuration(200);
+        animation.setAnimationListener(new Animation.AnimationListener() {
+            @Override
+            public void onAnimationStart(Animation animation) {
+
+            }
+
+            @Override
+            public void onAnimationEnd(Animation animation) {
+                item.showAddAnimation = false;
+            }
+
+            @Override
+            public void onAnimationRepeat(Animation animation) {
+
+            }
+        });
+        return animation;
     }
 
     private OnAddShoppingListener shoppingListener;

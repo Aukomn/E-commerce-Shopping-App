@@ -7,7 +7,6 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -32,7 +31,6 @@ import java.util.Objects;
 
 import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
-import cn.walmart.app.base.App;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.databinding.FragmentCategoryBinding;
@@ -40,16 +38,12 @@ import cn.walmart.app.detail.fragment.GoodsDetailFragment;
 import cn.walmart.app.event.AddressChangeSuccessEvent;
 import cn.walmart.app.event.CartNumberEvent;
 import cn.walmart.app.event.CategoryEvent;
-import cn.walmart.app.event.TabBarEvent;
 import cn.walmart.app.event.UserInfoSavedEvent;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
-import cn.walmart.app.platform.MainFragment;
-import cn.walmart.app.platform.cart.fragment.CartContainerFragment;
 import cn.walmart.app.platform.goods.bean.AddCartReq;
 import cn.walmart.app.platform.goods.fragment.GoodsDetailsViewModel;
 import cn.walmart.app.platform.home.bean.LinkBean;
-import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.search.fragment.PlatformSearchFragment;
 import cn.walmart.app.platform.search.fragment.SearchViewModel;
 import cn.walmart.app.platform.search.widget.FilterView;
@@ -949,6 +943,7 @@ public class CategoryFragment extends BaseFragment {
                     if (entity.mpId == Long.parseLong(result.second.storeMpId)) {
                         if (entity.quantityInCart == null) {
                             entity.quantityInCart = result.second.num;
+                            entity.showAddAnimation = true;
                         } else {
                             entity.quantityInCart += result.second.num;
                         }
