@@ -1917,6 +1917,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                         if (o.getCode() != 0) {
                             confirmCancelCatDialog(o.getMessage());
 //                            ToastUtil.alertCenter(getContext(), o.getMessage());
+                        }else {
+                            //通知首页刷新对应商品的购买数量
+                            EventBus.getDefault().post(new CartNumberEvent());
                         }
                         getShopcarInfo();
                     }, throwable -> {

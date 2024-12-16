@@ -739,8 +739,10 @@ public class WidgetsTabsProvider extends BaseItemProvider<PlatformPageMultiItem,
                                 String key = entity.getMpId();
                                 if (cartCountMap.containsKey(key)) {
                                     if(cartCountMap.get(key) != null){
-                                        entity.setQuantityInCart(cartCountMap.get(key).intValue());
-                                        mGoodsAdapter.notifyItemChanged(i);
+                                        if (cartCountMap.get(key).intValue() != entity.getQuantityInCart()){
+                                            entity.setQuantityInCart(cartCountMap.get(key).intValue());
+                                            mGoodsAdapter.notifyItemChanged(i);
+                                        }
                                     }
                                 }
                             }

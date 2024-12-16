@@ -417,7 +417,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
             TextView tvPrice2 = holder.getView(R.id.tv_new_customer_go_shopping_target_price);
             if (item.getStrikeThroughPrice() != null && !item.getStrikeThroughPrice().isEmpty()) {
                 tvPrice2.setVisibility(View.VISIBLE);
-                tvPrice2.setText(item.getStrikeThroughPrice());
+                tvPrice2.setText("￥"+item.getStrikeThroughPrice());
             } else {
                 tvPrice2.setVisibility(View.GONE);
             }

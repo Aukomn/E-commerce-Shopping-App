@@ -72,6 +72,7 @@ import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
 import cn.walmart.app.popup.PaymentPopup;
+import cn.walmart.app.utils.MySpannableString;
 import cn.walmart.app.utils.OtfUtil;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -550,16 +551,33 @@ public class MoneyCardFragment extends BaseFragment {
             groupCardHave.setVisibility(View.VISIBLE);
             tvMoneyCardSlogan.setText("本月还有 " + cardBean.getCanUsedCouponNum() + " 张券可用");
             //顶部优惠券总信息
+            String totalMoney = floatToString(cardBean.getTotalMoney());
+            String orderMoney = floatToString(cardBean.getOrderMoney());
             if (status == 3){
                 tvHave1.setText("本月最高可省");
-                tvHaveValue.setText(floatToString(cardBean.getTotalMoney()));
+                if (totalMoney.contains(".")){
+                    MySpannableString total= new MySpannableString(getContext(),totalMoney).first(totalMoney.substring(totalMoney.indexOf("."))).size(20);
+                    tvHaveValue.setText(total);
+                }else {
+                    tvHaveValue.setText(totalMoney);
+                }
             }else {
                 if (cardBean.getOrderMoney() >0){
                     tvHave1.setText("本月累计已省");
-                    tvHaveValue.setText(floatToString(cardBean.getOrderMoney()));
+                    if (orderMoney.contains(".")){
+                        MySpannableString order= new MySpannableString(getContext(),orderMoney).first(orderMoney.substring(orderMoney.indexOf("."))).size(20);
+                        tvHaveValue.setText(order);
+                    }else {
+                        tvHaveValue.setText(orderMoney);
+                    }
                 }else {
                     tvHave1.setText("本月最高可省");
-                    tvHaveValue.setText(floatToString(cardBean.getTotalMoney()));
+                    if (totalMoney.contains(".")){
+                        MySpannableString total= new MySpannableString(getContext(),totalMoney).first(totalMoney.substring(totalMoney.indexOf("."))).size(20);
+                        tvHaveValue.setText(total);
+                    }else {
+                        tvHaveValue.setText(totalMoney);
+                    }
                 }
             }
             tvHaveValue.setTypeface(OtfUtil.getBogleBold());
@@ -615,8 +633,15 @@ public class MoneyCardFragment extends BaseFragment {
             moneyCardRuleStr = applyInfo.getInformation();
             tvCardPriceRealBottom.setTypeface(OtfUtil.getBogleBold());
             tvCardPriceReal.setTypeface(OtfUtil.getBogleBold());
-            tvCardPriceRealBottom.setText(floatToString(applyInfo.getReceiveValue()));
-            tvCardPriceReal.setText(floatToString(applyInfo.getReceiveValue()));
+            String saleValue = floatToString(applyInfo.getReceiveValue());
+            if (saleValue.contains(".")){
+                MySpannableString saleValueNew= new MySpannableString(getContext(),saleValue).first(saleValue.substring(saleValue.indexOf("."))).size(20);
+                tvCardPriceRealBottom.setText(saleValueNew);
+                tvCardPriceReal.setText(saleValueNew);
+            }else {
+                tvCardPriceRealBottom.setText(saleValue);
+                tvCardPriceReal.setText(saleValue);
+            }
             if (applyInfo.getCrossedPrice()>0f){
                 tvCardPriceBottom.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
                 tvCardPrice.setText("¥" + floatToString(applyInfo.getCrossedPrice()));
@@ -676,10 +701,16 @@ public class MoneyCardFragment extends BaseFragment {
                 helper.setGone(R.id.ivTag, false);
                 helper.setText(R.id.tvTag, "");
             }
-            helper.setText(R.id.tvCardPrice, item.getFaceValue());
             TextView tvCardPrice = helper.getView(R.id.tvCardPrice);
             tvCardPrice.setTypeface(OtfUtil.getBogleBold());
-            helper.setText(R.id.tvCardNotice, "满" + floatToString(item.getUseLimit()) + "元可用");
+            String faceValue = item.getFaceValue();
+            if (faceValue.contains(".")){
+                tvCardPrice.setText(new MySpannableString(mContext,faceValue).first(faceValue.substring(faceValue.indexOf("."))).size(20));
+            }else {
+                tvCardPrice.setText(faceValue);
+            }
+
+            helper.setText(R.id.tvCardNotice, "满" + floatToString(item.getUseLimit()) + "可用");
             String cardType = "";
             if (item.getCouponScope() == 2) {
                 cardType = "全场券";
