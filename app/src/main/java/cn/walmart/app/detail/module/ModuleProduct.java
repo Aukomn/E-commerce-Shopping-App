@@ -353,7 +353,7 @@ public class ModuleProduct {
             });
         });
 
-        binding.tvGoodsAddress.setText(ShareInfo.getInstance().getAddress());
+        binding.tvGoodsAddress.setText(ShareInfo.getInstance().getAddress(true));
         viewModel.goodsDelivery.observe(fragment, it -> {
             if (it != null && it.getDeliveryday() != null) {
                 if (it.getDeliveryday() == 0) {
