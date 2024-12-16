@@ -78,7 +78,6 @@ import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.Constants;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.BadgeValueTextView;
-import cn.walmart.app.widget.recyclerView.itemdecoration.HorizontalDividerItemDecoration;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import me.yokeyword.fragmentation.SupportFragment;
@@ -644,7 +643,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 if (result.second == null) {
                     return;
                 }
-                showToast("已加入购物车");
+//                showToast("已加入购物车");
                 List<CategoryProductEntity> itemList = mAdapter.getData();
                 for (int i = 0, len = itemList.size(); i < len; i++) {
                     CategoryProductEntity entity = itemList.get(i);
@@ -654,6 +653,7 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                     if (entity.mpId == Long.parseLong(result.second.storeMpId)) {
                         if (entity.quantityInCart == null) {
                             entity.quantityInCart = result.second.num;
+                            entity.showAddAnimation = true;
                         } else {
                             entity.quantityInCart += result.second.num;
                         }
