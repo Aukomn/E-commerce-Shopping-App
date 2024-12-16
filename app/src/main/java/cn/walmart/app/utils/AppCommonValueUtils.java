@@ -157,7 +157,7 @@ public class AppCommonValueUtils {
 
     public static void setTextPriceNoUnit(Context mContext,TextView tv, double price,int start,int end) {
         tv.setTypeface(OtfUtil.getBogleBold());
-        if (price > 0) {
+        if (price >= 0) {
             String pri = PriceUtils.zHuan2(price);
             //String pri = String.format(Locale.getDefault(), "%.2f", StringUtil.parseFloat(price));
             MySpannableString mySpan = new MySpannableString(mContext, pri);
