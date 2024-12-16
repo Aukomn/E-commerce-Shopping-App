@@ -133,9 +133,9 @@ public class AddToCartAnimator {
             flyingItem.setY(point[1]);
 
             // Scale animation
-            float scale = 1f - (fraction * 0.5f);
-            flyingItem.setScaleX(scale);
-            flyingItem.setScaleY(scale);
+//            float scale = 1f - (fraction * 0.5f);
+//            flyingItem.setScaleX(scale);
+//            flyingItem.setScaleY(scale);
 
             // Rotation animation
             flyingItem.setRotation(fraction * 360f);
