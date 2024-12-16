@@ -9,6 +9,7 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -359,7 +360,7 @@ public class FilterView extends LinearLayout {
         });
     }
 
-    public void showImproveSortView(String from, boolean hasDefault, String currentLabel, FilterSortCallback callback) {
+    public void showImproveSortView(String from, boolean showDefaultChoice, String currentLabel, FilterSortCallback callback) {
         clear();
         if (currentTab.equals("showImproveSortView")) {
             currentTab = "clear";
@@ -368,101 +369,95 @@ public class FilterView extends LinearLayout {
         }
         currentTab = "showImproveSortView";
         View view = LayoutInflater.from(getContext()).inflate(R.layout.popup_improve_sort, null);
+        addView(view);
+
+        // TODO 垃圾做法，有时间再改
         String textDefault = getContext().getString(R.string.sort_default);
         String textSale = getContext().getString(R.string.sale_num_from_high_to_low);
         String textPriceLowToHigh = getContext().getString(R.string.price_from_low_to_high);
         String textPriceHighToLow = getContext().getString(R.string.price_from_high_to_low);
-        if (!hasDefault) {
-            view.findViewById(R.id.btn_default).setVisibility(GONE);
+        if (!showDefaultChoice) {
+            findViewById(R.id.sort_default).setVisibility(GONE);
         }
-        RadioButton btn_default = view.findViewById(R.id.btn_default);
-        RadioButton btn_sale_num = view.findViewById(R.id.btn_sale_num);
-        RadioButton btn_price_low_to_high = view.findViewById(R.id.btn_price_low_to_high);
-        RadioButton btn_price_high_to_low = view.findViewById(R.id.btn_price_high_to_low);
+        TextView sort_default = findViewById(R.id.sort_default);
+        TextView sort_sale_num = findViewById(R.id.sort_sale_num);
+        TextView sort_price_low_to_high = findViewById(R.id.sort_price_low_to_high);
+        TextView sort_price_high_to_low = findViewById(R.id.sort_price_high_to_low);
+        float density = getResources().getDisplayMetrics().density;
+        int padding = 0;
         switch (from) {
             case FROM_CATEGORY:
-                btn_default.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-                btn_sale_num.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-                btn_price_low_to_high.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-                btn_price_high_to_low.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+                padding = (int) (10 * density);
+                sort_default.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+                sort_sale_num.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+                sort_price_low_to_high.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+                sort_price_high_to_low.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
                 break;
             case FROM_SEARCH:
             case FROM_IMPROVE:
-                btn_default.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-                btn_sale_num.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-                btn_price_low_to_high.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-                btn_price_high_to_low.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+                padding = (int) (12 * density);
+                sort_default.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+                sort_sale_num.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+                sort_price_low_to_high.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+                sort_price_high_to_low.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
                 break;
         }
+        sort_default.setPadding(0, padding, 0, padding);
+        sort_sale_num.setPadding(0, padding, 0, padding);
+        sort_price_low_to_high.setPadding(0, padding, 0, padding);
+        sort_price_high_to_low.setPadding(0, padding, 0, padding);
+
+        ((ImageView) findViewById(R.id.sort_default_icon)).setImageResource(R.drawable.icon_filter_unchecked);
+        ((ImageView) findViewById(R.id.sort_sale_num_icon)).setImageResource(R.drawable.icon_filter_unchecked);
+        ((ImageView) findViewById(R.id.sort_price_low_to_high_icon)).setImageResource(R.drawable.icon_filter_unchecked);
+        ((ImageView) findViewById(R.id.sort_price_high_to_low_icon)).setImageResource(R.drawable.icon_filter_unchecked);
+        int selectedIndex = 0;
         if (currentLabel == null || currentLabel.equals(textDefault)) {
-            if (hasDefault) {
-                btn_default.setChecked(true);
-//                btn_default.setTypeface(null, Typeface.BOLD);
+            if (showDefaultChoice) {
+                selectedIndex = 0;
+                ((ImageView) findViewById(R.id.sort_default_icon)).setImageResource(R.drawable.icon_filter_checked);
             } else {
-                btn_sale_num.setChecked(true);
-//                btn_sale_num.setTypeface(null, Typeface.BOLD);
+                selectedIndex = 1;
+                ((ImageView) findViewById(R.id.sort_sale_num_icon)).setImageResource(R.drawable.icon_filter_checked);
             }
-            btn_price_low_to_high.setChecked(false);
-            btn_price_high_to_low.setChecked(false);
         } else if (currentLabel.equals(textSale)) {
-            btn_default.setChecked(false);
-            btn_sale_num.setChecked(true);
-//            btn_sale_num.setTypeface(null, Typeface.BOLD);
-            btn_price_low_to_high.setChecked(false);
-            btn_price_high_to_low.setChecked(false);
+            selectedIndex = 1;
+            ((ImageView) findViewById(R.id.sort_sale_num_icon)).setImageResource(R.drawable.icon_filter_checked);
         } else if (currentLabel.equals(textPriceLowToHigh)) {
-            btn_default.setChecked(false);
-            btn_sale_num.setChecked(false);
-            btn_price_low_to_high.setChecked(true);
-//            btn_price_low_to_high.setTypeface(null, Typeface.BOLD);
-            btn_price_high_to_low.setChecked(false);
+            selectedIndex = 2;
+            ((ImageView) findViewById(R.id.sort_price_low_to_high_icon)).setImageResource(R.drawable.icon_filter_checked);
         } else if (currentLabel.equals(textPriceHighToLow)) {
-            btn_default.setChecked(false);
-            btn_sale_num.setChecked(false);
-            btn_price_low_to_high.setChecked(false);
-            btn_price_high_to_low.setChecked(true);
-//            btn_price_high_to_low.setTypeface(null, Typeface.BOLD);
+            selectedIndex = 3;
+            ((ImageView) findViewById(R.id.sort_price_high_to_low_icon)).setImageResource(R.drawable.icon_filter_checked);
         } else {
-            btn_default.setChecked(false);
-            btn_sale_num.setChecked(true);
-//            btn_sale_num.setTypeface(null, Typeface.BOLD);
-            btn_price_low_to_high.setChecked(false);
-            btn_price_high_to_low.setChecked(false);
+            if (showDefaultChoice) {
+                selectedIndex = 0;
+                ((ImageView) findViewById(R.id.sort_default_icon)).setImageResource(R.drawable.icon_filter_checked);
+            } else {
+                selectedIndex = 1;
+                ((ImageView) findViewById(R.id.sort_sale_num_icon)).setImageResource(R.drawable.icon_filter_checked);
+            }
         }
 
-        addView(view);
-        switch (from) {
-            case FROM_CATEGORY:
-                break;
-            case FROM_SEARCH:
-                break;
-            case FROM_IMPROVE:
-                break;
-        }
-        RadioGroup mRadioGroup = findViewById(R.id.radioGroup);
-        mRadioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
-            switch (checkedId) {
-                case R.id.btn_default:
-                    callback.callback(false, textDefault, null, 0);
-                    currentTab = "clear";
-                    clear();
-                    break;
-                case R.id.btn_sale_num:
-                    callback.callback(false, textSale, FieldType.SALE_NUM, SortType.DEC);
-                    currentTab = "clear";
-                    clear();
-                    break;
-                case R.id.btn_price_low_to_high:
-                    callback.callback(false, textPriceLowToHigh, FieldType.PRICE, SortType.ASC);
-                    currentTab = "clear";
-                    clear();
-                    break;
-                case R.id.btn_price_high_to_low:
-                    callback.callback(false, textPriceHighToLow, FieldType.PRICE, SortType.DEC);
-                    currentTab = "clear";
-                    clear();
-                    break;
-            }
+        findViewById(R.id.sort_default_layout).setOnClickListener(v -> {
+            callback.callback(false, textDefault, null, 0);
+            currentTab = "clear";
+            clear();
+        });
+        findViewById(R.id.sort_sale_num_layout).setOnClickListener(v -> {
+            callback.callback(false, textSale, FieldType.SALE_NUM, SortType.DEC);
+            currentTab = "clear";
+            clear();
+        });
+        findViewById(R.id.sort_price_low_to_high_layout).setOnClickListener(v -> {
+            callback.callback(false, textPriceLowToHigh, FieldType.PRICE, SortType.ASC);
+            currentTab = "clear";
+            clear();
+        });
+        findViewById(R.id.sort_price_high_to_low_layout).setOnClickListener(v -> {
+            callback.callback(false, textPriceHighToLow, FieldType.PRICE, SortType.DEC);
+            currentTab = "clear";
+            clear();
         });
         findViewById(R.id.gray_cover).setOnClickListener(v -> {
             callback.callback(true, null, null, 0);
