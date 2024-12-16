@@ -24,6 +24,7 @@ public class AddToCartAnimator {
     public static final String TYPE_IMPROVE = "TYPE_IMPROVE";
     public static final String TYPE_DETAIL = "TYPE_DETAIL";
 
+    private static final long DURATION = 480L;
     private final Context context;
     private final ViewGroup rootView;
     private final View cartView;
@@ -118,7 +119,7 @@ public class AddToCartAnimator {
         // Create value animator
         ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
         // Duration in milliseconds
-        animator.setDuration(800);
+        animator.setDuration(DURATION);
         animator.setInterpolator(new AccelerateDecelerateInterpolator());
 
         animator.addUpdateListener(animation -> {
@@ -132,9 +133,9 @@ public class AddToCartAnimator {
             flyingItem.setY(point[1]);
 
             // Scale animation
-            float scale = 1f - (fraction * 0.5f);
-            flyingItem.setScaleX(scale);
-            flyingItem.setScaleY(scale);
+//            float scale = 1f - (fraction * 0.5f);
+//            flyingItem.setScaleX(scale);
+//            flyingItem.setScaleY(scale);
 
             // Rotation animation
             flyingItem.setRotation(fraction * 360f);

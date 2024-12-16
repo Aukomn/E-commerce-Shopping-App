@@ -14,7 +14,6 @@ import com.youth.banner.util.BannerUtils;
 import java.util.List;
 
 import cn.walmart.app.R;
-import cn.walmart.app.detail.widget.GoodsControlVideo;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
 
 
@@ -54,7 +53,7 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
             Glide.with(imageView).load(data.pictureUrl).centerCrop().into(imageView);
             videoHolder.player.setThumbImageView(imageView);
             imageView.setOnClickListener(v -> {
-                fullWindowsListener.click(videoHolder.player, data.pictureUrl);
+                fullWindowsListener.click(data.pictureUrl);
             });
             vHMap.append(position, videoHolder);
         } else {
@@ -74,7 +73,7 @@ public class BannerMultipleTypesAdapter extends BannerAdapter<GoodsBannerBean, R
     }
 
     public interface OnVideoClickListener {
-        void click(GoodsControlVideo player, String url);
+        void click(String url);
     }
 
 }
