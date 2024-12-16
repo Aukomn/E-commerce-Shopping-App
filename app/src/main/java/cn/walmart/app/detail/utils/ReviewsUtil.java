@@ -56,7 +56,7 @@ public class ReviewsUtil {
         }
         binding.clMiddleLayout.setVisibility(binding.tvReviewsBuy.getVisibility() == View.GONE && binding.tvReviewsGood.getVisibility() == View.GONE ? View.GONE : View.VISIBLE);
 
-        binding.tvReviewsDateLocation.setText(String.format(Locale.getDefault(), "%s 发布于 %s", data.getCommentTimeStr(), TextUtils.isEmpty(data.getCityName()) ? "***" : data.getCityName()));
+        binding.tvReviewsDateLocation.setText(String.format(Locale.getDefault(), "%s 发布于 %s", data.getCommentTimeStr() == null ? "" : data.getCommentTimeStr(), TextUtils.isEmpty(data.getCityName()) ? "***" : data.getCityName()));
 
         if (binding.recycler.getItemDecorationCount() == 0) {
             binding.recycler.addItemDecoration(new GridSpacingItemDecoration(4, binding.recycler.getContext().getResources().getDimensionPixelSize(R.dimen.dp_6), false));

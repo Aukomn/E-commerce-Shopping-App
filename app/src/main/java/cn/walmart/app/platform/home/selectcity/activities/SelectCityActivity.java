@@ -740,14 +740,14 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
             return;
         }*/
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);  //先得到构造器
-        builder.setTitle("提示"); //设置标题
-        builder.setMessage("是否设置 " + curCity + " 为您的当前城市？"); //设置内容
-
-        builder.setPositiveButton("确定", new DialogInterface.OnClickListener() { //设置确定按钮
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                dialog.dismiss();
+//        AlertDialog.Builder builder = new AlertDialog.Builder(this);  //先得到构造器
+//        builder.setTitle("提示"); //设置标题
+//        builder.setMessage("是否设置 " + curCity + " 为您的当前城市？"); //设置内容
+//
+//        builder.setPositiveButton("确定", new DialogInterface.OnClickListener() { //设置确定按钮
+//            @Override
+//            public void onClick(DialogInterface dialog, int which) {
+//                dialog.dismiss();
                 //选中之后做你的方法
                 curCityNameTv.setText(curCity);
 
@@ -765,16 +765,16 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 setResult(RESULT_OK, intent);
                 finish();
 
-            }
-        });
-        builder.setNegativeButton("取消", new DialogInterface.OnClickListener() { //设置取消按钮
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                dialog.dismiss();
-            }
-        });
-
-        builder.create().show();
+//            }
+//        });
+//        builder.setNegativeButton("取消", new DialogInterface.OnClickListener() { //设置取消按钮
+//            @Override
+//            public void onClick(DialogInterface dialog, int which) {
+//                dialog.dismiss();
+//            }
+//        });
+//
+//        builder.create().show();
     }
 
     /**

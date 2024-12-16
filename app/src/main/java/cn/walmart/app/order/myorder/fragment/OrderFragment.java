@@ -102,6 +102,8 @@ public class OrderFragment extends BaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onOrderEvent(OrderEvent event) {
         if (event.getType() == OrderEvent.TYPE_UPDATE_DATA && event.isChangedTab()) {
+//            rbtn_store_order.setActivated(false);
+//            rbtn_network_order.setActivated(true);
             //mTabLy.setCurrentTab(YJGConsumeOrderFragment.TYPE_ALL);
         }
     }
@@ -163,6 +165,8 @@ public class OrderFragment extends BaseFragment {
                     });
                 }catch (Exception e){
                     e.printStackTrace();
+                    rbtn_store_order.setActivated(false);
+                    rbtn_network_order.setActivated(true);
                 }
 
             }else if(checkedId == R.id.rbtn_network_order){

@@ -44,6 +44,7 @@ import cn.walmart.app.detail.adapter.BannerMultipleTypesAdapter;
 import cn.walmart.app.detail.adapter.BannerVideoHolder;
 import cn.walmart.app.detail.entity.RespCouponTag;
 import cn.walmart.app.detail.entity.Standard;
+import cn.walmart.app.detail.fragment.GoodsFullFragment;
 import cn.walmart.app.detail.fragment.GoodsImageFragment;
 import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
@@ -117,7 +118,7 @@ public class ModuleProduct {
                 banner.setIndicator(videoNumIndicator);
                 banner.setOnBannerListener((data, position) -> {
                     ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
-                    startToImageActivity(new ArrayList<>(newList.stream().limit(8).filter(it -> it.type != 7).collect(Collectors.toList())), position - 1);
+                    startToImageActivity(new ArrayList<>(newList.stream().limit(8).filter(it -> it.type != 7).collect(Collectors.toList())), position);
                 });
                 banner.addOnPageChangeListener(new OnSimplePageChangeListener() {
                     @Override
@@ -141,7 +142,7 @@ public class ModuleProduct {
                                 public void onClickBlank(String url, Object... objects) {
                                     super.onClickBlank(url, objects);
                                     if (objects.length > 1 && objects[1] instanceof GoodsControlVideo) {
-                                        videoFullWindows((GoodsControlVideo) objects[1], url);
+                                        videoFullWindows(url);
                                     }
                                 }
                             });
@@ -152,7 +153,7 @@ public class ModuleProduct {
                 banner.setIndicator(new ImageNumIndicator(fragment.getContext()));
                 banner.setOnBannerListener((data, position) -> {
                     if (viewModel.bannerList.getValue() == null) return;
-                    startToImageActivity(viewModel.bannerList.getValue(), position - 1);
+                    startToImageActivity(viewModel.bannerList.getValue(), position);
                 });
             }
         });
@@ -384,8 +385,10 @@ public class ModuleProduct {
         });
     }
 
-    private void videoFullWindows(GoodsControlVideo player, String url) {
-        System.out.println(url);
+    private void videoFullWindows(String videoUrl) {
+        if (viewModel.bannerList.getValue() == null) return;
+        ArrayList<String> images = new ArrayList<>(viewModel.bannerList.getValue().stream().limit(8).filter(it -> it.type != 7).map(it -> it.pictureUrl).collect(Collectors.toList()));
+        fragment.start(GoodsFullFragment.newInstance(videoUrl, images, 0, 0));
     }
 
     private void startToImageActivity(ArrayList<GoodsBannerBean> list, int index) {

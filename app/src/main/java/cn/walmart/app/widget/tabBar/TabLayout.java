@@ -33,6 +33,7 @@ import android.widget.TextView;
 import com.bumptech.glide.Glide;
 import com.flyco.tablayout.utils.UnreadMsgUtils;
 import com.flyco.tablayout.widget.MsgView;
+
 import cn.walmart.app.R;
 import cn.walmart.app.login.AccountHelper;
 
@@ -860,11 +861,19 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
             position = mTabCount - 1;
         }
         View tabView = mTabsContainer.getChildAt(position);
-        Log.v("dsaaaaa","tabView=="+ tabView);
+        Log.v("dsaaaaa", "tabView==" + tabView);
         MsgView tipView = (MsgView) tabView.findViewById(R.id.rtv_msg_tip);
-        Log.v("dsaaaaa","tipView=="+ tipView);
+        Log.v("dsaaaaa", "tipView==" + tipView);
         if (tipView != null) {
             UnreadMsgUtils.show(tipView, num);
+            
+            if (num > 0 && num < 10) {//圆
+                DisplayMetrics dm = tipView.getResources().getDisplayMetrics();
+                MarginLayoutParams lp = (MarginLayoutParams) tipView.getLayoutParams();
+                lp.width = lp.height = (int) (14 * dm.density);
+                tipView.setPadding(0,0,0,0);
+
+            }
 
             if (mInitSetMap.get(position) != null && mInitSetMap.get(position)) {
                 return;
@@ -926,8 +935,6 @@ public class TabLayout extends FrameLayout implements ValueAnimator.AnimatorUpda
             float textWidth = mTextPaint.measureText(tv_tab_title.getText().toString());
             float textHeight = mTextPaint.descent() - mTextPaint.ascent();
             MarginLayoutParams lp = (MarginLayoutParams) tipView.getLayoutParams();
-            DisplayMetrics dm = tipView.getResources().getDisplayMetrics();
-            lp.width=lp.height= (int) (14 * dm.density);
 
             float iconH = mIconHeight;
             float margin = 0;

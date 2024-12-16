@@ -57,7 +57,6 @@ public class CategoryViewModel extends BaseViewModel {
                 .getNewApiService()
                 .getCategoryList(params)
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
@@ -77,7 +76,6 @@ public class CategoryViewModel extends BaseViewModel {
                 .getNewApiService()
                 .getNextLevelCategoryList(params)//二级目录
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
@@ -120,7 +118,6 @@ public class CategoryViewModel extends BaseViewModel {
                 .getNewApiService()
                 .getProducts(body.getParams())
                 .compose(context.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
-                .timeout(5, TimeUnit.SECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {

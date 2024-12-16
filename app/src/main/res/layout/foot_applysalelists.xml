@@ -10,11 +10,12 @@
         android:layout_height="56dp">
 
         <TextView
+            android:id="@+id/tv_titletip"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
-            android:text="以下商品已售后"
+            android:text=""
             android:textSize="14sp"
             android:textColor="@color/main_tv_color"
             android:layout_width="wrap_content"

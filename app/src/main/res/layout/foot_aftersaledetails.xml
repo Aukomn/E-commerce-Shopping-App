@@ -131,7 +131,7 @@
                 android:layout_height="0dp"
                 android:ellipsize="end"
                 android:gravity="end"
-                android:lines="1"
+                android:lines="2"
                 android:text="门店地址"
                 android:textColor="@color/color_111314"
                 android:textSize="14sp"
