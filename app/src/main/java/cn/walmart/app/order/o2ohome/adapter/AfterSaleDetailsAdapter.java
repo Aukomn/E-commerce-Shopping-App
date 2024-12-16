@@ -1,6 +1,7 @@
 package cn.walmart.app.order.o2ohome.adapter;
 
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -38,6 +39,7 @@ public class AfterSaleDetailsAdapter extends BaseQuickAdapter<OrderdetailreturnB
              TextView tv_number= baseViewHolder.getView(R.id.tv_number);
              tv_number.setText("×"+itemsDTO.getNum());
              TextView tv_proportion= baseViewHolder.getView(R.id.tv_proportion);
+             Log.d("===退款比列==","=="+itemsDTO.getProductProportion());
              if(TextUtils.isEmpty(itemsDTO.getProductProportion())){
                  tv_proportion.setVisibility(View.INVISIBLE);
              }else {

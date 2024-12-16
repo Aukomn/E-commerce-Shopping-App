@@ -230,7 +230,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 tv_apply.setVisibility(View.GONE);
                 ctl_apply.setVisibility(View.GONE);
             }
-            baseViewHolder.addOnClickListener(R.id.tv_apply);
+//            baseViewHolder.addOnClickListener(R.id.tv_apply);
             baseViewHolder.addOnClickListener(R.id.pic_ly);
             baseViewHolder.addOnClickListener(R.id.tv_apply);
         } catch (Exception e) {

@@ -390,7 +390,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String result = responseBody.string();
-                            Log.d("====--->eorde===",result);
+                            System.out.println("==列表=="+result);
                             AfterOrderBean afterOrderBean  = JSON.parseObject(result, AfterOrderBean.class);
                             if(afterOrderBean.getCode().equals("0")){
                                 if(!afterOrderBean.getData().isEmpty()&&afterOrderBean.getData().size()>0){
@@ -448,7 +448,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String results = responseBody.string();
-
+                            Log.d("====取消==","=="+results);
                             MyorderdetailreturncancelBean myorderdetailreturncancelBean = new Gson().fromJson(results, MyorderdetailreturncancelBean.class);
                             if (myorderdetailreturncancelBean.getCode().equals("0")) {
                                  page=1;

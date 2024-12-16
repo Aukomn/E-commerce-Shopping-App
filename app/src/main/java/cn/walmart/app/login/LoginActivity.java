@@ -67,6 +67,7 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.login.bean.WXAccessTokenBean;
 import cn.walmart.app.login.bean.WXLoginResultBean;
 import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.CodeCountDownTimer;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
@@ -84,6 +85,7 @@ public class LoginActivity extends HyperBaseActivity {
     private boolean authing;
     private String unionLoginId;
     private String shareCode;
+    private CodeCountDownTimer codeCountDownTimer;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -263,18 +265,28 @@ public class LoginActivity extends HyperBaseActivity {
                             } else {
                                 binding.tvLoginSmsCode.setTextColor(Color.parseColor("#111314"));
                                 binding.tvLoginSmsCode.setOnClickListener(null);
-                                smsCodeDisposable = createSmsCodeDisposable().subscribe(
-                                        timeLeft -> {
-                                            binding.tvLoginSmsCode.setText(String.format(Locale.getDefault(), "%d S", timeLeft));
-                                        },
-                                        t -> {
-                                        },
-                                        () -> {
-                                            binding.tvLoginSmsCode.setText("重新获取");
-                                            binding.tvLoginSmsCode.setTextColor(Color.parseColor("#0787F3"));
-                                            binding.tvLoginSmsCode.setOnClickListener(this::fetchSmsCode);
-                                        }
-                                );
+                                codeCountDownTimer = new CodeCountDownTimer(LoginActivity.this, 60000, 1000, binding.tvLoginSmsCode);
+                                codeCountDownTimer.start();
+                                codeCountDownTimer.setOnListeertionEnd(new CodeCountDownTimer.SendCodeEndTimeLisiton() {
+                                    @Override
+                                    public void onFinishEnd() {
+                                        //Log.e("===结束==","setOnListeertionEnd");
+
+                                        binding.tvLoginSmsCode.setEnabled(true);
+                                    }
+                                });
+//                                smsCodeDisposable = createSmsCodeDisposable().subscribe(
+//                                        timeLeft -> {
+//                                            binding.tvLoginSmsCode.setText(String.format(Locale.getDefault(), "%d S", timeLeft));
+//                                        },
+//                                        t -> {
+//                                        },
+//                                        () -> {
+//                                            binding.tvLoginSmsCode.setText("重新获取");
+//                                            binding.tvLoginSmsCode.setTextColor(Color.parseColor("#0787F3"));
+//                                            binding.tvLoginSmsCode.setOnClickListener(this::fetchSmsCode);
+//                                        }
+//                                );
                             }
                             hideLoading();
                         }, throwable -> {

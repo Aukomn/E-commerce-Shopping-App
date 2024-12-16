@@ -60,18 +60,19 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
         View view_line3=holder.getView(R.id.view_line3);
 
         tv_peisongText.setVisibility(View.GONE);
-        if(item.orderStatus==1010){
-            Log.d("====","==多业态=="+item.parentOrderCode);
-            if(!TextUtils.isEmpty(item.parentOrderCode)&&!item.parentOrderCode.equals("0")){
-                if(item.orders.size()>0&&!TextUtils.isEmpty(item.orders.get(0).extField2)){
-                    tv_peisongText.setVisibility(View.VISIBLE);
-                    tv_peisongText.setText("配送单"+item.orders.get(0).extField2);
-                }else {
-                    tv_peisongText.setVisibility(View.GONE);
-                }
+        if(!TextUtils.isEmpty(item.parentOrderCode)&&!item.parentOrderCode.equals("0")){
+            if(item.orders.size()>0&&!TextUtils.isEmpty(item.orders.get(0).extField2)){
+                tv_peisongText.setVisibility(View.VISIBLE);
+                tv_peisongText.setText("配送单"+item.orders.get(0).extField2);
             }else {
                 tv_peisongText.setVisibility(View.GONE);
             }
+        }else {
+            tv_peisongText.setVisibility(View.GONE);
+        }
+        if(item.orderStatus==1010){
+            Log.d("====","==多业态=="+item.parentOrderCode);
+
                 String endTime = item.countDownEndTimeStr+"";
             if (!TextUtils.isEmpty(endTime)) {
                 long longEndTime = DateUtil.timestampFromTime(endTime, DateUtil.DateFormatYMdHms);
