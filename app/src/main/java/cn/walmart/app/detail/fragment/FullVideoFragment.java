@@ -13,6 +13,13 @@ import cn.walmart.app.databinding.FragmentFullVideoBinding;
 
 public class FullVideoFragment extends Fragment {
 
+    public static Fragment newInstance(String videoUrl) {
+        FullVideoFragment fragment = new FullVideoFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString("videoUrl", videoUrl);
+        fragment.setArguments(bundle);
+        return fragment;
+    }
 
     private FragmentFullVideoBinding binding;
 
@@ -23,10 +30,16 @@ public class FullVideoFragment extends Fragment {
         return binding.getRoot();
     }
 
+    private String getVideoUrl() {
+        if (getArguments() == null) return null;
+        return getArguments().getString("videoUrl", null);
+    }
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
+        binding.player.setUp(getVideoUrl(), true, null);
+        binding.player.startPlayLogic();
     }
 
     @Override
