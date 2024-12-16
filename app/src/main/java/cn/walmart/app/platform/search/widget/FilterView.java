@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.util.AttributeSet;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -30,6 +31,10 @@ import cn.walmart.app.category.SortType;
 import cn.walmart.app.platform.improveorder.PriceFilterAdapter;
 
 public class FilterView extends LinearLayout {
+
+    public static final String FROM_CATEGORY = "FROM_CATEGORY";
+    public static final String FROM_SEARCH = "FROM_SEARCH";
+    public static final String FROM_IMPROVE = "FROM_IMPROVE";
 
     public static final String SORT_DEFAULT = "综合排序";
     public static final String SORT_SALE_NUM_FROM_HIGH_TO_LOW = "销量从高到低";
@@ -229,7 +234,7 @@ public class FilterView extends LinearLayout {
         findViewById(R.id.gray_cover).setOnClickListener(v -> clear());
     }
 
-    public void showImprovePriceView(String priceRange, FilterPriceCallback callback) {
+    public void showImprovePriceView(String from, String priceRange, FilterPriceCallback callback) {
         clear();
         if (currentTab.equals("showImprovePriceView")) {
             currentTab = "clear";
@@ -248,6 +253,15 @@ public class FilterView extends LinearLayout {
         recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 3));
         recyclerView.setItemAnimator(null);
         PriceFilterAdapter adapter = new PriceFilterAdapter();
+        switch (from) {
+            case FROM_CATEGORY:
+                adapter.setTextSizeSP(13);
+                break;
+            case FROM_SEARCH:
+            case FROM_IMPROVE:
+                adapter.setTextSizeSP(14);
+                break;
+        }
         recyclerView.setAdapter(adapter);
         List<PriceFilterAdapter.PriceRangeChoice> list = adapter.getPriceRangeChoiceData();
         adapter.addData(list);
@@ -345,7 +359,7 @@ public class FilterView extends LinearLayout {
         });
     }
 
-    public void showImproveSortView(boolean hasDefault, String currentLabel, FilterSortCallback callback) {
+    public void showImproveSortView(String from, boolean hasDefault, String currentLabel, FilterSortCallback callback) {
         clear();
         if (currentTab.equals("showImproveSortView")) {
             currentTab = "clear";
@@ -361,43 +375,70 @@ public class FilterView extends LinearLayout {
         if (!hasDefault) {
             view.findViewById(R.id.btn_default).setVisibility(GONE);
         }
+        RadioButton btn_default = view.findViewById(R.id.btn_default);
+        RadioButton btn_sale_num = view.findViewById(R.id.btn_sale_num);
+        RadioButton btn_price_low_to_high = view.findViewById(R.id.btn_price_low_to_high);
+        RadioButton btn_price_high_to_low = view.findViewById(R.id.btn_price_high_to_low);
+        switch (from) {
+            case FROM_CATEGORY:
+                btn_default.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+                btn_sale_num.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+                btn_price_low_to_high.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+                btn_price_high_to_low.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+                break;
+            case FROM_SEARCH:
+            case FROM_IMPROVE:
+                btn_default.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+                btn_sale_num.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+                btn_price_low_to_high.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+                btn_price_high_to_low.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+                break;
+        }
         if (currentLabel == null || currentLabel.equals(textDefault)) {
             if (hasDefault) {
-                ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(true);
-//                ((RadioButton) view.findViewById(R.id.btn_default)).setTypeface(null, Typeface.BOLD);
+                btn_default.setChecked(true);
+//                btn_default.setTypeface(null, Typeface.BOLD);
             } else {
-                ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
-//                ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
+                btn_sale_num.setChecked(true);
+//                btn_sale_num.setTypeface(null, Typeface.BOLD);
             }
-            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
-            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
+            btn_price_low_to_high.setChecked(false);
+            btn_price_high_to_low.setChecked(false);
         } else if (currentLabel.equals(textSale)) {
-            ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
-            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
-//            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
-            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
-            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
+            btn_default.setChecked(false);
+            btn_sale_num.setChecked(true);
+//            btn_sale_num.setTypeface(null, Typeface.BOLD);
+            btn_price_low_to_high.setChecked(false);
+            btn_price_high_to_low.setChecked(false);
         } else if (currentLabel.equals(textPriceLowToHigh)) {
-            ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
-            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
-            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(true);
-//            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setTypeface(null, Typeface.BOLD);
-            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
+            btn_default.setChecked(false);
+            btn_sale_num.setChecked(false);
+            btn_price_low_to_high.setChecked(true);
+//            btn_price_low_to_high.setTypeface(null, Typeface.BOLD);
+            btn_price_high_to_low.setChecked(false);
         } else if (currentLabel.equals(textPriceHighToLow)) {
-            ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
-            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(false);
-            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
-            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(true);
-//            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setTypeface(null, Typeface.BOLD);
+            btn_default.setChecked(false);
+            btn_sale_num.setChecked(false);
+            btn_price_low_to_high.setChecked(false);
+            btn_price_high_to_low.setChecked(true);
+//            btn_price_high_to_low.setTypeface(null, Typeface.BOLD);
         } else {
-            ((RadioButton) view.findViewById(R.id.btn_default)).setChecked(false);
-            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setChecked(true);
-//            ((RadioButton) view.findViewById(R.id.btn_sale_num)).setTypeface(null, Typeface.BOLD);
-            ((RadioButton) view.findViewById(R.id.btn_price_low_to_high)).setChecked(false);
-            ((RadioButton) view.findViewById(R.id.btn_price_high_to_low)).setChecked(false);
+            btn_default.setChecked(false);
+            btn_sale_num.setChecked(true);
+//            btn_sale_num.setTypeface(null, Typeface.BOLD);
+            btn_price_low_to_high.setChecked(false);
+            btn_price_high_to_low.setChecked(false);
         }
 
         addView(view);
+        switch (from) {
+            case FROM_CATEGORY:
+                break;
+            case FROM_SEARCH:
+                break;
+            case FROM_IMPROVE:
+                break;
+        }
         RadioGroup mRadioGroup = findViewById(R.id.radioGroup);
         mRadioGroup.setOnCheckedChangeListener((radioGroup, checkedId) -> {
             switch (checkedId) {

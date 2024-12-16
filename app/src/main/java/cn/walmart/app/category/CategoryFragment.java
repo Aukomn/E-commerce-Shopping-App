@@ -202,7 +202,7 @@ public class CategoryFragment extends BaseFragment {
                             break;
                     }
             }
-            binding.filterView.showImproveSortView(true, text, (closeClick, name, fieldType, sortType) -> {
+            binding.filterView.showImproveSortView(FilterView.FROM_CATEGORY, true, text, (closeClick, name, fieldType, sortType) -> {
                 binding.sortSaleNumNameCheckBox.setChecked(false);
                 if (closeClick) {
                     return;
@@ -236,7 +236,7 @@ public class CategoryFragment extends BaseFragment {
         binding.filterPrice.setOnClickListener(v -> {
             binding.sortSaleNumNameCheckBox.setChecked(false);
             binding.filterPriceNameCheckBox.setChecked(true);
-            binding.filterView.showImprovePriceView(params.getPriceRange(), (closeClick, name, priceRange) -> {
+            binding.filterView.showImprovePriceView(FilterView.FROM_CATEGORY, params.getPriceRange(), (closeClick, name, priceRange) -> {
                 binding.filterPriceNameCheckBox.setChecked(false);
                 if (closeClick) {
                     return;
