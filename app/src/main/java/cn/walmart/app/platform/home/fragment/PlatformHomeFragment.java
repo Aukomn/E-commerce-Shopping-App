@@ -597,17 +597,16 @@ public class PlatformHomeFragment extends BaseFragment {
                     });
                     mContainerRV.addItemDecoration(decorationRecy);
                 }
-                EventBus.getDefault().post(new TabBarEvent()
+                /*EventBus.getDefault().post(new TabBarEvent()
                         .setPageType(TabBarEvent.PAGE_HOME)
                         .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
-                        .setHolderStatus(dy > screenHeight));
+                        .setHolderStatus(dy > screenHeight));*/
                 float searchLayoutNewTopMargin = LL_SEARCH_MAX_TOP_MARGIN - dy;
 //                var searchLayoutNewWidth: Float =
 //                    LL_SEARCH_MAX_WIDTH - dy * 0.5f //此处 * 1.3f 可以设置搜索框宽度缩放的速率  安 居客的效果的代码
                 float searchLayoutNewWidth = LL_SEARCH_MAX_WIDTH - dy * 1.3f; //此处 * 1.3f 可以设置搜索框宽度缩放的速率  京东效果
                 float titleNewTopMargin = (float) (TV_TITLE_MAX_TOP_MARGIN - dy * 0.5);
                 //处理布局的边界问题
-
                 if (searchLayoutNewWidth < LL_SEARCH_MIN_WIDTH) {
                     searchLayoutNewWidth = LL_SEARCH_MIN_WIDTH;
                 }
@@ -639,7 +638,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
                 //判断页签组件导航是否滚动到顶部
                 if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy / 0.65f - categoryHeight) > tabsTopHeight) {
-//                    Log.e("==position--", dy + "-----" + tabsIndex + "----height---------" + tabsTopHeight + "----" + categoryHeight);
+                    Log.e("==position--", dy + "-----" + tabsIndex + "----height---------" + tabsTopHeight + "----" + categoryHeight);
                     if (layoutCategoryFilter != null) {
                         showTab();
                         layoutCategoryFilter.setVisibility(View.VISIBLE);
@@ -937,7 +936,7 @@ public class PlatformHomeFragment extends BaseFragment {
     public void homePageLocation(boolean reqAddress) {
         city_name_style_A.setText("获取地址中...");
         showLoading();
-//        DialogUtil.showYJGLoadingDialog(getContext());
+        DialogUtil.showYJGLoadingDialog(getContext());
 //        LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener());
 //        if (reqAddress) {
         mLocationEnable = true;
@@ -1141,10 +1140,6 @@ public class PlatformHomeFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(ReleasePageBeans -> {
                     mRefreshLy.finishRefresh();
-                    if (loading) {
-                        DialogUtil.dismissYJGLoadingDialog();
-                        positioning_failed.setVisibility(View.GONE);
-                    }
                     if (!isHomeModel){
                         ((TextView) getView().findViewById(R.id.tv_not_home_title)).setText(ReleasePageBeans.getDisplayTitle());
                     }
@@ -1178,6 +1173,10 @@ public class PlatformHomeFragment extends BaseFragment {
                         mCmsHomeAdapter.setNewData(null);
                     } else {
                         mCmsHomeAdapter.setNewData(multiItems);
+                    }
+                    if (loading) {
+                        DialogUtil.dismissYJGLoadingDialog();
+                        positioning_failed.setVisibility(View.GONE);
                     }
                     mCmsHomeAdapter.loadMoreEnd();
                 }, throwable -> {
@@ -1712,33 +1711,45 @@ public class PlatformHomeFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(GetDeliveryTimeBean -> {
-                    int day = GetDeliveryTimeBean.getDeliveryday();//0：当天 1：明天 2：后天
+                    tvDeliveryTime.setText("");
                     int type = GetDeliveryTimeBean.getDeliveryType();//1: 极速达 2: 半日达 3: 全城配 4: 全球购
-                    StringBuilder sb = new StringBuilder();
-                    if (type == 4) {
-                        sb.append("24小时内发货");
-                    } else {
-                        sb.append("最快");
-                        if (type == 2 || type == 3) {
-                            if (day == 0) {
-                                sb.append("今天");
-                            } else if (day == 1) {
-                                sb.append("明天");
-                            } else if (day == 2) {
-                                sb.append("后天");
-                            } else {
-                                String date = DateUtil.getAfterTime(day, "MM月dd日");
-                                sb.append(date);
-                            }
-                        }
-                        String time = GetDeliveryTimeBean.getDeliveryStartTime();
-                        if (time != null || !time.isEmpty()) {
-                            sb.append(time);
-                        }
-                        sb.append("送达");
+                    String day = GetDeliveryTimeBean.getDeliveryday();//0：当天 1：明天 2：后天
+                    String deliveryTime = GetDeliveryTimeBean.getDeliveryStartTime();
+                    String time = "";
+                    String data = "";
+                    if (!TextUtils.isEmpty(deliveryTime)){
+                        time = deliveryTime;
                     }
-                    tvDeliveryTime.setVisibility(View.VISIBLE);
-                    tvDeliveryTime.setText(sb.toString());
+                    switch (type){
+                        case 1:
+                            if (!TextUtils.isEmpty(time)){
+                                tvDeliveryTime.setText("最快"+time+"送达");
+                            }
+                            break;
+                        case 2:
+                        case 3:
+                            if (!TextUtils.isEmpty(day)){
+                                if ("0".equals(day)){
+                                    data = "今天";
+                                }else if ("1".equals(day)){
+                                    data = "明天";
+                                }else if ("2".equals(day)){
+                                    data = "后天";
+                                }
+                            }
+                            if (!TextUtils.isEmpty(time) || !TextUtils.isEmpty(data)){
+                                tvDeliveryTime.setText("最快"+data+time+"送达");
+                            }
+                            break;
+                        case 4:
+                            tvDeliveryTime.setText("24小时内发货");
+                            break;
+                    }
+                    if (tvDeliveryTime.getText().toString().length() > 0){
+                        tvDeliveryTime.setVisibility(View.VISIBLE);
+                    }else {
+                        tvDeliveryTime.setVisibility(View.GONE);
+                    }
                 }, throwable -> {
                 });
     }
