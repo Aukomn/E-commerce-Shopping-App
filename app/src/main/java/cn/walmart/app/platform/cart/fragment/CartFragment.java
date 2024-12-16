@@ -3,6 +3,7 @@ package cn.walmart.app.platform.cart.fragment;
 
 import android.annotation.SuppressLint;
 import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -288,6 +289,25 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             }
         });
         RxJavaPlugins.setErrorHandler(Functions.emptyConsumer());
+
+        Drawable drawable = pay_detail.getCompoundDrawables()[2];
+        if (drawable!= null) {
+            int maxDrawableSize = (int) (pay_detail.getTextSize() * 0.8); // 这里设置Drawable最大边的大小为文本大小的0.8倍，可根据需要调整
+            int drawableWidth = drawable.getIntrinsicWidth();
+            int drawableHeight = drawable.getIntrinsicHeight();
+            float aspectRatio = (float) drawableWidth / drawableHeight;
+            int newWidth, newHeight;
+            if (drawableWidth > drawableHeight) {
+                newWidth = maxDrawableSize;
+                newHeight = (int) (maxDrawableSize / aspectRatio);
+            } else {
+                newHeight = maxDrawableSize;
+                newWidth = (int) (maxDrawableSize * aspectRatio);
+            }
+            drawable.setBounds(0, 0, newWidth, newHeight);
+            drawable.setColorFilter(pay_detail.getCurrentTextColor(),PorterDuff.Mode.SRC_IN);
+            pay_detail.setCompoundDrawables(null, null, drawable, null);
+        }
 
     }
 
@@ -899,7 +919,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
      */
     protected void notLocationDialog() {
         notLocationDialog = new PromptNewPopup(getContext())
-                .setTitle("您还没有添加配送地址")
+                .setTitle("您还没有添加收货地址")
 
                 .setLeftText("取消")
                 .setRightText("去添加")
