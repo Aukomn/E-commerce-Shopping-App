@@ -59,7 +59,9 @@ public class SearchAdapter extends CategoryProductAdapter {
                 float bottom = top + lineHeightPX;// 分割线的高度
 
                 int index = parent.getChildAdapterPosition(child);
-                if (index < adapter.getData().size() - 1
+                if (index < 0) {
+                    canvas.drawRect(left + marginLeftPx, top, right, bottom, mPaint);
+                } else if (index < adapter.getData().size() - 1
                         && adapter.getData().get(index + 1).getItemType() < 0) {
                     canvas.drawRect(left + marginLeftPx, top, right, bottom, mPaint2);
                 } else if (adapter.getData().get(index).getItemType() < 0) {

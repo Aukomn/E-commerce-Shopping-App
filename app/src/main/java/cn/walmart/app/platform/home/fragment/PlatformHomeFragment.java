@@ -1533,7 +1533,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     tvTitle.setTextSize(16);
                     tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
                     ivSelectFire.setVisibility(View.VISIBLE);
-                    helper.setGone(R.id.view_select_indicates, true);
+                    //helper.setGone(R.id.view_select_indicates, true);
                     /*if (!StringUtil.isEmpty(subActiveColorBean.getActiveSubBgColor())) {
                         CornerBorderDrawable.setDrawable(tv_category_name,
                                 SizeUtil.pxFormDip(10, mContext),
@@ -1547,7 +1547,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     ivSelectFire.setVisibility(View.INVISIBLE);
                     tvTitle.setTextSize(14);
                     tvTitle.setTypeface(Typeface.DEFAULT);
-                    helper.setGone(R.id.view_select_indicates, false);
+                    //helper.setGone(R.id.view_select_indicates, false);
                     //CornerBorderDrawable.setDrawable(tv_category_name,
                     //     SizeUtil.pxFormDip(10, mContext),
                     //    Color.parseColor(StringUtil.isEmpty(subDefaultColorBean.getSubBgColor()) ? "#00000000" : subDefaultColorBean.getSubBgColor()));//没选中，子标题背景色设置为透明
@@ -1637,6 +1637,7 @@ public class PlatformHomeFragment extends BaseFragment {
 //        }
         //登录成功，不刷新地址，但是要刷新CMS组件
         getWidgetsInfo(true, type, id);
+        getUnreadMsg();
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -1645,6 +1646,8 @@ public class PlatformHomeFragment extends BaseFragment {
 //            getWidgetsInfo(true);
 //        }
         if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {//登出
+            //登出直接隐藏未读消息，减少接口请求
+            badgeValueTextView.setVisibility(View.GONE);
             //退出登录,清除当前配送地址,
             ShareInfo.getInstance().reset();
             if (mAddressViewModel != null) {

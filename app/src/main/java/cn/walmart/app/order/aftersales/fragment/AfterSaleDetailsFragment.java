@@ -135,6 +135,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
     }
 
     public static final String EXTRA_CODE = "id";
+    public  String EXTRA_CODEID ;
 
     public static AfterSaleDetailsFragment newInstance(String orderCode) {
         Bundle bundle = new Bundle();
@@ -156,8 +157,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
 
     public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
         selectTimeResultDialog = new SelectTimeResultDialog(requireActivity());
+        EXTRA_CODEID= getArguments().getString(EXTRA_CODE);
         options = new HashMap<>();
-        options.put("id", getArguments().getString(EXTRA_CODE));
+        options.put("id", EXTRA_CODEID);
         returnProductList = new ArrayList<>();
         returnProductList1 = new ArrayList<>();
         recyclerview.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -320,7 +322,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMyorderdetailreturnid(getArguments().getString(EXTRA_CODE))
+                .getMyorderdetailreturnid(EXTRA_CODEID)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(new Observer<ResponseBody>() {
@@ -393,6 +395,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                         }
                                     }
                                 }
+
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4041")) {
                                     tv_apply.setText(R.string.immediate_order);
                                     tv_apply.setVisibility(View.VISIBLE);
@@ -403,13 +406,17 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     tv_arrivestorestarttime.setText("联系门店");
                                     tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
 
-                                    if (orderdetailreturnBean.getData().getType() == 1) {
-                                        if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {
-                                            tv_arrivestorestarttime.setText("联系门店");
-                                            tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
+                                    if (orderdetailreturnBean.getData().getType() == 1) {//仅退款
+                                        if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {//退款成功
                                             tv_name_phone.setVisibility(View.GONE);
                                             tv_consigneeAddress.setText("门店地址:" + orderdetailreturnBean.getData().getFullGoodReceiverAddress());
                                             tv_consigneeAddress.setVisibility(View.VISIBLE);
+                                            ctl_address.setVisibility(View.GONE);
+
+                                        }
+                                    }else  if (orderdetailreturnBean.getData().getType() == 3){//退货退款
+                                        if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {//退款成功
+                                            ctl_address.setVisibility(View.GONE);
                                         }
                                     }
                                 }
@@ -420,6 +427,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     tv_apply.setVisibility(View.VISIBLE);
                                     ctl_apply.setVisibility(View.VISIBLE);
                                     tv_arrivestorestarttime.setVisibility(View.GONE);
+                                    if(orderdetailreturnBean.getData().getType() == 1&&orderdetailreturnBean.getData().getGoodsReturnType() == 0){//已取消售后
+                                        ctl_address.setVisibility(View.GONE);
+                                    }
                                 }
 
                                 if (orderdetailreturnBean.getData().getType() == 2) {
@@ -617,6 +627,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 if (commonResultBean.getCode().equals("0")) {
                                     selectTimeResultDialog.show();
                                     tv_arrivestorestarttime.setText(selectTimeResult);
+                                    getmyorderdetailOrderCode();
+
+
                                 } else {
                                     cn.walmart.app.platform.home.selectcity.utils.ToastUtils.show(commonResultBean.getMessage());
                                 }
@@ -689,7 +702,7 @@ public class AfterSaleDetailsFragment extends BaseFragment {
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
-                .getMyorderdetailreturncancel(getArguments().getString(EXTRA_CODE))
+                .getMyorderdetailreturncancel(EXTRA_CODEID)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribe(new Observer<ResponseBody>() {

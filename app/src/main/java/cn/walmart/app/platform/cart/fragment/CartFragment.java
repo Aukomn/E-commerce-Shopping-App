@@ -105,6 +105,7 @@ import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.business.BuyWidgetCart;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
+import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.view.CartEmptyView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.internal.functions.Functions;
@@ -1399,6 +1400,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
             recyclerView.setAdapter(adapter);
 //            adapter.setNewData(itemListBeanList);
             adapter.notifyDataSetChanged();
+
             CheckBox checkBox = baseViewHolder.getView(R.id.cb_item_choice_fir);
             int checkNum = 0;
             for (int i = 0; i < itemListBeanList.size(); i++) {
@@ -1538,8 +1540,8 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 //                    rl_manjian.setVisibility(View.GONE);
 //                }
             } else {
-                cuxiao_line_up.setVisibility(View.GONE);
-                cuxiao_line_down.setVisibility(View.GONE);
+                cuxiao_line_up.setVisibility(View.INVISIBLE);
+                cuxiao_line_down.setVisibility(View.INVISIBLE);
                 rl_manjian.setVisibility(View.GONE);
             }
             tv_one_price.setVisibility(itemListBean.getItemType() == 8 ? View.VISIBLE : View.GONE);
