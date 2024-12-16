@@ -341,7 +341,7 @@ public class CouponProvider extends BaseItemProvider<PlatformPageMultiItem, Base
             spanStr.setSpan(new RelativeSizeSpan(0.56f), price.indexOf("¥") ,price.indexOf("¥")+1 , Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         if(!StringUtil.isEmpty(price) && price.contains(".")){
-            spanStr.setSpan(new RelativeSizeSpan(0.56f), price.indexOf(".") + 1, price.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+            spanStr.setSpan(new RelativeSizeSpan(0.56f), price.indexOf("."), price.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return spanStr;
     }
