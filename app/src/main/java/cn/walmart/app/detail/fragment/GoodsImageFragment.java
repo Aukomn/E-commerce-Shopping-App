@@ -62,14 +62,14 @@ public class GoodsImageFragment extends HyperBaseFragment {
         return getArguments().getStringArrayList("images");
     }
 
-    private int getIndex(){
+    private int getIndex() {
         if (getArguments() == null) return 0;
-        return getArguments().getInt("index",0);
+        return getArguments().getInt("index", 0);
     }
 
     private void initView() {
         binding.viewPager.setAdapter(new ImageAdapter(getImages()));
-        binding.viewPager.setCurrentItem(getIndex());
+        binding.viewPager.setCurrentItem(getIndex(), false);
         binding.viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {

@@ -117,7 +117,7 @@ public class ModuleProduct {
                 banner.setIndicator(videoNumIndicator);
                 banner.setOnBannerListener((data, position) -> {
                     ArrayList<GoodsBannerBean> newList = new ArrayList<>(viewModel.bannerList.getValue());
-                    startToImageActivity(new ArrayList<>(newList.stream().limit(8).filter(it -> it.type != 7).collect(Collectors.toList())), position - 1);
+                    startToImageActivity(new ArrayList<>(newList.stream().limit(8).filter(it -> it.type != 7).collect(Collectors.toList())), position);
                 });
                 banner.addOnPageChangeListener(new OnSimplePageChangeListener() {
                     @Override
@@ -152,7 +152,7 @@ public class ModuleProduct {
                 banner.setIndicator(new ImageNumIndicator(fragment.getContext()));
                 banner.setOnBannerListener((data, position) -> {
                     if (viewModel.bannerList.getValue() == null) return;
-                    startToImageActivity(viewModel.bannerList.getValue(), position - 1);
+                    startToImageActivity(viewModel.bannerList.getValue(), position);
                 });
             }
         });
