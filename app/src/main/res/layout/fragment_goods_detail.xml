@@ -34,6 +34,7 @@
                 app:tabMode="fixed"
                 app:tabPaddingEnd="24dp"
                 app:tabPaddingStart="24dp"
+                app:tabRippleColor="@color/transparent"
                 app:tabSelectedTextColor="#0787F3"
                 app:tabTextAppearance="@style/HyperTabLayoutTextStyle"
                 app:tabTextColor="#111314" />
