@@ -37,6 +37,7 @@ public class CodeCountDownTimer extends CountDownTimer {
         bt.setText("重新获取");//60s显示的文字
         //设置可点击
         bt.setClickable(true);
+        bt.setEnabled(true);
         bt.setTextSize(16);
         bt.setTextColor(ContextCompat.getColor(context, R.color.yanzhengma_whqnew));
         timeLisiton.onFinishEnd();
