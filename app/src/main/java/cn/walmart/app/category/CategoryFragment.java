@@ -66,7 +66,7 @@ public class CategoryFragment extends BaseFragment {
 
     private String categoryCode = "";
     private boolean showBack = false;
-    //    private boolean isFirst = true;
+    private boolean isPositionerSuccess = false;
     private final CategoryProductReq params = new CategoryProductReq();
 
     private PrimaryCategoryAdapter primaryCategoryAdapter;
@@ -252,7 +252,13 @@ public class CategoryFragment extends BaseFragment {
                 binding.topLine, threeCategoryAdapter.getData(), (item, position) -> {
                     threeIndex = position;
                     updateThreeData();
-                    refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
+                    long id = threeCategoryAdapter.getItem(position).getId();
+                    params.setNavCategoryIds(id);
+                    params.firstPage();
+                    params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
+                    params.setThirdFrontCateIds(String.valueOf(id));
+                    getProducts();
+//                    refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
                 }));
 
         binding.btnReload.setOnClickListener(v -> refresh(binding.refreshLayout));
@@ -830,17 +836,15 @@ public class CategoryFragment extends BaseFragment {
                 .statusBarColor(R.color.color_2Effffff)
                 .init();
 
-//        if (isFirst) {
-        mViewModel.getCateList(this);
-//            isFirst = false;
-//        } else {
-//            if (showBack) {
-//                mViewModel.getCateList(this);
-//            }
-//        }
-        searchViewModel.getFilter(CategoryFragment.this);
-        if (AccountHelper.getInstance().isLogin()) {
-            mViewModel.updateCartCount();
+
+        if (isPositionerSuccess) {
+            isPositionerSuccess = false;
+        } else {
+            mViewModel.getCateList(this);
+            searchViewModel.getFilter(CategoryFragment.this);
+            if (AccountHelper.getInstance().isLogin()) {
+                mViewModel.updateCartCount();
+            }
         }
 
     }
@@ -1136,9 +1140,12 @@ public class CategoryFragment extends BaseFragment {
         switch (event.getType()) {
             case AddressChangeSuccessEvent.TYPE_CHANGE_SUCCESS:
                 //修改地址成功
+                isPositionerSuccess = true;
                 Log.v("分类页", "有修改地址，监听到刷新");
                 ShareInfo info = ShareInfo.getInstance();
                 if (info.getLocationError() == LocationManager.ERROR_NOT) {
+                    mViewModel.isHaveNext = 0;
+                    mViewModel.isNewProduct = 1;
 //                    if (isVisible()) {
                     mViewModel.getCateList(this);
                     searchViewModel.getFilter(this);
