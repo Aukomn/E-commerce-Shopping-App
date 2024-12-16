@@ -37,6 +37,7 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.o2ohome.fragment.HomeCheckoutFragment;
 import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.usercenter.fragment.CancellationAccountFragment;
+import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.widget.viewpager.adapter.QuickPagerAdapter;
 import io.flutter.embedding.android.FlutterActivity;
 import me.yokeyword.fragmentation.ISupportFragment;
@@ -154,8 +155,8 @@ public class OrderFragment extends BaseFragment {
 
         binding.radioGroup.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == R.id.rbtn_store_order) {
-                rbtn_store_order.setActivated(true);
-                rbtn_network_order.setActivated(false);
+                rbtn_store_order.setActivated(false);
+                rbtn_network_order.setActivated(true);
                 try {
                     AccountHelper.getInstance().doLoginIfNeed(OrderFragment.this, (currentFragment) -> {
                         startToShopOrder(
@@ -163,10 +164,12 @@ public class OrderFragment extends BaseFragment {
                                 AccountHelper.getInstance().getToken());
 
                     });
+                    rbtn_network_order.setChecked(true);
                 }catch (Exception e){
                     e.printStackTrace();
                     rbtn_store_order.setActivated(false);
                     rbtn_network_order.setActivated(true);
+                    DialogUtil.dismissYJGLoadingDialog();
                 }
 
             }else if(checkedId == R.id.rbtn_network_order){
