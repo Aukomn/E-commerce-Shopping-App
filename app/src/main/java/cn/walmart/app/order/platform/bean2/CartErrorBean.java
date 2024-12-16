@@ -171,15 +171,15 @@ public class CartErrorBean implements Serializable {
          * weight : 1
          */
 
-        private int availableGrossWeight;
-        private int availableOrderAmount;
+        private double availableGrossWeight;
+        private double availableOrderAmount;
         private String group;
         private int overAmount;
-        private int overGrossWeight;
+        private double overGrossWeight;
         private int overOrderAmount;
         private int overWeight;
         private int passed;
-        private int subGrossWeight;
+        private double subGrossWeight;
         private int subNum;
         private int subOrderAmount;
         private int subOriginalAmount;
@@ -190,19 +190,19 @@ public class CartErrorBean implements Serializable {
         private List<ItemListBean> itemList;
         private List<?> storeMpIdSet;
 
-        public int getAvailableGrossWeight() {
+        public double getAvailableGrossWeight() {
             return availableGrossWeight;
         }
 
-        public void setAvailableGrossWeight(int availableGrossWeight) {
+        public void setAvailableGrossWeight(double availableGrossWeight) {
             this.availableGrossWeight = availableGrossWeight;
         }
 
-        public int getAvailableOrderAmount() {
+        public double getAvailableOrderAmount() {
             return availableOrderAmount;
         }
 
-        public void setAvailableOrderAmount(int availableOrderAmount) {
+        public void setAvailableOrderAmount(double availableOrderAmount) {
             this.availableOrderAmount = availableOrderAmount;
         }
 
@@ -222,11 +222,11 @@ public class CartErrorBean implements Serializable {
             this.overAmount = overAmount;
         }
 
-        public int getOverGrossWeight() {
+        public double getOverGrossWeight() {
             return overGrossWeight;
         }
 
-        public void setOverGrossWeight(int overGrossWeight) {
+        public void setOverGrossWeight(double overGrossWeight) {
             this.overGrossWeight = overGrossWeight;
         }
 
@@ -254,11 +254,11 @@ public class CartErrorBean implements Serializable {
             this.passed = passed;
         }
 
-        public int getSubGrossWeight() {
+        public double getSubGrossWeight() {
             return subGrossWeight;
         }
 
-        public void setSubGrossWeight(int subGrossWeight) {
+        public void setSubGrossWeight(double subGrossWeight) {
             this.subGrossWeight = subGrossWeight;
         }
 

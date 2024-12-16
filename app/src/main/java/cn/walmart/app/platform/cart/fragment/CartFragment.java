@@ -602,7 +602,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                             //   "subGrossWeight": 0, // 汇总的商品重量
                                             //"overGrossWeight": 0, // 超过的重量
                                             confirmOwenWeightDialog("超重提示", "订单商品总重：" +
-                                                    groupListBean.get(0).getSubGrossWeight() + "kg，已超过" + groupListBean.get(0).getOverGrossWeight() + "kg\n" +
+                                                    MoneyTextUtils.toMoney2( groupListBean.get(0).getSubGrossWeight() )+ "kg，已超过" + MoneyTextUtils.toMoney2( groupListBean.get(0).getOverGrossWeight()) + "kg\n" +
                                                     "请调整购物车"
                                             );
                                         } else {
@@ -612,16 +612,19 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                                             for (int i = 0; i < groupListBean.size(); i++) {
                                                 if (groupListBean.get(i).getGroup().equals("极速达")) {
                                                     name1 = groupListBean.get(i).getGroup();
-                                                    content1 = "单笔订单可配送总重：" + groupListBean.get(i).getAvailableGrossWeight() + "kg，已超" + groupListBean.get(i).getOverGrossWeight() + "kg";
+                                                    content1 = "单笔订单可配送总重：" + MoneyTextUtils.toMoney2( groupListBean.get(i).getAvailableGrossWeight()) + "kg，已超"
+                                                            + MoneyTextUtils.toMoney2( groupListBean.get(i).getOverGrossWeight()) + "kg";
 //                                                        stringBuffer.append(groupListBean.get(i).getGroup()
 //                                                                + "单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
                                                 } else if (groupListBean.get(i).getGroup().equals("准时达")) {
                                                     name2 = groupListBean.get(i).getGroup();
-                                                    content2 = "单笔订单可配送总重：" + groupListBean.get(i).getAvailableGrossWeight() + "kg，已超" + groupListBean.get(i).getOverGrossWeight() + "kg";
+                                                    content2 = "单笔订单可配送总重：" +  MoneyTextUtils.toMoney2(groupListBean.get(i).getAvailableGrossWeight()) + "kg，已超"
+                                                            + MoneyTextUtils.toMoney2( groupListBean.get(i).getOverGrossWeight() )+ "kg";
 //                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送总重：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
                                                 } else {
                                                     name3 = groupListBean.get(i).getGroup();
-                                                    content3 = "单笔订单可配送冷藏/冷冻重量：" + groupListBean.get(i).getAvailableGrossWeight() + "kg，已超" + groupListBean.get(i).getOverGrossWeight() + "kg";
+                                                    content3 = "单笔订单可配送冷藏/冷冻重量：" + MoneyTextUtils.toMoney2( groupListBean.get(i).getAvailableGrossWeight()) + "kg，已超"
+                                                            + MoneyTextUtils.toMoney2( groupListBean.get(i).getOverGrossWeight() )+ "kg";
 //                                                        stringBuffer.append(groupListBean.get(i).getGroup() + " 单笔订单可配送冷藏/冷冻重量：" + groupListBean.get(i).getSubGrossWeight() + "kg，已超" + groupListBean.get(0).getOverGrossWeight() + "kg\n");
                                                 }
                                             }
