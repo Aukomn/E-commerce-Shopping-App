@@ -33,6 +33,7 @@ import cn.walmart.app.platform.home.provider.CouponProvider;
 import cn.walmart.app.platform.home.provider.CustomerNewTryBuyProvider;
 import cn.walmart.app.platform.home.provider.DefaultProvider;
 import cn.walmart.app.platform.home.provider.DisplayWindowProvider;
+import cn.walmart.app.platform.home.provider.GoodsTwoClownProvider;
 import cn.walmart.app.platform.home.provider.HeatMapProvider;
 import cn.walmart.app.platform.home.provider.LianShengGroupPagingProvider;
 import cn.walmart.app.platform.home.provider.MainNavigationProvider;
@@ -72,6 +73,7 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     PlatformHomeFragment platformHomeFragment;
     //实例化页签，去分页加载
     WidgetsTabsProvider widgetsTabsProvider;
+    GoodsTwoClownProvider goodsTwoClownProvider;
     TwoColumnsPagingProvider twoColumnsPagingProvider;
     ShopListPagingProvider shopListPagingProvider;
     NearbyShopsPagingProvider nearbyShopsPagingProvider;
@@ -135,6 +137,7 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     public static final int RECTANGLE_SHOP_FIX_NUM = 45;//矩形店铺
     public static final int SHOP_LIST_FIX_NUM = 46;//店铺列表
     public static final int CUSTOMER_NEW_TRY_BUY = 0;//新人尝鲜价
+    public static final int GOODS_TWO_CLOWN = 49;//商品组件--瀑布流
 
 
     public CmsHomeAdapter(BaseFragment mFragment) {
@@ -180,8 +183,13 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
     //通知页签里的内容去分页
     @RequiresApi(api = Build.VERSION_CODES.O)
     public void load(int lastCmsTypeNum){
-        lastCmsTypeNum = CmsHomeAdapter.ITEM_TABS;
+        //lastCmsTypeNum = CmsHomeAdapter.ITEM_TABS;
         switch (lastCmsTypeNum) {
+            case CmsHomeAdapter.GOODS_TWO_CLOWN:
+                if(goodsTwoClownProvider != null){
+                    goodsTwoClownProvider.load();
+                }
+                break;
             case CmsHomeAdapter.ITEM_TABS:
                 if(widgetsTabsProvider != null){
                     widgetsTabsProvider.load();
@@ -264,6 +272,8 @@ public class CmsHomeAdapter extends MultipleItemRvAdapter<PlatformPageMultiItem,
         mProviderDelegate.registerProvider(new CouponProvider(mFragment,this));
         //新人尝鲜价（商品组件）
         mProviderDelegate.registerProvider(new CustomerNewTryBuyProvider(mFragment,this));
+        goodsTwoClownProvider = new GoodsTwoClownProvider(mFragment,this);
+        mProviderDelegate.registerProvider(goodsTwoClownProvider);
         //辅助空白
         mProviderDelegate.registerProvider(new BlankSpaceProvider(mFragment));
 

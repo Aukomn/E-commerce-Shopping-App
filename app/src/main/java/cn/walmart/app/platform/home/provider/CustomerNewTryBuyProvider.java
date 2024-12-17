@@ -16,7 +16,9 @@ import android.text.TextUtils;
 import android.text.style.ImageSpan;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -32,6 +34,7 @@ import com.bumptech.glide.request.RequestOptions;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
+import com.chad.library.adapter.base.BaseViewHolder;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
@@ -52,7 +55,6 @@ import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.myorder.NoScrollLayoutManager;
 import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
-import cn.walmart.app.platform.home.adapter.CustomerNewListAdapter;
 import cn.walmart.app.platform.home.bean.LinkBean;
 import cn.walmart.app.platform.home.bean.PlatformPageMultiItem;
 import cn.walmart.app.platform.home.bean.PriceNewBean;
@@ -63,6 +65,7 @@ import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.HorizontalGridLayoutDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -72,7 +75,7 @@ import timber.log.Timber;
  * 新人尝鲜价  没有分页
  */
 public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
-    private static BaseFragment mFragment;
+    private final BaseFragment mFragment;
     //背景色
     String pageBgColor;
     private String TAG = "CustomerNewTryBuyProvider";
@@ -88,11 +91,11 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     private static boolean showCorner;//商品角标；（仅控制： 右上角、左上角位置标签）
 
     public CustomerNewTryBuyProvider(BaseFragment mFragment) {
-        CustomerNewTryBuyProvider.mFragment = mFragment;
+        this.mFragment = mFragment;
     }
 
     public CustomerNewTryBuyProvider(BaseFragment mFragment, CmsHomeAdapter mCmsHomeAdapter) {
-        CustomerNewTryBuyProvider.mFragment = mFragment;
+        this.mFragment = mFragment;
         this.mCmsHomeAdapter = mCmsHomeAdapter;
     }
 
@@ -136,6 +139,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         if (CmsHomeAdapter.isHttp) {//避免removeItem的时候，接口重复请求
             getGoods(helper, item, rowNum);
         }
+        setProviderTitle(helper, item.getModuleListBean().getTemplateVariable());
     }
 
     /**
@@ -220,10 +224,6 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                             }
                         }
                     } else {
-                        if (mPageNum == 1) {
-                            //设置标题
-                            setProviderTitle(helper, multiItem.getModuleListBean().getTemplateVariable());
-                        }
                         //获取价格再一起显示
                         getGoodsPrice(result.getListObj(), row);
                     }
@@ -312,9 +312,35 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     });
         }
     }
+    /**
+     * 新人尝鲜价
+     */
+    public class CustomerNewListAdapter extends BaseQuickAdapter<List<GoodModuleDataBean.ListObj>, BaseViewHolder> {
 
+        public CustomerNewListAdapter() {
+            super(R.layout.item_main_nav_list);
+        }
 
-    public static class CustomerNewTryBuyViewAdapter extends BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> {
+        @Override
+        protected void convert(@NonNull BaseViewHolder holder, List<GoodModuleDataBean.ListObj> data) {
+            RecyclerView childList = holder.getView(R.id.rvMainNav);
+            if (data != null && data.size() > 0) {
+                childList.setLayoutManager(new NoScrollLayoutManager(mContext, RecyclerView.HORIZONTAL, false));
+                CustomerNewTryBuyProvider.CustomerNewTryBuyViewAdapter mAdapter = new CustomerNewTryBuyProvider.CustomerNewTryBuyViewAdapter(data);
+                //计算item的间距
+                int screenW = ScreenUtil.getDisplayWidth();
+                int space = ScreenUtil.dp2px(4f);
+                int subWidth = ScreenUtil.dp2px(104f) * data.size() + ScreenUtil.dp2px(24f) + (space * (data.size() - 1));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(subWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
+                holder.itemView.setLayoutParams(lp);
+                childList.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), space));
+                childList.setAdapter(mAdapter);
+                mAdapter.setNewData(data);
+            }
+        }
+    }
+
+    public class CustomerNewTryBuyViewAdapter extends BaseQuickAdapter<GoodModuleDataBean.ListObj, BaseViewHolderExt> {
         public CustomerNewTryBuyViewAdapter(@Nullable List<GoodModuleDataBean.ListObj> data) {
             super(R.layout.home_new_customer_adapter_item, data);
         }

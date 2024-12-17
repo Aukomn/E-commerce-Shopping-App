@@ -5,7 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/color_f7f7f7"
-    android:divider="@drawable/shape_separator_horizontal"
     android:orientation="vertical"
     android:showDividers="middle">
 
@@ -33,7 +32,7 @@
 
             <RadioButton
                 android:id="@+id/rbtn_network_order"
-                android:layout_width="wrap_content"
+                android:layout_width="80dp"
                 android:layout_height="wrap_content"
                 android:background="@drawable/select_bg_0787f3_white_left_co_90"
                 android:button="@null"
@@ -41,11 +40,11 @@
                 android:text="网购订单"
                 android:textAlignment="center"
                 android:textColor="@drawable/select_text_color_white_0787f3"
-                android:textSize="@dimen/sp_14" />
+                android:textSize="@dimen/dp_14" />
 
             <RadioButton
                 android:id="@+id/rbtn_store_order"
-                android:layout_width="wrap_content"
+                android:layout_width="80dp"
                 android:layout_height="wrap_content"
                 android:background="@drawable/select_bg_0787f3_white_right_co_90"
                 android:button="@null"
@@ -53,7 +52,7 @@
                 android:text="门店订单"
                 android:textAlignment="center"
                 android:textColor="@drawable/select_text_color_white_0787f3"
-                android:textSize="@dimen/sp_14" />
+                android:textSize="@dimen/dp_14" />
         </RadioGroup>
 
     </RelativeLayout>
@@ -64,20 +63,19 @@
         android:layout_height="46dp"
         android:background="@color/color_white"
         app:tl_divider_color="@color/color_e8e8e8"
-
-
         app:tl_divider_padding="@dimen/dp_12"
         app:tl_indicator_color="@color/color_0787f3"
         app:tl_indicator_corner_radius="@dimen/dp_3"
         app:tl_indicator_gravity="BOTTOM"
+        app:tl_indicator_margin_bottom="@dimen/dp_10"
         app:tl_indicator_height="3dp"
-        app:tl_indicator_width="30dp"
+        app:tl_indicator_width="@dimen/dp_16"
         app:tl_indicator_width_equal_title="true"
         app:tl_tab_space_equal="true"
         app:tl_textBold="NONE"
         app:tl_textSelectColor="@color/color_0787f3"
         app:tl_textUnselectColor="@color/color_111314"
-        app:tl_textsize="@dimen/sp_14" />
+        app:tl_textsize="@dimen/dp_14" />
 
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/vp_order_list"

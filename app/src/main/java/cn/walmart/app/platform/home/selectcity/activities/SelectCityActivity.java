@@ -103,7 +103,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
     protected CityListAdapter cityListAdapter;
 //    protected SearchCityListAdapter searchCityListAdapter;
 
-    private String locationCity, curSelCity;
+    private CityChoiceInfo locationCity;
 
     TextView curCityNameTv;
 
@@ -141,11 +141,19 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
         overlayThread = new OverlayThread();
 //        searchCityListAdapter = new SearchCityListAdapter(this, searchCityList);
 //        searchCityLv.setAdapter(searchCityListAdapter);
-        locationCity = "";
-        if (!StringUtil.isEmpty(ShareInfo.getInstance().getCity())) {
-            locationCity = ShareInfo.getInstance().getCity();
+
+        setLocationCity();
+    }
+
+    private void setLocationCity() {
+        String city = LocationManager.getInstance().getCity();
+        String areaCode = LocationManager.getInstance().getAreaCode();
+        if (!TextUtils.isEmpty(city) && !TextUtils.isEmpty(areaCode) && areaCode.length() >= 6) {
+            locationCity = new CityChoiceInfo(city, areaCode.substring(0, 4) + "00");
+            if (curCityNameTv != null) {
+                curCityNameTv.setText(city);
+            }
         }
-        curSelCity = ShareInfo.getInstance().getSelectCity();
     }
 
     private void initData() {
@@ -397,25 +405,21 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                         }
                     });
                     city_item_hint_tv.setText("当前定位");
-                    curCityNameTv.setText(locationCity);
-                    curCityNameTv.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View v) {
-                            if (!locationCity.equals(curSelCity)) {
+                    if (locationCity != null) {
+                        curCityNameTv.setText(locationCity.getCityName());
+                        curCityNameTv.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View v) {
+//                            if (!locationCity.equals(curSelCity)) {
                                 //设置城市代码
-                                String cityCode = "";
-                                for (CityEntity cityEntity : totalCityList) {
-                                    if (cityEntity.getName().equals(locationCity)) {
-                                        cityCode = cityEntity.getCityCode();
-                                        break;
-                                    }
-                                }
-                                showSetCityDialog(locationCity, cityCode);
-                            } else {
-                                ToastUtils.show("当前定位城市" + curCityNameTv.getText().toString());
+                                showSetCityDialog(locationCity.getCityName(), locationCity.getCityCode());
+//                            } else {
+//                                ToastUtils.show("当前定位城市" + curCityNameTv.getText().toString());
+//                            }
                             }
-                        }
-                    });
+                        });
+                    }
+
                 }
             }/* else if (viewType == 1) { //热门城市
                 convertView = inflater.inflate(R.layout.recent_city_item, null);
@@ -538,10 +542,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
             public void onLocationManagerFinish() {
                 DialogUtil.dismissLoadingDialog();
                 if (LocationManager.getInstance().getError() == LocationManager.ERROR_NOT) {
-//                    ShareInfo info = ShareInfo.getInstance();
-                    String city = LocationManager.getInstance().getCity();
-                    curCityNameTv.setText(city);
-                    locationCity = city;
+                    setLocationCity();
                 } else {
                     curCityNameTv.setText(R.string.str_locate_fail);
                 }
@@ -779,14 +780,10 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
         curCityNameTv.setText(curCity);
 
         ShareInfo info = ShareInfo.getInstance();
-        if ("addressSelect".equals(fromTag) || "mapFragment".equals(fromTag)) {
-            info.setSelectCity(curCity);
-        } else {
-            CityChoiceInfo cityChoiceInfo = new CityChoiceInfo();
-            cityChoiceInfo.mCity = curCity;
-            cityChoiceInfo.areaCode = cityCode;
-            info.setLocationAddressInfo(cityChoiceInfo);
-        }
+//        if ("mapFragment".equals(fromTag)) {
+//            info.setSelectCity(curCity);
+//        }
+        info.setSelectCity(new CityChoiceInfo(curCity, cityCode));
 
         Intent intent = new Intent();
         setResult(RESULT_OK, intent);

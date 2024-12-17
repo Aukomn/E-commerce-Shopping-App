@@ -43,11 +43,8 @@ public class ShareInfo {
     //当前用户手动搜索的地址
     private AutoAddressBean autoAddressBean;
 
-    //当前选择城市（首页左上角选择的城市）
-    private CityChoiceInfo cityChoiceInfo;
-
     //当前选择城市(搜索地址时，搜索框框选择的城市)
-    private String selectCityName;
+    private CityChoiceInfo cityChoiceInfo;
 
     //当前收货地址信息 优先使用（涉及到传经纬度，优先用收货地址的经纬度，如果没有，选择当前定位经纬度）
     private CurrentAddressInfo mAddressInfo;
@@ -236,14 +233,6 @@ public class ShareInfo {
         return null;
     }
 
-    //当前选择城市
-    public String getCity() {
-        if (cityChoiceInfo != null) {
-            return cityChoiceInfo.mCity;
-        }
-        return "";
-    }
-
     //当前选择城市编码
     public String getAreaCode() {
         /*if (cityChoiceInfo != null && !TextUtils.isEmpty(cityChoiceInfo.areaCode)) {
@@ -330,19 +319,15 @@ public class ShareInfo {
         return autoAddressBean;
     }
 
-    //设置城市
-    public void setLocationAddressInfo(CityChoiceInfo cityInfo) {
+
+    //设置查询的城市
+    public void setSelectCity(CityChoiceInfo cityInfo) {
         cityChoiceInfo = cityInfo;
     }
 
     //设置查询的城市
-    public void setSelectCity(String selectCity) {
-        selectCityName = selectCity;
-    }
-
-    //设置查询的城市
-    public String getSelectCity() {
-        return selectCityName;
+    public CityChoiceInfo getSelectCity() {
+        return cityChoiceInfo;
     }
 
     public void setConfirmShopInfo(ShopInfo confirmShopInfo) {

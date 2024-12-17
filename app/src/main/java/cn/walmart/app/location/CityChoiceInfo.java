@@ -1,12 +1,31 @@
 package cn.walmart.app.location;
 
-//首页城市选择信息
+import android.text.TextUtils;
+
+//选择城市信息
 public class CityChoiceInfo {
 
-    //当前地址编码
-    public String areaCode;
-
     //当前城市地址
-    public String mCity;
+    private String cityName;
+
+    //当前地址编码
+    private String cityCode;
+
+    //数据只通过构造参数传入,防止空值
+    public CityChoiceInfo(String cityName, String cityCode) {
+        this.cityName = cityName;
+        this.cityCode = cityCode;
+        if (TextUtils.isEmpty(cityCode) || TextUtils.isEmpty(cityName))
+            throw new RuntimeException("选择城市数据不能空");
+    }
+
+    public String getCityCode() {
+        return cityCode;
+    }
+
+    public String getCityName() {
+        return cityName;
+    }
+
 
 }

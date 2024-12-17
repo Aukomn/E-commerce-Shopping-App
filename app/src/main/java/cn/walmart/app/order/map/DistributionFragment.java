@@ -169,7 +169,7 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                     android.content.ClipboardManager cmb = (android.content.ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
                     ClipData mClipData = ClipData.newPlainText("Label", tv_order_code.getText().toString());
                     cmb.setPrimaryClip(mClipData);
-                    showToast("已复制到剪切板");
+                    showToast("复制成功");
                 } catch (Exception e) {
 
                 }
@@ -396,7 +396,7 @@ public class DistributionFragment extends BaseFragment implements RouteSearch.On
                                 .into(iv_logoKDGS);
                         _tv_kuaidiGS.setText("快递公司："+result.data.orderInfoDelivery.deliverySheetCompanyName);
                         tv_order_code.setText("物流单号："+result.data.orderInfoDelivery.deliveryId);
-
+                        tv_order_code_copy.setText(" 复制");
                         logisticsStatusLogsDTOS.clear();
                         logisticsStatusLogsDTOS.addAll(result.data.logisticsStatusLogs);
                         if(logisticsStatusLogsDTOS.size()>0){

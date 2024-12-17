@@ -158,8 +158,8 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 }
             }
             //设置大金刚区数据
-            int clo = ((bigList.size() - 1) / row) + 1;//每行显示的最大数量
             if (bigList.size() > 0) {
+                int clo = ((bigList.size() - 1) / row) + 1;//每行显示的最大数量
                 rvBig.setVisibility(View.VISIBLE);
                 MainNavigationListAdapter listAdapter = new MainNavigationListAdapter(clo, new MainNavigationListAdapter.MainNavOnClick() {
                     @Override

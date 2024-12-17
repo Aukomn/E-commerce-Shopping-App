@@ -1,7 +1,6 @@
 package cn.walmart.app.address.widget;
 
 import android.content.Context;
-import android.content.Intent;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -21,7 +20,7 @@ import androidx.fragment.app.FragmentTransaction;
 import cn.walmart.app.R;
 import cn.walmart.app.address.fragment.AddressSearchFragment;
 import cn.walmart.app.bean.model.ShareInfo;
-import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
+import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.ColorUtil;
 import cn.walmart.app.utils.SizeUtil;
@@ -239,8 +238,8 @@ public class ShopAddressSearchBar extends RelativeLayout {
     //文字输入改变
     private void afterTextChanged() {
         String text = mEditText.getText().toString();
-        String selectCity = ShareInfo.getInstance().getSelectCity();
-        if (TextUtils.isEmpty(selectCity) && !TextUtils.isEmpty(text)) {
+        CityChoiceInfo selectCity = ShareInfo.getInstance().getSelectCity();
+        if (selectCity == null && !TextUtils.isEmpty(text)) {
             ToastUtil.alertCenter(getContext(), "请先选择收货城市 ");
             mFragmentContainer.setVisibility(INVISIBLE);
             return;

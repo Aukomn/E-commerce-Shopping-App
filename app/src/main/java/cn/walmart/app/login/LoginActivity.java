@@ -125,11 +125,9 @@ public class LoginActivity extends HyperBaseActivity {
             public void afterTextChanged(Editable s) {
                 binding.btnLogin.setEnabled(s.length() == 11 && Objects.requireNonNull(binding.editPhoneSmsCode.getText()).length() == 6);
                 if (s.length() == 11) {
-//                    binding.tvLoginSmsCode.setOnClickListener(LoginActivity.this::fetchSmsCode);
                     binding.tvLoginSmsCode.setTextColor(Color.parseColor("#0787F3"));
                     binding.tvMobileError.setVisibility(StringUtil.isMoile(s.toString()) ? View.GONE : View.VISIBLE);
                 } else {
-//                    binding.tvLoginSmsCode.setOnClickListener(null);
                     binding.tvLoginSmsCode.setTextColor(Color.parseColor("#888E91"));
                     binding.tvMobileError.setVisibility(View.GONE);
                 }
