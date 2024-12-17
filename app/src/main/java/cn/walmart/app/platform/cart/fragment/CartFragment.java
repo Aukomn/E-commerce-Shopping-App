@@ -1449,6 +1449,9 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                     checkNum++;
                 }
             }
+            if (checkNum==0){
+                tv_freightStatus.setVisibility(View.GONE);
+            }
             if (null != getData()) {
                 Log.i("YAN", "列表" + itemListBeanList.size());
                 Log.i("YAN", "列表data" + getData().size());

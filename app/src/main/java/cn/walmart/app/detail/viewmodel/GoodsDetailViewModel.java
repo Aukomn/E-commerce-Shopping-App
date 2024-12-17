@@ -333,7 +333,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public Observable<BaseReq<GoodsDelivery>> getDeliveryTime(String storeId) {
         return RetrofitClient.getInstance()
                 .getNewApiService()
-                .getDeliveryTimeNew(ShareInfo.getInstance().getPositioner(), storeId)
+                .getDeliveryTimeNew(ShareInfo.getInstance().getPositioner(), storeId,ShareInfo.getInstance().getSids())
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .flatMap(it -> {
