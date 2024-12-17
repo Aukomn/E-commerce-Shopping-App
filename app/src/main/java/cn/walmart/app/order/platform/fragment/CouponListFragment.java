@@ -38,6 +38,7 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.constant.SysGlobal;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.coupon.fragment.MyCouponDetail2Fragment;
+import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.event.OrderCouponSelectEvent;
 import cn.walmart.app.order.fragment.CheckoutBaseFragment;
 import cn.walmart.app.order.platform.bean.AllCouponPagingBean;
@@ -47,6 +48,7 @@ import cn.walmart.app.order.platform.dialog.CouponListDialog;
 import cn.walmart.app.platform.search.helper.LabelHelper;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
@@ -467,7 +469,10 @@ public class CouponListFragment extends BaseFragment {
             checkBox.setChecked(item.getChecked() == 1);//1为选中
             //helper.setText(R.id.tv_coupons_title, item.getTitle());
             helper.setText(R.id.tv_coupons_time, formatData(item));
-            helper.setText(R.id.tv_coupons_face, PriceUtils.zHuan2(item.getFaceValue()));
+            //helper.setText(R.id.tv_coupons_face, PriceUtils.zHuan2(item.getFaceValue()));
+            TextView tv_coupons_face=helper.getView(R.id.tv_coupons_face);
+            tv_coupons_face.setTypeface(OtfUtil.getBogleBold());
+            AmountUtil.formatCouponAmount(tv_coupons_face, Double.valueOf(item.getFaceValue()));
             if (item.getUseLimit() != 0) {
                 helper.setText(R.id.tv_coupons_rule, String.format("满%s元可用", item.getUseLimit()));
                 helper.setVisible(R.id.tv_coupons_rule, true);
