@@ -2,11 +2,15 @@ package cn.walmart.app.utils;
 
 import android.annotation.SuppressLint;
 
+import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
+
+import cn.walmart.app.coupon.bean.MyCouponItemBean;
+import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 
 /**
  * 时间工具类
@@ -235,12 +239,74 @@ public class DateUtil {
     }
 
 
+    /**
+     * 使用时间：大于72小时显示为“yy.mm.dd-yy.mm.dd”；
+     * 小于等于72小时且大于48小时显示为“yy.mm.dd到期”；
+     * 小于等于48小时且大于24小时显示为“明天到期”；
+     * 小于24小时显示为“仅剩hh:mm:ss”
+     */
+    public static String formatData(String startTime, String endTime) {
+        if (StringUtil.isEmpty(startTime) || StringUtil.isEmpty(endTime)) {
+            ToastUtils.show("时间格式不对");
+            return "";
+        }
+
+        long timeStamp = System.currentTimeMillis();
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
+        String nowDate = formatter.format(timeStamp);//当前的时间戳
+
+        DateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
+        try {
+            Date d1 = df.parse(endTime);//结束的时间
+            Date d2 = df.parse(nowDate); //当前的时间
+            Long diff = d1.getTime() - d2.getTime(); //两时间差，精确到毫秒
+            if (diff > 72 * 60 * 60 * 1000) {
+                return DateUtil.formatTime(startTime, "yyyy.MM.dd") + " - " + DateUtil.formatTime(endTime, "yyyy.MM.dd");
+            }
+            if (diff > 48 * 60 * 60 * 1000) {
+                return DateUtil.formatTime(endTime, "yyyy.MM.dd") + "到期";
+            }
+            if (diff > 24 * 60 * 60 * 1000) {
+                return "明天到期";
+            }
+            Long day = diff / (1000 * 60 * 60 * 24); //以天数为单位取整
+            Long hour = (diff / (60 * 60 * 1000) - day * 24); //以小时为单位取整
+            Long min = ((diff / (60 * 1000)) - day * 24 * 60 - hour * 60); //以分钟为单位取整
+            Long second = (diff / 1000 - day * 24 * 60 * 60 - hour * 60 * 60 - min * 60);//秒
+
+            return "仅剩" + String.format(Locale.getDefault(), "%02d:%02d:%02d", hour, min, second);
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+        return "";
+    }
+
     public static String hasFormatSeconds(int seconds) {
         int second = (seconds % 3600) % 60;
         int minute = (seconds % 3600) / 60;
         int hour = seconds / 1000 / 60 / 60;
 
         return String.format(Locale.getDefault(), "%02d:%02d:%02d", hour, minute, second);
+    }
+
+    public static boolean isEffective(String startTime) {
+        if (StringUtil.isEmpty(startTime)) {
+            ToastUtils.show("时间格式不对");
+            return false;
+        }
+        Calendar now = Calendar.getInstance();
+        Calendar start = Calendar.getInstance();
+        if (StringUtil.isEmpty(startTime)) {
+            return false;
+        }
+        start.setTime(DateUtil.parseTime(startTime, "yyyy-MM-dd HH:mm:ss"));
+        if (now.before(start)) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /**

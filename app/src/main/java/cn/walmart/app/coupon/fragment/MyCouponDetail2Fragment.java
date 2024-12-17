@@ -44,6 +44,7 @@ import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.search.fragment.classify.CouponGoodsFragment;
 import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.StringUtil;
 import io.flutter.Log;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -265,7 +266,8 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         tv_coupons_time2.setText(DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd"));
 //        tv_coupons_face.setText(item.getFaceValue() + "");
 //        tv_coupons_face2.setText(item.getFaceValue() + "");
-
+        tv_coupons_face.setTypeface(OtfUtil.getBogleBold());
+        tv_coupons_face2.setTypeface(OtfUtil.getBogleBold());
         AmountUtil.formatCouponAmount(tv_coupons_face, Double.valueOf(item.getFaceValue()));
         AmountUtil.formatCouponAmount(tv_coupons_face2, Double.valueOf(item.getFaceValue()));
         if (!StringUtil.isEmpty(item.getUseLimit()) && !item.getUseLimit().equals("0")) {
@@ -328,7 +330,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
                 iv_stat.setVisibility(View.GONE);
             }
         } else {
-            tv_coupons_time.setText(formatData(item));
+            tv_coupons_time.setText(DateUtil.formatData(item.getStartTime(), item.getEndTime()));
 
             iv_stat.setVisibility(View.GONE);
 
@@ -339,7 +341,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
             iv_coupons_over.setImageResource(R.mipmap.bg_coupon_def);
 
 
-            if (isEffective(item)) {
+            if (DateUtil.isEffective(item.getStartTime())) {
                 lila1.setVisibility(View.GONE);
                 lila2.setVisibility(View.VISIBLE);
                 tv_tishi2.setText("未到生效日期");
@@ -473,49 +475,6 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
         }
     }
 
-
-    /**
-     * 使用时间：大于72小时显示为“yy.mm.dd-yy.mm.dd”；
-     * 小于等于72小时且大于48小时显示为“yy.mm.dd到期”；
-     * 小于等于48小时且大于24小时显示为“明天到期”；
-     * 小于24小时显示为“仅剩hh:mm:ss”
-     */
-    private String formatData(MyCouponDetail2Bean.DataDTO item) {
-        Calendar now = Calendar.getInstance();
-        Calendar end = Calendar.getInstance();
-        if (StringUtil.isEmpty(item.getStartTime()) || StringUtil.isEmpty(item.getEndTime())) {
-            return "";
-        }
-        end.setTime(DateUtil.parseTime(item.getEndTime(), "yyyy-MM-dd HH:mm:ss"));
-        if (end.before(now)) {
-            return DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd");
-        }
-        long diff = end.getTimeInMillis() - now.getTimeInMillis();
-        if (diff > 72 * 60 * 60 * 1000) {
-            return DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd");
-        }
-        if (diff > 48 * 60 * 60 * 1000) {
-            return DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd") + "到期";
-        }
-        if (diff > 24 * 60 * 60 * 1000) {
-            return "明天到期";
-        }
-        return "仅剩" + DateUtil.hasFormatSeconds((int) diff);
-    }
-
-    private boolean isEffective(MyCouponDetail2Bean.DataDTO item) {
-        Calendar now = Calendar.getInstance();
-        Calendar start = Calendar.getInstance();
-        if (StringUtil.isEmpty(item.getStartTime())) {
-            return false;
-        }
-        start.setTime(DateUtil.parseTime(item.getStartTime(), "yyyy-MM-dd HH:mm:ss"));
-        if (now.before(start)) {
-            return true;
-        } else {
-            return false;
-        }
-    }
 
     @Override
     public void onClick(View view) {

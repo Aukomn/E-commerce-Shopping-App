@@ -18,14 +18,21 @@ import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
+import java.util.TimeZone;
 
 import cn.walmart.app.R;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
 import cn.walmart.app.detail.utils.AmountUtil;
 import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.utils.DateUtil;
+import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
@@ -34,6 +41,7 @@ import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO, BaseViewHolderExt> {
 
     private String couponType = "";
+
     public CouponListAdapter(@Nullable List<MyCouponItemBean.DataDTO> data, String couponType) {
         super(R.layout.coupons_list_item, data);
         this.couponType = couponType;
@@ -73,8 +81,12 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
         helper.setText(R.id.tv_coupons_time2, DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd"));
 //        helper.setText(R.id.tv_coupons_face, item.getFaceValue() + "");
 //        helper.setText(R.id.tv_coupons_face2, item.getFaceValue() + "");
-        AmountUtil.formatCouponAmount(helper.getView(R.id.tv_coupons_face), Double.valueOf(item.getFaceValue()));
-        AmountUtil.formatCouponAmount(helper.getView(R.id.tv_coupons_face2), Double.valueOf(item.getFaceValue()));
+        TextView tv_coupons_face = helper.getView(R.id.tv_coupons_face);
+        TextView tv_coupons_face2 = helper.getView(R.id.tv_coupons_face2);
+        tv_coupons_face.setTypeface(OtfUtil.getBogleBold());
+        tv_coupons_face2.setTypeface(OtfUtil.getBogleBold());
+        AmountUtil.formatCouponAmount(tv_coupons_face, Double.valueOf(item.getFaceValue()));
+        AmountUtil.formatCouponAmount(tv_coupons_face2, Double.valueOf(item.getFaceValue()));
         if (item.getUseLimit() != 0) {
             helper.setText(R.id.tv_coupons_rule, String.format("满%s可用", item.getUseLimit()));
             helper.setText(R.id.tv_coupons_rule2, String.format("满%s可用", item.getUseLimit()));
@@ -133,7 +145,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                 helper.setGone(R.id.iv_stat, false);
             }
         } else {
-            helper.setText(R.id.tv_coupons_time, formatData(item));
+            helper.setText(R.id.tv_coupons_time, DateUtil.formatData(item.getStartTime(), item.getEndTime()));
             helper.setGone(R.id.lila_guize, true);
 
             helper.setGone(R.id.tv_shiyong, true);
@@ -147,7 +159,7 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
             helper.setImageResource(R.id.iv_coupons_over, R.mipmap.bg_coupon_def);
 
 
-            if (isEffective(item)) {
+            if (DateUtil.isEffective(item.getStartTime())) {
                 helper.setGone(R.id.lila1, false);
                 helper.setGone(R.id.lila2, true);
                 helper.setText(R.id.tv_tishi2, "未到生效日期");
@@ -254,46 +266,6 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                 helper.setTextColorRes(R.id.tv_coupons_face_pre, R.color.color_ed220b);
                 helper.setTextColorRes(R.id.tv_coupons_face_pre2, R.color.color_ed220b);
             }
-        }
-    }
-
-    /**
-     * 使用时间：大于72小时显示为“yy.mm.dd-yy.mm.dd”；
-     * 小于等于72小时且大于48小时显示为“yy.mm.dd到期”；
-     * 小于等于48小时且大于24小时显示为“明天到期”；
-     * 小于24小时显示为“仅剩hh:mm:ss”
-     */
-    private String formatData(MyCouponItemBean.DataDTO item) {
-        Calendar now = Calendar.getInstance();
-        Calendar end = Calendar.getInstance();
-        end.setTime(DateUtil.parseTime(item.getEndTime(), "yyyy-MM-dd HH:mm:ss"));
-        if (end.before(now)) {
-            return DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd");
-        }
-        long diff = end.getTimeInMillis() - now.getTimeInMillis();
-        if (diff > 72 * 60 * 60 * 1000) {
-            return DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd");
-        }
-        if (diff > 48 * 60 * 60 * 1000) {
-            return DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd") + "到期";
-        }
-        if (diff > 24 * 60 * 60 * 1000) {
-            return "明天到期";
-        }
-        return "仅剩" + DateUtil.hasFormatSeconds((int) diff);
-    }
-
-    private boolean isEffective(MyCouponItemBean.DataDTO item) {
-        Calendar now = Calendar.getInstance();
-        Calendar start = Calendar.getInstance();
-        if (StringUtil.isEmpty(item.getStartTime())) {
-            return false;
-        }
-        start.setTime(DateUtil.parseTime(item.getStartTime(), "yyyy-MM-dd HH:mm:ss"));
-        if (now.before(start)) {
-            return true;
-        } else {
-            return false;
         }
     }
 
