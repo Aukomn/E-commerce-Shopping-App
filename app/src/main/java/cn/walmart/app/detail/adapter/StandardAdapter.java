@@ -127,11 +127,17 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                 updateImageIcon(itemStepBinding, stepView);
                 itemStepBinding.ivStepAdd.setOnClickListener(v -> {
                     stepView.autoAdd();
+                    StandardUI mStandardUI = viewModel.standardUI.getValue();
+                    mStandardUI.step.setValue(stepView.getValue());
+                    viewModel.standardUI.setValue(mStandardUI);
                     itemStepBinding.editStepValue.setText(String.valueOf(stepView.getValue()));
                     updateImageIcon(itemStepBinding, stepView);
                 });
                 itemStepBinding.ivStepRemove.setOnClickListener(v -> {
                     stepView.autoRemove();
+                    StandardUI mStandardUI = viewModel.standardUI.getValue();
+                    mStandardUI.step.setValue(stepView.getValue());
+                    viewModel.standardUI.setValue(mStandardUI);
                     itemStepBinding.editStepValue.setText(String.valueOf(stepView.getValue()));
                     updateImageIcon(itemStepBinding, stepView);
                 });
@@ -147,6 +153,9 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                                 itemStepBinding.editStepValue.setSelection(itemStepBinding.editStepValue.getText().toString().length());
                             }
                             stepView.setValue(value);
+                            StandardUI mStandardUI = viewModel.standardUI.getValue();
+                            mStandardUI.step.setValue(stepView.getValue());
+                            viewModel.standardUI.setValue(mStandardUI);
                         } catch (Exception e) {
                             itemStepBinding.editStepValue.setText("0");
                         }
