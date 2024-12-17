@@ -466,7 +466,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                     CityChoiceInfo choiceCity = ShareInfo.getInstance().getSelectCity();
                     if (choiceCity != null && !TextUtils.isEmpty(choiceCity.getCityName())) {
                         String cityName = city_name.getText().toString();
-                        city_name.setText(choiceCity.getCityName());
+                        setSelectCityName(choiceCity.getCityName());
                         String searchText = mSearchBar.getEditText().getText().toString().trim();
                         if (!TextUtils.isEmpty(cityName) && !cityName.equals(choiceCity.getCityName())
                                 && !TextUtils.isEmpty(searchText)) {
@@ -716,7 +716,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         Log.v("sdaa", "111onLocationManagerAddressChange==");
         CityChoiceInfo selectCity = ShareInfo.getInstance().getSelectCity();
         if (selectCity != null) {
-            city_name.setText(selectCity.getCityName());
+            setSelectCityName(selectCity.getCityName());
         } else {
             setSelectLocationCity();
         }
@@ -733,8 +733,19 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         String areaCode = LocationManager.getInstance().getAreaCode();
         if (!TextUtils.isEmpty(city) && !TextUtils.isEmpty(areaCode) && areaCode.length() >= 6) {
             ShareInfo.getInstance().setSelectCity(new CityChoiceInfo(city, areaCode.substring(0, 4) + "00"));
-            city_name.setText(city);
+            setSelectCityName(city);
         }
+    }
+
+    /** 设置选中名称 */
+    private void setSelectCityName(String city) {
+        String shortCity;
+        if (city.length() <= 4) {
+            shortCity = city;
+        } else {
+            shortCity = city.substring(0, 3) + "…";
+        }
+        city_name.setText(shortCity);
     }
 
     @Override
@@ -845,7 +856,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
                 }
                 CityChoiceInfo selectCity = ShareInfo.getInstance().getSelectCity();
                 if (selectCity != null) {
-                    city_name.setText(selectCity.getCityName());
+                    setSelectCityName(selectCity.getCityName());
                 }
             }
         } else {
