@@ -104,6 +104,7 @@ public class AllkindTabsPopuWinsow {
                 }
                 EventBus.getDefault().post(new TabSelectEvent(mAllKindsAdapter,TabSelectEvent.EVENT_TYPE_CHANGED,selectPos));
                 mAllKindsAdapter.notifyDataSetChanged();
+                dismissPopupWindow();
             }
         });
         contentView.findViewById(R.id.empty_area).setOnClickListener(v -> popupWindow.dismiss());

@@ -105,10 +105,8 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
             AmountUtil.formatAmount(binding.tvPrice, it.hermesPrice != null && it.hermesPrice > 0 ? it.hermesPrice : it.price);
 
             if (it.secondary == null) {
-                it.step.setValue(1);
                 adapter.setNewData(Arrays.asList(it.main, it.step));
             } else {
-                it.step.setValue(1);
                 adapter.setNewData(Arrays.asList(it.main, it.secondary, it.step));
             }
 
@@ -139,6 +137,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        viewModel.standardTitle.setValue(viewModel.standardUI.getValue().getStandardBuild());
         binding = null;
     }
 

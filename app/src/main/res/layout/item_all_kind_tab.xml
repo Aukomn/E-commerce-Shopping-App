@@ -16,7 +16,7 @@
         android:lines="1"
         android:paddingLeft="10dp"
         android:paddingRight="10dp"
-        android:textSize="14sp" />
+        android:textSize="14dp" />
 
     <ImageView
         android:id="@+id/iv_tab_icon"

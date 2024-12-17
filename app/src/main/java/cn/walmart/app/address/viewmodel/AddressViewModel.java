@@ -247,20 +247,20 @@ public class AddressViewModel extends BaseViewModel {
                     String positioner = "";
                     StringBuffer sids = new StringBuffer();
                     List<Integer> storeDeliveryTypeList = new ArrayList<>();
-                    Map<Integer,Long> storeCoverageIdMap = new HashMap<>();
+                    Map<Integer, Long> storeCoverageIdMap = new HashMap<>();
                     if (storeIdTypeList != null && storeIdTypeList.size() > 0) {
                         for (StoreIdTypeBean storeIdTypeBean : storeIdTypeList) {
                             storeDeliveryTypeList.add(storeIdTypeBean.getDeliveryType());
-                            storeCoverageIdMap.put(storeIdTypeBean.getDeliveryType(),storeIdTypeBean.getStoreCoverageId());
+                            storeCoverageIdMap.put(storeIdTypeBean.getDeliveryType(), storeIdTypeBean.getStoreCoverageId());
                             positioners.add(storeIdTypeBean.getStoreId() + "-" + storeIdTypeBean.getDeliveryType() + "-" + storeIdTypeBean.getStoreDistance());
                         }
                         positioner = String.join(",", positioners);
                         //升序排序,然后获取storeCoverageId
                         Collections.sort(storeDeliveryTypeList);
-                        for (int i = 0 ;i<storeDeliveryTypeList.size();i++){
-                            if (i == 0){
+                        for (int i = 0; i < storeDeliveryTypeList.size(); i++) {
+                            if (i == 0) {
                                 sids.append(storeCoverageIdMap.get(storeDeliveryTypeList.get(i)));
-                            }else {
+                            } else {
                                 sids.append(",");
                                 sids.append(storeCoverageIdMap.get(storeDeliveryTypeList.get(i)));
                             }
@@ -303,12 +303,15 @@ public class AddressViewModel extends BaseViewModel {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .flatMap((Function<AddressListBean, ObservableSource<List<AddressListItem>>>) result -> {
-                    List<AddressListItem> addressInfos = result.getData();
-                    if (addressInfos == null) {
-                        addressInfos = new ArrayList<>();
+                    if (result != null && result.getSuccess() && result.getData() != null) {
+                        List<AddressListItem> addressInfos = result.getData();
+                        if (addressInfos == null) {
+                            addressInfos = new ArrayList<>();
+                        }
+                        ShareInfo.getInstance().setDeliveryAddressList(addressInfos);
+                        return Observable.just(addressInfos);
                     }
-                    ShareInfo.getInstance().setDeliveryAddressList(addressInfos);
-                    return Observable.just(addressInfos);
+                    return Observable.error(new Throwable("数据异常"));
                 });
     }
 

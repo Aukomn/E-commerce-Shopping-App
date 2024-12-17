@@ -41,7 +41,7 @@
         android:layout_alignParentRight="true"
         android:drawableRight="@mipmap/arrow_dark_big"
         android:drawablePadding="@dimen/dp_6"
-        android:text="暂无可用"
+        android:text="暂无可用优惠券"
         android:textColor="@color/color_999999"
         android:textSize="14sp" />
 

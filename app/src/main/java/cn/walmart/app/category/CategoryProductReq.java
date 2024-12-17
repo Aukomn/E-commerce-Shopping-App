@@ -212,7 +212,7 @@ public class CategoryProductReq {
         } else {
             params.put("positioner", ShareInfo.getInstance().getPositioner());
         }
-        if (!TextUtils.isEmpty(priceRange)) {
+        if (!TextUtils.isEmpty(priceRange) && !priceRange.equals("0,")) {
             params.put("priceRange", priceRange);
         }
         if (!TextUtils.isEmpty(sequenceId)) {
@@ -292,7 +292,7 @@ public class CategoryProductReq {
         } else {
             params.put("positioner", ShareInfo.getInstance().getPositioner());
         }
-        if (!TextUtils.isEmpty(priceRange) && !priceRange.equals("0.0,")) {
+        if (!TextUtils.isEmpty(priceRange) && !priceRange.equals("0,")) {
             params.put("priceRange", priceRange);
         }
         if (!TextUtils.isEmpty(sequenceId)) {
@@ -335,7 +335,7 @@ public class CategoryProductReq {
         } else {
             params.put("positioner", ShareInfo.getInstance().getPositioner());
         }
-        if (!TextUtils.isEmpty(priceRange)) {
+        if (!TextUtils.isEmpty(priceRange) && !priceRange.equals("0,")) {
             params.put("priceRange", priceRange);
         }
         if (!TextUtils.isEmpty(sequenceId)) {
