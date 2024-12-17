@@ -2,14 +2,14 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:gravity="center">
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="311dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginStart="32dp"
-        android:layout_marginEnd="32dp"
+        android:layout_centerInParent="true"
         android:background="@drawable/shape_12dp_solid_white"
         android:orientation="vertical"
         android:paddingTop="@dimen/dp_5"
@@ -46,7 +46,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginHorizontal="@dimen/dp_16"
+            android:layout_marginHorizontal="@dimen/dp_12"
             android:layout_marginTop="@dimen/dp_20"
             android:layout_marginBottom="@dimen/dp_16"
             android:orientation="horizontal">
@@ -55,9 +55,8 @@
                 android:id="@+id/tv_left"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/dp_40"
-                android:layout_marginStart="5dp"
-                android:layout_marginEnd="5dp"
                 android:layout_weight="1"
+                android:layout_marginHorizontal="@dimen/dp_4"
                 android:background="@drawable/shape_34dp_cancel"
                 android:gravity="center"
                 android:textColor="@color/main_tv_color"
@@ -69,14 +68,14 @@
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginLeft="@dimen/dp_8"
+                android:layout_marginHorizontal="@dimen/dp_4"
                 android:layout_weight="1"
                 android:background="@drawable/shape_34dp_delete"
                 android:gravity="center"
                 android:textColor="@color/white"
                 android:textSize="@dimen/sp_16"
                 android:textStyle="bold"
-                tools:text="确定" />
+                android:text="确定" />
         </LinearLayout>
     </LinearLayout>
 </RelativeLayout>

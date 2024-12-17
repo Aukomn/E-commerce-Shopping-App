@@ -1,6 +1,7 @@
 package cn.walmart.app.address.fragment;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -39,11 +40,10 @@ import cn.walmart.app.address.permission.ProxyApplyPermissions;
 import cn.walmart.app.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.dialog.AskDialog;
 import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
-import cn.walmart.app.popup.PromptNewPopup;
-import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.App;
 import cn.walmart.app.widget.listener.OnSingleClickListener;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
@@ -125,18 +125,19 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
                 break;
             case R.id.tv_load_location:
                 if (!locationAndGpsEnable()) {
-                    new PromptNewPopup(getContext())
-                            .setTitle("提示")
+                    new AskDialog(getActivity())
+                            .setDialogTitle("提示")
                             .setContent("获取当前地理位置失败，请确定您已打开定位服务")
                             .setLeftText("取消")
                             .setRightText("设置")
-                            .withRightClick(new View.OnClickListener() {
+                            .withRightClick(new AskDialog.ClickListener() {
                                 @Override
-                                public void onClick(View v) {
+                                public void onClick(Dialog dialog) {
+                                    dialog.dismiss();
                                     doApplyPermissions(getActivity());
                                 }
                             })
-                            .showPopupWindow();
+                            .show();
                 } else {
                     applyPermissionSuccess();
                 }
