@@ -36,7 +36,7 @@ import cn.walmart.app.utils.H5WebFragment;
 public class LinkDataUtil {
 
     public static void setLinkClick(BaseFragment mFragment, LinkBean bean) {
-        if (bean == null) return;
+        if (bean == null || bean.getType() == null) return;
         //1:外链 2商品详情 3:搜索 4:站内页 5:搜索 6:营销页 7: null 8：加车商品
         switch (bean.getType()) {
             case "1"://外链
