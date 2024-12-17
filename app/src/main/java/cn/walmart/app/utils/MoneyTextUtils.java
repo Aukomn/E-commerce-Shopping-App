@@ -9,7 +9,7 @@ import java.text.NumberFormat;
  */
 public class MoneyTextUtils {
     public static String toMoney2(double value) {
-        NumberFormat nf = new DecimalFormat("0.00");
+        NumberFormat nf = new DecimalFormat("0.##");
         String str = nf.format(value);
         return str;
     }
