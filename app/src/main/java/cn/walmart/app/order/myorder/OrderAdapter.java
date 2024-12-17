@@ -378,11 +378,14 @@ public class OrderAdapter extends BaseQuickAdapter<OrderListEntity, BaseViewHold
                     holder.getView(R.id.btn_remove_order).setVisibility(View.GONE);
 //                    holder.getView(R.id.tv_shanchudingdan).setVisibility(View.GONE);
                 }
-                if(item.operations.canReorderInvoice.display){
-                    holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
-                }else {
-                    holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+                if(!item.operations.canRequireInvoice.display){//开发票 判断是否再次开发票
+                    if(item.operations.canReorderInvoice.display){
+                        holder.getView(R.id.btn_make_invoice).setVisibility(View.VISIBLE);
+                    }else {
+                        holder.getView(R.id.btn_make_invoice).setVisibility(View.GONE);
+                    }
                 }
+
                 if(item.operations.canAfterSale.display){//申请售后
                     holder.getView(R.id.btn_ShenQSH).setVisibility(View.VISIBLE);
                 }else {
