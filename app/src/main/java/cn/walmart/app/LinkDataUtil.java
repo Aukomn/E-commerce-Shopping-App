@@ -41,16 +41,18 @@ public class LinkDataUtil {
         switch (bean.getType()) {
             case "1"://外链
                 String data = bean.getData();
-//                String data = "https://h5-qa-happ.walmartmobile.cn/index.html#/pages/activity/lucky-turntable?hermesId=2412080000062741&storeIds=2410170000000004&positioner=2410170000000004-1-0";
-                if (data.contains("/pages/activity/lucky-turntable")) {//大转盘，特殊处理
-                    if (AccountHelper.getInstance().isLogin()) {
-                        data += "&ut=" + AccountHelper.getInstance().getToken() + "&positioner=" + ShareInfo.getInstance().getPositioner();
-                        mFragment.start(H5WebFragment.getInstance(data));
+                if (!TextUtils.isEmpty(data)){
+                    //                String data = "https://h5-qa-happ.walmartmobile.cn/index.html#/pages/activity/lucky-turntable?hermesId=2412080000062741&storeIds=2410170000000004&positioner=2410170000000004-1-0";
+                    if (data.contains("/pages/activity/lucky-turntable")) {//大转盘，特殊处理
+                        if (AccountHelper.getInstance().isLogin()) {
+                            data += "&ut=" + AccountHelper.getInstance().getToken() + "&positioner=" + ShareInfo.getInstance().getPositioner();
+                            mFragment.start(H5WebFragment.getInstance(data));
+                        } else {
+                            goToLogin();
+                        }
                     } else {
-                        goToLogin();
+                        mFragment.start(H5WebFragment.getInstance(data));
                     }
-                } else {
-                    mFragment.start(H5WebFragment.getInstance(data));
                 }
                 break;
             case "2"://商品详情
