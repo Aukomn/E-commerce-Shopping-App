@@ -218,8 +218,18 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
         String areaCode = LocationManager.getInstance().getAreaCode();
         if (!TextUtils.isEmpty(city) && !TextUtils.isEmpty(areaCode) && areaCode.length() >= 6) {
             ShareInfo.getInstance().setSelectCity(new CityChoiceInfo(city, areaCode.substring(0, 4) + "00"));
-            city_name.setText(city);
+            setSelectCityName(city);
         }
+    }
+
+    private void setSelectCityName(String city) {
+        String shortCity;
+        if (city.length() <= 4) {
+            shortCity = city;
+        } else {
+            shortCity = city.substring(0, 3) + "…";
+        }
+        city_name.setText(shortCity);
     }
 
     @Override
@@ -231,7 +241,7 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
                     CityChoiceInfo choiceCity = ShareInfo.getInstance().getSelectCity();
                     if (choiceCity != null && !TextUtils.isEmpty(choiceCity.getCityName())) {
                         String cityName = city_name.getText().toString();
-                        city_name.setText(choiceCity.getCityName());
+                        setSelectCityName(choiceCity.getCityName());
                         String searchText = mSearchBar.getEditText().getText().toString().trim();
                         if (!TextUtils.isEmpty(cityName) && !cityName.equals(choiceCity.getCityName())
                                 && !TextUtils.isEmpty(searchText)) {
@@ -342,7 +352,7 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
         Log.v("sdaa", "111onLocationManagerAddressChange==");
         CityChoiceInfo selectCity = ShareInfo.getInstance().getSelectCity();
         if (selectCity != null && !TextUtils.isEmpty(selectCity.getCityName())) {
-            city_name.setText(selectCity.getCityName());
+            setSelectCityName(selectCity.getCityName());
         } else {
             setSelectLocationCity();
         }
@@ -412,7 +422,7 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
                 locationListItemAdapter.setNewData(mPoiInfos);
                 CityChoiceInfo selectCity = ShareInfo.getInstance().getSelectCity();
                 if (selectCity != null && !TextUtils.isEmpty(selectCity.getCityName())) {
-                    city_name.setText(selectCity.getCityName());
+                    setSelectCityName(selectCity.getCityName());
                 }
             }
         } else {
