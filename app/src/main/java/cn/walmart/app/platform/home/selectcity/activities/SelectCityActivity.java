@@ -35,6 +35,7 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
+import com.nostra13.universalimageloader.utils.L;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -43,6 +44,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import cn.walmart.app.R;
 import cn.walmart.app.bean.model.ShareInfo;
@@ -69,6 +71,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
     //文件名称
     private final static String CityFileName = "allcity.json";
+    private static final String LOCATION_KEY = "#";
 
     @Bind(R.id.total_city_lv)
     private ListView totalCityLv;
@@ -84,9 +87,10 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
     SeaEditText edit_text;
 
     private Handler handler;
+    @Bind(R.id.tv_over)
     private TextView overlay; // 对话框首字母TextView
     private OverlayThread overlayThread; // 显示首字母对话框
-    private boolean mReady = false;
+    //    private boolean mReady = false;
     private boolean isScroll = false;
 
     private HashMap<String, Integer> alphaIndexer;// 存放存在的汉语拼音首字母和与之对应的列表位置
@@ -105,7 +109,6 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
     // 从哪个页面进来的
     private String fromTag = "";
-    private int headCount = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -154,15 +157,13 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
         totalCityLv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                if (position > 0) {
-                    CityEntity cityEntity = dataCityList.get(position - headCount);
-                    showSetCityDialog(cityEntity.getName(), cityEntity.getCityCode());
-                }
-
+                CityEntity cityEntity = dataCityList.get(position);
+                if (LOCATION_KEY.equals(cityEntity.getKey())) return;
+                showSetCityDialog(cityEntity.getName(), cityEntity.getCityCode());
             }
         });
         lettersLv.setOnTouchingLetterChangedListener(new LetterListViewListener());
-        initOverlay();
+//        initOverlay();
 
         back.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -202,6 +203,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 //            lettersLv.setVisibility(View.GONE);
             for (int i = 0; i < totalCityList.size(); i++) {
                 CityEntity cityEntity = totalCityList.get(i);
+                if (LOCATION_KEY.equals(cityEntity.getKey())) continue;
                 if (cityEntity.getName().contains(content) || cityEntity.getPinyin().contains(content)
                         || cityEntity.getFirst().contains(content)) {
                     dataCityList.add(cityEntity);
@@ -253,7 +255,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 //                    if (!cityEntity.getKey().equals("0") && !cityEntity.getKey().equals("1")) {
 //                        curCityList.add(cityEntity);
 //                    }
-                    if (key.equals("0")) continue;//过滤定位
+//                    if (key.equals("0")) continue;//过滤定位
                     totalCityList.add(cityEntity);
                 }
             }
@@ -280,16 +282,18 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
             return;
         }
 
-        if (mReady) {
+        if (firstVisibleItem >= 0) {
             String key = getAlpha(dataCityList.get(firstVisibleItem).getKey());
-            if (key != null && (key.equals("定位") || key.equals("热门"))) {
-                return;
-            }
-            overlay.setText(key);
-            overlay.setVisibility(View.VISIBLE);
-            handler.removeCallbacks(overlayThread);
-            // 延迟让overlay为不可见
-            handler.postDelayed(overlayThread, 700);
+//            if (key != null && (key.equals("定位") || key.equals("热门"))) {
+//                return;
+//            }
+            if (TextUtils.isEmpty(key)) return;
+//            overlay.setText(key);
+            lettersLv.setSelectItem(key);
+//            overlay.setVisibility(View.VISIBLE);
+//            handler.removeCallbacks(overlayThread);
+//            // 延迟让overlay为不可见
+//            handler.postDelayed(overlayThread, 700);
         }
     }
 
@@ -300,7 +304,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
         private Context context;
 
         private List<CityEntity> cityList = new ArrayList<>();
-        private List<CityEntity> hotCityList;
+        //        private List<CityEntity> hotCityList;
         private LayoutInflater inflater;
         final int VIEW_TYPE = 2;
         final int VIEW_TYPE_LOCATION = 0;
@@ -328,6 +332,9 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                     alphaIndexer.put(name, i);
                 }
             }
+            List<String> keys = cityList.stream().filter(e -> !TextUtils.isEmpty(e.getKey()))
+                    .map(CityEntity::getKey).distinct().collect(Collectors.toList());
+            lettersLv.updateData(keys);
             notifyDataSetChanged();
         }
 
@@ -338,12 +345,12 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
         @Override
         public int getItemViewType(int position) {
-            return position == 0 ? VIEW_TYPE_LOCATION : VIEW_TYPE_CITY;
+            return LOCATION_KEY.equals(cityList.get(position).getKey()) ? VIEW_TYPE_LOCATION : VIEW_TYPE_CITY;
         }
 
         @Override
         public int getCount() {
-            return cityList == null ? 1 : cityList.size() + 1;
+            return cityList == null ? 0 : cityList.size();
         }
 
         @Override
@@ -360,7 +367,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
         public View getView(int position, View convertView, ViewGroup parent) {
             ViewHolder holder;
             int viewType = getItemViewType(position);
-            if (viewType == 0) { // 定位
+            if (viewType == VIEW_TYPE_LOCATION) { // 定位
                 convertView = inflater.inflate(R.layout.select_city_location_item, null);
 
                 TextView getLocationTv = convertView.findViewById(R.id.cur_city_re_get_location_tv);
@@ -432,7 +439,6 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 } else {
                     holder = (ViewHolder) convertView.getTag();
                 }
-                position = position - headCount;//过滤掉定位position
                 CityEntity cityEntity = cityList.get(position);
                 holder.cityKeyTv.setVisibility(View.VISIBLE);
                 holder.cityKeyTv.setText(getAlpha(cityEntity.getKey()));
@@ -544,6 +550,14 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 }
             }
         };
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (handler != null) {
+            handler.removeCallbacksAndMessages(null);
+        }
+        super.onDestroy();
     }
 
     //定位所需权限
@@ -684,8 +698,8 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
      * 获得首字母
      */
     private String getAlpha(String key) {
-        if (key.equals("0")) {
-            return "定位";
+        if (key.equals(LOCATION_KEY)) {
+            return "#";
         } else if (key.equals("1")) {
             return "热门";
         } else {
@@ -694,40 +708,42 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
     }
 
 
-    /**
-     * 初始化汉语拼音首字母弹出提示框
-     */
-    private void initOverlay() {
-        mReady = true;
-        LayoutInflater inflater = LayoutInflater.from(this);
-        overlay = (TextView) inflater.inflate(R.layout.overlay, null);
-        overlay.setVisibility(View.INVISIBLE);
-        WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                WindowManager.LayoutParams.TYPE_APPLICATION,
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
-                        | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
-                PixelFormat.TRANSLUCENT);
-        WindowManager windowManager = (WindowManager) this
-                .getSystemService(Context.WINDOW_SERVICE);
-        windowManager.addView(overlay, lp);
-    }
+//    /**
+//     * 初始化汉语拼音首字母弹出提示框
+//     */
+//    private void initOverlay() {
+//        mReady = true;
+//        LayoutInflater inflater = LayoutInflater.from(this);
+//        overlay = (TextView) inflater.inflate(R.layout.overlay, null);
+//        overlay.setVisibility(View.INVISIBLE);
+//        WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
+//                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+//                WindowManager.LayoutParams.TYPE_APPLICATION,
+//                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+//                        | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
+//                PixelFormat.TRANSLUCENT);
+//        WindowManager windowManager = (WindowManager) this
+//                .getSystemService(Context.WINDOW_SERVICE);
+//
+//        windowManager.addView(overlay, lp);
+//    }
 
 
     private class LetterListViewListener implements
             LetterListView.OnTouchingLetterChangedListener {
 
         @Override
-        public void onTouchingLetterChanged(final String s) {
+        public void onTouchingLetterChanged(final String s, float y) {
             isScroll = false;
             if (alphaIndexer.get(s) != null) {
                 int position = alphaIndexer.get(s);
                 totalCityLv.setSelection(position);
-                overlay.setText(s);
-                overlay.setVisibility(View.VISIBLE);
-                handler.removeCallbacks(overlayThread);
-                // 延迟让overlay为不可见
-                handler.postDelayed(overlayThread, 700);
+//                overlay.setY(y);
+//                overlay.setText(s);
+//                overlay.setVisibility(View.VISIBLE);
+//                handler.removeCallbacks(overlayThread);
+//                // 延迟让overlay为不可见
+//                handler.postDelayed(overlayThread, 700);
             }
         }
     }

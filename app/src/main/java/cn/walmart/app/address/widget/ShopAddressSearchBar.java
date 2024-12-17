@@ -246,7 +246,7 @@ public class ShopAddressSearchBar extends RelativeLayout {
             return;
         }
         if (mSearchFragment == null) {
-            mSearchFragment = new AddressSearchFragment(mFragment.getContext());
+            mSearchFragment = new AddressSearchFragment(getContext());
             mSearchFragment.setSearchBar(this);
             mSearchFragment.setAddressSearchHandler(mAddressSearchHandler);
             FragmentTransaction transaction = mFragment.getChildFragmentManager().beginTransaction();
