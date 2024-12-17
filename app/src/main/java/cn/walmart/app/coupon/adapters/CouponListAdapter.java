@@ -34,7 +34,6 @@ import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO, BaseViewHolderExt> {
 
     private String couponType = "";
-
     public CouponListAdapter(@Nullable List<MyCouponItemBean.DataDTO> data, String couponType) {
         super(R.layout.coupons_list_item, data);
         this.couponType = couponType;
@@ -74,8 +73,8 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
         helper.setText(R.id.tv_coupons_time2, DateUtil.formatTime(item.getStartTime(), "yyyy.MM.dd") + " - " + DateUtil.formatTime(item.getEndTime(), "yyyy.MM.dd"));
 //        helper.setText(R.id.tv_coupons_face, item.getFaceValue() + "");
 //        helper.setText(R.id.tv_coupons_face2, item.getFaceValue() + "");
-        AmountUtil.formatCouponAmount(helper.getView(R.id.tv_coupons_face),Double.valueOf(item.getFaceValue()));
-        AmountUtil.formatCouponAmount(helper.getView(R.id.tv_coupons_face2),Double.valueOf(item.getFaceValue()));
+        AmountUtil.formatCouponAmount(helper.getView(R.id.tv_coupons_face), Double.valueOf(item.getFaceValue()));
+        AmountUtil.formatCouponAmount(helper.getView(R.id.tv_coupons_face2), Double.valueOf(item.getFaceValue()));
         if (item.getUseLimit() != 0) {
             helper.setText(R.id.tv_coupons_rule, String.format("满%s可用", item.getUseLimit()));
             helper.setText(R.id.tv_coupons_rule2, String.format("满%s可用", item.getUseLimit()));
@@ -152,33 +151,13 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                 helper.setGone(R.id.lila1, false);
                 helper.setGone(R.id.lila2, true);
                 helper.setText(R.id.tv_tishi2, "未到生效日期");
-                helper.setText(R.id.tv_shiyong2, "未生效");
-                helper.getView(R.id.viewclick13).setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-
-                    }
-                });
-                helper.getView(R.id.viewclick23).setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-
-                    }
-                });
-                helper.getView(R.id.viewclick1).setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-
-                    }
-                });
-                helper.getView(R.id.viewclick2).setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-
-                    }
-                });
-                helper.setTextColorRes(R.id.tv_shiyong2, R.color.color_c9cdcf);
-                helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_c9cdcf2_co_34);
+                helper.setText(R.id.tv_shiyong2, "适用商品");
+                helper.addOnClickListener(R.id.viewclick13);
+                helper.addOnClickListener(R.id.viewclick23);
+                helper.addOnClickListener(R.id.viewclick1);
+                helper.addOnClickListener(R.id.viewclick2);
+//                helper.setTextColorRes(R.id.tv_shiyong2, R.color.color_c9cdcf);
+//                helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_c9cdcf2_co_34);
             } else {
                 helper.setText(R.id.tv_shiyong, "去使用");
                 helper.setText(R.id.tv_shiyong2, "去使用");

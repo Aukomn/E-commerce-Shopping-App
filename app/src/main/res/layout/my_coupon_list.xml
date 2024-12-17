@@ -8,12 +8,13 @@
     android:background="@color/color_F3F5F6"
     android:orientation="vertical"
     app:srlReboundDuration="600">
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_coupons_list"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:overScrollMode="never"
-            android:scrollbars="none"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/coupons_list_item" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_coupons_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/coupons_list_item" />
 </com.scwang.smartrefresh.layout.SmartRefreshLayout>

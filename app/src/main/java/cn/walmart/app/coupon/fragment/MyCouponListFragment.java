@@ -16,6 +16,7 @@ import com.scwang.smartrefresh.layout.SmartRefreshLayout;
 import com.sobot.chat.api.apiUtils.GsonUtil;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
+import org.greenrobot.eventbus.EventBus;
 import org.json.JSONObject;
 
 import cn.walmart.app.R;
@@ -26,6 +27,8 @@ import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.coupon.adapters.CouponListAdapter;
 import cn.walmart.app.coupon.bean.CouponItemBean;
 import cn.walmart.app.coupon.bean.MyCouponItemBean;
+import cn.walmart.app.event.TabBarEvent;
+import cn.walmart.app.platform.MainFragment;
 import cn.walmart.app.platform.improveorder.ImproveOrderFragment;
 import cn.walmart.app.utils.JsonHelper;
 import cn.walmart.app.utils.ToastUtil;

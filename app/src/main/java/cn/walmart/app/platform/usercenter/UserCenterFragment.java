@@ -148,7 +148,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     @BindView(R.id.tv_login_or_register)
     TextView mLoginWithRegisterTV;
     @BindView(R.id.badge_view)
-    View badgeView;
+    BadgeValueTextView badgeView;
     @BindView(R.id.tv_pre_payment_badge)
     BadgeValueTextView mPrePaymentBadgeTV;
 
@@ -607,9 +607,9 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 .subscribe(unreadMsgBaseReq -> {
                     hideLoading();
                     if (unreadMsgBaseReq.isSuccess() && unreadMsgBaseReq.getData() != null) {
+                        badgeView.setVisibility(unreadMsgBaseReq.getData().unReadMsgCount > 0 ? View.VISIBLE : View.GONE);
                         if (unreadMsgBaseReq.getData().unReadMsgCount > 0) {
-                            badgeView.setVisibility(View.VISIBLE);
-                            iv_message.setImageResource(R.mipmap.iv_message_black);
+                            badgeView.setText(unreadMsgBaseReq.getData().unReadMsgCount + "");
                             return;
                         }
                     }
@@ -850,7 +850,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                     } else {
                                         tv_goods_count.setVisibility(View.GONE);
                                     }
-                                    int[] addloaction=new int[2];
+                                    int[] addloaction = new int[2];
                                     v.getLocationOnScreen(addloaction);
 
                                     WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper = new WidgetsGoodsCommonsHelper(mFragment);
