@@ -1660,33 +1660,15 @@ public class PlatformHomeFragment extends BaseFragment {
 
     //登录登出需要刷新首页，更新团长状态
     @Subscribe(threadMode = ThreadMode.MAIN)
-    public void onLoginSuccess(LoginSuccessEvent loginSuccessEvent) {
-        //根据定位获取店铺，positioner
-//        if (locationEnable() && isGpsOPen(getContext())) {
-//            rl_new_location.setVisibility(View.GONE);
-//            homePageLocation(true);
-//        } else {
-//            rl_new_location.setVisibility(View.VISIBLE);
-//            //自动弹位置授权
-//            boolean isFirstCome = PreferenceUtil.getBoolean(getContext(), "first_come", true);
-//            if (isFirstCome) {
-//                rl_new_location.findViewById(R.id.tv_location_open).performClick();
-//                PreferenceUtil.putBoolean(getContext(), "first_come", false);
-//            }
-//            homePageLocation(true);
-//        }
-        //登录成功，不刷新地址，但是要刷新CMS组件
-        getWidgetsInfo(true, type, id);
-        getUnreadMsg();
-    }
-
-    @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLogoutSuccess(UserEvent userEvent) {
 //        if (locationEnable() && isGpsOPen(getContext())) {
 //            getWidgetsInfo(true);
 //        }
         if (userEvent.getType() == UserEvent.TYPE_LOGIN) {//登录
             mAddressViewModel.getAddressList(this, null);
+            //登录成功，不刷新地址，但是要刷新CMS组件
+            getWidgetsInfo(true, type, id);
+            getUnreadMsg();
         } else if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {//登出
             //登出直接隐藏未读消息，减少接口请求
             badgeValueTextView.setVisibility(View.GONE);
