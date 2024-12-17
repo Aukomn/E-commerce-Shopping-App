@@ -2971,7 +2971,7 @@ public interface ApiService2 {
                                                                 @Query("storeId") String storeId);
 
     @GET("/ouser-web/frontapi/coverage/getDeliveryTime")
-    Observable<BaseReq<GoodsDelivery>> getDeliveryTimeNew(@Query("positioner") String positioner, @Query("storeId") String storeId);
+    Observable<BaseReq<GoodsDelivery>> getDeliveryTimeNew(@Query("positioner") String positioner, @Query("storeId") String storeId,@Query("sids") String sids);
 
     //选择配送时间
     @POST("/frontier-trade-web/frontapi/checkout/user/delivery/update")
