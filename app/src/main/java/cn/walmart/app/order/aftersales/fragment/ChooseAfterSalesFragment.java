@@ -181,7 +181,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
     private static final int REQUEST_CODE_TAKE_PHOTO = 1;
     private static final int REQUEST_CODE_CHOICE_PHOTO = 2;
     private AddressViewModel mAddressViewModel;
-String returnFlag;
+    String returnFlag;
     Uri photoUri;
 
     @Override
@@ -307,18 +307,24 @@ String returnFlag;
             for (int index = 0; index < selectresultlist.size(); index++) {
                 addresult = BigDecimalUtils.add1(addresult, selectresultlist.get(index).getTotalAmount()).toString();
             }
-            Log.v("--->selectresultlist", "6");
-            tvPrice.setText("¥ " + addresult);
+
+            tvPrice.setText(PriceUtils.formatPrice(addresult));
             chooseAfterSalesAdapter.setChoosepercent(new ChooseAfterSalesAdapter.Choosepercent() {
                 @Override
-                public void selectResult() {
+                public void selectResultVoid() {
                     addresult = "0";
                     for (int index = 0; index < selectresultlist.size(); index++) {
                         addresult = BigDecimalUtils.add1(addresult, selectresultlist.get(index).getTotalAmount()).toString();
                     }
-                    double addresultprice=myorderdetailOrderBean.getData().getOrderShareAmount().getAmountSharePackaging()+Double.parseDouble(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee());
-                    double priceAll=Double.parseDouble(addresult)+addresultprice;
-                    tvPrice.setText(PriceUtils.formatPrice(priceAll));
+                    if(returnFlag.equals("1")){
+                        double addresultprice=myorderdetailOrderBean.getData().getOrderShareAmount().getAmountSharePackaging()+Double.parseDouble(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee());
+                        double priceAll=Double.parseDouble(addresult)+addresultprice;
+                        tvPrice.setText(PriceUtils.formatPrice(priceAll));
+                    }else {
+                        double priceAll=Double.parseDouble(addresult);
+                        tvPrice.setText(PriceUtils.formatPrice(priceAll));
+                    }
+
 
                 }
             });
@@ -517,15 +523,15 @@ String returnFlag;
                         if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
                             if(!TextUtils.isEmpty(selectresultlist.get(index).getProportion())){
                                 Log.d("===getProportion==","=2="+selectresultlist.get(index).getProportion());
-                                String amount=BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice()).toString();
+                                String amount=BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString();
                                 Log.d("===getProportion==","==amount=="+amount);
                                 double amountall=Double.parseDouble(selectresultlist.get(index).getProportion())*Double.parseDouble(amount);
                                 itemListDTO.setApplyUnionReturnAmount(amountall+"");
                             }else {
-                                itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice()).toString());
+                                itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString());
                             }
                         }else {
-                            itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice()).toString());
+                            itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString());
                         }
                     }
                     Log.d("===getProportion==","==1=="+selectresultlist.get(index).getProportion());
@@ -647,12 +653,11 @@ String returnFlag;
                         if (myorderdetailOrderBean.getCode().equals("0")) {
                             tv_name_phone.setText(myorderdetailOrderBean.getData().getGoodReceiverName() + "  " + myorderdetailOrderBean.getData().getGoodReceiverMobile());
                             tv_address.setText(myorderdetailOrderBean.getData().getFullGoodReceiverAddress());
-
                             if(returnFlag.equals("1")){
                                 if (!TextUtils.isEmpty(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee())) {
                                     tv_return_fee.setVisibility(View.VISIBLE);
                                     tv_return_fee.setText("(包装费" + PriceUtils.formatPrice(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountSharePackaging()) + ",运费" +PriceUtils.formatPrice(Double.parseDouble(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee()))+ ")");
-                                   double peiceall=0;
+                                    double peiceall=0;
                                     for (int index = 0; index < selectresultlist.size(); index++) {
                                         peiceall =peiceall+Double.parseDouble(selectresultlist.get(index).getTotalAmount());
                                     }

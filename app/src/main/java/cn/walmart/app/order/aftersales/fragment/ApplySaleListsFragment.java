@@ -274,7 +274,9 @@ public class ApplySaleListsFragment extends BaseFragment {
                 String total="0";
 
                 List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO> selectlist = new ArrayList<>();
+                String selecttotalAll="0";
                 for (int index = 0; index < itemsDTOList.size(); index++) {
+                    selecttotalAll=BigDecimalUtils.add1(selecttotalAll,itemsDTOList.get(index).getSupportedReturnTypes().get(0).getAvailableReturnProductItemNum()).setScale( 0, BigDecimal.ROUND_DOWN).toString();
 
                     if (itemsDTOList.get(index).checked.equals("1")) {
                         total=BigDecimalUtils.add1(total,itemsDTOList.get(index).getSupportedReturnTypes().get(0).getAvailableReturnProductAmount()).toString();
@@ -291,15 +293,17 @@ public class ApplySaleListsFragment extends BaseFragment {
                     return;
                 }
 
-                Log.v("--->returnFlag","returnFlag="+returnFlag);
+                Log.d("=====selecttotal==",selecttotalAll+"=="+selecttotal+"==="+total);
                 if(returnFlag.equals("1")){
-                    if(BigDecimalUtils.compareBig2(selecttotal,total)==0){
+                    if(BigDecimalUtils.compareBig2(selecttotal,selecttotalAll)==0){
+                        Log.d("=====selecttotal==",selecttotalAll+"=222="+selecttotal+"==="+total);
+                        returnFlag="1";
 
                     }else {
                         returnFlag="0";
                     }
                 }
-                Log.d("====申请售后===","===选择退货商品=="+extField1Order);
+                Log.d("====申请售后===",returnFlag+"===选择退货商品=="+extField1Order);
 
                 startWithPop(ChooseAfterSalesFragment.newInstance(orderCode, new Gson().toJson(selectlist), storeId,returnFlag,extField1Order));
 

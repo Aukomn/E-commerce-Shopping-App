@@ -26,7 +26,9 @@
             android:id="@+id/btn_close_shop"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_12"
+            android:padding="@dimen/dp_10"
+            android:layout_marginTop="2dp"
+            android:layout_marginRight="2dp"
             android:layout_alignParentRight="true"
             android:src="@mipmap/close_x_black_new" />
     </RelativeLayout>
@@ -78,9 +80,10 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="61dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:layout_marginBottom="@dimen/dp_12"
+        android:paddingTop="@dimen/dp_8"
+        android:paddingBottom="@dimen/dp_12"
         android:orientation="horizontal">
         <Button
             android:id="@+id/btn_cancle_shop"
