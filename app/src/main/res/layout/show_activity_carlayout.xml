@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="@drawable/shape_bg_white_top_co_12">
+    android:background="@drawable/shape_bg_white_top_co_16">
 
     <RelativeLayout
         android:layout_width="match_parent"
