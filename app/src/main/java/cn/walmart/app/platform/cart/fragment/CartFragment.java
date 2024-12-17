@@ -1689,10 +1689,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 price_tip.setVisibility(View.GONE);
             }
             try {
-                baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(Double.min(itemListBean.getPrice(), !TextUtils.isEmpty(itemListBean.getHermesPrice()) ? Double.parseDouble(itemListBean.getHermesPrice()) : itemListBean.getPrice()) + "")));
+                baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(Double.min(itemListBean.getPrice(), !TextUtils.isEmpty(itemListBean.getHermesPrice()) ? Double.parseDouble(itemListBean.getHermesPrice()) : itemListBean.getPrice()) + ""),true));
 //                AppCommonValueUtils.setTextPriceNoUnit(mContext, baseViewHolder.getView(R.id.price1), Double.min(itemListBean.getPrice(), !TextUtils.isEmpty(itemListBean.getHermesPrice()) ? Double.parseDouble(itemListBean.getHermesPrice()) : itemListBean.getPrice()), 18, 12);
             } catch (Exception e) {
-                baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(itemListBean.getPrice()) + ""));
+                baseViewHolder.setText(R.id.price1, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(itemListBean.getPrice()) + "",true));
 
                 e.printStackTrace();
             }
