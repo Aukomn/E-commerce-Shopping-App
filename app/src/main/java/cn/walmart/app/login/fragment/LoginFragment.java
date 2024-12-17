@@ -30,6 +30,7 @@ import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.login.bean.DeviceInfo;
 import cn.walmart.app.utils.CacheUtil;
+import cn.walmart.app.utils.NetworkUtils;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.dialog.PrivacyPolicyDialog;
@@ -40,6 +41,7 @@ import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TimeZone;
 
 import butterknife.BindView;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -83,6 +85,8 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
 
     private WXLoginItem WXItem;
     private String shareCode;
+    private String sourceType;
+    private String sourceParameter;
 
     @Override
     public void onSupportVisible() {
@@ -148,6 +152,8 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
             }
         });
         shareCode = CacheUtil.getObject(App.getInstance(), "shareCode");
+        sourceType = CacheUtil.loadPrefsString(App.getInstance(), "sourceType", "");
+        sourceParameter = CacheUtil.loadPrefsString(App.getInstance(), "sourceParameter", "");
 //        invitation_code.setText(shareCode);
         EventBus.getDefault().register(this);
         getEncryption();
@@ -326,7 +332,9 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
                 .subscribe(loginResult -> {
                     hideLoading();
                     if (loginResult != null && loginResult.getSuccess()) {//成功
-//                        CacheUtil.removePrefs(App.getInstance(), "shareCode");
+                        CacheUtil.removePrefs(App.getInstance(), "shareCode");
+                        CacheUtil.removePrefs(App.getInstance(), "sourceType");
+                        CacheUtil.removePrefs(App.getInstance(), "sourceParameter");
                         //登陆成功 取得token
                         String token = loginResult.getData().getUt();
                         EventBus.getDefault().post(new LoginSuccessEvent(token, this));
@@ -351,11 +359,14 @@ public class LoginFragment extends LoginBaseFragment implements View.OnClickList
     }
 
     private String getDeviceInfo() {
+        String ip = NetworkUtils.getWiFiIPAddress(getContext());
+        if (StringUtil.isEmpty(ip)) {
+            ip = NetworkUtils.getLocalIPAddress();
+        }
         return new Gson().toJson(
-                new DeviceInfo(
-                        DeviceUtil.getAndroidOsVersion(),
-                        DeviceUtil.getBrand(),
-                        DeviceUtil.getModel(),
+                new DeviceInfo(ip, DeviceUtil.getModel(), "", DeviceUtil.getAndroidOsVersion(), "Android",
+                        TimeZone.getDefault().getID(), sourceType, sourceParameter,
+                        DeviceUtil.getModel(), DeviceUtil.getBrand(),
                         ShareInfo.getInstance().getProvinceName() +
                                 ShareInfo.getInstance().getCityName() +
                                 ShareInfo.getInstance().getAreaName() +

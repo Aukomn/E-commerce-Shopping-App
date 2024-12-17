@@ -8,32 +8,65 @@ import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import cn.walmart.app.platform.home.selectcity.utils.DisplayUtil;
 
 
 public class LetterListView extends View {
 
     OnTouchingLetterChangedListener onTouchingLetterChangedListener;
-    public static String[] b = {"#","A", "B", "C", "D", "E", "F", "G", "H", "J", "K",
-            "L", "M", "N", "P", "Q", "R", "S", "T", "W", "X", "Y", "Z"};
+    public List<String> data = new ArrayList<>();
     int choose = -1;
     Paint paint = new Paint();
     boolean showBkg = false;
     private Context mContext;
+    private int singleHeight;
+    private int bgPaddingSize;
+    private Paint paintCircle;
+    private int radius;
 
     public LetterListView(Context context, AttributeSet attrs, int defStyle) {
         super(context, attrs, defStyle);
         this.mContext = context;
+        init(context);
     }
 
     public LetterListView(Context context, AttributeSet attrs) {
         super(context, attrs);
         this.mContext = context;
+        init(context);
     }
 
     public LetterListView(Context context) {
         super(context);
         this.mContext = context;
+        init(context);
+    }
+
+    private void init(Context context) {
+        singleHeight = DisplayUtil.dip2px(mContext, 23);
+        bgPaddingSize = DisplayUtil.dip2px(mContext, 4);
+        paintCircle = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paintCircle.setColor(Color.parseColor("#0787F3"));
+        paintCircle.setStyle(Paint.Style.FILL);
+        radius = DisplayUtil.dip2px(mContext, 10);
+    }
+
+    public void updateData(List<String> keys) {
+        data.clear();
+        data.addAll(keys);
+        if (!keys.isEmpty()) {
+            setSelectItem(keys.get(0));
+        } else {
+            invalidate();
+        }
+    }
+
+    public void setSelectItem(String selectKey) {
+        this.choose = data.indexOf(selectKey);
+        invalidate();
     }
 
     @Override
@@ -42,16 +75,27 @@ public class LetterListView extends View {
         if (showBkg) {
             canvas.drawColor(Color.parseColor("#40000000"));
         }
-        int height = getHeight();
+//        int height = getHeight();
         int width = getWidth();
-        int singleHeight = height / b.length;
-        for (int i = 0; i < b.length; i++) {
-            paint.setColor(Color.parseColor("#111314"));
+        if (data.isEmpty()) return;
+//        int singleHeight = height / data.size();
+
+        for (int i = 0; i < data.size(); i++) {
+//            boolean isSelected = i == choose;
+            boolean isSelected = false;
+            paint.setColor(Color.parseColor(isSelected ? "#FFFFFF" : "#111314"));
             paint.setTextSize(DisplayUtil.sp2px(mContext, 12));
             paint.setAntiAlias(true);
-            float xPos = width / 2 - paint.measureText(b[i]) / 2;
+
+            float xPos = width / 2 - paint.measureText(data.get(i)) / 2;
             float yPos = singleHeight * i + singleHeight;
-            canvas.drawText(b[i], xPos, yPos, paint);
+
+            if (isSelected) {
+                canvas.drawCircle(width / 2, yPos - bgPaddingSize, radius, paintCircle);
+            }
+
+            canvas.drawText(data.get(i), xPos, yPos, paint);
+
             paint.reset();
         }
     }
@@ -62,13 +106,13 @@ public class LetterListView extends View {
         final float y = event.getY();
         final int oldChoose = choose;
         final OnTouchingLetterChangedListener listener = onTouchingLetterChangedListener;
-        final int c = (int) (y / getHeight() * b.length);
+        final int c = (int) (y / (singleHeight * (1 + data.size())) * data.size());
         switch (action) {
             case MotionEvent.ACTION_DOWN:
-                showBkg = true;
+//                showBkg = true;
                 if (oldChoose != c && listener != null) {
-                    if (c >= 0 && c < b.length) {
-                        listener.onTouchingLetterChanged(b[c]);
+                    if (c >= 0 && c < data.size()) {
+                        listener.onTouchingLetterChanged(data.get(c), y + singleHeight + singleHeight / 2);
                         choose = c;
                         invalidate();
                     }
@@ -76,8 +120,8 @@ public class LetterListView extends View {
                 break;
             case MotionEvent.ACTION_MOVE:
                 if (oldChoose != c && listener != null) {
-                    if (c >= 0 && c < b.length) {
-                        listener.onTouchingLetterChanged(b[c]);
+                    if (c >= 0 && c < data.size()) {
+                        listener.onTouchingLetterChanged(data.get(c), y + singleHeight + singleHeight / 2);
                         choose = c;
                         invalidate();
                     }
@@ -85,7 +129,7 @@ public class LetterListView extends View {
                 break;
             case MotionEvent.ACTION_UP:
                 showBkg = false;
-                choose = -1;
+//                choose = -1;
                 invalidate();
                 break;
         }
@@ -103,7 +147,7 @@ public class LetterListView extends View {
     }
 
     public interface OnTouchingLetterChangedListener {
-        void onTouchingLetterChanged(String s);
+        void onTouchingLetterChanged(String s, float y);
     }
 
 }
