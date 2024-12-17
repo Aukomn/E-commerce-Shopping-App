@@ -59,7 +59,7 @@
                 android:layout_marginLeft="@dimen/dp_3"
                 android:button="@drawable/tick_selector"
                 android:lineSpacingExtra="@dimen/dp_5"
-                android:textColor="@color/color_666666"
+                android:textColor="#111314"
                 android:textSize="@dimen/sp_13"
                 tools:text="互联网诊疗风险告知及知情同意书互联网诊疗风险告知及知情同意书互联网诊疗风险告知及知情同意书" />
 

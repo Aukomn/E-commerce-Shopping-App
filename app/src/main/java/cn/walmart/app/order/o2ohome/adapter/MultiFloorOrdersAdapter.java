@@ -114,7 +114,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         ll_package_price_sub.setVisibility(isMultiFloor ? View.VISIBLE : View.GONE);
         //订单类型 1极速达
         int deliveryType = item.getDeliveryType();
-        helper.setGone(R.id.iv_reach_time_arrow, deliveryType == 1);
+        helper.setGone(R.id.iv_reach_time_arrow, deliveryType != 3);
         if(deliveryType == 1){
             helper.setBackgroundRes(R.id.tv_shop_type, R.mipmap.delivery_type_1_icon);
         } else if (deliveryType == 2) {

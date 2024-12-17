@@ -33,20 +33,20 @@
 
             <ImageView
                 android:id="@+id/iv_close"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
                 android:layout_alignParentRight="true"
                 android:layout_centerVertical="true"
                 android:layout_marginTop="12dp"
                 android:layout_marginRight="12dp"
-                android:src="@mipmap/popup_close_icon" />
+                android:src="@mipmap/close_x_black" />
         </RelativeLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="16dp"
-            android:layout_marginTop="@dimen/dp_12"
+            android:layout_marginTop="@dimen/dp_8"
             android:text="放置位置"
             android:textColor="#ff111314"
             android:textSize="14sp" />
@@ -57,7 +57,7 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="16dp"
             android:layout_marginRight="16dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             android:overScrollMode="never"
             android:scrollbars="none"
             tools:itemCount="4"
@@ -67,7 +67,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="16dp"
-            android:layout_marginTop="@dimen/dp_24"
+            android:layout_marginTop="@dimen/dp_15"
             android:text="应用范围"
             android:textColor="#ff111314"
             android:textSize="14sp" />
@@ -78,7 +78,7 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="16dp"
             android:layout_marginRight="16dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             android:overScrollMode="never"
             android:scrollbars="none"
             tools:itemCount="4"

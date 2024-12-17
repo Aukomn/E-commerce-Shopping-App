@@ -71,6 +71,7 @@ public class MultiGoodsDetailPopup extends BasePopupWindow {
         MultiDetailAdapter detailAdapter = new MultiDetailAdapter(productList, getContext());
         recycler_view.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false));
         recycler_view.setAdapter(detailAdapter);
+        recycler_view.setOverScrollMode(View.OVER_SCROLL_NEVER);
         if(!StringUtil.isEmpty(orderWeight)){
             if(isSplit){
                 tv_total_weight.setText("包裹"+interestsIndex+"重量约为："+ PriceUtils.zHuan2String2(orderWeight)+"kg");
