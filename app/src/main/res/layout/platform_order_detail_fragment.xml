@@ -146,7 +146,7 @@
                                 android:id="@+id/tv_tips"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="支付超时已取消，欢迎再次光临"
+                                tools:text="支付超时已取消，欢迎再次光临"
                                 android:textColor="@color/color_111314"
                                 android:textSize="@dimen/sp_14" />
 
@@ -359,7 +359,7 @@
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_toRightOf="@id/iv_goback"
-                android:text="已取消"
+                android:text=""
                 android:textColor="@color/color_111314"
                 android:textSize="24sp" />
             <ImageView
