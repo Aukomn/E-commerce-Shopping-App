@@ -746,7 +746,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
                 break;
             case R.id.tv_shenqingshou://申请售后
-                startWithPop(ApplySaleListsFragment.newInstance(orderId));
+                start(ApplySaleListsFragment.newInstance(orderId));
 
                 break;
             case R.id.tv_shanchudingdan://删除订单
@@ -3483,26 +3483,49 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             Log.d("==333=",item.getReturnIngItemNum()+"=="+item.getReturnSuccessItemNum());
             if(item.getReturnOrderNum()>1){
                 if(item.getReturnSuccessItemNum()>0){
-                    tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getReturnSuccessItemNum()+"件";
+                    if(item.getReturnSuccessItemNum()==item.getProductItemNum()){
+                        tmvalue = "<font color='#5C6163'>" + "已全部售后" + "</font>";
+                    }else {
+                        tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getReturnSuccessItemNum()+"件";
+                    }
                 }
                 if(item.getReturnIngItemNum()>0){
-                    tmvalue = tmvalue+" "+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getReturnIngItemNum()+"件";
+                    if(!TextUtils.isEmpty(tmvalue)){
+                        tmvalue=tmvalue+",";
+                    }
+                    tmvalue = tmvalue+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getReturnIngItemNum()+"件";
                 }
                 if(item.getReturnFailItemNum()>0){
-                    tmvalue = tmvalue+" "+ "<font color='#ED220B'>"+"售后失败 " +  "</font>"+item.getReturnFailItemNum() +"件";
+                    if(!TextUtils.isEmpty(tmvalue)){
+                        tmvalue=tmvalue+",";
+                    }
+                    tmvalue = tmvalue+ "<font color='#ED220B'>"+"售后失败 " +item.getReturnFailItemNum() +"件"+  "</font>";
                 }
                 if(!TextUtils.isEmpty(tmvalue)){
-                    tmvalue= tmvalue+",共"+ item.getReturnOrderNum()+"笔售后订单";
+                    if(!TextUtils.isEmpty(tmvalue)){
+                        tmvalue=tmvalue+",";
+                    }
+                    tmvalue= tmvalue+"共"+ item.getReturnOrderNum()+"笔售后订单";
                 }
             }else {
                 if(item.getReturnSuccessItemNum()>0){
-                    tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getReturnSuccessItemNum()+"件";
+                    if(item.getReturnSuccessItemNum()==item.getProductItemNum()){
+                        tmvalue = "<font color='#5C6163'>" + "已全部售后" + "</font>";
+                    }else {
+                        tmvalue = "<font color='#5C6163'>" + "已售后" + "</font>"+item.getReturnSuccessItemNum()+"件";
+                    }
                 }
                 if(item.getReturnIngItemNum()>0){
-                    tmvalue = tmvalue+" "+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getReturnIngItemNum()+"件";
+                    if(!TextUtils.isEmpty(tmvalue)){
+                        tmvalue=tmvalue+",";
+                    }
+                    tmvalue = tmvalue+""+ "<font color='#5C6163'>" + "售后中" + "</font>"+item.getReturnIngItemNum()+"件";
                 }
                 if(item.getReturnFailItemNum()>0){
-                    tmvalue = tmvalue+" "+ "<font color='#ED220B'>"+"售后失败" +  "</font>"+item.getReturnFailItemNum() +"件";
+                    if(!TextUtils.isEmpty(tmvalue)){
+                        tmvalue=tmvalue+",";
+                    }
+                    tmvalue = tmvalue+" "+ "<font color='#ED220B'>"+"售后失败" +item.getReturnFailItemNum() +"件"+  "</font>";
                 }
             }
 

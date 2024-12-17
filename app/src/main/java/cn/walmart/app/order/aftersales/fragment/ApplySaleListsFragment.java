@@ -305,7 +305,7 @@ public class ApplySaleListsFragment extends BaseFragment {
                 }
                 Log.d("====申请售后===",returnFlag+"===选择退货商品=="+extField1Order);
 
-                startWithPop(ChooseAfterSalesFragment.newInstance(orderCode, new Gson().toJson(selectlist), storeId,returnFlag,extField1Order));
+                start(ChooseAfterSalesFragment.newInstance(orderCode, new Gson().toJson(selectlist), storeId,returnFlag,extField1Order));
 
             }
         });

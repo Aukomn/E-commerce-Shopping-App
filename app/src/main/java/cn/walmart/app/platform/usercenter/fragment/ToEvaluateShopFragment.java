@@ -446,18 +446,21 @@ public class ToEvaluateShopFragment extends BaseFragment {
                             .into(iv_picture);
                 }
                 EditText et_pingjia=holder.getView(R.id.et_pingjia);
-                editTextInput=et_pingjia;
-                if(position==0){
-                    InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
-                    imm.showSoftInput(et_pingjia, InputMethodManager.SHOW_IMPLICIT);
-                    et_pingjia.setFocusable(true);
-                    et_pingjia.requestFocus();
-                    imm.showSoftInput(et_pingjia,0);
-                }
                 if(!TextUtils.isEmpty(orderlist.get(position).getContentPJ())){
                     et_pingjia.setText(orderlist.get(position).getContentPJ());
-
+                }else {
+                    et_pingjia.setText("");
                 }
+                editTextInput=et_pingjia;
+
+                if(position==0){
+                    InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+                    imm.showSoftInput(editTextInput, InputMethodManager.SHOW_IMPLICIT);
+                    editTextInput.setFocusable(true);
+                    editTextInput.requestFocus();
+                    imm.showSoftInput(editTextInput,0);
+                }
+
                 TextView tv_wordText=holder.getTextView(R.id.tv_wordText);
                 et_pingjia.addTextChangedListener(new TextWatcher() {
                     @Override
@@ -479,7 +482,7 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 ToastUtil.showToast(getActivity(),"评价字数超出范围");
                                 return;
                             }else {
-                                orderlist.get(position).setContentPJ(et_pingjia.getText().toString());
+                                orderlist.get(position).setContentPJ(s.toString());
                                 tv_wordText.setText(""+content.length()+"/200");
                             }
 
@@ -673,8 +676,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                     @Override
                     public void onClick(View view) {
                         orderlist.get(position).setTypePJ("0");
-                        KeyboardUtils.showSoftInput(et_pingjia);
                         et_pingjia.setText("");
+                        KeyboardUtils.showSoftInput(et_pingjia);
                         if(orderlist.get(position).getEvaluateTagNamesDTOList()!=null){
                             orderlist.get(position).getEvaluateTagNamesDTOList().clear();
                         }
