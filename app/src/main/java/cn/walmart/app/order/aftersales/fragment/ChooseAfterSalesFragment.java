@@ -294,7 +294,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                 for (int kkk = 0; kkk < selectresultlist.get(index).getSupportedReturnTypes().size(); kkk++) {
                     Log.v("--->selectresultlist", "getSupportedReturnTypes=" + selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType());
                     if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
-                        selectresultlist.get(index).setTotalAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice(), selectresultlist.get(index).getApplynum()).toString());
+                        selectresultlist.get(index).setTotalAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getProductPriceSale(), selectresultlist.get(index).getApplynum()).toString());
                     }
                 }
                 Log.v("--->selectresultlist", "2");
@@ -402,7 +402,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         tv_address = foot_chooseaftersales.findViewById(R.id.tv_address);
 
         ctl_update_address.setVisibility(View.GONE);
-        picry.setLayoutManager(new GridLayoutManager(requireContext(), 3));
+        picry.setLayoutManager(new GridLayoutManager(requireContext(), 4));
 
         selectPicAdapter = new SelectPicAdapter();
 

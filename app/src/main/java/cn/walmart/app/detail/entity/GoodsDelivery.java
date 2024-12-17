@@ -1,5 +1,7 @@
 package cn.walmart.app.detail.entity;
 
+import android.text.TextUtils;
+
 public class GoodsDelivery {
 
     private String deliveryEndTime;
@@ -14,7 +16,8 @@ public class GoodsDelivery {
     }
 
     public String getDeliveryEndTime() {
-        return deliveryEndTime;
+        return TextUtils.isEmpty(deliveryEndTime)?"":deliveryEndTime;
+
     }
 
     public void setPositioner(String positioner) {
@@ -46,7 +49,8 @@ public class GoodsDelivery {
     }
 
     public String getDeliveryStartTime() {
-        return deliveryStartTime;
+
+        return TextUtils.isEmpty(deliveryStartTime)?"":deliveryStartTime;
     }
 
     public void setStoreId(Long storeId) {

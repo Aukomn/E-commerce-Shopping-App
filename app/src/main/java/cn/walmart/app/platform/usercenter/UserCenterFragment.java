@@ -9,6 +9,7 @@ import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Paint;
+import android.graphics.drawable.Animatable;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
@@ -30,6 +31,7 @@ import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
+import androidx.core.widget.NestedScrollView;
 import androidx.core.widget.TextViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -41,6 +43,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
+import com.bumptech.glide.request.transition.ViewPropertyTransition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.gyf.immersionbar.ImmersionBar;
 import com.scwang.smartrefresh.layout.SmartRefreshLayout;
@@ -212,6 +215,10 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     Banner lyUserCenterAd;
     @BindView(R.id.clCardView)
     ConstraintLayout clCardView;
+    @BindView(R.id.nsl_user_center)
+    NestedScrollView nestedScrollView;
+    @BindView(R.id.ly_title_bar)
+    RelativeLayout ly_title_bar;
 
     private UserMoneyCardListAdapter couponListAdapter;
     private BaseQuickAdapter<CategoryProductEntity, BaseViewHolderExt> mGoodsAdapter;
@@ -340,6 +347,14 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     public void onSupportVisible() {
         super.onSupportVisible();
         Log.v("---》UserCenterFragment", "onSupportVisible");
+
+        ImmersionBar.with(this)
+                .autoDarkModeEnable(true)
+                .statusBarDarkFont(false)
+                .statusBarColor(R.color.color_2Effffff)
+                .init();
+
+
         mFragment = this;
         if (AccountHelper.getInstance().isLogin()) {
             try {
@@ -373,10 +388,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         refreshLayout.setOnLoadMoreListener(this);
         refreshLayout.setOnRefreshListener(this);
         refreshLayout.setRefreshFooter(new DefaultRefreshFooter(getContext()));
-        ImmersionBar.with(this)
-                .statusBarColor(R.color.transparent)
-                .statusBarDarkFont(false)
-                .init();
+
 
 //        if (!EventBus.getDefault().isRegistered(this)) {
 //            EventBus.getDefault().register(this);
@@ -387,6 +399,17 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         initGoodsShoopingView(null);
         //广告轮播图banner广告
         getUserCenterAdInfo();
+        nestedScrollView.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() {
+            @Override
+            public void onScrollChange(NestedScrollView v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
+
+                if (scrollY > 100) {
+                    ly_title_bar.setVisibility(View.VISIBLE);
+                }else{
+                    ly_title_bar.setVisibility(View.GONE);
+                }
+            }
+        });
     }
 
     /**
@@ -1686,5 +1709,6 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         }
         return false;
     }
+
 
 }
