@@ -2567,6 +2567,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEventMainThread(KeyboardVisibleEvent event) {
         //Toast.makeText(getContext(), event.isVisible ? "键盘弹起" : "键盘收起", Toast.LENGTH_SHORT).show();
+        Log.v("dsaaaaa","reMake==xxx"+event.isVisible);
         if (event.isVisible) {
             return;
         }

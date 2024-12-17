@@ -6,6 +6,7 @@ import android.content.Context;
 import android.graphics.Rect;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewTreeObserver;
 
@@ -58,8 +59,11 @@ public class KeyboardVisibilityObserver {
 
                         @Override
                         public void onGlobalLayout() {
+
                             activityRoot.getWindowVisibleDisplayFrame(r);
                             int heightDiff = activityRoot.getRootView().getHeight() - r.height();
+                            Log.d("mike_","heightDiff:"+heightDiff);
+                            Log.d("mike_","visibleThreshold:"+visibleThreshold);
                             boolean isOpen = heightDiff > visibleThreshold;
 
                             if (isOpen == wasOpened) {
