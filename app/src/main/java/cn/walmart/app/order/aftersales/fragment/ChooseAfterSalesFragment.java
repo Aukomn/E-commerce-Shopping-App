@@ -76,9 +76,11 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
 
 import butterknife.BindView;
 import cn.walmart.app.R;
@@ -238,28 +240,52 @@ String returnFlag;
             returnFlag= getArguments().getString(RETURNFLAG);
             extField1Order=getArguments().getString(extField1O);
             selectresultlist = JSON.parseArray(getArguments().getString(ITEMLIST, ""), MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.class);
-            Log.v("--->selectresultlist", new Gson().toJson(selectresultlist));
+            Log.d("=====selectresultlist", new Gson().toJson(selectresultlist));
+
             for (int index = 0; index < selectresultlist.size(); index++) {
+
                 List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO> supportedReturnTypes = selectresultlist.get(index).getSupportedReturnTypes();
                 List<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean> proportionBeanList = new ArrayList<>();
                 for (int kkk = 0; kkk < supportedReturnTypes.size(); kkk++) {
                     if (supportedReturnTypes.get(kkk).getType().equals("2")) {
-                        Map map = JSONObject.parseObject(supportedReturnTypes.get(kkk).getProportionMap(), Map.class);
-                        if (map.size() > 0) {
-                            String[] splits = supportedReturnTypes.get(kkk).getProportionMap().split(",");
-                            for (int iii = 0; iii < splits.length; iii++) {
-                                MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean proportionDTO3 = new MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean();
-                                String[] split = splits[iii].split(":");
-                                proportionDTO3.setProportion(split[0].replace("{", "").replace("}", "").replace("\"", "").trim());
-                                proportionDTO3.setDecimal(split[1].replace("{", "").replace("}", "").replace("\"", "").trim());
-                                if (BigDecimalUtils.compareBig2(proportionDTO3.getDecimal(), "1") == 0) {
-                                    proportionDTO3.setCheck("1");
-                                } else {
-                                    proportionDTO3.setCheck("0");
+                        if(supportedReturnTypes.get(kkk).getProportionMap()!=null){
+                            Map map = JSONObject.parseObject(supportedReturnTypes.get(kkk).getProportionMap(), Map.class);
+//                        Log.d("====map==","=="+map.toString());
+                            if (map.size() > 0) {
+                                String[] splits = supportedReturnTypes.get(kkk).getProportionMap().split(",");
+                                for (int iii = 0; iii < splits.length; iii++) {
+                                    MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean proportionDTO3 = new MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.ProportionBean();
+                                    String[] split = splits[iii].split(":");
+                                    proportionDTO3.setProportion(split[0].replace("{", "").replace("}", "").replace("\"", "").trim());
+                                    proportionDTO3.setDecimal(split[1].replace("{", "").replace("}", "").replace("\"", "").trim());
+                                    if (BigDecimalUtils.compareBig2(proportionDTO3.getDecimal(), "1") == 0) {
+                                        proportionDTO3.setCheck("1");
+                                    } else {
+                                        proportionDTO3.setCheck("0");
+
+                                    }
+                                    int listSize = proportionBeanList.size();
+                                    if (listSize>0){
+                                        for (int j = listSize-1; j > -1;j--){
+                                            String old = proportionBeanList.get(j).getDecimal();
+                                            if (BigDecimalUtils.compareBig2(proportionDTO3.getDecimal(), old) == 1){
+                                                if (j == listSize-1){
+                                                    proportionBeanList.add(proportionDTO3);
+                                                }else {
+                                                    proportionBeanList.add(j+1,proportionDTO3);
+                                                }
+                                                break;
+                                            }
+                                        }
+                                    }else {
+                                        proportionBeanList.add(proportionDTO3);
+                                    }
+
                                 }
-                                proportionBeanList.add(proportionDTO3);
+
                             }
                         }
+
                     }
                 }
 
@@ -290,7 +316,10 @@ String returnFlag;
                     for (int index = 0; index < selectresultlist.size(); index++) {
                         addresult = BigDecimalUtils.add1(addresult, selectresultlist.get(index).getTotalAmount()).toString();
                     }
-                    tvPrice.setText("¥ " + addresult);
+                    double addresultprice=myorderdetailOrderBean.getData().getOrderShareAmount().getAmountSharePackaging()+Double.parseDouble(myorderdetailOrderBean.getData().getOrderShareAmount().getAmountShareDeliveryFee());
+                    double priceAll=Double.parseDouble(addresult)+addresultprice;
+                    tvPrice.setText(PriceUtils.formatPrice(priceAll));
+
                 }
             });
         } catch (Exception e) {
@@ -485,20 +514,18 @@ String returnFlag;
                 for (int index = 0; index < selectresultlist.size(); index++) {
                     MyreverseordercenterRequest.ItemListDTO itemListDTO = new MyreverseordercenterRequest.ItemListDTO();
                     for (int kkk = 0; kkk < selectresultlist.get(index).getSupportedReturnTypes().size(); kkk++) {
-                        if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")||
-                                selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("3")) {
-
+                        if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
                             if(!TextUtils.isEmpty(selectresultlist.get(index).getProportion())){
                                 Log.d("===getProportion==","=2="+selectresultlist.get(index).getProportion());
                                 String amount=BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice()).toString();
                                 Log.d("===getProportion==","==amount=="+amount);
-
                                 double amountall=Double.parseDouble(selectresultlist.get(index).getProportion())*Double.parseDouble(amount);
                                 itemListDTO.setApplyUnionReturnAmount(amountall+"");
-
                             }else {
                                 itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice()).toString());
                             }
+                        }else {
+                            itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getOnePrice()).toString());
                         }
                     }
                     Log.d("===getProportion==","==1=="+selectresultlist.get(index).getProportion());
@@ -507,7 +534,6 @@ String returnFlag;
                     if (!TextUtils.isEmpty(selectresultlist.get(index).getProportion())) {
 //                        itemListDTO.setProportion("1");
                         itemListDTO.setProportion(selectresultlist.get(index).getProportion());
-
                     }
                     itemListDTO.setSoItemId(selectresultlist.get(index).getSoItemId());
                     itemListDTOList.add(itemListDTO);
@@ -536,7 +562,7 @@ String returnFlag;
                 myreverseordercenterRequest.setReturnPicList(returnPicList);
                 Log.v("--->goodsReturnType", "goodsReturnType=" + goodsReturnType + ",type=" + type);
                 myreverseordercenterRequest.setGoodsReturnType(goodsReturnType);
-                Log.v("--->myreverseo", "myreverseo=" + new Gson().toJson(myreverseordercenterRequest));
+                Log.d("=====提交售后==", "=" + new Gson().toJson(myreverseordercenterRequest));
                 showLoading();
                 RetrofitClient.getInstance()
                         .getNewApiService()

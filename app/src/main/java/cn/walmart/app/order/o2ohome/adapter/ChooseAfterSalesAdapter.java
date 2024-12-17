@@ -1,5 +1,6 @@
 package cn.walmart.app.order.o2ohome.adapter;
 
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
@@ -21,6 +22,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.order.myorder.bean.MyorderdetailOrderBean;
 import cn.walmart.app.utils.BigDecimalUtils;
 import cn.walmart.app.utils.GlideUtils;
+import cn.walmart.app.utils.PriceUtils;
 
 public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO, BaseViewHolder> {
     public ChooseAfterSalesAdapter() {
@@ -58,6 +60,7 @@ public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrder
                               recyclerview.setLayoutManager(new GridLayoutManager(mContext, 4));
                               ChooseAfterSalesSonAdapter chooseAfterSalesSonAdapter=new ChooseAfterSalesSonAdapter();
                               recyclerview.setAdapter(chooseAfterSalesSonAdapter);
+                              Log.d("==getProportionlist==","=="+itemsDTO.getProportionlist().toString());
                                if(!itemsDTO.getProportionlist().isEmpty()&&itemsDTO.getProportionlist().size()>0){
                                    chooseAfterSalesSonAdapter.setNewData(itemsDTO.getProportionlist());
                                    recyclerview.setVisibility(View.VISIBLE);
@@ -72,7 +75,7 @@ public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrder
                                            }
                                            itemsDTO.getProportionlist().get(i).setCheck("1");
                                            itemsDTO.setProportion(itemsDTO.getProportionlist().get(i).getDecimal());
-                                           itemsDTO.setTotalAmount(BigDecimalUtils.multiply1(itemsDTO.getProportionlist().get(i).getDecimal(),supportedReturnTypesDTO.getOnePrice()).toString());
+                                           itemsDTO.setTotalAmount(BigDecimalUtils.multiply1(itemsDTO.getProportionlist().get(i).getDecimal(),String.valueOf(Double.parseDouble(supportedReturnTypesDTO.getOnePrice())*Integer.parseInt(itemsDTO.getApplynum()))).toString());
                                            tv_amount.setText(itemsDTO.getTotalAmount());
                                            chooseAfterSalesSonAdapter.notifyDataSetChanged();
                                            choosepercent.selectResult();
