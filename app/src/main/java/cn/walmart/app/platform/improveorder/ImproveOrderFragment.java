@@ -289,30 +289,14 @@ public class ImproveOrderFragment extends BaseFragment implements OnLoadMoreList
                 showToast("添加商品失败！");
             }
         });
-//        detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
-//            if (success) {
-//                showToast("已加入购物车");
-//                List<CategoryProductEntity> itemList = mAdapter.getData();
-//                for (int i = 0, len = itemList.size(); i < len; i++) {
-//                    CategoryProductEntity entity = itemList.get(i);
-//                    if (entity.mpId == null) {
-//                        continue;
-//                    }
-//                    if (addItemId.compareTo(entity.mpId) == 0) {
-//                        if (entity.quantityInCart == null) {
-//                            entity.quantityInCart = 1;
-//                        } else {
-//                            entity.quantityInCart++;
-//                        }
-//                        mAdapter.notifyItemChanged(i);
-//                        break;
-//                    }
-//                }
-//                detailsViewModel.getCartCount(ImproveOrderFragment.this);
-//            } else {
-//                showToast("操作失败，请再次尝试");
-//            }
-//        });
+        detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
+            if (success) {
+                showToast("已加入购物车");
+                detailsViewModel.getCartCount(ImproveOrderFragment.this);
+            } else {
+                showToast("操作失败，请再次尝试");
+            }
+        });
 
         mAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
             CategoryProductEntity entity = mAdapter.getItem(i);
