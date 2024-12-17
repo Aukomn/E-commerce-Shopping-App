@@ -1,5 +1,6 @@
 package cn.walmart.app.detail.module;
 
+import android.Manifest;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
@@ -7,7 +8,10 @@ import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.TextUtils;
 import android.text.style.ImageSpan;
+import android.view.Gravity;
 import android.view.View;
+import android.view.WindowManager;
+import android.widget.PopupWindow;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -25,6 +29,11 @@ import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.BaseViewHolder;
 import com.google.android.flexbox.FlexboxLayout;
+import com.karumi.dexter.Dexter;
+import com.karumi.dexter.listener.PermissionGrantedResponse;
+import com.karumi.dexter.listener.single.BasePermissionListener;
+import com.karumi.dexter.listener.single.CompositePermissionListener;
+import com.karumi.dexter.listener.single.SnackbarOnDeniedPermissionListener;
 import com.shuyu.gsyvideoplayer.GSYVideoManager;
 import com.shuyu.gsyvideoplayer.listener.GSYSampleCallBack;
 import com.youth.banner.Banner;
@@ -55,6 +64,7 @@ import cn.walmart.app.detail.widget.StandardBottomSheet;
 import cn.walmart.app.detail.widget.VideoNumIndicator;
 import cn.walmart.app.o2ohome.goods.bean.MerchantProductBean;
 import cn.walmart.app.platform.goods.bean.GoodsBannerBean;
+import cn.walmart.app.utils.AppUtil;
 import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.ThreadUtil;
 import cn.walmart.app.utils.ToastUtil;
@@ -66,6 +76,8 @@ public class ModuleProduct {
     private final ModuleProductBinding binding;
     private final HyperBaseFragment fragment;
     private final GoodsDetailViewModel viewModel;
+
+    private String mRestricDesc;
 
     public ModuleProduct(HyperBaseFragment fragment, GoodsDetailViewModel viewModel, ModuleProductBinding binding) {
         this.binding = binding;
@@ -97,6 +109,48 @@ public class ModuleProduct {
             CouponBottomSheet bottomSheet = new CouponBottomSheet(viewModel);
             bottomSheet.show(fragment.getChildFragmentManager(), "coupon_sheet");
         });
+        binding.tvGoodsLimit.setOnClickListener(v->{
+            ShowCallDialog(mRestricDesc);
+        });
+    }
+
+
+    /**
+     * 限购说明弹框
+     */
+    private PopupWindow popupWindowCall;
+    private void ShowCallDialog(String desc){
+        if(popupWindowCall!=null){
+            if(popupWindowCall.isShowing()){
+                return;
+            }
+        }
+        View inflateCard = View.inflate(fragment.getActivity(), R.layout.show_bottom_limit_desc, null);
+        popupWindowCall = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        popupWindowCall.setFocusable(true);
+        popupWindowCall.setOutsideTouchable(true);
+        popupWindowCall.setAnimationStyle(R.style.anim_menu_bottombar);
+        WindowManager.LayoutParams lp = fragment.getActivity().getWindow().getAttributes();
+        lp.alpha = 0.8f;
+        fragment.getActivity().getWindow().setAttributes(lp);
+        TextView tv_titlevalue=inflateCard.findViewById(R.id.tv_titlevalue);
+        tv_titlevalue.setText(desc);
+        popupWindowCall.setOnDismissListener(new PopupWindow.OnDismissListener() {
+            @Override
+            public void onDismiss() {
+                WindowManager.LayoutParams lp = fragment.getActivity().getWindow().getAttributes();
+                lp.alpha = 1f;
+                fragment.getActivity().getWindow().setAttributes(lp);
+            }
+        });
+        inflateCard.findViewById(R.id.ivCancel).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                popupWindowCall.dismiss();
+            }
+        });
+        popupWindowCall.showAtLocation(fragment.getActivity().findViewById(R.id.rootContainer),
+                Gravity.BOTTOM, 0, 0);
     }
 
     public void initViewModel() {
@@ -258,6 +312,7 @@ public class ModuleProduct {
             binding.groupGoodsLimit.setVisibility(it == null || it.restrictType == null ? View.GONE : View.VISIBLE);
             if (it != null && it.restrictType != null && it.restrictType != 0) {
                 binding.tvGoodsLimit.setText(String.format(Locale.getDefault(), "限购%d件", it.restrictNum));
+                mRestricDesc = it.restrictDesc;
             }
         });
         viewModel.couponTag.observe(fragment, it -> {
