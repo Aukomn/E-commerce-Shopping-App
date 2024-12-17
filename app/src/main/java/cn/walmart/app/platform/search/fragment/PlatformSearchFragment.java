@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.os.Bundle;
+import android.os.Handler;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -212,6 +213,12 @@ public class PlatformSearchFragment extends BaseFragment {
                 .statusBarColor(R.color.color_F3F5F6)
                 .init();
         _getSearchHistoryListFromLocalAndRefreshUI();
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                showSoftInputFromWindow(_mActivity, mKeywordET);
+            }
+        }, 500);
     }
 
     @Override
@@ -277,7 +284,6 @@ public class PlatformSearchFragment extends BaseFragment {
             @Override
             public void onLayoutCompleted(RecyclerView.State state) {
                 Log.d("Alex", "onLayoutCompleted");
-                showSoftInputFromWindow(_mActivity, mKeywordET);
                 if (!foldSearchKeywordList) {
                     if (mKeywordVagueRV.getVisibility() == View.INVISIBLE) {
                         mKeywordRecordRV.setVisibility(View.VISIBLE);
