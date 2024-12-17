@@ -415,22 +415,26 @@ public class ModuleProduct {
             }
 
             if (it != null && it.getDeliveryday() != null) {
+                String regular="%s - %s";
+                if (TextUtils.isEmpty(it.getDeliveryStartTime())){
+                    regular="%s%s";
+                }
                 if (it.getDeliveryday() == 0) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 %s - %s 送达，具体以您在结算页选择的配送时间而定",
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 "+regular+" 送达，具体以您在结算页选择的配送时间而定",
                             it.getDeliveryStartTime(), it.getDeliveryEndTime()
                     ));
                 } else if (it.getDeliveryday() == 1) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 明天 %s - %s 送达，具体以您在结算页选择的配送时间而定",
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 明天 "+regular+" 送达，具体以您在结算页选择的配送时间而定",
                             it.getDeliveryStartTime(), it.getDeliveryEndTime()
                     ));
                 } else if (it.getDeliveryday() == 2) {
-                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 后天 %s - %s 送达，具体以您在结算页选择的配送时间而定",
+                    binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 后天 "+regular+" 送达，具体以您在结算页选择的配送时间而定",
                             it.getDeliveryStartTime(), it.getDeliveryEndTime()
                     ));
                 } else {
                     binding.tvGoodsTimeTips.setText(
                             String.format(Locale.getDefault(),
-                                    "预计最快 %s %s - %s 送达，具体以您在结算页选择的配送时间而定",
+                                    "预计最快 %s "+regular+" 送达，具体以您在结算页选择的配送时间而定",
                                     DateUtil.formatDate(new Date(System.currentTimeMillis() + it.getDeliveryday() * 1000 * 60 * 60 * 24),
                                             DateUtil.DateFormatMd),
                                     it.getDeliveryStartTime(), it.getDeliveryEndTime()

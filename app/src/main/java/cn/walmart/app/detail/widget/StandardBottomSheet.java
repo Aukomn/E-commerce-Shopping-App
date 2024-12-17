@@ -104,10 +104,14 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
 
             AmountUtil.formatAmount(binding.tvPrice, it.hermesPrice != null && it.hermesPrice > 0 ? it.hermesPrice : it.price);
 
-            if (it.secondary == null) {
-                adapter.setNewData(Arrays.asList(it.main, it.step));
-            } else {
-                adapter.setNewData(Arrays.asList(it.main, it.secondary, it.step));
+            try {
+                if (it.secondary == null) {
+                    adapter.setNewData(Arrays.asList(it.main, it.step));
+                } else {
+                    adapter.setNewData(Arrays.asList(it.main, it.secondary, it.step));
+                }
+            } catch (Exception e) {
+
             }
 
         });

@@ -10,6 +10,7 @@ import com.blankj.utilcode.util.ObjectUtils;
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -333,7 +334,7 @@ public class GoodsDetailViewModel extends HyperBaseViewModel {
     public Observable<BaseReq<GoodsDelivery>> getDeliveryTime(String storeId) {
         return RetrofitClient.getInstance()
                 .getNewApiService()
-                .getDeliveryTimeNew(ShareInfo.getInstance().getPositioner(), storeId,ShareInfo.getInstance().getSids())
+                .getDeliveryTimeNew(ShareInfo.getInstance().getPositioner(), storeId)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .flatMap(it -> {
