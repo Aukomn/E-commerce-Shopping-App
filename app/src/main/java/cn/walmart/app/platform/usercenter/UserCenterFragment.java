@@ -1397,7 +1397,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     mTvMoneyCard.setTextColor(getResources().getColor(R.color.white));
                     mTvMoneyCard.setText("每月可用" + cardBean.getCouponTotalNum() + "张券");
                     mTvMoneyCard.setBackground(null);
-                    ivRight.setVisibility(View.VISIBLE);
+//                    ivRight.setVisibility(View.VISIBLE);
                     llCardDesc.setVisibility(View.GONE);
                     clCardNum.setVisibility(View.VISIBLE);
                     if (isSave == 1) {
