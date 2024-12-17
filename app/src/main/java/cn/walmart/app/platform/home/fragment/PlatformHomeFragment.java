@@ -614,7 +614,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 searchLayoutParams.width = (int) searchLayoutNewWidth;
                 ly_search_style_A.setLayoutParams(searchLayoutParams);
                 //判断页签组件导航是否滚动到顶部
-                if (dy > 500 &&decorationRecy == null && mCmsHomeAdapter != null) {
+                if (dy > 500 && decorationRecy == null && mCmsHomeAdapter != null) {
                     if (mCmsHomeAdapter != null && mCmsHomeAdapter.getData() != null && mCmsHomeAdapter.getData().size() > 0) {
                         List<PlatformPageMultiItem> multiItems = mCmsHomeAdapter.getData();
                         for (int i = 0; i < mCmsHomeAdapter.getData().size(); i++) {
@@ -660,7 +660,9 @@ public class PlatformHomeFragment extends BaseFragment {
         }
 
     }
+
     private YJGLoadingDialog homeLoading;
+
     private void showLoadingDialog(Context context) {
         if (homeLoading != null && homeLoading.isShowing())
             return;
@@ -1211,7 +1213,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     tabsIndex = -1;//页签（需要吸顶的item，position）
                     tabsTopHeight = 0;//页签顶部item总高度
                     int itemDecorationCount = mContainerRV.getItemDecorationCount();
-                    for (int i = 0; i<itemDecorationCount;i++){
+                    for (int i = 0; i < itemDecorationCount; i++) {
                         mContainerRV.removeItemDecorationAt(i);
                     }
                     decorationRecy = null;
@@ -1673,7 +1675,6 @@ public class PlatformHomeFragment extends BaseFragment {
 //            }
 //            homePageLocation(true);
 //        }
-        mAddressViewModel.getAddressList(this, null);
         //登录成功，不刷新地址，但是要刷新CMS组件
         getWidgetsInfo(true, type, id);
         getUnreadMsg();
@@ -1684,7 +1685,9 @@ public class PlatformHomeFragment extends BaseFragment {
 //        if (locationEnable() && isGpsOPen(getContext())) {
 //            getWidgetsInfo(true);
 //        }
-        if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {//登出
+        if (userEvent.getType() == UserEvent.TYPE_LOGIN) {//登录
+            mAddressViewModel.getAddressList(this, null);
+        } else if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {//登出
             //登出直接隐藏未读消息，减少接口请求
             badgeValueTextView.setVisibility(View.GONE);
             //退出登录,清除当前配送地址,
