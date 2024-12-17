@@ -15,7 +15,7 @@ public class MoneyTextUtils {
     }
 
     public static String toMoney2(String f) {
-        DecimalFormat format = new DecimalFormat("0.00");
+        DecimalFormat format = new DecimalFormat("0.##");
         String a = format.format(new BigDecimal(f));
         return a;
     }
