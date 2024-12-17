@@ -14,6 +14,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.ColorInt;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -44,7 +45,10 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     //  item.hermesType 1400 新人价，1500 秒杀价
     private static final Map<Integer, Integer> mPriceTagMap = new HashMap<>();
     private final Typeface mPriceTypeface;
+
+    @ColorInt
     private static final int TEXT_GRAY = Color.parseColor("#AFB4B6");
+    @ColorInt
     private static final int TEXT_RED = Color.parseColor("#ED220B");
 
     static {
