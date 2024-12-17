@@ -23,6 +23,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutStandardAttrItemBinding;
 import cn.walmart.app.databinding.LayoutStandardItemBinding;
 import cn.walmart.app.databinding.LayoutStandardStepItemBinding;
+import cn.walmart.app.detail.entity.StandardUI;
 import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.detail.entity.Standard;
 import cn.walmart.app.detail.entity.StandardStepView;
@@ -112,7 +113,9 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                     }
                     adapter.notifyDataSetChanged();
                     ThreadUtil.getMainHandler().post(() -> viewModel.refresh.setValue(viewModel.standardUI.getValue().getCheckItemMpId()));
-                    viewModel.standardUI.setValue(viewModel.standardUI.getValue());
+                    StandardUI mStandardUI = viewModel.standardUI.getValue();
+                    mStandardUI.step.setValue(1);
+                    viewModel.standardUI.setValue(mStandardUI);
                     viewModel.standardTitle.setValue(viewModel.standardUI.getValue().getStandardBuild());
                 });
                 break;
