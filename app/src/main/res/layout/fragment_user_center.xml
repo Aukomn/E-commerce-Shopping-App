@@ -58,7 +58,6 @@
                         android:layout_weight="1"
                         android:orientation="vertical"
                         android:paddingLeft="@dimen/dp_10"
-                        android:paddingRight="@dimen/dp_10"
                         android:paddingBottom="@dimen/dp_8">
 
                         <RelativeLayout
@@ -66,31 +65,63 @@
                             android:layout_height="wrap_content"
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
-                            android:paddingLeft="@dimen/dp_4"
-                            android:paddingRight="@dimen/dp_4">
+                            android:paddingLeft="@dimen/dp_4">
 
-                            <RelativeLayout
-                                android:layout_width="@dimen/dp_40"
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:id="@+id/goto_cart_layout"
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_alignParentRight="true"
-                                android:layout_centerVertical="true">
+                                android:layout_centerVertical="true"
+                                android:paddingStart="@dimen/dp_12"
+                                android:paddingTop="@dimen/dp_6"
+                                android:paddingBottom="@dimen/dp_6">
 
                                 <ImageView
                                     android:id="@+id/iv_message"
+                                    android:layout_width="@dimen/dp_20"
+                                    android:layout_height="@dimen/dp_20"
+                                    android:src="@mipmap/iv_message_black"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent" />
+
+                                <cn.walmart.app.widget.BadgeValueTextView
+                                    android:id="@+id/badge_view"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_centerVertical="true"
-                                    android:layout_gravity="center_vertical"
-                                    android:src="@mipmap/iv_message_black" />
+                                    android:textColor="@color/color_white"
+                                    android:textSize="10sp"
+                                    android:visibility="gone"
+                                    app:badge_fill_color="@color/color_ff101b"
+                                    app:layout_constraintCircle="@id/iv_message"
+                                    app:layout_constraintCircleAngle="45"
+                                    app:layout_constraintCircleRadius="12dp"
+                                    tools:text="199" />
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+                            <!--                            <RelativeLayout-->
+                            <!--                                android:layout_width="@dimen/dp_40"-->
+                            <!--                                android:layout_height="wrap_content"-->
+                            <!--                                android:layout_alignParentRight="true"-->
+                            <!--                                android:layout_centerVertical="true">-->
 
-                                <View
-                                    android:id="@+id/badge_view"
-                                    android:layout_width="8dp"
-                                    android:layout_height="8dp"
-                                    android:layout_toRightOf="@+id/iv_message"
-                                    android:background="@drawable/shape_oval_message"
-                                    android:visibility="gone" />
-                            </RelativeLayout>
+                            <!--                                <ImageView-->
+                            <!--                                    android:id="@+id/iv_message"-->
+                            <!--                                    android:layout_width="wrap_content"-->
+                            <!--                                    android:layout_height="wrap_content"-->
+                            <!--                                    android:layout_centerVertical="true"-->
+                            <!--                                    android:layout_gravity="center_vertical"-->
+                            <!--                                    android:src="@mipmap/iv_message_black" />-->
+
+                            <!--                                <View-->
+                            <!--                                    android:id="@+id/badge_view"-->
+                            <!--                                    android:layout_width="8dp"-->
+                            <!--                                    android:layout_height="8dp"-->
+                            <!--                                    android:layout_toRightOf="@+id/iv_message"-->
+                            <!--                                    android:background="@drawable/shape_oval_message"-->
+                            <!--                                    android:visibility="gone" />-->
+                            <!--                            </RelativeLayout>-->
 
                             <androidx.cardview.widget.CardView
                                 android:id="@+id/card"

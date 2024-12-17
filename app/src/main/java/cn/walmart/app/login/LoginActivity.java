@@ -40,6 +40,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 
 import cn.walmart.app.R;
@@ -68,6 +69,7 @@ import cn.walmart.app.login.bean.WXAccessTokenBean;
 import cn.walmart.app.login.bean.WXLoginResultBean;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.CodeCountDownTimer;
+import cn.walmart.app.utils.NetworkUtils;
 import cn.walmart.app.utils.RSAEncryption;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
@@ -85,6 +87,8 @@ public class LoginActivity extends HyperBaseActivity {
     private boolean authing;
     private String unionLoginId;
     private String shareCode;
+    private String sourceType;
+    private String sourceParameter;
     private CodeCountDownTimer codeCountDownTimer;
 
     @Override
@@ -149,6 +153,8 @@ public class LoginActivity extends HyperBaseActivity {
         initPrivacyText();
         initSDKText();
         shareCode = CacheUtil.loadPrefsString(App.getInstance(), "shareCode", "");
+        sourceType = CacheUtil.loadPrefsString(App.getInstance(), "sourceType", "");
+        sourceParameter = CacheUtil.loadPrefsString(App.getInstance(), "sourceParameter", "");
     }
 
     private Observable<List<EntryTerm>> fetchProtocol(int protocolId) {
@@ -195,7 +201,6 @@ public class LoginActivity extends HyperBaseActivity {
         Disposable subscribe = (binding.groupRegister.getVisibility() == View.VISIBLE ? bindPhone() : gotoLogin())
                 .flatMap(it -> {
                     final String json = CacheUtil.loadPrefsString(getApplicationContext(), "entry_protocol", null);
-                    CacheUtil.removePrefs(App.getInstance(), "shareCode");
                     final List<SignEntry> entries = new Gson().fromJson(json, new TypeToken<List<SignEntry>>() {
                     }.getType());
                     if (entries != null && it != null && it.getSuccess()) {
@@ -215,6 +220,9 @@ public class LoginActivity extends HyperBaseActivity {
                                 if (result.getData().getIsNew()) {
                                     EventBus.getDefault().post(new MoneyCardEvent());
                                 }
+                                CacheUtil.removePrefs(App.getInstance(), "shareCode");
+                                CacheUtil.removePrefs(App.getInstance(), "sourceType");
+                                CacheUtil.removePrefs(App.getInstance(), "sourceParameter");
                                 UserInfoBean userInfoBean = getUserInfoBean(phone);
                                 AccountHelper.getInstance().setUserInfo(userInfoBean);
                                 EventBus.getDefault().post(new LoginSuccessEvent(result.getData().getUt(), null));
@@ -503,11 +511,15 @@ public class LoginActivity extends HyperBaseActivity {
     }
 
     private String getDeviceInfo() {
+
+        String ip = NetworkUtils.getWiFiIPAddress(this);
+        if (StringUtil.isEmpty(ip)) {
+            ip = NetworkUtils.getLocalIPAddress();
+        }
         return new Gson().toJson(
-                new DeviceInfo(
-                        DeviceUtil.getAndroidOsVersion(),
-                        DeviceUtil.getBrand(),
-                        DeviceUtil.getModel(),
+                new DeviceInfo(ip, DeviceUtil.getModel(), "", DeviceUtil.getAndroidOsVersion(), "Android",
+                        TimeZone.getDefault().getID(), sourceType, sourceParameter,
+                        DeviceUtil.getModel(), DeviceUtil.getBrand(),
                         ShareInfo.getInstance().getProvinceName() +
                                 ShareInfo.getInstance().getCityName() +
                                 ShareInfo.getInstance().getAreaName() +
