@@ -1678,7 +1678,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
             Glide.with(getContext()).load(itemListBean.getPicUrl()).into(pic);
             baseViewHolder.setText(R.id.goods_des, itemListBean.getChineseName());
-            if (!TextUtils.isEmpty(itemListBean.getEstimatePrice())) {
+            if (!TextUtils.isEmpty(itemListBean.getEstimatePrice())&&itemListBean.getItemType()!=8) {
                 baseViewHolder.setText(R.id.price, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(itemListBean.getEstimatePrice()) + ""));
 //                AppCommonValueUtils.setTextPriceNoUnit(mContext, baseViewHolder.getView(R.id.price), Double.parseDouble(itemListBean.getEstimatePrice()), 16, 12);
 
