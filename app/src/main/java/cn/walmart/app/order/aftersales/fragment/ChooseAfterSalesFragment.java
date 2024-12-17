@@ -402,7 +402,7 @@ public class ChooseAfterSalesFragment extends BaseFragment {
         tv_address = foot_chooseaftersales.findViewById(R.id.tv_address);
 
         ctl_update_address.setVisibility(View.GONE);
-        picry.setLayoutManager(new GridLayoutManager(requireContext(), 3));
+        picry.setLayoutManager(new GridLayoutManager(requireContext(), 4));
 
         selectPicAdapter = new SelectPicAdapter();
 
