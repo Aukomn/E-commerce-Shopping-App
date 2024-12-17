@@ -1,16 +1,20 @@
 package cn.walmart.app.platform.home.provider;
 
 
+import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
+import android.util.DisplayMetrics;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
@@ -39,6 +43,7 @@ import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.utils.ColorUtil;
 import cn.walmart.app.utils.ScreenUtil;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.widget.GridItemDecoration;
 import cn.walmart.app.widget.HorizontalGridLayoutDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 
@@ -158,7 +163,7 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                 }
             }
             //设置大金刚区数据
-            if (bigList.size() > 0) {
+            if (row > 0 && bigList.size() > 0) {
                 int clo = ((bigList.size() - 1) / row) + 1;//每行显示的最大数量
                 rvBig.setVisibility(View.VISIBLE);
                 MainNavigationListAdapter listAdapter = new MainNavigationListAdapter(clo, new MainNavigationListAdapter.MainNavOnClick() {
@@ -198,8 +203,12 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
                     rvSmall.setLayoutManager(lm);
                     smallAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav_small2);
                 }else{
-                    StaggeredGridLayoutManager lm = new StaggeredGridLayoutManager(smallList.size(), StaggeredGridLayoutManager.VERTICAL);
+                    GridLayoutManager lm = new GridLayoutManager(mContext,smallList.size(), RecyclerView.VERTICAL,false);
                     rvSmall.setLayoutManager(lm);
+                    if (rvSmall.getItemDecorationCount() == 0){
+                        GridItemDecoration itemDecoration = new GridItemDecoration(getHorizontalSpace(smallList.size()),0);
+                        rvSmall.addItemDecoration(itemDecoration);
+                    }
                     smallAdapter = new MainNavAdapter(R.layout.item_widgets_main_nav_small);
                 }
                 smallAdapter.setOnItemClickListener((baseQuickAdapter, view, i) -> {
@@ -234,6 +243,26 @@ public class MainNavigationProvider extends BaseItemProvider<PlatformPageMultiIt
         }else {
             llView.setVisibility(View.GONE);
         }
+    }
+    /**
+     * 获取水平方向的空白
+     */
+    private int getHorizontalSpace(int count){
+        //每个item的宽度
+        int itemWidth = mFragment.getResources().getDimensionPixelSize(R.dimen.dp_50);
+        //RecyclerView左右间距的宽度
+        int spaceWidth = mFragment.getResources().getDimensionPixelSize(R.dimen.dp_40);
+        int screenWidth = getScreenWidth(mContext);
+        //除以2是3个item，2个空白间距
+        int horizontalSpace = (screenWidth - count * itemWidth - 2 * spaceWidth) / (count-1);
+        return horizontalSpace;
+    }
+
+    private int getScreenWidth(Context context) {
+        WindowManager windowManager = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
+        DisplayMetrics metrics = new DisplayMetrics();
+        windowManager.getDefaultDisplay().getMetrics(metrics);
+        return metrics.widthPixels;
     }
 
     private ArrayList<MainNavAdapterBean> setNavList(int size) {
