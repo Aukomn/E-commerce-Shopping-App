@@ -259,7 +259,6 @@ public class CategoryFragment extends BaseFragment {
                     params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
                     params.setThirdFrontCateIds(String.valueOf(id));
                     getProducts();
-//                    refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
                 }));
 
         binding.btnReload.setOnClickListener(v -> refresh(binding.refreshLayout));
@@ -500,7 +499,6 @@ public class CategoryFragment extends BaseFragment {
                         }
                     }
                     getProducts();
-//                    loadMoreData(productAdapter.getData().get(productAdapter.getItemCount() - 1).categoryId, 0);
                     return;
                 }
                 binding.refreshLayout.setRefreshFooter(new CategoryRefreshFooter(getContext()));
@@ -521,7 +519,6 @@ public class CategoryFragment extends BaseFragment {
                         params.setSecondFrontCateIds(String.valueOf(secondaryCategoryAdapter.getItem(secondIndex).getId()));
                         params.setThirdFrontCateIds(String.valueOf(id));
                         getProducts();
-//                        loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
                         return;
                     }
 
@@ -561,7 +558,6 @@ public class CategoryFragment extends BaseFragment {
                             }
                         }
                         getProducts();
-//                        loadMoreData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
                         return;
                     }
                     if (firstIndex < primaryCategoryAdapter.getData().size() - 1) {
@@ -595,7 +591,6 @@ public class CategoryFragment extends BaseFragment {
                             params.firstPage();
                             params.setSearchRequestType(5);
                             getProducts();
-//                            loadMoreData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
                             return;
                         } else {
                             binding.lilaThree.setVisibility(View.GONE);
@@ -608,7 +603,6 @@ public class CategoryFragment extends BaseFragment {
                         }
                         threeIndex = -1;
                         getProducts();
-//                        loadMoreData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
                         return;
                     }
 
@@ -634,7 +628,6 @@ public class CategoryFragment extends BaseFragment {
                     firstIndex += 1;
                     updateFirstData();
                     params.setFirstFrontCateIds(String.valueOf(primaryCategoryAdapter.getItem(firstIndex).getId()));
-
 
                     mViewModel.getNextLevelCateList(CategoryFragment.this, primaryCategoryAdapter.getItem(firstIndex).getId());
                     return;
@@ -738,7 +731,6 @@ public class CategoryFragment extends BaseFragment {
     private void refreshThird() {
         threeIndex -= 1;
         updateThreeData();
-//        refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
         long id = threeCategoryAdapter.getItem(threeIndex).getId();
         params.setNavCategoryIds(id);
         params.setSearchRequestType(5);
@@ -766,8 +758,6 @@ public class CategoryFragment extends BaseFragment {
         } else if (!threeCategoryAdapter.getData().isEmpty()) {
             threeIndex = threeCategoryAdapter.getData().size() - 1;
             updateThreeData();
-//            refreshData(threeCategoryAdapter.getItem(threeIndex).getId(), 3);
-
 
             long id = threeCategoryAdapter.getItem(threeIndex).getId();
             params.setNavCategoryIds(id);
@@ -785,8 +775,6 @@ public class CategoryFragment extends BaseFragment {
             binding.lilaThree.setVisibility(View.GONE);
         }
         getProducts();
-
-//        refreshData(secondaryCategoryAdapter.getItem(secondIndex).getId(), 2);
     }
 
     @NonNull
@@ -835,46 +823,11 @@ public class CategoryFragment extends BaseFragment {
                 mViewModel.updateCartCount();
             }
         }
-
     }
 
     private void getProducts() {
 //        Log.d(CategoryFragment.class.getName(), "get product with param:" + JsonHelper.parseObj2Json(params));
         mViewModel.getProducts(CategoryFragment.this, params);
-    }
-
-    private void refreshData(long id, int level) {
-        params.setNavCategoryIds(id);
-        params.firstPage();
-        if (level == 3) {
-            params.setThirdFrontCateIds(String.valueOf(id));
-        }
-        if (level == 2) {
-            params.setSecondFrontCateIds(String.valueOf(id));
-        }
-        if (level == 1) {
-            params.setFirstFrontCateIds(String.valueOf(id));
-        }
-        getProducts();
-    }
-
-    private void loadMoreData(long id, int level) {
-        params.setNavCategoryIds(id);
-        if (mViewModel.isHaveNext == 0) {
-            params.firstPage();
-        } else {
-            params.nextPage();
-        }
-        if (level == 3) {
-            params.setThirdFrontCateIds(String.valueOf(id));
-        }
-        if (level == 2) {
-            params.setSecondFrontCateIds(String.valueOf(id));
-        }
-        if (level == 1) {
-            params.setSecondFrontCateIds(String.valueOf(id));
-        }
-        getProducts();
     }
 
     @Override
