@@ -213,12 +213,6 @@ public class PlatformSearchFragment extends BaseFragment {
                 .statusBarColor(R.color.color_F3F5F6)
                 .init();
         _getSearchHistoryListFromLocalAndRefreshUI();
-        new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                showSoftInputFromWindow(_mActivity, mKeywordET);
-            }
-        }, 500);
     }
 
     @Override
@@ -284,6 +278,7 @@ public class PlatformSearchFragment extends BaseFragment {
             @Override
             public void onLayoutCompleted(RecyclerView.State state) {
                 Log.d("Alex", "onLayoutCompleted");
+                showSoftInputFromWindow(_mActivity, mKeywordET);
                 if (!foldSearchKeywordList) {
                     if (mKeywordVagueRV.getVisibility() == View.INVISIBLE) {
                         mKeywordRecordRV.setVisibility(View.VISIBLE);
