@@ -2446,13 +2446,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             if(result.getOrderStatus()==1010){//
                 binding.actionBtns.btnImmediatelyPayment.setVisibility(View.VISIBLE);
             }else if(result.getOrderStatus()==1999){
-//                btn_MoreOrBtn.setVisibility(View.GONE);
+                btn_MoreOrBtn.setVisibility(View.GONE);
                 if(result.operations.canDelete.display){
-                    binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
-                    tv_shanchudingdan.setVisibility(View.VISIBLE);
+                    binding.actionBtns.btnDeleteOrder.setVisibility(View.VISIBLE);
+//                    tv_shanchudingdan.setVisibility(View.VISIBLE);
                 }else {
                     binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
-                    tv_shanchudingdan.setVisibility(View.GONE);
+//                    tv_shanchudingdan.setVisibility(View.GONE);
 
                 }
                 if(result.operations.canAfterSale.display){

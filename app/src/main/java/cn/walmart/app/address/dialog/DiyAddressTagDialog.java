@@ -1,33 +1,31 @@
 package cn.walmart.app.address.dialog;
 
 import android.app.Activity;
+import android.app.Dialog;
+import android.graphics.drawable.ColorDrawable;
+import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
-
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import cn.walmart.app.R;
-import cn.walmart.app.dialog.BaseDialog;
 import cn.walmart.app.utils.ToastUtil;
-import cn.walmart.app.widget.StateButton;
 
 /**
  * 增加自定义地址标签
  */
-public class DiyAddressTagDialog extends BaseDialog {
+public class DiyAddressTagDialog extends Dialog {
 
     public static final String REG = "[0-9a-zA-Z|\u4e00-\u9fa5]+";
     private TextView cancel, errorTv;
-    private StateButton confirm;
+    private TextView sureTv;
     private OnSuccessListener onSuccessListener;
     private EditText et_content;
 
@@ -35,10 +33,18 @@ public class DiyAddressTagDialog extends BaseDialog {
         super(activity, R.style.DialogTheme_Common);
     }
 
-    @NonNull
     @Override
-    protected View createContentView() {
-        return LayoutInflater.from(activity).inflate(R.layout.popup_diy_address_tag, null);
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.dialog_diy_address_tag);
+        getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        WindowManager.LayoutParams params = getWindow().getAttributes();
+        params.width = WindowManager.LayoutParams.MATCH_PARENT;
+        getWindow().setAttributes(params);
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+        setCanceledOnTouchOutside(false);
+        initView();
     }
 
     public DiyAddressTagDialog setOnSuccessListener(OnSuccessListener onSuccessListener) {
@@ -46,13 +52,9 @@ public class DiyAddressTagDialog extends BaseDialog {
         return this;
     }
 
-    @Override
     protected void initView() {
-        super.initView();
-        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
-        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
         cancel = findViewById(R.id.cancel);
-        confirm = findViewById(R.id.confirm);
+        sureTv = findViewById(R.id.tv_sure);
         View.OnClickListener onClickListener = new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -60,7 +62,7 @@ public class DiyAddressTagDialog extends BaseDialog {
                     case R.id.cancel:
                         dismiss();
                         break;
-                    case R.id.confirm:
+                    case R.id.tv_sure:
                         if (et_content != null) {
                             String tag = et_content.getText().toString();
                             if (!TextUtils.isEmpty(tag)) {
@@ -80,7 +82,7 @@ public class DiyAddressTagDialog extends BaseDialog {
             }
         };
         cancel.setOnClickListener(onClickListener);
-        confirm.setOnClickListener(onClickListener);
+        sureTv.setOnClickListener(onClickListener);
         et_content = findViewById(R.id.et_content);
         errorTv = findViewById(R.id.tv_error);
         et_content.addTextChangedListener(new TextWatcher() {

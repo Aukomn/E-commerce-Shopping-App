@@ -63,7 +63,7 @@
     <!--储值卡配色-->
     <color name="yellow_price_color">#FF8A00</color>
     <color name="blue_price_color">#444FF6</color>
-    <color name="card_red_color">#FF4050</color>
+    <color name="card_red_color">#ED220B</color>
     <color name="red_FC3D46">#FC3D46</color>
 
     <!--储值卡二维码配色-->
