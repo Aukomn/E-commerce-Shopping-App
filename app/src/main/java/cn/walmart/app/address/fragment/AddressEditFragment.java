@@ -414,6 +414,7 @@ public class AddressEditFragment extends BaseFragment {
         }
 
         mNicknameET.setFilters(new InputFilter[]{typeFilter, new InputFilter.LengthFilter(10)});
+        mAddressDetailET.setFilters(new InputFilter[]{typeFilter, new InputFilter.LengthFilter(200)});
 
         getEncryption();
 
@@ -481,13 +482,14 @@ public class AddressEditFragment extends BaseFragment {
         return locationNameBean;
     }
 
-    //限制只能输入中文，英文，数字
+    //限制不能输入表情
     InputFilter typeFilter = new InputFilter() {
         @Override
         public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend) {
-            Pattern p = Pattern.compile("[0-9a-zA-Z|\u4e00-\u9fa5]+");
+            Pattern p = Pattern.compile("[^\\u0020-\\u007E\\u00A0-\\u00BE\\u2E80-\\uA4CF\\uF900-\\uFAFF\\uFE30-\\uFE4F\\uFF00-\\uFFEF\\u0080-\\u009F\\u2000-\\u201f\r\n]" // other special characters
+            );
             Matcher m = p.matcher(source.toString());
-            if (!m.matches()) return "";
+            if (m.find()) return "";
             return null;
         }
     };
