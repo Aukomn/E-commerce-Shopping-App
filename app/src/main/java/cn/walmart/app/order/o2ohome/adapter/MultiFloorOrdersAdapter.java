@@ -68,6 +68,10 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
        reMakeMap.put(item.getOrderId()+"",reMake);
     }
 
+    public HashMap<String, String> getReMakeMap() {
+        return reMakeMap;
+    }
+
     public MultiFloorOrdersAdapter(@Nullable List<WalmartCheckoutBean> data, BaseFragment fragment) {
         super(R.layout.home_checkout_multi_floor_item, data);
         this.fragment = fragment;
@@ -160,19 +164,18 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
         }
         SeaEditText etRemark = helper.getView(R.id.et_remark);
         String note = item.getNote();
-        Log.d("mike_","item.getOrderId11:"+item.getOrderId() +" remake:"+note);
+        Log.d("mike_","item.getOrderId11:"+item.getOrderId() +" note:"+note);
         if(!StringUtil.isEmpty(note)){
-            isTextChangedProgrammatically = true;
+            //isTextChangedProgrammatically = true;
             etRemark.setText(note);
         } else {
             String reMake=reMakeMap.get(item.getOrderId()+"");
             Log.d("mike_","item.getOrderId11:"+item.getOrderId() +" remake:"+reMake);
-//            if(TextUtils.isEmpty(reMake)){
-//                etRemark.setText("");
-//            }else{
-//                etRemark.setText(reMake);
-//            }
-            etRemark.setText("");
+            if(TextUtils.isEmpty(reMake)){
+                etRemark.setText("");
+            }else{
+                etRemark.setText(reMake);
+            }
         }
         etRemark.addTextChangedListener(new TextWatcher() {
             @Override

@@ -210,4 +210,11 @@
             app:normalTextColor="@color/color_ff101b"
             app:radius="34dp" />
     </LinearLayout>
+    <ImageView
+        android:id="@+id/iv_pay_result"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:src="@mipmap/pic_result_sucess"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
 </RelativeLayout>
