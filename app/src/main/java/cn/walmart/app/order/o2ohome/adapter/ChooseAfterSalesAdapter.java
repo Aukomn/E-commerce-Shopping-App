@@ -51,8 +51,8 @@ public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrder
                               tv_food_introduce.setText(itemsDTO.productCname);
                               TextView  tv_money= baseViewHolder.getView(R.id.tv_money);
                               TextView  tv_price= baseViewHolder.getView(R.id.tv_price);
-                              MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO supportedReturnTypesDTO=  itemsDTO.getSupportedReturnTypes().get(0);
-                              tv_price.setText(supportedReturnTypesDTO.getOnePrice());
+//                              MyorderdetailOrderBean.DataDTO.OrdersDTO.ItemsDTO.SupportedReturnTypesDTO supportedReturnTypesDTO=  itemsDTO.getSupportedReturnTypes().get(0);
+                              tv_price.setText(itemsDTO.getProductPriceSale());
                               TextView  tv_number= baseViewHolder.getView(R.id.tv_number);
                               TextView  tv_hint= baseViewHolder.getView(R.id.tv_hint);
                               tv_number.setText("x"+itemsDTO.getApplynum());
@@ -75,10 +75,10 @@ public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrder
                                            }
                                            itemsDTO.getProportionlist().get(i).setCheck("1");
                                            itemsDTO.setProportion(itemsDTO.getProportionlist().get(i).getDecimal());
-                                           itemsDTO.setTotalAmount(BigDecimalUtils.multiply1(itemsDTO.getProportionlist().get(i).getDecimal(),String.valueOf(Double.parseDouble(supportedReturnTypesDTO.getOnePrice())*Integer.parseInt(itemsDTO.getApplynum()))).toString());
+                                           itemsDTO.setTotalAmount(BigDecimalUtils.multiply1(itemsDTO.getProportionlist().get(i).getDecimal(),String.valueOf(Double.parseDouble(itemsDTO.getProductPriceSale())*Integer.parseInt(itemsDTO.getApplynum()))).toString());
                                            tv_amount.setText(itemsDTO.getTotalAmount());
                                            chooseAfterSalesSonAdapter.notifyDataSetChanged();
-                                           choosepercent.selectResult();
+                                           choosepercent.selectResultVoid();
 
                                        }
                                    });
@@ -95,6 +95,6 @@ public class ChooseAfterSalesAdapter extends BaseQuickAdapter<MyorderdetailOrder
             }
     }
     public interface  Choosepercent{
-        public void selectResult();
+        public void selectResultVoid();
     }
 }

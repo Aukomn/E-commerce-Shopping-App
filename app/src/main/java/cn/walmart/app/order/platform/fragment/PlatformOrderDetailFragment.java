@@ -1935,6 +1935,16 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         recyclerView_CDshop.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
         recyclerView_CDshop2.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
         recyclerView_CDshop3.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
+        if(orderList2.size()>0){
+            recyclerView_CDshop2.setVisibility(View.VISIBLE);
+        }else {
+            recyclerView_CDshop2.setVisibility(View.GONE);
+        }
+        if(orderList3.size()>0){
+            recyclerView_CDshop3.setVisibility(View.VISIBLE);
+        }else {
+            recyclerView_CDshop3.setVisibility(View.GONE);
+        }
         recyclerView_CDshop.setAdapter(setRecyaAdpter(orderList1));
         recyclerView_CDshop2.setAdapter(setRecyaAdpter(orderList2));
         recyclerView_CDshop3.setAdapter(setRecyaAdpter(orderList3));
