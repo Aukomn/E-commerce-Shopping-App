@@ -460,7 +460,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
             android.content.ClipboardManager cmb = (android.content.ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
             ClipData mClipData = ClipData.newPlainText("Label", text);
             cmb.setPrimaryClip(mClipData);
-            showToast(text + "已复制到剪切板");
+            showToast(text + "复制成功");
         } catch (Exception e) {
 
         }

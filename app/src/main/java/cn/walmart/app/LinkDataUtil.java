@@ -36,21 +36,23 @@ import cn.walmart.app.utils.H5WebFragment;
 public class LinkDataUtil {
 
     public static void setLinkClick(BaseFragment mFragment, LinkBean bean) {
-        if (bean == null) return;
+        if (bean == null || bean.getType() == null) return;
         //1:外链 2商品详情 3:搜索 4:站内页 5:搜索 6:营销页 7: null 8：加车商品
         switch (bean.getType()) {
             case "1"://外链
                 String data = bean.getData();
-//                String data = "https://h5-qa-happ.walmartmobile.cn/index.html#/pages/activity/lucky-turntable?hermesId=2412080000062741&storeIds=2410170000000004&positioner=2410170000000004-1-0";
-                if (data.contains("/pages/activity/lucky-turntable")) {//大转盘，特殊处理
-                    if (AccountHelper.getInstance().isLogin()) {
-                        data += "&ut=" + AccountHelper.getInstance().getToken() + "&positioner=" + ShareInfo.getInstance().getPositioner();
-                        mFragment.start(H5WebFragment.getInstance(data));
+                if (!TextUtils.isEmpty(data)){
+                    //                String data = "https://h5-qa-happ.walmartmobile.cn/index.html#/pages/activity/lucky-turntable?hermesId=2412080000062741&storeIds=2410170000000004&positioner=2410170000000004-1-0";
+                    if (data.contains("/pages/activity/lucky-turntable")) {//大转盘，特殊处理
+                        if (AccountHelper.getInstance().isLogin()) {
+                            data += "&ut=" + AccountHelper.getInstance().getToken() + "&positioner=" + ShareInfo.getInstance().getPositioner();
+                            mFragment.start(H5WebFragment.getInstance(data));
+                        } else {
+                            goToLogin();
+                        }
                     } else {
-                        goToLogin();
+                        mFragment.start(H5WebFragment.getInstance(data));
                     }
-                } else {
-                    mFragment.start(H5WebFragment.getInstance(data));
                 }
                 break;
             case "2"://商品详情

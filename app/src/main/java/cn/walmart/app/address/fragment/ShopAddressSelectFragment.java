@@ -1,6 +1,7 @@
 package cn.walmart.app.address.fragment;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
@@ -54,13 +55,14 @@ import cn.walmart.app.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.base.Constant;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.dialog.AskDialog;
+import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.CurrentAddressInfo;
 import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
-import cn.walmart.app.popup.PromptNewPopup;
 import cn.walmart.app.utils.PreferenceUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.App;
@@ -221,18 +223,20 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             case R.id.tv_load_location:
             case R.id.tv_re_location:
                 if (!locationAndGpsEnable()) {
-                    new PromptNewPopup(getContext())
-                            .setTitle("提示")
+                    new AskDialog(getActivity())
+                            .setDialogTitle("提示")
                             .setContent("获取当前地理位置失败，请确定您已打开定位服务")
                             .setLeftText("取消")
                             .setRightText("去设置")
-                            .withRightClick(new View.OnClickListener() {
-                                @Override
-                                public void onClick(View v) {
-                                    doApplyPermissions(getActivity());
-                                }
-                            })
-                            .showPopupWindow();
+                            .withRightClick(
+                                    new AskDialog.ClickListener() {
+                                        @Override
+                                        public void onClick(Dialog dialog) {
+                                            dialog.dismiss();
+                                            doApplyPermissions(getActivity());
+                                        }
+                                    })
+                            .show();
                 } else {
                     applyPermissionSuccess();
                 }
@@ -368,9 +372,11 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             LatLonPoint point = info.poiItem.getLatLonPoint();
             generateLocationAddress(new LatLng(point.getLatitude(), point.getLongitude()), info, 1, true);
         });
-        if (!StringUtil.isEmpty(ShareInfo.getInstance().getSelectCity())) {
-            city_name.setText(ShareInfo.getInstance().getSelectCity());
-        }
+//        if (!StringUtil.isEmpty(ShareInfo.getInstance().getSelectCity())) {
+//            city_name.setText(ShareInfo.getInstance().getSelectCity());
+//        }
+        ShareInfo.getInstance().setSelectCity(null);
+        setSelectLocationCity();
         city_name.setOnClickListener(new OnSingleClickListener() {
             @Override
             public void onSingleClick(View v) {
@@ -460,13 +466,15 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
         if (resultCode == Activity.RESULT_OK) {
             switch (requestCode) {
                 case REQUEST_CODE_SELECT_CITY:
-                    ShareInfo info = ShareInfo.getInstance();
-                    String selectCity = info.getSelectCity();
-                    String cityName = city_name.getText().toString();
-                    city_name.setText(selectCity);
-                    String searchText = mSearchBar.getEditText().getText().toString().trim();
-                    if (!TextUtils.isEmpty(cityName) && !cityName.equals(selectCity) && !TextUtils.isEmpty(searchText)) {
-                        mSearchBar.search();
+                    CityChoiceInfo choiceCity = ShareInfo.getInstance().getSelectCity();
+                    if (choiceCity != null && !TextUtils.isEmpty(choiceCity.getCityName())) {
+                        String cityName = city_name.getText().toString();
+                        setSelectCityName(choiceCity.getCityName());
+                        String searchText = mSearchBar.getEditText().getText().toString().trim();
+                        if (!TextUtils.isEmpty(cityName) && !cityName.equals(choiceCity.getCityName())
+                                && !TextUtils.isEmpty(searchText)) {
+                            mSearchBar.search();
+                        }
                     }
             }
         }
@@ -543,9 +551,10 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 
     @Override
     public void onDestroy() {
-        super.onDestroy();
+        setSelectLocationCity();
         EventBus.getDefault().unregister(this);
         LocationManager.getInstance().removeHandler(this);
+        super.onDestroy();
     }
 
     //编辑地址
@@ -708,8 +717,11 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
     public void onLocationManagerAddressChange() {
         hideLoading();
         Log.v("sdaa", "111onLocationManagerAddressChange==");
-        if (!StringUtil.isEmpty(ShareInfo.getInstance().getSelectCity())) {
-            city_name.setText(ShareInfo.getInstance().getSelectCity());
+        CityChoiceInfo selectCity = ShareInfo.getInstance().getSelectCity();
+        if (selectCity != null) {
+            setSelectCityName(selectCity.getCityName());
+        } else {
+            setSelectLocationCity();
         }
         if (!StringUtil.isEmpty(ShareInfo.getInstance().getAddress())) {
             ll_current_address.setVisibility(View.VISIBLE);
@@ -717,6 +729,26 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 //            setDeliveryAddress(2);
             refreshUI();
         }
+    }
+
+    private void setSelectLocationCity() {
+        String city = LocationManager.getInstance().getCity();
+        String areaCode = LocationManager.getInstance().getAreaCode();
+        if (!TextUtils.isEmpty(city) && !TextUtils.isEmpty(areaCode) && areaCode.length() >= 6) {
+            ShareInfo.getInstance().setSelectCity(new CityChoiceInfo(city, areaCode.substring(0, 4) + "00"));
+            setSelectCityName(city);
+        }
+    }
+
+    /** 设置选中名称 */
+    private void setSelectCityName(String city) {
+        String shortCity;
+        if (city.length() <= 4) {
+            shortCity = city;
+        } else {
+            shortCity = city.substring(0, 3) + "…";
+        }
+        city_name.setText(shortCity);
     }
 
     @Override
@@ -825,8 +857,9 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
 //                    tv_shipping_address.setText(ShareInfo.getInstance().getAddress());
                     setDeliveryAddress(3);
                 }
-                if (!StringUtil.isEmpty(ShareInfo.getInstance().getSelectCity())) {
-                    city_name.setText(ShareInfo.getInstance().getSelectCity());
+                CityChoiceInfo selectCity = ShareInfo.getInstance().getSelectCity();
+                if (selectCity != null) {
+                    setSelectCityName(selectCity.getCityName());
                 }
             }
         } else {

@@ -179,7 +179,7 @@ public class ApplySalesLogisticsFragment extends BaseFragment implements RouteSe
                     android.content.ClipboardManager cmb = (android.content.ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
                     ClipData mClipData = ClipData.newPlainText("Label", tv_order_code.getText().toString());
                     cmb.setPrimaryClip(mClipData);
-                    showToast("已复制到剪切板");
+                    showToast("复制成功");
                 } catch (Exception e) {
 
                 }

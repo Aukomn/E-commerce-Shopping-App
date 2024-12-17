@@ -505,11 +505,12 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
         });
         mAdapter.setOnAddShoppingListener((item, position) -> {
             AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-
-                AddCartReq.GoodsReq req = new AddCartReq.GoodsReq(0, 1, item.mpId.toString());
-                AddCartReq params = AddCartReq.getParams();
-                params.detail = req;
-//            detailsViewModel.addCart(SearchAllFragment.this, params);
+                final AddCartReq params = AddCartReq.getParams();
+                int itemType = 0;
+                if (item != null && item.hermesType != null && item.hermesType == 1400) {
+                    itemType = 8;
+                }
+                params.detail = new AddCartReq.GoodsReq(itemType, 1, item.mpId.toString());
 
                 // 加购物车动画
                 ViewGroup rootView = (ViewGroup) getRootView();

@@ -1883,6 +1883,13 @@ public class MyorderdetailOrderBean {
 
                 public List<ProportionBean>  proportionlist;
 
+                @Override
+                public String toString() {
+                    return "ItemsDTO{" +
+                            "proportionlist=" + proportionlist +
+                            '}';
+                }
+
                 public List<ProportionBean> getProportionlist() {
                     return proportionlist;
                 }
@@ -2121,6 +2128,15 @@ public class MyorderdetailOrderBean {
                     public String proportion;
                     public String check;
                    public String decimal;
+
+                    @Override
+                    public String toString() {
+                        return "ProportionBean{" +
+                                "proportion='" + proportion + '\'' +
+                                ", check='" + check + '\'' +
+                                ", decimal='" + decimal + '\'' +
+                                '}';
+                    }
 
                     public ProportionBean(String proportion, String check, String decimal) {
                         this.proportion = proportion;

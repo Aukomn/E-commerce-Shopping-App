@@ -36,6 +36,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:background="@color/white"
+        android:layout_marginBottom="@dimen/dp_8"
         android:layout_weight="1" />
       <TextView
           android:id="@+id/tv_return_fee"
@@ -63,7 +64,7 @@
 
         <TextView
             android:id="@+id/tv_price"
-            android:layout_width="60dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="2dp"
             android:gravity="center"
@@ -77,9 +78,7 @@
 
         <TextView
             android:id="@+id/tv_apply"
-            android:layout_width="0dp"
-            android:layout_marginLeft="61dp"
-            app:layout_constraintLeft_toRightOf="@+id/tv_price"
+            android:layout_width="166dp"
             android:layout_height="44dp"
             android:layout_centerVertical="true"
             android:layout_marginVertical="9dp"

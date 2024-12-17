@@ -413,13 +413,10 @@ public class LocationManager implements AMapLocationListener, EasyPermissions.Pe
 //
 //        //首次进入首页时，需要当前城市信息
         if (getError() == ERROR_NOT && !StringUtil.isEmpty(getCity())) {
-            if (TextUtils.isEmpty(info.getCity())) {
-                CityChoiceInfo cityChoiceInfo = new CityChoiceInfo();
-                cityChoiceInfo.mCity = getCity();
-                cityChoiceInfo.areaCode = getAreaCode();
-                info.setLocationAddressInfo(cityChoiceInfo);
-                if (StringUtil.isEmpty(info.getSelectCity())) {
-                    info.setSelectCity(getCity());
+            CityChoiceInfo choiceCity = info.getSelectCity();
+            if (choiceCity == null) {
+                if (!TextUtils.isEmpty(getCity()) && !TextUtils.isEmpty(getAreaCode()) && getAreaCode().length() >= 6) {
+                    info.setSelectCity(new CityChoiceInfo(getCity(), getAreaCode().substring(0, 4) + "00"));
                 }
             }
         }

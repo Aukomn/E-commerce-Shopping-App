@@ -28,8 +28,6 @@
         android:layout_centerVertical="true"
         android:drawableRight="@mipmap/ic_arrow_down"
         android:drawablePadding="4dp"
-        android:ellipsize="end"
-        android:maxWidth="90dp"
         android:maxLines="1"
         android:paddingLeft="15dp"
         android:text="请选择"

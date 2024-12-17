@@ -1,11 +1,13 @@
 package cn.walmart.app.address.fragment;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Html;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -38,10 +40,10 @@ import cn.walmart.app.address.permission.ProxyApplyPermissions;
 import cn.walmart.app.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.dialog.AskDialog;
+import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
-import cn.walmart.app.popup.PromptNewPopup;
-import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.App;
 import cn.walmart.app.widget.listener.OnSingleClickListener;
 import cn.walmart.app.widget.recyclerView.NoRecyclerView;
@@ -123,18 +125,19 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
                 break;
             case R.id.tv_load_location:
                 if (!locationAndGpsEnable()) {
-                    new PromptNewPopup(getContext())
-                            .setTitle("提示")
+                    new AskDialog(getActivity())
+                            .setDialogTitle("提示")
                             .setContent("获取当前地理位置失败，请确定您已打开定位服务")
                             .setLeftText("取消")
                             .setRightText("设置")
-                            .withRightClick(new View.OnClickListener() {
+                            .withRightClick(new AskDialog.ClickListener() {
                                 @Override
-                                public void onClick(View v) {
+                                public void onClick(Dialog dialog) {
+                                    dialog.dismiss();
                                     doApplyPermissions(getActivity());
                                 }
                             })
-                            .showPopupWindow();
+                            .show();
                 } else {
                     applyPermissionSuccess();
                 }
@@ -176,9 +179,11 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
                 selectPoiInfo(info);
             }
         });
-        if (!StringUtil.isEmpty(ShareInfo.getInstance().getSelectCity())) {
-            city_name.setText(ShareInfo.getInstance().getSelectCity());
-        }
+//        if (!StringUtil.isEmpty(ShareInfo.getInstance().getSelectCity())) {
+//            city_name.setText(ShareInfo.getInstance().getSelectCity());
+//        }
+        ShareInfo.getInstance().setSelectCity(null);
+        setSelectLocationCity();
         city_name.setOnClickListener(new OnSingleClickListener() {
             @Override
             public void onSingleClick(View v) {
@@ -205,9 +210,27 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
 
     public void checkCity() {
         Intent intent = new Intent(getContext(), SelectCityActivity.class);
-        intent.putExtra("form", "addressSelect");
         startActivityForResult(intent, REQUEST_CODE_SELECT_CITY);
         mProxyApplyPermissions.setToLocationSetting(true);
+    }
+
+    private void setSelectLocationCity() {
+        String city = LocationManager.getInstance().getCity();
+        String areaCode = LocationManager.getInstance().getAreaCode();
+        if (!TextUtils.isEmpty(city) && !TextUtils.isEmpty(areaCode) && areaCode.length() >= 6) {
+            ShareInfo.getInstance().setSelectCity(new CityChoiceInfo(city, areaCode.substring(0, 4) + "00"));
+            setSelectCityName(city);
+        }
+    }
+
+    private void setSelectCityName(String city) {
+        String shortCity;
+        if (city.length() <= 4) {
+            shortCity = city;
+        } else {
+            shortCity = city.substring(0, 3) + "…";
+        }
+        city_name.setText(shortCity);
     }
 
     @Override
@@ -216,8 +239,16 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
         if (resultCode == Activity.RESULT_OK) {
             switch (requestCode) {
                 case REQUEST_CODE_SELECT_CITY:
-                    ShareInfo info = ShareInfo.getInstance();
-                    city_name.setText(info.getSelectCity());
+                    CityChoiceInfo choiceCity = ShareInfo.getInstance().getSelectCity();
+                    if (choiceCity != null && !TextUtils.isEmpty(choiceCity.getCityName())) {
+                        String cityName = city_name.getText().toString();
+                        setSelectCityName(choiceCity.getCityName());
+                        String searchText = mSearchBar.getEditText().getText().toString().trim();
+                        if (!TextUtils.isEmpty(cityName) && !cityName.equals(choiceCity.getCityName())
+                                && !TextUtils.isEmpty(searchText)) {
+                            mSearchBar.search();
+                        }
+                    }
                     break;
                 case REQUEST_CODE_OPEN_GPS:
                     startLocation(3);
@@ -268,9 +299,10 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
 
     @Override
     public void onDestroy() {
-        super.onDestroy();
+        setSelectLocationCity();
         EventBus.getDefault().unregister(this);
         LocationManager.getInstance().removeHandler(this);
+        super.onDestroy();
     }
 
     /** 定位权限和gps定位都开启 */
@@ -319,8 +351,11 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
     public void onLocationManagerAddressChange() {
         hideLoading();
         Log.v("sdaa", "111onLocationManagerAddressChange==");
-        if (!StringUtil.isEmpty(ShareInfo.getInstance().getSelectCity())) {
-            city_name.setText(ShareInfo.getInstance().getSelectCity());
+        CityChoiceInfo selectCity = ShareInfo.getInstance().getSelectCity();
+        if (selectCity != null && !TextUtils.isEmpty(selectCity.getCityName())) {
+            setSelectCityName(selectCity.getCityName());
+        } else {
+            setSelectLocationCity();
         }
     }
 
@@ -386,8 +421,9 @@ public class LocationFragment extends BaseFragment implements PoiSearch.OnPoiSea
             }
             if (mPoiInfos != null && mPoiInfos.size() > 0) {
                 locationListItemAdapter.setNewData(mPoiInfos);
-                if (!StringUtil.isEmpty(ShareInfo.getInstance().getSelectCity())) {
-                    city_name.setText(ShareInfo.getInstance().getSelectCity());
+                CityChoiceInfo selectCity = ShareInfo.getInstance().getSelectCity();
+                if (selectCity != null && !TextUtils.isEmpty(selectCity.getCityName())) {
+                    setSelectCityName(selectCity.getCityName());
                 }
             }
         } else {

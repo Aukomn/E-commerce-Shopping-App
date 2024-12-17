@@ -244,6 +244,10 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     TextView contactMerchantLine;
     @BindView(R.id.tv_stateOrder)
     TextView tv_stateOrder;
+    @BindView(R.id.view_lineOrderTwo)
+    View view_lineOrderTwo;
+    @BindView(R.id.view_lineOrder)
+    View view_lineOrder;
 
     @BindView(R.id.order_detail_red_package_fragment)
     FrameLayout orderDetailRedPackageFragment;
@@ -301,7 +305,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
     @BindView(R.id.recy_StoreView)
     RecyclerView recy_StoreView;
     @BindView(R.id.cardview_more)
-    CardView cardview_more;
+    LinearLayout cardview_more;
     @BindView(R.id.tv_ZaiCiOpen)
     TextView tv_ZaiCiOpen;
     @BindView(R.id.tv_shenqingshou)
@@ -749,7 +753,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 doDeleteOrder(detailInfo.getOrderCode());
                 break;
             case R.id.iv_kefuBtn://客服
-                ShowCallDialog("1","400-096-0918");
+                ShowCallDialog("1","400-830-1366");
                 break;
             case R.id.iv_MenDianIcon://省钱卡门店
                 getShopData(ordersList.get(0).getStoreId()+"");
@@ -1346,7 +1350,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             android.content.ClipboardManager cmb = (android.content.ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
             ClipData mClipData = ClipData.newPlainText("Label", text);
             cmb.setPrimaryClip(mClipData);
-            showToast("已复制到剪切板");
+            showToast("复制成功");
         } catch (Exception e) {
 
         }
@@ -1931,6 +1935,16 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         recyclerView_CDshop.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
         recyclerView_CDshop2.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
         recyclerView_CDshop3.setLayoutManager(new LinearLayoutManager(getActivity(),LinearLayoutManager.VERTICAL,false));
+        if(orderList2.size()>0){
+            recyclerView_CDshop2.setVisibility(View.VISIBLE);
+        }else {
+            recyclerView_CDshop2.setVisibility(View.GONE);
+        }
+        if(orderList3.size()>0){
+            recyclerView_CDshop3.setVisibility(View.VISIBLE);
+        }else {
+            recyclerView_CDshop3.setVisibility(View.GONE);
+        }
         recyclerView_CDshop.setAdapter(setRecyaAdpter(orderList1));
         recyclerView_CDshop2.setAdapter(setRecyaAdpter(orderList2));
         recyclerView_CDshop3.setAdapter(setRecyaAdpter(orderList3));
@@ -2168,8 +2182,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
         if(result.operations.canReorderInvoice.display){//再次开票
             tv_ZaiCiOpen.setVisibility(View.VISIBLE);
+            view_lineOrderTwo.setVisibility(View.VISIBLE);
         }else {
             tv_ZaiCiOpen.setVisibility(View.GONE);
+            view_lineOrderTwo.setVisibility(View.GONE);
+
         }
 
         Log.d("===getExtField7==","=="+result.getExtField7());
@@ -2224,13 +2241,15 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }
             if(result.operations.canAfterSale.display){//申请售后
                 tv_shenqingshou.setVisibility(View.VISIBLE);
+                view_lineOrder.setVisibility(View.VISIBLE);
             }else {
                 tv_shenqingshou.setVisibility(View.GONE);
+                view_lineOrder.setVisibility(View.GONE);
+
             }
 
             binding.actionBtns.btnApplyAfterSales.setVisibility(View.GONE);
             binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
-//            tv_shanchudingdan
             if(result.operations.canDelete.display){//删除订单
                 tv_shanchudingdan.setVisibility(View.VISIBLE);
             }else {
@@ -2440,8 +2459,11 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                 btn_MoreOrBtn.setVisibility(View.GONE);
                 if(result.operations.canDelete.display){
                     binding.actionBtns.btnDeleteOrder.setVisibility(View.VISIBLE);
+//                    tv_shanchudingdan.setVisibility(View.VISIBLE);
                 }else {
                     binding.actionBtns.btnDeleteOrder.setVisibility(View.GONE);
+//                    tv_shanchudingdan.setVisibility(View.GONE);
+
                 }
                 if(result.operations.canAfterSale.display){
                     binding.actionBtns.btnApplyAfterSales.setVisibility(View.VISIBLE);
