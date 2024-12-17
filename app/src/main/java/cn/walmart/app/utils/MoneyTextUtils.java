@@ -9,13 +9,13 @@ import java.text.NumberFormat;
  */
 public class MoneyTextUtils {
     public static String toMoney2(double value) {
-        NumberFormat nf = new DecimalFormat("#,###.00");
+        NumberFormat nf = new DecimalFormat("0.00");
         String str = nf.format(value);
         return str;
     }
 
     public static String toMoney2(String f) {
-        DecimalFormat format = new DecimalFormat("#,###.00");
+        DecimalFormat format = new DecimalFormat("0.00");
         String a = format.format(new BigDecimal(f));
         return a;
     }

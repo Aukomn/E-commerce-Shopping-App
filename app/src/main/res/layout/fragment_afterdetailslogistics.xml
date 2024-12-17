@@ -12,10 +12,19 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical">
-            <com.amap.api.maps2d.MapView
-                android:id="@+id/mapview"
+            <RelativeLayout
+                android:id="@+id/rl_title"
                 android:layout_width="match_parent"
-                android:layout_height="368dp" />
+                android:layout_height="wrap_content">
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="65dp"></View>
+                <com.amap.api.maps2d.MapView
+                    android:id="@+id/mapview"
+                    android:layout_width="match_parent"
+                    android:layout_height="368dp" />
+            </RelativeLayout>
+
             <LinearLayout
                 android:id="@+id/ll_kuaidiGS"
                 android:layout_width="match_parent"
@@ -55,7 +64,7 @@
                             android:layout_height="wrap_content"
                             android:text=""
                             android:textColor="@color/color_111314"
-                            android:textSize="@dimen/sp_15" />
+                            android:textSize="15dp" />
 
                         <TextView
                             android:id="@+id/tv_order_code_copy"
@@ -64,7 +73,7 @@
                             android:paddingLeft="8dp"
                             android:paddingRight="8dp"
                             android:text=""
-                            android:textSize="@dimen/sp_14"
+                            android:textSize="14dp"
                             android:textColor="@color/color_111314"
                             android:visibility="visible"/>
 
@@ -91,14 +100,27 @@
         android:layout_marginTop="122dp"
         android:background="@drawable/icon_express" />
 
-    <ImageView
-        android:layout_marginTop="44dp"
-        android:layout_marginLeft="8dp"
-        android:id="@+id/iv_goback"
-        android:layout_width="wrap_content"
-        android:padding="@dimen/dp_10"
+    <RelativeLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentLeft="true"
-        android:src="@drawable/left_arrow_icon" />
+        android:layout_marginTop="20dp">
+        <ImageView
+            android:layout_marginLeft="8dp"
+            android:id="@+id/iv_goback"
+            android:layout_width="wrap_content"
+            android:padding="@dimen/dp_10"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:src="@drawable/left_arrow_icon" />
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:textSize="@dimen/dp_18"
+            android:textColor="@color/black"
+            android:text="物流详情"/>
+    </RelativeLayout>
+
 
 </RelativeLayout>

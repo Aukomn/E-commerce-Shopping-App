@@ -60,7 +60,9 @@ public class MerchantProductBean {
     }
 
     public static class MpRestrictVO {
-        public Integer restrictNum;
+        public Integer restrictNum;//限购数量
+
+        public String restrictDesc;//限购说明
         public Integer restrictType;
         public Long expiryDate;
         public Long effectiveDate;

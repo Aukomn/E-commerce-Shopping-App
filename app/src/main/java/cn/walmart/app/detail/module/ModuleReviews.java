@@ -64,6 +64,7 @@ public class ModuleReviews {
                 binding.tvReviewsCount.setText(String.format(Locale.getDefault(), "(%d)", it.getTotal()));
                 binding.tvReviewsImgValue.setVisibility(getUrlList(it.getData().get(0)).size() > 4 ? View.VISIBLE : View.GONE);
                 binding.tvReviewsImgValue.setText(String.format(Locale.getDefault(), "共%d张", getUrlList(it.getData().get(0)).size()));
+//                binding.tvReviewsImgValue.setText(String.format(Locale.getDefault(), "+%d", getUrlList(it.getData().get(0)).size()-4));
                 ReviewsUtil.reviewMapping(fragment, binding.layoutReviewsItem, it.getData().get(0), true);
             }
         });

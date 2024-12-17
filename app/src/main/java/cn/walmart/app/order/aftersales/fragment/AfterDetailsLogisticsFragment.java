@@ -77,11 +77,14 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
     ImageView iv_goback;
     public static final String EXTRA_ORDER_CODE = "orderCode";
     public static final String EXTRA_ORDER_extField1 = "extField1";
+    public  String EXTRA_ORDER_orderCode = "orderCode";
 
     List<OrderlogisticsBean.DataDTO.DetailVOListDTO> detailVOListDTOList;
 
     @BindView(R.id.mapview)
     MapView mapview;
+    @BindView(R.id.tv_title)
+    TextView tv_title;
     AMap mapviewMap;
     private String extField1;
     @Override
@@ -131,6 +134,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         detailVOListDTOList = new ArrayList<>();
         mapview.onCreate(savedInstanceState);
         extField1=getArguments().getString(EXTRA_ORDER_extField1);
+        EXTRA_ORDER_orderCode= getArguments().getString(EXTRA_ORDER_CODE);
         mapviewMap = mapview.getMap();
         mapviewMap.setMapType(AMap.MAP_TYPE_NORMAL);
         myLocationStyle = new MyLocationStyle();
@@ -149,6 +153,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
         //配送方式 1-极速达 2-半日达 3-次日达 4-全球购
         if(!TextUtils.isEmpty(extField1)){
             if(extField1.equals("3")){
+                tv_title.setVisibility(View.VISIBLE);
                 mapview.setVisibility(View.GONE);
                 baseRVAdapter=new BaseRVAdapter(getActivity(),logisticsStatusLogsDTOS) {
                     @Override
@@ -213,6 +218,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
 
                 getNewDataList();
             }else {
+                tv_title.setVisibility(View.GONE);
                 mapview.setVisibility(View.VISIBLE);
                 ll_kuaidiGS.setVisibility(View.GONE);
                 baseRVAdapter=new BaseRVAdapter(getActivity(),detailVOListDTOS) {
@@ -271,7 +277,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
     }
     private void getetLogisticInfoType() {
         HashMap<String, Object> map = new HashMap<>();
-        map.put("orderCode", getArguments().getString(EXTRA_ORDER_CODE));
+        map.put("orderCode", EXTRA_ORDER_orderCode);
 
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -318,7 +324,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
     private List<LogisticInfoDataBean.DataDTO.DetailVOListDTO> detailVOListDTOS=new ArrayList<>();
     private void ordergetLogisticInfo() {
         HashMap<String, Object> map = new HashMap<>();
-        map.put("orderCode",getArguments().getString(EXTRA_ORDER_CODE));
+        map.put("orderCode",EXTRA_ORDER_orderCode);
         showLoading();
         RetrofitClient.getInstance()
                 .getNewApiService()
@@ -377,7 +383,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
     //全城配查询物流轨迹
     private void getNewDataList() {
         HashMap<String, Object> map = new HashMap<>();
-        map.put("orderCode",  getArguments().getString(EXTRA_ORDER_CODE));
+        map.put("orderCode", EXTRA_ORDER_orderCode);
         map.put("type", "2");
         showLoading();
         RetrofitClient.getInstance()
@@ -388,14 +394,17 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.d("====物流信息==",""+result);
+                    Log.d("====物流信息==","=="+result.data.toString());
+
                     if (result != null && result.code.equals("0")) {
 
                         Glide.with(getActivity())
                                 .load(result.data.deliveryLogoUrl)
                                 .apply(GlideUtils.circleCrop(8))
                                 .into(iv_logoKDGS);
-                        _tv_kuaidiGS.setText("快递公司："+result.data.orderInfoDelivery.deliverySheetCompanyName);
+                        _tv_kuaidiGS.setText("快递公司："+result.data.deliveryCompanyName);
+                        Log.d("====物流信息==","=="+result.data.orderInfoDelivery.toString());
+
                         tv_order_code.setText("快递单号："+result.data.orderInfoDelivery.deliveryId);
                         tv_order_code_copy.setText(" 复制");
                         tv_order_code_copy.setOnClickListener(new View.OnClickListener() {

@@ -137,6 +137,7 @@ public class StandardBottomSheet extends BottomSheetDialogFragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        viewModel.standardTitle.setValue(viewModel.standardUI.getValue().getStandardBuild());
         binding = null;
     }
 

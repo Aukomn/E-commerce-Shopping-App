@@ -27,7 +27,6 @@ import cn.walmart.app.base.activity.BaseActivity;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.event.PayEvent;
 import cn.walmart.app.event.PushEvent;
-import cn.walmart.app.flutter.FlutterEngineHandler;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyEmptyFragment;
 import cn.walmart.app.order.myorder.bean.ImageLocalMedia;
@@ -49,7 +48,6 @@ public class MainActivity extends BaseActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         setTheme(R.style.splashTheme_content);
         super.onCreate(savedInstanceState);
-        FlutterEngineHandler.instance().init(this);
         handleIntent(false);
     }
 

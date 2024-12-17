@@ -665,39 +665,14 @@ public class SearchAllFragment extends BaseFragment implements OnLoadMoreListene
                 showToast("添加商品失败！");
             }
         });
-//        detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
-//            if (success) {
-//                showToast("已加入购物车");
-//                List<CategoryProductEntity> itemList = mAdapter.getData();
-//                for (int i = 0, len = itemList.size(); i < len; i++) {
-//                    CategoryProductEntity entity = itemList.get(i);
-//                    if (entity.mpId == null) {
-//                        continue;
-//                    }
-//                    if (addItemId.compareTo(entity.mpId) == 0) {
-//                        if (entity.quantityInCart == null) {
-//                            entity.quantityInCart = 1;
-//                        } else {
-//                            entity.quantityInCart++;
-//                        }
-//                        mAdapter.notifyItemChanged(i);
-//                        break;
-//                    }
-//                }
-////                List<CategoryProductEntity> itemList2 = viewModel.recommendedData.getValue();
-////                for (int i = 0, len = itemList2.size(); i < len; i++) {
-////                    CategoryProductEntity entity = itemList2.get(i);
-////                    if (entity.mpId.compareTo(addItemId) == 0) {
-////                        entity.quantityInCart++;
-////                        mAdapter.notifyItemChanged(itemList.size() +  i);
-////                        break;
-////                    }
-////                }
-//                detailsViewModel.getCartCount(SearchAllFragment.this);
-//            } else {
-//                showToast("操作失败，请再次尝试");
-//            }
-//        });
+        detailsViewModel.addCartSuccess.observe(getViewLifecycleOwner(), success -> {
+            if (success) {
+                showToast("已加入购物车");
+                detailsViewModel.getCartCount(SearchAllFragment.this);
+            } else {
+                showToast("操作失败，请再次尝试");
+            }
+        });
         detailsViewModel.cartCount.observe(getViewLifecycleOwner(), count -> {
             if (count > 0) {
                 tv_cart_badge.setVisibility(View.VISIBLE);

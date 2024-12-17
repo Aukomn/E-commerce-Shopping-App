@@ -2,7 +2,9 @@ package cn.walmart.app.platform.home.fragment;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -66,12 +68,12 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.OnClick;
 import cn.walmart.app.LinkDataUtil;
 import cn.walmart.app.R;
+import cn.walmart.app.address.bean.AddressListItem;
 import cn.walmart.app.address.fragment.ShopAddressSelectFragment;
 import cn.walmart.app.address.viewmodel.AddressViewModel;
 import cn.walmart.app.base.RecyclerViewItemHeightDecoration;
@@ -91,7 +93,6 @@ import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.login.AccountHelper;
 import cn.walmart.app.messagecenter.fragment.MessageCenterFragment;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
-import cn.walmart.app.order.o2ohome.model.MpListBean;
 import cn.walmart.app.platform.home.adapter.CmsHomeAdapter;
 import cn.walmart.app.platform.home.bean.ActivityCodeMessageBean;
 import cn.walmart.app.platform.home.bean.BackgroundBean;
@@ -113,8 +114,8 @@ import cn.walmart.app.popup.ImagePopup;
 import cn.walmart.app.popup.PermissionExplainPopup;
 import cn.walmart.app.push.PushViewModel;
 import cn.walmart.app.utils.AppUtil;
+import cn.walmart.app.utils.ContextUtil;
 import cn.walmart.app.utils.DateUtil;
-import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.LogUtils;
 import cn.walmart.app.utils.PreferenceUtil;
 import cn.walmart.app.utils.ScreenUtil;
@@ -126,6 +127,7 @@ import cn.walmart.app.widget.BadgeValueTextView;
 import cn.walmart.app.widget.CenterSmoothScroller;
 import cn.walmart.app.widget.YJGEmptyView;
 import cn.walmart.app.widget.YJGLoadMoreView;
+import cn.walmart.app.widget.dialog.YJGLoadingDialog;
 import cn.walmart.app.widget.recyclerView.itemdecoration.VerticalDividerItemDecoration;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -146,6 +148,8 @@ public class PlatformHomeFragment extends BaseFragment {
 
     public static final int REQUEST_CODE_SELECT_CITY = 1;
     private static final int REQUEST_CODE_OPEN_GPS = 2;
+    /** 手动点击关闭定位提醒 */
+    private static final String MANUAL_CLOSE_LOCATION_KEY = "manualCloseLocation";
 
     private PushViewModel mPushViewModel;
 
@@ -226,9 +230,6 @@ public class PlatformHomeFragment extends BaseFragment {
     @BindView(R.id.iv_hover_Window_small_picture)
     ImageView iv_hover_Window_small_picture;
 
-    @BindView(R.id.positioning_failed)
-    LinearLayout positioning_failed;
-
     @BindView(R.id.ly_positioning_instructions)
     LinearLayout ly_positioning_instructions;
 
@@ -304,8 +305,6 @@ public class PlatformHomeFragment extends BaseFragment {
 
     boolean mLocationEnable;
     boolean goToLocation;
-
-    boolean manualCloseLocationTip = false;
 
     private AddressViewModel mAddressViewModel;
     private boolean mShouldScroll;
@@ -425,7 +424,7 @@ public class PlatformHomeFragment extends BaseFragment {
             case R.id.location_view_close:
                 if (rl_new_location != null && rl_new_location.getVisibility() == View.VISIBLE) {
                     rl_new_location.setVisibility(View.GONE);
-                    manualCloseLocationTip = true;
+                    PreferenceUtil.putLong(getContext(), MANUAL_CLOSE_LOCATION_KEY, System.currentTimeMillis());
                 }
                 break;
             case R.id.iv_tab_arrow:
@@ -575,7 +574,47 @@ public class PlatformHomeFragment extends BaseFragment {
         search_sv_view.setOnAnimationScrollListener(new AnimationNestedScrollView.OnAnimationScrollChangeListener() {
             @Override
             public void onScrollChanged(Float dy) {
-                if (decorationRecy == null && mCmsHomeAdapter != null) {
+                /*EventBus.getDefault().post(new TabBarEvent()
+                        .setPageType(TabBarEvent.PAGE_HOME)
+                        .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
+                        .setHolderStatus(dy > screenHeight));*/
+                float searchLayoutNewTopMargin = LL_SEARCH_MAX_TOP_MARGIN - dy;
+//                var searchLayoutNewWidth: Float =
+//                    LL_SEARCH_MAX_WIDTH - dy * 0.5f //此处 * 1.3f 可以设置搜索框宽度缩放的速率  安 居客的效果的代码
+                float searchLayoutNewWidth = LL_SEARCH_MAX_WIDTH - dy * 1.3f; //此处 * 1.3f 可以设置搜索框宽度缩放的速率  京东效果
+                float titleNewTopMargin = (float) (TV_TITLE_MAX_TOP_MARGIN - dy * 0.5);
+                //处理布局的边界问题
+                if (searchLayoutNewWidth < LL_SEARCH_MIN_WIDTH) {
+                    searchLayoutNewWidth = LL_SEARCH_MIN_WIDTH;
+                }
+                if (searchLayoutNewTopMargin < LL_SEARCH_MIN_TOP_MARGIN) {//到顶部,滑动停止
+                    searchLayoutNewTopMargin = LL_SEARCH_MIN_TOP_MARGIN;
+                    clPlatformHomeTop.setVisibility(View.VISIBLE);
+                    ly_search_style_A.setVisibility(View.GONE);
+                } else {
+                    clPlatformHomeTop.setVisibility(View.GONE);
+                    ly_search_style_A.setVisibility(View.VISIBLE);
+                    if (dy == 0) {
+                        setStatusBarColor();
+                        mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
+                        iv_location_icon_style_A.setColorFilter(Color.parseColor("#ffffff"), PorterDuff.Mode.SRC_IN);
+                    } else {
+                        setTittle(true);
+                        mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.white));
+                        iv_location_icon_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
+                    }
+                }
+
+                Float titleAlpha = titleNewTopMargin / TV_TITLE_MAX_TOP_MARGIN;
+                if (titleAlpha < 0) {
+                    titleAlpha = 0f;
+                }
+                llLocationAddress.setAlpha(titleAlpha);
+                searchLayoutParams.topMargin = (int) searchLayoutNewTopMargin;
+                searchLayoutParams.width = (int) searchLayoutNewWidth;
+                ly_search_style_A.setLayoutParams(searchLayoutParams);
+                //判断页签组件导航是否滚动到顶部
+                if (dy > 500 && decorationRecy == null && mCmsHomeAdapter != null) {
                     if (mCmsHomeAdapter != null && mCmsHomeAdapter.getData() != null && mCmsHomeAdapter.getData().size() > 0) {
                         List<PlatformPageMultiItem> multiItems = mCmsHomeAdapter.getData();
                         for (int i = 0; i < mCmsHomeAdapter.getData().size(); i++) {
@@ -597,46 +636,6 @@ public class PlatformHomeFragment extends BaseFragment {
                     });
                     mContainerRV.addItemDecoration(decorationRecy);
                 }
-                /*EventBus.getDefault().post(new TabBarEvent()
-                        .setPageType(TabBarEvent.PAGE_HOME)
-                        .setEventType(TabBarEvent.EVENT_TYPE_HOLDER)
-                        .setHolderStatus(dy > screenHeight));*/
-                float searchLayoutNewTopMargin = LL_SEARCH_MAX_TOP_MARGIN - dy;
-//                var searchLayoutNewWidth: Float =
-//                    LL_SEARCH_MAX_WIDTH - dy * 0.5f //此处 * 1.3f 可以设置搜索框宽度缩放的速率  安 居客的效果的代码
-                float searchLayoutNewWidth = LL_SEARCH_MAX_WIDTH - dy * 1.3f; //此处 * 1.3f 可以设置搜索框宽度缩放的速率  京东效果
-                float titleNewTopMargin = (float) (TV_TITLE_MAX_TOP_MARGIN - dy * 0.5);
-                //处理布局的边界问题
-                if (searchLayoutNewWidth < LL_SEARCH_MIN_WIDTH) {
-                    searchLayoutNewWidth = LL_SEARCH_MIN_WIDTH;
-                }
-                if (searchLayoutNewTopMargin < LL_SEARCH_MIN_TOP_MARGIN) {//到顶部,滑动停止
-                    searchLayoutNewTopMargin = LL_SEARCH_MIN_TOP_MARGIN;
-                    clPlatformHomeTop.setVisibility(View.VISIBLE);
-                    ly_search_style_A.setVisibility(View.GONE);
-                } else {
-                    clPlatformHomeTop.setVisibility(View.GONE);
-                    ly_search_style_A.setVisibility(View.VISIBLE);
-                    if (dy == 0){
-                        setStatusBarColor();
-                        mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.color_transparent));
-                        iv_location_icon_style_A.setColorFilter(Color.parseColor("#ffffff"), PorterDuff.Mode.SRC_IN);
-                    }else {
-                        setTittle(true);
-                        mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.white));
-                        iv_location_icon_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
-                    }
-                }
-
-                Float titleAlpha = titleNewTopMargin / TV_TITLE_MAX_TOP_MARGIN;
-                if (titleAlpha < 0) {
-                    titleAlpha = 0f;
-                }
-                llLocationAddress.setAlpha(titleAlpha);
-                searchLayoutParams.topMargin = (int) searchLayoutNewTopMargin;
-                searchLayoutParams.width = (int) searchLayoutNewWidth;
-                ly_search_style_A.setLayoutParams(searchLayoutParams);
-                //判断页签组件导航是否滚动到顶部
                 if (!positionList.isEmpty() && tabsTopHeight > 0 && (dy / 0.65f - categoryHeight) > tabsTopHeight) {
                     Log.e("==position--", dy + "-----" + tabsIndex + "----height---------" + tabsTopHeight + "----" + categoryHeight);
                     if (layoutCategoryFilter != null) {
@@ -662,6 +661,34 @@ public class PlatformHomeFragment extends BaseFragment {
 
     }
 
+    private YJGLoadingDialog homeLoading;
+
+    private void showLoadingDialog(Context context) {
+        if (homeLoading != null && homeLoading.isShowing())
+            return;
+        homeLoading = new YJGLoadingDialog(context);
+        homeLoading.setCancelable(false);
+        homeLoading.setCanceledOnTouchOutside(false);
+        homeLoading.show();
+    }
+
+    private void dismissHomeDialog() {
+        if (homeLoading != null) {
+            if (homeLoading.isShowing()) {
+                Context context = homeLoading.getContext();
+                Activity activity = ContextUtil.getActivity(context);
+                if (activity != null) {
+                    if (activity.isFinishing())
+                        return;
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1 && activity.isDestroyed())
+                        return;
+                }
+                homeLoading.dismiss();
+            }
+            homeLoading = null;
+        }
+    }
+
     private int getScreenWidth(Context context) {
         if (context == null) {
             return 0;
@@ -676,10 +703,19 @@ public class PlatformHomeFragment extends BaseFragment {
         EventBus.getDefault().register(this);
         if (isHomeModel) {
             mAddressViewModel = new ViewModelProvider(this).get(AddressViewModel.class);
+            mAddressViewModel.addressInfosLiveData.observe(this, new Observer<List<AddressListItem>>() {
+                @Override
+                public void onChanged(List<AddressListItem> infos) {
+                    if (AccountHelper.getInstance().isLogin()) {
+                        if (!mAddressViewModel.hasAddress()) {
+                            showNoAddressLocationPopup(LocationManager.getInstance().locationAndGpsEnable());
+                        }
+                    }
+                }
+            });
             mAddressViewModel.callAddressChangeLiveData.observe(this, new Observer<Boolean>() {
                 @Override
                 public void onChanged(Boolean success) {
-                    hideLoading();
                     mLocationEnable = false;
                     ShareInfo.getInstance().setPositionerInited(true);
                     if (success == null) return;
@@ -804,6 +840,7 @@ public class PlatformHomeFragment extends BaseFragment {
                     .withBottomClick(onClickListener)
                     .showPopupWindow();
             rl_new_location.setVisibility(View.GONE);
+            PreferenceUtil.putLong(getContext(), MANUAL_CLOSE_LOCATION_KEY, System.currentTimeMillis());
         } else {
             commonPopup.setTopText("新增收货地址").withTopClick(onClickListener);
         }
@@ -936,7 +973,7 @@ public class PlatformHomeFragment extends BaseFragment {
     public void homePageLocation(boolean reqAddress) {
         city_name_style_A.setText("获取地址中...");
         showLoading();
-        DialogUtil.showYJGLoadingDialog(getContext());
+//        DialogUtil.showYJGLoadingDialog(getContext());
 //        LocationManager.getInstance().addLocationHandler(mLocationHandler = getLocationHandlerListener());
 //        if (reqAddress) {
         mLocationEnable = true;
@@ -968,7 +1005,6 @@ public class PlatformHomeFragment extends BaseFragment {
                         if (report.areAllPermissionsGranted()) {
                             if (isGpsOPen(getContext())) {
                                 startLocationByEnable();
-                                positioning_failed.setVisibility(View.GONE);
                                 ly_positioning_instructions.setVisibility(View.GONE);
                             } else {
                                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
@@ -1016,7 +1052,13 @@ public class PlatformHomeFragment extends BaseFragment {
      * 开启定位是否显示
      */
     private void setRlNewLocationVisible() {
-        rl_new_location.setVisibility(manualCloseLocationTip || (locationEnable() && isGpsOPen(getContext())) ? View.GONE : View.VISIBLE);
+        long manualCloseLocationDate = PreferenceUtil.getLong(getContext(), MANUAL_CLOSE_LOCATION_KEY, 0);
+        if (DateUtil.isToday(manualCloseLocationDate)) {
+            rl_new_location.setVisibility(View.GONE);
+            return;
+        }
+        rl_new_location.setVisibility((locationEnable() && isGpsOPen(getContext())) ? View.GONE : View.VISIBLE);
+
     }
 
 
@@ -1122,6 +1164,7 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     @SuppressLint("CheckResult")
     private void getWidgetsInfo(boolean loading, String type, String id) {
+        showLoadingDialog(getContext());
         String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
@@ -1140,7 +1183,7 @@ public class PlatformHomeFragment extends BaseFragment {
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(ReleasePageBeans -> {
                     mRefreshLy.finishRefresh();
-                    if (!isHomeModel){
+                    if (!isHomeModel) {
                         ((TextView) getView().findViewById(R.id.tv_not_home_title)).setText(ReleasePageBeans.getDisplayTitle());
                     }
                     //背景颜色
@@ -1158,14 +1201,6 @@ public class PlatformHomeFragment extends BaseFragment {
                         ((HomeRefreshHeader) mRefreshLy.getRefreshHeader()).setBgColor(bgColor);
                         mRefreshLy.setBackgroundColor(Color.parseColor(bgColor));
                     }*/
-                    //重置页签吸顶相关参数，便于重新计算
-                    tabsIndex = -1;//页签（需要吸顶的item，position）
-                    tabsTopHeight = 0;//页签顶部item总高度
-                    if (decorationRecy != null) {
-                        mContainerRV.removeItemDecoration(decorationRecy);
-                        decorationRecy = null;
-                        positionList.clear();
-                    }
                     //分析CMS组件数据
                     final List<PlatformPageMultiItem> multiItems = transformDataForProvider(ReleasePageBeans);
                     if (multiItems == null || multiItems.size() == 0) {
@@ -1174,14 +1209,20 @@ public class PlatformHomeFragment extends BaseFragment {
                     } else {
                         mCmsHomeAdapter.setNewData(multiItems);
                     }
-                    if (loading) {
-                        DialogUtil.dismissYJGLoadingDialog();
-                        positioning_failed.setVisibility(View.GONE);
+                    //重置页签吸顶相关参数，便于重新计算
+                    tabsIndex = -1;//页签（需要吸顶的item，position）
+                    tabsTopHeight = 0;//页签顶部item总高度
+                    int itemDecorationCount = mContainerRV.getItemDecorationCount();
+                    for (int i = 0; i < itemDecorationCount; i++) {
+                        mContainerRV.removeItemDecorationAt(i);
                     }
+                    decorationRecy = null;
+                    positionList.clear();
+                    dismissHomeDialog();
                     mCmsHomeAdapter.loadMoreEnd();
                 }, throwable -> {
                     Log.v("daasssaa", "==" + throwable.getMessage());
-                    DialogUtil.dismissYJGLoadingDialog();
+                    dismissHomeDialog();
                     mRefreshLy.finishRefresh();
                     Timber.e(throwable, throwable.getMessage());
                 });
@@ -1619,32 +1660,16 @@ public class PlatformHomeFragment extends BaseFragment {
 
     //登录登出需要刷新首页，更新团长状态
     @Subscribe(threadMode = ThreadMode.MAIN)
-    public void onLoginSuccess(LoginSuccessEvent loginSuccessEvent) {
-        //根据定位获取店铺，positioner
-//        if (locationEnable() && isGpsOPen(getContext())) {
-//            rl_new_location.setVisibility(View.GONE);
-//            homePageLocation(true);
-//        } else {
-//            rl_new_location.setVisibility(View.VISIBLE);
-//            //自动弹位置授权
-//            boolean isFirstCome = PreferenceUtil.getBoolean(getContext(), "first_come", true);
-//            if (isFirstCome) {
-//                rl_new_location.findViewById(R.id.tv_location_open).performClick();
-//                PreferenceUtil.putBoolean(getContext(), "first_come", false);
-//            }
-//            homePageLocation(true);
-//        }
-        //登录成功，不刷新地址，但是要刷新CMS组件
-        getWidgetsInfo(true, type, id);
-        getUnreadMsg();
-    }
-
-    @Subscribe(threadMode = ThreadMode.MAIN)
     public void onLogoutSuccess(UserEvent userEvent) {
 //        if (locationEnable() && isGpsOPen(getContext())) {
 //            getWidgetsInfo(true);
 //        }
-        if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {//登出
+        if (userEvent.getType() == UserEvent.TYPE_LOGIN) {//登录
+            mAddressViewModel.getAddressList(this, null);
+            //登录成功，不刷新地址，但是要刷新CMS组件
+            getWidgetsInfo(true, type, id);
+            getUnreadMsg();
+        } else if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {//登出
             //登出直接隐藏未读消息，减少接口请求
             badgeValueTextView.setVisibility(View.GONE);
             //退出登录,清除当前配送地址,
@@ -1717,37 +1742,37 @@ public class PlatformHomeFragment extends BaseFragment {
                     String deliveryTime = GetDeliveryTimeBean.getDeliveryStartTime();
                     String time = "";
                     String data = "";
-                    if (!TextUtils.isEmpty(deliveryTime)){
+                    if (!TextUtils.isEmpty(deliveryTime)) {
                         time = deliveryTime;
                     }
-                    switch (type){
+                    switch (type) {
                         case 1:
-                            if (!TextUtils.isEmpty(time)){
-                                tvDeliveryTime.setText("最快"+time+"送达");
+                            if (!TextUtils.isEmpty(time)) {
+                                tvDeliveryTime.setText("最快" + time + "送达");
                             }
                             break;
                         case 2:
                         case 3:
-                            if (!TextUtils.isEmpty(day)){
-                                if ("0".equals(day)){
+                            if (!TextUtils.isEmpty(day)) {
+                                if ("0".equals(day)) {
                                     data = "今天";
-                                }else if ("1".equals(day)){
+                                } else if ("1".equals(day)) {
                                     data = "明天";
-                                }else if ("2".equals(day)){
+                                } else if ("2".equals(day)) {
                                     data = "后天";
                                 }
                             }
-                            if (!TextUtils.isEmpty(time) || !TextUtils.isEmpty(data)){
-                                tvDeliveryTime.setText("最快"+data+time+"送达");
+                            if (!TextUtils.isEmpty(time) || !TextUtils.isEmpty(data)) {
+                                tvDeliveryTime.setText("最快" + data + time + "送达");
                             }
                             break;
                         case 4:
                             tvDeliveryTime.setText("24小时内发货");
                             break;
                     }
-                    if (tvDeliveryTime.getText().toString().length() > 0){
+                    if (tvDeliveryTime.getText().toString().length() > 0) {
                         tvDeliveryTime.setVisibility(View.VISIBLE);
-                    }else {
+                    } else {
                         tvDeliveryTime.setVisibility(View.GONE);
                     }
                 }, throwable -> {
@@ -1756,10 +1781,11 @@ public class PlatformHomeFragment extends BaseFragment {
 
     /**
      * 是否是空数据的顶部样式
+     *
      * @param isEmpty
      */
-    private void setTopViewStyle(boolean isEmpty){
-        if (isEmpty){
+    private void setTopViewStyle(boolean isEmpty) {
+        if (isEmpty) {
             ly_search_style_A.setVisibility(View.GONE);
             clPlatformHomeTop.setVisibility(View.GONE);
             mSearchBarLy_style_A.setBackgroundColor(Color.parseColor("#ffffff"));
@@ -1767,7 +1793,7 @@ public class PlatformHomeFragment extends BaseFragment {
             iv_location_icon_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
             iv_message_style_A.setColorFilter(Color.parseColor("#000000"), PorterDuff.Mode.SRC_IN);
             setTittle(true);
-        }else {
+        } else {
             setStatusBarColor();
             ly_search_style_A.setVisibility(View.VISIBLE);
             mSearchBarLy_style_A.setBackgroundColor(getResources().getColor(R.color.transparent));
@@ -1776,6 +1802,7 @@ public class PlatformHomeFragment extends BaseFragment {
             iv_message_style_A.setColorFilter(Color.parseColor("#ffffff"), PorterDuff.Mode.SRC_IN);
         }
     }
+
     /**
      * 兜底图
      */

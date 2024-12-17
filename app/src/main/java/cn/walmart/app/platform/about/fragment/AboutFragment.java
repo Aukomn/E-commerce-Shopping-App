@@ -1,17 +1,21 @@
 package cn.walmart.app.platform.about.fragment;
 
 import android.content.Intent;
+import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
 
+import com.azhon.appupdate.utils.ApkUtil;
 import com.gyf.immersionbar.ImmersionBar;
 import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
+import androidx.annotation.Nullable;
 import cn.walmart.app.R;
 import cn.walmart.app.base.fragment.BaseFragment;
 
@@ -44,12 +48,21 @@ public class AboutFragment extends BaseFragment {
     RelativeLayout rel6;
     @BindView(R.id.rel7)
     RelativeLayout rel7;
+    @BindView(R.id.tv_version)
+    TextView tv_version;
 
     @Override
     protected int getLayoutId() {
         getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
         return R.layout.fragment_about;
     }
+
+    @Override
+    public void onLazyInitViewExt(@Nullable Bundle savedInstanceState) {
+        super.onLazyInitViewExt(savedInstanceState);
+        tv_version.setText("V" + ApkUtil.getVersionName(getContext()));
+    }
+
     @Override
     public void onSupportVisible() {
         super.onSupportVisible();
@@ -59,6 +72,7 @@ public class AboutFragment extends BaseFragment {
                 .statusBarColor(R.color.status_bar)
                 .init();
     }
+
     @OnClick({R.id.iv_goback, R.id.rel1, R.id.rel2, R.id.rel_privacy, R.id.rel4, R.id.rel5, R.id.rel6, R.id.rel7})
     public void onViewClicked(View view) {
         switch (view.getId()) {

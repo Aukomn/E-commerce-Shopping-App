@@ -36,7 +36,7 @@ public class MainNavigationListAdapter extends BaseQuickAdapter<List<MainNavAdap
             int screenW = ScreenUtil.getDisplayWidth();
             int space = 0;
             if (clown > 5) {//UI显示五个半
-                space = (int) ((screenW - ScreenUtil.dp2px(40f) - (5.5 * ScreenUtil.dp2px(50f))) / 5);
+                space = (int) ((screenW - ScreenUtil.dp2px(30f) - (5.5 * ScreenUtil.dp2px(50f))) / 5);
                 if (space > 0) {
                     int subWidth = ScreenUtil.dp2px(50f) * clown + ScreenUtil.dp2px(24f) + (space * (clown - 1));
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(subWidth, ViewGroup.LayoutParams.WRAP_CONTENT);

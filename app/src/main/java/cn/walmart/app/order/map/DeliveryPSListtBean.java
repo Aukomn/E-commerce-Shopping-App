@@ -17,6 +17,22 @@ public class DeliveryPSListtBean {
         public String latestUpdateTime;
         public String deliveryLogoUrl;
         public String remark;
+        public String deliveryCompanyName;
+        public String deliveryCompanyPhone;
+
+        @Override
+        public String toString() {
+            return "DataDTO{" +
+                    "deliveryProviderInfo=" + deliveryProviderInfo +
+                    ", orderInfoDelivery=" + orderInfoDelivery +
+                    ", logisticsStatusLogs=" + logisticsStatusLogs +
+                    ", latestUpdateTime='" + latestUpdateTime + '\'' +
+                    ", deliveryLogoUrl='" + deliveryLogoUrl + '\'' +
+                    ", remark='" + remark + '\'' +
+                    ", deliveryCompanyName='" + deliveryCompanyName + '\'' +
+                    ", deliveryCompanyPhone='" + deliveryCompanyPhone + '\'' +
+                    '}';
+        }
 
         public static class OrderInfoDeliveryDTO {
             public String storeId;
@@ -132,6 +148,125 @@ public class DeliveryPSListtBean {
             public Object viaOfc;
             public Object operateTime;
             public Object waybillRouteId;
+
+            @Override
+            public String toString() {
+                return "OrderInfoDeliveryDTO{" +
+                        "storeId='" + storeId + '\'' +
+                        ", orderId='" + orderId + '\'' +
+                        ", externalOrderSequence='" + externalOrderSequence + '\'' +
+                        ", channelId='" + channelId + '\'' +
+                        ", finalizeTime='" + finalizeTime + '\'' +
+                        ", goodReceiverName='" + goodReceiverName + '\'' +
+                        ", province='" + province + '\'' +
+                        ", city='" + city + '\'' +
+                        ", district='" + district + '\'' +
+                        ", streetName=" + streetName +
+                        ", address='" + address + '\'' +
+                        ", zipcode=" + zipcode +
+                        ", goodReceiverMobile='" + goodReceiverMobile + '\'' +
+                        ", logisticsType=" + logisticsType +
+                        ", deliveryPackageWeight=" + deliveryPackageWeight +
+                        ", deliveryPackageVolume=" + deliveryPackageVolume +
+                        ", logisticsSendPrice=" + logisticsSendPrice +
+                        ", goodsType=" + goodsType +
+                        ", isQuote=" + isQuote +
+                        ", questAccount=" + questAccount +
+                        ", deliveryJdPackageWeight=" + deliveryJdPackageWeight +
+                        ", deliverySupplierId='" + deliverySupplierId + '\'' +
+                        ", deliveryBusinessId='" + deliveryBusinessId + '\'' +
+                        ", deliverySheetCompanyName='" + deliverySheetCompanyName + '\'' +
+                        ", getOrderTime=" + getOrderTime +
+                        ", deliveryFinishTime=" + deliveryFinishTime +
+                        ", recName=" + recName +
+                        ", recMobile=" + recMobile +
+                        ", expressReceivedRate=" + expressReceivedRate +
+                        ", logisticsCost=" + logisticsCost +
+                        ", logisticsStatus='" + logisticsStatus + '\'' +
+                        ", logisticsEndStatusRemark=" + logisticsEndStatusRemark +
+                        ", logisticeRemark=" + logisticeRemark +
+                        ", sendTime=" + sendTime +
+                        ", logisticsUpdateTime=" + logisticsUpdateTime +
+                        ", logisticeSummaryTime=" + logisticeSummaryTime +
+                        ", createTime='" + createTime + '\'' +
+                        ", updateTime='" + updateTime + '\'' +
+                        ", boxNumber=" + boxNumber +
+                        ", reservedField1=" + reservedField1 +
+                        ", reservedField2=" + reservedField2 +
+                        ", senderName=" + senderName +
+                        ", senderMobile=" + senderMobile +
+                        ", isAfterSale=" + isAfterSale +
+                        ", isPacking=" + isPacking +
+                        ", isBilling=" + isBilling +
+                        ", externalSeq='" + externalSeq + '\'' +
+                        ", userId='" + userId + '\'' +
+                        ", externalReturnId=" + externalReturnId +
+                        ", currentCourierName='" + currentCourierName + '\'' +
+                        ", currentCourierTle='" + currentCourierTle + '\'' +
+                        ", warehouseCode='" + warehouseCode + '\'' +
+                        ", orderPrice=" + orderPrice +
+                        ", orderQuantity=" + orderQuantity +
+                        ", deliveryStartTime='" + deliveryStartTime + '\'' +
+                        ", deliveryEndTime='" + deliveryEndTime + '\'' +
+                        ", changeLogisticsStatus=" + changeLogisticsStatus +
+                        ", deliveryId='" + deliveryId + '\'' +
+                        ", adapterDeliveryId=" + adapterDeliveryId +
+                        ", secondaryLogisticsStatus=" + secondaryLogisticsStatus +
+                        ", secondaryDeliveryBusinessId=" + secondaryDeliveryBusinessId +
+                        ", operationType='" + operationType + '\'' +
+                        ", pickUpLocal=" + pickUpLocal +
+                        ", cancelPushChannel=" + cancelPushChannel +
+                        ", exchangeType=" + exchangeType +
+                        ", requestType=" + requestType +
+                        ", pickStoreId='" + pickStoreId + '\'' +
+                        ", commonType=" + commonType +
+                        ", parentDeliverySupplierId=" + parentDeliverySupplierId +
+                        ", logisticsRemark=" + logisticsRemark +
+                        ", distributionArea=" + distributionArea +
+                        ", thirdDeliveryPackageVolume=" + thirdDeliveryPackageVolume +
+                        ", thirdDeliveryPackageWeight=" + thirdDeliveryPackageWeight +
+                        ", thirdDeliveryFee=" + thirdDeliveryFee +
+                        ", thirdDeliveryDistance=" + thirdDeliveryDistance +
+                        ", receiverLng=" + receiverLng +
+                        ", receiverLat=" + receiverLat +
+                        ", planPickupTime=" + planPickupTime +
+                        ", distributionBlock=" + distributionBlock +
+                        ", secondDistributionBlock=" + secondDistributionBlock +
+                        ", secondDistributionBlockDescribe=" + secondDistributionBlockDescribe +
+                        ", isFragile=" + isFragile +
+                        ", deliveryDistance=" + deliveryDistance +
+                        ", walkingDeliveryDistance=" + walkingDeliveryDistance +
+                        ", subDeliveryId=" + subDeliveryId +
+                        ", delayPublishTime=" + delayPublishTime +
+                        ", sorting=" + sorting +
+                        ", planDeliveryTime=" + planDeliveryTime +
+                        ", addTimeliness=" + addTimeliness +
+                        ", timelinessTaskNo=" + timelinessTaskNo +
+                        ", subDeliveryCompanyName=" + subDeliveryCompanyName +
+                        ", carNumber=" + carNumber +
+                        ", productCode=" + productCode +
+                        ", externalOrderStatus=" + externalOrderStatus +
+                        ", isNeedInstall=" + isNeedInstall +
+                        ", txDeliveredDetail=" + txDeliveredDetail +
+                        ", receiveFinishType=" + receiveFinishType +
+                        ", receiveFinishLocation=" + receiveFinishLocation +
+                        ", receiveFinishImgs=" + receiveFinishImgs +
+                        ", receiveFinishImgList=" + receiveFinishImgList +
+                        ", hasFrozen=" + hasFrozen +
+                        ", usePackage=" + usePackage +
+                        ", deliveryOperateSource=" + deliveryOperateSource +
+                        ", currentCourierTleType=" + currentCourierTleType +
+                        ", forceFinishUpload=" + forceFinishUpload +
+                        ", hubId='" + hubId + '\'' +
+                        ", desensitizedFlag=" + desensitizedFlag +
+                        ", orderChannelTag=" + orderChannelTag +
+                        ", fulfillOrderNo=" + fulfillOrderNo +
+                        ", fulfillRorderNo=" + fulfillRorderNo +
+                        ", viaOfc=" + viaOfc +
+                        ", operateTime=" + operateTime +
+                        ", waybillRouteId=" + waybillRouteId +
+                        '}';
+            }
         }
 
         public static class LogisticsStatusLogsDTO {

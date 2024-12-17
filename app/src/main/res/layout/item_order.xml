@@ -206,6 +206,7 @@
             android:layout_width="80dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="@dimen/dp_8"
+            android:visibility="gone"
             android:background="@mipmap/icon_yj_rect"
             app:layout_constraintBottom_toTopOf="@+id/ll_btLayout"
             android:orientation="vertical">
