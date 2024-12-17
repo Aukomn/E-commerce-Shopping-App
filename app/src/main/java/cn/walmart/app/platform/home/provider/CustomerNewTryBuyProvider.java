@@ -6,9 +6,9 @@ import static cn.walmart.app.utils.AppCommonValueUtils.setTextPriceNoUnit;
 import android.annotation.SuppressLint;
 import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -25,11 +25,12 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.amap.api.maps2d.model.LatLng;
 import com.blankj.utilcode.util.ObjectUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
+import com.bumptech.glide.request.target.CustomTarget;
+import com.bumptech.glide.request.transition.Transition;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.provider.BaseItemProvider;
 import com.trello.rxlifecycle3.android.FragmentEvent;
@@ -58,9 +59,10 @@ import cn.walmart.app.platform.home.bean.PriceNewBean;
 import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.widget.WidgetsGoodsCommonsHelper;
-import cn.walmart.app.utils.AppCommonValueUtils;
 import cn.walmart.app.utils.DialogUtil;
 import cn.walmart.app.utils.OtfUtil;
+import cn.walmart.app.utils.ScreenUtil;
+import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
@@ -82,6 +84,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     private static String addButtonColor;
     private boolean textIsBold;//文本样式 是否加粗
     private static int textSize;//文字大小
+    private static boolean showHermesLabel;//是否展示营销标签 控制 ：满促、优惠券 标签
+    private static boolean showCorner;//商品角标；（仅控制： 右上角、左上角位置标签）
 
     public CustomerNewTryBuyProvider(BaseFragment mFragment) {
         CustomerNewTryBuyProvider.mFragment = mFragment;
@@ -101,6 +105,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
     public int layout() {
         return R.layout.provider_widget_customer_new_try_list;
     }
+
     @Override
     public void convert(BaseViewHolderExt helper, PlatformPageMultiItem item, int position) {
         if (EventBus.getDefault().isRegistered(this)) {
@@ -110,6 +115,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         //获取样式
         ReleasePageBean.ModuleListBean moduleListBean = item.getModuleListBean();
         TemplateVariableBean templateVariableBean = moduleListBean.getTemplateVariable();
+        showCorner = templateVariableBean.isShowCorner();
+        showHermesLabel = templateVariableBean.isShowHermesLabel();
         //设置商品列表
         int rowNum = templateVariableBean.getRowNum();//行数
         final RecyclerView rvList = helper.getView(R.id.rvList);
@@ -126,8 +133,8 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
         picRadius = templateVariableBean.getImgBorderRadius();
         addButtonColor = templateVariableBean.getBuyButtonColor();
         textSize = templateVariableBean.getTextSize();
-        if (CmsHomeAdapter.isHttp){//避免removeItem的时候，接口重复请求
-            getGoods(helper, item,rowNum);
+        if (CmsHomeAdapter.isHttp) {//避免removeItem的时候，接口重复请求
+            getGoods(helper, item, rowNum);
         }
     }
 
@@ -190,7 +197,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
      * 获取商品列表
      */
     @SuppressLint("CheckResult")
-    private void getGoods(BaseViewHolderExt helper, PlatformPageMultiItem multiItem,int row) {
+    private void getGoods(BaseViewHolderExt helper, PlatformPageMultiItem multiItem, int row) {
         String positioner = ShareInfo.getInstance().getPositioner();
         if (TextUtils.isEmpty(positioner)) {
             return;
@@ -218,7 +225,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                             setProviderTitle(helper, multiItem.getModuleListBean().getTemplateVariable());
                         }
                         //获取价格再一起显示
-                        getGoodsPrice(result.getListObj(),row);
+                        getGoodsPrice(result.getListObj(), row);
                     }
                 }, throwable -> {
                     if (mPageNum == 1) {
@@ -241,7 +248,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
      * @param list
      */
     @SuppressLint("CheckResult")
-    private void getGoodsPrice(List<GoodModuleDataBean.ListObj> list,int row) {
+    private void getGoodsPrice(List<GoodModuleDataBean.ListObj> list, int row) {
         StringBuffer sb = new StringBuffer();
         for (int i = 0; i < list.size(); i++) {
             if (i == list.size() - 1) {
@@ -271,6 +278,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                                         obj.setPrice(String.valueOf(price));
                                         obj.setOptionTagList(entity.optionTagList);
                                         obj.setCouponTagList(entity.couponTagList);
+                                        obj.setScripts(entity.getScripts());
                                         if (entity.strikeThroughPrice != null) {
                                             obj.setStrikeThroughPrice(String.valueOf(entity.strikeThroughPrice));
                                         }
@@ -280,10 +288,10 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
 
                             }
                             List<List<GoodModuleDataBean.ListObj>> goodListList = new ArrayList<>();
-                            if (row == 1){
+                            if (row == 1) {
                                 goodListList.add(list);
-                            }else {
-                                int clown = ((list.size()-1) / row)+1;
+                            } else {
+                                int clown = ((list.size() - 1) / row) + 1;
                                 int start = -1;
                                 for (int r = 1; r <= row; r++) {
                                     ArrayList<GoodModuleDataBean.ListObj> childList = new ArrayList();
@@ -313,6 +321,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
 
         @Override
         protected void convert(@NonNull BaseViewHolderExt holder, GoodModuleDataBean.ListObj item) {
+            boolean hasGoodsNameTag = false;
             ImageView imageView = holder.getView(R.id.iv_home_new_customer_shopping);
             if (null != item.getPicUrl() && !"null".equals(item.getPicUrl())) {
                 if (picRadius > 0) {
@@ -362,7 +371,7 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 mpName = item.getMpName();
             }
             if ("1400".equals(item.getHermesType())) {//是否有新人价标签
-                holder.setGone(R.id.llOptionTag, false);
+                hasGoodsNameTag = true;
                 SpannableString sb = new SpannableString("  " + item.getMpName());
                 Drawable drawable = Objects.requireNonNull(ContextCompat.getDrawable(mContext,
                         R.mipmap.icon_home_new_customer_notice));
@@ -372,25 +381,120 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                 sb.setSpan(imageSpan, 0, 1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
                 holder.setText(R.id.tvGoodsName, sb);
             } else {
-                holder.setGone(R.id.llOptionTag, true);
                 holder.setText(R.id.tvGoodsName, mpName);
+            }
+            if (CustomerNewTryBuyProvider.showHermesLabel){
+                //券
+                if (null != item.getCouponTagList() && !item.getCouponTagList().isEmpty()) {
+                    CategoryProductsPriceEntity.CouponTag couponTAGItem = item.getCouponTagList().get(0);
+                    String tagDesc = couponTAGItem.tagDesc;
+                    if (couponTAGItem.type == 3500 || couponTAGItem.type == 4600) {//  4600和3500是优惠券
+                        if (couponTAGItem.isInterestCard == 1) {  //  省钱卡优惠券
+                            if (!TextUtils.isEmpty(tagDesc)){
+                                holder.setGone(R.id.ll_coupon_common, false);
+                                holder.setGone(R.id.ll_coupon_save, true);
+                                holder.setText(R.id.tv_coupon_save_discout_info, couponTAGItem.tagDesc);
+                            }
+                        } else {  //  普通优惠券
+                            if (!TextUtils.isEmpty(tagDesc)){
+                                holder.setGone(R.id.ll_coupon_common, true);
+                                holder.setGone(R.id.ll_coupon_save, false);
+                                holder.setText(R.id.tv_goods_coupon_save_discout_info, couponTAGItem.tagDesc);
+                                holder.setGone(R.id.tv_goods_coupon_save_discout_info, true);
+                            }
+                        }
+                    } else {  // 其余促销券
+                        if (!TextUtils.isEmpty(tagDesc)){
+                            holder.setGone(R.id.ll_coupon_common, true);
+                            holder.setGone(R.id.ll_coupon_save, false);
+                            holder.setGone(R.id.tv_coupon_common_pre_tag, false);
+                            holder.setText(R.id.tv_goods_coupon_save_discout_info, couponTAGItem.tagDesc);
+                            holder.setGone(R.id.tv_goods_coupon_save_discout_info, true);
+                        }
+                    }
+                } else {
+                    holder.setGone(R.id.ll_coupon_save, false);
+                    holder.setGone(R.id.ll_coupon_common, false);
+                }
+                //促销标签
                 if (item.optionTagList != null && item.optionTagList.size() > 0) {
                     String tag = item.optionTagList.get(0).tagDesc;
-                    if (!TextUtils.isEmpty(tag)){
-                        holder.setGone(R.id.llOptionTag, true);
-                        holder.setText(R.id.tv_goods_coupon_save_discout_info,tag);
-                    }else {
-                        holder.setGone(R.id.llOptionTag, false);
+                    if (!TextUtils.isEmpty(tag)) {
+                        holder.setText(R.id.tv_goods_coupon_save_discout_info, tag);
+                        holder.setGone(R.id.tv_coupon_common_pre_tag, false);
                     }
                 }
-                ImageView tv_send_type_new = holder.getView(R.id.tv_send_type_new);
-                if (0 != item.getDeliveryType()) {
-                    holder.setGone(R.id.llOptionTag, true);
-                    AppCommonValueUtils.setDeliveryLabel(tv_send_type_new, item.getDeliveryType());
-                }else {
-                    holder.setGone(R.id.llOptionTag, false);
+                TextView tvDiscout = holder.getView(R.id.tv_goods_coupon_save_discout_info);
+                if (TextUtils.isEmpty(tvDiscout.getText().toString())){
+                    holder.setGone(R.id.ll_coupon_common, false);
                 }
             }
+
+            //角标
+            ImageView ivLeftTop = holder.getView(R.id.ivIconLT);
+            ImageView ivRightTop = holder.getView(R.id.ivIconRT);
+            ImageView priceTag = holder.getView(R.id.iv_icon_price);
+            List<GoodModuleDataBean.ListObj.ScriptBean> scriptBeans = item.getScripts();
+            if (scriptBeans != null && !scriptBeans.isEmpty()) {
+                for (GoodModuleDataBean.ListObj.ScriptBean beans : scriptBeans) {
+                    switch (beans.getDisplayType()) {
+                        case 1:
+                            if (CustomerNewTryBuyProvider.showCorner) {
+                                setImageUri(ivLeftTop, beans.getScriptIconUrl());
+                            } else {
+                                ivLeftTop.setVisibility(View.GONE);
+                            }
+                            break;
+                        case 2:
+                            if (CustomerNewTryBuyProvider.showCorner) {
+                                setImageUri(ivRightTop, beans.getScriptIconUrl());
+                            } else {
+                                ivRightTop.setVisibility(View.GONE);
+                            }
+                            break;
+                        case 3:
+                            if (!StringUtil.isEmpty(beans.getScriptIconUrl())) {
+                                hasGoodsNameTag = true;
+                                TextView tvGoodsName = holder.getView(R.id.tvGoodsName);
+                                // 使用Glide加载网络图片，并在加载成功后创建ImageSpan
+                                Glide.with(mContext)
+                                        .asBitmap()
+                                        .load(beans.getScriptIconUrl())
+                                        .into(new CustomTarget<Bitmap>() {
+                                            @Override
+                                            public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
+                                                BitmapDrawable drawable = new BitmapDrawable(mContext.getResources(), resource);
+                                                drawable.setBounds(0, 0, ScreenUtil.dp2px(drawable.getMinimumWidth()), ScreenUtil.dp2px(15f));
+                                                SpannableString sb = new SpannableString("  " + item.getMpName());
+                                                drawable.setBounds(0, 0, drawable.getMinimumWidth(), drawable.getMinimumHeight());
+                                                //imageSpan使用drawable
+                                                ImageSpan imageSpan = new ImageSpan(drawable);
+                                                sb.setSpan(imageSpan, 0, 1, Spanned.SPAN_INCLUSIVE_EXCLUSIVE);
+                                                tvGoodsName.setText(sb);
+                                            }
+
+                                            @Override
+                                            public void onLoadCleared(@Nullable Drawable placeholder) {
+                                            }
+                                        });
+                            }
+                            break;
+                        case 4:
+                            setImageUri(priceTag, beans.getScriptIconUrl());
+                            break;
+                    }
+                }
+
+            }
+
+            //新人尝鲜价没有，极速达业态标签
+            /*ImageView tv_send_type_new = holder.getView(R.id.tv_send_type_new);
+            if (0 != item.getDeliveryType()) {
+                holder.setGone(R.id.llOptionTag, true);
+                AppCommonValueUtils.setDeliveryLabel(tv_send_type_new, item.getDeliveryType());
+            }else {
+                holder.setGone(R.id.llOptionTag, false);
+            }*/
             TextView tvPrice = holder.getView(R.id.tv_new_customer_go_shopping_real_price);
             tvPrice.setTypeface(OtfUtil.getBogleBold());
             if (textSize > 0) {
@@ -410,33 +514,27 @@ public class CustomerNewTryBuyProvider extends BaseItemProvider<PlatformPageMult
                     int[] location = new int[2];
                     holder.getView(R.id.rlAdd).getLocationOnScreen(location);
                     //增加加购动效需点击位置
-                    widgetsGoodsCommonsHelper.addCartNew(item.getMpId(), location,item.getHermesType());
+                    widgetsGoodsCommonsHelper.addCartNew(item.getMpId(), location, item.getHermesType());
                 }
             });
             TextView tvPrice2 = holder.getView(R.id.tv_new_customer_go_shopping_target_price);
             if (item.getStrikeThroughPrice() != null && !item.getStrikeThroughPrice().isEmpty()) {
                 tvPrice2.setVisibility(View.VISIBLE);
-                tvPrice2.setText(item.getStrikeThroughPrice());
+                tvPrice2.setText("￥" + item.getStrikeThroughPrice());
             } else {
                 tvPrice2.setVisibility(View.GONE);
             }
             tvPrice2.setPaintFlags(tvPrice2.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         }
-    }
 
-    public Bitmap zoomImg(Bitmap bm, int newWidth, int newHeight) {
-        // 获得图片的宽高
-        int width = bm.getWidth();
-        int height = bm.getHeight();
-        // 计算缩放比例
-        float scaleWidth = ((float) newWidth) / width;
-        float scaleHeight = ((float) newHeight) / height;
-        // 取得想要缩放的matrix参数
-        Matrix matrix = new Matrix();
-        matrix.postScale(scaleWidth, scaleHeight);
-        // 得到新的图片
-        Bitmap newbm = Bitmap.createBitmap(bm, 0, 0, width, height, matrix, true);
-        return newbm;
+        private void setImageUri(ImageView iv, String uri) {
+            if (!StringUtil.isEmpty(uri)) {
+                iv.setVisibility(View.VISIBLE);
+                Glide.with(mContext).load(uri).into(iv);
+            } else {
+                iv.setVisibility(View.GONE);
+            }
+        }
     }
 
     private GoodModuleDataBean.ListObj choiceSaleAction(List<GoodModuleDataBean.ListObj> targetList, GoodModuleDataBean.ListObj obj, List<PriceNewBean.Data> list, int targetNum) {

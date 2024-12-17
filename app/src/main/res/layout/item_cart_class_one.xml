@@ -16,8 +16,8 @@
 
         <CheckBox
             android:id="@+id/cb_item_choice"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="@dimen/dp_24"
+            android:layout_height="@dimen/dp_24"
             android:layout_centerVertical="true"
             android:layout_gravity="center_vertical"
             android:layout_marginLeft="@dimen/dp_12"
@@ -100,10 +100,11 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/total_price"
             android:layout_alignRight="@id/total_price"
-            android:text="明细 >"
+            android:text="明细"
             android:textColor="@color/red"
-
+            app:drawableEndCompat="@mipmap/ic_arrow_up"
             android:textSize="11sp"
+            android:drawablePadding="@dimen/dp_3"
             android:visibility="visible" />
 
         <TextView

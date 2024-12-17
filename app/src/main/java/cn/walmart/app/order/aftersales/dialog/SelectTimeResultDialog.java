@@ -32,17 +32,26 @@ public class SelectTimeResultDialog extends Dialog {
         findViewById(R.id.btn_cancel).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                dismiss();
+                onClickEventLisstion.OnClickEvent(false);
+//                dismiss();
             }
         });
         findViewById(R.id.btn_sure).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                dismiss();
+//                dismiss();
+                onClickEventLisstion.OnClickEvent(true);
+
             }
         });
     }
-
+    private OnClickEventLisstion onClickEventLisstion;
+    public void setOnEvenOclickListion(OnClickEventLisstion listion ){
+        onClickEventLisstion=listion;
+    }
+    public interface OnClickEventLisstion{
+        void OnClickEvent(boolean isOk);
+    }
     @Override
     public void show() {
         super.show();

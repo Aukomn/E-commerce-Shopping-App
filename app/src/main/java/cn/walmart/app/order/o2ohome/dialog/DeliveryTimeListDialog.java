@@ -108,7 +108,7 @@ public class DeliveryTimeListDialog extends BaseDialog {
     public View getContentView(AppBaseContainer parent) {
         parent.setBackgroundColor(Color.TRANSPARENT);
         View view = LayoutInflater.from(mContext).inflate(R.layout.dialog_delivery_time_list, parent, false);
-        view.findViewById(R.id.iv_close).setOnClickListener(new View.OnClickListener() {
+        view.findViewById(R.id.rl_close).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 DeliveryTimeListDialog.this.dismiss();

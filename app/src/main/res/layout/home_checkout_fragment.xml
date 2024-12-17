@@ -27,6 +27,7 @@
             tools:visibility="visible">
 
             <TextView
+                android:layout_marginHorizontal="8dp"
                 android:id="@+id/iv_split_order_tips"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

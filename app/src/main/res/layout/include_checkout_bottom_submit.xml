@@ -6,6 +6,10 @@
     android:layout_height="@dimen/dp_56"
     android:background="@color/color_white"
     android:orientation="horizontal">
+    <View
+        android:background="#E3E5E6"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
 
     <LinearLayout
         android:layout_width="wrap_content"

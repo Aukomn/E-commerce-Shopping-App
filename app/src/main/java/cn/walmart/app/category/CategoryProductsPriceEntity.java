@@ -3,6 +3,8 @@ package cn.walmart.app.category;
 import java.io.Serializable;
 import java.util.List;
 
+import cn.walmart.app.platform.goods.bean.GoodModuleDataBean;
+
 public class CategoryProductsPriceEntity implements Serializable {
 
     public Long merchantId;
@@ -43,6 +45,7 @@ public class CategoryProductsPriceEntity implements Serializable {
     public Object pointPriceVO;
     public Object totalExchangedNum;
     public Object presell;
+    private List<GoodModuleDataBean.ListObj.ScriptBean> scripts;  // 角标
 
     // 售卖单位
     public String unit;
@@ -51,6 +54,14 @@ public class CategoryProductsPriceEntity implements Serializable {
     public List<CouponTag> couponTagList;
     // 只有满减
     public List<OptionTag> optionTagList;
+
+    public List<GoodModuleDataBean.ListObj.ScriptBean> getScripts() {
+        return scripts;
+    }
+
+    public void setScripts(List<GoodModuleDataBean.ListObj.ScriptBean> scripts) {
+        this.scripts = scripts;
+    }
 
     public Long getMpId() {
         return mpId;

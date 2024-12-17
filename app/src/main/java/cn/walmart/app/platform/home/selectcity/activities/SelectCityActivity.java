@@ -74,8 +74,8 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
     private ListView totalCityLv;
     @Bind(R.id.total_city_letters_lv)
     private LetterListView lettersLv;
-    @Bind(R.id.search_city_lv)
-    private ListView searchCityLv;
+    //    @Bind(R.id.search_city_lv)
+//    private ListView searchCityLv;
     @Bind(R.id.no_search_result)
     private View noSearchDataView;
     @Bind(R.id.back)
@@ -93,10 +93,11 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
     protected List<CityEntity> hotCityList = new ArrayList<>();
     protected List<CityEntity> totalCityList = new ArrayList<>();
-    protected List<CityEntity> curCityList = new ArrayList<>();
-    protected List<CityEntity> searchCityList = new ArrayList<>();
+    protected List<CityEntity> dataCityList = new ArrayList<>();
+    //    protected List<CityEntity> curCityList = new ArrayList<>();
+    //    protected List<CityEntity> searchCityList = new ArrayList<>();
     protected CityListAdapter cityListAdapter;
-    protected SearchCityListAdapter searchCityListAdapter;
+//    protected SearchCityListAdapter searchCityListAdapter;
 
     private String locationCity, curSelCity;
 
@@ -104,6 +105,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
     // 从哪个页面进来的
     private String fromTag = "";
+    private int headCount = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -119,7 +121,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
         initView();
         initData();
-        initListener();
+//        initListener();
         edit_text.addTextChangedListener(new OnSimpleTextWatcher() {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -134,8 +136,8 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
         handler = new Handler();
         overlayThread = new OverlayThread();
-        searchCityListAdapter = new SearchCityListAdapter(this, searchCityList);
-        searchCityLv.setAdapter(searchCityListAdapter);
+//        searchCityListAdapter = new SearchCityListAdapter(this, searchCityList);
+//        searchCityLv.setAdapter(searchCityListAdapter);
         locationCity = "";
         if (!StringUtil.isEmpty(ShareInfo.getInstance().getCity())) {
             locationCity = ShareInfo.getInstance().getCity();
@@ -145,14 +147,15 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
     private void initData() {
         initTotalCityList();
-        cityListAdapter = new CityListAdapter(this, totalCityList, hotCityList);
+        dataCityList = new ArrayList<>(totalCityList);
+        cityListAdapter = new CityListAdapter(this, dataCityList, hotCityList);
         totalCityLv.setAdapter(cityListAdapter);
         totalCityLv.setOnScrollListener(this);
         totalCityLv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 if (position > 0) {
-                    CityEntity cityEntity = totalCityList.get(position);
+                    CityEntity cityEntity = dataCityList.get(position - headCount);
                     showSetCityDialog(cityEntity.getName(), cityEntity.getCityCode());
                 }
 
@@ -169,47 +172,50 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
         });
     }
 
-    private void initListener() {
-
-        searchCityLv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                CityEntity cityEntity = searchCityList.get(position);
-                showSetCityDialog(cityEntity.getName(), cityEntity.getCityCode());
-            }
-        });
-    }
+//    private void initListener() {
+//
+//        searchCityLv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+//            @Override
+//            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+//                CityEntity cityEntity = searchCityList.get(position);
+//                showSetCityDialog(cityEntity.getName(), cityEntity.getCityCode());
+//            }
+//        });
+//    }
 
 
     /**
      * 设置搜索数据展示
      */
     private void setSearchCityList(String content) {
-        searchCityList.clear();
+//        searchCityList.clear();
+        dataCityList.clear();
         if (TextUtils.isEmpty(content)) {
-            totalCityLv.setVisibility(View.VISIBLE);
-            lettersLv.setVisibility(View.VISIBLE);
-            searchCityLv.setVisibility(View.GONE);
+//            totalCityLv.setVisibility(View.VISIBLE);
+//            lettersLv.setVisibility(View.VISIBLE);
+//            searchCityLv.setVisibility(View.GONE);
+            dataCityList.addAll(totalCityList);
+            cityListAdapter.updateData(dataCityList);
             noSearchDataView.setVisibility(View.GONE);
         } else {
-            totalCityLv.setVisibility(View.GONE);
-            lettersLv.setVisibility(View.GONE);
-            for (int i = 0; i < curCityList.size(); i++) {
-                CityEntity cityEntity = curCityList.get(i);
+//            totalCityLv.setVisibility(View.GONE);
+//            lettersLv.setVisibility(View.GONE);
+            for (int i = 0; i < totalCityList.size(); i++) {
+                CityEntity cityEntity = totalCityList.get(i);
                 if (cityEntity.getName().contains(content) || cityEntity.getPinyin().contains(content)
                         || cityEntity.getFirst().contains(content)) {
-                    searchCityList.add(cityEntity);
+                    dataCityList.add(cityEntity);
                 }
             }
 
-            if (searchCityList.size() != 0) {
+            if (dataCityList.size() != 0) {
                 noSearchDataView.setVisibility(View.GONE);
-                searchCityLv.setVisibility(View.VISIBLE);
+//                searchCityLv.setVisibility(View.VISIBLE);
             } else {
                 noSearchDataView.setVisibility(View.VISIBLE);
-                searchCityLv.setVisibility(View.GONE);
+//                searchCityLv.setVisibility(View.GONE);
             }
-            searchCityListAdapter.notifyDataSetChanged();
+            cityListAdapter.updateData(dataCityList);
         }
     }
 
@@ -219,7 +225,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
     public void initTotalCityList() {
         hotCityList.clear();
         totalCityList.clear();
-        curCityList.clear();
+//        curCityList.clear();
 
         String cityListJson = JsonReadUtil.getJsonStr(this, CityFileName);
         JSONObject jsonObject;
@@ -244,9 +250,10 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 if (key.equals("热门")) {
                     hotCityList.add(cityEntity);
                 } else {
-                    if (!cityEntity.getKey().equals("0") && !cityEntity.getKey().equals("1")) {
-                        curCityList.add(cityEntity);
-                    }
+//                    if (!cityEntity.getKey().equals("0") && !cityEntity.getKey().equals("1")) {
+//                        curCityList.add(cityEntity);
+//                    }
+                    if (key.equals("0")) continue;//过滤定位
                     totalCityList.add(cityEntity);
                 }
             }
@@ -274,7 +281,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
         }
 
         if (mReady) {
-            String key = getAlpha(totalCityList.get(firstVisibleItem).getKey());
+            String key = getAlpha(dataCityList.get(firstVisibleItem).getKey());
             if (key != null && (key.equals("定位") || key.equals("热门"))) {
                 return;
             }
@@ -292,7 +299,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
     private class CityListAdapter extends BaseAdapter {
         private Context context;
 
-        private List<CityEntity> totalCityList;
+        private List<CityEntity> cityList = new ArrayList<>();
         private List<CityEntity> hotCityList;
         private LayoutInflater inflater;
         final int VIEW_TYPE = 2;
@@ -300,25 +307,28 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
         final int VIEW_TYPE_CITY = 1;
 
         CityListAdapter(Context context,
-                        List<CityEntity> totalCityList,
+                        List<CityEntity> list,
                         List<CityEntity> hotCityList) {
             this.context = context;
-            this.totalCityList = totalCityList;
             //this.hotCityList = hotCityList;
             inflater = LayoutInflater.from(context);
+            updateData(list);
+        }
 
+        public void updateData(List<CityEntity> list) {
+            cityList.clear();
+            cityList.addAll(list);
             alphaIndexer = new HashMap<>();
-
-            for (int i = 0; i < totalCityList.size(); i++) {
+            for (int i = 0; i < cityList.size(); i++) {
                 // 当前汉语拼音首字母
-                String currentStr = totalCityList.get(i).getKey();
-
-                String previewStr = (i - 1) >= 0 ? totalCityList.get(i - 1).getKey() : " ";
+                String currentStr = cityList.get(i).getKey();
+                String previewStr = (i - 1) >= 0 ? cityList.get(i - 1).getKey() : " ";
                 if (!previewStr.equals(currentStr)) {
                     String name = getAlpha(currentStr);
                     alphaIndexer.put(name, i);
                 }
             }
+            notifyDataSetChanged();
         }
 
         @Override
@@ -333,12 +343,12 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
         @Override
         public int getCount() {
-            return totalCityList == null ? 0 : totalCityList.size();
+            return cityList == null ? 1 : cityList.size() + 1;
         }
 
         @Override
         public Object getItem(int position) {
-            return totalCityList.get(position);
+            return cityList.get(position);
         }
 
         @Override
@@ -387,7 +397,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                             if (!locationCity.equals(curSelCity)) {
                                 //设置城市代码
                                 String cityCode = "";
-                                for (CityEntity cityEntity : curCityList) {
+                                for (CityEntity cityEntity : totalCityList) {
                                     if (cityEntity.getName().equals(locationCity)) {
                                         cityCode = cityEntity.getCityCode();
                                         break;
@@ -422,8 +432,8 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 } else {
                     holder = (ViewHolder) convertView.getTag();
                 }
-
-                CityEntity cityEntity = totalCityList.get(position);
+                position = position - headCount;//过滤掉定位position
+                CityEntity cityEntity = cityList.get(position);
                 holder.cityKeyTv.setVisibility(View.VISIBLE);
                 holder.cityKeyTv.setText(getAlpha(cityEntity.getKey()));
                 String searchText = edit_text.getText().toString().trim();
@@ -434,7 +444,7 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
                 holder.cityNameTv.setText(Html.fromHtml(cityName));
 
                 if (position >= 1) {
-                    CityEntity preCity = totalCityList.get(position - 1);
+                    CityEntity preCity = cityList.get(position - 1);
                     if (preCity.getKey().equals(cityEntity.getKey())) {
                         holder.cityKeyTv.setVisibility(View.GONE);
                     } else {
@@ -514,17 +524,18 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 
             @Override
             public void onLocationManagerStart() {
-                if (LocationManager.getInstance().shouldCallAddressChange()) {
-                }
+//                if (LocationManager.getInstance().shouldCallAddressChange()) {
+//                }
             }
 
             @Override
             public void onLocationManagerFinish() {
                 DialogUtil.dismissLoadingDialog();
                 if (LocationManager.getInstance().getError() == LocationManager.ERROR_NOT) {
-                    ShareInfo info = ShareInfo.getInstance();
-                    curCityNameTv.setText(info.getCity());
-                    locationCity = info.getCity();
+//                    ShareInfo info = ShareInfo.getInstance();
+                    String city = LocationManager.getInstance().getCity();
+                    curCityNameTv.setText(city);
+                    locationCity = city;
                 } else {
                     curCityNameTv.setText(R.string.str_locate_fail);
                 }
@@ -608,66 +619,66 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 //        }
 //    }
 
-    /**
-     * 搜索城市列表适配器
-     */
-    private class SearchCityListAdapter extends BaseAdapter {
-
-        private List<CityEntity> cityEntities;
-        private LayoutInflater inflater;
-
-        SearchCityListAdapter(Context mContext, List<CityEntity> cityEntities) {
-            this.cityEntities = cityEntities;
-            inflater = LayoutInflater.from(mContext);
-        }
-
-        @Override
-        public int getCount() {
-            return cityEntities == null ? 0 : cityEntities.size();
-        }
-
-        @Override
-        public Object getItem(int position) {
-            return cityEntities.get(position);
-        }
-
-        @Override
-        public long getItemId(int position) {
-            return position;
-        }
-
-        @Override
-        public View getView(int position, View convertView, ViewGroup parent) {
-            ViewHolder holder;
-            if (null == convertView) {
-                holder = new ViewHolder();
-                convertView = inflater.inflate(R.layout.city_list_item_layout, null);
-                ViewBinder.bind(holder, convertView);
-                convertView.setTag(holder);
-            } else {
-                holder = (ViewHolder) convertView.getTag();
-            }
-
-            CityEntity cityEntity = cityEntities.get(position);
-            holder.cityKeyTv.setVisibility(View.GONE);
-            String searchText = edit_text.getText().toString().trim();
-            String cityName = cityEntity.getName();
-            if (!TextUtils.isEmpty(searchText)) {
-                cityName = cityName.replace(searchText, "<font color='#0787F3'>" + searchText + "</font>");
-            }
-            holder.cityNameTv.setText(Html.fromHtml(cityName));
-
-            return convertView;
-        }
-
-
-        private class ViewHolder {
-            @Bind(R.id.city_name_tv)
-            TextView cityNameTv;
-            @Bind(R.id.city_key_tv)
-            TextView cityKeyTv;
-        }
-    }
+//    /**
+//     * 搜索城市列表适配器
+//     */
+//    private class SearchCityListAdapter extends BaseAdapter {
+//
+//        private List<CityEntity> cityEntities;
+//        private LayoutInflater inflater;
+//
+//        SearchCityListAdapter(Context mContext, List<CityEntity> cityEntities) {
+//            this.cityEntities = cityEntities;
+//            inflater = LayoutInflater.from(mContext);
+//        }
+//
+//        @Override
+//        public int getCount() {
+//            return cityEntities == null ? 0 : cityEntities.size();
+//        }
+//
+//        @Override
+//        public Object getItem(int position) {
+//            return cityEntities.get(position);
+//        }
+//
+//        @Override
+//        public long getItemId(int position) {
+//            return position;
+//        }
+//
+//        @Override
+//        public View getView(int position, View convertView, ViewGroup parent) {
+//            ViewHolder holder;
+//            if (null == convertView) {
+//                holder = new ViewHolder();
+//                convertView = inflater.inflate(R.layout.city_list_item_layout, null);
+//                ViewBinder.bind(holder, convertView);
+//                convertView.setTag(holder);
+//            } else {
+//                holder = (ViewHolder) convertView.getTag();
+//            }
+//
+//            CityEntity cityEntity = cityEntities.get(position);
+//            holder.cityKeyTv.setVisibility(View.GONE);
+//            String searchText = edit_text.getText().toString().trim();
+//            String cityName = cityEntity.getName();
+//            if (!TextUtils.isEmpty(searchText)) {
+//                cityName = cityName.replace(searchText, "<font color='#0787F3'>" + searchText + "</font>");
+//            }
+//            holder.cityNameTv.setText(Html.fromHtml(cityName));
+//
+//            return convertView;
+//        }
+//
+//
+//        private class ViewHolder {
+//            @Bind(R.id.city_name_tv)
+//            TextView cityNameTv;
+//            @Bind(R.id.city_key_tv)
+//            TextView cityKeyTv;
+//        }
+//    }
 
     /**
      * 获得首字母
@@ -748,22 +759,22 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 //            @Override
 //            public void onClick(DialogInterface dialog, int which) {
 //                dialog.dismiss();
-                //选中之后做你的方法
-                curCityNameTv.setText(curCity);
+        //选中之后做你的方法
+        curCityNameTv.setText(curCity);
 
-                ShareInfo info = ShareInfo.getInstance();
-                if ("addressSelect".equals(fromTag) || "mapFragment".equals(fromTag)) {
-                    info.setSelectCity(curCity);
-                } else {
-                    CityChoiceInfo cityChoiceInfo = new CityChoiceInfo();
-                    cityChoiceInfo.mCity = curCity;
-                    cityChoiceInfo.areaCode = cityCode;
-                    info.setLocationAddressInfo(cityChoiceInfo);
-                }
+        ShareInfo info = ShareInfo.getInstance();
+        if ("addressSelect".equals(fromTag) || "mapFragment".equals(fromTag)) {
+            info.setSelectCity(curCity);
+        } else {
+            CityChoiceInfo cityChoiceInfo = new CityChoiceInfo();
+            cityChoiceInfo.mCity = curCity;
+            cityChoiceInfo.areaCode = cityCode;
+            info.setLocationAddressInfo(cityChoiceInfo);
+        }
 
-                Intent intent = new Intent();
-                setResult(RESULT_OK, intent);
-                finish();
+        Intent intent = new Intent();
+        setResult(RESULT_OK, intent);
+        finish();
 
 //            }
 //        });

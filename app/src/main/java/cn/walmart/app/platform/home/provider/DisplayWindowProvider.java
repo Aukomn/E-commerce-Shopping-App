@@ -54,10 +54,12 @@ import cn.walmart.app.platform.home.bean.ReleasePageBean;
 import cn.walmart.app.platform.home.bean.TemplateVariableBean;
 import cn.walmart.app.platform.home.selectcity.utils.ScreenUtils;
 import cn.walmart.app.utils.ColorUtil;
+import cn.walmart.app.utils.DateUtil;
 import cn.walmart.app.utils.MySpannableString;
 import cn.walmart.app.utils.OtfUtil;
 import cn.walmart.app.utils.PriceUtils;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.TimeUtils;
 import cn.walmart.app.widget.RatioImageView;
 import cn.walmart.app.widget.recyclerView.viewholder.BaseViewHolderExt;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -69,7 +71,7 @@ import io.reactivex.schedulers.Schedulers;
 public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
     private final BaseFragment mFragment;
 
-    private MutableLiveData<HashMap<Integer, List<DisplayWindowBannerDataBean>>> moduleGoods = new MutableLiveData<>();
+    private List<Banner> bannerList = new ArrayList<>();
 
     @Override
     public int viewType() {
@@ -174,6 +176,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
      * 添加组件
      */
     private void addView(LinearLayout llProvider,TemplateVariableBean templateVariableBean,List<GoodModuleDataBean.ListObj> list) {
+        this.bannerList.clear();
         int moduleType = templateVariableBean.getStyle();
         int radiusStyle = templateVariableBean.getRadiusStyle();
         float radius = templateVariableBean.getRadius();
@@ -255,6 +258,10 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 llProvider.addView(new View(mFragment.requireContext()), lp);
             }
         }
+        for (Banner b : bannerList){
+            b.isAutoLoop(true);
+            b.start();
+        }
     }
 
     /**
@@ -324,25 +331,36 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             }
             tvSlogan.setText(bean.getSubTitleName());
             tvSlogan.setTextColor(Color.parseColor(bean.getSubTitleNameColor()));
-            if (list != null && list.size() > 0) {
-                setTextPrice(tvValue, list.get(0).getPrice());
-
+            int moveCount = bean.getMoveCount();
+            List<GoodModuleDataBean.ListObj> goodList = new ArrayList<>();
+            if (list.size() > moveCount){
+                goodList.addAll(list.subList(0,moveCount));
+            }else {
+                goodList.addAll(list);
+            }
+            if (goodList != null && goodList.size() > 0) {
+                setTextPrice(tvValue, goodList.get(0).getPrice());
                 Banner banner = v.findViewById(R.id.banner);
-                banner.setScrollTime(400);
+                banner.setScrollTime(500);
+                banner.setDelayTime(2000);
+                banner.isAutoLoop(false);
+                banner.setUserInputEnabled(false);
                 banner.addOnPageChangeListener(new OnPageChangeListener() {
                     @Override
                     public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                        if (positionOffset < 0.5) {
+                        /*if (positionOffset < 0.5) {
                             tvValue.setAlpha(1 - positionOffset * 2);
                         } else {
                             tvValue.setAlpha(positionOffset);
-                        }
+                        }*/
+                        //tvValue.setAlpha(positionOffset);
                     }
 
                     @Override
                     public void onPageSelected(int position) {
                         GoodModuleDataBean.ListObj bean = (GoodModuleDataBean.ListObj) banner.getAdapter().getData(position);
                         setTextPrice(tvValue, bean.getPrice());
+                        setAlphaAnimation(tvValue);
                     }
 
                     @Override
@@ -350,8 +368,9 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
 
                     }
                 });
-                BannerItemAdapter bannerItemAdapter = new BannerItemAdapter(list, bean.getLink());
+                BannerItemAdapter bannerItemAdapter = new BannerItemAdapter(goodList, bean.getLink());
                 banner.setAdapter(bannerItemAdapter);
+                bannerList.add(banner);
             }
             v.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -430,10 +449,17 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
             TextView tvValue1 = v.findViewById(R.id.tvValue1);
             TextView tvValue2 = v.findViewById(R.id.tvValue2);
             LinearLayout llValue = v.findViewById(R.id.llValue);
-            if (list != null && list.size() > 0){
+            int moveCount = bean.getMoveCount();
+            List<GoodModuleDataBean.ListObj> goodList = new ArrayList<>();
+            if (list.size() > moveCount){
+                goodList.addAll(list.subList(0,moveCount));
+            }else {
+                goodList.addAll(list);
+            }
+            if (goodList != null && goodList.size() > 0){
                 List<DisplayWindowBannerDataBean> bannerList = new ArrayList<>();
-                for (int i = 0; i < list.size(); i++) {
-                    GoodModuleDataBean.ListObj obj = list.get(i);
+                for (int i = 0; i < goodList.size(); i++) {
+                    GoodModuleDataBean.ListObj obj = goodList.get(i);
                     if (i % 2 == 0) {
                         DisplayWindowBannerDataBean bd = new DisplayWindowBannerDataBean();
                         bd.setPicUrl1(obj.getPicUrl());
@@ -451,15 +477,19 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 setTextPrice(tvValue2, bannerList.get(0).getPrice2());
 
                 Banner banner = v.findViewById(R.id.banner1);
-                banner.setScrollTime(400);
+                banner.setScrollTime(500);
+                banner.setDelayTime(2000);
+                banner.isAutoLoop(false);
+                banner.setUserInputEnabled(false);
                 banner.addOnPageChangeListener(new OnPageChangeListener() {
                     @Override
                     public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                        if (positionOffset < 0.5) {
+                        /*if (positionOffset < 0.5) {
                             llValue.setAlpha(1 - positionOffset * 2);
                         } else {
                             llValue.setAlpha(positionOffset);
-                        }
+                        }*/
+                        //llValue.setAlpha(1-positionOffset);
                     }
 
                     @Override
@@ -467,6 +497,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                         DisplayWindowBannerDataBean bean = (DisplayWindowBannerDataBean) banner.getAdapter().getData(position);
                         setTextPrice(tvValue1, bean.getPrice1());
                         setTextPrice(tvValue2, bean.getPrice2());
+                        setAlphaAnimation(llValue);
                     }
 
                     @Override
@@ -476,6 +507,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 });
                 BannerItem2Adapter bannerItemAdapter = new BannerItem2Adapter(bannerList, bean.getLink());
                 banner.setAdapter(bannerItemAdapter);
+                this.bannerList.add(banner);
             }
             v.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -597,11 +629,11 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
         AnimationSet animationSet = new AnimationSet(true);
         // 创建第一个淡入动画（AlphaAnimation）
         AlphaAnimation fadeInAnimation = new AlphaAnimation(0.0f, 1.0f);
-        fadeInAnimation.setDuration(200); // 淡入时间500毫秒
+        fadeInAnimation.setDuration(800); // 淡入时间500毫秒
         // 创建第二个淡出动画（AlphaAnimation）
         AlphaAnimation fadeOutAnimation = new AlphaAnimation(1.0f, 0.0f);
-        fadeOutAnimation.setDuration(200); // 淡出时间500毫秒
-        fadeOutAnimation.setStartOffset(0); // 开始淡出的时间延迟1000毫秒
+        fadeOutAnimation.setDuration(800); // 淡出时间500毫秒
+        fadeOutAnimation.setStartOffset(200); // 开始淡出的时间延迟1000毫秒
         // 将两个动画添加到AnimationSet中
         animationSet.addAnimation(fadeInAnimation);
         animationSet.addAnimation(fadeOutAnimation);

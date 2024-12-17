@@ -1,5 +1,8 @@
 package cn.walmart.app.platform.home.adapter;
 
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -33,7 +36,10 @@ public class CustomerNewListAdapter extends BaseQuickAdapter<List<GoodModuleData
             //计算item的间距
             int screenW = ScreenUtil.getDisplayWidth();
             int space = ScreenUtil.dp2px(4f);
-            childList.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(8f), space));
+            int subWidth = ScreenUtil.dp2px(104f) * data.size() + ScreenUtil.dp2px(24f) + (space * (data.size() - 1));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(subWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
+            holder.itemView.setLayoutParams(lp);
+            childList.addItemDecoration(new HorizontalGridLayoutDecoration(ScreenUtil.dp2px(12f), space));
             childList.setAdapter(mAdapter);
             mAdapter.setNewData(data);
         }

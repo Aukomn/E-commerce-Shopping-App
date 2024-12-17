@@ -2,6 +2,7 @@ package cn.walmart.app.order.layout;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.graphics.Color;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -92,6 +93,12 @@ public class RemarkLayout extends LinearLayout {
             public void afterTextChanged(Editable editable) {
                 //软键盘已经隐藏,做逻辑
                 isInputReMarkEnd = true;
+            }
+        });
+        etRemark.post(new Runnable() {
+            @Override
+            public void run() {
+                etRemark.setHintTextColor(Color.parseColor("#888E91"));
             }
         });
     }

@@ -13,6 +13,9 @@
     <color name="color_0068d0">#0068D0</color>
     <!-- 品牌蓝色衍生色(不可用、次级按钮、提示背景) -->
     <color name="color_cfe9ff">#CFE9FF</color>
+    <color name="yanzhengma_whq">#000000</color>
+    <color name="yanzhengma_whqnew">#0787F3</color>
+
 
     <!-- 辅助色 -->
     <!-- 促销信息，如价格、促销标签 -->

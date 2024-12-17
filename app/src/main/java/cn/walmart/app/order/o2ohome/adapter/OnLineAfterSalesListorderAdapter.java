@@ -60,6 +60,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             TextView tv_hintTime=baseViewHolder.getView(R.id.tv_hintTime);
             TextView tv_hint = baseViewHolder.getView(R.id.tv_hint);
             tv_hintTime.setVisibility(View.GONE);
+            tv_hintTime.setText(dataDTO.getReturnStatusNote()+"");
             String result = "0";
             for (int index = 0; index < dataDTO.getReturnProduct().size(); index++) {
                 result = BigDecimalUtils.add1(result, dataDTO.getReturnProduct().get(index).getProductItemNum() + "").setScale(0, BigDecimal.ROUND_DOWN).toString();
@@ -110,7 +111,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 pic_ry.setVisibility(View.GONE);
             }
             if (!TextUtils.isEmpty(dataDTO.getApplyTime())) {
-                tv_applyTime.setText("申请时间:" + dataDTO.getApplyTime());
+                tv_applyTime.setText("申请时间：" + dataDTO.getApplyTime());
                 tv_applyTime.setVisibility(View.VISIBLE);
             } else {
                 tv_applyTime.setVisibility(View.INVISIBLE);
@@ -159,25 +160,29 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 tv_apply.setVisibility(View.GONE);
 
                 if (dataDTO.getType() == 3 && dataDTO.getGoodsReturnType().equals("1") && !TextUtils.isEmpty(dataDTO.getArriveStoreStartTime())) {
-                    tv_hint.setVisibility(View.GONE);
+                    tv_hint.setVisibility(View.VISIBLE);
                     tv_pick_time.setVisibility(View.VISIBLE);
 
                     LocalDate localDate=LocalDate.now();
                     LocalDate  tomorrow=  localDate.plusDays(1);
 
 //                    Log.v("====--->", "=" + dataDTO.getArriveStoreStartTime() + "===" + dataDTO.getArriveStoreEndTime());
+                    String startime=dataDTO.getArriveStoreStartTime().split(" ")[1];
+                    String endtime=dataDTO.getArriveStoreEndTime().split(" ")[1];
+                    String startimeD=startime.split(":")[0]+":"+startime.split(":")[1];
+                    String endtimeD=endtime.split(":")[0]+":"+endtime.split(":")[1];
 
                     if(localDate.toString().equals(dataDTO.getArriveStoreStartTime().split(" ")[0])){
 //                        Log.v("====--->", "=111=" + dataDTO.getArriveStoreStartTime().split(" ")[0]+ "===" + localDate.toString());
-                        tv_pick_time.setText("今天"+dataDTO.getArriveStoreStartTime().split(" ")[1]+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]+" 上门取件");
+                        tv_pick_time.setText("今天"+startimeD+"-"+endtimeD+" 上门取件");
                     }else if(tomorrow.toString().equals(dataDTO.getArriveStoreStartTime().split(" ")[0])){
 //                        Log.v("====--->", "=222=" + tomorrow+ "===" + dataDTO.getArriveStoreStartTime().split(" ")[0]);
-                        tv_pick_time.setText("明天"+dataDTO.getArriveStoreStartTime().split(" ")[1]+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]+" 上门取件");
+                        tv_pick_time.setText("明天"+startimeD+"-"+endtimeD+" 上门取件");
                     }else {
-                        tv_pick_time.setText(dataDTO.getArriveStoreStartTime().split(" ")[0]+" "+dataDTO.getArriveStoreStartTime().split(" ")[1]+"-"+dataDTO.getArriveStoreEndTime().split(" ")[1]+"\n上门取件");
+                        tv_pick_time.setText(dataDTO.getArriveStoreStartTime().split(" ")[0]+" "+startimeD+"-"+endtimeD+"\n上门取件");
                     }
 
-                    ctl_address.setVisibility(View.VISIBLE);
+                    ctl_address.setVisibility(View.GONE);
                     ctl_apply.setVisibility(View.GONE);
                     tv_store_address.setText(dataDTO.getAddress());
                     tv_apply.setText(R.string.immediate_order);
@@ -203,6 +208,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
 
                 }else {
                     tv_hintTime.setVisibility(View.VISIBLE);
+                    tv_pick_time.setVisibility(View.GONE);
                     tv_hintTime.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View view) {
@@ -224,7 +230,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
                 tv_apply.setVisibility(View.GONE);
                 ctl_apply.setVisibility(View.GONE);
             }
-            baseViewHolder.addOnClickListener(R.id.tv_apply);
+//            baseViewHolder.addOnClickListener(R.id.tv_apply);
             baseViewHolder.addOnClickListener(R.id.pic_ly);
             baseViewHolder.addOnClickListener(R.id.tv_apply);
         } catch (Exception e) {

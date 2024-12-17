@@ -24,13 +24,13 @@
             app:tint="@color/color_333333" />
 
         <TextView
-            android:gravity="center"
-            android:textColor="@color/color_111314"
-            android:layout_centerInParent="true"
-            android:text="售后列表"
-            android:textSize="@dimen/sp_14"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:text="售后列表"
+            android:textColor="@color/color_111314"
+            android:textSize="18dp" />
         <RadioGroup
             android:visibility="gone"
             android:id="@+id/radio_group"

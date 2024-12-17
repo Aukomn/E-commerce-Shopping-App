@@ -23,6 +23,7 @@ import cn.walmart.app.R;
 import cn.walmart.app.databinding.LayoutStandardAttrItemBinding;
 import cn.walmart.app.databinding.LayoutStandardItemBinding;
 import cn.walmart.app.databinding.LayoutStandardStepItemBinding;
+import cn.walmart.app.detail.entity.StandardUI;
 import cn.walmart.app.detail.viewmodel.GoodsDetailViewModel;
 import cn.walmart.app.detail.entity.Standard;
 import cn.walmart.app.detail.entity.StandardStepView;
@@ -112,7 +113,9 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                     }
                     adapter.notifyDataSetChanged();
                     ThreadUtil.getMainHandler().post(() -> viewModel.refresh.setValue(viewModel.standardUI.getValue().getCheckItemMpId()));
-                    viewModel.standardUI.setValue(viewModel.standardUI.getValue());
+                    StandardUI mStandardUI = viewModel.standardUI.getValue();
+                    mStandardUI.step.setValue(1);
+                    viewModel.standardUI.setValue(mStandardUI);
                     viewModel.standardTitle.setValue(viewModel.standardUI.getValue().getStandardBuild());
                 });
                 break;
@@ -124,11 +127,17 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                 updateImageIcon(itemStepBinding, stepView);
                 itemStepBinding.ivStepAdd.setOnClickListener(v -> {
                     stepView.autoAdd();
+                    StandardUI mStandardUI = viewModel.standardUI.getValue();
+                    mStandardUI.step.setValue(stepView.getValue());
+                    viewModel.standardUI.setValue(mStandardUI);
                     itemStepBinding.editStepValue.setText(String.valueOf(stepView.getValue()));
                     updateImageIcon(itemStepBinding, stepView);
                 });
                 itemStepBinding.ivStepRemove.setOnClickListener(v -> {
                     stepView.autoRemove();
+                    StandardUI mStandardUI = viewModel.standardUI.getValue();
+                    mStandardUI.step.setValue(stepView.getValue());
+                    viewModel.standardUI.setValue(mStandardUI);
                     itemStepBinding.editStepValue.setText(String.valueOf(stepView.getValue()));
                     updateImageIcon(itemStepBinding, stepView);
                 });
@@ -144,6 +153,9 @@ public class StandardAdapter extends BaseMultiItemQuickAdapter<MultiItemEntity, 
                                 itemStepBinding.editStepValue.setSelection(itemStepBinding.editStepValue.getText().toString().length());
                             }
                             stepView.setValue(value);
+                            StandardUI mStandardUI = viewModel.standardUI.getValue();
+                            mStandardUI.step.setValue(stepView.getValue());
+                            viewModel.standardUI.setValue(mStandardUI);
                         } catch (Exception e) {
                             itemStepBinding.editStepValue.setText("0");
                         }

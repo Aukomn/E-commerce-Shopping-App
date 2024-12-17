@@ -462,11 +462,11 @@ public class OrderListFragment extends BaseFragment {
                 addCart();
             }
         });
-        for (int i=0;i<itemListDTOS.size();i++){
-            if(itemListDTOS.get(i).status==1||itemListDTOS.get(i).status==3){
-                isxuanzheShop=isxuanzheShop+itemListDTOS.get(i).num;
-            }
-        }
+//        for (int i=0;i<itemListDTOS.size();i++){
+//            if(itemListDTOS.get(i).status==1||itemListDTOS.get(i).status==3){
+//                isxuanzheShop=isxuanzheShop+itemListDTOS.get(i).num;
+//            }
+//        }
         recyclerView_shop.setAdapter(new BaseRVAdapter(getActivity(),itemListDTOS) {
             @Override
             public int getLayoutId(int viewType) {
@@ -515,13 +515,13 @@ public class OrderListFragment extends BaseFragment {
 
                         break;
                 }
-//                if(itemListDTOS.get(position2).isCheckBox){
-//                    checkbox_shop.setChecked(true);
-//                    isxuanzheShop++;
-//                }else {
-//                    checkbox_shop.setChecked(false);
-//                    isxuanzheShop--;
-//                }
+                if(itemListDTOS.get(position2).isCheckBox){
+                    checkbox_shop.setChecked(true);
+                    isxuanzheShop++;
+                }else {
+                    checkbox_shop.setChecked(false);
+                    isxuanzheShop--;
+                }
                 if(isxuanzheShop>0){
                     checkbox_shopAll.setChecked(true);
                     tv_yixuanNum.setText("已选"+isxuanzheShop+"件");
@@ -541,11 +541,15 @@ public class OrderListFragment extends BaseFragment {
                             return;
                         }
                         if(itemListDTOS.get(position2).isCheckBox){
-                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
+//                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
+                            isxuanzheShop=isxuanzheShop-1;
+
                             checkbox_shop.setChecked(false);
                             itemListDTOS.get(position2).isCheckBox=false;
                         }else {
-                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
+//                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
+                            isxuanzheShop=isxuanzheShop+1;
+
                             checkbox_shop.setChecked(true);
                             itemListDTOS.get(position2).isCheckBox=true;
                         }
@@ -569,11 +573,15 @@ public class OrderListFragment extends BaseFragment {
                             return;
                         }
                         if(itemListDTOS.get(position2).isCheckBox){
-                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
+//                            isxuanzheShop=isxuanzheShop-itemListDTOS.get(position2).num;
+                            isxuanzheShop=isxuanzheShop-1;
+
                             checkbox_shop.setChecked(false);
                             itemListDTOS.get(position2).isCheckBox=false;
                         }else {
-                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
+//                            isxuanzheShop=isxuanzheShop+itemListDTOS.get(position2).num;
+                            isxuanzheShop=isxuanzheShop+1;
+
                             checkbox_shop.setChecked(true);
                             itemListDTOS.get(position2).isCheckBox=true;
                         }
@@ -1350,7 +1358,9 @@ public class OrderListFragment extends BaseFragment {
                             isxuanzheShopAdd=0;
                             for (int i=0;i<itemListDTOS.size();i++){
                                 itemListDTOS.get(i).isCheckBox=true;
-                                isxuanzheShopAdd=isxuanzheShopAdd+itemListDTOS.get(i).num;
+//                                isxuanzheShopAdd=isxuanzheShopAdd+itemListDTOS.get(i).num;
+                                isxuanzheShopAdd=isxuanzheShopAdd+1;
+
                             }
                             addCart();
                         }else {

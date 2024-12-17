@@ -24,8 +24,12 @@ import com.trello.rxlifecycle3.android.FragmentEvent;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -152,6 +156,8 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                 options.put("arriveStoreStartTime", list.get(0));
                 options.put("arriveStoreEndTime", list.get(1));
                 selectTimeResult = list.get(0) + "-" + list.get(1).split(" ")[1];
+                Log.d("===时间==","=="+list.get(0) +"===="+ list.get(1).split(" ")[1]);
+                Log.d("===时间=22=","=="+list.get(1) +"====");
                 selectTimeResultDialog.selectTime(selectTimeResult);
                 arriveStoreTimeupdate();
             }
@@ -260,6 +266,9 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                                 MyreverseordercenterBean commonResultBean = new Gson().fromJson(results, MyreverseordercenterBean.class);
                                 if (commonResultBean.getCode().equals("0")) {
                                     selectTimeResultDialog.show();
+                                    page=1;
+                                    dataDTOList.clear();
+                                    myreverseordercenterquerylist();
                                 } else {
                                     cn.walmart.app.platform.home.selectcity.utils.ToastUtils.show(commonResultBean.getMessage());
                                 }
@@ -381,7 +390,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String result = responseBody.string();
-                            Log.v("--->myreverseorde",result);
+                            System.out.println("==列表=="+result);
                             AfterOrderBean afterOrderBean  = JSON.parseObject(result, AfterOrderBean.class);
                             if(afterOrderBean.getCode().equals("0")){
                                 if(!afterOrderBean.getData().isEmpty()&&afterOrderBean.getData().size()>0){
@@ -439,7 +448,7 @@ public class OnlineAfterSalesListorderFragment extends BaseFragment {
                     public void onNext(ResponseBody responseBody) {
                         try {
                             String results = responseBody.string();
-
+                            Log.d("====取消==","=="+results);
                             MyorderdetailreturncancelBean myorderdetailreturncancelBean = new Gson().fromJson(results, MyorderdetailreturncancelBean.class);
                             if (myorderdetailreturncancelBean.getCode().equals("0")) {
                                  page=1;

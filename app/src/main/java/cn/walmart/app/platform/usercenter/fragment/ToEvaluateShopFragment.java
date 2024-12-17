@@ -1021,14 +1021,8 @@ public class ToEvaluateShopFragment extends BaseFragment {
                                 }
                             }
                         }else {
-                            if(tagFlag.equals("0")){
-                                for(int i2=0;i2<orderlist.get(position).getEvaluateTagNamesDTOList().size();i2++){
-                                    orderlist.get(position).getEvaluateTagNamesDTOList().get(i2).setSelect(orderlist.get(position).getEvaluateTagNamesDTOList().get(i2).isSelect());
-                                }
-                            }else if(tagFlag.equals("1")){
-                                for(int i2=0;i2<orderlist.get(position).getEvaluateTagNamesDTOList().size();i2++){
-                                    orderlist.get(position).getEvaluateTagNamesDTOList().get(i2).setSelect(false);
-                                }
+                            for(int i2=0;i2<orderlist.get(position).getEvaluateTagNamesDTOList().size();i2++){
+                                orderlist.get(position).getEvaluateTagNamesDTOList().get(i2).setSelect(orderlist.get(position).getEvaluateTagNamesDTOList().get(i2).isSelect());
                             }
                         }
 

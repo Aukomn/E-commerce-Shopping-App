@@ -181,11 +181,16 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                             itemBinding.tvCouponDesc.setTextColor(0xffed220b);
                             itemBinding.tvCouponSymbol.setTextColor(0xffed220b);
                         }
-                        if (couponTag.getAppCanUse() != null && couponTag.getAppCanUse() == 1) {
-                            itemBinding.tvCouponOnlyApp.setVisibility(View.VISIBLE);
+                        if (couponTag.getAppCanUse() != null && couponTag.getAppCanUse() == 1 && couponTag.getStoreCanUse() != null && couponTag.getStoreCanUse() == 1) {
+                            itemBinding.tvCouponOnlyApp.setText("APP可用 | 门店可用");
+                        } else if (couponTag.getAppCanUse() != null && couponTag.getAppCanUse() == 1) {
+                            itemBinding.tvCouponOnlyApp.setText("仅APP可用");
+                        } else if (couponTag.getStoreCanUse() != null && couponTag.getStoreCanUse() == 1) {
+                            itemBinding.tvCouponOnlyApp.setText("仅门店可用");
                         } else {
-                            itemBinding.tvCouponOnlyApp.setVisibility(View.GONE);
+                            itemBinding.tvCouponOnlyApp.setText("");
                         }
+
                         if (couponTag.getCouponStatus() != null && couponTag.getCouponStatus() == 1) {
                             itemBinding.tvCouponButton.setTextColor(0xffffffff);
                             itemBinding.tvCouponButton.setBackground(ContextCompat.getDrawable(getContext(), R.drawable.shape_goods_coupon_button_bg_1));

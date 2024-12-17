@@ -268,7 +268,7 @@ public class MyCouponDetail2Fragment extends BaseFragment implements View.OnClic
 
         AmountUtil.formatCouponAmount(tv_coupons_face, Double.valueOf(item.getFaceValue()));
         AmountUtil.formatCouponAmount(tv_coupons_face2, Double.valueOf(item.getFaceValue()));
-        if (item.getUseLimit() != 0) {
+        if (!StringUtil.isEmpty(item.getUseLimit()) && !item.getUseLimit().equals("0")) {
             tv_coupons_rule.setText(String.format("满%s可用", item.getUseLimit()));
             tv_coupons_rule2.setText(String.format("满%s可用", item.getUseLimit()));
 
