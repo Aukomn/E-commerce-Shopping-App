@@ -25,6 +25,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
@@ -790,20 +791,28 @@ public class CategoryFragment extends BaseFragment {
 
     @NonNull
     private List<String> getThirdFrontCateIdList() {
+        List<SecondaryCategoryEntity> secondaryCategoryAdapterData = secondaryCategoryAdapter.getData();
+
+        if (secondaryCategoryAdapterData.isEmpty()) {
+            return Collections.emptyList();
+        }
+
         List<String> thirdFrontCateIdList = new ArrayList<>();
-        if (secondaryCategoryAdapter.getData() != null && secondaryCategoryAdapter.getData().size() > 0) {
-            for (SecondaryCategoryEntity item : secondaryCategoryAdapter.getData()) {
-                if (item.getChildren() != null && !item.getChildren().isEmpty()) {
-                    for (SecondaryCategoryEntity item1 : item.getChildren()) {
-                        thirdFrontCateIdList.add(item1.getId() + "");
-                    }
-                } else {
-                    if (item.getId() != 0) {
-                        thirdFrontCateIdList.add(item.getId() + "");
-                    }
+        for (SecondaryCategoryEntity secondaryCategoryEntity : secondaryCategoryAdapterData) {
+            List<SecondaryCategoryEntity> secondaryCategoryEntityChildren = secondaryCategoryEntity.getChildren();
+
+            if (secondaryCategoryEntityChildren != null && !secondaryCategoryEntityChildren.isEmpty()) {
+                for (SecondaryCategoryEntity secondCategoryChild : secondaryCategoryEntityChildren) {
+                    thirdFrontCateIdList.add(String.valueOf(secondCategoryChild.getId()));
+                }
+
+            } else {
+                if (secondaryCategoryEntity.getId() != 0) {
+                    thirdFrontCateIdList.add(String.valueOf(secondaryCategoryEntity.getId()));
                 }
             }
         }
+
         return thirdFrontCateIdList;
     }
 
