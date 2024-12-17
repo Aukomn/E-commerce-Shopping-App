@@ -2,10 +2,13 @@ package cn.walmart.app.address.fragment;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.amap.api.maps2d.AMapUtils;
 import com.amap.api.maps2d.model.LatLng;
@@ -14,6 +17,8 @@ import com.amap.api.services.core.PoiItem;
 import com.amap.api.services.poisearch.PoiResult;
 import com.amap.api.services.poisearch.PoiSearch;
 
+import java.util.ArrayList;
+
 import cn.walmart.app.R;
 import cn.walmart.app.address.bean.AutoAddressBean;
 import cn.walmart.app.address.model.PoiInfo;
@@ -21,23 +26,15 @@ import cn.walmart.app.address.widget.AddressSearchItem;
 import cn.walmart.app.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.utils.AppUtil;
-import cn.walmart.app.utils.SizeUtil;
 import cn.walmart.app.utils.StringUtil;
 import cn.walmart.app.utils.ToastUtil;
 import cn.walmart.app.widget.App;
-import cn.walmart.app.widget.drawable.CornerBorderDrawable;
-import cn.walmart.app.widget.listener.OnSingleClickListener;
 import cn.walmart.app.widget.listview.AbsListViewAdapter;
 import cn.walmart.app.widget.listview.StickListView;
-
-import java.util.ArrayList;
-
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
 
 /**
  * @author : LiChao
@@ -145,7 +142,12 @@ public class AddressSearchFragment extends BaseFragment implements PoiSearch.OnP
             mPoiInfos = null;
             mAdapter.notifyDataSetChanged();
         } else {
-            PoiSearch.Query query = new PoiSearch.Query(mSearchKey, "", ShareInfo.getInstance().getSelectCity());
+            CityChoiceInfo selectCity = ShareInfo.getInstance().getSelectCity();
+            String cityName = "";
+            if (selectCity != null && !TextUtils.isEmpty(selectCity.getCityName())) {
+                cityName = selectCity.getCityName();
+            }
+            PoiSearch.Query query = new PoiSearch.Query(mSearchKey, "", cityName);
             query.setPageNum(mCurPage);
             query.setPageSize(30);
             query.setCityLimit(true);

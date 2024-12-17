@@ -1168,7 +1168,6 @@ public class PlatformHomeFragment extends BaseFragment {
      */
     @SuppressLint("CheckResult")
     private void getWidgetsInfo(boolean loading, String type, String id) {
-        showLoadingDialog(getContext());
         String cityCode = ShareInfo.getInstance().getCityCode();
         LatLng latLng = ShareInfo.getInstance().getLatLng();
         String areaCode = ShareInfo.getInstance().getAreaCode();
@@ -1179,6 +1178,7 @@ public class PlatformHomeFragment extends BaseFragment {
             mCmsHomeAdapter.setNewData(null);
             return;
         }
+        showLoadingDialog(getContext());
         RetrofitClient.getInstance().getNewApiService()
                 .getPageWidget("zh_CN", type, cityCode, areaCode, latLng.latitude, latLng.longitude, positioner, id, null, null)
                 .map(new ResultCodeTransformFunction<>())

@@ -32,6 +32,7 @@ import cn.walmart.app.address.widget.MapAddressItem;
 import cn.walmart.app.address.widget.ShopAddressSearchBar;
 import cn.walmart.app.base.fragment.BaseFragment;
 import cn.walmart.app.bean.model.ShareInfo;
+import cn.walmart.app.location.CityChoiceInfo;
 import cn.walmart.app.location.LocationManager;
 import cn.walmart.app.order.o2ohome.model.ShopInfo;
 import cn.walmart.app.platform.home.selectcity.activities.SelectCityActivity;
@@ -156,8 +157,8 @@ public class MapFragment extends BaseFragment implements
                 selectAddress(info);
             }
         });
-        String selectCity = ShareInfo.getInstance().getSelectCity();
-        city_name.setText(TextUtils.isEmpty(selectCity) ? "请选择" : selectCity);
+        CityChoiceInfo selectCity = ShareInfo.getInstance().getSelectCity();
+        city_name.setText(selectCity == null || TextUtils.isEmpty(selectCity.getCityName()) ? "请选择" : selectCity.getCityName());
         city_name.setOnClickListener(new OnSingleClickListener() {
             @Override
             public void onSingleClick(View v) {
@@ -208,8 +209,10 @@ public class MapFragment extends BaseFragment implements
             switch (requestCode) {
                 case REQUEST_CODE_SELECT_CITY:
 
-                    ShareInfo info = ShareInfo.getInstance();
-                    city_name.setText(info.getSelectCity());
+                    CityChoiceInfo selectCity = ShareInfo.getInstance().getSelectCity();
+                    if (selectCity != null && !TextUtils.isEmpty(selectCity.getCityName())) {
+                        city_name.setText(selectCity.getCityName());
+                    }
             }
         }
     }
