@@ -71,7 +71,7 @@ import io.reactivex.schedulers.Schedulers;
 public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiItem, BaseViewHolderExt> {
     private final BaseFragment mFragment;
 
-    private MutableLiveData<HashMap<Integer, List<DisplayWindowBannerDataBean>>> moduleGoods = new MutableLiveData<>();
+    private List<Banner> bannerList = new ArrayList<>();
 
     @Override
     public int viewType() {
@@ -176,6 +176,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
      * 添加组件
      */
     private void addView(LinearLayout llProvider,TemplateVariableBean templateVariableBean,List<GoodModuleDataBean.ListObj> list) {
+        this.bannerList.clear();
         int moduleType = templateVariableBean.getStyle();
         int radiusStyle = templateVariableBean.getRadiusStyle();
         float radius = templateVariableBean.getRadius();
@@ -256,6 +257,10 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 lp.setMargins(8, 8, 8, 0);
                 llProvider.addView(new View(mFragment.requireContext()), lp);
             }
+        }
+        for (Banner b : bannerList){
+            b.isAutoLoop(true);
+            b.start();
         }
     }
 
@@ -338,6 +343,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 Banner banner = v.findViewById(R.id.banner);
                 banner.setScrollTime(500);
                 banner.setDelayTime(2000);
+                banner.isAutoLoop(false);
                 banner.setUserInputEnabled(false);
                 banner.addOnPageChangeListener(new OnPageChangeListener() {
                     @Override
@@ -347,13 +353,14 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                         } else {
                             tvValue.setAlpha(positionOffset);
                         }*/
-                        tvValue.setAlpha(positionOffset);
+                        //tvValue.setAlpha(positionOffset);
                     }
 
                     @Override
                     public void onPageSelected(int position) {
                         GoodModuleDataBean.ListObj bean = (GoodModuleDataBean.ListObj) banner.getAdapter().getData(position);
                         setTextPrice(tvValue, bean.getPrice());
+                        setAlphaAnimation(tvValue);
                     }
 
                     @Override
@@ -363,6 +370,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 });
                 BannerItemAdapter bannerItemAdapter = new BannerItemAdapter(goodList, bean.getLink());
                 banner.setAdapter(bannerItemAdapter);
+                bannerList.add(banner);
             }
             v.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -471,6 +479,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 Banner banner = v.findViewById(R.id.banner1);
                 banner.setScrollTime(500);
                 banner.setDelayTime(2000);
+                banner.isAutoLoop(false);
                 banner.setUserInputEnabled(false);
                 banner.addOnPageChangeListener(new OnPageChangeListener() {
                     @Override
@@ -485,7 +494,6 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
 
                     @Override
                     public void onPageSelected(int position) {
-
                         DisplayWindowBannerDataBean bean = (DisplayWindowBannerDataBean) banner.getAdapter().getData(position);
                         setTextPrice(tvValue1, bean.getPrice1());
                         setTextPrice(tvValue2, bean.getPrice2());
@@ -499,6 +507,7 @@ public class DisplayWindowProvider extends BaseItemProvider<PlatformPageMultiIte
                 });
                 BannerItem2Adapter bannerItemAdapter = new BannerItem2Adapter(bannerList, bean.getLink());
                 banner.setAdapter(bannerItemAdapter);
+                this.bannerList.add(banner);
             }
             v.setOnClickListener(new View.OnClickListener() {
                 @Override
