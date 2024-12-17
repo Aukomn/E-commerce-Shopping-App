@@ -44,6 +44,8 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
     //  item.hermesType 1400 新人价，1500 秒杀价
     private static final Map<Integer, Integer> mPriceTagMap = new HashMap<>();
     private final Typeface mPriceTypeface;
+    private static final int TEXT_GRAY = Color.parseColor("#AFB4B6");
+    private static final int TEXT_RED = Color.parseColor("#ED220B");
 
     static {
         mPriceTagMap.put(1400, R.drawable.ic_new_price);
@@ -57,6 +59,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
 
         mPriceTypeface = Typeface.createFromAsset(App.getInstance().getAssets(), "fonts/Bogle-Bold_576244641.otf");
     }
+
     @Override
     protected void convert(@NonNull BaseViewHolder holder, CategoryProductEntity item) {
         final int type = item.getItemType();
@@ -311,7 +314,7 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         spanUtils.append(mContext.getString(R.string.price_unit))
                 .setFontSize(ConvertUtils.sp2px(12))
                 .setTypeface(mPriceTypeface)
-                .setForegroundColor(Color.parseColor("#ED220B"))
+                .setForegroundColor(TEXT_RED)
                 .setBold();
 
         String firstPrice = String.valueOf(firstPriceDouble);
@@ -319,20 +322,20 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
         spanUtils.append(prices[0])
                 .setFontSize(ConvertUtils.sp2px(14))
                 .setTypeface(mPriceTypeface)
-                .setForegroundColor(Color.parseColor("#ED220B"))
+                .setForegroundColor(TEXT_RED)
                 .setBold();
 
         if (prices.length == 2) {
-            if (!prices[1].equals("0") && !prices[1].equals("00")) {
+            if (!"0".equals(prices[1]) && !"00".equals(prices[1])) {
                 spanUtils.append(".")
                         .setFontSize(ConvertUtils.sp2px(12))
                         .setTypeface(mPriceTypeface)
-                        .setForegroundColor(Color.parseColor("#ED220B"))
+                        .setForegroundColor(TEXT_RED)
                         .setBold()
                         .append(prices[1])
                         .setFontSize(ConvertUtils.sp2px(12))
                         .setTypeface(mPriceTypeface)
-                        .setForegroundColor(Color.parseColor("#ED220B"))
+                        .setForegroundColor(TEXT_RED)
                         .setBold();
             }
         }
@@ -341,22 +344,22 @@ public class CategoryProductAdapter extends BaseMultiItemQuickAdapter<CategoryPr
             spanUtils.appendSpace(ConvertUtils.dp2px(2))
                     .append("/")
                     .setFontSize(ConvertUtils.sp2px(12))
-                    .setForegroundColor(Color.parseColor("#AFB4B6"))
+                    .setForegroundColor(TEXT_GRAY)
                     .appendSpace(ConvertUtils.dp2px(2))
                     .append(item.unit)
                     .setFontSize(ConvertUtils.sp2px(10))
-                    .setForegroundColor(Color.parseColor("#AFB4B6"));
+                    .setForegroundColor(TEXT_GRAY);
         }
 
         if (item.strikeThroughPrice != null) {
             spanUtils.appendSpace(ConvertUtils.dp2px(2))
                     .append(mContext.getString(R.string.price_unit))
                     .setFontSize(ConvertUtils.sp2px(12))
-                    .setForegroundColor(Color.parseColor("#AFB4B6"))
+                    .setForegroundColor(TEXT_GRAY)
                     .setStrikethrough()
                     .append(String.valueOf(item.strikeThroughPrice))
                     .setFontSize(ConvertUtils.sp2px(12))
-                    .setForegroundColor(Color.parseColor("#AFB4B6"))
+                    .setForegroundColor(TEXT_GRAY)
                     .setStrikethrough();
         }
 
