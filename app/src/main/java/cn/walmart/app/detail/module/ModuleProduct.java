@@ -282,31 +282,6 @@ public class ModuleProduct {
                 binding.groupNewPrice.setVisibility(View.GONE);
             }
 
-            binding.tvGoodsDeliveryType.setVisibility(TextUtils.isEmpty(it.deliveryTypes) ? View.GONE : View.VISIBLE);
-            if (!TextUtils.isEmpty(it.deliveryTypes)) {
-                switch (it.deliveryTypes.split(",")[0]) {
-                    case "1":
-                        binding.tvGoodsDeliveryType.setText("极速达");
-                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagFastDelivery);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f0071dc_r3));
-                        break;
-                    case "2":
-                        binding.tvGoodsDeliveryType.setText("全城配");
-                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagCityWideDelivery);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f8e360d_r3));
-                        break;
-                    case "3":
-                        binding.tvGoodsDeliveryType.setText("准时达");
-                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f54b92a_r3));
-                        break;
-                    case "4":
-                        binding.tvGoodsDeliveryType.setText("全球购");
-                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagGlobalPurchasing);
-                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f6a00b4_r3));
-                        break;
-                }
-            }
         });
         viewModel.mpRestrictVO.observe(fragment, it -> {
             binding.groupGoodsLimit.setVisibility(it == null || it.restrictType == null ? View.GONE : View.VISIBLE);
@@ -410,6 +385,35 @@ public class ModuleProduct {
 
         binding.tvGoodsAddress.setText(ShareInfo.getInstance().getAddress(true));
         viewModel.goodsDelivery.observe(fragment, it -> {
+
+            if (it != null && it.getDeliveryType()!=null){
+                binding.tvGoodsDeliveryType.setVisibility(View.VISIBLE);
+                switch (it.getDeliveryType()) {
+                    case 1:
+                        binding.tvGoodsDeliveryType.setText("极速达");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagFastDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f0071dc_r3));
+                        break;
+                    case 2:
+                        binding.tvGoodsDeliveryType.setText("准时达");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagHalfDayDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f54b92a_r3));
+                        break;
+                    case 3:
+                        binding.tvGoodsDeliveryType.setText("全城配");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagCityWideDelivery);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f8e360d_r3));
+                        break;
+                    case 4:
+                        binding.tvGoodsDeliveryType.setText("全球购");
+                        TextViewCompat.setTextAppearance(binding.tvGoodsDeliveryType, R.style.ProductItemSalesTagGlobalPurchasing);
+                        binding.tvGoodsDeliveryType.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(fragment.getContext()), R.drawable.bg_line_7f6a00b4_r3));
+                        break;
+                }
+            }else {
+                binding.tvGoodsDeliveryType.setVisibility(View.GONE);
+            }
+
             if (it != null && it.getDeliveryday() != null) {
                 if (it.getDeliveryday() == 0) {
                     binding.tvGoodsTimeTips.setText(String.format(Locale.getDefault(), "预计最快 %s - %s 送达，具体以您在结算页选择的配送时间而定",
