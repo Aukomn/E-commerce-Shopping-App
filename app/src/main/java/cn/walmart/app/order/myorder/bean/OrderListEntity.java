@@ -72,7 +72,7 @@ public class OrderListEntity implements Serializable {
         public int orderPaymentType;
 
     }
-        public static class OperationsDTO {
+    public static class OperationsDTO {
         public OperationDTO canPay;
         public OperationDTO canPayRemaining;
         public OperationDTO canPayBooking;
