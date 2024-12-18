@@ -132,13 +132,14 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <TextView
                     android:layout_width="70dp"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="16dp"
-                    android:layout_marginTop="14dp"
                     android:text="收货地址"
                     android:textColor="#111314"
                     android:textSize="14sp"
@@ -148,10 +149,6 @@
                     android:id="@+id/et_address_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="16dp"
-                    android:layout_marginTop="14dp"
-                    android:layout_marginRight="15dp"
-                    android:layout_marginBottom="14dp"
                     android:background="@null"
                     android:drawableEnd="@drawable/sobot_icon_right_arrow"
                     android:ellipsize="end"
@@ -159,6 +156,10 @@
                     android:hint="小区/写字楼/学校"
                     android:maxLength="50"
                     android:maxLines="2"
+                    android:paddingStart="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="15dp"
+                    android:paddingBottom="14dp"
                     android:textColor="@color/main_tv_color"
                     android:textColorHint="#AFB4B6"
                     android:textSize="14sp" />
@@ -173,13 +174,14 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <TextView
                     android:layout_width="70dp"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="16dp"
-                    android:layout_marginTop="14dp"
                     android:text="门牌号"
                     android:textColor="#CC222222"
                     android:textSize="14sp"
@@ -189,14 +191,14 @@
                     android:id="@+id/number"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="16dp"
-                    android:layout_marginTop="14dp"
-                    android:layout_marginRight="15dp"
-                    android:layout_marginBottom="14dp"
                     android:background="@null"
                     android:ellipsize="end"
                     android:hint="例: 8楼325"
                     android:maxLength="200"
+                    android:paddingLeft="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="15dp"
+                    android:paddingBottom="14dp"
                     android:singleLine="true"
                     android:textColor="@color/main_tv_color"
                     android:textColorHint="#AFB4B6"
@@ -214,14 +216,15 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center"
                 android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/consignee_title"
                     android:layout_width="70dp"
                     android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
                     android:layout_marginLeft="16dp"
-                    android:layout_marginTop="14dp"
                     android:text="收货人"
                     android:textColor="#111314"
                     android:textSize="14sp"
@@ -231,10 +234,6 @@
                     android:id="@+id/consignee"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="16dp"
-                    android:layout_marginTop="14dp"
-                    android:layout_marginRight="15dp"
-                    android:layout_marginBottom="14dp"
                     android:layout_toRightOf="@id/consignee_title"
                     android:background="@null"
                     android:ellipsize="end"
@@ -242,6 +241,10 @@
                     android:hint="收货人姓名"
                     android:maxLength="10"
                     android:maxLines="1"
+                    android:paddingStart="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingRight="15dp"
+                    android:paddingBottom="14dp"
                     android:singleLine="true"
                     android:textColor="@color/main_tv_color"
                     android:textColorHint="#AFB4B6"
@@ -288,9 +291,10 @@
                 android:layout_marginStart="16dp"
                 android:background="#E3E5E6" />
 
-            <RelativeLayout
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <TextView
@@ -298,7 +302,6 @@
                     android:layout_width="70dp"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="16dp"
-                    android:layout_marginTop="14dp"
                     android:text="手机号"
                     android:textColor="#111314"
                     android:textSize="14sp"
@@ -308,10 +311,6 @@
                     android:id="@+id/mobile"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="16dp"
-                    android:layout_marginTop="14dp"
-                    android:layout_marginRight="15dp"
-                    android:layout_marginBottom="14dp"
                     android:layout_toRightOf="@id/mobile_title"
                     android:background="@null"
                     android:ellipsize="end"
@@ -320,6 +319,10 @@
                     android:inputType="phone"
                     android:maxLength="13"
                     android:maxLines="1"
+                    android:paddingLeft="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingRight="15dp"
+                    android:paddingBottom="14dp"
                     android:singleLine="true"
                     android:textColor="@color/main_tv_color"
                     android:textColorHint="#AFB4B6"
@@ -346,7 +349,7 @@
                         android:textSize="12sp" />
 
                 </FrameLayout>
-            </RelativeLayout>
+            </LinearLayout>
 
             <View
                 android:layout_width="match_parent"

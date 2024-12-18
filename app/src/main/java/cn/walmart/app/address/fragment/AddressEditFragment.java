@@ -448,7 +448,7 @@ public class AddressEditFragment extends BaseFragment {
                                         mNicknameET.setSelection(mNicknameET.getText().length());
                                         mMobileET.setText(info.getMobile());
                                     }
-                                }).showAsDropDown(mNicknameET, 0, 0, Gravity.BOTTOM);
+                                }).showAsDropDown(mNicknameET, -76, -96);
                     }
                 }
             });
@@ -538,7 +538,7 @@ public class AddressEditFragment extends BaseFragment {
                         mAutoAddressBean = autoAddressList.get(position);
                         et_address_title.setText(mAutoAddressBean.getText());
                     }
-                }).showAsDropDown(et_address_title, 0, 0, Gravity.BOTTOM);
+                }).showAsDropDown(et_address_title, -76, -96);
     }
 
     private AutoAddressBean buildAutoAddressBeanByPoiItem(PoiItem item) {
