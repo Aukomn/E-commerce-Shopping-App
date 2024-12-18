@@ -171,7 +171,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
     BadgeValueTextView mCommentOrderBadgeTV;
     @BindView(R.id.tv_refund_after_sales_badge)
     BadgeValueTextView mRefundAfterSalesBadgeTV;
-    WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper ;
+    WidgetsGoodsCommonsHelper widgetsGoodsCommonsHelper;
 
 
     @BindView(R.id.iv_avatar2)
@@ -308,7 +308,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 break;
             case R.id.ly_receive_address:
                 if (AccountHelper.getInstance().isLogin()) {
-                    ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(false));
+                    ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(true));
                 } else {
                     AccountHelper.getInstance().doLoginIfNeed(this, null);
                 }
@@ -412,7 +412,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
 
                 if (scrollY > 100) {
                     ly_title_bar.setVisibility(View.VISIBLE);
-                }else{
+                } else {
                     ly_title_bar.setVisibility(View.GONE);
                 }
             }
@@ -691,7 +691,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                         }
                         return;
                     }
-                    Log.e("USERCENTER","getPriceStockList");
+                    Log.e("USERCENTER", "getPriceStockList");
                     //获取价格再一起显示
                     getPriceStockList(result.productList, result.isHasMore());
                 }, throwable -> {
@@ -726,13 +726,15 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                             targetList.add(i, choiceSaleAction(listObj, obj, result.getData(), i));
                             i++;
                         }
-                    }       Log.e("USERCENTER","    bindData(targetList, hasMore);");
+                    }
+                    Log.e("USERCENTER", "    bindData(targetList, hasMore);");
 //                    mCatList.clear();
 //                    mCatList.addAll(targetList);
                     bindData(targetList, hasMore);
 //                    mGoodsAdapter.notifyDataSetChanged();
                 }, throwable -> {
-                    Log.e("USERCENTER","    2222bindData(targetList, hasMore);");        bindData(listObj, hasMore);
+                    Log.e("USERCENTER", "    2222bindData(targetList, hasMore);");
+                    bindData(listObj, hasMore);
                     Timber.e(throwable, throwable.getMessage());
                 });
     }
@@ -782,7 +784,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                     int itemWidth = (screenWidth - DisplayUtil.dip2px(mContext, 24)) / 2;
                     ImageView imageView = helper.getView(R.id.iv_recommend_goods_picture);
 //                    if(!item.picUrl.equals(imageView.getTag())){
-                        Glide.with(mFragment).asBitmap().load(item.picUrl).into(new SimpleTarget<Bitmap>() {
+                    Glide.with(mFragment).asBitmap().load(item.picUrl).into(new SimpleTarget<Bitmap>() {
                         @Override
                         public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
                             int width = resource.getWidth();
@@ -1010,7 +1012,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                 }
             };
         } else {
-            Log.e("USERCENTER","  mGoodsAdapter.setNewData(listObj);");
+            Log.e("USERCENTER", "  mGoodsAdapter.setNewData(listObj);");
             mGoodsAdapter.setNewData(listObj);
         }
 
@@ -1362,10 +1364,10 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
                                 }
                             }
                         }
-                        Log.e("USERCENTER"," mGoodsAdapter.replaceData(mCatList)");
+                        Log.e("USERCENTER", " mGoodsAdapter.replaceData(mCatList)");
                         DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(
-                                new MyDiffCallback(mGoodsAdapter.getData(),mCatList));
-                        mGoodsAdapter.setNewDiffData(diffResult,mCatList);
+                                new MyDiffCallback(mGoodsAdapter.getData(), mCatList));
+                        mGoodsAdapter.setNewDiffData(diffResult, mCatList);
 //                        diffResult.dispatchUpdatesTo(mGoodsAdapter);
 
                     }
@@ -1515,9 +1517,10 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             getMoneySaveCardInfo();
         }
     }
+
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onUserLoginChange(UserEvent userEvent) {
-        if (userEvent.getType() == UserEvent.TYPE_LOGOUT){
+        if (userEvent.getType() == UserEvent.TYPE_LOGOUT) {
             badgeView.setVisibility(View.GONE);
             //提前设置省钱卡部分信息，避免接口缓慢
             tvCardStatus.setText("");
@@ -1526,7 +1529,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
             mTvMoneyCard.setBackground(null);
             llCardDesc.setVisibility(View.VISIBLE);
             clCardNum.setVisibility(View.GONE);
-        }else {
+        } else {
             getMsgCount();
         }
     }
@@ -1570,7 +1573,7 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         }
         if (mPageNum == 1) {
 //            mGoodsAdapter.setNewData(itemList);
-            mCatList=new ArrayList<>();
+            mCatList = new ArrayList<>();
         } else {
             int start = mGoodsAdapter.getData().size();
             mGoodsAdapter.addData(itemList);
@@ -1583,7 +1586,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
         }
         if (mCatList != null && !mCatList.isEmpty()) {
             getGoodsCount(mCatList);
-            Log.e("USERCENTER","    getGoodsCount(mCatList);V");     }
+            Log.e("USERCENTER", "    getGoodsCount(mCatList);V");
+        }
     }
 
     /**

@@ -770,6 +770,7 @@ public class PlatformHomeFragment extends BaseFragment {
             //adimationShow();
         } else {
             if (getView() == null) return;
+            getView().findViewById(R.id.ly_search_bar).setVisibility(View.GONE);
             getView().findViewById(R.id.ly_search_style_A).setVisibility(View.GONE);
             getView().findViewById(R.id.ly_location_style_A).setVisibility(View.GONE);
             getView().findViewById(R.id.ly_message_style_A).setVisibility(View.GONE);

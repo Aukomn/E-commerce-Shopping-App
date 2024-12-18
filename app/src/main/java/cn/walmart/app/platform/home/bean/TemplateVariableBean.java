@@ -213,6 +213,7 @@ public class TemplateVariableBean {
      * 加商品的商品标签展示准确数值
      */
     private boolean showHermesLabel;
+    private boolean showLinePrice;
     private boolean showLink;//是否显示跳转链接
     private String linkColor;//链接颜色
 
@@ -1114,5 +1115,13 @@ public class TemplateVariableBean {
 
     public void setShowHermesLabel(boolean showHermesLabel) {
         this.showHermesLabel = showHermesLabel;
+    }
+
+    public boolean isShowLinePrice() {
+        return showLinePrice;
+    }
+
+    public void setShowLinePrice(boolean showLinePrice) {
+        this.showLinePrice = showLinePrice;
     }
 }

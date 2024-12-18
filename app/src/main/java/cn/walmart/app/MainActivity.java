@@ -8,12 +8,14 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.chinapay.mobilepayment.global.ResultInfo;
 import com.chinapay.mobilepayment.utils.Utils;
+import com.huawei.hms.framework.common.NetworkUtil;
 import com.tencent.bugly.crashreport.CrashReport;
 import com.zhihu.matisse.Matisse;
 
@@ -31,12 +33,14 @@ import cn.walmart.app.event.PushEvent;
 import cn.walmart.app.launcher.LauncherFragment;
 import cn.walmart.app.launcher.PrivacyEmptyFragment;
 import cn.walmart.app.order.myorder.bean.ImageLocalMedia;
+import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.usercenter.bean.LocalMedia;
 import cn.walmart.app.push.PushAction;
 import cn.walmart.app.utils.CacheUtil;
 import cn.walmart.app.utils.JiGuangJumpHelper;
 import cn.walmart.app.utils.KeyboardUtils;
 import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.ToastUtil;
 import me.yokeyword.fragmentation.ISupportFragment;
 
 /**
@@ -60,9 +64,17 @@ public class MainActivity extends BaseActivity {
 
     @Override
     protected void init(View view) {
+
+        if (!NetworkUtil.isNetworkAvailable(this)) {
+            ToastUtils.show("当前网络不可用，请检查后重试！");
+            findViewById(R.id.iv).setVisibility(View.VISIBLE);
+            return;
+        }
+
         if (CacheUtil.loadPrefsBoolean(this, Constant.prefs.KEY_PRIVACY_AGREEMENT, false)) {
             loadRootFragment(R.id.ly_container, new LauncherFragment());
         } else {
+
             loadRootFragment(R.id.ly_container, new PrivacyEmptyFragment());
         }
 //        loadRootFragment(R.id.ly_container, new LauncherFragment());

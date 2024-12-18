@@ -220,7 +220,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
             }else {
                 tv_title.setVisibility(View.GONE);
                 mapview.setVisibility(View.VISIBLE);
-                ll_kuaidiGS.setVisibility(View.GONE);
+                ll_kuaidiGS.setVisibility(View.VISIBLE);
                 baseRVAdapter=new BaseRVAdapter(getActivity(),detailVOListDTOS) {
                     @Override
                     public int getLayoutId(int viewType) {
@@ -231,12 +231,15 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                     public void onBind(BaseViewHolder holder, int position) {
                         LinearLayout user_info=holder.getView(R.id.user_info);
                         TextView tv_name_phone_desc=holder.getTextView(R.id.tv_name_phone_desc);
+                        TextView tv_phone_desc=holder.getTextView(R.id.tv_phone_desc);
                         if(position==0){
                             holder.getView(R.id.view_lineLeft).setVisibility(View.INVISIBLE);
                             if(detailVOListDTOS!=null&&!TextUtils.isEmpty(resultData.data.courierName)){
                                 if(!TextUtils.isEmpty(resultData.data.courierName)){
                                     user_info.setVisibility(View.VISIBLE);
-                                    tv_name_phone_desc.setText(""+resultData.data.courierName);
+                                    tv_name_phone_desc.setText("配送员："+resultData.data.courierName);
+                                    tv_phone_desc.setText(""+qsPhone);
+
                                 }else {
                                     user_info.setVisibility(View.GONE);
                                 }
@@ -247,11 +250,13 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                             user_info.setVisibility(View.GONE);
                             holder.getView(R.id.view_lineLeft).setVisibility(View.VISIBLE);
                         }
-                        if(position==detailVOListDTOS.size()-1){
+
+                        if(position==logisticsStatusLogsDTOS.size()-1){
                             holder.getView(R.id.ly_bottom_line).setVisibility(View.INVISIBLE);
                         }else {
                             holder.getView(R.id.ly_bottom_line).setVisibility(View.VISIBLE);
                         }
+
                         user_info.setOnClickListener(new View.OnClickListener() {
                             @Override
                             public void onClick(View view) {
@@ -334,8 +339,30 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.d("==极速达===","444=="+result.data.deliveryCompanyName);
+                    Log.d("==极速达===","444=="+result.data.toString());
                     if (result != null && result.code.equals("0")) {
+                        Glide.with(getActivity())
+                                .load(result.data.deliveryLogoUrl)
+                                .apply(GlideUtils.circleCrop(8))
+                                .into(iv_logoKDGS);
+                        _tv_kuaidiGS.setText("快递公司："+result.data.deliveryCompanyName);
+                        Log.d("====物流信息==","=="+result.data.detailVOList.toString());
+
+                        tv_order_code.setText("快递单号："+result.data.deliveryExpressNbr);
+                        tv_order_code_copy.setText(" 复制");
+                        tv_order_code_copy.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View view) {
+                                copy(result.data.deliveryExpressNbr);
+                            }
+                        });
+                        if(result.data.deliveryType==230){
+                            mapview.setVisibility(View.GONE);
+                            tv_title.setVisibility(View.VISIBLE);
+
+                        }else {
+                            mapview.setVisibility(View.VISIBLE);
+                        }
                         detailVOListDTOS.clear();
                         detailVOListDTOS.addAll(result.data.detailVOList);
                         baseRVAdapter.notifyDataSetChanged();
@@ -460,7 +487,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
             android.content.ClipboardManager cmb = (android.content.ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
             ClipData mClipData = ClipData.newPlainText("Label", text);
             cmb.setPrimaryClip(mClipData);
-            showToast(text + "复制成功");
+            showToast("复制成功");
         } catch (Exception e) {
 
         }

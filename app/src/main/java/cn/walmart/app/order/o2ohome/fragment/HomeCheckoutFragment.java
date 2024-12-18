@@ -2137,6 +2137,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                                 .setRightText("我知道了")
                                 .showPopupWindow();
                     });
+            helper.setGone(R.id.v_line,helper.getAbsoluteAdapterPosition()!=(mData.size()-1));
         }
 
         public PaymentChannelVO getChoiceOuterChannel() {
@@ -2574,6 +2575,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
         try {
             Log.v("dsaaaaa","reMake==");
             if(!StringUtil.isEmpty(reMake)){
+                remarkUpdate();
+            }else{
+                reMake="";
                 remarkUpdate();
             }
         } catch (Exception e) {
