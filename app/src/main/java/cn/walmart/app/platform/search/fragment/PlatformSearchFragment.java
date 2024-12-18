@@ -279,6 +279,7 @@ public class PlatformSearchFragment extends BaseFragment {
             public void onLayoutCompleted(RecyclerView.State state) {
                 Log.d("Alex", "onLayoutCompleted");
                 showSoftInputFromWindow(_mActivity, mKeywordET);
+                showSoftInputFromWindow(_mActivity, mKeywordET);
                 if (!foldSearchKeywordList) {
                     if (mKeywordVagueRV.getVisibility() == View.INVISIBLE) {
                         mKeywordRecordRV.setVisibility(View.VISIBLE);
