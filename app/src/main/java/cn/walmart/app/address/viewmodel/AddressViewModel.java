@@ -66,13 +66,14 @@ public class AddressViewModel extends BaseViewModel {
     /** 初始化地址 */
     @SuppressLint("CheckResult")
     public void initAddress(BaseFragment fragment, boolean isOpenLocation) {
+        hasDefaultAddress = false;
         //默认收货地址>实时地址>最近一次历史实物订单地址>最近一次地址薄登记地址>临时地址>平台兜底地址
         if (!AccountHelper.getInstance().isLogin()) {
             //没有登录,直接走定位
             startLocation(fragment, isOpenLocation, null);
             return;
         }
-        getAddressInfosObservable(fragment, null)
+        getAddressInfosObservable(fragment)
                 .subscribe(addressInfos -> {
                     if (addressInfos.isEmpty()) {//无收货地址
                         startLocation(fragment, isOpenLocation, addressInfos);
@@ -178,8 +179,8 @@ public class AddressViewModel extends BaseViewModel {
 
     /** 请求地址列表 */
     @SuppressLint("CheckResult")
-    public void getAddressList(BaseFragment fragment, LatLng latLng) {
-        getAddressInfosObservable(fragment, latLng)
+    public void getAddressList(BaseFragment fragment) {
+        getAddressInfosObservable(fragment)
                 .subscribe(addressInfos -> {
                     addressInfosLiveData.setValue(addressInfos);
                 }, throwable -> {
@@ -290,15 +291,9 @@ public class AddressViewModel extends BaseViewModel {
     }
 
     /** 地址列表请求 */
-    private Observable<List<AddressListItem>> getAddressInfosObservable(BaseFragment fragment, LatLng latLng) {
-        Double latitude = null;
-        Double longitude = null;
-        if (latLng != null) {
-            latitude = latLng.latitude;
-            longitude = latLng.longitude;
-        }
+    private Observable<List<AddressListItem>> getAddressInfosObservable(BaseFragment fragment) {
         return RetrofitClient.getInstance().getNewApiService()
-                .getAddressList(latitude, longitude)
+                .getAddressList()
                 .compose(fragment.bindUntilEvent(FragmentEvent.DESTROY_VIEW))
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())

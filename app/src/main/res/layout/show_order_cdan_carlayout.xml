@@ -62,7 +62,7 @@
                 android:id="@+id/recyclerView_CDshop2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/dp_12"
+                android:layout_marginTop="4dp"
                 android:overScrollMode="never"
                 tools:itemCount="1"
                 tools:listitem="@layout/recy_order_cd_item_layout" />
@@ -70,7 +70,7 @@
                 android:id="@+id/recyclerView_CDshop3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/dp_12"
+                android:layout_marginTop="4dp"
                 android:overScrollMode="never"
                 tools:itemCount="1"
                 tools:listitem="@layout/recy_order_cd_item_layout" />

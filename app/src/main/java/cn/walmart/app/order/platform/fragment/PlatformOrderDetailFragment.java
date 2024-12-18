@@ -1853,7 +1853,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         popupWindowOrder = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
         int listitem=orderList1.size()+orderList2.size()+orderList3.size();
         if(listitem>3){
-            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 520, getResources().getDisplayMetrics());
+            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 540, getResources().getDisplayMetrics());
             popupWindowOrder.setHeight(heightInPx);
         }
         popupWindowOrder.setFocusable(true);
@@ -2323,7 +2323,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
 
 
         SpannableString span6;
-        SpannableString span2 = StringUtil.changTVsize("￥" + result.getProductAmount(), 0.83f);
+        SpannableString span2 = StringUtil.changTVsize("" + PriceUtils.formatPrice(result.getProductAmount()), 0.83f);
         helper.setText(R.id.tv_zonge, span2);
 
         if (!TextUtils.isEmpty(result.getOrderStatusStr())) {
@@ -2360,7 +2360,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
             }
         }
         PaymentAmount=result.getPaymentAmount();
-        span6 = StringUtil.changTVsize("￥" + PaymentAmount, 0.7f);
+        span6 = StringUtil.changTVsize("" + PriceUtils.formatPrice(PaymentAmount), 0.7f);
         helper.setText(R.id.tv_sfje_tips, "实际支付:");
         tv_add_comment.setText(span6);
         tv_pay_type.setText(result.getPaymentChannelStr());
