@@ -26,7 +26,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/dp_6"
-            android:text="释放 至下一分类"
+            android:text="下拉 至上一分类"
             android:textColor="@color/color_666666"
             android:textSize="@dimen/sp_12" />
 

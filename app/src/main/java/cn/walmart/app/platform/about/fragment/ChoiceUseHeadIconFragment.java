@@ -94,7 +94,7 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
 
         mViewModel.updateLiveData.observe(getViewLifecycleOwner(), s -> {
             if (!StringUtil.isEmpty(s)) {
-                ToastUtils.show("头像更换成功");
+                ToastUtils.show("修改头像成功");
                 pop();
             }
         });
@@ -175,7 +175,7 @@ public class ChoiceUseHeadIconFragment extends BaseFragment {
                     Log.d("===uploadVOUrl==", "==" + uploadVOUrl);
                     UserInfoBean.UserInfo userInfoBean = AccountHelper.getInstance().getUserInfo().getData().getUserInfo();
                     userInfoBean.setHeadPicUrl(uploadVOUrl);
-                    ToastUtils.show("上传成功");
+//                    ToastUtils.show("上传成功");
                     final boolean open = CacheUtil.loadPrefsBoolean(requireContext(), KEY_CUSTOMIZE_SWITCH, false);
                     mViewModel.updateCustomizeStatus(ChoiceUseHeadIconFragment.this, open ? "1" : "0");
 
