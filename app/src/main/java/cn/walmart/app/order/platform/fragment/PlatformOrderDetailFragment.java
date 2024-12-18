@@ -2292,15 +2292,13 @@ public class PlatformOrderDetailFragment extends BaseFragment {
         }
 //        tv_running_tab.setText(result.geti);
 
-        SpannableString span1 = StringUtil.changTVsize("" + PriceUtils.formatPrice(result.getOrderShareAmount().getAmountShareDeliveryFee()), 0.83f);
+        SpannableString span1 = StringUtil.changTVsize("+" + PriceUtils.formatPrice(result.getOrderShareAmount().getAmountShareDeliveryFee()), 0.83f);
         tv_apple_peisong.setText(span1);//配送费
         //ll_gouwukaView.setVisibility(View.VISIBLE);
         //tv_gouwuka.setText("");//购物卡
-        Log.d("=====配送费=","==="+result.getOrderShareAmount().getAmountShareDeliveryFee());
 
-        Log.d("=====包装费=","==="+result.getOrderShareAmount().getAmountSharePackaging());
         if (!TextUtils.isEmpty(result.getOrderShareAmount().getAmountSharePackaging())) {
-            SpannableString span3 = StringUtil.changTVsize("" + PriceUtils.formatPrice(result.getOrderShareAmount().getAmountSharePackaging()), 0.83f);//包装费不显示负号
+            SpannableString span3 = StringUtil.changTVsize("+" + PriceUtils.formatPrice(result.getOrderShareAmount().getAmountSharePackaging()), 0.83f);//包装费不显示负号
             helper.setText(R.id.tv_baozhuang, span3);//包装费
             helper.getView(R.id.ll_baozhuang).setVisibility(View.VISIBLE);
         } else {

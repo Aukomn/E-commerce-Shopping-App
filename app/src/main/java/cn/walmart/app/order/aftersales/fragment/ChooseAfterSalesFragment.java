@@ -522,16 +522,36 @@ public class ChooseAfterSalesFragment extends BaseFragment {
                     for (int kkk = 0; kkk < selectresultlist.get(index).getSupportedReturnTypes().size(); kkk++) {
                         if (selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getType().equals("2")) {
                             if(!TextUtils.isEmpty(selectresultlist.get(index).getProportion())){
-                                Log.d("===getProportion==","=2="+selectresultlist.get(index).getProportion());
+//                                Log.d("===getProportion==","=2="+selectresultlist.get(index).getProportion());
                                 String amount=BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString();
-                                Log.d("===getProportion==","==amount=="+amount);
+//                                Log.d("===getProportion==","==amount=="+amount);
                                 double amountall=Double.parseDouble(selectresultlist.get(index).getProportion())*Double.parseDouble(amount);
-                                itemListDTO.setApplyUnionReturnAmount(amountall+"");
+                                double shouhou=Double.parseDouble(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getAvailableReturnProductAmount());
+                                Log.d("====大于可售后金额=1=",amountall+"=="+shouhou);
+                                if(amountall>shouhou){
+                                    itemListDTO.setApplyUnionReturnAmount(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getAvailableReturnProductAmount());
+                                }else {
+                                    itemListDTO.setApplyUnionReturnAmount(amountall+"");
+                                }
                             }else {
-                                itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString());
+                                String amountall=BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString();
+                                double shouhou=Double.parseDouble(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getAvailableReturnProductAmount());
+                                Log.d("====大于可售后金额=2=",amountall+"=="+shouhou);
+                                if(Double.parseDouble(amountall)>shouhou){
+                                    itemListDTO.setApplyUnionReturnAmount(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getAvailableReturnProductAmount());
+                                }else {
+                                    itemListDTO.setApplyUnionReturnAmount(amountall);
+                                }
                             }
                         }else {
-                            itemListDTO.setApplyUnionReturnAmount(BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString());
+                            String amountall=BigDecimalUtils.multiply1(selectresultlist.get(index).getApplynum(), selectresultlist.get(index).getProductPriceSale()).toString();
+                            double shouhou=Double.parseDouble(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getAvailableReturnProductAmount());
+                            Log.d("====大于可售后金额=3=",amountall+"=="+shouhou);
+                            if(Double.parseDouble(amountall)>shouhou){
+                                itemListDTO.setApplyUnionReturnAmount(selectresultlist.get(index).getSupportedReturnTypes().get(kkk).getAvailableReturnProductAmount());
+                            }else {
+                                itemListDTO.setApplyUnionReturnAmount(amountall);
+                            }
                         }
                     }
                     Log.d("===getProportion==","==1=="+selectresultlist.get(index).getProportion());

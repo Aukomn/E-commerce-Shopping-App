@@ -4,6 +4,7 @@ import android.Manifest;
 import android.content.ClipData;
 import android.content.Context;
 import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
@@ -209,6 +210,12 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                         }else {
                             tv_state_desc.setVisibility(View.GONE);
                         }
+                        if(position==0){
+                            tv_stateText.setTextColor(Color.parseColor("#111314"));
+                        }else {
+                            tv_stateText.setTextColor(Color.parseColor("#888E91"));
+
+                        }
                         tv_stateText.setText(""+logisticsStatusLogsDTOS.get(position).statusName);
                         tv_date_time.setText(""+logisticsStatusLogsDTOS.get(position).opeTime);
 
@@ -251,7 +258,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                             holder.getView(R.id.view_lineLeft).setVisibility(View.VISIBLE);
                         }
 
-                        if(position==logisticsStatusLogsDTOS.size()-1){
+                        if(position==detailVOListDTOS.size()-1){
                             holder.getView(R.id.ly_bottom_line).setVisibility(View.INVISIBLE);
                         }else {
                             holder.getView(R.id.ly_bottom_line).setVisibility(View.VISIBLE);
@@ -267,6 +274,12 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                         TextView tv_state_desc=holder.getTextView(R.id.tv_state_desc);
                         tv_state_desc.setVisibility(View.GONE);
                         TextView tv_date_time=holder.getTextView(R.id.tv_date_time);
+                        if(position==0){
+                            tv_stateText.setTextColor(Color.parseColor("#111314"));
+                        }else {
+                            tv_stateText.setTextColor(Color.parseColor("#888E91"));
+
+                        }
                         tv_stateText.setText(""+detailVOListDTOS.get(position).remark);
                         tv_date_time.setText(""+detailVOListDTOS.get(position).logisticsTime);
 
@@ -296,7 +309,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                     if (result != null && result.code.equals("0")) {
                         resultData=result;
                         qsPhone=result.data.courierPhone;
-                        Log.d("====骑手信息=2222=",result.code+"=="+result.data.toString());
+                        Log.d("====骑手信息=2222=","=="+qsPhone);
                         if (!TextUtils.isEmpty(result.data.extField7)) {
 
                             Marker marker1 = mapviewMap.addMarker(new MarkerOptions()
