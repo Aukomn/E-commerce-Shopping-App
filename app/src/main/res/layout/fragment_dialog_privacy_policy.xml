@@ -50,7 +50,6 @@
                 android:id="@+id/agree_policy_btn"
                 android:layout_width="@dimen/dp_26"
                 android:layout_height="@dimen/dp_26"
-                android:layout_marginEnd="@dimen/dp_4"
                 android:padding="@dimen/dp_4"
                 android:src="@mipmap/bg_check_square_normal" />
 
@@ -59,7 +58,7 @@
                 android:id="@+id/policy_tv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/dp_8"
+                android:layout_marginStart="@dimen/dp_4"
                 android:layout_toEndOf="@id/agree_policy_btn"
                 android:gravity="center_vertical"
                 android:textColor="@color/color_888E91"
@@ -77,7 +76,6 @@
                 android:id="@+id/agree_sdk_btn"
                 android:layout_width="@dimen/dp_26"
                 android:layout_height="@dimen/dp_26"
-                android:layout_marginEnd="@dimen/dp_4"
                 android:padding="@dimen/dp_4"
                 android:src="@mipmap/bg_check_square_normal" />
 
@@ -85,7 +83,7 @@
                 android:id="@+id/sdk_tv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/dp_8"
+                android:layout_marginStart="@dimen/dp_4"
                 android:layout_toEndOf="@id/agree_sdk_btn"
                 android:gravity="center_vertical"
                 android:textColor="@color/color_888E91"
