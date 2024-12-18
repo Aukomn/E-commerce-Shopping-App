@@ -859,7 +859,7 @@ public class CategoryFragment extends BaseFragment {
                         params.setFirstFrontCateIds(String.valueOf(id));
                         mViewModel.getNextLevelCateList(CategoryFragment.this, id);
                     } else {
-                        showToast("没有该分类");
+//                        showToast("没有该分类");
                         id = list.get(0).getId();
                         params.setFirstFrontCateIds(String.valueOf(id));
                         mViewModel.getNextLevelCateList(CategoryFragment.this, id);
