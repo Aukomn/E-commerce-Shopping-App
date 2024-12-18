@@ -96,6 +96,7 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.messagecenter.fragment.MsgCentreFragment;
 import cn.walmart.app.order.aftersales.fragment.AfterSalesListFragment;
 import cn.walmart.app.order.aftersales.fragment.NewAfterSalesFragment;
+import cn.walmart.app.order.myorder.fragment.OrderContainerFragment;
 import cn.walmart.app.order.myorder.fragment.OrderFragment;
 import cn.walmart.app.platform.about.dialog.ServiceDialog;
 import cn.walmart.app.platform.about.fragment.AboutFragment;
@@ -574,7 +575,8 @@ public class UserCenterFragment extends BaseFragment implements OnRefreshListene
      */
     private void startOrdersIfLogin(int type, boolean isGroup) {
         AccountHelper.getInstance().doLoginIfNeed(this, (currentFragment) -> {
-            ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));
+//            ((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));
+            ((SupportFragment) getParentFragment()).start(OrderContainerFragment.newInstance(type, isGroup, false));
         });
         /*((SupportFragment) getParentFragment()).start(OrderFragment.newInstance(type, isGroup, false));*/
     }
