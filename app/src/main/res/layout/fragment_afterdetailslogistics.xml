@@ -52,8 +52,9 @@
                     <LinearLayout
                         android:id="@+id/ly_order_code"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/dp_36"
+                        android:layout_height="wrap_content"
                         android:gravity="center_vertical"
+                        android:layout_marginTop="@dimen/dp_8"
                         android:orientation="horizontal">
 
                         <TextView
@@ -62,7 +63,7 @@
                             android:layout_height="wrap_content"
                             android:text=""
                             android:textColor="@color/color_111314"
-                            android:textSize="15dp" />
+                            android:textSize="14dp" />
 
                         <TextView
                             android:id="@+id/tv_order_code_copy"

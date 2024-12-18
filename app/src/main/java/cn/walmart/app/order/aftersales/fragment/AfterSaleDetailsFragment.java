@@ -44,6 +44,7 @@ import com.wanglu.photoviewerlibrary.PhotoViewer;
 import org.json.JSONObject;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -420,12 +421,25 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4030")) {
                                     if (orderdetailreturnBean.getData().getType() == 3) {
                                         if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
+                                            tv_arrivestorestarttime.setVisibility(View.VISIBLE);
+                                            Log.d("===时间==","=="+orderdetailreturnBean.getData().getArriveStoreStartTime());
                                             if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
-                                                tv_arrivestorestarttime.setVisibility(View.VISIBLE);
-                                                tv_arrivestorestarttime.setText("请选择取货时间");
-
+                                                String StartTime=orderdetailreturnBean.getData().getArriveStoreStartTime();
+                                                LocalDate localDate=LocalDate.now();
+                                                LocalDate  tomorrow=  localDate.plusDays(1);
+                                                String startime=StartTime.split(" ")[1];
+                                                String endtime=StartTime.split(" ")[1];
+                                                String startimeD=startime.split(":")[0]+":"+startime.split(":")[1];
+                                                String endtimeD=endtime.split(":")[0]+":"+endtime.split(":")[1];
+                                                if(localDate.toString().equals(StartTime.split(" ")[0])){
+                                                    tv_arrivestorestarttime.setText("今天"+startimeD+"-"+endtimeD+" 上门取件");
+                                                }else if(tomorrow.toString().equals(StartTime.split(" ")[0])){
+                                                    tv_arrivestorestarttime.setText("明天"+startimeD+"-"+endtimeD+" 上门取件");
+                                                }else {
+                                                    tv_arrivestorestarttime.setText(StartTime.split(" ")[0]+" "+startimeD+"-"+endtimeD+"\n上门取件");
+                                                }
                                             } else {
-                                                tv_arrivestorestarttime.setVisibility(View.GONE);
+                                                tv_arrivestorestarttime.setText("请选择取货时间");
 
                                             }
                                         }
@@ -595,6 +609,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                         if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
                                             tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
                                             tv_arrivestorestarttime.setText("查看物流");
+                                            if(orderdetailreturnBeandto.getExtField1().equals("1")||orderdetailreturnBeandto.getExtField1().equals("2")){
+                                                tv_arrivestorestarttime.setVisibility(View.VISIBLE);
+                                            }
                                         }
                                     }
                                     if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {
