@@ -10,6 +10,16 @@ public class LogisticInfoDataBean {
     public DataDTO data;
     public boolean success;
 
+    @Override
+    public String toString() {
+        return "LogisticInfoDataBean{" +
+                "code='" + code + '\'' +
+                ", message='" + message + '\'' +
+                ", data=" + data +
+                ", success=" + success +
+                '}';
+    }
+
     public static class DataDTO {
         public String deliveryCompanyId;
         public String deliveryExpressNbr;

@@ -13,7 +13,7 @@
         android:layout_marginTop="@dimen/dp_12"
         android:text="取消原因"
         android:textColor="@color/color_111314"
-        android:textSize="@dimen/sp_16"
+        android:textSize="16dp"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -34,7 +34,7 @@
         android:layout_height="wrap_content"
         android:text="请选择真实原因，帮助我们改进"
         android:textColor="@color/color_888E91"
-        android:textSize="13sp"
+        android:textSize="13dp"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_title" />
@@ -81,17 +81,17 @@
     <Button
         android:id="@+id/btn_submit"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/dp_48"
         android:layout_marginLeft="@dimen/dp_18"
         android:layout_marginTop="@dimen/dp_12"
         android:layout_marginRight="@dimen/dp_18"
-        android:layout_marginBottom="@dimen/dp_12"
+        android:layout_marginBottom="24dp"
         android:alpha="0.5"
         android:background="@drawable/shape_bg_0787f3_co_90"
         android:enabled="false"
         android:text="提交原因"
         android:textColor="@color/white"
-        android:textSize="@dimen/sp_18"
+        android:textSize="@dimen/dp_18"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

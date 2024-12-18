@@ -334,7 +334,7 @@ public class AfterDetailsLogisticsFragment extends BaseFragment {
                 .subscribeOn(Schedulers.io())
                 .subscribe(result -> {
                     hideLoading();
-                    Log.d("==极速达===","444=="+result.data.deliveryCompanyName);
+                    Log.d("==极速达===","444=="+result.data.toString());
                     if (result != null && result.code.equals("0")) {
                         detailVOListDTOS.clear();
                         detailVOListDTOS.addAll(result.data.detailVOList);

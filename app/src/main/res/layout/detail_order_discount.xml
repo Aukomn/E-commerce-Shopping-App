@@ -146,7 +146,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="8.5dp"
                 android:gravity="center_vertical"
-                android:text="优惠券优惠"
+                android:text="优惠券"
                 android:textColor="@color/color_5c6163"
                 android:textSize="@dimen/sp_14" />
 

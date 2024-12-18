@@ -990,7 +990,6 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                         itemListDTOS.get(position2).isCheckBox=true;
                         tv_shopstatus.setText("库存紧张");
                         checkbox_shop.setChecked(true);
-
                         break;
                     case 4:
                         itemListDTOS.get(position2).isCheckBox=false;
@@ -1003,6 +1002,7 @@ public class PlatformOrderDetailFragment extends BaseFragment {
                     checkbox_shop.setChecked(true);
                     isxuanzheShop++;
                 }else {
+
                     checkbox_shop.setChecked(false);
                     isxuanzheShop--;
                 }
