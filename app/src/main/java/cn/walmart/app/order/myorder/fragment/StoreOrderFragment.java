@@ -5,10 +5,14 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.amap.api.maps2d.model.LatLng;
+
 import java.util.Collections;
 import java.util.Objects;
 
+import cn.walmart.app.bean.model.ShareInfo;
 import cn.walmart.app.flutter.StoreOrderFlutterActivity;
+import cn.walmart.app.location.LocationAddressInfo;
 import cn.walmart.app.login.AccountHelper;
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.android.FlutterFragment;
@@ -23,36 +27,49 @@ public class StoreOrderFragment extends FlutterFragment {
     @Nullable
     @Override
     public FlutterEngine provideFlutterEngine(@NonNull Context context) {
-        FlutterEngine engine = super.provideFlutterEngine(context);
+        FlutterEngine engine = new FlutterEngine(context);
 
-        if (engine == null) {
-            return null;
+        LatLng latLng = ShareInfo.getInstance().getLatLng();
+        if (latLng == null) {
+            latLng = LocationAddressInfo.buildDefault().latLng;
         }
 
-        final String mobile = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getMobile();
         final String uid = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
         final String token = AccountHelper.getInstance().getToken();
-        engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=" + uid + "&mobile="
-                + mobile + "&token=" + token);
+        engine.getNavigationChannel().setInitialRoute("/sgo/order?uid=" + uid + "&token=" + token
+                + "&latitude=" + latLng.latitude
+                + "&longitude=" + latLng.longitude);
         engine.getDartExecutor()
                 .executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault(), Collections.singletonList("order"));
 
+        registerMethodChannel(engine);
+
+        return engine;
+    }
+
+    private void registerMethodChannel(FlutterEngine engine) {
         MethodChannel orderChannel = new MethodChannel(engine.getDartExecutor(), "cn.walmart.app/order_channel");
+        final String uid = AccountHelper.getInstance().getUserInfo().getData().getUserInfo().getUserId();
+        final String token = AccountHelper.getInstance().getToken();
 
         orderChannel.setMethodCallHandler((call, result) -> {
             if ("newPage".equals(call.method)) {
                 String route = Objects.requireNonNull(call.argument("route"));
+                LatLng lat = ShareInfo.getInstance().getLatLng();
+                if (lat == null) {
+                    lat = LocationAddressInfo.buildDefault().latLng;
+                }
                 String fullRoute = route +
                         "&uid=" + uid +
-                        "&mobile=" + mobile +
-                        "&token=" + token;
+                        "&token=" + token +
+                        "&latitude=" + lat.latitude +
+                        "&longitude=" + lat.longitude;
+
                 startActivity(new FlutterActivity.NewEngineIntentBuilder(StoreOrderFlutterActivity.class)
                         .dartEntrypointArgs(Collections.singletonList("order"))
                         .initialRoute(fullRoute)
                         .build(Objects.requireNonNull(getActivity())));
             }
         });
-
-        return engine;
     }
 }
