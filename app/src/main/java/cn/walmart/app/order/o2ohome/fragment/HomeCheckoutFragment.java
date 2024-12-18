@@ -2576,6 +2576,9 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
             Log.v("dsaaaaa","reMake==");
             if(!StringUtil.isEmpty(reMake)){
                 remarkUpdate();
+            }else{
+                reMake="";
+                remarkUpdate();
             }
         } catch (Exception e) {
             e.printStackTrace();

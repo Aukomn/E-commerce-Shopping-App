@@ -68,7 +68,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
     private HashMap<String,String> reMakeMap=new HashMap<>();
 
     private void setReMake(String reMake,WalmartCheckoutBean item) {
-       reMakeMap.put(item.getOrderId()+"",reMake);
+       reMakeMap.put(item.getDeliveryType()+"",reMake);
     }
 
     public HashMap<String, String> getReMakeMap() {
@@ -172,7 +172,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             //isTextChangedProgrammatically = true;
             etRemark.setText(note);
         } else {
-            String reMake=reMakeMap.get(item.getOrderId()+"");
+            String reMake=reMakeMap.get(item.getDeliveryType()+"");
             Log.d("mike_","item.getOrderId11:"+item.getOrderId() +" remake:"+reMake);
             if(TextUtils.isEmpty(reMake)){
                 etRemark.setText("");
