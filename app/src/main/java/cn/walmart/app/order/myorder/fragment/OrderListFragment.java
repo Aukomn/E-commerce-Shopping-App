@@ -985,10 +985,7 @@ public class OrderListFragment extends BaseFragment {
             btn_cancle_shop.setText("暂不取消");
             btn_GoPai_shop.setText("继续取消");
         }
-        if(result.getOrders().size()>=3){
-            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 500, getResources().getDisplayMetrics());
-            popupWindowOrder.setHeight(heightInPx);
-        }
+
         RecyclerView recyclerView_CDshop=inflateCard.findViewById(R.id.recyclerView_CDshop);
         RecyclerView recyclerView_CDshop2=inflateCard.findViewById(R.id.recyclerView_CDshop2);
         RecyclerView recyclerView_CDshop3=inflateCard.findViewById(R.id.recyclerView_CDshop3);

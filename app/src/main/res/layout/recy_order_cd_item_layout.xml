@@ -6,8 +6,8 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:background="@drawable/shape_bg_white_co_12"
-    android:paddingLeft="@dimen/dp_12"
-    android:paddingRight="@dimen/dp_12"
+    android:paddingLeft="@dimen/dp_8"
+    android:paddingRight="@dimen/dp_8"
     android:paddingBottom="8dp">
     <ImageView
         android:id="@+id/iv_delivery_type"
