@@ -56,6 +56,9 @@ public class PrivacyDialog extends DialogFragment {
 
     private long mLastBackTime = 0;
 
+    private boolean agreePolicyBtn = false;
+    private boolean agreeSdkBtn = false;
+
     public static PrivacyDialog instance(String title, List<EntryTerm> content) {
         if (null == content) {
             content = new ArrayList<>();
@@ -135,6 +138,26 @@ public class PrivacyDialog extends DialogFragment {
                 mContent.get(1003), getString(R.string.protocol_of_sdk_get_personal_info),
                 mContent.get(1004), getString(R.string.protocol_of_third_party_sharing));
 
+
+        mBinding.agreePolicyBtn.setOnClickListener(v -> {
+            if (agreePolicyBtn) {
+                mBinding.agreePolicyBtn.setImageResource(R.mipmap.bg_check_square_normal);
+            } else {
+                mBinding.agreePolicyBtn.setImageResource(R.mipmap.bg_check_square_blue);
+            }
+            agreePolicyBtn = !agreePolicyBtn;
+
+        });
+        mBinding.agreeSdkBtn.setOnClickListener(v -> {
+            if (agreeSdkBtn) {
+                mBinding.agreeSdkBtn.setImageResource(R.mipmap.bg_check_square_normal);
+            } else {
+                mBinding.agreeSdkBtn.setImageResource(R.mipmap.bg_check_square_blue);
+            }
+            agreeSdkBtn = !agreeSdkBtn;
+
+        });
+
         mBinding.refuse.setOnClickListener(v -> {
 //            mOnConfirmListener.onConfirm(false);
 //            dismiss();
@@ -142,7 +165,7 @@ public class PrivacyDialog extends DialogFragment {
             startActivity(intent);
         });
         mBinding.agree.setOnClickListener(v -> {
-            if (!mBinding.agreePolicyBtn.isChecked() || !mBinding.agreeSdkBtn.isChecked()) {
+            if (!agreePolicyBtn || !agreeSdkBtn) {
                 ToastUtil.alertCenter(getContext(), getString(R.string.pls_read_and_agree_customer_policy));
                 return;
             }
