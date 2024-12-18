@@ -2,23 +2,20 @@ package cn.walmart.app.platform.home.selectcity.activities;
 
 import android.Manifest;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Color;
-import android.graphics.PixelFormat;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.os.IBinder;
 import android.provider.Settings;
 import android.text.Html;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.AbsListView;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
@@ -27,7 +24,6 @@ import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
@@ -35,7 +31,6 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
 import com.karumi.dexter.listener.multi.BaseMultiplePermissionsListener;
-import com.nostra13.universalimageloader.utils.L;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -54,10 +49,9 @@ import cn.walmart.app.platform.home.selectcity.binding.Bind;
 import cn.walmart.app.platform.home.selectcity.binding.ViewBinder;
 import cn.walmart.app.platform.home.selectcity.model.CityEntity;
 import cn.walmart.app.platform.home.selectcity.utils.JsonReadUtil;
-import cn.walmart.app.platform.home.selectcity.utils.ToastUtils;
 import cn.walmart.app.platform.home.selectcity.view.LetterListView;
 import cn.walmart.app.utils.DialogUtil;
-import cn.walmart.app.utils.StringUtil;
+import cn.walmart.app.utils.KeyboardUtils;
 import cn.walmart.app.widget.SeaEditText;
 import cn.walmart.app.widget.listener.OnSimpleTextWatcher;
 
@@ -801,17 +795,12 @@ public class SelectCityActivity extends AppCompatActivity implements AbsListView
 //        builder.create().show();
     }
 
-    /**
-     * 隐藏软件盘
-     */
-    public void hideSoftInput(IBinder token) {
-        if (token != null) {
-            InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-            im.hideSoftInputFromWindow(token,
-                    InputMethodManager.HIDE_NOT_ALWAYS);
-        }
+    //解决点击EditText以外收起键盘问题
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        KeyboardUtils.dispatchTouchHideKeyboard(this, ev);
+        return super.dispatchTouchEvent(ev);
     }
-
 
     /**
      * 设置沉浸式状态栏
