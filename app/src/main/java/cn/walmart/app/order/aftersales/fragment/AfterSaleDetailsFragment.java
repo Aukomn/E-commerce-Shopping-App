@@ -364,7 +364,9 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                             //returnStatus  退货状态 4000 待审核；4010 审核通过；4020 审核不通过；4030 待验货；4040 验货通过；4041 验货不通过；4099 已完成；9000 已关闭
                             if (orderdetailreturnBean.getCode().equals("0")) {
 
-                                Log.d("====--->Myorderdetail", "getReturnStatus==" + orderdetailreturnBean.getData().getReturnStatus() + ",getType=" + orderdetailreturnBean.getData().getType() + "," + ",getGoodsReturnType=" + orderdetailreturnBean.getData().getGoodsReturnType());
+                               if(!TextUtils.isEmpty(orderdetailreturnBean.getData().getReturnStatus())){
+                                   Log.d("====--->Myorderdetail", "getReturnStatus==" + orderdetailreturnBean.getData().getReturnStatus() + ",getType=" + orderdetailreturnBean.getData().getType() + "," + ",getGoodsReturnType=" + orderdetailreturnBean.getData().getGoodsReturnType());
+                               }
                                 tv_apply.setVisibility(View.GONE);
                                 ctl_apply.setVisibility(View.GONE);
                                 actualReturnExtField1 = orderdetailreturnBean.getData().getActualReturnExtField1();
@@ -373,19 +375,12 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 returnStatus = orderdetailreturnBean.getData().getReturnStatus();
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4000")) {
                                     tv_arrivestorestarttime.setVisibility(View.GONE);
+                                    tv_apply.setText("取消申请");
                                     tv_apply.setVisibility(View.VISIBLE);
                                     ctl_apply.setVisibility(View.VISIBLE);
-                                    tv_apply.setText("取消申请");
                                     if (orderdetailreturnBean.getData().getType() == 1) {
                                         ctl_address.setVisibility(View.GONE);
                                     }
-//                                    if(orderdetailreturnBean.getData().getType()!=1&&orderdetailreturnBean.getData().getIsCancel()!=null&&!orderdetailreturnBean.getData().getIsCancel().equals("1")){
-//                                        ctl_apply.setVisibility(View.VISIBLE);
-//
-//                                    }else {
-//                                        ctl_apply.setVisibility(View.GONE);
-//
-//                                    }
                                 }
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4010")) {
                                     if (orderdetailreturnBean.getData().getType() == 1 || orderdetailreturnBean.getData().getType() == 2) {
@@ -393,30 +388,23 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                             ctl_address.setVisibility(View.GONE);
                                         }
                                     }
-                                    if (orderdetailreturnBean.getData().getType() == 3) {
-                                        if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {
 
-                                        }
-                                        if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
-                                            if (TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
-
-                                            } else {
-
-                                            }
-                                        }
-                                    }
                                 }
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4020")) {
                                     tv_apply.setText(R.string.immediate_order);
                                     tv_apply.setVisibility(View.VISIBLE);
                                     ctl_apply.setVisibility(View.VISIBLE);
-                                    tv_arrivestorestarttime.setText("联系门店");
-                                    tv_arrivestorestarttime.setVisibility(View.VISIBLE);
-                                    tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
+//                                    if (orderdetailreturnBean.getData().getType() == 3) {
+//                                        if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
+//                                            ctl_address.setVisibility(View.GONE);
+//                                        }
+//                                    }
+                                    tv_arrivestorestarttime.setVisibility(View.GONE);
+//
+
                                 }
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4030")) {
                                     if (orderdetailreturnBean.getData().getType() == 3) {
-
                                         if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
                                             if (TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
 
@@ -431,12 +419,15 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     tv_apply.setText(R.string.immediate_order);
                                     tv_apply.setVisibility(View.VISIBLE);
                                     ctl_apply.setVisibility(View.VISIBLE);
+                                    if (orderdetailreturnBean.getData().getType() == 1) {
+                                        ctl_address.setVisibility(View.GONE);
+                                    }
                                     tv_arrivestorestarttime.setVisibility(View.GONE);
                                 }
                                 if (orderdetailreturnBean.getData().getReturnStatus().equals("4099")) {
                                     tv_arrivestorestarttime.setText("联系门店");
                                     tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
-
+                                    tv_arrivestorestarttime.setVisibility(View.VISIBLE);
                                     if (orderdetailreturnBean.getData().getType() == 1) {//仅退款
                                         if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {//退款成功
                                             tv_name_phone.setVisibility(View.GONE);
@@ -582,9 +573,10 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 }
                                 afterSaleDetailsPicAdapter.setNewData(orderdetailreturnBean.getData().getPicUrlList());
 
-                                if (orderdetailreturnBean.getData().getType() == 3) {
+                                if (!orderdetailreturnBean.getData().getReturnStatus().equals("4020")&&orderdetailreturnBean.getData().getType() == 3) {
 
                                     if (orderdetailreturnBean.getData().getGoodsReturnType() == 1) {
+                                        tv_arrivestorestarttime.setVisibility(View.VISIBLE);
                                         if (!TextUtils.isEmpty(orderdetailreturnBean.getData().getArriveStoreStartTime())) {
                                             tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
                                             tv_arrivestorestarttime.setText("查看物流");
@@ -598,6 +590,8 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                     if (orderdetailreturnBean.getData().getGoodsReturnType() == 0) {
                                         tv_arrivestorestarttime.setText("联系门店");
                                         tv_arrivestorestarttime.setTextColor(Color.parseColor("#0787F3"));
+                                        tv_arrivestorestarttime.setVisibility(View.VISIBLE);
+
                                         tv_name_phone.setVisibility(View.GONE);
                                         tv_consigneeAddress.setText("门店地址:" + orderdetailreturnBean.getData().getFullGoodReceiverAddress());
                                         tv_consigneeAddress.setVisibility(View.VISIBLE);
@@ -663,6 +657,8 @@ public class AfterSaleDetailsFragment extends BaseFragment {
                                 MyreverseordercenterBean commonResultBean = new Gson().fromJson(results, MyreverseordercenterBean.class);
                                 if (commonResultBean.getCode().equals("0")) {
                                     tv_arrivestorestarttime.setText(selectTimeResult);
+                                    tv_arrivestorestarttime.setVisibility(View.VISIBLE);
+
                                     getmyorderdetailOrderCode();
 
 

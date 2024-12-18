@@ -76,7 +76,7 @@
                                 android:id="@+id/tv_qiqtianwuliyou"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="七天无理由退货"
+                                android:text="7天无理由退货"
                                 android:paddingLeft="@dimen/dp_3"
                                 android:paddingRight="@dimen/dp_3"
                                 android:gravity="center"

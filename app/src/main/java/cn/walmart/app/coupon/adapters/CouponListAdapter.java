@@ -158,22 +158,24 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
 
             helper.setImageResource(R.id.iv_coupons_over, R.mipmap.bg_coupon_def);
 
-
+            helper.setBackgroundRes(R.id.tv_shiyong, R.drawable.shape_border_red_co_34);
+            helper.setTextColorRes(R.id.tv_shiyong, R.color.color_ed220b);
+            helper.setTextColorRes(R.id.tv_shiyong2, R.color.color_ed220b);
+            helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_red_co_34);
             if (DateUtil.isEffective(item.getStartTime())) {
                 helper.setGone(R.id.lila1, false);
                 helper.setGone(R.id.lila2, true);
                 helper.setText(R.id.tv_tishi2, "未到生效日期");
                 helper.setText(R.id.tv_shiyong2, "适用商品");
-                helper.addOnClickListener(R.id.viewclick13);
-                helper.addOnClickListener(R.id.viewclick23);
-                helper.addOnClickListener(R.id.viewclick1);
-                helper.addOnClickListener(R.id.viewclick2);
 //                helper.setTextColorRes(R.id.tv_shiyong2, R.color.color_c9cdcf);
 //                helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_c9cdcf2_co_34);
             } else {
-                helper.setText(R.id.tv_shiyong, "去使用");
-                helper.setText(R.id.tv_shiyong2, "去使用");
+
                 if (item.getUnusableReasons() != null && item.getUnusableReasons().size() > 0) {
+                    helper.setGone(R.id.lila1, false);
+                    helper.setGone(R.id.lila2, true);
+                    helper.setText(R.id.tv_shiyong2, "适用商品");
+
                     String unusableReasons = "";
                     for (String str : item.getUnusableReasons()) {
                         unusableReasons += str + ",";
@@ -181,53 +183,18 @@ public class CouponListAdapter extends BaseQuickAdapter<MyCouponItemBean.DataDTO
                     if (!TextUtils.isEmpty(unusableReasons)) {
                         unusableReasons = unusableReasons.substring(0, unusableReasons.length() - 1);
                     }
-                    helper.setGone(R.id.lila1, false);
-                    helper.setGone(R.id.lila2, true);
                     helper.setText(R.id.tv_tishi2, unusableReasons);
-                    helper.setTextColorRes(R.id.tv_shiyong, R.color.color_afb4b6);
-                    helper.setTextColorRes(R.id.tv_shiyong2, R.color.color_afb4b6);
-                    helper.setBackgroundRes(R.id.tv_shiyong, R.drawable.shape_border_c9cdcf2_co_34);
-                    helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_c9cdcf2_co_34);
-
-                    helper.getView(R.id.viewclick13).setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View view) {
-
-                        }
-                    });
-                    helper.getView(R.id.viewclick23).setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View view) {
-
-                        }
-                    });
-                    helper.getView(R.id.viewclick1).setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View view) {
-
-                        }
-                    });
-                    helper.getView(R.id.viewclick2).setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View view) {
-
-                        }
-                    });
-
                 } else {
+                    helper.setText(R.id.tv_shiyong, "去使用");
+                    helper.setText(R.id.tv_shiyong2, "去使用");
                     helper.setGone(R.id.lila1, true);
                     helper.setGone(R.id.lila2, false);
-
-                    helper.addOnClickListener(R.id.viewclick13);
-                    helper.addOnClickListener(R.id.viewclick23);
-                    helper.addOnClickListener(R.id.viewclick1);
-                    helper.addOnClickListener(R.id.viewclick2);
-                    helper.setBackgroundRes(R.id.tv_shiyong, R.drawable.shape_border_red_co_34);
-                    helper.setTextColorRes(R.id.tv_shiyong, R.color.color_ed220b);
-                    helper.setTextColorRes(R.id.tv_shiyong2, R.color.color_ed220b);
-                    helper.setBackgroundRes(R.id.tv_shiyong2, R.drawable.shape_border_red_co_34);
                 }
             }
+            helper.addOnClickListener(R.id.viewclick13);
+            helper.addOnClickListener(R.id.viewclick23);
+            helper.addOnClickListener(R.id.viewclick1);
+            helper.addOnClickListener(R.id.viewclick2);
 
             if (item.getCouponScope() == 2) {
                 helper.setBackgroundRes(R.id.tv_coupons_type, R.drawable.bg_coupon_type_two);

@@ -85,7 +85,9 @@ public class CouponBottomSheet extends BottomSheetDialogFragment {
                 CouponTag couponTag = Objects.requireNonNull(viewModel.couponTag.getValue()).get(0).getCouponTagList().get(it);
                 couponTag.setCouponStatus(2);
                 viewModel.couponTag.setValue(viewModel.couponTag.getValue());
-                adapter.notifyItemChanged(it);
+                if (adapter!=null){
+                    adapter.notifyItemChanged(it);
+                }
             }
         });
 
