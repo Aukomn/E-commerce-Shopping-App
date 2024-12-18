@@ -254,7 +254,7 @@ public class UserCenter2Fragment extends BaseFragment implements OnRefreshListen
                 });
                 break;
             case R.id.ly_receive_address:
-                ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(false));
+                ((SupportFragment) getParentFragment()).start(ShopAddressSelectFragment.newInstance(true));
                 break;
             case R.id.ly_about:
                 startAbout();
