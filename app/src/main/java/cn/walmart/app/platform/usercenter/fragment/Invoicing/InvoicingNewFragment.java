@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -187,35 +188,35 @@ public class InvoicingNewFragment extends BaseFragment {
             case R.id.commit_btn:
                 if(invoiceTitleType==1){
                     if(TextUtils.isEmpty( et_SPRenName.getText().toString())){
-                        showToast("请填写收票人姓名");
+                        showToast("请输入收票人姓名");
                         return;
                     }
                     if(TextUtils.isEmpty( et_SPRenphone.getText().toString())){
-                        showToast("请填写收票人手机");
+                        showToast("请输入收票人手机");
                         return;
                     }
                     if (TextUtils.isEmpty(et_SPREmail.getText().toString()) || !StringUtil.isEmail(et_SPREmail.getText().toString())) {
-                        showToast("请确认邮箱是否输入正确");
+                        showToast("收票人邮箱格式不正确");
                         return;
                     }
 
 
                 }else {
                     if(TextUtils.isEmpty( et_QYName.getText().toString())){
-                        showToast("请填写您的企业名称");
+                        showToast("请输入企业名称");
                         return;
                     }
                     if(TextUtils.isEmpty( et_NSRSbiehao.getText().toString())){
-                        showToast("请填写纳税人识别号");
+                        showToast("请输入税号");
                         return;
                     }
                     if(TextUtils.isEmpty( et_SPRenphoneQY.getText().toString())){
-                        showToast("请填写收票人手机");
+                        showToast("请输入收票人手机");
                         return;
                     }
 
                     if (TextUtils.isEmpty(SPREmail2.getText().toString()) || !StringUtil.isEmail(SPREmail2.getText().toString())) {
-                        showToast("请确认邮箱是否输入正确");
+                        showToast("收票人邮箱格式不正确");
                         return;
                     }
                 }
@@ -249,6 +250,7 @@ public class InvoicingNewFragment extends BaseFragment {
 
 
         }
+        Log.d("===开发票==","=="+option.toString());
         showLoading();
         RetrofitClient.getInstance().getNewApiService()
                 .requestBillingApplyNew(option)
@@ -285,6 +287,7 @@ public class InvoicingNewFragment extends BaseFragment {
         if(invoiceTitleType==1){
             option.put("invoiceTitleContent", et_SPRenName.getText().toString());
             option.put("email", et_SPREmail.getText().toString());
+            option.put("phone", et_SPRenphone.getText().toString());
 
         }else {
             option.put("invoiceTitleContent", et_QYName.getText().toString());
@@ -297,6 +300,8 @@ public class InvoicingNewFragment extends BaseFragment {
             option.put("phone", et_SPRenphoneQY.getText().toString());
 
         }
+        Log.d("===再次开发票==","=="+option.toString());
+
         showLoading();
         RetrofitClient.getInstance().getNewApiService()
                 .requestInvoiceReopenNew(option)

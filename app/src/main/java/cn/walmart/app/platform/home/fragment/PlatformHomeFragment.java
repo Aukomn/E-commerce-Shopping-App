@@ -1676,7 +1676,7 @@ public class PlatformHomeFragment extends BaseFragment {
 //            getWidgetsInfo(true);
 //        }
         if (userEvent.getType() == UserEvent.TYPE_LOGIN) {//登录
-            mAddressViewModel.getAddressList(this, null);
+            mAddressViewModel.getAddressList(this);
             //登录成功，不刷新地址，但是要刷新CMS组件
             getWidgetsInfo(true, type, id);
             getUnreadMsg();

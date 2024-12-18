@@ -4,7 +4,7 @@
     <size
         android:width="77dp"
         android:height="36dp" />
-    <solid android:color="#ff0787F3" />
+    <solid android:color="#0787F3" />
     <corners android:radius="90dp" />
 
 </shape>

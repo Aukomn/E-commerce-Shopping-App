@@ -917,35 +917,57 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
     PromptNewPopup notLocationDialog;
 
-    /**
-     * 结算时无收货地址
-     */
+
     protected void notLocationDialog() {
+
+        if (null == ShareInfo.getInstance().getDeliveryAddressList()|| ShareInfo.getInstance().getDeliveryAddressList().isEmpty()) {
+            addAddressDialog();
+        } else {
+            addAndSelectAddressDialog();
+        }
+
+    }
+
+        /**
+         * 结算时无收货地址
+         */
+    protected void addAddressDialog() {
         notLocationDialog = new PromptNewPopup(getContext())
                 .setTitle("您还没有添加收货地址")
 
                 .setLeftText("取消")
                 .setRightText("去添加")
-                .withRightClick(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
+                .withRightClick(v -> {
+                    notLocationDialog.dismiss();
+                    assert getParentFragment() != null;
+                    ((SupportFragment) getParentFragment()).start(AddressEditFragment.newInstance(null));
+
+                }).withLeftClick(v -> {
+                    if (notLocationDialog != null) {
                         notLocationDialog.dismiss();
-//                        ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
-                        ((SupportFragment) getParentFragment()).start(AddressEditFragment.newInstance(null));
-
-//                        getShopcarInfo();
                     }
-                }).withLeftClick(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        if (notLocationDialog != null) {
-                            notLocationDialog.dismiss();
-                        }
-//                        startForResult(AddressEditFragment.newInstance(null), 1001);
-//                        ((SupportFragment) getParentFragment()).start(AddressEditFragment.newInstance(null));
+                })
+                .setNewDismiss(false);
+        notLocationDialog.showPopupWindow();
+    }
 
-//                        getShopcarInfo();
+    protected void addAndSelectAddressDialog() {
+        notLocationDialog = new PromptNewPopup(getContext())
+                .setTitle("为确保准确配送服务\n" +
+                        "请选择收货地址或新增地址")
+                .setLeftText("新增地址")
+                .setRightText("选择地址")
+                .withRightClick(v -> {
+                    notLocationDialog.dismiss();
+                    assert getParentFragment() != null;
+                    ((SupportFragment) getParentFragment()).start(new ShopAddressSelectFragment());
+
+                }).withLeftClick(v -> {
+                    if (notLocationDialog != null) {
+                        notLocationDialog.dismiss();
                     }
+                    assert getParentFragment() != null;
+                    ((SupportFragment) getParentFragment()).start(AddressEditFragment.newInstance(null));
                 })
                 .setNewDismiss(false);
         notLocationDialog.showPopupWindow();
@@ -1678,7 +1700,7 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
 
             Glide.with(getContext()).load(itemListBean.getPicUrl()).into(pic);
             baseViewHolder.setText(R.id.goods_des, itemListBean.getChineseName());
-            if (!TextUtils.isEmpty(itemListBean.getEstimatePrice())) {
+            if (!TextUtils.isEmpty(itemListBean.getEstimatePrice())&&itemListBean.getItemType()!=8) {
                 baseViewHolder.setText(R.id.price, PriceTextUtil.changTVsize(MoneyTextUtils.toMoney2(itemListBean.getEstimatePrice()) + ""));
 //                AppCommonValueUtils.setTextPriceNoUnit(mContext, baseViewHolder.getView(R.id.price), Double.parseDouble(itemListBean.getEstimatePrice()), 16, 12);
 
@@ -1765,10 +1787,10 @@ public class CartFragment extends BaseFragment implements LocationManager.Locati
                 }
             });
             buyWidget.setOnChangeValueListener((value, position) -> {
-//                if (itemListBean.getItemType() == 8 && itemListBean.getNum() <= value && value == 2) {
-//                    ToastUtil.alertCenter(getContext(), getString(R.string.cart_newcomer_people_price_more));
+                if (itemListBean.getItemType() == 8 && itemListBean.getNum() <= value && value == 2) {
+                    ToastUtil.alertCenter(getContext(), getString(R.string.cart_newcomer_people_price_more));
 //                    return;
-//                }
+                }
                 ItemNumList itemNumList = new ItemNumList(itemListBean.getItemId(), value);
                 updateGoodNum(itemNumList, value);
             });

@@ -152,7 +152,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="自行前往沃尔玛香蜜湖店进行办理"
-                    android:textColor="@color/color_111314"
+                    android:textColor="@color/color_888E91"
                     android:textSize="12dp"
                     app:layout_constraintLeft_toLeftOf="@+id/tv_refund"
                     app:layout_constraintTop_toBottomOf="@+id/tv_refund" />
@@ -188,6 +188,7 @@
                         android:textSize="14dp"
                         android:id="@+id/tv_store_address"
                         android:drawableLeft="@drawable/icon_address"
+                        android:drawablePadding="4dp"
                         app:layout_constraintLeft_toLeftOf="parent"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"/>
@@ -196,6 +197,7 @@
                         android:text="联系方式"
                         android:id="@+id/tv_phone"
                         android:textColor="@color/color_0787f3"
+                        android:layout_marginLeft="@dimen/dp_24"
                          android:textSize="14dp"
                         app:layout_constraintLeft_toLeftOf="parent"
                         android:layout_width="wrap_content"
@@ -208,8 +210,8 @@
                 android:id="@+id/ctl_floor_return"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="@dimen/dp_12"
-                android:layout_marginTop="@dimen/dp_12">
+                android:paddingBottom="8dp"
+                android:layout_marginTop="8dp">
 
                 <TextView
                     android:id="@+id/tv_refund_return"
@@ -229,7 +231,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="配送员上门取货，取货地址为订单收货地址"
-                    android:textColor="@color/color_111314"
+                    android:textColor="@color/color_888E91"
                     android:textSize="12sp"
                     app:layout_constraintLeft_toLeftOf="@+id/tv_refund_return"
                     app:layout_constraintTop_toBottomOf="@+id/tv_refund_return" />
@@ -253,7 +255,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="16dp"
-                android:layout_marginTop="8dp"
+                android:paddingLeft="@dimen/dp_8"
                 android:layout_marginBottom="@dimen/dp_8"
                 android:layout_marginRight="16dp"
                 android:background="@drawable/shape_f3f5f6_8">

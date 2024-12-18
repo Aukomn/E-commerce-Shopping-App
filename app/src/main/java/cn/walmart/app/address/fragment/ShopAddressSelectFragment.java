@@ -804,7 +804,7 @@ public class ShopAddressSelectFragment extends BaseFragment implements PoiSearch
             locate(false);
             return;
         }
-        mAddressViewModel.getAddressList(this, mLatLng);
+        mAddressViewModel.getAddressList(this);
     }
 
     //搜索周边

@@ -273,8 +273,12 @@ public class OrderListFragment extends BaseFragment {
             }
 
             @Override
-            public void goMakeInvoice(OrderListEntity item, int position) {
-                ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode, "1"));
+            public void goMakeInvoice(OrderListEntity item, int position,boolean iszaiciOpeng) {
+                if(iszaiciOpeng){
+                    ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode, "2"));
+                }else {
+                    ((SupportFragment) getParentFragment()).start(InvoicingNewFragment.newInstance(item.orderCode, "1"));
+                }
 
             }
 
@@ -946,6 +950,11 @@ public class OrderListFragment extends BaseFragment {
         }
         View inflateCard = View.inflate(getActivity(), R.layout.show_order_cdan_carlayout, null);
         popupWindowOrder = new PopupWindow(inflateCard, WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        int listitem=orderList1.size()+orderList2.size()+orderList3.size();
+        if(listitem>3){
+            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 520, getResources().getDisplayMetrics());
+            popupWindowOrder.setHeight(heightInPx);
+        }
         popupWindowOrder.setFocusable(true);
         popupWindowOrder.setOutsideTouchable(true);
         popupWindowOrder.setAnimationStyle(R.style.anim_menu_bottombar);
@@ -976,10 +985,7 @@ public class OrderListFragment extends BaseFragment {
             btn_cancle_shop.setText("暂不取消");
             btn_GoPai_shop.setText("继续取消");
         }
-        if(result.getOrders().size()>=3){
-            int heightInPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 500, getResources().getDisplayMetrics());
-            popupWindowOrder.setHeight(heightInPx);
-        }
+
         RecyclerView recyclerView_CDshop=inflateCard.findViewById(R.id.recyclerView_CDshop);
         RecyclerView recyclerView_CDshop2=inflateCard.findViewById(R.id.recyclerView_CDshop2);
         RecyclerView recyclerView_CDshop3=inflateCard.findViewById(R.id.recyclerView_CDshop3);

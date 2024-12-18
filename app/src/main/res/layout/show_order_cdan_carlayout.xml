@@ -62,7 +62,7 @@
                 android:id="@+id/recyclerView_CDshop2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/dp_12"
+                android:layout_marginTop="4dp"
                 android:overScrollMode="never"
                 tools:itemCount="1"
                 tools:listitem="@layout/recy_order_cd_item_layout" />
@@ -70,7 +70,7 @@
                 android:id="@+id/recyclerView_CDshop3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/dp_12"
+                android:layout_marginTop="4dp"
                 android:overScrollMode="never"
                 tools:itemCount="1"
                 tools:listitem="@layout/recy_order_cd_item_layout" />
@@ -83,20 +83,22 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:paddingTop="@dimen/dp_8"
-        android:paddingBottom="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_28"
         android:orientation="horizontal">
+
         <Button
             android:id="@+id/btn_cancle_shop"
             android:layout_width="0dp"
             android:layout_height="45dp"
-            android:layout_weight="1"
             android:layout_marginLeft="@dimen/dp_16"
             android:layout_marginRight="9dp"
+            android:layout_weight="1"
             android:alpha="0.7"
             android:background="@drawable/zanbuzhifu_line_bg"
             android:text="暂不支付"
             android:textColor="#111314"
             android:textSize="18dp" />
+
         <Button
             android:id="@+id/btn_GoPai_shop"
             android:layout_width="0dp"

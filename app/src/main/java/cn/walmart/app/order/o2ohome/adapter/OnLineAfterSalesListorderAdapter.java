@@ -63,7 +63,7 @@ public class OnLineAfterSalesListorderAdapter extends BaseQuickAdapter<AfterOrde
             tv_hintTime.setText(dataDTO.getReturnStatusNote()+"");
             String result = "0";
             for (int index = 0; index < dataDTO.getReturnProduct().size(); index++) {
-                result = BigDecimalUtils.add1(result, dataDTO.getReturnProduct().get(index).getProductItemNum() + "").setScale(0, BigDecimal.ROUND_DOWN).toString();
+                result = BigDecimalUtils.add1(result, dataDTO.getReturnProduct().get(index).getReturnProductItemNum() + "").setScale(0, BigDecimal.ROUND_DOWN).toString();
             }
             tv_number.setText("共" + result + "件");
             if (dataDTO.getType() == 3 && !TextUtils.isEmpty(dataDTO.getArriveStoreStartTime()) && dataDTO.getGoodsReturnType().equals("1")) {

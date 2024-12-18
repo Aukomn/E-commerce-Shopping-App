@@ -24,6 +24,8 @@ import cn.walmart.app.login.bean.UserInfoBean;
 import cn.walmart.app.platform.usercenter.adapters.UserMoneyCardListAdapter;
 import cn.walmart.app.platform.usercenter.bean.MoneyCardItemBean;
 import cn.walmart.app.platform.usercenter.bean.MoneySaveCardBean;
+import cn.walmart.app.utils.MySpannableString;
+import cn.walmart.app.utils.OtfUtil;
 
 /**
  * 省钱卡到账弹框
@@ -70,6 +72,7 @@ public class MoneyCardDialog extends BaseDialog {
         }*/
         String phoneNumber = mobile.replaceAll("(\\d{3})\\d{4}(\\d{4})", "$1****$2");
         tvUserName.setText(phoneNumber);
+        tvCardNum.setTypeface(OtfUtil.getBogleBold());
         View.OnClickListener onClickListener = new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -98,7 +101,12 @@ public class MoneyCardDialog extends BaseDialog {
     }
 
     public MoneyCardDialog setData(MoneySaveCardBean cardBean){
-        tvCardNum.setText(floatToString(cardBean.getTotalMoney()));
+        String faceValue = floatToString(cardBean.getTotalMoney());
+        if (faceValue.contains(".")){
+            tvCardNum.setText(new MySpannableString(getContext(),faceValue).first(faceValue.substring(faceValue.indexOf("."))).size(18));
+        }else {
+            tvCardNum.setText(faceValue);
+        }
         tvSlogan.setText("注册即送超值省钱卡 每月可用" + cardBean.getCouponTotalNum() + "张券");
         bindBuyCouponAction(cardBean.currentDetail.getInterests());
         return this;

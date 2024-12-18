@@ -65,31 +65,33 @@
         android:layout_below="@id/title_tv"
         android:layout_alignStart="@id/title_tv"
         android:layout_marginTop="@dimen/dp_4"
-        android:layout_marginEnd="@dimen/dp_8"
-        android:layout_toStartOf="@id/unread_count_tv"
-        android:layout_toEndOf="@id/icon_iv">
+        android:layout_marginEnd="@dimen/dp_25"
+        android:gravity="left"
+        android:layout_toStartOf="@id/unread_count_tv">
+
+        <ImageView
+            android:id="@+id/content_iv"
+            android:layout_width="6dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:scaleType="center"
+            android:src="@drawable/iv_arrow"
+            app:tint="@color/color_5c6163" />
 
         <TextView
             android:id="@+id/content_tv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
+            android:layout_toStartOf="@id/content_iv"
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="@color/color_5c6163"
             android:textSize="@dimen/sp_12"
-            tools:text="您有1个订单正在配送中" />
+            tools:text="您有1个订单配送中" />
 
-        <ImageView
-            android:id="@+id/content_iv"
-            android:layout_width="6dp"
-            android:layout_height="12dp"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/dp_2"
-            android:layout_toEndOf="@id/content_tv"
-            android:scaleType="center"
-            android:src="@drawable/iv_arrow"
-            app:tint="@color/color_5c6163" />
 
     </RelativeLayout>
 </RelativeLayout>
