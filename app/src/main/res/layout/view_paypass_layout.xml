@@ -23,13 +23,13 @@
             android:layout_height="45dp">
 
             <ImageView
+                android:layout_marginEnd="5dp"
                 android:id="@+id/iv_close"
-                android:layout_width="40dp"
+                android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:scaleType="centerInside"
                 android:layout_alignParentRight="true"
-                android:paddingRight="10dp"
-                android:src="@mipmap/ic_pay_close"
+                android:padding="5dp"
+                android:src="@mipmap/close_x_black"
                 android:layout_centerVertical="true" />
 
             <TextView

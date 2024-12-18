@@ -1,7 +1,9 @@
 package cn.walmart.app.order.o2ohome.adapter;
 
 
+import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.Typeface;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -13,6 +15,7 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
@@ -227,7 +230,11 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
 
     }
 
-
+    private static final Map<Integer, Integer> mPriceTagMap = new HashMap<>();
+    static {
+        mPriceTagMap.put(1400, R.drawable.ic_new_price);
+        mPriceTagMap.put(1500, R.drawable.ic_instant_price);
+    }
     /**
      * 处理商品信息
      */
@@ -290,6 +297,13 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             //不用这个判断
             //tv_return_goods_type.setVisibility(hasNotSupportReturnPolicy == 1 ? View.VISIBLE : View.GONE);
             tv_return_goods_type.setVisibility(productBean.getReturnPolicy() == 0 ? View.VISIBLE : View.GONE);
+            ImageView ivNewPrice=helper.getView(R.id.iv_new_price);
+            if ("1400".equals(productBean.getMainHermesType())) {
+                ivNewPrice.setVisibility(View.VISIBLE);
+                tvGoodsPrice.setText(PriceUtils.formatPrice(productBean.getHermesPrice()));
+            }else{
+                ivNewPrice.setVisibility(View.GONE);
+            }
         }
     }
 

@@ -6,8 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#66000000"
-    android:orientation="vertical"
-    android:visibility="gone">
+    android:orientation="vertical">
 
     <View
         android:id="@+id/bg_view"
@@ -18,7 +17,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/color_white"
+        android:background="@drawable/shape_r12_white_tl_tr"
         android:orientation="vertical">
 
         <LinearLayout
@@ -26,7 +25,6 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:animateLayoutChanges="true"
-            android:divider="@drawable/shape_separator_horizontal"
             android:orientation="vertical"
             android:showDividers="middle|end">
 

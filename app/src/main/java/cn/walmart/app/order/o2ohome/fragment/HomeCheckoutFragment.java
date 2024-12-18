@@ -2137,6 +2137,7 @@ public class HomeCheckoutFragment extends CheckoutBaseFragment {
                                 .setRightText("我知道了")
                                 .showPopupWindow();
                     });
+            helper.setGone(R.id.v_line,helper.getAbsoluteAdapterPosition()!=(mData.size()-1));
         }
 
         public PaymentChannelVO getChoiceOuterChannel() {
