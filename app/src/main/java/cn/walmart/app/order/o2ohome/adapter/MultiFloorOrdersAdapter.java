@@ -281,7 +281,7 @@ public class MultiFloorOrdersAdapter extends BaseQuickAdapter<WalmartCheckoutBea
             tvGoodsName.setText(productBean.getMpName());
 
             //商品价格
-            tvGoodsPrice.setText(PriceUtils.formatPrice(productBean.getSalePrice()));
+            tvGoodsPrice.setText(PriceUtils.zHuan2(productBean.getSalePrice()));
 
             //划线价
             /*if (productBean.getSalePrice() > productBean.getFinalPrice()) {

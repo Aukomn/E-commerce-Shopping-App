@@ -74,7 +74,7 @@ public class PromotionLayout extends LinearLayout {
         }
         if (walmartCheckoutBean.getHermesAmount() > 0) {
             this.setVisibility(VISIBLE);
-            tvPromotionPrice.setText("-￥" + walmartCheckoutBean.getHermesAmount());
+            tvPromotionPrice.setText("-￥" + PriceUtils.zHuan22(walmartCheckoutBean.getHermesAmount()));
         } else {
             tvPromotionPrice.setText("-￥0.00");
             this.setVisibility(VISIBLE);
